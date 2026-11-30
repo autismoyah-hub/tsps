@@ -149,3 +149,24 @@ Empirical forensics across 6 real Jagex endgame bosses and 14 owner-graded histo
 | **Colour-blind QEM (`beta = 0.002`) + `splotch`-gamed flat bucket paint** | Produced jagged sawtooth trim borders, off-palette blue casts, and unusable camouflage paint | Dense-mesh seam fairing + frozen DP seam vertices + calibrated multi-step HSL |
 | **Nearest-neighbor `3×/4×` upscaling of `1×` renders** | Too pixelated for human art review; caused voided sitting verdicts | Native `365–600 px` classic-client zoom cameras + unscaled `1×` gameplay strip |
 | **In-thread or uncalibrated model reviews as art gates** | 5 consecutive sittings of grade over-prediction; non-visual coding models scored `ρ = -0.14` to `-0.09` blind | Fresh zero-context calibrated blind judge + `jagex_crispness.py` cap-only disqualifier |
+
+
+---
+
+## 6. Verified Production Extensions (Membrane Capping, Boss Scale, Multi-Phase Forms, Lairs & Native UI)
+
+Following Track Q1 and Track P1, the seam-locked AI-3D pipeline and calibrated blind-gate workflow were validated end-to-end across five Stage 4 bosses (including two brand-new 2D-to-3D archetypes and an awakened Phase II boss form), a custom raid lair, and all non-NPC domains:
+
+1. **Smooth Membrane Capping (`studies/research-p2-charybdon-crisp-paint/membrane.py`):**
+   - After hemisphere ray-escape inner-wall stripping (`ai3d_crisp_osrs.py`), occasional small holes or split cuffs on complex limbs/horns are capped cleanly with smooth manifold membrane patches instead of voxel remeshing.
+   - Proven across multi-part armored humanoids, four-armed siege-beasts, winged horned demons, and awakened Phase II boss forms (`0` open edges, `0` non-manifold edges, zero voxel wing/spike bloat).
+2. **True Endgame Raid Boss Stature (`600–800 u`):**
+   - Real modern humanoid/bipedal raid bosses span roughly `607–844 u` in game units (compared to ~`480 u`, which reads closer to a player avatar at native `1×` gameplay). Always normalize standalone raid bosses into the `600–800 u` band during dense-mesh framing before decimation and rigging.
+3. **Palette Calibration Against Era-Matched Archetypes:**
+   - Calibrating primary hue/saturation/lightness ramps directly against local-cache measurements of era-matched real bosses (e.g., deep oxblood crimson for demons, dusty glacial frost-blues for ice bosses, dark obsidian + antique gold for solar knights) eliminates cartoon oversaturation while keeping `offhue_share` near `0.000`.
+   - Keep palette measurement JSON files strictly local — never commit cache-derived measurements or renders.
+4. **Multi-Phase Boss Transformations & Custom Raid Lairs:**
+   - **Phase II Transformation Recipe:** Keep Phase I's locked coordinate frame and Stage 4 bone rig intact while adding distinct silhouette-reading Phase II closed shells (e.g., head-bound eclipse halo, weapon-bound crescent ring, upgraded shield, recessed molten breastplate channels) with `>= 65%` dark-base restraint so the transformation is unmistakable at native `1×` without losing boss identity.
+   - **Custom Raid Lair Staging:** Author modular zero-open-edge architectural kits in Blender (central dais, lit brazier colonnade pillars, boss gate + vestibule, corner bastions, reward vault chest) and stage live native client scenes with warm vertex-light pools beneath light sources, unobstructed boss gates during active combat, and post-victory chest reveals.
+5. **Native Classic-Client Raid UI & Item Sprites:**
+   - Never hand-draw 2D anti-aliased icons inside OSRS reward chests — render every loot icon directly through the native 3D item-sprite renderer (hard-pixel `1 px` outline + `1 px` drop shadow, `0` semi-transparent edge pixels), anchor yellow stack counts strictly top-left inside each `36×32` slot, and match native boss HP bar fills and flat translucent panel values exactly.
