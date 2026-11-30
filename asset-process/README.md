@@ -4,12 +4,11 @@ The tools, rules, briefs, prompts and review method an AI agent team uses to mak
 that read as genuine Old School RuneScape assets: a harness that draws what the game draws, rules measured from
 the game's own assets, blind rebuilds scored by gates, and originals judged by a person in short review sittings.
 
-Start with [PROCESS.md](PROCESS.md) (the method and who does what), then [SETUP.md](SETUP.md) (what to install and
-which game data you must supply yourself). [INVENTORY.md](INVENTORY.md) lists what was taken from the original
-working folder and what was left out, and why.
+Start with [PROCESS.md](PROCESS.md) (the method and who does what), [METHODS-BLENDER-AND-2D-TO-3D.md](METHODS-BLENDER-AND-2D-TO-3D.md) (the complete Pure-Blender and 2D-to-3D `TRELLIS.2` → seam-locked OSRS authoring workflows, calibrated blind visual gate, and falsified dead ends), and [SETUP.md](SETUP.md) (what to install and which game data you must supply yourself). [INVENTORY.md](INVENTORY.md) lists what was taken from the original working folder and what was left out, and why.
 
-| Folder | What it holds |
+| Folder / File | What it holds |
 |---|---|
+| `METHODS-BLENDER-AND-2D-TO-3D.md` | step-by-step Pure-Blender (4-stage craft) and 2D-to-3D AI-assisted (`TRELLIS.2` → ray-strip → MRF seam-fairing → seam-locked QEM → OSRS HSL) workflows, plus blind visual gating |
 | `asset_paths.py`, `config.example.toml` | the one place every machine path is set |
 | `tools/` | the harness and the core tools: cache reader, model writer, Blender bridge, line-ups, figures, scenes, the scenery and worn-gear gate |
 | `author-pack/` | what an author reads: `RULES.md`, the briefs, the room, wall-decoration, player-gear and fashion rules, small author tools |

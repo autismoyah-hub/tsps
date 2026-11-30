@@ -174,3 +174,14 @@ read the report, gate. A return is a new session.
 - Good pieces do not make a good room: composition has its own rules.
 - Write any file that contains backslashes with a file editor, not through a shell heredoc.
 - Say what was run and what was not. A gate that errored is not a pass.
+
+## 9. Latest authoring tracks & quality gating (Pure-Blender vs. 2D-to-3D)
+
+See [METHODS-BLENDER-AND-2D-TO-3D.md](METHODS-BLENDER-AND-2D-TO-3D.md) for the complete operational playbook covering both production tracks and all Wave 1–3 + AI-3D + Q1 research studies now in `studies/`:
+
+- **Track A — Pure-Blender (4-Stage Staged Craft):** Preferred for furniture, rooms, scenery/architecture, weapons, armour/equipment, VFX, and UI (`studies/tools-blender-craft/`, `research-jagex-craft/`, `research-r1-authoring-paradigm/` through `research-r6-scenery-ui-mastery/`, `research-w1a-*` through `research-w3b-*`, `tools-rig-motion/`, `research-rig3/`, `research-boss-motion-v2/`). Uses OSRS-grounded 2D concept art with real cache renders attached, staged Concept → Grey-Mesh → Multi-Step HSL Paint → Native High-Res In-Scene & Motion checkpoints.
+- **Track B — 2D-to-3D AI-Assisted Hybrid (Sculpted Bosses & Complex Creatures):** Preferred for complex sculpted raid bosses where AI-3D geometry beat pure-Blender 3–0 (`studies/research-npc-n5-ai3d-to-osrs/`, `research-npc-n5v2-ai3d-bosses/`, `research-npc-n6-ai3d-rigging/`, `research-p1-crisp-ai3d-paint/`). Uses zero-fusion 2D inputs (3-part A-pose + standalone weapon/shield, or open-jaw/clear-limb monsters) → `TRELLIS.2-4B` master sculpt → hemisphere ray-escape inner-wall stripping (zero voxel bloat) → dense-mesh MRF semantic/tonal segmentation + seam polyline fairing → hard seam-locked normal-coherent QEM (`ai3d_crisp_osrs.py`, `crispqem.py`) → calibrated multi-step OSRS HSL paint → Stage 4 skeletal animation only after static Stage 3 clears the visual gate.
+- **Native High-Res Presentation & Calibrated Blind Visual Gating (`studies/research-q1-jagex-quality-judge/`):**
+  - Always judge at **true native high-res classic-client camera zoom (`365–600 px`) + unscaled `1×` gameplay** with lossless `VP8L` WebP animation (`bad20ms = 0`); never nearest-neighbor upscale `1×` crops.
+  - Keep `cleancheck`, `splotch`, `sliver`, `walkdeathcheck`, and `inscene_compare` strictly as **technical hygiene guards** — empirical Q1 forensics showed `cleancheck` (`ρ = +0.11`), `splotch` (`ρ = -0.11`), and `sliver` (`ρ = +0.16`) do **not** predict owner art quality.
+  - Use `studies/research-q1-jagex-quality-judge/jagex_crispness.py` strictly as a **cap-only paint disqualifier** (`offhue_share <= 0.056`, `speckle_share <= 0.025`, `PAINT_DEFICIT <= 1.5`), and gate every candidate visually in a **fresh zero-context blind session** against Real Jagex + owner-calibrated tier anchors before staging an owner sitting.

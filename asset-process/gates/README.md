@@ -34,6 +34,18 @@ not a judge. Before trusting any gate on a new kind, gate a real asset re-encode
 | Helm fit and set definition | `studies/research-fit/fit.py HELM-labelled.bin SLOTSPEC`, `studies/research-fit/definition.py OUTFIT_ENTRY` |
 | Helm measures | `studies/research-helm2/helmcheck.py`, `studies/research-helm3/helm3check.py HELM-labelled.bin` |
 | Sitting picture presets | `studies/tools-render-quality/check_presets.py` |
+| Grey-mesh concept silhouette gate | `studies/research-jagex-craft/grey_gate.py` |
+| NPC polygon topology blueprints | `studies/research-npc-n2-topology-blueprints/blueprint_check.py` |
+| NPC surface finish audit (24-boss band) | `studies/research-npc-n4-surface-finish/npc_surface_audit.py` |
+| Boss walk, foot-slip & death sprawl | `studies/research-boss-motion-v2/walkdeathcheck.py`, `inscene_compare.py` |
+| Weapons craft & motion clearance | `studies/research-weapons-craft/weaponcheck.py` |
+| Armour craft & worn fit | `studies/research-armour-craft/armourcheck.py` |
+| Environment / scenery craft | `studies/research-environments-craft/envcheck.py` |
+| Interface craft & pixel parity | `studies/research-interfaces-craft/uicheck.py` |
+| **Cap-only paint disqualifier (Q1)** | `studies/research-q1-jagex-quality-judge/jagex_crispness.py MODEL [--json]` (cap-only: `offhue_share > 0.056` and `speckle_share > 0.025`, or `PAINT_DEFICIT > 1.5` caps at `Clearly below`; **never raises a grade**) |
+| **Blind visual quality calibration (Q1)** | `studies/research-q1-jagex-quality-judge/score_blind.py SHEET.json` + `JAGEX-QUALITY-RUBRIC.md` (run in a fresh zero-context blind session against Real Jagex + owner-calibrated tier anchors) |
+
+> **Empirical caution (`studies/research-q1-jagex-quality-judge/REPORT.md`):** On a 20-boss forensic panel, `cleancheck` (`ρ = +0.11`), `splotch` (`ρ = -0.11`), and `sliver_share` (`ρ = +0.16`) showed zero correlation with owner quality tiers. Treat all mesh/hygiene checkers strictly as technical floors, never as art-quality acceptance.
 
 Thresholds belong to the Teacher. A Producer or author never changes them; a proposed change comes with the
 pieces, pictures and numbers that justify it.
