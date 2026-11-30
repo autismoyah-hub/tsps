@@ -82,7 +82,7 @@ Do **not** feed dynamic action poses with crossed arms or held weapons directly 
 - **Multi-limbed monsters:** Forward-cleared inner limbs with clear daylight between primary arms, inner talons, and torso.
 
 ### Step 2: 2D-to-3D Master Sculpt (`TRELLIS.2-4B`)
-Run each zero-fusion 2D concept through **`TRELLIS.2-4B`** (runs in `~50–85 s` per asset on a single GPU / Hugging Face ZeroGPU) to obtain a `~93k–99k`-triangle `.glb` master with UV coordinates and embedded high-resolution PBR textures (`baseColor` + `metallicRoughness`).
+Run each zero-fusion 2D concept through **`TRELLIS.2-4B`** using `studies/research-p1-crisp-ai3d-paint/run_trellis2.py` (`python run_trellis2.py --image concept.png --out master.glb`, with `HF_TOKEN` set in your environment; runs in `~50–85 s` per asset on Hugging Face ZeroGPU) to obtain a `~93k–99k`-triangle `.glb` master with UV coordinates and embedded high-resolution PBR textures (`baseColor` + `metallicRoughness`).
 - **Privacy rule:** Upload **only** original 2D concept art. Never upload game-cache renders, game meshes, or cache-derived textures to any external service.
 
 ### Step 3: Ray-Escape Inner-Wall Stripping (Zero Voxel Bloat)
@@ -133,7 +133,7 @@ Empirical forensics across 6 real Jagex endgame bosses and 14 owner-graded histo
 3. **Gate visual art ONLY with a Fresh, Zero-Context Calibrated Blind Judge:**
    - In-thread reviewers suffer severe sunk-cost bias after reading build logs and passing checkers.
    - In a strictly blind 16-boss calibration benchmark (`studies/research-q1-jagex-quality-judge/BLIND-BENCHMARK-RESULTS.md`), a **fresh zero-context visual judge (`Gemini 4 Neon`)** achieved **`ρ = +0.858` (tier)** and **`ρ = +0.887` (`min(geometry, paint)`)** across modern endgame bosses with **`0` false `Strong` calls**, while separating sculpted geometry quality from paint quality.
-   - **Standard Gate Protocol:** Before staging any owner sitting, render an **unlabelled blind card** (`550 px` front, `600 px` close-up, `550 px` rear, `1×` gameplay) above an **8-boss owner-calibrated anchor strip** (4 Real Jagex anchors + 4 known owner-graded tier anchors: `Strong`, `Usable`, `Clearly below`), and score it in a **brand-new child session with zero build history**.
+   - **Standard Gate Protocol:** Before staging any owner sitting, generate an **unlabelled blind card** (`550 px` front, `600 px` close-up, `550 px` rear, `1×` gameplay) above an **8-boss owner-calibrated anchor strip** (4 Real Jagex anchors + 4 known owner-graded tier anchors: `Strong`, `Usable`, `Clearly below`) using `studies/research-q1-jagex-quality-judge/make_blind_gate_card.py`, and score it in a **brand-new child session with zero build history**.
    - **Two-Strike Rule:** If two consecutive attempts on the same approach fail to advance, stop batch production, diagnose the structural cause, and redesign the method before trying a third time.
 
 ---

@@ -10,7 +10,7 @@ and every picture, sheet, measurement file and model the process makes is made o
 | Thing | Version used | Notes |
 |---|---|---|
 | Windows 10 or 11, x86-64 | Windows 11 | The client builds and runs on Windows (Win32 window, GNU toolchain). A GPU is not needed: the "classic" look is drawn in software. |
-| Python | 3.13 | With `numpy`, `pillow`, `scipy`, `shapely`, `opencv-python-headless`, `trimesh` (and `pytest` for the tests): `python -m pip install numpy pillow scipy shapely opencv-python-headless trimesh pytest`. Run scripts with `python -I` (isolated mode; every script finds `asset_paths.py` itself). |
+| Python | 3.13 | With `numpy`, `pillow`, `scipy`, `shapely`, `opencv-python-headless`, `trimesh` (and `pytest` for the tests): `python -m pip install numpy pillow scipy shapely opencv-python-headless trimesh pytest`. For the 2D-to-3D `TRELLIS.2` workflow (`studies/research-p1-crisp-ai3d-paint/run_trellis2.py`), also install `gradio_client` and `huggingface_hub` (in the same or a separate venv) and set `HF_TOKEN`. Run scripts with `python -I` (isolated mode; every script finds `asset_paths.py` itself). |
 | Blender | 5.2 LTS | Authors build in Blender; `tools/blender_export.py` and `tools/real_to_blender.py` run inside it (`blender -b FILE.blend -P tools/blender_export.py -- OUT.bin`). |
 | Rust | stable, `stable-x86_64-pc-windows-gnu` (rustc 1.100 used) | Only to rebuild the client and the study renderers from source; prebuilt copies are a release download (section 3). Install with rustup from rustup.rs. |
 | Git for Windows | any | Its bash runs the few `.sh` helpers. |
