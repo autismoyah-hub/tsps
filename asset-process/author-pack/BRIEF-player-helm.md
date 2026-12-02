@@ -1,6 +1,9 @@
+> [!CAUTION]
+> Not for HD work. The HD armour line (Shadowplate v5–v8) was stopped by the owner on 2026-12-01 ([quoted words withheld]). Custom player armour is excluded from Raids IV v2. Do NOT copy `build_shadowplate_v*.py` into `author-pack`. These briefs produced Strong only at the November 28 bar (Meridian v5) and are kept strictly as historical record.
+
 # Brief: an original helm for players
 
-Status 2026-11-30-b (interim Teacher): the lines marked UNTESTED below FAILED ONCE. Umbral helm C was built to all of them, was inside every band of helmcheck.py, and the owner preferred Umbral A: [quoted words withheld] (FINDINGS 79). Two helms of the second set from this brief alone have now failed: do not order a third on the same pattern. Status 2026-11-30 (interim Teacher): lines marked UNTESTED were added from the study `studies/research-helm2/HELM2.md` (FINDINGS 70); no helm built to them has been shown to the owner. Inside every band is not passing; the owner's test is.
+Status 2026-11-30-b (interim Teacher): the lines marked UNTESTED below FAILED ONCE. Umbral helm C was built to all of them, was inside every band of helmcheck.py, and the owner preferred Umbral A: [quoted words withheld] (FINDINGS 79). Two helms of the second set from this brief alone have now failed: do not order a third on the same pattern. Status 2026-11-30 (interim Teacher): lines marked UNTESTED were added from the study `builds/research-helm2/HELM2.md` (FINDINGS 70); no helm built to them has been shown to the owner. Inside every band is not passing; the owner's test is.
 
 Umbral A passed every check of this brief and failed the owner. Measured afterwards: 0.188 of its edge length was folded over 45 degrees against 0.254 to 0.447 for the five and the passed Meridian helm (its own report printed 18.8% against 27.5 to 43.2 and nothing was changed); it was painted ring by ring; its sides were painted darker than its front; its crest was the tallest allowed on the narrowest shell allowed; and the recoloured stand-in body was louder than the helm.
 

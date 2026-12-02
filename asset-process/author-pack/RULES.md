@@ -35,6 +35,9 @@ at whatever size looked good. The game does none of that. An asset built that wa
 6. **Open where unseen.** Undersides resting on the floor are left open in real assets.
 7. **It is judged only in the game's own renderer, in a line-up beside real assets.** Never judge from a
    Blender viewport or render.
+   **A gate score is not a verdict. Write `gate 4.0/4.0`, never `Strong`, until the owner has graded it.**
+   Passing every automated tool (`cleancheck`, `stretchcheck`, `motiondelta`, `tsps_budget`, `WEARABLES-GATE`) or a
+   blind reviewer means the asset is ready to show — only the owner's recorded verdict is acceptance (see `STANDARD-v2.md`).
 
 8. **Lighting values belong to the object's definition, and regions differ.** Real definitions carry an ambient
    and a contrast value (seen so far: 10/30, 20/30, and none). The line-up gives ours `--ambient 10 --contrast 30`
@@ -163,8 +166,17 @@ matters, and say in your notes why each large surface is split the way it is.
 - **Props: few and large.** One or two that each take a real share of the surface read better than five small ones.
 - **Flames and other things that should glow** go dark from behind unless they carry hidden faces turned to the
   light, or are flat-marked in a light tone.
-- **Face budget:** aim within about a tenth of the real neighbours' count for a piece of that size. Well under
-  means missing outline detail; well over means detail that will not read and shading you did not plan.
+- **Face budget (Method Standard v2.0 — replaces the obsolete "within a tenth of real neighbours" rule):**
+  Spend triangles according to asset class and TSPS transport ceilings (see `STANDARD-v2.md` and `TSPS-BUDGET.md`;
+  numbers marked `†` are provisional pending `TSPS-BUDGET.md` from the TSPS spike):
+
+  | Asset class | Triangle budget | Transport / packing ceiling | Notes |
+  | --- | --- | --- | --- |
+  | Classic furniture / small prop rebuilds | Match real neighbours' craft tier | `<= 60,000 B` TSPS packet | For classic non-HD rebuilds only |
+  | **HD Boss (static v2-HD)** | **`9,000–10,500` tris per part `†`** | **`<= 60,000 B` TSPS packet per part** (`tools/tsps_budget.py`) | `1` part preferred `†`; `2–3` parts only if TSPS spike confirms multi-part animation; `<= 2%` flat faces (gems only) |
+  | **HD Weapon (adopted Scythe method)** | **`<= 3,200` tris (ceiling, NOT a floor)** | **`<= 60,000 B` TSPS packet** | Gate on welded relief & metallic contrast, not polygon density; `<= 5%` flat faces |
+  | **HD Room / Architecture chunk `†`** | **Tile-aligned chunks `<= 8×8` tiles** | **`<= 60,000 B` packet/chunk; target `<= 40` models & `<= 40` loc IDs/room, `<= 250`/raid `†`** | Merge baked-light geometry into chunks; custom loc IDs are scarce (`~2,214` free globally on rev-242) |
+  | **Custom Player Armour** | **STOPPED / EXCLUDED** | — | Owner stopped HD player armour on 2026-12-01 ([quoted words withheld]). Excluded from Raids IV v2. |
 - **Compare variants, not rounds.** A line-up takes seconds: put several versions of your model in one call
   (`variants.md` in author-pack/tools) and keep the best, and use `pairs.py` for an enlarged real | ours |
   difference picture with a score per view. Scores on dark, unlit faces exaggerate: one lightness step there
@@ -239,11 +251,26 @@ the real one at game size. What they found, beyond the brief:
 - `figure.py --zoom 300` gives a figure about 200 pixels tall: use it for the outline. Judge surfaces on
   `pose.py --aim SLOT --zoom 130 --cell 400x400`.
 
-## Ids and what the server decides (from packing into the client, 2026-11-27)
+## Ids and what the server decides (Rust `arena_view.exe` workbench vs TSPS live server)
 
-- New ids: models 62000 and up but under 65536 (a higher model id loads from disk but cannot be fetched from a server);
-  objects 63000 and up; items 60000 and up; NPCs must be UNDER 16384 (few are free: check); sequences 20001 and up.
-  `studies/research-live/pack.py` checks every id free before writing and packs into a private copy of the cache only.
+Keep the two runtimes separate — their ID ranges and limits are different:
+
+### 1. Rust `arena_view.exe` local workbench (private rev-239 cache copies)
+- Models: `62,000..65,535` (rev-239 cache archive 7; higher IDs load from disk only).
+- Objects (`loc`): `63,000+`; Items: `60,000+`; Sequences: `20,001+` (Archive 22 groups `3,100+`, bases `4,000+`).
+- NPCs: **`< 16,384`** is a **Rust workbench limit only** (for stock local cache packing; `builds/research-live/pack.py` and `tools/a22lib.py` check every ID free before writing to a private copy of the cache).
+
+### 2. TSPS live browser server (the owner's real game, rev-242 cache `osrs-242_2026-11-03`)
+Nothing is packed into the stock cache; custom assets ship as overlay JSON + asset files under `server/data/` and are delivered to every player at login (`TSPS-BUDGET.md` sets the final measured ceilings):
+- **Custom model IDs:** **`1,000,000+`** (`Assets.CacheEditor.cjs:26`).
+- **Model transport cap:** raw `.bin <= 1 MiB` AND deflated base64 JSON packet **`<= 65,535` bytes** (`Assets.CacheEditor.cjs:208,218`). Hard author gate: **`<= 60,000` bytes** via `tools/tsps_budget.py`.
+- **Overlay NPC / loc / item IDs:** **`max(50,000, cache_count) .. 65,534`** (`Document.CacheEditor.cjs:91`). Example: the demo NPC is `50100`, not `< 16384`.
+- **Scarce loc ID space:** rev-242 already has `63,320` locs, leaving only **`~2,214` free custom loc IDs** for everything the owner ever adds. Merge baked room geometry into chunks (`<= 40` loc IDs/room, `<= 250`/raid `†`).
+- **Custom sequence & spotanim IDs:** **`50,000..65,534`** (`Assets.CacheEditor.cjs:30-31`).
+- **Animations on TSPS:** Frame animations with own frame maps are supported; **skeletal (Archive 22) custom animations are refused by TSPS today** (`CustomAnimationFiles.cjs:40`) — Raids IV v2 authors A22 rigs and either bakes to TSPS sampled animations (`<= 24,000` verts, `<= 240` frames, lengths sum `<= 400`, `<= 48` chunks) or ships via the upstream skeletal channel PR (see `STANDARD-v2.md` & `TSPS-BUDGET.md`).
+- **Map regions:** replaced at startup via `api.replaceMapRegionData(region, terrain, locs)` (`<= 65,533` bytes/region); collision comes from the same data.
+
+### Shared scene & definition rules
 - A room belongs in the map square, not in server spawns: objects added after the map loads get no ground shading.
 - A weapon's stand, walk, run and attack animations come from the server's item data, not from the item: say in your
   report which sequences your weapon needs. An NPC's attack and death likewise.

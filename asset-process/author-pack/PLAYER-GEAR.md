@@ -1,6 +1,9 @@
+> [!CAUTION]
+> Not for HD work. The HD armour line (Shadowplate v5–v8) was stopped by the owner on 2026-12-01 ([quoted words withheld]). Custom player armour is excluded from Raids IV v2. Do NOT copy `build_shadowplate_v*.py` into `author-pack`. These armour rules (helms and whole sets below) produced Strong only at the November 28 bar (Meridian v5) and are kept strictly as historical record.
+
 # Player gear: fit and definition (measured against the owner's verdicts)
 
-Status 2026-11-27: written from measurements that had to account for every verdict the owner gave on our helms and sets (three rounds of helms rejected; the earlier set preferred as a whole). Its two measured findings (FIT and DEFINITION) are checkable with `{ROOT}/studies/research-fit/fit.py HELM-labelled.bin SLOTSPEC` and `studies/research-fit/definition.py OUTFIT_ENTRY` (run them where they live). NOT yet confirmed by the owner on a new piece. Supersedes `FASHIONSCAPE.md`.
+Status 2026-11-27: written from measurements that had to account for every verdict the owner gave on our helms and sets (three rounds of helms rejected; the earlier set preferred as a whole). Its two measured findings (FIT and DEFINITION) are checkable with `{ROOT}/studies/research-fit/fit.py HELM-labelled.bin SLOTSPEC` and `builds/research-fit/definition.py OUTFIT_ENTRY` (run them where they live). NOT yet confirmed by the owner on a new piece. Supersedes `FASHIONSCAPE.md`.
 
 ---
 
@@ -96,6 +99,9 @@ neck pinch through walk and run (noisy, overlapping); helm to shoulder proportio
 0.38 to 0.40 except the winged one 0.49); overall height and depth ratios; the lowest point behind (all 161 to 165).
 
 ## 2. Rules for a whole set
+
+> [!CAUTION]
+> Not for HD work. The HD armour line (Shadowplate v5–v8) was stopped by the owner on 2026-12-01 ([quoted words withheld]). Custom player armour is excluded from Raids IV v2. Do NOT copy `build_shadowplate_v*.py` into `author-pack`.
 
 `definition.py` prints every number. "Light" means the drawn figure's median grey is 35 or more (ours are 53 to 57).
 

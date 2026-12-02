@@ -821,3 +821,17 @@ Left out of `client/bin`: client examples no staged tool calls (`iface_compose`,
 | the reference archive itself (`jagex-reference-archive-PRIVATE`) | excluded | sheets of real assets; the recipient makes it | |
 | `PR/teacher/project/` PRODUCER, RUNBOOK, HANDOFF, PROFILE, CAPABILITIES, AREAS, PLAN, NPC-PLAN | included, sanitized | the role and register documents the prompts tell agents to read; paths to keys, owner quotes withheld, machine and account details removed | `teacher/project-docs/` |
 | `PR/teacher/project/` STATE, DECISIONS, FOR-FABLE, INTERIM, CUTOVER, PROPOSALS, check-terms | excluded | owner's record (decision texts, current state, proposals) | |
+
+
+## Added in the v2.0 sync (2026-12-01)
+
+| Source | Decision | Rule | In the package |
+|---|---|---|---|
+| `WF/author-pack/` STANDARD-v2, TSPS-BUDGET, BRIEF-hd-boss, BRIEF-a22-animation, BRIEF-hd-weapon, BRIEF-hd-room | included, sanitized | the v2.0 standard and briefs; machine paths replaced by placeholders, the owner's quoted words withheld | `author-pack/` |
+| `WF/author-pack/` RULES, PLAYER-GEAR, BRIEF-original-armour, BRIEF-armour-rebuild, BRIEF-player-helm | updated, sanitized | v2.0 face budgets and the two id spaces (workbench and TSPS) in RULES; the armour briefs now carry the not-for-HD caution. Lines already in the package keep their wording | `author-pack/` |
+| `WF/tools/` a22lib.py, stretchcheck.py, motiondelta.py, tsps_budget.py | included | shared v2.0 tools; machine paths replaced by `asset_paths` placeholders (`<OSRS_CACHE_239>`, `<ROOT>/studies/...`, `CLIENT_BIN`) | `tools/` |
+| `WF/builds/research-hd-wearables/hd_craft.py` | included | the Blender helper library the HD weapon brief names; no paths in it | `tools/hd_craft.py` |
+| `WF/builds/custom-osrs-pack` output: custom-osrs-pack.zip (v3), manifest.json, pack_into_cache.py, _rs2cache.py, README | included | our own authored cache entries only: 0 stock ids and 0 files byte-identical to stock, checked against a stock revision-239 cache; one zip, not loose files | `portable-cache/` |
+| `WF/builds/custom-osrs-pack` export_pack.py, modules.py, verify_pack.py, stock hash indexes, the unified test cache, verify-board.png | excluded | they read the builds and a stock cache by machine path; the hash indexes, test cache and board are derived from the game cache | |
+| `WF/builds/raid-senntisten-v2/` build folders, reports, renders, captures, `motiondelta-calibration/` | excluded | work in progress not yet graded by the owner; renders and calibration measured from game data. The packed results are in `portable-cache/` (module 06) | |
+| the TSPS installer `install_senntisten.mjs` and the pilot folders | excluded | outside any repository; it writes private art into a server checkout | |

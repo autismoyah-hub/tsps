@@ -185,3 +185,58 @@ See [METHODS-BLENDER-AND-2D-TO-3D.md](METHODS-BLENDER-AND-2D-TO-3D.md) for the c
   - Always judge at **true native high-res classic-client camera zoom (`365–600 px`) + unscaled `1×` gameplay** with lossless `VP8L` WebP animation (`bad20ms = 0`); never nearest-neighbor upscale `1×` crops.
   - Keep `cleancheck`, `splotch`, `sliver`, `walkdeathcheck`, and `inscene_compare` strictly as **technical hygiene guards** — empirical Q1 forensics showed `cleancheck` (`ρ = +0.11`), `splotch` (`ρ = -0.11`), and `sliver` (`ρ = +0.16`) do **not** predict owner art quality.
   - Use `studies/research-q1-jagex-quality-judge/jagex_crispness.py` strictly as a **cap-only paint disqualifier** (`offhue_share <= 0.056`, `speckle_share <= 0.025`, `PAINT_DEFICIT <= 1.5`), and gate every candidate visually in a **fresh zero-context blind session** against Real Jagex + owner-calibrated tier anchors before staging an owner sitting.
+
+## 10. Method Standard v2.0 (2026-12-01): two Teachers, TSPS first
+
+The full text is `author-pack/STANDARD-v2.md`; the measured limits are `author-pack/TSPS-BUDGET.md`. This section is the map.
+
+**What changed.** The target is the TSPS browser client, not the Rust workbench: an asset is budgeted for what TSPS will
+accept and send, and is proven in the TSPS client before a sitting. Two Teachers review every asset independently.
+Custom player armour is stopped and its briefs are marked not for HD work.
+
+**Two-Teacher gate protocol** (six stops, in order, `STANDARD-v2.md` section 2.6):
+
+1. Brief check by the Companion Teacher: reference attached, budget table present, departures from the method named.
+2. A look at clay and first paint by the Companion Teacher. One round of notes; a repeat failure goes to both Teachers.
+3. The author's automated gates (below). Any red stops the asset.
+4. A fresh blind reviewer beside real assets. Reported as `gate X/4.0`, never as a grade.
+5. Both Teachers review separately. If either would not show it, it is not shown. No averaging.
+6. The owner's sitting. Both Teachers write their predictions first. Only the owner's recorded verdict is acceptance.
+
+**Budgets that are hard gates** (`tools/tsps_budget.py`, exact packet bytes as TSPS computes them):
+
+| Class | Limit | Brief |
+|---|---|---|
+| Boss | exactly 1 model part if animated; packet 60,000 bytes or less (TSPS refuses above 65,535); about 10,100 triangles | `BRIEF-hd-boss.md` |
+| Weapon | 3,200 triangles or fewer (a ceiling, not a target); packet 60,000 bytes or less | `BRIEF-hd-weapon.md` |
+| Room | baked geometry merged into tile-aligned chunks of at most 8 by 8 tiles; 40 models and 40 loc ids per room or fewer; 60,000 bytes per chunk | `BRIEF-hd-room.md` |
+
+**Archive 22 skeletal animation, Route 2.** Bosses are rigged on archive-22 (Maya-weighted) skeletons with
+`tools/a22lib.py` (codec, exact rotation order, curve encoder, private-cache packer). TSPS now takes these as skeletal
+animations (Route 2) on the content branch, where five sequences measured 319 KB on the wire against 3.26 MB as sampled
+frames: 10.2 times smaller. The sampled route (Route 1) remains as the fallback. See `BRIEF-a22-animation.md`.
+
+**Animation gates.** Both must pass; the first alone has passed animations the owner then marked down.
+
+- `tools/stretchcheck.py`: mesh integrity. Rigid edges keep their length, soft edges stay under 1.20 times, no inverted
+  faces, no foot slip, no weapon through the body outside the grip.
+- `tools/motiondelta.py`: motion readability, calibrated on 2026-12-01 against real attacks of three real bosses and
+  against our own earlier animations that were marked down. It measures how far the silhouette at wind-up and apex departs
+  from idle, how different two attacks are from each other, weapon-tip travel, whole-body commitment, anticipation,
+  hit-stop and the death sprawl. Thresholds are in `STANDARD-v2.md` section 2.2. The calibration record is measured from
+  game data and is not in this package.
+
+**Pilot rules** (from the Step 1 pilot in the live TSPS client; they are in every room and animation brief):
+
+1. Build a room on the raid plan's own world tiles and terrain height and ship manifest 2.1, so the installer needs no
+   shift and no hand-copied tile.
+2. No roof, no overhead beam, and no wall taller than a player's shoulder on the south side of walkable floor. Prove
+   players can be seen top-down and at camera pitch 130 and 220 in the client.
+3. Prove every animation against idle in the real client (start the screencast, then send the command). Frame-to-frame
+   change alone is fooled by a busy idle.
+4. Keep thin dark crack lines off flat floor slabs unless they survive a close camera; they read as mesh faults.
+
+**Portable pack.** `portable-cache/` holds Custom OSRS Cache Asset Pack v3: every packable asset so far as raw
+revision-239 cache payloads in six modules, with globally collision-free ids, no stock Jagex entries, and a standalone
+packer that reads every added file back byte for byte. Its README states, per module, what the owner graded and what the
+owner has not yet seen or graded (modules 04, 05 and 06). Being in the pack is not acceptance.

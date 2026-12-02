@@ -1,3 +1,6 @@
+> [!CAUTION]
+> Not for HD work. The HD armour line (Shadowplate v5–v8) was stopped by the owner on 2026-12-01 ([quoted words withheld]). Custom player armour is excluded from Raids IV v2. Do NOT copy `build_shadowplate_v*.py` into `author-pack`. These briefs produced Strong only at the November 28 bar (Meridian v5) and are kept strictly as historical record.
+
 # Brief: an original piece of armour for the Meridian warden's set
 
 You are an authoring agent in a project that makes 3D assets for an Old School RuneScape private server. The owner's
