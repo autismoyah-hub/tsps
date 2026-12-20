@@ -764,6 +764,18 @@ test('wikiTitleFromUrl and batchQueryWikiRevisions handle fragments, malformed e
   assert.deepEqual(res.get('Bad<title'), { resolvedTitle: null, revid: null, pageTimestamp: null });
 });
 
+test('builds rsprox.com quest keys, using a prefix key for names containing "&"', async () => {
+  const { buildRsproxComSearchParams } = await import(refreshUrl);
+  const plain = buildRsproxComSearchParams("Quests/Cook's Assistant", "Cook's Assistant");
+  assert.equal(plain.params.get('key'), "quest:Cook's Assistant");
+  const amp = buildRsproxComSearchParams('Quests/Romeo & Juliet', 'Romeo & Juliet');
+  assert.equal(amp.params.get('key'), 'quest:Romeo*');
+  assert.equal(amp.label, 'key=quest:Romeo*');
+  assert.ok(!amp.params.toString().includes('%26'));
+  const other = buildRsproxComSearchParams('Minigames/Fishing Trawler', 'Fishing Trawler');
+  assert.equal(other.params.get('q'), '"Fishing Trawler"');
+});
+
 test('supports rsprox.com UUID recording IDs and dual-archive rsproxCom generated-index summaries', async () => {
   const { validateLedger, formatReport } = await import(checkerUrl);
   const { queryRsproxCom } = await import(refreshUrl);

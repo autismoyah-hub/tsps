@@ -572,13 +572,22 @@
         "latestChangeDate": "2026-11-03"
       },
       "publicArchive": {
-        "query": "text:Below Ice Mountain",
-        "totalHits": 2,
-        "qualifyingHits": 2,
-        "newestQualifyingId": "3131",
-        "newestQualifyingDate": "2025-08-13",
-        "newestQualifyingRevision": 232,
+        "query": "varp:2951 OR varbit:12063",
+        "totalHits": 3,
+        "qualifyingHits": 1,
+        "newestQualifyingId": "1636",
+        "newestQualifyingDate": "2024-10-20",
+        "newestQualifyingRevision": 226,
         "newestQualifyingWorldActivity": "-"
+      },
+      "rsproxCom": {
+        "query": "key=quest:Below Ice Mountain",
+        "eventHits": 6,
+        "qualifyingRecordings": 4,
+        "newestQualifyingId": "rsprox.com:7436beb43eac4572ba633914a57af7e0",
+        "newestQualifyingDate": "2026-12-17",
+        "newestQualifyingRevision": 243,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Biohazard": {
@@ -662,13 +671,22 @@
         "latestChangeDate": "2026-01-14"
       },
       "publicArchive": {
-        "query": "text:Cook's Assistant",
-        "totalHits": 5,
-        "qualifyingHits": 3,
-        "newestQualifyingId": "2979",
-        "newestQualifyingDate": "2025-06-11",
-        "newestQualifyingRevision": 231,
-        "newestQualifyingWorldActivity": "-"
+        "query": "varp:29",
+        "totalHits": 3,
+        "qualifyingHits": 0,
+        "newestQualifyingId": null,
+        "newestQualifyingDate": null,
+        "newestQualifyingRevision": null,
+        "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:Cook's Assistant",
+        "eventHits": 2,
+        "qualifyingRecordings": 1,
+        "newestQualifyingId": "rsprox.com:c221acf6f68b47eb96e6a98193df3e39",
+        "newestQualifyingDate": "2026-10-12",
+        "newestQualifyingRevision": 241,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Current Affairs": {
@@ -716,13 +734,22 @@
         "latestChangeDate": "2026-11-03"
       },
       "publicArchive": {
-        "query": "text:Demon Slayer",
-        "totalHits": 5,
-        "qualifyingHits": 2,
-        "newestQualifyingId": "3219",
-        "newestQualifyingDate": "2025-08-31",
-        "newestQualifyingRevision": 232,
-        "newestQualifyingWorldActivity": "-"
+        "query": "varp:222 OR varbit:2561",
+        "totalHits": 4,
+        "qualifyingHits": 0,
+        "newestQualifyingId": null,
+        "newestQualifyingDate": null,
+        "newestQualifyingRevision": null,
+        "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:Demon Slayer",
+        "eventHits": 16,
+        "qualifyingRecordings": 5,
+        "newestQualifyingId": "rsprox.com:2dda4cb9306f4dcba13f54b6a1400ae7",
+        "newestQualifyingDate": "2026-11-15",
+        "newestQualifyingRevision": 242,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Doric's Quest": {
@@ -734,13 +761,22 @@
         "latestChangeDate": "2020-05-14"
       },
       "publicArchive": {
-        "query": "text:Doric's Quest",
-        "totalHits": 0,
+        "query": "varp:31",
+        "totalHits": 2,
         "qualifyingHits": 0,
         "newestQualifyingId": null,
         "newestQualifyingDate": null,
         "newestQualifyingRevision": null,
         "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:Doric's Quest",
+        "eventHits": 6,
+        "qualifyingRecordings": 2,
+        "newestQualifyingId": "rsprox.com:379eaee5872d459a8e5ddf70bf32336e",
+        "newestQualifyingDate": "2026-12-03",
+        "newestQualifyingRevision": 243,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Druidic Ritual": {
@@ -824,13 +860,22 @@
         "latestChangeDate": "2026-11-03"
       },
       "publicArchive": {
-        "query": "text:Ernest the Chicken",
-        "totalHits": 0,
+        "query": "varp:32",
+        "totalHits": 3,
         "qualifyingHits": 0,
         "newestQualifyingId": null,
         "newestQualifyingDate": null,
         "newestQualifyingRevision": null,
         "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:Ernest the Chicken",
+        "eventHits": 12,
+        "qualifyingRecordings": 5,
+        "newestQualifyingId": "rsprox.com:c6cf251c9fa64c5181db7ffb1577348e",
+        "newestQualifyingDate": "2026-12-02",
+        "newestQualifyingRevision": 243,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Ethically Acquired Antiquities": {
@@ -896,13 +941,22 @@
         "latestChangeDate": "2020-05-14"
       },
       "publicArchive": {
-        "query": "text:Goblin Diplomacy",
-        "totalHits": 0,
+        "query": "varbit:2378",
+        "totalHits": 1,
         "qualifyingHits": 0,
         "newestQualifyingId": null,
         "newestQualifyingDate": null,
         "newestQualifyingRevision": null,
         "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:Goblin Diplomacy",
+        "eventHits": 4,
+        "qualifyingRecordings": 2,
+        "newestQualifyingId": "rsprox.com:d6cfc3ea671d48f8b9c212de8c00dd2c",
+        "newestQualifyingDate": "2026-10-25",
+        "newestQualifyingRevision": 241,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Hazeel Cult": {
@@ -932,13 +986,22 @@
         "latestChangeDate": "2026-03-04"
       },
       "publicArchive": {
-        "query": "text:The Ides of Milk",
+        "query": "varp:5412 OR varbit:20106",
         "totalHits": 1,
         "qualifyingHits": 1,
         "newestQualifyingId": "4153",
         "newestQualifyingDate": "2026-05-21",
         "newestQualifyingRevision": 238,
         "newestQualifyingWorldActivity": "-"
+      },
+      "rsproxCom": {
+        "query": "key=quest:The Ides of Milk",
+        "eventHits": 2,
+        "qualifyingRecordings": 1,
+        "newestQualifyingId": "rsprox.com:1d928f8fcd02478bb3efd7a8b37f3b51",
+        "newestQualifyingDate": "2026-10-12",
+        "newestQualifyingRevision": 241,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Imp Catcher": {
@@ -950,13 +1013,22 @@
         "latestChangeDate": "2020-05-14"
       },
       "publicArchive": {
-        "query": "text:Imp Catcher",
+        "query": "varp:160",
         "totalHits": 0,
         "qualifyingHits": 0,
         "newestQualifyingId": null,
         "newestQualifyingDate": null,
         "newestQualifyingRevision": null,
         "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:Imp Catcher",
+        "eventHits": 2,
+        "qualifyingRecordings": 1,
+        "newestQualifyingId": "rsprox.com:f2d78b6760e1404bb83717557c94b738",
+        "newestQualifyingDate": "2026-12-17",
+        "newestQualifyingRevision": 243,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Jungle Potion": {
@@ -986,13 +1058,22 @@
         "latestChangeDate": "2026-11-25"
       },
       "publicArchive": {
-        "query": "text:Learning the Ropes",
-        "totalHits": 0,
+        "query": "varp:281",
+        "totalHits": 8,
         "qualifyingHits": 0,
         "newestQualifyingId": null,
         "newestQualifyingDate": null,
         "newestQualifyingRevision": null,
         "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:Learning the Ropes",
+        "eventHits": 1,
+        "qualifyingRecordings": 1,
+        "newestQualifyingId": "rsprox.com:f31903ebe79747f59829d457af41bf24",
+        "newestQualifyingDate": "2026-10-13",
+        "newestQualifyingRevision": 241,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Misthalin Mystery": {
@@ -1004,13 +1085,22 @@
         "latestChangeDate": "2026-01-14"
       },
       "publicArchive": {
-        "query": "text:Misthalin Mystery",
+        "query": "varp:1535 OR varbit:3468",
         "totalHits": 0,
         "qualifyingHits": 0,
         "newestQualifyingId": null,
         "newestQualifyingDate": null,
         "newestQualifyingRevision": null,
         "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:Misthalin Mystery",
+        "eventHits": 9,
+        "qualifyingRecordings": 5,
+        "newestQualifyingId": "rsprox.com:261a1be25fb0464fa59b6c11f64d3949",
+        "newestQualifyingDate": "2026-12-12",
+        "newestQualifyingRevision": 243,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Monk's Friend": {
@@ -1076,13 +1166,22 @@
         "latestChangeDate": "2026-11-03"
       },
       "publicArchive": {
-        "query": "text:Pirate's Treasure",
-        "totalHits": 0,
+        "query": "varp:71",
+        "totalHits": 2,
         "qualifyingHits": 0,
         "newestQualifyingId": null,
         "newestQualifyingDate": null,
         "newestQualifyingRevision": null,
         "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:Pirate's Treasure",
+        "eventHits": 12,
+        "qualifyingRecordings": 5,
+        "newestQualifyingId": "rsprox.com:1bf7a1b86e094f7d96379abca7b8dc91",
+        "newestQualifyingDate": "2026-12-13",
+        "newestQualifyingRevision": 243,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Plague City": {
@@ -1148,13 +1247,22 @@
         "latestChangeDate": "2026-11-03"
       },
       "publicArchive": {
-        "query": "text:Prince Ali Rescue",
-        "totalHits": 0,
+        "query": "varp:273",
+        "totalHits": 1,
         "qualifyingHits": 0,
         "newestQualifyingId": null,
         "newestQualifyingDate": null,
         "newestQualifyingRevision": null,
         "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:Prince Ali Rescue",
+        "eventHits": 10,
+        "qualifyingRecordings": 5,
+        "newestQualifyingId": "rsprox.com:02f343d46534479c9c5e0da30d1b49c3",
+        "newestQualifyingDate": "2026-12-12",
+        "newestQualifyingRevision": 243,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Rag and Bone Man I": {
@@ -1202,13 +1310,22 @@
         "latestChangeDate": "2026-01-14"
       },
       "publicArchive": {
-        "query": "text:The Restless Ghost",
+        "query": "varp:107",
         "totalHits": 0,
         "qualifyingHits": 0,
         "newestQualifyingId": null,
         "newestQualifyingDate": null,
         "newestQualifyingRevision": null,
         "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:The Restless Ghost",
+        "eventHits": 2,
+        "qualifyingRecordings": 1,
+        "newestQualifyingId": "rsprox.com:b63de824bdba4e69aa92d65753388aa8",
+        "newestQualifyingDate": "2026-10-16",
+        "newestQualifyingRevision": 241,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/The Ribbiting Tale of a Lily Pad Labour Dispute": {
@@ -1238,13 +1355,22 @@
         "latestChangeDate": "2026-11-03"
       },
       "publicArchive": {
-        "query": "text:Romeo & Juliet",
-        "totalHits": 0,
+        "query": "varp:144",
+        "totalHits": 1,
         "qualifyingHits": 0,
         "newestQualifyingId": null,
         "newestQualifyingDate": null,
         "newestQualifyingRevision": null,
         "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:Romeo*",
+        "eventHits": 2,
+        "qualifyingRecordings": 1,
+        "newestQualifyingId": "rsprox.com:428dcf6b287543c3b26398200d78ac47",
+        "newestQualifyingDate": "2026-10-24",
+        "newestQualifyingRevision": 241,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Rune Mysteries": {
@@ -1256,13 +1382,22 @@
         "latestChangeDate": "2026-11-03"
       },
       "publicArchive": {
-        "query": "text:Rune Mysteries",
+        "query": "varp:63",
         "totalHits": 0,
         "qualifyingHits": 0,
         "newestQualifyingId": null,
         "newestQualifyingDate": null,
         "newestQualifyingRevision": null,
         "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:Rune Mysteries",
+        "eventHits": 4,
+        "qualifyingRecordings": 2,
+        "newestQualifyingId": "rsprox.com:0a32e0279abe4a0b9a8a83ee9da34814",
+        "newestQualifyingDate": "2026-10-27",
+        "newestQualifyingRevision": 241,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Sheep Herder": {
@@ -1292,13 +1427,22 @@
         "latestChangeDate": "2026-01-14"
       },
       "publicArchive": {
-        "query": "text:Sheep Shearer",
-        "totalHits": 2,
-        "qualifyingHits": 1,
-        "newestQualifyingId": "3220",
-        "newestQualifyingDate": "2025-09-01",
-        "newestQualifyingRevision": 232,
-        "newestQualifyingWorldActivity": "-"
+        "query": "varp:179",
+        "totalHits": 1,
+        "qualifyingHits": 0,
+        "newestQualifyingId": null,
+        "newestQualifyingDate": null,
+        "newestQualifyingRevision": null,
+        "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:Sheep Shearer",
+        "eventHits": 0,
+        "qualifyingRecordings": 0,
+        "newestQualifyingId": null,
+        "newestQualifyingDate": null,
+        "newestQualifyingRevision": null,
+        "newestQualifyingWorldType": null
       }
     },
     "Quests/Shield of Arrav": {
@@ -1310,13 +1454,22 @@
         "latestChangeDate": "2026-11-03"
       },
       "publicArchive": {
-        "query": "text:Shield of Arrav",
-        "totalHits": 8,
-        "qualifyingHits": 5,
-        "newestQualifyingId": "3222",
-        "newestQualifyingDate": "2025-09-02",
-        "newestQualifyingRevision": 232,
-        "newestQualifyingWorldActivity": "-"
+        "query": "varp:145 OR varbit:13716",
+        "totalHits": 4,
+        "qualifyingHits": 0,
+        "newestQualifyingId": null,
+        "newestQualifyingDate": null,
+        "newestQualifyingRevision": null,
+        "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:Shield of Arrav",
+        "eventHits": 4,
+        "qualifyingRecordings": 4,
+        "newestQualifyingId": "rsprox.com:67f72b3fb65e4f019cc50f34879c05be",
+        "newestQualifyingDate": "2026-12-07",
+        "newestQualifyingRevision": 243,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Tower of Life": {
@@ -1346,13 +1499,22 @@
         "latestChangeDate": "2020-05-14"
       },
       "publicArchive": {
-        "query": "text:Witch's Potion",
+        "query": "varp:67",
         "totalHits": 0,
         "qualifyingHits": 0,
         "newestQualifyingId": null,
         "newestQualifyingDate": null,
         "newestQualifyingRevision": null,
         "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:Witch's Potion",
+        "eventHits": 2,
+        "qualifyingRecordings": 1,
+        "newestQualifyingId": "rsprox.com:d0d49b036f294dd896da637d77e4861c",
+        "newestQualifyingDate": "2026-10-13",
+        "newestQualifyingRevision": 241,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/X Marks the Spot": {
@@ -1364,13 +1526,22 @@
         "latestChangeDate": "2025-07-09"
       },
       "publicArchive": {
-        "query": "text:X Marks the Spot",
-        "totalHits": 0,
+        "query": "varp:2111 OR varbit:8063",
+        "totalHits": 2,
         "qualifyingHits": 0,
         "newestQualifyingId": null,
         "newestQualifyingDate": null,
         "newestQualifyingRevision": null,
         "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:X Marks the Spot",
+        "eventHits": 4,
+        "qualifyingRecordings": 2,
+        "newestQualifyingId": "rsprox.com:ed5bd154f7564d5cb0c225e6ef53e9d5",
+        "newestQualifyingDate": "2026-10-23",
+        "newestQualifyingRevision": 241,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Animal Magnetism": {
@@ -1472,13 +1643,22 @@
         "latestChangeDate": "2026-11-03"
       },
       "publicArchive": {
-        "query": "text:Black Knights' Fortress",
+        "query": "varp:130",
         "totalHits": 3,
-        "qualifyingHits": 3,
-        "newestQualifyingId": "2977",
-        "newestQualifyingDate": "2025-06-10",
-        "newestQualifyingRevision": 231,
-        "newestQualifyingWorldActivity": "-"
+        "qualifyingHits": 0,
+        "newestQualifyingId": null,
+        "newestQualifyingDate": null,
+        "newestQualifyingRevision": null,
+        "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:Black Knights' Fortress",
+        "eventHits": 10,
+        "qualifyingRecordings": 5,
+        "newestQualifyingId": "rsprox.com:aa99eee853ca48e28b0a143a3b844783",
+        "newestQualifyingDate": "2026-12-08",
+        "newestQualifyingRevision": 243,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Bone Voyage": {
@@ -1526,13 +1706,22 @@
         "latestChangeDate": "2026-11-03"
       },
       "publicArchive": {
-        "query": "text:The Corsair Curse",
+        "query": "varp:1677 OR varbit:6071",
         "totalHits": 2,
-        "qualifyingHits": 2,
-        "newestQualifyingId": "1581",
-        "newestQualifyingDate": "2024-09-30",
-        "newestQualifyingRevision": 225,
+        "qualifyingHits": 1,
+        "newestQualifyingId": "350",
+        "newestQualifyingDate": "2025-05-18",
+        "newestQualifyingRevision": 230,
         "newestQualifyingWorldActivity": "-"
+      },
+      "rsproxCom": {
+        "query": "key=quest:The Corsair Curse",
+        "eventHits": 6,
+        "qualifyingRecordings": 5,
+        "newestQualifyingId": "rsprox.com:ce4595f312fe4428ad750f582d2e728c",
+        "newestQualifyingDate": "2026-12-18",
+        "newestQualifyingRevision": 243,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Creature of Fenkenstrain": {
@@ -2048,13 +2237,22 @@
         "latestChangeDate": "2020-05-14"
       },
       "publicArchive": {
-        "query": "text:The Knight's Sword",
-        "totalHits": 0,
+        "query": "varp:122",
+        "totalHits": 3,
         "qualifyingHits": 0,
         "newestQualifyingId": null,
         "newestQualifyingDate": null,
         "newestQualifyingRevision": null,
         "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:The Knight's Sword",
+        "eventHits": 7,
+        "qualifyingRecordings": 3,
+        "newestQualifyingId": "rsprox.com:dfc94ffa405245d99ed33c1057fb3c4b",
+        "newestQualifyingDate": "2026-12-13",
+        "newestQualifyingRevision": 243,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Lost City": {
@@ -2660,13 +2858,22 @@
         "latestChangeDate": "2026-06-30"
       },
       "publicArchive": {
-        "query": "text:Vampyre Slayer",
-        "totalHits": 8,
-        "qualifyingHits": 2,
-        "newestQualifyingId": "1637",
-        "newestQualifyingDate": "2024-10-20",
-        "newestQualifyingRevision": 226,
-        "newestQualifyingWorldActivity": "-"
+        "query": "varp:178",
+        "totalHits": 5,
+        "qualifyingHits": 0,
+        "newestQualifyingId": null,
+        "newestQualifyingDate": null,
+        "newestQualifyingRevision": null,
+        "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:Vampyre Slayer",
+        "eventHits": 3,
+        "qualifyingRecordings": 2,
+        "newestQualifyingId": "rsprox.com:2f3fc822b4a345fd88cc7589a334cd2e",
+        "newestQualifyingDate": "2026-10-27",
+        "newestQualifyingRevision": 241,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Wanted!": {
@@ -2894,13 +3101,22 @@
         "latestChangeDate": "2026-01-14"
       },
       "publicArchive": {
-        "query": "text:Dragon Slayer I",
-        "totalHits": 4,
-        "qualifyingHits": 3,
-        "newestQualifyingId": "908",
-        "newestQualifyingDate": "2025-11-27",
-        "newestQualifyingRevision": 235,
-        "newestQualifyingWorldActivity": "-"
+        "query": "varp:176",
+        "totalHits": 1,
+        "qualifyingHits": 0,
+        "newestQualifyingId": null,
+        "newestQualifyingDate": null,
+        "newestQualifyingRevision": null,
+        "newestQualifyingWorldActivity": null
+      },
+      "rsproxCom": {
+        "query": "key=quest:Dragon Slayer I",
+        "eventHits": 9,
+        "qualifyingRecordings": 5,
+        "newestQualifyingId": "rsprox.com:31ae2e183e8f41c5b7bbb6367b949c67",
+        "newestQualifyingDate": "2026-12-12",
+        "newestQualifyingRevision": 243,
+        "newestQualifyingWorldType": "normal"
       }
     },
     "Quests/Enakhra's Lament": {
