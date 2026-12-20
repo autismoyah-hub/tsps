@@ -5720,7 +5720,7 @@
                     "covered": [
                       "Flex unlock mesbox (903), Flex prompts (949, 970), \"You combine the cooked meat and bread to make a Steak sandwich!\" (1290), sandwich and drink hand-ins (1337, 1516), RPS boxes (1593-1649), rubble (1950), bag and coins (2255, 2261) match TSPS/transcript text"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/47c392abf2b04b3282b51bbc63abc81e/?from=903#t903"
+                    "excerptRef": "https://rsprox.com/recordings/47c392abf2b04b3282b51bbc63abc81e/?from=903&to=1102#t903"
                   }
                 ],
                 "uncovered": [
@@ -6547,7 +6547,7 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Talk to the Cook carrying a bottomless milk bucket (regular milk), an egg and a pot of flour, accept the quest and play the conversation through; record every chat box and item box (settles rsprox.com c221acf6 ticks 1488-1512).",
+                "Talk to the Cook carrying a bottomless milk bucket (regular milk), an egg and a pot of flour, accept the quest and play the carried-all hand-in through without opening other interfaces; record every chat box and item box.",
                 "Repeat the start carrying a normal bucket of milk, egg and pot of flour, to compare the item box \"You hand the cook all of the ingredients.\" path on rev 243.",
                 "Start empty-handed, ask each \"Where do I find...\" option (with and without an empty pot and bucket), then return with one ingredient, then with the rest.",
                 "Open the quest journal at not started, started with nothing, with one ingredient carried, after a partial hand-in, and completed (journal changed 14 January 2026).",
@@ -6608,7 +6608,7 @@
                       "Timeline 1353-1386: \"What am I to do?\", the \"You don't look very happy.\" branch, \"What's wrong?\" and the start lines match the transcript TSPS plays",
                       "Timeline 1512-1522: \"You've brought me everything I need!...\" through \"Maybe, but I won't be holding my breath.\" match the transcript"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/c221acf6f68b47eb96e6a98193df3e39/?from=1380&to=1396#t1380"
+                    "excerptRef": "https://rsprox.com/recordings/c221acf6f68b47eb96e6a98193df3e39/?from=1353&to=1522#t1353"
                   }
                 ],
                 "uncovered": [
@@ -6629,7 +6629,6 @@
                 "rsprox": [],
                 "uncovered": [
                   "No examined rsprox.com window covers gathering; docs/quests/cooks-assistant/README.md keeps wheat, hopper, controls, flour bin and dairy cow timing differences open",
-                  "Hand-in with a bottomless milk bucket at the start is a candidate mismatch (dialogue aspect)",
                   "Item removal on each \"Here's a ...\" line rests on local captures cited in the doc, not on a rsprox.com window"
                 ],
                 "notes": "Wiki items (egg, bucket of milk incl. one use of a bottomless bucket, pot of flour) match REQUIRED_ITEMS/carries(); the Cook-o-matic range is gated on completion in Cookers.Cooking.js."
@@ -6659,7 +6658,7 @@
                       "Cooking level-up message only after the scroll closes (1529/1530), as QuestRuntime holds level-ups behind the scroll",
                       "Completion t1524: quest scroll model 153:5 = obj 1891 (cake), matching scrollItemId CAKE"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/c221acf6f68b47eb96e6a98193df3e39/?from=1486#t1486"
+                    "excerptRef": "https://rsprox.com/recordings/c221acf6f68b47eb96e6a98193df3e39/?from=1492&to=1534#t1492"
                   }
                 ],
                 "uncovered": [
@@ -7170,7 +7169,7 @@
                       "Timeline 479-524: summoning lines (Denath, \"Arise, Delrith!\", \"Who's that?\") and \"Now what was that incantation again?\" match",
                       "Timeline 608-615: Aris \"I have a little something here for you, young one...\" and the reply match the Aris lamp-claim variant TSPS selects"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/6b362d4666b3425d8978126d75a5a5d9/?from=237#t237"
+                    "excerptRef": "https://rsprox.com/recordings/6b362d4666b3425d8978126d75a5a5d9/?from=237&to=436#t237"
                   },
                   {
                     "id": "rsprox.com:885e3d5b022c47b7b33b0f2f78374532",
@@ -7182,7 +7181,7 @@
                     "covered": [
                       "Timeline 288-348 summoning and incantation lines and 428-434 Aris lamp-gift lines match the transcript"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/885e3d5b022c47b7b33b0f2f78374532/?from=288#t288"
+                    "excerptRef": "https://rsprox.com/recordings/885e3d5b022c47b7b33b0f2f78374532/?from=288&to=487#t288"
                   },
                   {
                     "id": "3219",
@@ -7224,7 +7223,7 @@
                       "\"Delrith is sucked into the vortex...\" (550) then \"...back into the dark dimension from which he came.\" (566)",
                       "Banishment: varp 222 +1 at 570, \"You scurry away from the enraged dark wizards having defeated the demon.\" at 572 (+2), completion at 573 (+3), as finishBanishment schedules"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/6b362d4666b3425d8978126d75a5a5d9/?from=567&to=583#t567"
+                    "excerptRef": "https://rsprox.com/recordings/6b362d4666b3425d8978126d75a5a5d9/?from=550&to=583#t550"
                   },
                   {
                     "id": "rsprox.com:885e3d5b022c47b7b33b0f2f78374532",
@@ -7479,7 +7478,7 @@
                       "Ticks 5333-5346: \"I wanted to use your anvils.\" branch and the exact-amounts coincidence lines (\"In fact, in the exact quantities too!\") match the transcript",
                       "Ticks 5353-5356: post-quest \"Hello traveller, how is your metalworking coming along?\" / \"Not too bad, Doric.\" matches page Doric after-doric-s-quest"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/ae760e452d4f4940a5348afec5525323/?from=5341&to=5357#t5341"
+                    "excerptRef": "https://rsprox.com/recordings/ae760e452d4f4940a5348afec5525323/?from=5333&to=5357#t5333"
                   },
                   {
                     "id": "rsprox.com:379eaee5872d459a8e5ddf70bf32336e",
@@ -7491,7 +7490,7 @@
                     "covered": [
                       "Timeline 2170-2241: greeting, anvils branch, start line, coincidence lines and \"You hand the clay, copper, and iron to Doric.\" match the transcript"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/379eaee5872d459a8e5ddf70bf32336e/?from=2186&to=2202#t2186"
+                    "excerptRef": "https://rsprox.com/recordings/379eaee5872d459a8e5ddf70bf32336e/?from=2170&to=2241#t2170"
                   }
                 ],
                 "uncovered": [
@@ -8423,7 +8422,7 @@
                       "Veronica start lines t261-286 and Ernest 'Thank you, sir. It was dreadfully irritating...' t1022 (handleLine replacement) match",
                       "35 other captured lines and messages found verbatim on the TSPS dialogue pages"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/2576473a863e4e7bbdff61089e510c96/?from=261#t261"
+                    "excerptRef": "https://rsprox.com/recordings/2576473a863e4e7bbdff61089e510c96/?from=261&to=460#t261"
                   }
                 ],
                 "uncovered": [
@@ -8454,7 +8453,7 @@
                       "Timeline: door slam t331, 'You poison the fish food.' t411, compost key t473-476, fountain/piranha t498-503, gauge t521, lever messages t645-819, secret door t624/t884 match ErnestTheChicken.Quest.js messages",
                       "Machine t1015-1022: 'Oddenstein starts up the machine.', +2 'The machine hums and shakes.' + sound 1790, +3 sound 187 loops 2, +5 varp 32 2->3 + sound 1564 - matches transformErnest later(2/4/7/9)"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/2576473a863e4e7bbdff61089e510c96/?from=331#t331"
+                    "excerptRef": "https://rsprox.com/recordings/2576473a863e4e7bbdff61089e510c96/?from=331&to=530#t331"
                   },
                   {
                     "id": "rsprox.com:32eebc31476a422eb7e0fab03a68da49",
@@ -9166,13 +9165,14 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "t565 start message on 'Yep, bring us orange armour.'; with orange mail carried 'I have some orange armour here.' follows at t569",
-                      "Start t565: varp 62 0->3, matching TSPS varbitValue 3 for STAGE_STARTED"
+                      "Start t565: varp 62 0->3, matching TSPS varbitValue 3 for STAGE_STARTED",
+                      "Mail fittings: varbit 2378 3->4 at t608 (orange refused) and 4->5 at t665 (blue refused) in the low bits of varp 62, then 5->6 at t745 on the brown acceptance, 3 ticks before completion (t748); matches TSPS varbitValue 4/5/6 for STAGE_ORANGE_REJECTED/STAGE_BLUE_REJECTED/STAGE_BROWN_ACCEPTED (GoblinDiplomacy.Quest.js:517, 634)"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/d6cfc3ea671d48f8b9c212de8c00dd2c/?from=559&to=575#t559"
+                    "excerptRef": "https://rsprox.com/recordings/d6cfc3ea671d48f8b9c212de8c00dd2c/?from=559&to=748#t559"
                   }
                 ],
                 "uncovered": [
-                  "Intermediate varbit 2378 values 4/5 at each mail fitting are not captured; live writes 5->6 on the completion tick (d197c6b7 t1796, d6cfc3ea t745) while TSPS maps STAGE_BROWN_ACCEPTED to 6 before completion; the order of those writes is not compared.",
+                  "Varbit 2378 for a refused or repeated start and for a re-fitting after a wrong colour is not captured.",
                   "Logout/login restore not captured"
                 ],
                 "notes": "Wiki (rev 15422069): start General Bentnoze or Wartface, no requirements, 5 QP."
@@ -9198,7 +9198,7 @@
                     "covered": [
                       "Timeline t498-743: 48 general/Grubfoot/player lines (start, orange, blue, brown fittings, reward) found verbatim on the Goblin Diplomacy page"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/d6cfc3ea671d48f8b9c212de8c00dd2c/?from=498#t498"
+                    "excerptRef": "https://rsprox.com/recordings/d6cfc3ea671d48f8b9c212de8c00dd2c/?from=498&to=697#t498"
                   },
                   {
                     "id": "rsprox.com:d197c6b7bed8405f839e1481e466a95e",
@@ -9210,7 +9210,7 @@
                     "covered": [
                       "Start window t1667-1683 and completion t1794-1795: 12 lines verbatim"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/d197c6b7bed8405f839e1481e466a95e/?from=1667&to=1683#t1667"
+                    "excerptRef": "https://rsprox.com/recordings/d197c6b7bed8405f839e1481e466a95e/?from=1667&to=1795#t1667"
                   }
                 ],
                 "uncovered": [
@@ -9267,7 +9267,7 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "t747-748 200 Crafting XP, varp 101 +5, completion message, jingle 153, scroll '5 Quest Points', '200 Crafting XP', 'A Gold Bar' match registerQuest",
-                      "Completion t745-748: varp 62 ->6, varp 101 25->30 (+5 QP), scroll model 153:5 = obj 288"
+                      "Brown acceptance t745 varp 62 ->6, then completion t748: varp 101 25->30 (+5 QP), scroll model 153:5 = obj 288"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/d6cfc3ea671d48f8b9c212de8c00dd2c/?from=742&to=758#t742"
                   },
@@ -9280,7 +9280,7 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "t1798-1799 Crafting XP then completion message, jingle 153 and the same three scroll lines",
-                      "Completion t1796-1799: varbit 2378 5->6, varp 101 11->16 (+5 QP), scroll model 153:5 = obj 288 (goblin mail), matching questPoints 5 and scrollItemId GOBLIN_MAIL"
+                      "Brown acceptance t1796 varbit 2378 5->6, then completion t1799: varp 101 11->16 (+5 QP), scroll model 153:5 = obj 288 (goblin mail), matching questPoints 5 and scrollItemId GOBLIN_MAIL"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/d197c6b7bed8405f839e1481e466a95e/?from=1793&to=1809#t1793"
                   }
@@ -9649,7 +9649,7 @@
                     "covered": [
                       "Timeline t578-1391: 158 captured dialogue and mesbox lines (Cassius, Gillie, Seth, Duke, player) found verbatim on the TSPS The Ides of Milk page, incl. Gillie 'he'll be happy'"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/1d928f8fcd02478bb3efd7a8b37f3b51/?from=578#t578"
+                    "excerptRef": "https://rsprox.com/recordings/1d928f8fcd02478bb3efd7a8b37f3b51/?from=578&to=777#t578"
                   }
                 ],
                 "uncovered": [
@@ -9680,7 +9680,7 @@
                       "t1163 mesbox 'The bull enters. The cows scatter.' matches IdesOfMilk.Quest.js:706",
                       "t1236-1237 Brutus tag as game message then statement, matches IdesOfMilk.Quest.js:774"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/1d928f8fcd02478bb3efd7a8b37f3b51/?from=886#t886"
+                    "excerptRef": "https://rsprox.com/recordings/1d928f8fcd02478bb3efd7a8b37f3b51/?from=886&to=1085#t886"
                   }
                 ],
                 "uncovered": [
@@ -10403,7 +10403,7 @@
                       "Brother Brace lines ticks 966-978 match",
                       "Magic Instructor lines ticks 1002, 1014, 1044, 1056-1059 and boxes 1015, 1058 match"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/f31903ebe79747f59829d457af41bf24/?from=660#t660"
+                    "excerptRef": "https://rsprox.com/recordings/f31903ebe79747f59829d457af41bf24/?from=660&to=859#t660"
                   }
                 ],
                 "uncovered": [
@@ -10706,7 +10706,7 @@
                       "Fireplace panel and gem order sapphire, diamond, zenyte, emerald, onyx, ruby ticks 1038-1086 match GEM_ORDER",
                       "Mirror refusal messages ticks 1196-1302 and knife message tick 1634 match"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/9105ee12712c45c9a9b914fc02b94c1b/?from=383#t383"
+                    "excerptRef": "https://rsprox.com/recordings/9105ee12712c45c9a9b914fc02b94c1b/?from=383&to=582#t383"
                   }
                 ],
                 "uncovered": [
@@ -11472,7 +11472,7 @@
                       "Wydin employment lines ticks 568-586 match",
                       "Frank rum hand-over lines and key box ticks 662-688 match"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/f1b344438d2e40c9aff4ee9d2567d0bd/?from=329#t329"
+                    "excerptRef": "https://rsprox.com/recordings/f1b344438d2e40c9aff4ee9d2567d0bd/?from=329&to=528#t329"
                   }
                 ],
                 "uncovered": [
@@ -12239,7 +12239,7 @@
                     "covered": [
                       "Hassan, Osman, Ned, Aggie, Leela, Lady Keli, Joe and Prince Ali lines ticks 442-1262 match the transcript dump"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=442#t442"
+                    "excerptRef": "https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=442&to=641#t442"
                   },
                   {
                     "id": "rsprox.com:02f343d46534479c9c5e0da30d1b49c3",
@@ -12251,7 +12251,7 @@
                     "covered": [
                       "Same conversations ticks 654-1431 match, including Leela's return 'I do indeed.'"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/02f343d46534479c9c5e0da30d1b49c3/?from=654#t654"
+                    "excerptRef": "https://rsprox.com/recordings/02f343d46534479c9c5e0da30d1b49c3/?from=654&to=853#t654"
                   }
                 ],
                 "uncovered": [
@@ -12283,7 +12283,7 @@
                       "Key imprint boxes ticks 978/991 match",
                       "Beer hand-over boxes ticks 1195/1212, Keli tie box 1229 and prince escape box 1262 match"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=739#t739"
+                    "excerptRef": "https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=739&to=938#t739"
                   }
                 ],
                 "uncovered": [
@@ -13433,7 +13433,9 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "Start at tick 286: varp 63 0->1 with \"You've started a new quest: Rune Mysteries\" right after the player's \"Sure, no problem.\" (tick 283), then the Duke's Wizards' Tower line; matches startedValue 1 set after that line",
-                      "Tick 295: \"The Duke hands you the talisman.\" item box follows the start"
+                      "Tick 295: \"The Duke hands you the talisman.\" item box follows the start",
+                      "Start prompt t281: \"Start the Rune Mysteries quest?\" with \"Yes.|No.\" (interface 219), and \"Yes.\" leads to \"Sure, no problem.\" (t283), matching the Duke start choice TSPS replays",
+                      "t295: varp 3404 0->1 (varbit 13720 runemysteries_talisman, bit 0) with the talisman box, matching sendVarbit(TALISMAN_VARBIT, 1) (RuneMysteries.Quest.js:528)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/4f9cbc297b974e78a6dd90a39710a4fb/?from=280&to=296#t280"
                   },
@@ -13451,7 +13453,7 @@
                   }
                 ],
                 "uncovered": [
-                  "No requirements per Wiki; the start prompt and a refused or repeated start are not in the windows.",
+                  "No requirements per Wiki; a refused (\"No.\") or repeated start is not captured.",
                   "Intermediate stages 2-5 of varp 63 are not in an examined rsprox.com window."
                 ]
               },
@@ -13522,7 +13524,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Varp 63 values 2-5 at each hand-in and the progress varbits on varp 3404 are not in an examined rsprox.com window.",
+                  "Varp 63 values 2-5 at each hand-in and the later varp 3404 progress bits (talisman hand-over onward) are not in an examined rsprox.com window; the talisman bit at t295 is covered under the start aspect.",
                   "Item recovery with a full inventory, the tea's run energy and the essence mine teleport are not captured here."
                 ]
               },
@@ -14135,7 +14137,7 @@
                       "Ticks 405-428: curator repeat talk and \"Would it be okay to get more half-certificates?\" match",
                       "Ticks 534-562: King Roald certificate talk including \"That means 600 coins for you.\" matches"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/f3fc927e934042eeafca730c6555ffa7/?from=191#t191"
+                    "excerptRef": "https://rsprox.com/recordings/f3fc927e934042eeafca730c6555ffa7/?from=169&to=368#t169"
                   },
                   {
                     "id": "rsprox.com:15a777e3384040ec96e4dc50bd78824b",
@@ -14147,7 +14149,7 @@
                     "covered": [
                       "Ticks 492-887: same curator and King Roald lines match, except the line at tick 502"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/15a777e3384040ec96e4dc50bd78824b/?from=502#t502"
+                    "excerptRef": "https://rsprox.com/recordings/15a777e3384040ec96e4dc50bd78824b/?from=492&to=691#t492"
                   },
                   {
                     "id": "1705",
@@ -14202,7 +14204,7 @@
                     "covered": [
                       "Certificate chain: \"You show the shield half to the curator.\" (185), \"You give the shield half to the curator and he gives you two half-certificates.\" (212), \"The curator gives you two half-certificates.\" on request (428), \"You combine the two halves to make a complete certificate.\" (471), \"You show the certificate to the king.\" (549); all match TSPS texts"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/f3fc927e934042eeafca730c6555ffa7/?from=185#t185"
+                    "excerptRef": "https://rsprox.com/recordings/f3fc927e934042eeafca730c6555ffa7/?from=185&to=384#t185"
                   }
                 ],
                 "uncovered": [
@@ -14639,7 +14641,7 @@
                       "Tick 1216: hand-in statement \"You pass the ingredients to Hetty...\" matches the transcript statement",
                       "Ticks 1251-1259: cauldron statement \"You drink from the cauldron. It tastes horrible!...\" shown twice, completion only after the second is continued; matches TSPS completing on the drink step"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/d0d49b036f294dd896da637d77e4861c/?from=1253&to=1269#t1253"
+                    "excerptRef": "https://rsprox.com/recordings/d0d49b036f294dd896da637d77e4861c/?from=1251&to=1269#t1251"
                   }
                 ],
                 "uncovered": [
@@ -16031,7 +16033,7 @@
                       "\"You push against the wall. You find a secret passage.\" at ticks 1486, 1659 and 1683 matches the TSPS message",
                       "Grill conversation (1566-1593) then cabbage scene (1711-1750) in the order TSPS drives them"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/236d4c27653e4032adaf7adf2f71e6a5/?from=1486#t1486"
+                    "excerptRef": "https://rsprox.com/recordings/236d4c27653e4032adaf7adf2f71e6a5/?from=1486&to=1685#t1486"
                   }
                 ],
                 "uncovered": [
@@ -27571,7 +27573,7 @@
                       "Kill: stake message at 2998, sound 882 at 2999, completion at 3002 (stake + 4 ticks) matches TSPS timing",
                       "Tick 3024: \"The coffin is sealed shut.\" as a message box after completion matches"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/c221acf6f68b47eb96e6a98193df3e39/?from=2996&to=3012#t2996"
+                    "excerptRef": "https://rsprox.com/recordings/c221acf6f68b47eb96e6a98193df3e39/?from=2852&to=3012#t2852"
                   },
                   {
                     "id": "3275",
@@ -29897,7 +29899,7 @@
                     "covered": [
                       "Timeline t520-912: voyage (Ned, Jenkins, player) and Oziach hand-in lines, 23 lines verbatim on the TSPS page; postdates the 5 Nov 2025 Crandor/sailing dialogue change"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/7746f46d78154600ae6a04453de1c1a0/?from=520#t520"
+                    "excerptRef": "https://rsprox.com/recordings/7746f46d78154600ae6a04453de1c1a0/?from=520&to=719#t520"
                   },
                   {
                     "id": "rsprox.com:31ae2e183e8f41c5b7bbb6367b949c67",
@@ -29937,7 +29939,7 @@
                     "covered": [
                       "t557 statement 'Clouds surround the ship.', t610 'You are knocked unconscious and later awake on an ash-strewn beach.', t862 'You cut off Elvarg's head as proof of your victory!' match DragonSlayer.Quest.js:443/495/1613"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/7746f46d78154600ae6a04453de1c1a0/?from=557#t557"
+                    "excerptRef": "https://rsprox.com/recordings/7746f46d78154600ae6a04453de1c1a0/?from=557&to=756#t557"
                   }
                 ],
                 "uncovered": [
