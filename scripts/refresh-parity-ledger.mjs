@@ -11,6 +11,7 @@ const BASE_RETRY_MS = 500;
 const REQUEST_TIMEOUT_MS = 30_000;
 const PAGE_SIZE = 100;
 const MAX_PAGES = 50; // 5,000 hits ceiling
+const MAX_CONDITIONS_PER_QUERY = 8; // rsprox.net API per-request condition cap
 const DEFAULT_CONCURRENCY = 6;
 const MAX_CONCURRENCY = 12;
 const RSPROX_MAX_CONCURRENCY = 2;
@@ -127,7 +128,6 @@ export function buildSearchConditions(searchHints) {
       continue;
     }
     conditions.push({ type, query: value });
-    if (conditions.length >= 8) break;
   }
   return conditions;
 }
@@ -174,44 +174,71 @@ export async function queryRsprox(searchHints, targetMode, { fetchImpl = fetch, 
     };
   }
 
-  const allResults = [];
-  let totalResults = 0;
-  let totalPages = 1;
-
-  for (let page = 0; page < totalPages; page += 1) {
-    if (page >= maxPages) {
-      throw new Error(
-        `rsprox.net search exceeded ${maxPages} pages (${totalResults} total hits) for ${searchHints.join(', ')}`,
-      );
-    }
-    const resp = await fetchWithRetry(
-      RSPROX_SEARCH_URL,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'User-Agent': USER_AGENT,
-        },
-        body: JSON.stringify({
-          conditions,
-          mode: 'ANY',
-          page,
-          limit: PAGE_SIZE,
-          sort: 'NEWEST',
-        }),
-      },
-      { fetchImpl, baseDelayMs },
-    );
-    const data = await resp.json();
-    const pageRows = Array.isArray(data.results) ? data.results : [];
-    allResults.push(...pageRows);
-    totalResults = Number.isInteger(data.totalResults) ? data.totalResults : allResults.length;
-    totalPages = Number.isInteger(data.totalPages) ? data.totalPages : Math.ceil(totalResults / PAGE_SIZE);
-    if (pageRows.length === 0) break;
-    if (page + 1 < totalPages) await sleep(100);
+  const chunks = [];
+  for (let i = 0; i < conditions.length; i += MAX_CONDITIONS_PER_QUERY) {
+    chunks.push(conditions.slice(i, i + MAX_CONDITIONS_PER_QUERY));
   }
 
-  const summary = summarizeArchiveResults(allResults, totalResults, targetMode);
+  const rowsBySubmissionId = new Map();
+  let singleChunkTotalResults = null;
+
+  for (let c = 0; c < chunks.length; c += 1) {
+    const chunk = chunks[c];
+    let totalResults = 0;
+    let totalPages = 1;
+    let chunkFetched = 0;
+
+    for (let page = 0; page < totalPages; page += 1) {
+      if (page >= maxPages) {
+        throw new Error(
+          `rsprox.net search exceeded ${maxPages} pages (${totalResults} total hits) for ${searchHints.join(', ')}`,
+        );
+      }
+      const resp = await fetchWithRetry(
+        RSPROX_SEARCH_URL,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'User-Agent': USER_AGENT,
+          },
+          body: JSON.stringify({
+            conditions: chunk,
+            mode: 'ANY',
+            page,
+            limit: PAGE_SIZE,
+            sort: 'NEWEST',
+          }),
+        },
+        { fetchImpl, baseDelayMs },
+      );
+      const data = await resp.json();
+      const pageRows = Array.isArray(data.results) ? data.results : [];
+      for (const row of pageRows) {
+        const subId = row?.submission?.id !== undefined ? String(row.submission.id) : null;
+        if (!subId) continue;
+        const prev = rowsBySubmissionId.get(subId);
+        if (!prev || (Number(row.matches) || 0) > (Number(prev.matches) || 0)) {
+          rowsBySubmissionId.set(subId, row);
+        }
+      }
+      chunkFetched += pageRows.length;
+      totalResults = Number.isInteger(data.totalResults) ? data.totalResults : chunkFetched;
+      totalPages = Number.isInteger(data.totalPages) ? data.totalPages : Math.ceil(totalResults / PAGE_SIZE);
+      if (pageRows.length === 0) break;
+      if (page + 1 < totalPages) await sleep(100);
+    }
+
+    if (chunks.length === 1) {
+      singleChunkTotalResults = totalResults;
+    } else if (c + 1 < chunks.length) {
+      await sleep(100);
+    }
+  }
+
+  const mergedRows = [...rowsBySubmissionId.values()];
+  const effectiveTotal = singleChunkTotalResults !== null ? singleChunkTotalResults : mergedRows.length;
+  const summary = summarizeArchiveResults(mergedRows, effectiveTotal, targetMode);
   return {
     query: searchHints.join(' OR '),
     ...summary,

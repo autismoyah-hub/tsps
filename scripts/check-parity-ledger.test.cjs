@@ -524,8 +524,18 @@ test('seed-parity-ledger keeps done tasks unverified, infers modes, excludes unc
   const monsterIdx = buildMonsterNameIndex({
     5862: { name: 'Cerberus' },
     5863: { name: 'Cerberus' },
+    9425: { name: 'The Nightmare' },
+    9426: { name: 'The Nightmare' },
+    9427: { name: 'The Nightmare' },
+    9428: { name: 'The Nightmare' },
+    9429: { name: 'The Nightmare' },
+    9430: { name: 'The Nightmare' },
+    9431: { name: 'The Nightmare' },
+    9432: { name: 'The Nightmare' },
+    9433: { name: 'The Nightmare' },
   });
   assert.deepEqual(deriveSearchHints('Bosses', { name: 'Cerberus' }, monsterIdx), ['npc:5862', 'npc:5863']);
+  assert.equal(deriveSearchHints('Bosses', { name: 'The Nightmare' }, monsterIdx).length, 9);
   assert.deepEqual(deriveSearchHints('Minigames', { name: "Emir's Arena (Duel Arena)" }, monsterIdx), ["text:Emir's Arena"]);
 
   const seeded = buildSeededParity(
@@ -626,6 +636,9 @@ test('validates protocol-and-engine.json schema and enforces anti-false-green ev
   const dBadGroup = makeFixture();
   const dBadDoc = makeFixture();
   const dPartialNoEvidence = makeFixture();
+  const dPartialFreeText = makeFixture();
+  const dPartialDocOnly = makeFixture();
+  const dPartialRecordingOk = makeFixture();
   const dFullNoAudit = makeFixture();
   try {
     fs.writeFileSync(path.join(dOk, 'docs', 'parity', 'protocol-and-engine.json'), `${JSON.stringify(validProto, null, 2)}\n`);
@@ -645,7 +658,25 @@ test('validates protocol-and-engine.json schema and enforces anti-false-green ev
     const partialNoEvidence = structuredClone(validProto);
     partialNoEvidence.entries[0].state = 'rsprox-partial';
     fs.writeFileSync(path.join(dPartialNoEvidence, 'docs', 'parity', 'protocol-and-engine.json'), `${JSON.stringify(partialNoEvidence, null, 2)}\n`);
-    assert.throws(() => validateLedger({ repoRoot: dPartialNoEvidence }), /rsprox-partial requires non-empty evidenceRefs/);
+    assert.throws(() => validateLedger({ repoRoot: dPartialNoEvidence }), /rsprox-partial requires at least one rsprox:<recording-id>/);
+
+    const partialFreeText = structuredClone(validProto);
+    partialFreeText.entries[0].state = 'rsprox-partial';
+    partialFreeText.entries[0].evidenceRefs = ['x'];
+    fs.writeFileSync(path.join(dPartialFreeText, 'docs', 'parity', 'protocol-and-engine.json'), `${JSON.stringify(partialFreeText, null, 2)}\n`);
+    assert.throws(() => validateLedger({ repoRoot: dPartialFreeText }), /expected rsprox:<recording-id> or existing repo doc path/);
+
+    const partialDocOnly = structuredClone(validProto);
+    partialDocOnly.entries[0].state = 'rsprox-partial';
+    partialDocOnly.entries[0].evidenceRefs = ['docs/sample.md'];
+    fs.writeFileSync(path.join(dPartialDocOnly, 'docs', 'parity', 'protocol-and-engine.json'), `${JSON.stringify(partialDocOnly, null, 2)}\n`);
+    assert.throws(() => validateLedger({ repoRoot: dPartialDocOnly }), /rsprox-partial requires at least one rsprox:<recording-id>/);
+
+    const partialRecordingOk = structuredClone(validProto);
+    partialRecordingOk.entries[0].state = 'rsprox-partial';
+    partialRecordingOk.entries[0].evidenceRefs = ['docs/sample.md', 'rsprox:4288'];
+    fs.writeFileSync(path.join(dPartialRecordingOk, 'docs', 'parity', 'protocol-and-engine.json'), `${JSON.stringify(partialRecordingOk, null, 2)}\n`);
+    assert.doesNotThrow(() => validateLedger({ repoRoot: dPartialRecordingOk }));
 
     const fullNoAudit = structuredClone(validProto);
     fullNoAudit.entries[0].state = 'rsprox-full';
@@ -657,8 +688,49 @@ test('validates protocol-and-engine.json schema and enforces anti-false-green ev
     fs.rmSync(dBadGroup, { recursive: true, force: true });
     fs.rmSync(dBadDoc, { recursive: true, force: true });
     fs.rmSync(dPartialNoEvidence, { recursive: true, force: true });
+    fs.rmSync(dPartialFreeText, { recursive: true, force: true });
+    fs.rmSync(dPartialDocOnly, { recursive: true, force: true });
+    fs.rmSync(dPartialRecordingOk, { recursive: true, force: true });
     fs.rmSync(dFullNoAudit, { recursive: true, force: true });
   }
+});
+
+test('queryRsprox chunks >8 searchHints and deduplicates submissions across chunks', async () => {
+  const { queryRsprox } = await import(refreshUrl);
+  const chunksSeen = [];
+  const chunkedFetch = async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    chunksSeen.push(body.conditions.length);
+    if (body.conditions.length === 8) {
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          totalResults: 1,
+          totalPages: 1,
+          results: [{ submission: { id: 100, date: 'April 1, 2025', revision: 229, worldActivity: '-' }, matches: 2 }],
+        }),
+      };
+    }
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({
+        totalResults: 2,
+        totalPages: 1,
+        results: [
+          { submission: { id: 100, date: 'April 1, 2025', revision: 229, worldActivity: '-' }, matches: 5 },
+          { submission: { id: 200, date: 'May 1, 2025', revision: 230, worldActivity: '-' }, matches: 1 },
+        ],
+      }),
+    };
+  };
+  const hints = Array.from({ length: 9 }, (_, i) => `npc:${9425 + i}`);
+  const archive = await queryRsprox(hints, 'normal', { fetchImpl: chunkedFetch, baseDelayMs: 1 });
+  assert.deepEqual(chunksSeen, [8, 1]);
+  assert.equal(archive.totalHits, 2);
+  assert.equal(archive.qualifyingHits, 2);
+  assert.equal(archive.newestQualifyingId, '200');
 });
 
 test('wikiTitleFromUrl and batchQueryWikiRevisions handle fragments, malformed escapes, redirects, missing, and invalid titles', async () => {
