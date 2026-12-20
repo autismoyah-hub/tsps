@@ -493,6 +493,10 @@ test('CLI rejects unknown flags with exit code 2', () => {
     () => execFileSync(process.execPath, [checkerPath, '--chek-drift'], { stdio: 'pipe' }),
     err => err.status === 2,
   );
+  assert.throws(
+    () => execFileSync(process.execPath, [path.join(__dirname, 'refresh-parity-ledger.mjs'), '--item', 'Bosses/Does Not Exist'], { stdio: 'pipe' }),
+    err => err.status === 2,
+  );
 });
 
 test('schema.json stays in sync with validator exported constants', async () => {

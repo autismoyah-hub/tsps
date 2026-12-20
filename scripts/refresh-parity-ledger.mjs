@@ -372,6 +372,7 @@ async function main() {
   const rawArgs = process.argv.slice(2);
   let dryRun = false;
   let concurrency = DEFAULT_CONCURRENCY;
+  const itemFilters = new Set();
   for (let i = 0; i < rawArgs.length; i += 1) {
     const arg = rawArgs[i];
     if (arg === '--dry-run') {
@@ -384,9 +385,12 @@ async function main() {
       }
       concurrency = parsed;
       i += 1;
+    } else if (arg === '--item' && i + 1 < rawArgs.length) {
+      itemFilters.add(rawArgs[i + 1]);
+      i += 1;
     } else {
       console.error(
-        `Unknown argument: ${arg}\nUsage: node scripts/refresh-parity-ledger.mjs [--dry-run] [--concurrency 1..${MAX_CONCURRENCY}]`,
+        `Unknown argument: ${arg}\nUsage: node scripts/refresh-parity-ledger.mjs [--dry-run] [--concurrency 1..${MAX_CONCURRENCY}] [--item "<Category>/<Item>"]`,
       );
       process.exit(2);
     }
@@ -400,11 +404,11 @@ async function main() {
   const cacheTarget = existsSync(targetTxtPath) ? readFileSync(targetTxtPath, 'utf8').trim() : null;
   const generatedDate = new Date().toISOString().slice(0, 10);
 
-  const tracked = [];
+  const allTracked = [];
   for (const cat of progress.categories) {
     for (const item of cat.items) {
       if (!item.parity) continue;
-      tracked.push({
+      allTracked.push({
         key: `${cat.name}/${item.name}`,
         wikiUrl: item.wiki,
         wikiTitle: wikiTitleFromUrl(item.wiki),
@@ -412,6 +416,25 @@ async function main() {
         targetMode: item.parity.targetMode,
       });
     }
+  }
+
+  let existingItems = null;
+  let tracked = allTracked;
+  if (itemFilters.size > 0) {
+    if (!existsSync(outPath)) {
+      console.error(`Cannot use --item without an existing ${outPath}; run a full refresh first.`);
+      process.exit(1);
+    }
+    const existingIndex = JSON.parse(readFileSync(outPath, 'utf8'));
+    existingItems = existingIndex.items ?? {};
+    const validKeys = new Set(allTracked.map(t => t.key));
+    for (const filterKey of itemFilters) {
+      if (!validKeys.has(filterKey)) {
+        console.error(`Unknown parity-tracked item for --item: "${filterKey}"`);
+        process.exit(2);
+      }
+    }
+    tracked = allTracked.filter(t => itemFilters.has(t.key));
   }
 
   // Step 1: Batch-fetch Wiki revisions for all unique titles
@@ -443,15 +466,15 @@ async function main() {
     if (!dryRun && rsproxDone % 100 === 0) {
       console.error(`RSProx progress: ${rsproxDone}/${tracked.length} items`);
     }
-    await sleep(250);
+    if (tracked.length > 1) await sleep(250);
   });
 
   // Assemble in deterministic inventory order
-  const items = {};
+  const refreshedByKey = new Map();
   for (const entry of tracked) {
     const revInfo = revByInputTitle.get(entry.wikiTitle) ?? { resolvedTitle: null, revid: null, pageTimestamp: null };
     const latestChangeDate = revInfo.resolvedTitle ? (changeDateByResolved.get(revInfo.resolvedTitle) ?? null) : null;
-    items[entry.key] = {
+    refreshedByKey.set(entry.key, {
       checkedDate: generatedDate,
       wiki: {
         url: entry.wikiUrl,
@@ -460,7 +483,12 @@ async function main() {
         latestChangeDate,
       },
       publicArchive: rsproxResults.get(entry.key),
-    };
+    });
+  }
+
+  const items = {};
+  for (const entry of allTracked) {
+    items[entry.key] = refreshedByKey.get(entry.key) ?? existingItems?.[entry.key];
   }
 
   const output = {
@@ -468,7 +496,7 @@ async function main() {
     generatedBy: 'scripts/refresh-parity-ledger.mjs',
     generatedDate,
     cacheTarget,
-    itemCount: tracked.length,
+    itemCount: allTracked.length,
     items,
   };
 
@@ -477,7 +505,9 @@ async function main() {
   } else {
     mkdirSync(path.dirname(outPath), { recursive: true });
     writeFileSync(outPath, `${JSON.stringify(output, null, 2)}\n`, 'utf8');
-    console.log(`Refreshed ${outPath}: ${tracked.length} parity-tracked items (${generatedDate}, cache ${cacheTarget ?? 'unknown'}).`);
+    console.log(
+      `Refreshed ${outPath}: ${tracked.length}/${allTracked.length} parity-tracked item(s) updated (${generatedDate}, cache ${cacheTarget ?? 'unknown'}).`,
+    );
   }
 }
 
