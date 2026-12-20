@@ -46563,62 +46563,81 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
+            "docs": [
+              "docs/audits/boss-fights-slayer.md",
+              "docs/alchemical-hydra.md"
+            ],
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Alchemical Hydra core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a qualifying normal-world rev 243 Alchemical Hydra kill covering all four phases (vent empowerment/roar, poison, lightning, flame-phase stun duration & fire wall burn, enraged poison blob count, kill & respawn). Public hit 1521 is a 1-match walk-past."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Public recording 1521 has only a single spawn match (walk-past); private instance entry and vent cycle need a live fight capture."
+                ]
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Flame-phase stun is not implemented (Wiki gives no tick duration).",
+                  "Enraged poison always throws 1 blob (random 1-vs-5 probability unstated on Wiki).",
+                  "Phase 1/2 attacks roll a single hit capped at 35 (52 empowered) rather than split 17x2/26x2 hits; side fire walls deal flat 10 with no burn.",
+                  "No live fight capture exists."
+                ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Drop table, kill credit, and respawn need a qualifying normal-world capture."
+                ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Instance cleanup, death item retrieval, and logout recovery need a qualifying normal-world capture."
+                ]
               }
             ]
           }
@@ -46954,57 +46973,173 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
+            "docs": [
+              "docs/araxxor.md"
+            ],
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Araxxor core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a post-2026-10-28 rev 243 normal-world Araxxor kill (tunnel 54161 entry box, full fight with Aranea boots, Destroy clue roll).",
+                "Record Araxyte fang etching and Amulet of rancour crafting (including level refusals and ornamented Amulet of torture test).",
+                "Record a death or logout recovery inside the lair instance."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "audit": {
+                  "ref": "docs/araxxor.md",
+                  "date": "2026-12-20"
+                },
+                "rsprox": [
+                  {
+                    "id": "1087",
+                    "visibility": "public",
+                    "revision": 237,
+                    "captureDate": "2026-04-14",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Boss spawn at (3631, 9814) with anim 11482 and +6-tick first attack",
+                      "Nine 2x2 egg spawns (11506) with blocking loc 47348 in clockwise hatch order"
+                    ],
+                    "excerptRef": "docs/araxxor.md"
+                  },
+                  {
+                    "id": "1095",
+                    "visibility": "public",
+                    "revision": 237,
+                    "captureDate": "2026-04-15",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Normal-world rev 237 lair spawn and encounter setup"
+                    ],
+                    "excerptRef": "docs/araxxor.md"
+                  },
+                  {
+                    "id": "1508",
+                    "visibility": "public",
+                    "revision": 224,
+                    "captureDate": "2024-09-01",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Rev 224 normal-world spawn and encounter setup"
+                    ],
+                    "excerptRef": "docs/araxxor.md"
+                  }
+                ],
                 "uncovered": [
-                  "Task is marked in-progress in osrs-progress.json; remaining behaviour requires implementation and Wiki/RSProx verification."
+                  "Webbed tunnel (54161) \"You crawl through the webbed tunnel.\" message box is replaced by an agility crawl with no message box."
                 ]
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "audit": {
+                  "ref": "docs/araxxor.md",
+                  "date": "2026-12-20"
+                },
+                "rsprox": [
+                  {
+                    "id": "1087",
+                    "visibility": "public",
+                    "revision": 237,
+                    "captureDate": "2026-04-14",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "6-tick / 4-tick enraged cadence, melee (11480), ranged (11493/proj 2360), magic (11479/proj 1622), cleave (11487 + \"Skree!\")",
+                      "25% enrage transition (11488/11489 + model swap 54288/54290)",
+                      "Acid ball, acid spray, acid leak specials and Mirrorback/Ruptura/Acidic egg hatching"
+                    ],
+                    "excerptRef": "docs/araxxor.md"
+                  },
+                  {
+                    "id": "1508",
+                    "visibility": "public",
+                    "revision": 224,
+                    "captureDate": "2024-09-01",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Normal-world attack cadence, specials, and araxyte mechanics"
+                    ],
+                    "excerptRef": "docs/araxxor.md"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Ruptura pre-explosion NPC options removal not implemented (engine has no NPC options mask).",
+                  "Aranea boots negation, Defence/Prayer drain ticks, and CA failure messages in docs/araxxor.md came from Leagues/Grid Master captures (4060, 4067, 550, 1768) and need normal-world rev 243 confirmation.",
+                  "OSRS Wiki Changes entry dated 2026-10-28 postdates all rev 237 public captures."
+                ],
+                "notes": "Seasonal captures (4060, 4067, 550, 1768, 788, 3280, 3347) are excluded from qualifying normal-world evidence."
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "audit": {
+                  "ref": "docs/araxxor.md",
+                  "date": "2026-12-20"
+                },
+                "rsprox": [
+                  {
+                    "id": "1094",
+                    "visibility": "public",
+                    "revision": 237,
+                    "captureDate": "2026-04-15",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Destroy regular loot confirmation menu (\"Yes.\", \"Yes, and don't ask again.\", \"No.\")"
+                    ],
+                    "excerptRef": "docs/araxxor.md"
+                  },
+                  {
+                    "id": "1095",
+                    "visibility": "public",
+                    "revision": 237,
+                    "captureDate": "2026-04-15",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Corpse 13669 Harvest/Destroy flow (anim 2282, sound 9485, sink 11486)"
+                    ],
+                    "excerptRef": "docs/araxxor.md"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Corpse options mask removal on Harvest/Destroy click not implemented (engine limit).",
+                  "Destroy clue roll uncaptured (0 of 20 captured Destroys dropped one).",
+                  "Araxyte fang etching and Amulet of rancour crafting level refusals & ornamented torture acceptance are Wiki-only."
                 ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/araxxor.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Death, teleport, and disconnect cleanup in the Araxxor lair instance need a qualifying normal-world capture."
                 ]
               }
             ]
@@ -47487,57 +47622,78 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
+            "docs": [
+              "docs/audits/boss-fights-slayer.md"
+            ],
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Cerberus core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a qualifying normal-world rev 243 Cerberus fight (triple attack, summoned souls spawn row, lava pool spread, fire wall Pass op1 & empty-arena despawn, respawn)."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Fire wall Pass (op1) and arena-empty wall despawn are uncaptured; local rev 227 captures 1000323/1000286/1000457 covered north arena Quick Pass without stated world mode.",
+                  "Respawn timing contradicts itself on Wiki (infobox 15 vs prose 9 seconds); uncaptured."
                 ]
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Summoned souls spawn row tiles (_row) and non-target lava pool placement (+-3 tiles vs random arena tiles) are unsourced/uncaptured.",
+                  "No normal-world fight capture exists for Cerberus (5862/5863/5866/13657)."
                 ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Drops, 690 Slayer XP, and kill credit need a qualifying normal-world capture."
                 ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Arena-empty full heal, fire wall cleanup, and death recovery lack a qualifying normal-world capture."
                 ]
               }
             ]
@@ -47649,57 +47805,76 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
+            "docs": [
+              "docs/audits/boss-fights-wilderness-simple.md"
+            ],
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Chaos Elemental core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a qualifying normal-world rev 243 Chaos Elemental fight (Discord, Confusion teleport, Madness disarm chat strings & frequency, kill & respawn). Public hits 3886/3889 are walk-pasts with no fight."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Public recordings 3886 and 3889 contain only spawn/walk-past lines; no combat capture exists."
                 ]
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Special weights (1/20 Confusion, 3/20 Madness), disarm/teleport chat strings, and whether Confusion and Madness can roll together are plugin estimates without a Wiki figure or live capture."
                 ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Drop table, kill credit, and respawn timing need a qualifying live fight capture."
                 ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Wilderness retreat/death recovery behaviour needs a qualifying live fight capture."
                 ]
               }
             ]
@@ -47812,57 +47987,76 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
+            "docs": [
+              "docs/audits/boss-fights-wilderness-simple.md"
+            ],
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Chaos Fanatic core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a qualifying normal-world rev 243 Chaos Fanatic fight (standard attack, 3-book explosion + 12-attack cooldown, disarm projectile ID, attack range, kill). Public hit 3930 is spawn-only."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Public recording 3930 contains only one spawn line; no fight capture exists."
                 ]
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Attack range (8), post-explosion setAttackDelay(5), and disarm green projectile ID (reuses 551) have no Wiki source or live capture."
                 ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Drops, kill credit, and respawn timing need a qualifying live fight capture."
                 ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Wilderness retreat/death recovery behaviour needs a qualifying live fight capture."
                 ]
               }
             ]
@@ -47986,12 +48180,16 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
+            "docs": [
+              "docs/audits/boss-fights-gwd-classic.md",
+              "docs/corporeal-beast.md"
+            ],
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Corporeal Beast core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a qualifying normal-world rev 243 Corporeal Beast kill (cave peek/private instance, damage-reduction overlay varbit 999, dark energy core leech/stun, occasional 3-tick attack, empty-room regen). Public hits 3359/3365/837 are Grid Master."
               ]
             },
             "aspects": [
@@ -47999,44 +48197,63 @@
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
                 "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Task is marked in-progress in osrs-progress.json; remaining behaviour requires implementation and Wiki/RSProx verification."
-                ]
+                  "Task marked in-progress; damage-reduction overlay (varbit 999) was not re-verified in the audit.",
+                  "Public captures 3359/3365/837 are Grid Master; normal-world cave entry and 50-tick respawn need a capture."
+                ],
+                "notes": "Grid Master capture 3359 corroborated 4-tick cadence, magic attack mix, drain lines, and 2-tick core leech messages; excluded from normal-world rsprox-partial."
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Occasional 3-tick attack speed override is not implemented (no source for trigger; Grid Master 3359 showed 4-tick gaps only).",
+                  "Normal-world fight capture needed."
                 ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Drops, kill credit, and respawn timing need a qualifying normal-world capture."
                 ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Empty-room regeneration, cave exit, and death recovery need a qualifying normal-world capture."
                 ]
               }
             ]
@@ -48312,57 +48529,76 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
+            "docs": [
+              "docs/audits/boss-fights-wilderness-simple.md"
+            ],
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Crazy archaeologist core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a qualifying normal-world rev 243 Crazy archaeologist fight (melee animation, \"Rain of knowledge!\" 3-book scatter & split delay, death line \"Ow!\"). Public hits 1463/1440 are spawn-only."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Public recordings 1463 and 1440 contain only spawn lines; no fight capture exists."
                 ]
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Special scatter radius (3x3), 2-tick burst split delay, and melee animation (423 chosen from cache list) lack a live capture."
                 ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Drops, kill credit, and respawn timing need a qualifying live fight capture."
                 ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Wilderness retreat/death recovery behaviour needs a qualifying live fight capture."
                 ]
               }
             ]
@@ -48486,12 +48722,16 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
+            "docs": [
+              "docs/audits/boss-fights-gwd-classic.md",
+              "docs/dagannoth-kings.md"
+            ],
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Dagannoth Kings core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a qualifying normal-world rev 243 Dagannoth Kings trip (ladder entry/peek/slayer cave, all 3 kings 4-tick cadence & Supreme splash radius, Spinolyp dive cadence, 150-tick respawn). Public hits 3433/1863/1856/89/86 are Grid Master or Leagues V."
               ]
             },
             "aspects": [
@@ -48499,49 +48739,63 @@
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
                 "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Task is marked in-progress in osrs-progress.json; remaining behaviour requires implementation and Wiki/RSProx verification."
+                  "Task marked in-progress; normal-world ladder entry, slayer lair, aggression ranges, and 150-tick respawn need a live capture (3433/89/1863 are Grid Master/Leagues V)."
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "notes": "Grid Master 3433 and Leagues V 89 corroborated 4-tick cadence and sequence IDs 2852-2856; excluded from normal-world rsprox-partial."
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Dagannoth Supreme splash uses radius 3 (7x7) as an approximation of Wiki \"6x6 area around his target\" (facing nuance uncaptured).",
+                  "Spinolyp dive/re-emerge cadence is an unsourced estimate."
+                ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Drops, Fremennik diary noted bones, and kill credit need a qualifying normal-world capture."
+                ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Ladder escape and death recovery in the lair need a qualifying normal-world capture."
+                ]
               }
             ]
           }
@@ -49179,57 +49433,81 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
+            "docs": [
+              "docs/gemstone-crab.md"
+            ],
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Gemstone Crab core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a full rev 243 normal-world Gemstone Crab cycle across all three Tlati Rainforest mines (crawl-through at Mine 2, full lifetime, burrow, shell mining + refusal messages, director dialogue, varp 4825)."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/gemstone-crab.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Mine 2 landing tile and all three mine/multi-combat area rectangles come from OpenRune rather than captures.",
+                  "HUD green colours (303:13-15) and Gemstone crab director (14781/14782) dialogue are not built yet.",
+                  "Prior captures referenced in docs/audits/boss-fights.md (1156, 1098) are Leagues VI; normal-world capture of a full mine cycle is needed."
+                ],
+                "notes": "docs/gemstone-crab.md used two live captures (Leagues VI 1156/1098 in boss-fights.md); kept wiki-verified until verified on a qualifying normal-world capture."
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
                 "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/gemstone-crab.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Lifetime range (918-1086 ticks), quadrant wedge hit selection, 3-6 attack target switching, and 0/1 hit chance without accuracy roll are guesses/OpenRune estimates.",
+                  "Overkill rule (\"no overkill experience loss\") and Ruby bolt special 300-HP cap are not built yet."
                 ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/gemstone-crab.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Kill count varp 4825 (total_gemstone_crab_kills) is not built.",
+                  "Shell mining/refusal/crumble chat messages, shell crumble timing (4 ticks), idle gfx repeat (14 ticks), and mine-vs-world broadcast scope are guessed rather than captured."
                 ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/gemstone-crab.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "HUD clearing delay after burrow (11 ticks) is a guess; death/logout recovery at the mines is uncaptured."
                 ]
               }
             ]
@@ -49349,57 +49627,79 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
+            "docs": [
+              "docs/audits/boss-fights-gwd-classic.md",
+              "docs/giant-mole.md"
+            ],
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Giant Mole core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a qualifying normal-world rev 243 Giant Mole kill (spade entry, burrow animation & 13 burrow spots, light-source extinguish, Falador shield locator, 16-tick respawn, paid instance). Zero public recordings exist."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Paid private instances (25,000 gp / 12,500 gp Hard CA / halved for ironmen) are not implemented.",
+                  "No RSProx recording of Giant Mole (5779/6499) exists in the public corpus."
                 ]
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Extinguishing non-bullseyes/tinderbox light sources on burrow is not implemented.",
+                  "Burrow animation/timing and 13-spot distribution lack a live capture."
                 ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Drops, Falador diary noted claws/skins, and 16-tick respawn lack a live capture."
                 ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Rope exit, darkness damage, and death recovery lack a live capture."
                 ]
               }
             ]
@@ -49515,57 +49815,80 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
+            "docs": [
+              "docs/audits/boss-fights-gwd-classic.md",
+              "docs/god-wars-dungeon.md"
+            ],
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising God Wars Dungeon generals core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record qualifying normal-world rev 243 kills of all four GWD generals (Graardor, Kree'arra including melee/knockback when untargeted, Zilyana, K'ril Tsutsaroth prayer smash while praying Protect from Melee). Public hits 801/3282/3279 are Grid Master."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Killcount door entry, 150-tick chamber respawn, and empty-chamber full stat reset need normal-world captures (801/3282/3279 are Grid Master)."
+                ],
+                "notes": "Grid Master captures 801 and 3282 corroborated attack cadences, projectiles, and sequences; excluded from normal-world rsprox-partial."
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Kree'arra melee attack (25-26 damage when no one targets her) and room-wide knockback are not implemented (no capture shows melee animation/trigger).",
+                  "Kree'arra battle cry (\"Skreeeee!\") is not implemented.",
+                  "K'ril Tsutsaroth prayer-drain chat message is unverified (absent from Wiki and 801)."
                 ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "General & bodyguard drop tables, kill credit, and altar teleport timers need qualifying normal-world captures."
                 ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Altar exit, private instance cleanup, and death/logout recovery need qualifying normal-world captures."
                 ]
               }
             ]
@@ -49691,62 +50014,80 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
+            "docs": [
+              "docs/audits/boss-fights-slayer.md"
+            ],
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Grotesque Guardians core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a qualifying normal-world rev 243 Grotesque Guardians kill (Slayer Tower roof entry, all 4 Dawn/Dusk phases, prison drag destination, Dusk blinding explosion cadence, non-overlapping lightning vortices). Public hits 1144/1150/1156/1754 are Leagues."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "All audited public recordings (1144, 1754) are Leagues worlds; normal-world roof instance entry and bell start need a capture."
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "notes": "Leagues VI capture 1144 corroborated Dusk 6-tick attack cadence; excluded from normal-world rsprox-partial."
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Dusk prison builds cell around current player tile instead of dragging player within the arena (destination rule unspecified on Wiki).",
+                  "Dusk blinding/explosion cadence (every: 6 calibrated) needs normal-world verification.",
+                  "Lightning vortices can overlap in code (Wiki states they do not stack)."
+                ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Drops, kill credit, and roof respawn need a qualifying normal-world capture."
+                ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Roof exit, death recovery, and disconnect cleanup need a qualifying normal-world capture."
+                ]
               }
             ]
           }
@@ -50223,62 +50564,80 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
+            "docs": [
+              "docs/audits/boss-fights-gwd-classic.md",
+              "docs/kalphite-queen.md"
+            ],
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Kalphite Queen core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a qualifying normal-world rev 243 Kalphite Queen kill (rope/shortcut entry, phase 1 -> molt 6270 -> phase 2 airborne attacks, ranged prayer drain, magic bounce, cocoon hatch, overhead prayers, 50-tick respawn). Audited hits 95/96/3276 are Leagues/Grid Master; 1511 has 7 normal-world matches."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Rope entry, Desert diary shortcut, and 50-tick respawn lack a normal-world audit (95/96/3276 are Leagues/Grid Master; 1511 has 7 hits not yet decoded)."
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "notes": "Leagues V capture 95 corroborated 4-tick cadence, anims 6240/6234, and molt 6270; excluded from normal-world rsprox-partial."
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Cosmetic overhead protection prayers were not re-verified in the audit.",
+                  "Ranged prayer drain, magic bounce, and cocoon hatching need a qualifying normal-world fight capture."
+                ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Drop table, KQ head guarantee, and kill credit need a qualifying normal-world capture."
+                ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-gwd-classic.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Lair exit and death recovery need a qualifying normal-world capture."
+                ]
               }
             ]
           }
@@ -50575,62 +50934,82 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
-            "wikiConflicts": [],
+            "docs": [
+              "docs/audits/boss-fights-slayer.md",
+              "docs/kraken.md"
+            ],
+            "wikiConflicts": [
+              "Damage timing: OSRS Wiki states Kraken damage lands before the projectile reaches the player, whereas Leagues VI capture 1151 showed hitsplats 2 ticks after attack anim 3992 (on arrival); code lands damage with projectile."
+            ],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Kraken core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a qualifying normal-world rev 243 Kraken cove kill (fishing explosive / whirlpool wake, attack hit timing vs projectile arrival, 10-14 tick respawn, 25k private instance). Public hits 1150/1151 are Leagues VI."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "25,000 gp private instance and 10-14 tick respawn are not yet verified/modelled.",
+                  "Public recordings 1150 and 1151 are Leagues VI (non-qualifying for normal-world parity)."
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "notes": "Leagues VI capture 1151 corroborated surfacing anim 7135 and 4-tick attack anim 3992; excluded from normal-world rsprox-partial."
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Wiki pre-impact damage timing claim vs projectile-arrival timing needs normal-world rev 243 verification."
+                ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Drops, kill credit, and respawn timing need a qualifying normal-world capture."
+                ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
                 "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Task is marked in-progress in osrs-progress.json; remaining behaviour requires implementation and Wiki/RSProx verification."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Task marked in-progress; 25,000 gp private instance cleanup and death/logout recovery remain unbuilt/uncaptured."
+                ]
               }
             ]
           }
@@ -52056,62 +52435,154 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
-            "wikiConflicts": [],
+            "docs": [
+              "docs/sarachnis.md"
+            ],
+            "wikiConflicts": [
+              "Minion wave HP thresholds: submission 3932 sampled waves lower (~50%/25%, likely tick attribution against self-healing), while OSRS Wiki states 66%/33%; code keeps 66%/33%."
+            ],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Sarachnis core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a rev 243 normal-world Sarachnis kill without Aranea boots (slash dungeon/tomb webs with a knife or slash weapon, trigger non-boots web bind).",
+                "Record Enter-crypt menu dialogue, private instance rental (25k/12.5k fee messages), and 2+ player peek wording.",
+                "Record a death or logout inside a private instance to verify grave placement and cleanup."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "audit": {
+                  "ref": "docs/sarachnis.md",
+                  "date": "2026-12-20"
+                },
+                "rsprox": [
+                  {
+                    "id": "3932",
+                    "visibility": "public",
+                    "revision": 236,
+                    "captureDate": "2026-02-13",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Aranea boots web wade (anim 11511 + forced 1-tile step on locs 733 and 34898)",
+                      "Quick-enter thick web 34858 crawl (ticks 21, 1572, 5081: busy 12393, anim 910, arrival message)",
+                      "Peek 0/1 adventurer game messages on loc 34898"
+                    ],
+                    "excerptRef": "docs/sarachnis.md"
+                  },
+                  {
+                    "id": "3926",
+                    "visibility": "public",
+                    "revision": 236,
+                    "captureDate": "2026-02-13",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Peek game message wording on loc 34898"
+                    ],
+                    "excerptRef": "docs/sarachnis.md"
+                  },
+                  {
+                    "id": "3927",
+                    "visibility": "public",
+                    "revision": 236,
+                    "captureDate": "2026-02-13",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Peek game message wording on loc 34898"
+                    ],
+                    "excerptRef": "docs/sarachnis.md"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Non-boots web slash animation (8833) and refusal message wording (Wiki-based/inferred; all three logs wear Aranea boots).",
+                  "Peek wording for 2+ adventurers (inferred).",
+                  "Enter-crypt menu dialogue and private instance rental fee messages (Wiki-based/inferred)."
+                ]
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "audit": {
+                  "ref": "docs/sarachnis.md",
+                  "date": "2026-12-20"
+                },
+                "rsprox": [
+                  {
+                    "id": "3932",
+                    "visibility": "public",
+                    "revision": 236,
+                    "captureDate": "2026-02-13",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "4-tick melee (8147, sound 541) and ranged (4410, proj 1686, sound 555) across ~65 kills",
+                      "Web special (4410 + \"Hsss!\", proj 1687, loc 34895) and 2-tile/tick bare-teleport sprint to 4 lair nodes",
+                      "Self-heal gfx 1542 (419 hits) and leech message (10 hits)",
+                      "Minion pair spawns (128x 8714 + 128x 8715 over ~64 kills)"
+                    ],
+                    "excerptRef": "docs/sarachnis.md"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Exact per-cast projectile end variance (+-10 cycles); fitted distance formula used.",
+                  "Minion attack sounds (543 and 227 delay 116 documented in docs/sarachnis.md but not wired).",
+                  "Spawn wave thresholds keep Wiki 66%/33% over 3932 sampling (~50%/25%)."
+                ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "audit": {
+                  "ref": "docs/sarachnis.md",
+                  "date": "2026-12-20"
+                },
+                "rsprox": [
+                  {
+                    "id": "3932",
+                    "visibility": "public",
+                    "revision": 236,
+                    "captureDate": "2026-02-13",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Death anim 8318, 7-tick drop/removal + KC message + synth 542 + minion death sounds 539/538",
+                      "16-tick respawn at (1840, 9900) over three respawn cycles"
+                    ],
+                    "excerptRef": "docs/sarachnis.md"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Longer drop timers in private instances (Wiki) and egg-sac examine not built."
+                ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/sarachnis.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Private instance cleanup, logout ejection, and grave-outside-thick-web death recovery need a qualifying live capture."
+                ]
               }
             ]
           }
@@ -52648,57 +53119,94 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
-            "wikiConflicts": [],
+            "docs": [
+              "docs/audits/boss-fights-wilderness-simple.md"
+            ],
+            "wikiConflicts": [
+              "Corrosive spit tick interval: capture 3456 shows corrosion splats ~6 ticks apart (2526, 2533, 2539, 2545), while data keeps every: 5 from a Wiki-derived capture."
+            ],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Shellbane gryphon core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a post-2026-07-22 rev 243 normal-world Shellbane gryphon kill in the Great Conch private cave (Elder Nama entry, scoreboard, full corrosion duration, knockback stun counter, loot)."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Great Conch private cave entry, Elder Nama rules/clue-step entry, Statistics scoreboard, and 20-tick respawn have no capture (3456 is the Little Pearl quest fight)."
                 ]
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
+                "rsprox": [
+                  {
+                    "id": "3456",
+                    "visibility": "public",
+                    "revision": 235,
+                    "captureDate": "2025-11-20",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Recorded game message colours & exact text for whirlwind flaps, burst, corrosive spit start/stop (ticks 2481, 2526, 2547)",
+                      "Whirlwind, burst, and corrosive spit sequence in Troubled Tortugans fight"
+                    ],
+                    "excerptRef": "docs/audits/boss-fights-wilderness-simple.md"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Special cadence (\"every fourth attack\") is calibrated without a Wiki figure.",
+                  "Knockback counter omits \"knock it back one tile\" and \"one additional attack free of attack delay\".",
+                  "Corrosion spacing (every: 5 vs ~6 ticks in 3456) and devastating/regains message strings need a longer rev 243 capture (Wiki changed 2026-07-22)."
                 ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Great Conch kill drops, broken-drop repairs, and scoreboard updates lack a live capture."
                 ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Private cave exit, death, and logout recovery need a qualifying live capture."
                 ]
               }
             ]
@@ -52824,57 +53332,79 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
+            "docs": [
+              "docs/audits/boss-fights-slayer.md",
+              "docs/skotizo.md"
+            ],
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Skotizo core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a qualifying normal-world rev 243 Skotizo kill (Dark Totem altar entry, altar wake/Arclight disable, reanimated demon chant & spawn, dark ankou spawn, kill & portal exit). Public hits 3329/3323 are Grid Master."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Public recordings 3329 and 3323 are Grid Master worlds; normal-world Dark Totem entry and instance setup need a capture."
+                ],
+                "notes": "Grid Master capture 3329 corroborated chant \"Gar mulno ful taglo!\", spotanim 188, area sound 1930, and 6-tick anims 69/4680; excluded from normal-world rsprox-partial."
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Wiki infobox lists \"attack speed = Random\"; code uses fixed 6 ticks (consistent with Grid Master 3329 pairs, unverified on normal world).",
+                  "Normal-world fight capture needed."
                 ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Drop table, dark claw/jar/pet rolls, and kill credit need a qualifying normal-world capture."
                 ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Exit portal, death recovery, and instance teardown need a qualifying normal-world capture."
                 ]
               }
             ]
@@ -53178,62 +53708,80 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
+            "docs": [
+              "docs/audits/boss-fights-slayer.md",
+              "docs/thermonuclear-smoke-devil.md"
+            ],
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Thermonuclear smoke devil core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a qualifying normal-world rev 243 Thermonuclear smoke devil kill (2-tick cadence, walk-through behaviour, 15-tick respawn, death/exit). Public hits 1161/1158 are Leagues VI; 1510 has only 2 matches."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Smoke gear requirement and 15-tick respawn need normal-world capture confirmation (1161/1158 are Leagues VI)."
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "notes": "Leagues VI capture 1161 corroborated 2-tick attack anim 3847; excluded from normal-world rsprox-partial."
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Engine-level gap: Wiki specifies \"magical ranged\" accuracy (NPC ranged level 310 vs player magic defence), while engine CombatType.MAGIC uses NPC magic level (1).",
+                  "Needs qualifying normal-world fight capture."
+                ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Drop table, kill credit, and respawn need a qualifying normal-world capture."
+                ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-slayer.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                  "Dungeon exit and death recovery need a qualifying normal-world capture."
+                ]
               }
             ]
           }
@@ -54642,57 +55190,79 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
+            "docs": [
+              "docs/audits/boss-fights-wilderness-simple.md"
+            ],
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Zalcano core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a qualifying normal-world rev 243 Zalcano fight (entry/peek, rock/symbol/shockwave intervals, golem summon projectile, reward & MVP messages)."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Captures 4056 and 4057 are Leagues VI (non-qualifying for normal-world parity); normal-world entry/peek/prison capture is needed."
+                ],
+                "notes": "Leagues VI captures 4056/4057 (rev 237) corroborated entry/peek and fight lines but do not qualify for normal-world rsprox-partial."
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Attack interval (every: [8, 12]), glowing-rock move (45 ticks), boulder count, and golem walk speed are calibrated estimates.",
+                  "Red ball projectile summoning the golem is not sent (spawn graphic stands in for it).",
+                  "Normal-world fight capture needed (4057 is Leagues VI)."
                 ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Contribution thresholds, MVP bonus, shard/unique/pet rolls, and loot messages lack a normal-world capture."
                 ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Death, exit, and disconnect recovery inside Zalcano prison lack a normal-world capture."
                 ]
               }
             ]
@@ -54964,57 +55534,77 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
+            "docs": [
+              "docs/audits/boss-fights-wilderness-simple.md"
+            ],
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Deranged archaeologist core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a qualifying normal-world rev 243 Deranged archaeologist fight (true melee animation to replace cache-list 425 HUMAN_UNARMED_DEF, 5x5 vs 9x9 scatter, kill & respawn). Public hit 83 has no fight."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Public recording 83 contains Tar Swamp skilling only; no fight capture exists."
                 ]
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Melee animation uses 425 (HUMAN_UNARMED_DEF from cache list) and is likely wrong pending a live capture.",
+                  "Rare 9x9 special book scatter outliers are not modelled (5x5 only)."
                 ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Drops, kill credit, and respawn timing need a qualifying live fight capture."
                 ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/audits/boss-fights-wilderness-simple.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Tar Swamp combat retreat/death recovery behaviour needs a qualifying live fight capture."
                 ]
               }
             ]
@@ -55275,57 +55865,125 @@
             ],
             "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
-            "wikiConflicts": [],
+            "docs": [
+              "docs/ides-of-milk.md"
+            ],
+            "wikiConflicts": [
+              "Respawn timing: local post-quest captures (105374/105358-105383) showed 35 ticks from KC message and 12 from cowbell ring vs OSRS Wiki 36 and 13; code retains 36/13 pending tick-origin verification."
+            ],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Brutus core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a qualifying normal-world rev 243 post-quest Brutus kill (loot, respawn timing, 15-tick anti-safespot, cowbell ring).",
+                "Record a qualifying normal-world rev 243 Demonic Brutus kill (3 ghost bulls, clockwise/counter-clockwise order, 2/3 & 1/3 HP transitions, phase-2 orbs, 487 heal)."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "audit": {
+                  "ref": "docs/ides-of-milk.md",
+                  "date": "2026-12-20"
+                },
+                "rsprox": [
+                  {
+                    "id": "4153",
+                    "visibility": "public",
+                    "revision": 238,
+                    "captureDate": "2026-05-21",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Private cow field entry (+2 ticks move to 3262,3294, local gate replacements, Brutus 15626 spawn anim 13790 with 58 HP)",
+                      "Controls unlock at +4 ticks"
+                    ],
+                    "excerptRef": "docs/ides-of-milk.md"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Respawn timing difference (35/12 ticks in local sessions 105374/105358-105383 vs Wiki 36/13) and RuneLite respawn-overlay mismatch (#2164).",
+                  "Canonical world-spawn anchors for Cassius and mapped pen bull are inferred from roaming envelope."
+                ],
+                "notes": "Local rev 240/241 captures (105374, 105346, 105358-105383) also updated post-quest gate/cowbell/music/exit messages in docs/ides-of-milk.md; their world mode is not stated in the doc so only public 4153 is listed as qualifying."
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "audit": {
+                  "ref": "docs/ides-of-milk.md",
+                  "date": "2026-12-20"
+                },
+                "rsprox": [
+                  {
+                    "id": "4153",
+                    "visibility": "public",
+                    "revision": 238,
+                    "captureDate": "2026-05-21",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Quest melee (anim 13783, 5-tick recovery, max 3), specials (8-tick recovery, overheads)",
+                      "Charge exact-move (cycle 562, anim 13778, 60 cycles / 2 ticks after cycle-558 growl)",
+                      "Stomp (anim 13785, gfx 3588, fresh footprint per snort: cycle 602 -> 606) and coordinate facing release",
+                      "+100% combat XP bonus"
+                    ],
+                    "excerptRef": "docs/ides-of-milk.md"
+                  }
+                ],
                 "uncovered": [
-                  "Task is marked in-progress in osrs-progress.json; remaining behaviour requires implementation and Wiki/RSProx verification."
+                  "Post-quest 3-tick charge windup and Brutus 15-tick anti-safespot / obstacle-push behaviour not captured or modelled.",
+                  "Demonic Brutus unmodelled mechanics: 3 ghost bulls and clockwise/counter-clockwise order, faster specials at 2/3 HP, phase-2 orbs, enchanted-bolt immunity."
                 ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/ides-of-milk.md",
+                  "date": "2026-12-20"
+                },
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Post-quest Brutus and Demonic Brutus drop tables, 116 Slayer XP, item-on-Brutus messages, and Cow31337Killer outfit message are Wiki-verified only (4153 is the quest kill with suppressed loot)."
                 ]
               },
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "audit": {
+                  "ref": "docs/ides-of-milk.md",
+                  "date": "2026-12-20"
+                },
+                "rsprox": [
+                  {
+                    "id": "4153",
+                    "visibility": "public",
+                    "revision": 238,
+                    "captureDate": "2026-05-21",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Quest non-lethal melee floor (cannot drop below 1 HP) and private field return/restoration"
+                    ],
+                    "excerptRef": "docs/ides-of-milk.md"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Post-quest death recovery and Demonic Brutus death/logout recovery need qualifying live captures."
                 ]
               }
             ]
