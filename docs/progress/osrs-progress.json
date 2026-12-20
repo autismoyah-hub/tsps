@@ -49441,58 +49441,122 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a full rev 243 normal-world Gemstone Crab cycle across all three Tlati Rainforest mines (crawl-through at Mine 2, full lifetime, burrow, shell mining + refusal messages, director dialogue, varp 4825)."
+                "Record a rev 243 normal-world player mining the crab shell (14780) to verify shell mining/refusal/crumble chat messages, pickaxe swing timing, and shell idle graphic interval.",
+                "Record Gemstone crab director (14781/14782) dialogue, HUD clear timing after burrow, and quadrant hit targeting."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "wiki-verified",
+                "state": "rsprox-partial",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
                   "ref": "docs/gemstone-crab.md",
                   "date": "2026-12-20"
                 },
-                "rsprox": [],
-                "uncovered": [
-                  "Mine 2 landing tile and all three mine/multi-combat area rectangles come from OpenRune rather than captures.",
-                  "HUD green colours (303:13-15) and Gemstone crab director (14781/14782) dialogue are not built yet.",
-                  "Prior captures referenced in docs/audits/boss-fights.md (1156, 1098) are Leagues VI; normal-world capture of a full mine cycle is needed."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:e6a7fb89742846ab9310683e0a033f3b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-01",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Burrow (1382, anim 12482 + gfx 3454), announce + loc 32740 (+2 ticks), shell 14780 + gfx 3452 (+4 ticks), next crab rise (+29 ticks)",
+                      "Mine 2 crawl landing tile (1352, 3122) at tick 1392 (1 tile east of prior OpenRune guess 1351, 3122)"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/e6a7fb89742846ab9310683e0a033f3b/?from=1380&to=1420#t1380"
+                  },
+                  {
+                    "id": "rsprox.com:598f5cc8f41148bda65c723b8fa1995b",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-25",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Mine 2 landing (1352, 3122) confirmed at ticks 2116 and 3083; Mine 1 landing (1277, 3168) at tick 3083",
+                      "Boss HUD colours 303:14-16 (25600, 576, 800) and script 2376/2887"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/598f5cc8f41148bda65c723b8fa1995b/?from=2108&to=2145#t2108"
+                  }
                 ],
-                "notes": "docs/gemstone-crab.md used two live captures (Leagues VI 1156/1098 in boss-fights.md); kept wiki-verified until verified on a qualifying normal-world capture."
+                "uncovered": [
+                  "Mine HUD area rectangles remain OpenRune estimates.",
+                  "Gemstone crab director (14781/14782) dialogue is not built yet."
+                ]
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
                   "ref": "docs/gemstone-crab.md",
                   "date": "2026-12-20"
                 },
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:bb9afae5127f40459476c57b3b2572cf",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-13",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Captured hpbar_hud_basehp lifetime = 903 ticks (varp 1682 = 59179910 at tick 2135)"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/bb9afae5127f40459476c57b3b2572cf/?from=2128&to=2142#t2128"
+                  },
+                  {
+                    "id": "rsprox.com:e6a7fb89742846ab9310683e0a033f3b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-01",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Captured hpbar_hud_basehp lifetime = 913 ticks (varp 1682 = 59835280 at tick 1419)"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/e6a7fb89742846ab9310683e0a033f3b/?from=1380&to=1420#t1419"
+                  }
+                ],
                 "uncovered": [
-                  "Lifetime range (918-1086 ticks), quadrant wedge hit selection, 3-6 attack target switching, and 0/1 hit chance without accuracy roll are guesses/OpenRune estimates.",
-                  "Overkill rule (\"no overkill experience loss\") and Ruby bolt special 300-HP cap are not built yet."
+                  "Exact lifetime RNG distribution, quadrant wedge targeting, 3-6 attack target switching, and 0/1 hit accuracy remain OpenRune/estimated.",
+                  "Overkill XP rule and Ruby bolt 300-HP cap are not built yet."
                 ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "wiki-verified",
+                "state": "rsprox-partial",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
                   "ref": "docs/gemstone-crab.md",
                   "date": "2026-12-20"
                 },
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:e6a7fb89742846ab9310683e0a033f3b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-01",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Burrow + 4 ticks eligibility message and varp 4825 (total_gemstone_crab_kills) increment at tick 1386"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/e6a7fb89742846ab9310683e0a033f3b/?from=1380&to=1420#t1386"
+                  }
+                ],
                 "uncovered": [
-                  "Kill count varp 4825 (total_gemstone_crab_kills) is not built.",
-                  "Shell mining/refusal/crumble chat messages, shell crumble timing (4 ticks), idle gfx repeat (14 ticks), and mine-vs-world broadcast scope are guessed rather than captured."
+                  "Shell mining/refusal/crumble chat messages, 4-tick crumble animation timing, and 14-tick shell idle gfx repeat remain uncaptured.",
+                  "Broadcast scope (mine-only vs world-wide) is unconfirmed."
                 ]
               },
               {
@@ -49507,7 +49571,7 @@
                 },
                 "rsprox": [],
                 "uncovered": [
-                  "HUD clearing delay after burrow (11 ticks) is a guess; death/logout recovery at the mines is uncaptured."
+                  "HUD clearing delay after burrow (11 ticks) is guessed; death/logout recovery at the mines is uncaptured."
                 ]
               }
             ]
