@@ -941,13 +941,13 @@
         "latestChangeDate": "2020-05-14"
       },
       "publicArchive": {
-        "query": "varbit:2378",
-        "totalHits": 1,
-        "qualifyingHits": 0,
-        "newestQualifyingId": null,
-        "newestQualifyingDate": null,
-        "newestQualifyingRevision": null,
-        "newestQualifyingWorldActivity": null
+        "query": "varp:62 OR varbit:2378",
+        "totalHits": 3,
+        "qualifyingHits": 2,
+        "newestQualifyingId": "3243",
+        "newestQualifyingDate": "2025-09-14",
+        "newestQualifyingRevision": 233,
+        "newestQualifyingWorldActivity": "-"
       },
       "rsproxCom": {
         "query": "key=quest:Goblin Diplomacy",

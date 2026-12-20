@@ -250,10 +250,15 @@ export async function queryRsprox(searchHints, targetMode, { fetchImpl = fetch, 
 export function buildRsproxComSearchParams(itemKey, itemName) {
   const cleanName = String(itemName ?? '').replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
   if (String(itemKey ?? '').startsWith('Quests/')) {
-    // rsprox.com rejects "&" inside event keys (HTTP 400 "Invalid key."), so quest names such as
-    // "Romeo & Juliet" use the documented trailing-"*" prefix key on the text before the "&".
-    const keyValue = cleanName.includes('&') ? `${cleanName.split('&')[0].trim()}*` : cleanName;
-    return { label: `key=quest:${keyValue}`, params: new URLSearchParams({ format: 'json', key: `quest:${keyValue}` }) };
+    // rsprox.com event keys accept only letters, digits, spaces and ' : . - (anything else, e.g. "&", "!",
+    // "?", ",", "(", "/", returns HTTP 400 "Invalid key."), so a quest name with another character uses the
+    // documented trailing-"*" prefix key on the text before it ("Romeo & Juliet" -> "quest:Romeo*").
+    const unsafe = cleanName.search(/[^A-Za-z0-9 ':.-]/);
+    const prefix = unsafe === -1 ? cleanName : cleanName.slice(0, unsafe).trim();
+    if (prefix) {
+      const keyValue = unsafe === -1 ? cleanName : `${prefix}*`;
+      return { label: `key=quest:${keyValue}`, params: new URLSearchParams({ format: 'json', key: `quest:${keyValue}` }) };
+    }
   }
   return { label: `q="${cleanName}"`, params: new URLSearchParams({ format: 'json', q: `"${cleanName}"` }) };
 }

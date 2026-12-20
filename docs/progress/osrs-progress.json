@@ -5720,7 +5720,7 @@
                     "covered": [
                       "Flex unlock mesbox (903), Flex prompts (949, 970), \"You combine the cooked meat and bread to make a Steak sandwich!\" (1290), sandwich and drink hand-ins (1337, 1516), RPS boxes (1593-1649), rubble (1950), bag and coins (2255, 2261) match TSPS/transcript text"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/47c392abf2b04b3282b51bbc63abc81e/?from=2287&to=2303#t2287"
+                    "excerptRef": "https://rsprox.com/recordings/47c392abf2b04b3282b51bbc63abc81e/?from=903#t903"
                   }
                 ],
                 "uncovered": [
@@ -5768,7 +5768,7 @@
                 ],
                 "uncovered": [
                   "Live rev 243 opens quest_rating (983, chatbox) with the quest name on the completion tick; TSPS QuestRuntime opens no 983 (47c392ab tick 2293, 6e92e721 tick 2080)",
-                  "Journal text not in any deep window",
+                  "Journal text not in any examined rsprox.com window",
                   "Coins read from the scroll only; inventory not decoded"
                 ]
               }
@@ -6612,10 +6612,9 @@
                   }
                 ],
                 "uncovered": [
-                  "Ticks 1488-1512: live goes from \"I have all of those ingredients on me already!\" straight to the three \"Here's a ...\" lines with no \"That's an odd coincidence...\" line or hand-in box (player carried a bottomless milk bucket); TSPS plays the vci6DY path; packet window not pulled",
-                  "\"Where do I find...\" answers, partial returns, the No branch and post-quest dialogue have no rsprox.com deep window"
-                ],
-                "notes": "The 1488-1512 sequence is a candidate mismatch (see proposal .md); not credited."
+                  "\"Where do I find...\" answers, partial returns, the No branch and post-quest dialogue have no examined rsprox.com window",
+                  "Ticks 1488-1512 of c221acf6 are not a dialogue mismatch: the player opened the quest list at 1492 (interface 119), closing the conversation, and re-talked to the Cook at 1506; the uninterrupted carried-all hand-in line order is not captured."
+                ]
               },
               {
                 "id": "implement-objectives-and-world-interactions",
@@ -6629,7 +6628,7 @@
                 },
                 "rsprox": [],
                 "uncovered": [
-                  "No deep window covers gathering; docs/quests/cooks-assistant/README.md keeps wheat, hopper, controls, flour bin and dairy cow timing differences open",
+                  "No examined rsprox.com window covers gathering; docs/quests/cooks-assistant/README.md keeps wheat, hopper, controls, flour bin and dairy cow timing differences open",
                   "Hand-in with a bottomless milk bucket at the start is a candidate mismatch (dialogue aspect)",
                   "Item removal on each \"Here's a ...\" line rests on local captures cited in the doc, not on a rsprox.com window"
                 ],
@@ -6654,16 +6653,17 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
+                      "Stage 1 journal (interface 119) opened at t1492 with all three ingredients carried: title and six lines (milk, flour, egg order) match CooksAssistant.Quest.js journal text and MISSING_LIST_ORDER; capture postdates the 14 January 2026 journal rewrite",
                       "Completion at tick 1524: varp 29 1->2 (completionValue 2), varp 101 5->6 (+1), \"Congratulations, you've completed a quest: Cook's Assistant\", jingle 152, +300 Cooking XP",
                       "Scroll 153:4 \"You have completed Cook's Assistant!\", 153:9 \"1 Quest Point\", 153:10 \"300 Cooking XP\" as rewardLines builds them",
-                      "Cooking level-up message only after the scroll closes (1529/1530), as QuestRuntime holds level-ups behind the scroll"
+                      "Cooking level-up message only after the scroll closes (1529/1530), as QuestRuntime holds level-ups behind the scroll",
+                      "Completion t1524: quest scroll model 153:5 = obj 1891 (cake), matching scrollItemId CAKE"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/c221acf6f68b47eb96e6a98193df3e39/?from=1518&to=1534#t1518"
+                    "excerptRef": "https://rsprox.com/recordings/c221acf6f68b47eb96e6a98193df3e39/?from=1486#t1486"
                   }
                 ],
                 "uncovered": [
-                  "Journal text (changed 14 January 2026) is not in any rsprox.com deep window; TSPS cites local captures",
-                  "Scroll item model (cake) is not in the filtered lines",
+                  "Journal at stage 0, stage 1 with missing or handed-in ingredients, and the completed journal are not captured on rev 241-243.",
                   "The range unlock is not exercised in a capture",
                   "No rev 243 completion window (quest_rating 983 behaviour unchecked for this quest)"
                 ]
@@ -7141,7 +7141,7 @@
                 },
                 "rsprox": [],
                 "uncovered": [
-                  "No rsprox.com deep start window: varbit 2561 0->1 and the 1-coin payment are not compared against a public capture (TSPS cites local captures)",
+                  "No examined rsprox.com start window: varbit 2561 0->1 and the 1-coin payment are not compared against a public capture (TSPS cites local captures)",
                   "Combat-level warning box not compared",
                   "Relog restore of stage and incantation not captured"
                 ],
@@ -7170,7 +7170,7 @@
                       "Timeline 479-524: summoning lines (Denath, \"Arise, Delrith!\", \"Who's that?\") and \"Now what was that incantation again?\" match",
                       "Timeline 608-615: Aris \"I have a little something here for you, young one...\" and the reply match the Aris lamp-claim variant TSPS selects"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/6b362d4666b3425d8978126d75a5a5d9/?from=567&to=583#t567"
+                    "excerptRef": "https://rsprox.com/recordings/6b362d4666b3425d8978126d75a5a5d9/?from=237#t237"
                   },
                   {
                     "id": "rsprox.com:885e3d5b022c47b7b33b0f2f78374532",
@@ -7182,7 +7182,7 @@
                     "covered": [
                       "Timeline 288-348 summoning and incantation lines and 428-434 Aris lamp-gift lines match the transcript"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/885e3d5b022c47b7b33b0f2f78374532/?from=386&to=402#t386"
+                    "excerptRef": "https://rsprox.com/recordings/885e3d5b022c47b7b33b0f2f78374532/?from=288#t288"
                   },
                   {
                     "id": "3219",
@@ -7198,7 +7198,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Rovin, Traiborn, drain, Wally vision and incantation menus have no rsprox.com deep window",
+                  "Rovin, Traiborn, drain, Wally vision and incantation menus have no examined rsprox.com window",
                   "rsprox.net 3219 predates the 3 November 2026 Aris lamp-claim change"
                 ]
               },
@@ -7240,7 +7240,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Bones, keys, drain and Silverlight case steps are not in a deep window",
+                  "Bones, keys, drain and Silverlight case steps are not in an examined rsprox.com window",
                   "Delrith's damage and weakened timeout are not compared"
                 ]
               },
@@ -7284,7 +7284,7 @@
                 "uncovered": [
                   "TSPS sends varp 101 with the stage on Continue (570); live sends it at 573, 3 ticks later",
                   "Live rev 243 opens quest_rating (983, chatbox) with the quest name on the completion tick; TSPS QuestRuntime opens no 983 (6b362d46 tick 573, 885e3d5b tick 392)",
-                  "Journal text (changed 14 January 2026) not in any deep window",
+                  "Journal text (changed 14 January 2026) not in any examined rsprox.com window",
                   "Lamp XP only from recording facts (+2,000 Attack in 6b362d46), not decoded packets; Kudos not checked"
                 ]
               }
@@ -7554,7 +7554,7 @@
                 ],
                 "uncovered": [
                   "Live rev 243 opens quest_rating (983, chatbox) with the quest name on the completion tick; TSPS QuestRuntime opens no 983 (379eaee5 tick 2245)",
-                  "Journal text is not in a deep window (TSPS cites local 105413)",
+                  "Journal text is not in an examined rsprox.com window (TSPS cites local 105413)",
                   "Coin amount read from the scroll only; inventory update not decoded"
                 ]
               }
@@ -8495,7 +8495,8 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "t1023 varp 101 +4, completion message, jingle 153, scroll 'You have completed Ernest the Chicken!', '4 Quest Points', 'An Antique Lamp', '500 Coins' (rewardOrder xp, other, item)",
-                      "t1028 lamp result 'Your wish has been granted! You have been awarded 500 Slayer experience!' matches QuestRewardLamps 500 XP text"
+                      "t1028 lamp result 'Your wish has been granted! You have been awarded 500 Slayer experience!' matches QuestRewardLamps 500 XP text",
+                      "Completion t1023: scroll model 153:5 = obj 314 (feather), matching scrollItemId"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/2576473a863e4e7bbdff61089e510c96/?from=1017&to=1033#t1017"
                   },
@@ -8514,8 +8515,7 @@
                 ],
                 "uncovered": [
                   "Completion in rev 243 captures also opens quest_rating (983) in the chatbox; QuestRuntime never opens it (runtime-wide gap)",
-                  "Journal not-started and stage 1 pages (14 Jan 2026 journal change) not captured",
-                  "Scroll model (feather) not in the pulled lines"
+                  "Journal not-started and stage 1 pages (14 Jan 2026 journal change) not captured"
                 ],
                 "notes": "Both captures (December 2026) postdate the Wiki 3 Nov 2026 reward change (500 coins + 500 XP lamp). taskDetails still says 300 coins (stale)."
               }
@@ -9112,6 +9112,7 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
+              "varp:62",
               "varbit:2378"
             ],
             "verifiedCommit": "b2ad265e46b974bdaca4035e5fae1dea05dfb083",
@@ -9151,7 +9152,8 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "t1673 'You've started a new quest: Goblin Diplomacy' on 'Yep, bring us orange armour.' - matches handleLine (GoblinDiplomacy.Quest.js:288-293)"
+                      "t1673 'You've started a new quest: Goblin Diplomacy' on 'Yep, bring us orange armour.' - matches handleLine (GoblinDiplomacy.Quest.js:288-293)",
+                      "Start t1673: varp 62 (goblinquest) / varbit 2378 (gobdip_main) 0->3, matching TSPS varbitValue 3 for STAGE_STARTED (GoblinDiplomacy.Quest.js:634)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/d197c6b7bed8405f839e1481e466a95e/?from=1667&to=1683#t1667"
                   },
@@ -9163,13 +9165,14 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "t565 start message on 'Yep, bring us orange armour.'; with orange mail carried 'I have some orange armour here.' follows at t569"
+                      "t565 start message on 'Yep, bring us orange armour.'; with orange mail carried 'I have some orange armour here.' follows at t569",
+                      "Start t565: varp 62 0->3, matching TSPS varbitValue 3 for STAGE_STARTED"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/d6cfc3ea671d48f8b9c212de8c00dd2c/?from=559&to=575#t559"
                   }
                 ],
                 "uncovered": [
-                  "varbit 2378 values (3/4/5/6) not present in the pulled windows",
+                  "Intermediate varbit 2378 values 4/5 at each mail fitting are not captured; live writes 5->6 on the completion tick (d197c6b7 t1796, d6cfc3ea t745) while TSPS maps STAGE_BROWN_ACCEPTED to 6 before completion; the order of those writes is not compared.",
                   "Logout/login restore not captured"
                 ],
                 "notes": "Wiki (rev 15422069): start General Bentnoze or Wartface, no requirements, 5 QP."
@@ -9263,7 +9266,8 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "t747-748 200 Crafting XP, varp 101 +5, completion message, jingle 153, scroll '5 Quest Points', '200 Crafting XP', 'A Gold Bar' match registerQuest"
+                      "t747-748 200 Crafting XP, varp 101 +5, completion message, jingle 153, scroll '5 Quest Points', '200 Crafting XP', 'A Gold Bar' match registerQuest",
+                      "Completion t745-748: varp 62 ->6, varp 101 25->30 (+5 QP), scroll model 153:5 = obj 288"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/d6cfc3ea671d48f8b9c212de8c00dd2c/?from=742&to=758#t742"
                   },
@@ -9275,7 +9279,8 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "t1798-1799 Crafting XP then completion message, jingle 153 and the same three scroll lines"
+                      "t1798-1799 Crafting XP then completion message, jingle 153 and the same three scroll lines",
+                      "Completion t1796-1799: varbit 2378 5->6, varp 101 11->16 (+5 QP), scroll model 153:5 = obj 288 (goblin mail), matching questPoints 5 and scrollItemId GOBLIN_MAIL"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/d197c6b7bed8405f839e1481e466a95e/?from=1793&to=1809#t1793"
                   }
@@ -9865,11 +9870,24 @@
                   "ref": "docs/quests/imp-catcher/README.md",
                   "date": "2026-12-20"
                 },
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:f2d78b6760e1404bb83717557c94b738",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-17",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Start t6512: varp 160 (imp) 0->1, matching startedValue 1"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f2d78b6760e1404bb83717557c94b738/?from=6506&to=6522#t6506"
+                  }
+                ],
                 "uncovered": [
                   "Bug: capture f2d78b67 t6512 sends 'You've started a new quest: Imp Catcher' after Yes; ImpCatcher.Quest.js handleStartHook (221-225) sets the stage but sends no start message",
-                  "varp 160 start/complete values (1/2) not present in the pulled windows",
-                  "Requirement-free start checked against the Wiki only"
+                  "Requirement-free start checked against the Wiki only",
+                  "varp 160 1->2 is not in the examined completion window (f2d78b67 t6555-6571)."
                 ],
                 "notes": "Wiki (rev 15375330): start Wizard Mizgog top floor of the Wizards' Tower, no requirements, 1 QP - matches registerQuest. State left unverified because of the missing start message."
               },
@@ -9941,15 +9959,16 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "Completion t6558-6561: fades t6558/t6559, 'The wizard hands you an amulet.' + Magic stat update t6559, completion message + jingle 153 two ticks later at t6561 (TSPS ritual +17/+19)",
-                      "Scroll t6561: 'You have completed Imp Catcher!', '1 Quest Point', '875 Magic XP', 'An Amulet of Accuracy' match registerQuest"
+                      "Scroll t6561: 'You have completed Imp Catcher!', '1 Quest Point', '875 Magic XP', 'An Amulet of Accuracy' match registerQuest",
+                      "Completion t6561: varp 101 95->96 (+1 QP) and scroll model 153:5 = obj 1478 (amulet of accuracy), matching questPoints 1 and scrollItemId"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/f2d78b6760e1404bb83717557c94b738/?from=6555&to=6571#t6555"
                   }
                 ],
                 "uncovered": [
                   "Completion in rev 243 captures also opens quest_rating (983) in the chatbox; QuestRuntime never opens it (runtime-wide gap)",
-                  "varp 101 +1 and varp 160 1->2 not present in the pulled window",
-                  "Journal text at every stage not captured"
+                  "Journal text at every stage not captured",
+                  "varp 160 1->2 is not in the examined completion window (t6555-6571)."
                 ]
               }
             ]
@@ -10384,7 +10403,7 @@
                       "Brother Brace lines ticks 966-978 match",
                       "Magic Instructor lines ticks 1002, 1014, 1044, 1056-1059 and boxes 1015, 1058 match"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/f31903ebe79747f59829d457af41bf24/?from=1022&to=1038#t1022"
+                    "excerptRef": "https://rsprox.com/recordings/f31903ebe79747f59829d457af41bf24/?from=660#t660"
                   }
                 ],
                 "uncovered": [
@@ -10687,12 +10706,12 @@
                       "Fireplace panel and gem order sapphire, diamond, zenyte, emerald, onyx, ruby ticks 1038-1086 match GEM_ORDER",
                       "Mirror refusal messages ticks 1196-1302 and knife message tick 1634 match"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/9105ee12712c45c9a9b914fc02b94c1b/?from=1662&to=1678#t1662"
+                    "excerptRef": "https://rsprox.com/recordings/9105ee12712c45c9a9b914fc02b94c1b/?from=383#t383"
                   }
                 ],
                 "uncovered": [
                   "Wrong piano and gem attempts, scene timing, NPC movement and instance behaviour not compared.",
-                  "Stage writes between start and completion not in the pulled windows."
+                  "Stage writes between start and completion not in the examined rsprox.com windows."
                 ]
               },
               {
@@ -10726,14 +10745,14 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Completion tick 1668: same scroll lines, jingle 153, chat 'Congratulations, you've completed a quest: Misthalin Mystery'"
+                      "Completion tick 1668: same scroll lines, jingle 153, chat 'Congratulations, you've completed a quest: Misthalin Mystery'",
+                      "Completion t1668: scroll model 153:5 = obj 21059 (killer's knife), matching scrollItemId"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/9105ee12712c45c9a9b914fc02b94c1b/?from=1662&to=1678#t1662"
                   }
                 ],
                 "uncovered": [
                   "Live opens the quest_rating interface 983 with the scroll (ticks 1668/3745); the shared TSPS runtime does not.",
-                  "Scroll item model (TSPS: killer's knife) not in the filtered window.",
                   "Journal text at any stage not captured (journal changed 14 January 2026).",
                   "Level-up message ordering after the scroll is a documented open shared-runtime issue."
                 ]
@@ -11453,12 +11472,12 @@
                       "Wydin employment lines ticks 568-586 match",
                       "Frank rum hand-over lines and key box ticks 662-688 match"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/f1b344438d2e40c9aff4ee9d2567d0bd/?from=348&to=364#t348"
+                    "excerptRef": "https://rsprox.com/recordings/f1b344438d2e40c9aff4ee9d2567d0bd/?from=329#t329"
                   }
                 ],
                 "uncovered": [
                   "Mismatch: live player line 'Ok, I will bring you some Karamja Rum.' (ticks 354/3286); TSPS keeps the Wiki 'Ok, I will bring you some rum.' (recorded difference in docs/f2p-coastal-parity.md).",
-                  "'No.' start branch, customs search conversation and Frank post-quest lines not in the pulled windows."
+                  "'No.' start branch, customs search conversation and Frank post-quest lines not in the examined rsprox.com windows."
                 ]
               },
               {
@@ -11490,7 +11509,7 @@
                   }
                 ],
                 "uncovered": [
-                  "The first dig and gardener spawn are not in either window; TSPS requires two digs (first wakes the gardener), unverified against capture.",
+                  "The first dig and gardener spawn are not in either examined window; TSPS requires two digs (first wakes the gardener), unverified against capture.",
                   "Banana crate edge cases, teleport-with-rum and customs confiscation not compared here."
                 ]
               },
@@ -11513,7 +11532,8 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Completion tick 3812: jingle 153, varp 101 +2, scroll lines '2 Quest Points', '800 Cooking XP', 'One-Eyed Hector's Treasure', 800 Cooking XP stat update"
+                      "Completion tick 3812: jingle 153, varp 101 +2, scroll lines '2 Quest Points', '800 Cooking XP', 'One-Eyed Hector's Treasure', 800 Cooking XP stat update",
+                      "Completion t3812: scroll model 153:5 = obj 7956 (casket), matching scrollItemId"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/1bf7a1b86e094f7d96379abca7b8dc91/?from=3806&to=3822#t3806"
                   },
@@ -11533,7 +11553,7 @@
                 "uncovered": [
                   "Casket contents (450 coins, gold ring, emerald) not decoded from inventory updates.",
                   "Live opens quest_rating interface 983 with the scroll; the shared TSPS runtime does not.",
-                  "Scroll item model not in the filtered window; journal stages 3-4 not captured.",
+                  "Journal stages 3-4 not captured.",
                   "Pay-fare unlock after completion (Wiki reward) not verified in TSPS."
                 ]
               }
@@ -12194,7 +12214,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Intermediate stages 20/30/31/40/50/100 not in the pulled windows.",
+                  "Intermediate stages 20/30/31/40/50/100 not in the examined rsprox.com windows.",
                   "No Wiki requirements beyond surviving jail guards; refusal branch not captured."
                 ]
               },
@@ -12219,7 +12239,7 @@
                     "covered": [
                       "Hassan, Osman, Ned, Aggie, Leela, Lady Keli, Joe and Prince Ali lines ticks 442-1262 match the transcript dump"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=1413&to=1429#t1413"
+                    "excerptRef": "https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=442#t442"
                   },
                   {
                     "id": "rsprox.com:02f343d46534479c9c5e0da30d1b49c3",
@@ -12231,7 +12251,7 @@
                     "covered": [
                       "Same conversations ticks 654-1431 match, including Leela's return 'I do indeed.'"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/02f343d46534479c9c5e0da30d1b49c3/?from=1600&to=1616#t1600"
+                    "excerptRef": "https://rsprox.com/recordings/02f343d46534479c9c5e0da30d1b49c3/?from=654#t654"
                   }
                 ],
                 "uncovered": [
@@ -12263,7 +12283,7 @@
                       "Key imprint boxes ticks 978/991 match",
                       "Beer hand-over boxes ticks 1195/1212, Keli tie box 1229 and prince escape box 1262 match"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=1413&to=1429#t1413"
+                    "excerptRef": "https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=739#t739"
                   }
                 ],
                 "uncovered": [
@@ -12779,15 +12799,16 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Start menu tick 2325, then 'You've started a new quest: The Restless Ghost' with 'Okay, let me help then.' at tick 2327"
+                      "Start menu tick 2325, then 'You've started a new quest: The Restless Ghost' with 'Okay, let me help then.' at tick 2327",
+                      "Start t2327: varp 107 (prieststart) 0->1, matching startedValue 1"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/b63de824bdba4e69aa92d65753388aa8/?from=2321&to=2337#t2321"
                   }
                 ],
                 "uncovered": [
                   "Mismatch: live sends 'You've started a new quest' at tick 2327; TSPS handleStartHook sets stage 1 but sends no start message.",
-                  "varp 107 and varp 101 writes are not in the filtered start/complete windows; startedValue 1, completionValue 5 and questPoints 1 unverified against capture.",
-                  "Start menu options 'Yes.'/'No.' vs TSPS 'Yes'/'Goodbye.' is a documented open dialogue-data difference."
+                  "Start menu options 'Yes.'/'No.' vs TSPS 'Yes'/'Goodbye.' is a documented open dialogue-data difference.",
+                  "varp 107 4->5 is not in the examined completion window (b63de824 t2651-2667), so completionValue 5 is not compared against capture."
                 ]
               },
               {
@@ -12815,7 +12836,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Urhney, ghost and skull conversations not in the pulled windows; documented open differences (Urhney's vow, 'Hurrah!' line, option punctuation) remain."
+                  "Urhney, ghost and skull conversations not in the examined rsprox.com windows; documented open differences (Urhney's vow, 'Hurrah!' line, option punctuation) remain."
                 ]
               },
               {
@@ -12854,13 +12875,13 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "Completion tick 2657: jingle 152, scroll lines '1 Quest Point', '1,125 Prayer XP', 'A Ghostspeak Amulet', 1,125 Prayer XP stat update, chat completion message",
-                      "Completed journal tick 2665: all 12 lines match TSPS JOURNAL_BY_STAGE[5] line for line"
+                      "Completed journal tick 2665: all 12 lines match TSPS JOURNAL_BY_STAGE[5] line for line",
+                      "Completion t2657: varp 101 22->23 (+1 QP) and scroll model 153:5 = obj 553 (ghost's skull), matching questPoints 1 and scrollItemId GHOSTS_SKULL"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/b63de824bdba4e69aa92d65753388aa8/?from=2651&to=2667#t2651"
                   }
                 ],
                 "uncovered": [
-                  "Scroll item model not in the filtered window.",
                   "In-progress journal lines not compared here (journal changed 14 January 2026, capture is after it)."
                 ]
               }
@@ -13191,7 +13212,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Intermediate stages 20/30/40/50 not in the pulled windows."
+                  "Intermediate stages 20/30/40/50 not in the examined rsprox.com windows."
                 ]
               },
               {
@@ -13219,7 +13240,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Juliet, Father Lawrence, Apothecary and Phillipa talks not in the pulled windows (no timeline in the pull)."
+                  "Juliet, Father Lawrence, Apothecary and Phillipa talks not in the examined rsprox.com windows."
                 ]
               },
               {
@@ -13431,7 +13452,7 @@
                 ],
                 "uncovered": [
                   "No requirements per Wiki; the start prompt and a refused or repeated start are not in the windows.",
-                  "Intermediate stages 2-5 of varp 63 are not in a fetched window."
+                  "Intermediate stages 2-5 of varp 63 are not in an examined rsprox.com window."
                 ]
               },
               {
@@ -13501,7 +13522,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Varp 63 values 2-5 at each hand-in and the progress varbits on varp 3404 are not in a fetched window.",
+                  "Varp 63 values 2-5 at each hand-in and the progress varbits on varp 3404 are not in an examined rsprox.com window.",
                   "Item recovery with a full inventory, the tea's run energy and the essence mine teleport are not captured here."
                 ]
               },
@@ -13543,7 +13564,7 @@
                 ],
                 "uncovered": [
                   "Reward XP and scroll reward lines: both captures predate the Wiki's 3 November 2026 change adding 500 Runecraft XP (they show no Runecraft XP and no XP line), so the current TSPS 500 Runecraft XP and its scroll line position are not capture-verified.",
-                  "Journal text at every stage (Wiki: journal rewritten 14 January 2026) is not in a fetched window.",
+                  "Journal text at every stage (Wiki: journal rewritten 14 January 2026) is not in an examined rsprox.com window.",
                   "5 Kudos at Historian Minas (Museum.plugin.js) not compared against a capture."
                 ]
               }
@@ -14067,7 +14088,8 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Completion at tick 568: Phoenix progress varp 145 9->10 (member value 9, complete 10), matching phoenixProgress"
+                      "Completion at tick 568: Phoenix progress varp 145 9->10 (member value 9, complete 10), matching phoenixProgress",
+                      "Completion t568: varp 145 9->10 and varp 3403 bits 6-7 (varbit 13716 shieldofarrav) 1->2, matching TSPS varbitValue 2 at STAGE_COMPLETE (ShieldOfArrav.Quest.js:1305)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/f3fc927e934042eeafca730c6555ffa7/?from=562&to=578#t562"
                   },
@@ -14079,15 +14101,15 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Completion at tick 892: varp 145 9->10"
+                      "Completion at tick 892: varp 145 9->10",
+                      "Completion t892: varp 145 9->10 and varbit 13716 1->2 (varp 3403 1081408->1081472)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/15a777e3384040ec96e4dc50bd78824b/?from=886&to=902#t886"
                   }
                 ],
                 "uncovered": [
-                  "Start (Reldo, varp 145 0->1, varbit 13716 0->1, start chat line) has no fetched window; the two normal start recordings were not deep-pulled.",
-                  "Black Arm varp 146 values and the gang/progress varbits (11509-11516) are not in a fetched window.",
-                  "Varbit 13716 1->2 at completion is not shown in the completion windows."
+                  "Start (Reldo, varp 145 0->1, varbit 13716 0->1, start chat line) is not compared; the start windows of the two normal start recordings were not examined.",
+                  "Black Arm varp 146 values and the gang/progress varbits (11509-11516) are not in an examined rsprox.com window."
                 ]
               },
               {
@@ -14113,7 +14135,7 @@
                       "Ticks 405-428: curator repeat talk and \"Would it be okay to get more half-certificates?\" match",
                       "Ticks 534-562: King Roald certificate talk including \"That means 600 coins for you.\" matches"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/f3fc927e934042eeafca730c6555ffa7/?from=562&to=578#t562"
+                    "excerptRef": "https://rsprox.com/recordings/f3fc927e934042eeafca730c6555ffa7/?from=191#t191"
                   },
                   {
                     "id": "rsprox.com:15a777e3384040ec96e4dc50bd78824b",
@@ -14125,7 +14147,7 @@
                     "covered": [
                       "Ticks 492-887: same curator and King Roald lines match, except the line at tick 502"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/15a777e3384040ec96e4dc50bd78824b/?from=886&to=902#t886"
+                    "excerptRef": "https://rsprox.com/recordings/15a777e3384040ec96e4dc50bd78824b/?from=502#t502"
                   },
                   {
                     "id": "1705",
@@ -14150,24 +14172,13 @@
                       "Corroboration only: cited with 1705 in the repo doc"
                     ],
                     "excerptRef": "docs/quests/shield-of-arrav/README.md"
-                  },
-                  {
-                    "id": "3218",
-                    "visibility": "public",
-                    "revision": 232,
-                    "captureDate": "2025-09-01",
-                    "worldActivity": "-",
-                    "qualifiesForTargetMode": false,
-                    "covered": [
-                      "Listed as an earlier recording in the repo doc without a documented quest behaviour; not credited"
-                    ],
-                    "excerptRef": "docs/quests/shield-of-arrav/README.md"
                   }
                 ],
                 "uncovered": [
                   "Mismatch (Track B): Phoenix member's curator line at f3fc tick 191 / 15a7 tick 502 is \"...I wonder if the Black Arm Gang might have the other half.\"; TSPS replays \"...The Black Arm Gang might have the other half.\" (generated transcript).",
                   "Reldo, Baraek, Charlie, Straven, Katrine, Jonny and all Black Arm dialogue are not in these timelines.",
-                  "Chat-head animations not compared."
+                  "Chat-head animations not compared.",
+                  "rsprox.net 3218 (rev 232, 2025-09-01, worldActivity \"-\") is named in docs/quests/shield-of-arrav/README.md without documented quest behaviour, so it is not credited."
                 ]
               },
               {
@@ -14191,11 +14202,11 @@
                     "covered": [
                       "Certificate chain: \"You show the shield half to the curator.\" (185), \"You give the shield half to the curator and he gives you two half-certificates.\" (212), \"The curator gives you two half-certificates.\" on request (428), \"You combine the two halves to make a complete certificate.\" (471), \"You show the certificate to the king.\" (549); all match TSPS texts"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/f3fc927e934042eeafca730c6555ffa7/?from=562&to=578#t562"
+                    "excerptRef": "https://rsprox.com/recordings/f3fc927e934042eeafca730c6555ffa7/?from=185#t185"
                   }
                 ],
                 "uncovered": [
-                  "Book, Baraek payment, Straven's task, Jonny the Beard, the chest/cupboard, weapons store door and crossbows are not in a fetched window or timeline.",
+                  "Book, Baraek payment, Straven's task, Jonny the Beard, the chest/cupboard, weapons store door and crossbows are not in an examined rsprox.com window or timeline.",
                   "Varbit 11514 (shield half given) and item models in the boxes not compared."
                 ]
               },
@@ -14219,7 +14230,8 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "Completion at tick 568: varp 101 +1, completion chat line, scroll 153 \"You have completed Shield of Arrav!\", \"1 Quest Point\", \"An Antique Lamp\", \"600 Coins\"",
-                      "Lamp rubbed at 571-573: choose-stat interface 240, box \"Your wish has been granted!... 500 Slayer experience!\", update_stat Slayer +500; matches QuestRewardLamps text and 500 XP"
+                      "Lamp rubbed at 571-573: choose-stat interface 240, box \"Your wish has been granted!... 500 Slayer experience!\", update_stat Slayer +500; matches QuestRewardLamps text and 500 XP",
+                      "Completion t568: scroll model 153:5 = obj 11165, matching SCROLL_ITEM_ID 11165"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/f3fc927e934042eeafca730c6555ffa7/?from=562&to=578#t562"
                   },
@@ -14239,7 +14251,7 @@
                 "uncovered": [
                   "Mismatch (Track B): both captures play completion jingle 154; TSPS sets no completionJingleId, so QuestRuntime plays 238.",
                   "Both captures also open interface 983 in the chatbox with \"Shield of Arrav\" alongside the scroll; TSPS sends nothing comparable (may be generic rev 243 quest behaviour).",
-                  "Journal text at every stage is not in a fetched window.",
+                  "Journal text at every stage is not in an examined rsprox.com window.",
                   "Kudos and the Historian Minas lamp (members) not compared."
                 ]
               }
@@ -14631,8 +14643,8 @@
                   }
                 ],
                 "uncovered": [
-                  "Varp 67 1->2 tick at the hand-in is not in a fetched window.",
-                  "Rat's tail drop (only while in progress, repeat drops) not in a fetched window.",
+                  "Varp 67 1->2 tick at the hand-in is not in an examined rsprox.com window.",
+                  "Rat's tail drop (only while in progress, repeat drops) not in an examined rsprox.com window.",
                   "Onion picking and eye of newt purchase not compared beyond the timeline message \"You pick an onion.\"."
                 ]
               },
@@ -14656,14 +14668,14 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "Completion at tick 1259: varp 67 2->3, varp 101 +1, update_stat Magic +325, scroll 153 \"You have completed Witch's Potion!\", \"1 Quest Point\", \"325 Magic XP\", jingle 154, completion chat line",
-                      "Journal at tick 1254 (stage 2) and tick 1265 (complete): every line equals TSPS buildJournal output"
+                      "Journal at tick 1254 (stage 2) and tick 1265 (complete): every line equals TSPS buildJournal output",
+                      "Completion t1259: scroll model 153:5 = obj 221 (eye of newt), matching scrollItemId"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/d0d49b036f294dd896da637d77e4861c/?from=1253&to=1269#t1253"
                   }
                 ],
                 "uncovered": [
-                  "Stage 0 and stage 1 journal lines are not in a fetched window.",
-                  "Scroll item model (eye of newt) not shown in the window."
+                  "Stage 0 and stage 1 journal lines are not in an examined rsprox.com window."
                 ]
               }
             ]
@@ -14835,7 +14847,7 @@
                 ],
                 "uncovered": [
                   "A second bit of varp 2111 set on accept (4856) is not mapped here to cluequest_veos_already_met (12152).",
-                  "No requirements per Wiki; declining the start and a full inventory at the scroll are not in a fetched window."
+                  "No requirements per Wiki; declining the start and a full inventory at the scroll are not in an examined rsprox.com window."
                 ]
               },
               {
@@ -14876,7 +14888,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Neither recording has a timeline in the collect data, so only the start and completion windows were compared.",
+                  "Only the start and completion windows were compared; the rsprox.com event timelines of 68af9cfd and ed5bd154 (Veos, clue and casket conversations) were not compared.",
                   "Unvisited-Kourend start, mid-quest help menu, lost item talk, casket on Veos and post-quest sailing talk not compared (doc lists the first-trip sailing talk as not matched).",
                   "Chat-head animations not compared."
                 ]
@@ -14893,7 +14905,7 @@
                 },
                 "rsprox": [],
                 "uncovered": [
-                  "No fetched window covers the four digs, the orb readings, the clue texts/map or the casket hand-in (varbit 8063 3-7).",
+                  "The four digs, orb readings, clue texts/map and casket hand-in (varbit 8063 3-7) were not compared against the rsprox.com timelines of 68af9cfd/ed5bd154.",
                   "Repo doc cites local recordings for dig spots and orb bands; incredibly hot, very cold and incredibly cold bands are uncaptured."
                 ]
               },
@@ -14938,7 +14950,7 @@
                 "uncovered": [
                   "Two further varp 2111 bits set at completion (5185) are not mapped here to the reward flags 8065/8258.",
                   "Inventory order of lamp, scroll box and coins, the lamp's 300 XP and 8066 are not compared.",
-                  "Unvisited-Kourend journal intro and mid-quest journal stages are not in a fetched window."
+                  "Unvisited-Kourend journal intro and mid-quest journal stages are not in an examined rsprox.com window."
                 ]
               }
             ]
@@ -16019,11 +16031,11 @@
                       "\"You push against the wall. You find a secret passage.\" at ticks 1486, 1659 and 1683 matches the TSPS message",
                       "Grill conversation (1566-1593) then cabbage scene (1711-1750) in the order TSPS drives them"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/236d4c27653e4032adaf7adf2f71e6a5/?from=1829&to=1845#t1829"
+                    "excerptRef": "https://rsprox.com/recordings/236d4c27653e4032adaf7adf2f71e6a5/?from=1486#t1486"
                   }
                 ],
                 "uncovered": [
-                  "Stage changes 1->2 and 2->3 are not in a deep window",
+                  "Stage changes 1->2 and 2->3 are not in an examined rsprox.com window",
                   "Disguise checks, the main door refusal, Draynor cabbage refusal and the fortress passages have no rsprox.com window"
                 ]
               },
@@ -16579,7 +16591,7 @@
                 },
                 "rsprox": [],
                 "uncovered": [
-                  "No rsprox.com deep start window (start of ce4595f3, rev 243, tick 350 not pulled)",
+                  "No examined rsprox.com start window (the start of ce4595f3, rev 243, tick 350, was not examined)",
                   "Relog restore of the progress and crew varbits not captured"
                 ],
                 "notes": "Wiki: start at Captain Tock north of Port Sarim, no requirements; progress lives in varbit 6071 of varp 1677."
@@ -16609,7 +16621,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Only the final Tock line is in a deep window; the other 52 transcript variants and the four capture-sourced lines are not compared"
+                  "Only the final Tock line is in an examined rsprox.com window; the other 52 transcript variants and the four capture-sourced lines are not compared"
                 ]
               },
               {
@@ -16624,7 +16636,7 @@
                 },
                 "rsprox": [],
                 "uncovered": [
-                  "No rsprox.com deep window covers investigation, dig, telescope, fire or Ithoi's fight; the scenes follow local 1001340 (doc)",
+                  "No examined rsprox.com window covers investigation, dig, telescope, fire or Ithoi's fight; the scenes follow local 1001340 (doc)",
                   "Water Strike vs live Water Bolt graphics and the lost-artefact path remain open in the doc"
                 ],
                 "notes": "Wiki steps (Ithoi, Arsen and the relic, Colin and the telescope, Gnocci and the doll, Gnocci/Arsen/Ithoi, driftwood fire, kill Ithoi) match the plugin's stages and the doc's run."
@@ -16669,7 +16681,7 @@
                 "uncovered": [
                   "Mismatch: live scroll lists only \"Corsair Cove Bank Access\" after the XP (8cba3165 18913, 22ca1fc5 1292); TSPS sends \"Access to Yusuf's bank in the Corsair Cove\" and \"The ability to dock your boat at the Corsair Cove Port\"",
                   "Live rev 243 opens quest_rating (983, chatbox) with the quest name on the completion tick; TSPS QuestRuntime opens no 983 (8cba3165 tick 18913, 22ca1fc5 tick 1292)",
-                  "Journal text not in any deep window"
+                  "Journal text not in any examined rsprox.com window"
                 ],
                 "notes": "Scroll text mismatch makes completion wrong as implemented; Track B candidate."
               }
@@ -27499,7 +27511,7 @@
                 "uncovered": [
                   "Start timing mismatch (Track B): both captures set varp 178 with Morgan's \"If you speak to him...\" line, two dialogue steps after \"Yes.\"; TSPS sets it on the \"Yes.\" hook.",
                   "Below-combat-20 warning box not in a normal-world capture.",
-                  "Varp 178 1->2 on Dr Harlow's \"Now, buy ush a beer.\" line not in a fetched window."
+                  "Varp 178 1->2 on Dr Harlow's \"Now, buy ush a beer.\" line not in an examined rsprox.com window."
                 ]
               },
               {
@@ -27611,14 +27623,15 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Completion at tick 3002: varp 178 2->3, varp 101 +3, update_stat Attack +4,825, scroll 153 \"You have completed Vampyre Slayer!\", \"3 Quest Points\", \"4,825 Attack XP\", jingle 154, completion chat line"
+                      "Completion at tick 3002: varp 178 2->3, varp 101 +3, update_stat Attack +4,825, scroll 153 \"You have completed Vampyre Slayer!\", \"3 Quest Points\", \"4,825 Attack XP\", jingle 154, completion chat line",
+                      "Completion t3002: scroll model 153:5 = obj 1549 (stake), matching scrollItemId STAKE"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/c221acf6f68b47eb96e6a98193df3e39/?from=2996&to=3012#t2996"
                   }
                 ],
                 "uncovered": [
-                  "Journal lines at every stage are not in a fetched window.",
-                  "Scroll item model (stake) and the vampire_secondary varbits (5662) not in a fetched window.",
+                  "Journal lines at every stage are not in an examined rsprox.com window.",
+                  "The vampire_secondary varbits (5662) are not in an examined window.",
                   "Nightmare Zone Count Draynor unlock not checked."
                 ]
               }
@@ -29859,7 +29872,7 @@
                 ],
                 "uncovered": [
                   "32 QP start gate (Wiki Questreqstart yes; TSPS REQUIRED_QUEST_POINTS 32) not captured",
-                  "Intermediate wire values 3/6/7/8/9 not in the pulled windows"
+                  "Intermediate wire values 3/6/7/8/9 not in the examined rsprox.com windows"
                 ],
                 "notes": "Wiki (rev 15425343): start Guildmaster in the Champions' Guild, 32 QP required, 2 QP reward."
               },

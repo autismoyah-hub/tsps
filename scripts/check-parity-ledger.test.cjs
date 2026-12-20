@@ -764,14 +764,25 @@ test('wikiTitleFromUrl and batchQueryWikiRevisions handle fragments, malformed e
   assert.deepEqual(res.get('Bad<title'), { resolvedTitle: null, revid: null, pageTimestamp: null });
 });
 
-test('builds rsprox.com quest keys, using a prefix key for names containing "&"', async () => {
+test('builds rsprox.com quest keys, using a prefix key for names with characters the archive rejects', async () => {
   const { buildRsproxComSearchParams } = await import(refreshUrl);
   const plain = buildRsproxComSearchParams("Quests/Cook's Assistant", "Cook's Assistant");
   assert.equal(plain.params.get('key'), "quest:Cook's Assistant");
-  const amp = buildRsproxComSearchParams('Quests/Romeo & Juliet', 'Romeo & Juliet');
-  assert.equal(amp.params.get('key'), 'quest:Romeo*');
-  assert.equal(amp.label, 'key=quest:Romeo*');
-  assert.ok(!amp.params.toString().includes('%26'));
+  for (const [name, key] of [
+    ['Another Slice of H.A.M.', 'quest:Another Slice of H.A.M.'],
+    ['Fairytale I - Growing Pains', 'quest:Fairytale I - Growing Pains'],
+    ['Romeo & Juliet', 'quest:Romeo*'],
+    ['Scrambled!', 'quest:Scrambled*'],
+    ['Contact!', 'quest:Contact*'],
+    ['Recipe for Disaster/Another Cook\'s Quest', 'quest:Recipe for Disaster*'],
+  ]) {
+    const built = buildRsproxComSearchParams(`Quests/${name}`, name);
+    assert.equal(built.params.get('key'), key, name);
+    assert.equal(built.label, `key=${key}`, name);
+  }
+  const fallback = buildRsproxComSearchParams('Quests/!!!', '!!!');
+  assert.equal(fallback.params.get('key'), null);
+  assert.equal(fallback.params.get('q'), '"!!!"');
   const other = buildRsproxComSearchParams('Minigames/Fishing Trawler', 'Fishing Trawler');
   assert.equal(other.params.get('q'), '"Fishing Trawler"');
 });
