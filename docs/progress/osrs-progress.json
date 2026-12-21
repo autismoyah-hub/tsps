@@ -49580,7 +49580,7 @@
                 "targetMode": "normal",
                 "audit": {
                   "ref": "docs/gemstone-crab.md",
-                  "date": "2026-12-20"
+                  "date": "2026-12-21"
                 },
                 "rsprox": [
                   {
@@ -49592,7 +49592,7 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "Burrow (1382, anim 12482 + gfx 3454), announce + loc 32740 (+2 ticks), shell 14780 + gfx 3452 (+4 ticks), next crab rise (+29 ticks)",
-                      "Mine 2 crawl landing tile (1352, 3122) at tick 1392 (1 tile east of prior OpenRune guess 1351, 3122)"
+                      "Mine 2 crawl landing tile (1352, 3122) at tick 1392 (merged in PR #8843 / 44a97f2)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/e6a7fb89742846ab9310683e0a033f3b/?from=1380&to=1420#t1380"
                   },
@@ -49623,7 +49623,7 @@
                 "targetMode": "normal",
                 "audit": {
                   "ref": "docs/gemstone-crab.md",
-                  "date": "2026-12-20"
+                  "date": "2026-12-21"
                 },
                 "rsprox": [
                   {
@@ -49634,7 +49634,7 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Captured hpbar_hud_basehp lifetime = 903 ticks (varp 1682 = 59179910 at tick 2135)"
+                      "Captured hpbar_hud_basehp lifetime = 903 ticks (varp 1682 = 59179910 at tick 2135; widened to [902, 1100] in PR #8843 / 44a97f2)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/bb9afae5127f40459476c57b3b2572cf/?from=2128&to=2142#t2128"
                   },
@@ -49664,7 +49664,7 @@
                 "targetMode": "normal",
                 "audit": {
                   "ref": "docs/gemstone-crab.md",
-                  "date": "2026-12-20"
+                  "date": "2026-12-21"
                 },
                 "rsprox": [
                   {
@@ -49675,7 +49675,7 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Burrow + 4 ticks eligibility message and varp 4825 (total_gemstone_crab_kills) increment at tick 1386"
+                      "Burrow + 4 ticks eligibility message and persisted varp 4825 (total_gemstone_crab_kills) increment at tick 1386 (merged in PR #8843 / 44a97f2)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/e6a7fb89742846ab9310683e0a033f3b/?from=1380&to=1420#t1386"
                   }
@@ -53930,40 +53930,102 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Audit existing rev 241 normal-world rsprox.com captures (2e58cc406df942c49ce12360c6d60863, a128bf223a16415d910d2f8688b9081e) and capture untethered wave/fire item loss counts, harpoon specs, Spirit Angler stats board, and Retired sailor exchange."
+                "Capture untethered wave/fire harpoonfish loss counts (1-3), harpoon special attacks, south-east cannon torrent warning boundary, storm 100% failure, Spirit Angler stats board, and Retired sailor exchange on a normal rev 243 world."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "wiki-verified",
+                "state": "rsprox-partial",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
                   "ref": "docs/tempoross.md",
-                  "date": "2026-12-20"
+                  "date": "2026-12-21"
                 },
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:ac6a503575c8445fb84175431d244b4b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-06",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "No-rope tether refusal game message + OBJECTBOX_DOUBLE (interface 11, Rope 954 + Spirit angler headband 25592, zoom 400; merged in PR #8852 / 5efe1d0)"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ac6a503575c8445fb84175431d244b4b/?from=4186&to=4188#t4187"
+                  },
+                  {
+                    "id": "rsprox.com:0e9d7f0cbea341f4b39a64ff2903516f",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-24",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Douse refusal without bucket of water (\"You need a bucket of water to put out the fire.\", 6/6 across 5 normal rev 241-243 captures; PR #8852 / 5efe1d0)"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/0e9d7f0cbea341f4b39a64ff2903516f/?from=1018&to=1025#t1021"
+                  }
+                ],
                 "uncovered": [
                   "Spirit Angler stats board, Retired sailor exchange, and cove host Talk-to variants remain follow-ups.",
-                  "Public rsprox.net captures (552, 1858, 3275) are Leagues V / Grid Master; rev 241 normal-world rsprox.com captures are ready for tick-level audit."
+                  "Mast wording of no-rope tether refusal is inferred from the captured totem-pole template."
                 ]
               },
               {
                 "id": "implement-attacks-and-phases",
                 "name": "Implement attacks and phases",
-                "state": "wiki-verified",
+                "state": "rsprox-partial",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
                   "ref": "docs/tempoross.md",
-                  "date": "2026-12-20"
+                  "date": "2026-12-21"
                 },
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:46bc97e1a44c43adb87f487620a1d30c",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-23",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Torrent cast warning (up to Chebyshev 7), cast sounds 4957/213 (range 30), edge-origin projectile 1842 to inboard ship tiles (3041/3053), +4/+5 cannoneer shock (3170/560, sounds 577/581 range 5), +6 impact sound 4386 (range 6) + 24-tick cannon disable + 13 cannoneer stun-star pulses (245, height 124) + 4-tick player stun (merged in PR #8852 / 5efe1d0)"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/46bc97e1a44c43adb87f487620a1d30c/?from=664&to=695#t670"
+                  },
+                  {
+                    "id": "rsprox.com:3212c143aa564f4fabfcd0c9214a32e0",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-02",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Torrent impact shocks every player within Chebyshev <= 1 of crate.tile (loading or not) with seq 3170 + spotanim 560 on +0/+1 and 4-tick hold (merged in PR #8852 / 5efe1d0)"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3212c143aa564f4fabfcd0c9214a32e0/?from=2500&to=2510#t2506"
+                  },
+                  {
+                    "id": "rsprox.com:60cab166a5444f83af39e903199cbed7",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-01",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Diagonal/non-loading crate Chebyshev <= 1 torrent shock and +4/+5 cannoneer electrocution confirmed on rev 243 (PR #8852 / 5efe1d0)"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/60cab166a5444f83af39e903199cbed7/?from=1498&to=1508#t1504"
+                  }
+                ],
                 "uncovered": [
                   "Untethered wave and fire harpoonfish loss counts (1-3) are estimates; harpoon special attacks remain a follow-up.",
-                  "Local rev 241-243 lightning recordings (#7131, 510 shadow events) lack stated world mode/public IDs in docs/tempoross.md."
+                  "Exact south-east approach warning rule (4 unwarned casts at 3052,2840 / 3054,2842) and cannoneer knockdown loop (7211) remain follow-ups."
                 ]
               },
               {
