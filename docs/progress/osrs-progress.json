@@ -55350,7 +55350,7 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world rev 243 Wintertodt round covering pyromancer fall & rejuvenation potion healing, warmth restore amounts by food/potion, and all crate messages (rsprox.com has rev 241 normal recording 8b9f655157b747699f45faec5b173a2e ready to audit)."
+                "Record a normal-world rev 243 Wintertodt session covering rejuvenation potion varbit 11434 restore delta, non-knife crate messages, Peek wording, dropping-shatter messages, reward cart claims, and warmth-0 defeat ejection."
               ]
             },
             "aspects": [
@@ -55362,7 +55362,7 @@
                 "targetMode": "normal",
                 "audit": {
                   "ref": "docs/wintertodt.md",
-                  "date": "2026-12-20"
+                  "date": "2026-12-21"
                 },
                 "rsprox": [
                   {
@@ -55376,10 +55376,34 @@
                       "Post-rework Wintertodt round flow, warmth HUD, doors, braziers, roots/kindling (50 matches)"
                     ],
                     "excerptRef": "docs/wintertodt.md"
+                  },
+                  {
+                    "id": "rsprox.com:35d05c80ddba4a4f8e02cdf598c383ba",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-08",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Mid-round Doors of Dinh exit confirmation (\"Are you sure you want to leave?\" / \"Leave and lose all progress.\" / \"Stay.\"; merged in PR #8861 / 9993399)"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/35d05c80ddba4a4f8e02cdf598c383ba/?from=37&to=44#t39"
+                  },
+                  {
+                    "id": "rsprox.com:8b9f655157b747699f45faec5b173a2e",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-23",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Food warmth restore (+350 on varbit 11434) and standard cold tick-0 interruption + +1 hit delay (merged in PR #8861 / 9993399)"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8b9f655157b747699f45faec5b173a2e/?from=831&to=838#t836"
                   }
                 ],
                 "uncovered": [
-                  "Crate messages other than knife are uncaptured (Wiki/NR fallback)."
+                  "Crate messages other than knife, Peek wording, rejuvenation potion varbit 11434 restore delta, and dropping-shatter messages remain uncaptured."
                 ]
               },
               {
@@ -55390,7 +55414,7 @@
                 "targetMode": "normal",
                 "audit": {
                   "ref": "docs/wintertodt.md",
-                  "date": "2026-12-20"
+                  "date": "2026-12-21"
                 },
                 "rsprox": [
                   {
@@ -55404,10 +55428,34 @@
                       "Round controller, snowfall/brazier attacks, and pyromancer presence (rev 233 normal skill-total world)"
                     ],
                     "excerptRef": "docs/wintertodt.md"
+                  },
+                  {
+                    "id": "rsprox.com:cbd8e50579134b01ad1314a95bbb5da9",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-27",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Exact 0-1000 varbit 11434 warmth loss formulas + half-down hitsplat rounding (54/54 hits), large-brazier +1 pyromancer shrapnel hit (49/49), staggered +1/+3 pyromancer fall + sounds 513/512, purple heal splat 6 (merged in PR #8861 / 9993399)"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/cbd8e50579134b01ad1314a95bbb5da9/?from=778&to=783#t779"
+                  },
+                  {
+                    "id": "rsprox.com:f809169ef2494cb1b889c5b33f3a1692",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Rev 243 warmth loss formula verification, same-tick pyromancer heal +1 fall presentation without incapacitation, and Nov 2026 warm clothing additions (merged in PR #8861 / 9993399)"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f809169ef2494cb1b889c5b33f3a1692/?from=1143&to=1167#t1166"
                   }
                 ],
                 "uncovered": [
-                  "Pyromancer fall damage (7-13 estimated) & healing and exact warmth restore values from food/potions are uncaptured."
+                  "Exact direct pyromancer-attack damage roll distribution remains estimated (7-13; non-lethal shrapnel observed at 10-13)."
                 ]
               },
               {
