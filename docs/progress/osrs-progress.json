@@ -44962,61 +44962,195 @@
             "searchHints": [
               "text:Tears of Guthix"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "943d7a424f16832614f3abb8b46a5582e1aadbc6",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Tears of Guthix core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record a normal-world non-PB Tears of Guthix completion and a 0-tear exit to verify non-PB drink chat wording and 0-tear exit behavior."
               ]
             },
             "aspects": [
               {
                 "id": "entry-weekly-timer-and-eligibility",
                 "name": "Entry, weekly timer and eligibility",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:133b499ae8044347901765b0006857f2",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 573",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Entry walk-in past Juna (anim 2055, synth 1797), 8 hidden tabs with 5 kept open, movement lock through arrival at (3257,9517,2) t62, 1-tick control grace t63, and 137-QP countdown t64-t200. Merged in PR #8899."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/133b499ae8044347901765b0006857f2/?from=22&to=45"
+                  },
+                  {
+                    "id": "rsprox.com:303ae32728ca472ebd5fcc4aed6c9c02",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 424",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Entry walk-in past Juna, 8 hidden tabs, arrival unlock t62, 1-tick grace t63, and 162-QP countdown t64-t225. Merged in PR #8899."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/303ae32728ca472ebd5fcc4aed6c9c02/?from=6&to=28"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Live 4-tick varbit 5099 batching vs TSPS per-tick varbit 5099 sync; live weekly-cooldown and free-hands refusal transcripts not re-captured in rev 243."
+                ],
+                "audit": {
+                  "ref": "https://github.com/RSPSApp/tsps/pull/8899",
+                  "date": "2026-12-21"
+                },
+                "notes": "Live rev 243 audit and parity fix merged in PR #8899 (943d7a4)."
               },
               {
                 "id": "core-collection-loop-and-mechanics",
                 "name": "Core collection loop and mechanics",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:133b499ae8044347901765b0006857f2",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 573",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "6-consecutive-tick stream moves every 16 ticks, wall p_arrivedelay cs2 915 [4], 1-tick lean-forward (seq 2043, varbit 453=1), arrival+3 collection, leave-tick collection, and lean-back (seq 2044, varbit 453=0). Merged in PR #8899."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/133b499ae8044347901765b0006857f2/?from=22&to=45"
+                  },
+                  {
+                    "id": "rsprox.com:303ae32728ca472ebd5fcc4aed6c9c02",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 424",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "6-tick burst / 16-tick stream cycle, silent 0-tear green wall (t72-t74), leave-tick blue/green tear collection (t90/t122/t139/t154/t170/t187/t203), and timeout exit walk. Merged in PR #8899."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/303ae32728ca472ebd5fcc4aed6c9c02/?from=6&to=28"
+                  },
+                  {
+                    "id": "rsprox.com:1b129b1ce3e843878fbbef7a854ec8f8",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 473",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Death to the Dorgeshuun goal run confirming 6-tick stream cycle, wall p_arrivedelay + lean-forward staging, and BY_TAIL Juna exit animation (t5574). Merged in PR #8899."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/1b129b1ce3e843878fbbef7a854ec8f8/?from=5500&to=5590"
+                  },
+                  {
+                    "id": "rsprox.com:3501e226db054b27b1dcbb7a6652c65d",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 620",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Death to the Dorgeshuun goal run confirming 6-tick stream cycle, wall p_arrivedelay + lean-forward staging, and BY_TAIL Juna exit animation (t2383). Merged in PR #8899."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3501e226db054b27b1dcbb7a6652c65d/?from=2310&to=2400"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Exact walk-in/walk-out pause ticks around Juna's tail (live walk-in 9-10t vs 7t, walk-out pauses after timeout/tail) and live client visual animation rendering."
+                ],
+                "audit": {
+                  "ref": "https://github.com/RSPSApp/tsps/pull/8899",
+                  "date": "2026-12-21"
+                },
+                "notes": "Live rev 243 audit and parity fix merged in PR #8899 (943d7a4)."
               },
               {
                 "id": "rewards-xp-formula-and-diary-bonus",
                 "name": "Rewards, XP formula and diary bonus",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:133b499ae8044347901765b0006857f2",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 573",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "3-tick post-landing delay before drink/tab-restore (t212->t215, seq 2045, synth 1796, spam 'You drink the liquid...') and +2t reward (t217: red PB gamemessage + SPAM skill line). Merged in PR #8899."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/133b499ae8044347901765b0006857f2/?from=22&to=45"
+                  },
+                  {
+                    "id": "rsprox.com:303ae32728ca472ebd5fcc4aed6c9c02",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 424",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "3-tick post-landing drink/tab-restore delay (t235->t238) and +2t PB + SPAM skill line (t240). Merged in PR #8899."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/303ae32728ca472ebd5fcc4aed6c9c02/?from=6&to=28"
+                  },
+                  {
+                    "id": "960",
+                    "visibility": "public",
+                    "revision": 235,
+                    "captureDate": "2025-11-26",
+                    "worldActivity": "normal world",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "3-tick pre-drink delay (t2057->t2060) and hard Lumbridge diary bonus gamemessage emitted between PB and SPAM skill line (t2062). Merged in PR #8899."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/960"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Non-PB drink chat wording and 0-tear exit drink behavior were not observed in the public weekly captures."
+                ],
+                "audit": {
+                  "ref": "https://github.com/RSPSApp/tsps/pull/8899",
+                  "date": "2026-12-21"
+                },
+                "notes": "Live rev 243 + rev 235 audit and parity fix merged in PR #8899 (943d7a4)."
               },
               {
                 "id": "persistence-reset-and-cleanup",
                 "name": "Persistence, reset and cleanup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "wiki-verified",
+                "provenance": "audited",
                 "targetMode": "normal",
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Logout/disconnect/death mid-cave and mid-drink recovery is unit- and engine-tested (including stone bowl equip/bank/preset guards through +5t) but not captured in a live RSProx recording."
+                ],
+                "audit": {
+                  "ref": "https://github.com/RSPSApp/tsps/pull/8899",
+                  "date": "2026-12-21"
+                },
+                "notes": "Verified against OSRS Wiki and real-engine lifecycle tests in PR #8899 (943d7a4)."
               }
+            ],
+            "docs": [
+              "docs/tears-of-guthix.md"
             ]
           }
         },
