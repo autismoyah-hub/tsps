@@ -5585,7 +5585,7 @@
               "targetMode": "normal",
               "steps": [
                 "Talk to Willow with fewer than 16 Quest Points and record the refusal.",
-                "Record the Marley and Burntof recruit hand-ins with varbits 12064 and 12066 decoded (47c392ab writes varp 2951 at t1337 and t1516; the bit fields were not decoded in this audit), and Kaylee's \"dwarves and ale\" option.",
+                "Record Kaylee's \"dwarves and ale\" option.",
                 "Mine all four structural pillars instead of fighting the Ancient Guardian, and record each pillar's damage and XP.",
                 "Open the quest journal at each stage.",
                 "Play the quest as a female character to resolve the gendered placeholders.",
@@ -5729,7 +5729,8 @@
                   "Pillar mining damage and odds come from a single local recording (doc); not compared against a capture in this audit",
                   "Mismatch (Track B, kept on purpose per docs/below-ice-mountain.md): live 47c392ab fades out at t995 and writes the Checkal recruit varbits (varp 2951; varbit 12065 20->40, varbit 12063 10->15) at t997; TSPS writes them on Continue (BelowIceMountain.Quest.js:1288-1291), 2 ticks earlier.",
                   "Mismatch (Track B, kept on purpose per docs/below-ice-mountain.md): returning from the Atlas workout, live 47c392ab fades out at t910 (interface 174, script 948), teleports to Barbarian Village at t912 and fades back in at t915; TSPS ends the training and only fades back in (BelowIceMountain.Quest.js:1293-1296).",
-                  "Ancient Guardian combat not compared"
+                  "Ancient Guardian combat not compared",
+                  "Marley and Burntof recruit varbit writes on varp 2951 exist in 47c392ab (t1337, t1516) and 6e92e721; their bit fields (12064/12066) were not decoded against TSPS in this audit."
                 ]
               },
               {
@@ -7124,7 +7125,6 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record Captain Rovin, the palace drain and sewer key, and Traiborn with partial bone deliveries.",
                 "Say a wrong incantation to weakened Delrith and let the weakened timer run out.",
                 "Open the quest journal at each stage (changed 14 January 2026).",
                 "After completion, claim Aris's two lamps, destroy one and reclaim it; record the lamp XP packets.",
@@ -7153,7 +7153,7 @@
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -7201,6 +7201,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): Aris adds both antique lamps (obj 34749 x2) on the tick her opening gift line appears, before Continue (6b362d46 t608 vs Continue t612; 885e3d5b t428 vs t431); TSPS gives them on action T1i72z after that line is continued (DemonSlayer.Quest.js:494-520, docs/demon-slayer.md).",
                   "Rovin, Traiborn, drain, Wally vision and incantation menus not compared against a capture in this audit",
                   "Rsprox.net 3219 predates the 3 November 2026 Aris lamp-claim change"
                 ]
@@ -7245,7 +7246,8 @@
                 "uncovered": [
                   "Unresolved difference (Track B candidate): in the Silverlight case scene (6b362d46 t247-268) live sends anim 4597 + sound 58, sound 50, varp 222 and the item box at +8/+13/+16/+21 from the chat close, while TSPS playSilverlightCase uses +4/+9/+12/+17 from the Continue: the same spacing with a constant 4-tick lead; the cause (e.g. Sir Prysin's walk) was not resolved.",
                   "Bones, keys and drain steps not compared against a capture in this audit (the Silverlight case scene is in the unresolved-difference entry above).",
-                  "Delrith's damage and weakened timeout are not compared"
+                  "Delrith's damage and weakened timeout are not compared",
+                  "Captain Rovin, the palace drain and sewer key, and partial Traiborn bone deliveries exist in public recordings (e.g. dbfdf3f7, 62814c96, 6b362d46) and were not compared in this audit."
                 ]
               },
               {
@@ -7286,6 +7288,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): Aris adds both antique lamps (obj 34749 x2) on the tick her opening gift line appears, before Continue (6b362d46 t608 vs Continue t612; 885e3d5b t428 vs t431); TSPS gives them on action T1i72z after that line is continued (DemonSlayer.Quest.js:494-520, docs/demon-slayer.md).",
                   "TSPS sends varp 101 with the stage on Continue (570); live sends it at 573, 3 ticks later",
                   "Live rev 243 opens quest_rating (983, chatbox) with the quest name on the completion tick; TSPS QuestRuntime opens no 983 (6b362d46 tick 573, 885e3d5b tick 392)",
                   "Journal text (changed 14 January 2026) not compared against a capture in this audit",
@@ -8481,7 +8484,7 @@
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -8517,6 +8520,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): live completes the quest on the tick after the transformation, when Ernest's conversation is aborted (trigger_ondialogabort; 2576473a t1022-1023 and 32eebc31 t897-898: varp 32 2->3, then varp 101 +4, coins, lamp and scroll); TSPS completes only on action 2wle32 after the remaining lines are clicked through and has no dialogue-abort completion (ErnestTheChicken.Quest.js:137-145, 770-777, 863-868, 998-1014).",
                   "Completion in rev 243 captures also opens quest_rating (983) in the chatbox; QuestRuntime never opens it (runtime-wide gap)",
                   "Journal not-started and stage 1 pages (14 Jan 2026 journal change) not compared against a capture in this audit"
                 ],
@@ -9130,7 +9134,6 @@
               "targetMode": "normal",
               "steps": [
                 "Normal world rev 243: open the quest journal before starting, after starting without orange mail, after each rejected fitting, and after completion.",
-                "Record varbit 13594 at the end of the orange and blue fittings.",
                 "Search the three crates before and after starting, and with a full inventory.",
                 "Complete on rev 243 to record whether quest_rating (983) opens after the scroll."
               ]
@@ -9225,7 +9228,7 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -9241,14 +9244,16 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "t489 'You dye the goblin mail blue.' and t494 'You dye the goblin mail orange.' match GoblinDiplomacy.Quest.js:592"
+                      "t489 'You dye the goblin mail blue.' and t494 'You dye the goblin mail orange.' text matches GoblinDiplomacy.Quest.js:592"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/d6cfc3ea671d48f8b9c212de8c00dd2c/?from=489&to=494#t489"
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): dyeing goblin mail plays synth 2392 (drip_liquid) with the message live (d6cfc3ea t489 blue, t494 orange); TSPS handleItemOnItem sends the message with no sound (GoblinDiplomacy.Quest.js:570-594).",
                   "Fitting scene timing, instance and camera not compared against TSPS code in this audit",
-                  "Crate searches not compared against a capture in this audit"
+                  "Crate searches not compared against a capture in this audit",
+                  "Varbit 13594 (gobdip_grubfoot_vis) at the orange and blue fittings exists in d197c6b7/d6cfc3ea and was not compared in this audit."
                 ]
               },
               {
@@ -14092,9 +14097,7 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Fetch the start windows of the two normal rev 243 start recordings (Reldo, varp 145 0->1, varbit 13716 0->1, start chat line).",
                 "Record a full Black Arm Gang run on a normal world: Katrine's task, Weaponsmaster, crossbows, cupboard half, curator, certificate, King Roald (varp 146 0->4).",
-                "Record a Phoenix Gang run through Baraek, Straven, Jonny the Beard and the chest (varp 145 3, 4, 8, 9).",
                 "Open the quest journal at every stage of both gangs.",
                 "Lose and replace the lamp, a shield half and the half-certificates; hand in a certificate made from another player's halves."
               ]
@@ -14238,7 +14241,8 @@
                 ],
                 "uncovered": [
                   "Book, Baraek payment, Straven's task, Jonny the Beard, the chest/cupboard, weapons store door and crossbows not compared against a capture in this audit or timeline.",
-                  "Varbit 11514 (shield half given) and item models in the boxes not compared."
+                  "Varbit 11514 (shield half given) and item models in the boxes not compared.",
+                  "The Phoenix Gang route (Baraek, Straven, Jonny the Beard, the chest) exists in public rev 243 recordings b5689ba0/67f72b3f (with f3fc927e/15a777e3) and was not compared in this audit."
                 ]
               },
               {
@@ -14668,7 +14672,7 @@
                     "covered": [
                       "Tick 921: \"You deliberately burn the nicely cooked meat.\" matches the cooking plugin's deliberate burn message",
                       "Tick 1216: hand-in statement \"You pass the ingredients to Hetty...\" matches the transcript statement",
-                      "Ticks 1251-1259: cauldron statement \"You drink from the cauldron. It tastes horrible!...\" shown twice, completion only after the second is continued; matches TSPS completing on the drink step",
+                      "Ticks 1251-1259: the drink statement opens at t1251; the player opens the quest journal (t1253-1254), which closes it unanswered, then uses Drink-from on the cauldron again (t1257); the statement reopens at t1258 and its Continue at t1259 completes the quest, matching TSPS completing on the action after the drink statement (WitchsPotion.Quest.js:238-246)",
                       "t1222: varp 67 1->2 as Hetty's 'Ok, now drink from the cauldron.' opens, after 'Well, is it ready?' (t1220); matches renderQuestLine setting STAGE_INGREDIENTS_GIVEN before that line"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/d0d49b036f294dd896da637d77e4861c/?from=1216&to=1269#t1216"
@@ -16634,7 +16638,6 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record each crew report and its varbit (Arsen, Colin, Gnocci), Ithoi's fight and the kill order.",
                 "Open the quest journal at each stage.",
                 "Lose the ogre artefact and get another from Captain Tock.",
                 "Dig with 18 Crafting, and use the telescope after Big Chompy Bird Hunting."
@@ -16700,7 +16703,8 @@
                 "uncovered": [
                   "Investigation, dig, telescope and Ithoi's fight not compared against a capture in this audit; the scenes follow local 1001340 (doc).",
                   "Mismatch (Track B): at the driftwood fire Ithoi casts Water Bolt in both public rev 243 normal-world captures (22ca1fc5 t1030/t1032, 8cba3165 t18644/t18646: spotanim 120, projectile 121, synth 209, impact map_anim 122 at 2531,2837, synth 210); TSPS plays Water Strike (93/94/95, sounds 211/212, impact at 2530,2837; Scenes.CorsairCurse.js:705-716), following the Wiki.",
-                  "The lost-artefact replacement path is marked fixed in docs/quests/the-corsair-curse/README.md (test-verified) and was not compared against a capture."
+                  "The lost-artefact replacement path is marked fixed in docs/quests/the-corsair-curse/README.md (test-verified) and was not compared against a capture.",
+                  "The crew reports, Ithoi's fight and the kill order exist in public rev 243 recordings 22ca1fc5 and 8cba3165 and were not compared in this audit."
                 ],
                 "notes": "Wiki steps (Ithoi, Arsen and the relic, Colin and the telescope, Gnocci and the doll, Gnocci/Arsen/Ithoi, driftwood fire, kill Ithoi) match the plugin's stages and the doc's run."
               },
@@ -29906,8 +29910,7 @@
               "targetMode": "normal",
               "steps": [
                 "Normal world rev 243 with under 32 QP: try the Champions' Guild door and the Guildmaster quest option.",
-                "Open the quest journal at each stage (journal changed 14 Jan 2026).",
-                "Record the ship purchase, three hull repairs, Oracle, offerings door and map pieces with varp 176."
+                "Open the quest journal at each stage (journal changed 14 Jan 2026)."
               ]
             },
             "aspects": [
@@ -30011,7 +30014,8 @@
                   "Mismatch (Track B): live closes the clouds overlay (interface 543) at t562 with Jenkins' line; TSPS (DragonSlayer.Quest.js:441-445) leaves it open until the Elvarg overlay replaces it.",
                   "CRASH! statement colour, secret-door message line break and camera sequence not compared",
                   "Ship repairs, offerings door, map pieces and Melzar's Maze not compared against a capture in this audit",
-                  "varp 176 8->9 at Elvarg's death (7746f46d t852), the head message (t862) and the Oziach hand-in were not compared against TSPS stage handling in this audit."
+                  "varp 176 8->9 at Elvarg's death (7746f46d t852), the head message (t862) and the Oziach hand-in were not compared against TSPS stage handling in this audit.",
+                  "The ship purchase, hull repairs, Oracle, offerings door and map pieces exist in public rev 243 recordings (e.g. 31ae2e18, 16c1d6cf) and were not compared in this audit."
                 ]
               },
               {
