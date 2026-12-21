@@ -9655,7 +9655,7 @@
                 ],
                 "uncovered": [
                   "Text match only: branch order and choice menus not compared line-by-line",
-                  "Post-quest Cassius/Gillie variants and repeat talks not in this recording"
+                  "Cassius's repeat talk before the Groats (1d928f8f t634-637) and post-quest Gillie with the cowbell amulet and lamp boxes (t1507-1516) are in the recording but were not compared line by line in this audit; post-quest Cassius and reclaim talks were not compared either."
                 ]
               },
               {
@@ -14122,7 +14122,7 @@
                 "uncovered": [
                   "Mismatch (Track B): Reldo's first-time introduction writes varp 3403 0->32768 (varbit 11509 reldo_met 0->1) as \"Sounds like a very noble goal!\" opens (ae760e45 t5778, rev 241); TSPS sets it in request.after, once that line is continued (ShieldOfArrav.Quest.js:707-709).",
                   "Start (Reldo, varp 145 0->1, varbit 13716 0->1, start chat line) is not compared; the start windows of the two normal start recordings were not examined.",
-                  "Black Arm varp 146 values and the gang/progress varbits (11509-11516) not compared against a capture in this audit."
+                  "Black Arm varp 146 values and the gang/progress varbits (11510-11516) not compared against a capture in this audit."
                 ]
               },
               {
@@ -21781,7 +21781,7 @@
                 ],
                 "uncovered": [
                   "Mismatch (Track B): opening Sir Vyvin's cupboard plays sequence 536 and synth 58 at t6163 and swaps the loc to 2272 at t6164, one tick later (ae760e45, rev 241); TSPS openCupboard swaps it on the same tick as the animation (KnightsSword.Quest.js:100-113, 512-519).",
-                  "Portrait search, cupboard and redberry pie hand-in not compared against a capture in this audit",
+                  "Portrait search, cupboard closing and refusals, and the redberry pie hand-in not compared against a capture in this audit (opening the cupboard is in the Mismatch above).",
                   "Blurite mining via shared engine not compared"
                 ]
               },
