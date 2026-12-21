@@ -5596,7 +5596,7 @@
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -5642,6 +5642,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): the Checkal recruit varbits on varp 2951 (12065 20->40, 12063 10->15) are written at 47c392ab t997, 2 ticks after the fade-out, but on Continue in TSPS (BelowIceMountain.Quest.js:1288-1291; see the objectives aspect).",
                   "16 Quest Point refusal message \"You need 16 Quest points to start Below Ice Mountain.\" has no source",
                   "Relog restore not compared against a capture in this audit"
                 ]
@@ -7123,7 +7124,6 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record the start with Aris on a rev 243 normal world (start window of rsprox.com dbfdf3f7 tick 1890 or 62814c96 tick 364 would do): coin removal, varbit 2561 0->1, start message.",
                 "Record Captain Rovin, the palace drain and sewer key, and Traiborn with partial bone deliveries.",
                 "Say a wrong incantation to weakened Delrith and let the weakened timer run out.",
                 "Open the quest journal at each stage (changed 14 January 2026).",
@@ -7551,7 +7551,7 @@
                     "covered": [
                       "Completion at tick 2245: varp 31 10->100, varp 101 +1, completion message, jingle 154, +1,300 Mining XP",
                       "Scroll at 2245: \"1 Quest Point\", \"1,300 Mining XP\", \"400 Coins\", \"Use of Doric's Anvils\" in TSPS rewardLines order",
-                      "t2245 inventory update puts 400 coins (obj 995) in an empty slot and removes the materials, matching handleHandIn (materials removed) and reward() (400 coins)"
+                      "t2245 inventory update removes the 12 materials and puts 400 coins (obj 995) in slot 0, matching handleHandIn (materials removed) and reward() (400 coins)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/379eaee5872d459a8e5ddf70bf32336e/?from=2239&to=2255#t2239"
                   }
@@ -10614,7 +10614,7 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Start Misthalin Mystery with Abigale on a normal world and record every option, including 'No.', to confirm where the start (varp 1535 0->5 and the start message) fires relative to 'Yes.'.",
+                "Record the 'No.' option at Abigale's start prompt.",
                 "Record the Mandy reward with fewer than three free inventory slots and her repeat talk after completion.",
                 "Record the quest journal at several stages (journal changed 14 January 2026).",
                 "Record a wrong piano and gem-panel attempt and a death or logout inside the manor."
@@ -12178,7 +12178,7 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a normal-world Prince Ali Rescue run with windows around the key print furnace, Leela's return, Joe's beers, tying Keli and the rescue, to capture varp 273 20/30/31/40/50/100.",
+                "Record a refused start and a relog mid-quest.",
                 "Record the toll gate before and after completion and Hassan's post-quest talk.",
                 "Record the journal at stages 30 to 100 (changed 14 January 2026)."
               ]
@@ -12187,7 +12187,7 @@
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -12204,7 +12204,8 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "Start tick 463: varp 273 0->10 with start message as Hassan's 'You'll find our Spymaster' line opens after 'Of course.'",
-                      "Completion tick 1419: varp 273 100->110, varp 101 +3"
+                      "Completion tick 1419: varp 273 100->110, varp 101 +3",
+                      "varp 273 40->50 at t1232 and 50->100 at t1265, +3 into the Keli-tie and escape cutscenes, matching later(player, 3) (PrinceAliRescue.Quest.js:596-603, 693-698)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=457&to=473#t457"
                   },
@@ -12218,7 +12219,8 @@
                     "covered": [
                       "Start tick 677: varp 273 0->10 on the same line",
                       "Completion tick 1606: varp 273 100->110, varp 101 +3",
-                      "varp 273 10->20 on 'Sounds like I should head on over...' (t796), 20->30 on 'Good work. Now, before breaking...' (t1316), 30->31 and 31->40 with Joe's beer boxes (t1366/t1386) match handleLine/handleAction"
+                      "varp 273 10->20 on 'Sounds like I should head on over...' (t796), 20->30 on 'Good work. Now, before breaking...' (t1316), 30->31 and 31->40 with Joe's beer boxes (t1366/t1386) match handleLine/handleAction",
+                      "varp 273 40->50 at t1402 and 50->100 at t1430, +3 into the cutscenes as in TSPS"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/02f343d46534479c9c5e0da30d1b49c3/?from=671&to=687#t671"
                   },
@@ -12235,7 +12237,6 @@
                   }
                 ],
                 "uncovered": [
-                  "Mismatch (Track B): varp 273 40->50 (tying Keli) and 50->100 (the prince's escape) are written at +3 of the 4-tick fade cutscenes live (011907e1 t1232/t1265, 02f343d4 t1402/t1430); TSPS writes them at +0 with the box (PrinceAliRescue.Quest.js:602, 697).",
                   "No Wiki requirements beyond surviving jail guards; refusal branch not compared against a capture in this audit."
                 ]
               },
@@ -13196,15 +13197,14 @@
               "targetMode": "normal",
               "steps": [
                 "Record a rev 243 normal-world completion after the 3 November 2026 lamp change, including the scroll and claiming the antique lamp.",
-                "Record the journal before start and after completion, and stage 50 without the potion.",
-                "Record a timeline of the whole route (Juliet, Father Lawrence, Apothecary, cadava berries, crypt cutscene)."
+                "Record the journal before start and after completion, and stage 50 without the potion."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -13238,6 +13238,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): completionValue 100 for varp 144 is written at t12015, +7 after \"Who's Juliet?\" live (428dcf6b), but +11 in TSPS cryptEnding (RomeoAndJuliet.Quest.js:877-900; see the objectives aspect).",
                   "Intermediate stages 20/30/40/50 not compared against a capture in this audit."
                 ]
               },
@@ -14830,10 +14831,8 @@
               "targetMode": "normal",
               "steps": [
                 "Start X Marks the Spot on an account that has never visited Great Kourend and open the journal before and after receiving the scroll.",
-                "Dig all four spots and record varbit 8063 at each dig (3, 4, 5, 6) and the item box models.",
                 "Feel the mysterious orb in the incredibly hot, very cold and incredibly cold bands.",
                 "Lose the scroll and orb and ask Veos for replacements; decline the start, and accept with a full inventory.",
-                "Hand in the casket by talking and by using it on Veos, record 8063 6->7, and record the reward bits on varp 2111 and the lamp rub.",
                 "After completion, sail with Veos to Kourend as a player who has not visited it."
               ]
             },
@@ -14883,7 +14882,7 @@
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -14918,8 +14917,9 @@
                   }
                 ],
                 "uncovered": [
-                  "Only the start and completion windows were compared; the rsprox.com event timelines of 68af9cfd and ed5bd154 (Veos, clue and casket conversations) were not compared.",
-                  "Unvisited-Kourend start, mid-quest help menu, lost item talk, casket on Veos and post-quest sailing talk not compared (doc lists the first-trip sailing talk as not matched).",
+                  "Mismatch (Track B): for a player who already met Veos (varbit 12152 = 1), live ends after the completion scroll with no further Veos talk (68af9cfd scroll closed t3719-3720, ed5bd154 t5198); TSPS always starts the \"finishing-up\" Kourend invitation when scroll 153 closes (XMarksTheSpot.Quest.js:433, 689-693).",
+                  "Veos's clue-help and mid-quest conversations in the event timelines were not compared line by line; the casket hand-in talk (68af9cfd t3697-3698) and the casket used on Veos (ed5bd154 t5161-5162) are covered under the objectives aspect.",
+                  "Unvisited-Kourend start, mid-quest help menu, lost item talk and post-quest sailing talk not compared (doc lists the first-trip sailing talk as not matched).",
                   "Chat-head animations not compared."
                 ]
               },
@@ -14970,7 +14970,7 @@
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -14989,7 +14989,7 @@
                       "Journal at tick 3365 (accepted, already met): 4 intro lines equal TSPS JOURNAL_INTRO.met.open",
                       "Completion at tick 3717: scroll \"1 Quest Point\", \"An Antique Lamp\", \"200 Coins\", \"Ability to receive Clue Scroll\", \"Boxes\", \"A Beginner Clue Scroll Box\", jingle 154, completion chat line",
                       "Journal at tick 3726 (complete): all 14 lines equal TSPS buildJournal output",
-                      "Completion t3717: varbits 8258 (cluequest_clue_reward) and 8065 (cluequest_coin_reward) 0->1 with varbit 8063 7->8, matching grantReward/settleClueBox (XMarksTheSpot.Quest.js:213, 250, 818)",
+                      "Completion t3717: varbits 8258 (cluequest_clue_reward) and 8065 (cluequest_coin_reward) 0->1 with varbit 8063 7->8, matching grantReward/settleClueBox (XMarksTheSpot.Quest.js:213, 226-234, 818)",
                       "Journal at t3703 (stage 7): 12 lines equal buildJournal"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/68af9cfd89fc42c7ba5ec91a8eedd215/?from=3703&to=3727#t3703"
@@ -15008,6 +15008,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): for a player who already met Veos (varbit 12152 = 1), live ends after the completion scroll with no further Veos talk (68af9cfd scroll closed t3719-3720, ed5bd154 t5198); TSPS always starts the \"finishing-up\" Kourend invitation when scroll 153 closes (XMarksTheSpot.Quest.js:433, 689-693).",
                   "Inventory order of lamp, scroll box and coins, the lamp's 300 XP and 8066 are not compared.",
                   "Unvisited-Kourend journal intro and journal stages 2-6 not compared against a capture in this audit."
                 ]
@@ -16633,7 +16634,6 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record the start with Captain Tock on a rev 243 normal world (the start window of rsprox.com ce4595f3 tick 350 would do): varbit 6071 0->5, start message, the ship cutscene.",
                 "Record each crew report and its varbit (Arsen, Colin, Gnocci), Ithoi's fight and the kill order.",
                 "Open the quest journal at each stage.",
                 "Lose the ogre artefact and get another from Captain Tock.",
@@ -21787,7 +21787,7 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "t754 statement 'You give the blurite ore and iron bars to Thurgo. Thurgo makes you a sword.' (step 7zBX9C)",
+                      "t754 object box (193, obj 667) 'You give the blurite ore and iron bars to Thurgo. Thurgo makes you a sword.' (step 7zBX9C), matching event.box items BLURITE_SWORD (KnightsSword.Quest.js:430)",
                       "t821 'You give the sword to the squire.' then completion at t825 after Continue - matches action 7-huYO"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/dfc94ffa405245d99ed33c1057fb3c4b/?from=754&to=825#t754"
@@ -27514,7 +27514,7 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Open the quest journal at every stage (0, 1, 2 before beer, after beer, after stake, complete).",
+                "Open the quest journal after the stake is given, after losing the stake, and after completion.",
                 "Talk to Dr Harlow while already holding a beer and pick each option of \"Alright, here you go.|No. I think you've had enough.\".",
                 "Lose the stake and ask Dr Harlow again; talk to Dr Harlow after completion.",
                 "Fight Count Draynor long enough to see the garlic weakening expire and, separately, let him time out back to his coffin.",
@@ -27574,13 +27574,14 @@
                 "uncovered": [
                   "Start timing mismatch (Track B): both captures set varp 178 with Morgan's \"If you speak to him...\" line, two dialogue steps after \"Yes.\"; TSPS sets it on the \"Yes.\" hook.",
                   "Below-combat-20 warning box not compared against a capture in this audit.",
-                  "Mismatch (Track B): live sets varp 178 1->2 as Harlow's \"Huh? No, I don't think ssho. Now, buy ush a beer.\" opens (c221acf6 t2070); TSPS sets it in event.after, once the player continues past that line (VampyreSlayer.Quest.js:314-316)."
+                  "Mismatch (Track B): live sets varp 178 1->2 as Harlow's \"Huh? No, I don't think ssho. Now, buy ush a beer.\" opens (c221acf6 t2070); TSPS sets it in event.after, once the player continues past that line (VampyreSlayer.Quest.js:314-316).",
+                  "Mismatch (Track B): live writes varp 5662 (vampire_secondary) 0->1 as Morgan's \"Even if the people here don't realise it, we will never be at peace until we know he's dead!\" shows (c221acf6 t1892); TSPS calls remember() from the npc-dialogue:line hook, which runs while the dialogue chain is built at the start of the conversation (t1874), 18 lines earlier (VampyreSlayer.Quest.js:310-312, NpcDialogues.plugin.js:1340)."
                 ]
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -27605,6 +27606,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): live writes varp 5662 (vampire_secondary) 0->1 as Morgan's \"Even if the people here don't realise it, we will never be at peace until we know he's dead!\" shows (c221acf6 t1892); TSPS calls remember() from the npc-dialogue:line hook, which runs while the dialogue chain is built at the start of the conversation (t1874), 18 lines earlier (VampyreSlayer.Quest.js:310-312, NpcDialogues.plugin.js:1340).",
                   "Held-beer menu options, using a beer on Dr Harlow, lost-stake branch and post-quest Morgan/Harlow talks are not in this capture.",
                   "Chat-head animations not compared."
                 ]
@@ -27689,14 +27691,14 @@
                     "covered": [
                       "Completion at tick 3002: varp 178 2->3, varp 101 +3, update_stat Attack +4,825, scroll 153 \"You have completed Vampyre Slayer!\", \"3 Quest Points\", \"4,825 Attack XP\", jingle 154, completion chat line",
                       "Completion t3002: scroll model 153:5 = obj 1549 (stake), matching scrollItemId STAKE",
-                      "Journal pages t2057 (stage 1), t2074 (stage 2, no beer), t2216 and t2228 (beer given) equal buildJournal (MORGAN_LINES, struck + NEEDS_BEER_LINES, struck + GAVE_BEER_LINES)"
+                      "Journal pages t2057 (stage 1), t2074 and t2216 (stage 2 before the beer) and t2228 (beer given) equal buildJournal (MORGAN_LINES; struck + NEEDS_BEER_LINES; struck + GAVE_BEER_LINES)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/c221acf6f68b47eb96e6a98193df3e39/?from=2996&to=3012#t2996"
                   }
                 ],
                 "uncovered": [
                   "After-stake and lost-stake journal pages not compared against a capture in this audit.",
-                  "The vampire_secondary varbits (5662) not compared against a capture in this audit.",
+                  "varp 5662 on the lost-stake path was not compared against a capture in this audit (its 0->1, 1->3 and 3->7 writes are covered or recorded under the other aspects).",
                   "Nightmare Zone Count Draynor unlock not checked."
                 ]
               }
@@ -29905,16 +29907,14 @@
               "steps": [
                 "Normal world rev 243 with under 32 QP: try the Champions' Guild door and the Guildmaster quest option.",
                 "Open the quest journal at each stage (journal changed 14 Jan 2026).",
-                "Record the ship purchase, three hull repairs, Oracle, offerings door and map pieces with varp 176.",
-                "Record Elvarg's death and the varp 176 8->9 step, then hand in at Oziach.",
-                "Complete on rev 243 and record whether quest_rating (983) opens after the scroll (seen in 7746f46d t915)."
+                "Record the ship purchase, three hull repairs, Oracle, offerings door and map pieces with varp 176."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -29937,7 +29937,7 @@
                 ],
                 "uncovered": [
                   "32 QP start gate (Wiki Questreqstart yes; TSPS REQUIRED_QUEST_POINTS 32) not compared against a capture in this audit",
-                  "Intermediate varp 176 values 2-7 were not compared against TSPS stage mapping in this audit (7746f46d shows 7->8 at t610, the landing on Crandor)."
+                  "Mismatch (Track B): varp 176 7->8 is written at 7746f46d t610 with the beach fade-in, 3 ticks after the move to the beach (t607); TSPS writes it with the move (DragonSlayer.Quest.js:489-495; see the objectives aspect). Values 2-7 were not compared against TSPS in this audit."
                 ],
                 "notes": "Wiki (rev 15425343): start Guildmaster in the Champions' Guild, 32 QP required, 2 QP reward."
               },
@@ -30010,7 +30010,8 @@
                   "Mismatch (Track B): live 7746f46d moves the player to the beach at t607 but writes varp 176 7->8, fades in and opens the beach box at t610; TSPS (DragonSlayer.Quest.js:489-495) does the move, stage write, fade-in and box on the same tick (+4 after the crash).",
                   "Mismatch (Track B): live closes the clouds overlay (interface 543) at t562 with Jenkins' line; TSPS (DragonSlayer.Quest.js:441-445) leaves it open until the Elvarg overlay replaces it.",
                   "CRASH! statement colour, secret-door message line break and camera sequence not compared",
-                  "Ship repairs, offerings door, map pieces and Melzar's Maze not compared against a capture in this audit"
+                  "Ship repairs, offerings door, map pieces and Melzar's Maze not compared against a capture in this audit",
+                  "varp 176 8->9 at Elvarg's death (7746f46d t852), the head message (t862) and the Oziach hand-in were not compared against TSPS stage handling in this audit."
                 ]
               },
               {
