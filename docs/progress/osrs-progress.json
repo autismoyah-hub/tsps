@@ -7527,7 +7527,7 @@
                   "Mismatch (Track B): after completion, Use on Doric's whetstone (10641) opens statement box 229 \"You don't have anything suitable to use with the whetstone.\" live (ae760e45 t5370-5372, rev 241); TSPS handles nothing once the quest is complete (DoricsQuest.Quest.js:154), so the click does nothing.",
                   "Mismatch (Track B, shared Anvil.Smithing): Smith on Doric's anvil (2031) without a hammer after completion opens statement box 229 \"You need a hammer to work the metal with.\" live (ae760e45 t5360-5366); TSPS checks for bars first (\"You should select an item from your inventory and use it on the anvil.\") and only sends the chat line \"You need a hammer to work metal bars.\" (Anvil.Smithing.js:39, 118-120, 213-224).",
                   "Hand-in amounts (6 clay, 4 copper ore, 2 iron ore) follow code and Wiki; the per-item counts removed in the 379eaee5 t2245 inventory update were not itemised in this audit.",
-                  "Mining the ores and anvil access after completion not compared against a capture in this audit"
+                  "Mining the ores, and smithing on Doric's anvil with a hammer and a bar after completion, not compared against a capture in this audit."
                 ],
                 "notes": "Wiki items (6 clay, 4 copper ore, 2 iron ore, not noted) and the bronze pickaxe on start match REQUIRED_ITEMS and handleLine; Doric's anvil and whetstone refuse until completion (handleSmithy)."
               },
@@ -9646,7 +9646,7 @@
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -9662,12 +9662,13 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Timeline t578-1391: 158 captured dialogue and mesbox lines (Cassius, Gillie, Seth, Duke, player) found verbatim on the TSPS The Ides of Milk page, incl. Gillie 'he'll be happy'"
+                      "Timeline t578-1391: 158 captured dialogue and mesbox lines (Cassius, Gillie, Seth, Duke, player) found verbatim on the TSPS The Ides of Milk page, incl. Gillie 'he'll be happy' (line text only; box behaviour differs, see Mismatch)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/1d928f8fcd02478bb3efd7a8b37f3b51/?from=578&to=777#t578"
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): within the cited dialogue range the \"The bull enters. The cows scatter.\" mesbox is non-continuable during the fade and reopened as continuable live (1d928f8f t1163-1169), and the Brutus tag box is followed by a fade and instance exit (t1240-1245); TSPS auto-dismisses the bull box after 4 ticks and leaves the fight on the death tick with no fade (IdesOfMilk.Quest.js:695-732, 752-777; see the objectives aspect).",
                   "Text match only: branch order and choice menus not compared line-by-line",
                   "Cassius's repeat talk before the Groats (1d928f8f t634-637) and post-quest Gillie with the cowbell amulet and lamp boxes (t1507-1516) are in the recording but were not compared line by line in this audit; post-quest Cassius and reclaim talks were not compared either."
                 ]
@@ -11405,7 +11406,7 @@
               "steps": [
                 "Record the gardener's spawn tile from a first dig on each of the tiles around the treasure spot.",
                 "Pick 'No.' at Redbeard Frank's start prompt.",
-                "Record opening the casket with a full inventory and the customs officer Pay-fare option before and after completion."
+                "Record opening the casket with a full inventory and the customs officer Pay-fare option before completion."
               ]
             },
             "aspects": [
@@ -12846,7 +12847,7 @@
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -12868,6 +12869,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): the ghost's \"Release! Thank you stranger..\" chatbox (231, b63de824 t2637) stays open live across the scene exit (t2654) until completion replaces it with the scroll at t2657; TSPS closes it at the scene exit with sendInterfaceRemoval(), 3 ticks early (RestlessGhost.Quest.js:395-398, 409).",
                   "Urhney, ghost and skull conversations not compared against a capture in this audit."
                 ]
               },
@@ -13251,7 +13253,7 @@
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -13273,6 +13275,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): in the crypt and potion cutscenes (428dcf6b t11800-12008) live closes the chat (if_closesub) at each cutscene entry and exit and never opens an empty statement box, where TSPS hold() opens an empty interface 229 (RomeoAndJuliet.Quest.js:597-599, 803, 815, 837, 858, 881); four lines also open on different ticks: Juliet's \"Oh, here's Phillipa...\" (+5 live vs +6), \"Urk!\" (+2 vs +3), Draul's \"Oh no! My poor daughter...\" (+2 after the chat closes at t11854->t11856 vs +0) and Romeo's \"Hey...Juliet...\" (+13 at t11976->t11989 vs +14) (RomeoAndJuliet.Quest.js:401-409, 429-431, 454-465, 806-818).",
                   "Juliet, Father Lawrence, Apothecary and Phillipa talks not compared against a capture in this audit."
                 ]
               },
@@ -16692,7 +16695,7 @@
                 ],
                 "uncovered": [
                   "Mismatch (Track B, recorded difference in docs/quests/the-corsair-curse/README.md): Captain Tock says \"Arrr, ye've found my ship - good stuff...\" live (ce4595f3 t448, rev 243); TSPS plays \"good [lad/lass]\" (variant chosen by selectTockVariant, CorsairCurse.Quest.js:367; line text in the generated server/data/definitions/npc-dialogues.json; recorded at docs/quests/the-corsair-curse/README.md:131).",
-                  "Only the final Tock line is in an examined rsprox.com window; the other 52 transcript variants and the four capture-sourced lines are not compared"
+                  "Only two Tock windows were examined (the final Tock line, 22ca1fc5 t1287, and his Rimmington ship talk, ce4595f3 t448); the other transcript variants and the four capture-sourced lines are not compared."
                 ]
               },
               {
