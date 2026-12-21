@@ -65,6 +65,12 @@ An item and the step it completes arrive together, on the instructor's line that
 - the shortbow and arrows (480);
 - the runes (650).
 
+**With the line (captured):** some talks move the step on with one of their lines, not on Talk-to ([recording f31903eb](https://rsprox.com/recordings/f31903ebe79747f59829d457af41bf24/?from=655&to=692#t661), revision 241):
+- **Vannaka:** 390 as "I am Vannaka…" shows; the tab, flash and text come once it is continued. His sword and shield arrive with 420 as "Very good, but that little butter knife…" shows, and the step is drawn after their item box.
+- **Brother Brace:** 560 as "Hello, I'm Brother Brace…" shows, drawn once it is continued; 580 and then 610 with his last line.
+- **Terrova:** 630 on continuing her opening line.
+- Closing the talk on such a line still draws the step, on the next tick (ours; not recorded).
+
 **How it looks:**
 - The "gives you" lines are item boxes: `objectbox` for one item, `objectbox_double` (11) for two. The net has no box.
 - The Wiki transcripts write the step text as message lines ("InventoryThis is your inventory…"). Those lines are skipped, since the step text already shows it.
@@ -95,12 +101,12 @@ The pond, the trees, the fire and the range are tutorial content. They always su
 
 The tutorial's doors and gates never stay open.
 - **Passing:** clicking one walks the player through (the agility runner's forced walk), while its open leaves show for 2 ticks with the captured sound: 62 for doors, 67 for the wooden gate, 71 for the metal gates. Then it's closed again.
-- **The swaps:** the open leaves are the captured ones, in data `passages`: `inactivepoordoor` 1539 for doors, `inactivefencegate_l/r` 1566/1565 for the wooden gate, and `inacmetalgateopenl/r` 1573/1574 for the mine's gates and the rat pen. OSRS also puts an `inviswall` in the doorway meanwhile; that isn't sent here.
+- **The swaps:** the open leaves are the captured ones, in data `passages`: `inactivepoordoor` 1539 for doors, `inactivefencegate_l/r` 1566/1565 for the wooden gate, and `inacmetalgateopenl/r` 1573/1574 for the mine's gates and the rat pen. Each closed leaf's tile holds an `inviswall` (38848) meanwhile ([recording f31903eb](https://rsprox.com/recordings/f31903ebe79747f59829d457af41bf24/?from=985&to=990#t987)).
 - **Leaving early:** a section's exit refuses with the Wiki's "You need to … first." lines until its step.
 
 ## Leaving (captured)
 
-1. **Wind Strike:** the first Wind Strike at a chicken (hit or splash) moves on to 670. On the next tick it moves to 671 with "Congratulations, you've completed a quest: Learning the Ropes".
+1. **Wind Strike:** the first Wind Strike at a chicken (hit or splash) moves on to 670. On the next tick it moves to 671 with "Congratulations, you've completed a quest: Learning the Ropes", jingle 153 and the completion scroll, whose rewards are "1 Quest Point" and "Access to the Mainland!" ([recording f31903eb](https://rsprox.com/recordings/f31903ebe79747f59829d457af41bf24/?from=1026&to=1030#t1028)).
 2. **The Magic Instructor:** after "Yes." to "Do you want to go to the mainland?", continuing past his last line ("Excellent, I think that covers everything…") moves on to 680 (cast Home Teleport), as captured (RSProx 105388 tick 1060).
    - A brand-new player first gets the item box the Wiki marks missing: "When you get to Lumbridge, look out for Adventurer Jon, he can be found outside of the Sheared Ram pub." (item 24129, tick 1058).
    - Live (rev 241) words this talk differently from the Wiki: his question adds "Or would you like to talk to the Ironman tutor first…", and the menu is "Yes, I'd like to go to the mainland" / "No, I'd like to stay a little longer." / "I'll talk to the Ironman tutor.". Those words come from the transcript dump, so they stay the Wiki's until the dumper takes them.
@@ -125,4 +131,3 @@ The tutorial's doors and gates never stay open.
 - **The returning player's option defaults:** not recorded.
 - **The poll booth's ballot interface** (928). The booth's three boxes are shown.
 - **Music unlocks** on arrival in Lumbridge.
-- **The quest completion scroll** (`questscroll` 153).

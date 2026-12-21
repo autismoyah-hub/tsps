@@ -39,7 +39,7 @@ const NOT_READY_FOR_COMBAT = "You're not ready to continue yet. You need to know
 const CLIMB_DOWN_ANIMATION = 827;
 const CLIMB_UP_ANIMATION = 828;
 
-let Objects, core, exits, doorIds, passages;
+let Objects, core, exits, doorIds, passages, inviswallId;
 /** Passages showing their open leaves right now. */
 const opening = new Set();
 
@@ -55,14 +55,18 @@ function wall(leaf, type = 0) {
   return new core.GameObject(leaf.id, new core.Location(leaf.tile[0], leaf.tile[1], 0), type, leaf.rotation, null);
 }
 
-/** Shows a passage's open leaves for a moment, then closes it again. */
+/**
+ * Shows a passage's open leaves for a moment, then closes it again. Meanwhile each doorway holds an
+ * invisible wall, so nobody else walks through (rsprox f31903eb: every door and gate, tick 987 the chapel's).
+ */
 function swing(passage) {
   if (opening.has(passage)) return;
   opening.add(passage);
+  const blockers = passage.closed.map((leaf) => ({ ...leaf, id: inviswallId }));
   for (const leaf of passage.closed) core.ObjectManager.deregister(wall(leaf), true);
-  for (const leaf of passage.open) core.ObjectManager.register(wall(leaf), true);
+  for (const leaf of [...blockers, ...passage.open]) core.ObjectManager.register(wall(leaf), true);
   T.later(T.data.passages.ticks, () => {
-    for (const leaf of passage.open) core.ObjectManager.deregister(wall(leaf), true);
+    for (const leaf of [...passage.open, ...blockers]) core.ObjectManager.deregister(wall(leaf), true);
     for (const leaf of passage.closed) core.ObjectManager.register(wall(leaf), true);
     opening.delete(passage);
   });
@@ -179,6 +183,7 @@ function onObject(event) {
 module.exports = function attach(api) {
   core = api.core;
   Objects = core.ObjectIdentifiers;
+  inviswallId = core.CacheDefinitions.getLocId("inviswall");
   passages = T.data.passages.doors;
   doorIds = new Set(passages.flatMap((passage) => passage.closed.map((leaf) => leaf.id)));
   /** Section exits and the step that opens them. */

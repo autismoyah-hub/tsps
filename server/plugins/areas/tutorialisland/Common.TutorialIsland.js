@@ -104,18 +104,22 @@ function onStep(listener) {
   stepListeners.push(listener);
 }
 
-function setProgress(player, value) {
+/**
+ * `draw: false` moves the varp on while an instructor is still talking; the step is drawn once the
+ * talk goes past that line, or is closed (Interface.drawStep).
+ */
+function setProgress(player, value, { draw = true } = {}) {
   const finishing = (value | 0) === STEP.COMPLETED && isActive(player);
   player.setAttribute(PROGRESS_ATTRIBUTE, value | 0);
-  for (const listener of stepListeners) listener(player, value | 0);
+  for (const listener of stepListeners) listener(player, value | 0, draw);
   // Other plugins undo what they set up for the island (the spellbook's level filter).
   if (finishing) api.emitCustomEvent("tutorial:completed", { player });
 }
 
 /** Moves on to `value` unless the player is already there or further. */
-function advance(player, value) {
+function advance(player, value, options) {
   if (!isActive(player) || progress(player) >= value) return false;
-  setProgress(player, value);
+  setProgress(player, value, options);
   return true;
 }
 

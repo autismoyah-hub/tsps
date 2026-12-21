@@ -43,6 +43,8 @@ const shown = new WeakSet();
 const openTabs = new WeakMap();
 /** Player -> the NPC arrow being followed, for the per-tick near/far switch. */
 const arrowFollow = new WeakMap();
+/** Players whose step varp has moved on while its text, arrow and tab wait for the talk to go on. */
+const undrawn = new WeakSet();
 /** Player -> the rat they attacked: the arrow stays on it, as captured. */
 const attackedRat = new WeakMap();
 
@@ -204,6 +206,7 @@ function showArrow(player, step) {
 
 /** Keeps an NPC arrow on its (moving) NPC, switching to its tile while it is out of view. */
 function followArrow(player) {
+  if (undrawn.has(player)) return;
   const value = T.progress(player);
   const step = T.step(value);
   const arrow = step && arrowFor(player, step);
@@ -269,8 +272,23 @@ function stepState(player, step) {
   return { ...step, text: alt.text, arrow: alt.arrow ?? undefined, highlight: alt.highlight };
 }
 
+/** A step change: drawn at once, or only its varps while the instructor is still talking. */
+function onStep(player, value, draw) {
+  if (draw) return render(player, value);
+  undrawn.add(player);
+  const step = T.step(value);
+  sender(player).sendConfig(varps.progress, value);
+  if (step) sender(player).sendConfig(varps.progressOverlay, step.progressOverlay);
+}
+
+/** Draws a step whose varps went out first. */
+function drawStep(player) {
+  if (undrawn.has(player)) render(player, T.progress(player));
+}
+
 /** Draws the whole step: varps, text, hint picture, arrow, tabs, flash and highlights. */
 function render(player, value) {
+  undrawn.delete(player);
   const step = stepState(player, T.step(value));
   const out = sender(player);
   out.sendConfig(varps.progress, value);
@@ -313,7 +331,7 @@ function showFlash(player, step) {
 
 /** Sends the flash again while the player is still on the step that asks for the tab. */
 function reflash(player, value) {
-  if (!T.isActive(player) || T.progress(player) !== value) return;
+  if (!T.isActive(player) || T.progress(player) !== value || undrawn.has(player)) return;
   const step = T.step(value);
   if (step?.flashTab !== undefined) showFlash(player, step);
 }
@@ -366,6 +384,8 @@ function onProcess({ player }) {
     shown.add(player);
     applyUi(player);
   }
+  // The talk was closed before it reached the step's drawing.
+  if (undrawn.has(player) && !player.getDialogueManager().isActive()) drawStep(player);
   keepCombatTabLocked(player);
   followArrow(player);
 }
@@ -381,7 +401,7 @@ function onWelcomePlay({ player }) {
 }
 
 module.exports = function attach(api) {
-  T.onStep((player, value) => render(player, value));
+  T.onStep(onStep);
   api.onCustomEvent("interface:closed", ({ player }) => {
     if (player && T.isActive(player)) reflash(player, T.progress(player));
   });
@@ -394,4 +414,4 @@ module.exports = function attach(api) {
   }
 };
 
-Object.assign(module.exports, { render, pointAtRat, openExperience, showActionText, showText, hideText, showComponentHighlight, tabsClickable, STONES, shown });
+Object.assign(module.exports, { render, drawStep, pointAtRat, openExperience, showActionText, showText, hideText, showComponentHighlight, tabsClickable, STONES, shown });

@@ -5,6 +5,7 @@
  *
  * As captured, a hand-out and the step it completes arrive together: the step moves on when the
  * item is given, not when the talk starts, so a talk closed early leaves the step to replay.
+ * Steps a talk completes on one of its lines move on with that line (TALK_STEPS).
  * "Gives you" lines show as item boxes; transcript lines that are really the step text (the
  * Wiki writes them as messages, "InventoryThis is your inventory...") are left to the overlay.
  */
@@ -27,8 +28,28 @@ const JON_BOX_ITEM = 24129;
 /** The leaving talk's last line; continuing past it moves on to the Home Teleport (RSProx 105388 tick 1060). */
 const LEAVE_LAST_LINE = "Excellent, I think that covers everything.";
 
+/** Vannaka hands over the sword and shield as this line shows, with the step; the item box follows. */
+const SWORD_AND_SHIELD_LINE = "Very good, but that little butter knife";
+/** Brother Brace's last line passes through this value on its way to PRAYER_DOOR; no step is drawn for it. */
+const PRAYER_LESSON_DONE = 580;
+
 /** Air and mind runes Terrova tops you up to. */
 const TUTORIAL_RUNES = 25;
+
+/**
+ * The line a talk's step moves on with (rsprox f31903eb, rev 241). `on`: the varp goes out as the line
+ * shows and the step is drawn once the player continues it (Vannaka tick 661 then 662, Brother Brace
+ * 966 then 967), or at once with `draw` (978). `after`: varp and step both on continuing it (Terrova 1003).
+ */
+const TALK_STEPS = [
+  { npcs: COMBAT, line: "I am Vannaka, the greatest swordsman alive", on: [STEP.OPEN_EQUIPMENT] },
+  { npcs: PRAYER, line: "Hello, I'm Brother Brace.", on: [STEP.OPEN_PRAYER] },
+  { npcs: PRAYER, line: "That's all I have to teach you for now.", on: [PRAYER_LESSON_DONE, STEP.PRAYER_DOOR], draw: true },
+  { npcs: MAGIC, line: "Good day, newcomer. My name is Terrova.", after: STEP.OPEN_MAGIC },
+];
+
+/** Players Vannaka has just given the sword and shield, until the box saying so has shown. */
+const swordAndShieldGiven = new WeakSet();
 
 let Items;
 
@@ -114,10 +135,7 @@ function variantFor(player, npcId) {
   }
 
   if (COMBAT.has(npcId)) {
-    if (current <= STEP.COMBAT_TALK) {
-      T.setProgress(player, STEP.OPEN_EQUIPMENT);
-      return "combat-instructor-talking-to-the-combat-instructor";
-    }
+    if (current <= STEP.COMBAT_TALK) return "combat-instructor-talking-to-the-combat-instructor";
     if (current <= STEP.EQUIP_DAGGER) {
       if (current === STEP.OPEN_EQUIPMENT) tabFallback(player, STEP.OPEN_EQUIPMENT_STATS);
       return "combat-instructor-talking-to-the-combat-instructor-before-equipping-a-weapon";
@@ -149,12 +167,8 @@ function variantFor(player, npcId) {
   }
 
   if (PRAYER.has(npcId)) {
-    if (current <= STEP.PRAYER_TALK) {
-      T.setProgress(player, STEP.OPEN_PRAYER);
-      return "prayer-tutorial-talking-to-brother-brace";
-    }
+    if (current <= STEP.PRAYER_TALK) return "prayer-tutorial-talking-to-brother-brace";
     if (current === STEP.PRAYER_OPENED || (current === STEP.OPEN_PRAYER && !Interface.tabsClickable(player))) {
-      T.setProgress(player, STEP.PRAYER_DOOR);
       return "prayer-tutorial-talking-to-brother-brace-after-opening-the-prayer-menu";
     }
     if (current === STEP.OPEN_PRAYER) return "prayer-tutorial-talking-to-brother-brace";
@@ -162,10 +176,7 @@ function variantFor(player, npcId) {
   }
 
   if (MAGIC.has(npcId)) {
-    if (current <= STEP.MAGIC_TALK) {
-      T.setProgress(player, STEP.OPEN_MAGIC);
-      return "magic-instructor-talking-to-the-magic-instructor";
-    }
+    if (current <= STEP.MAGIC_TALK) return "magic-instructor-talking-to-the-magic-instructor";
     if (current === STEP.MAGIC_OPENED || (current === STEP.OPEN_MAGIC && !Interface.tabsClickable(player))) {
       return "magic-instructor-talking-to-the-magic-instructor-after-opening-the-magic-interface";
     }
@@ -255,6 +266,7 @@ function grantNamed(player, text) {
     return ids;
   }
   if (value.includes("bronze sword and a wooden shield")) {
+    if (swordAndShieldGiven.has(player)) return [];
     const ids = given([Items.BRONZE_SHORTSWORD, Items.WOODEN_SHIELD]);
     T.advanceFrom(player, STEP.DAGGER_EQUIPPED, STEP.EQUIP_SWORD_SHIELD);
     return ids;
@@ -283,6 +295,16 @@ function grantNamed(player, text) {
     return [Items.AIR_RUNE, Items.MIND_RUNE];
   }
   return [];
+}
+
+/** The sword and shield, given with their step as Vannaka's line shows (tick 689; the step is drawn after the box, 691). */
+function giveSwordAndShield(player) {
+  if (T.progress(player) !== STEP.DAGGER_EQUIPPED || freeSpace(player) < 2) return;
+  if (T.hasItem(player, Items.BRONZE_SHORTSWORD) || T.hasItem(player, Items.WOODEN_SHIELD)) return;
+  player.getInventory().adds(Items.BRONZE_SHORTSWORD, 1);
+  player.getInventory().adds(Items.WOODEN_SHIELD, 1);
+  swordAndShieldGiven.add(player);
+  T.setProgress(player, STEP.EQUIP_SWORD_SHIELD, { draw: false });
 }
 
 /** The item box for a "gives you" line: the hand-out's items, as captured (none for the net). */
@@ -353,6 +375,27 @@ function onDialogueAction(event) {
   const items = boxItems(text);
   if (items) event.box = { items };
   else event.handled = true;
+  if (swordAndShieldGiven.delete(player)) event.after = () => Interface.drawStep(player);
+}
+
+/** Moves a talk's step on with the line that does it live (TALK_STEPS). */
+function onStepLine(event) {
+  const { player, npcId, text } = event;
+  if (typeof text !== "string" || !T.isActive(player)) return;
+  if (COMBAT.has(npcId) && text.startsWith(SWORD_AND_SHIELD_LINE)) {
+    event.before = () => giveSwordAndShield(player);
+    return;
+  }
+  const entry = TALK_STEPS.find((talk) => talk.npcs.has(npcId) && text.startsWith(talk.line));
+  if (!entry) return;
+  if (entry.after) {
+    event.after = () => T.advance(player, entry.after);
+    return;
+  }
+  event.before = () => {
+    entry.on.forEach((value, index) => T.advance(player, value, { draw: entry.draw === true && index === entry.on.length - 1 }));
+  };
+  if (!entry.draw) event.after = () => Interface.drawStep(player);
 }
 
 /**
@@ -369,6 +412,9 @@ function onDialogueLine(event) {
   if (!IRONMAN.has(event.npcId) || typeof event.text !== "string" || !event.text.includes("[Ironman type]")) return;
   event.text = event.text.replace("[Ironman type]", ironman(event.player).label ?? "Ironman");
 }
+
+/** Vannaka's hand-out conditions: which of the sword and shield the player still needs and has room for. */
+const SWORD_AND_SHIELD_CONDITION = /no free inventory spaces to receive any required items|free inventory space and (?:does not have|has) a (?:sword|shield)/;
 
 function freeSpace(player) {
   return player.getInventory().getFreeSlots();
@@ -390,6 +436,8 @@ function answerCondition(player, npcId, text) {
   if (value.includes("does not have enough inventory space")) return freeSpace(player) <= 0;
   if (value.includes("not have a hammer and has inventory space")) return !T.hasItem(player, Items.HAMMER) && freeSpace(player) > 0;
   if (value.includes("not have a hammer and has no inventory space")) return !T.hasItem(player, Items.HAMMER) && freeSpace(player) <= 0;
+  // Handed over a line ago, so the talk goes on to the box for both.
+  if (swordAndShieldGiven.has(player) && SWORD_AND_SHIELD_CONDITION.test(value)) return value.includes("two free inventory space and");
   if (value.includes("no free inventory spaces")) return freeSpace(player) <= 0;
   // Paired with a following "exactly one free inventory space" branch: zero free spaces, not < 2.
   if (value.includes("does not have two free inventory spaces")) return freeSpace(player) === 0;
@@ -445,6 +493,7 @@ function onDialogueChoice(event) {
 
 function onDialogueVariant({ player, npcId }) {
   // Before variantFor, which can move the step on as the talk starts.
+  swordAndShieldGiven.delete(player);
   replaceStepTools(player, npcId);
   return variantFor(player, npcId);
 }
@@ -456,4 +505,5 @@ module.exports = function attach(api) {
   api.onCustomEvent("npc-dialogue:action", onDialogueAction);
   api.onCustomEvent("npc-dialogue:choice", onDialogueChoice);
   api.onCustomEvent("npc-dialogue:line", onDialogueLine);
+  api.onCustomEvent("npc-dialogue:line", onStepLine);
 };

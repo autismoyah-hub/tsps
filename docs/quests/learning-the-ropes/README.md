@@ -17,7 +17,18 @@ Fresh tutorial account reached completion naturally and kept it after relog. Sup
 
 ## Findings
 
-None recorded.
+Live facts below are from recording f31903eb, revision 241.
+
+- **fixed** The tutorial steps of Vannaka, Brother Brace and Terrova moved on at Talk-to. They now move on with the line
+  that does it live, and the tab and step text follow as recorded
+  ([Vannaka](https://rsprox.com/recordings/f31903ebe79747f59829d457af41bf24/?from=655&to=692#t661), [Brother Brace](https://rsprox.com/recordings/f31903ebe79747f59829d457af41bf24/?from=962&to=980#t966), [Terrova](https://rsprox.com/recordings/f31903ebe79747f59829d457af41bf24/?from=1000&to=1004#t1003)).
+- **fixed** Vannaka's sword and shield came after his line was continued; live gives them as it shows
+  ([t689](https://rsprox.com/recordings/f31903ebe79747f59829d457af41bf24/?from=687&to=692#t689)).
+- **fixed** An open tutorial door or gate now leaves an invisible wall in its doorway ([t987](https://rsprox.com/recordings/f31903ebe79747f59829d457af41bf24/?from=985&to=990#t987)).
+- **fixed** Completion plays jingle 153 (it played 238), and the scroll lists only "1 Quest Point" and "Access to the
+  Mainland!" ([t1028](https://rsprox.com/recordings/f31903ebe79747f59829d457af41bf24/?from=1026&to=1030#t1028)).
+- **open** The Magic Instructor's leaving question and its options are worded differently live
+  ([t1047](https://rsprox.com/recordings/f31903ebe79747f59829d457af41bf24/?from=1044&to=1056#t1047)). The words are generated dialogue data.
 
 ## Runs
 

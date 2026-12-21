@@ -166,12 +166,9 @@ module.exports = function registerLearningTheRopesQuest(api) {
     startedValue: STAGE_STARTED,
     completionValue: STAGE_COMPLETE,
     questPoints: 1,
-    otherRewards: [
-      "Access to the Mainland",
-      "The Lumbridge Home Teleport",
-      "Tutorial equipment and runes",
-      "25 Coins (banked)",
-    ],
+    // The completion as captured (rsprox f31903eb tick 1028, rev 241): this jingle, and one reward line.
+    completionJingleId: 153,
+    otherRewards: ["Access to the Mainland!"],
     buildJournal,
   });
 

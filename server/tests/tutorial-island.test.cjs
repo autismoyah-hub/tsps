@@ -969,3 +969,145 @@ test("a returning player who already chose an Ironman mode moves on to 680 at th
   assert.ok(!seen.some((text) => /Were you planning to become an Ironman/.test(text)), "the Paul clause skips the Ironman question");
   assert.equal(progress(player), 680);
 });
+
+/** Starts a talk without clicking through it, and returns a click-through that reports the line then showing. */
+function startTalk(player, npcId) {
+  const npc = new NPCClass(npcId, player.getLocation().clone());
+  const at = npc.getLocation();
+  assert.ok(PluginManager.emitNpcInteraction({ player, npc, npcId, npcIndex: 1, clickType: 1, location: { x: at.getX(), y: at.getY(), z: 0 }, handled: false }));
+  return () => {
+    player.getDialogueManager().advance();
+    return dialogueTexts(player);
+  };
+}
+const stepText = (sent, words) => sent.scripts.some(([id, text]) => id === 1974 && String(text).includes(words));
+
+test("Vannaka's first talk: 390 with his second line, the step drawn on continuing it (rsprox f31903eb ticks 660-662)", () => {
+  const { player, sent } = tutorialPlayer(370, 3106, 9509);
+  const next = startTalk(player, 3307);
+  assert.equal(progress(player), 370, "not on Talk-to");
+  assert.match(next(), /Do I look like I care/);
+  assert.equal(progress(player), 370);
+  assert.match(next(), /I am Vannaka/);
+  assert.equal(progress(player), 390);
+  assert.equal(sent.varps.get(PROGRESS_VARP), 390);
+  assert.equal(stepText(sent, "Equipping items"), false, "the tab, flash and text wait for the next line");
+  assert.notEqual(sent.varbits.get(3756), 5);
+  assert.match(next(), /Let's get started by teaching you/);
+  assert.ok(stepText(sent, "Equipping items"));
+  assert.equal(sent.varbits.get(3756), 5, "the worn equipment tab flashes");
+});
+
+test("a talk closed on the line that moved the step on still draws the step", () => {
+  const { player, sent } = tutorialPlayer(370, 3106, 9509);
+  PluginManager.emitPlayerProcess({ player });
+  const next = startTalk(player, 3307);
+  next(); next();
+  PluginManager.emitPlayerProcess({ player });
+  assert.equal(stepText(sent, "Equipping items"), false, "still reading");
+  player.getDialogueManager().reset(); // walked away
+  PluginManager.emitPlayerProcess({ player });
+  assert.ok(stepText(sent, "Equipping items"));
+  assert.equal(sent.varbits.get(3756), 5);
+});
+
+test("Vannaka's sword and shield come with 420 as his line shows, once, before the item box (ticks 689-691)", () => {
+  const { player, sent } = tutorialPlayer(410, 3106, 9509);
+  const next = startTalk(player, 3307);
+  assert.match(dialogueTexts(player), /that little butter knife/);
+  assert.deepEqual([amount(player, 1277), amount(player, 1171), progress(player)], [1, 1, 420]);
+  assert.equal(stepText(sent, "Unequipping items"), false);
+  assert.match(next(), /gives you a .*bronze sword.* and a .*wooden shield/);
+  assert.equal(stepText(sent, "Unequipping items"), false, "drawn after the box");
+  next();
+  assert.ok(stepText(sent, "Unequipping items"));
+  assert.deepEqual([amount(player, 1277), amount(player, 1171)], [1, 1], "given once");
+
+  // Closed on the first line: the items and the step are there, and another talk gives nothing more.
+  const { player: walker } = tutorialPlayer(410, 3106, 9509);
+  startTalk(walker, 3307);
+  walker.getDialogueManager().reset();
+  talk(walker, 3307);
+  assert.deepEqual([amount(walker, 1277), amount(walker, 1171), progress(walker)], [1, 1, 420]);
+});
+
+test("Vannaka with too little room: nothing with the line, the step waits", () => {
+  const { player } = tutorialPlayer(410, 3106, 9509);
+  const inventory = player.getInventory();
+  while (inventory.getFreeSlots() > 1) inventory.adds(ITEM.AXE, 1);
+  const seen = talk(player, 3307);
+  assert.ok(seen.some((text) => /didn't have room for it/.test(text)), seen.join(" | "));
+  assert.deepEqual([amount(player, 1277), amount(player, 1171), progress(player)], [1, 0, 410]);
+});
+
+test("Brother Brace: 560 with his first line, 580 and 610 with his last (ticks 966-967, 978)", () => {
+  const { player, sent } = tutorialPlayer(550, 3126, 3107);
+  const varps = [];
+  const base = player.getPacketSender();
+  player.getPacketSender = () => new Proxy({}, { get: (_, key) => (...args) => {
+    if (key === "sendConfig" && args[0] === PROGRESS_VARP) varps.push(args[1]);
+    return base[key](...args);
+  } });
+  let next = startTalk(player, 3319);
+  assert.equal(progress(player), 550, "not on Talk-to");
+  assert.match(next(), /I'm Brother Brace/);
+  assert.equal(progress(player), 560);
+  assert.equal(stepText(sent, "Prayer menu"), false);
+  next();
+  assert.ok(stepText(sent, "Prayer menu"));
+  assert.equal(sent.varbits.get(3756), 6);
+  click(player, (161 << 16) | 64);
+  assert.equal(progress(player), 570);
+
+  next = startTalk(player, 3319);
+  next(); next();
+  assert.equal(progress(player), 570, "closing the lesson early leaves it to replay");
+  varps.length = 0;
+  assert.match(next(), /That's all I have to teach you/);
+  assert.equal(progress(player), 610);
+  assert.deepEqual([...new Set(varps)], [580, 610]);
+  assert.ok(stepText(sent, "Your final instructor"), "drawn with the line");
+});
+
+test("Terrova: 630 on continuing her opening line (ticks 1002-1003)", () => {
+  const { player, sent } = tutorialPlayer(620, 3141, 3088);
+  const next = startTalk(player, NPC.MAGIC_INSTRUCTOR);
+  assert.match(next(), /My name is Terrova/);
+  assert.equal(progress(player), 620);
+  next();
+  assert.equal(progress(player), 630);
+  assert.ok(stepText(sent, "Open up your final menu"));
+  assert.equal(sent.varbits.get(3756), 7);
+});
+
+test("the chapel doorway holds an invisible wall while its door stands open (ticks 987-989)", () => {
+  const { player } = tutorialPlayer(610, 3122, 3103);
+  const doorway = new core.Location(3122, 3102, 0);
+  const standing = () => core.ObjectManager.objectsAt(doorway).map((object) => [object.getId(), object.getType(), object.getFace()]);
+  PluginManager.emitCustomEvent("door:toggle", { player, objectId: 9723, location: doorway, handled: false });
+  assert.deepEqual(standing(), [[38848, 0, 1]]);
+  assert.equal(core.ObjectManager.objectsAt(new core.Location(3122, 3103, 0))[0]?.getId(), 1539);
+  ticks(2);
+  assert.ok(!standing().some(([id]) => id === 38848), "gone when the door closes");
+  assert.equal(core.MapObjects.getType(doorway.clone(), 0, null)?.getId(), 9723);
+  assert.equal(core.ObjectManager.objectsAt(new core.Location(3122, 3103, 0)).length, 0);
+  ticks(2);
+  assert.equal(player.getLocation().getY(), 3102, "the player still gets through");
+  assert.equal(progress(player), 620);
+});
+
+test("completing at 671 plays jingle 153 and lists only the point and the mainland (tick 1028)", () => {
+  const { player } = tutorialPlayer(670, 3141, 3088);
+  const jingles = [];
+  const lines = new Map();
+  const base = player.getPacketSender();
+  player.getPacketSender = () => new Proxy({}, { get: (_, key) => (...args) => {
+    if (key === "sendJingle") jingles.push(args[0]);
+    if (key === "sendString" && (args[1] >> 16) === 153) lines.set(args[1] & 0xffff, args[0]);
+    return base[key](...args);
+  } });
+  require("../plugins/areas/tutorialisland/Common.TutorialIsland").advanceFrom(player, 670, 671);
+  assert.deepEqual(jingles, [153]);
+  const rewards = [...lines.values()].filter((text) => /Point$|Mainland|Teleport|runes|Coins/.test(text));
+  assert.deepEqual(rewards, ["1 Quest Point", "Access to the Mainland!"]);
+});
