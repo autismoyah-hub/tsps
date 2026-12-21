@@ -2217,7 +2217,7 @@
             "searchHints": [
               "text:Prayer"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "0c6f3934a0e35fa0b3ad27ebfd0ec0a9ba941a43",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -2271,6 +2271,72 @@
                 "uncovered": [
                   "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
                 ]
+              },
+              {
+                "id": "chaos-temple-altar-offerings",
+                "name": "Wilderness Chaos Temple altar bone offerings",
+                "state": "rsprox-partial",
+                "provenance": "audited",
+                "targetMode": "normal",
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:97d45a9e481944b684f4c37e6ecf7029",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-11-01",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Dragon bones adjacent offering cadence (4t: t12/t16/t20/t24/t28), silent unspared offerings (t16/t40), Dark Lord spare spam, seq 3705, map_anim 624 at (2947,3821,0), synth 958, 252 XP. Merged in PR #8911."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/97d45a9e481944b684f4c37e6ecf7029/?from=12&to=44"
+                  },
+                  {
+                    "id": "rsprox.com:764f5cba30414157944bc35b3c68eddd",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-11-01",
+                    "worldActivity": "normal world 352",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Dragon bones walk-up unspared silent offering (t352) and Dark Lord spare spam (t355), seq 3705, map_anim 624, synth 958, 252 XP. Merged in PR #8911."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/764f5cba30414157944bc35b3c68eddd/?from=350&to=355"
+                  },
+                  {
+                    "id": "rsprox.com:01341c2771f844f290afb00d6d891c5e",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-08",
+                    "worldActivity": "normal world 406",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Big bones 52.5 XP alternating +53/+52 (t18722-t18753), silent unspared offerings (t18741/t18745/t18749), Dark Lord spare spam, map_anim 624 at (2947,3820,0). Merged in PR #8911."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/01341c2771f844f290afb00d6d891c5e/?from=18720&to=18753"
+                  },
+                  {
+                    "id": "rsprox.com:1d28e11c1fb64fef924d0e945b5a42af",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-08",
+                    "worldActivity": "normal world 342",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Dragon bones silent unspared (t1931) and Dark Lord spare spam (t1928/t1935/t1939), seq 3705, map_anim 624 at (2947,3820,0), synth 958, 252 XP. Merged in PR #8911."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/1d28e11c1fb64fef924d0e945b5a42af/?from=1926&to=1939"
+                  }
+                ],
+                "uncovered": [
+                  "Walk-up first offering comes one tick after arrival in TSPS (arrival+1) vs two in live (arrival+2), with following offerings on the same ticks (+5, +9).",
+                  "No live capture wearing Zealot's robes at the Wilderness Chaos Temple altar."
+                ],
+                "audit": {
+                  "ref": "https://github.com/RSPSApp/tsps/pull/8911",
+                  "date": "2026-12-21"
+                },
+                "notes": "Live rev 241-242 Chaos Temple altar audit and silent unspared offering parity fix merged in PR #8911 (0c6f393)."
               }
             ]
           }
