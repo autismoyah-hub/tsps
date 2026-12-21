@@ -43585,7 +43585,7 @@
             "searchHints": [
               "text:Warriors' Guild"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "73bf5c5e4c42255fb2542674f809dffd0a5d305f",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -43635,15 +43635,84 @@
               {
                 "id": "cyclops-mechanics-and-cleanup",
                 "name": "Cyclops mechanics and cleanup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:6b0bfc114d304e1593fe446315500363",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-12",
+                    "worldActivity": "normal world 440",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Kamfreena two-click door entry and varbit 2248 (warguild_dagger) at t2470, t5787, t7083; double-door 24306/24309 -> 38848 + 24308/24311 + private synth 44 + 2t close (in/out t2483-2485, t5796-5798, t7078-7080, t7098-7100); exact 100t ChatType.SPAM token crumbles (t2483, t2583, t2683). Merged in PR #8886."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6b0bfc114d304e1593fe446315500363/?from=2468&to=2496"
+                  },
+                  {
+                    "id": "rsprox.com:23aa1883936a4075a5c9d7756bda9b15",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-13",
+                    "worldActivity": "normal world 602",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Kamfreena varbit 2248 progression (t2727-2747, t3792-3811) and +100t post-final-crumble \"Your time is up, please make your way to the exit.\" gamemessage + NPC dialogue (t6109->t6209). Merged in PR #8886."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/23aa1883936a4075a5c9d7756bda9b15/?from=6204&to=6220"
+                  },
+                  {
+                    "id": "rsprox.com:4bdb1923b3cc44cfb1502d36bc6d9da5",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-18",
+                    "worldActivity": "normal world 516",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Basement ladder 10042 seq 828 + 1t teleport (t752-753, t1964-1965), Lorelai unlock varbit 994 (warguild_basement_access, t795), door 10043 -> 38848 + 10044 + private synth 79 + 2t close (t808-810, exit t1028-1030), exact 100t spam crumbles (t807->t907). Merged in PR #8886."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4bdb1923b3cc44cfb1502d36bc6d9da5/?from=790&to=822"
+                  },
+                  {
+                    "id": "rsprox.com:fe1eb0e6708f4afc83d109e92ec258de",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-06",
+                    "worldActivity": "normal world 509",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Rev 243 Lorelai unlock varbit 994 (t7591) and basement door 10043 entry + synth 79 + 2t close (t7603-7606). Merged in PR #8886."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/fe1eb0e6708f4afc83d109e92ec258de/?from=7570&to=7606"
+                  },
+                  {
+                    "id": "rsprox.com:6f2d023600734880a699d8888b341693",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 489",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Rev 243 Kamfreena two-click entry (t798-816, t1628-1646), bystander exit confirming private synth 44 (t5041-5043), and +100t Your time is up gamemessage + dialogue (t5044->t5144). Merged in PR #8886."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6f2d023600734880a699d8888b341693/?from=5140&to=5150"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Forced teleport kickout after the 100-tick grace minute (\"Next time, please leave as soon as your time is up.\") not captured in public rsprox.com recordings.",
+                  "Attack/Max cape free entry, <100-token door refusal, and clicking locked basement door 10043 directly with a Rune defender not yet captured."
+                ],
+                "notes": "Live rev 242/243 audit and parity fix merged in PR #8886 (73bf5c5).",
+                "audit": {
+                  "ref": "https://github.com/RSPSApp/tsps/pull/8886",
+                  "date": "2026-12-21"
+                }
               }
+            ],
+            "docs": [
+              "docs/warriors-guild.md"
             ]
           }
         },
