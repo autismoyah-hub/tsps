@@ -36806,7 +36806,7 @@
             "searchHints": [
               "text:Barrows"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "dd151c1ec7dd909ba46ba257f2857ed59421325f",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -36853,14 +36853,48 @@
               {
                 "id": "arena-mechanics-maze-and-cleanup",
                 "name": "Arena mechanics, maze and cleanup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:617bcca175814499a883d0959ff2959c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Looted-tunnel collapse rockfalls every 50 ticks from chest loot (t1357 -> t1407, t1457, t1507): spotanim rockfall (60, height 92) + synth 1384 with +1t hitsplat (values 4, 3, 4; widened to 1-5 covering rev 242 242/930019 value 5), plus post-24 Sep 2025 prayer drain chat message and post-loot face suppression (t1340, t1370-t1550). Merged in PR #8928 (dd151c1e)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/617bcca175814499a883d0959ff2959c/?from=1340&to=1550"
+                  },
+                  {
+                    "id": "rsprox.com:ebbf322b7f144439b1a7068ad81c0c4a",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-11",
+                    "worldActivity": "normal world 495",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Normal-world rev 242 chest loot (t2944), post-loot prayer drain chat message without face (t2955), and door varbits 469-484 unchanged on loot. Merged in PR #8928 (dd151c1e)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ebbf322b7f144439b1a7068ad81c0c4a/?from=2944&to=2956"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Exact upper/lower bound or Hitpoints scaling of rockfall damage beyond recorded values 3, 4, 4, 5, and re-entry timer behaviour into looted tunnels are unrecorded.",
+                  "Door-shift on chest loot remains Wiki-based (not observed in 617bcca1, ebbf322b, or 37 rev 226-237 loots)."
+                ],
+                "audit": {
+                  "ref": "docs/barrows-tunnels.md",
+                  "date": "2026-12-21"
+                }
               }
+            ],
+            "docs": [
+              "docs/barrows-tunnels.md",
+              "docs/barrows-prayer.md"
             ]
           }
         },
