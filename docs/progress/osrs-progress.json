@@ -12178,7 +12178,7 @@
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -12228,6 +12228,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): talking to Leela for the first time while already carrying everything skips the plan talk live (\"Yes. In fact, I already have everything we need.\", f5089c30 t3475, rev 243) and writes varp 273 20->30 on \"Good work. Now, before breaking the Prince out...\" (t3479); TSPS leelaVariant checks LEELA_MET_ATTRIBUTE before readyForRescue, so a first visit always plays starting-out-talking-to-leela, leaves varp 273 at 20 and needs a second talk (PrinceAliRescue.Quest.js:227-234, 421-429).",
                   "No Wiki requirements beyond surviving jail guards; refusal branch not compared against a capture in this audit."
                 ]
               },
@@ -12268,6 +12269,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): talking to Leela for the first time while already carrying everything skips the plan talk live (\"Yes. In fact, I already have everything we need.\", f5089c30 t3475, rev 243) and writes varp 273 20->30 on \"Good work. Now, before breaking the Prince out...\" (t3479); TSPS leelaVariant checks LEELA_MET_ATTRIBUTE before readyForRescue, so a first visit always plays starting-out-talking-to-leela, leaves varp 273 at 20 and needs a second talk (PrinceAliRescue.Quest.js:227-234, 421-429).",
                   "Mismatch (Track B): Aggie's menu (02f343d4 t911, 011907e1 t778) is \"Cool, do you turn people into frogs?|What could you make for me?|Can you make skin paste?|You mad old witch, you can't help me.|I'm okay, thanks.\"; TSPS draws the transcript page's \"What could you make for me?|Can you make skin paste?|Cool, do you turn people into frogs?|You mad old witch, you can't help me.|Can you make dyes for me please?\" (PrinceAliRescue.Quest.js:270-274).",
                   "Ned's greeting uses the [lad/lass] template; not compared for other genders.",
                   "Osman key-print return talk, post-quest talks and refusal branches not compared against a capture in this audit.",
@@ -16031,7 +16033,7 @@
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -16048,12 +16050,13 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "Timeline 1302-1369: Sir Amik start branch (\"I seek a quest.\", \"I laugh in the face of danger!\", Temple Knights) matches the transcript",
-                      "Timeline 1566-1593 grill, 1663-1665 banquet guard, 1711-1750 sabotage scene and 1817-1831 return lines match the transcript (all 40 lines)"
+                      "Timeline 1566-1593 grill, 1663-1665 banquet guard, 1711-1750 sabotage scene and 1817-1831 return lines match the transcript (all 40 lines) (line text only; scene timing differs, see Mismatch)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/236d4c27653e4032adaf7adf2f71e6a5/?from=1829&to=1845#t1829"
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): in the sabotage scene (236d4c27 t1715-1742, 1f33652f t746-774) live closes the chat for each pause and never opens an empty statement box, where TSPS opens an empty interface 229 (StatementDialogue.send(player, \"\", false)); \"What's that noise?\" and \"My potion!\" open one tick later in TSPS (+6/+7 vs +5/+6 live) and \"Oh boy, this doesn't look good!\" one tick earlier (+0 vs +1) (BlackKnightsFortress.Quest.js:118, 356-367, 435-460, 513-518).",
                   "Not-disguised and black-armour guard chats, the banquet \"if disguised\" branch, Draynor cabbage lines and post-quest Sir Amik were not compared against a capture in this audit; docs/quests/black-knights-fortress/README.md documents guard lines from rsprox.net 469, which was not re-audited here."
                 ]
               },
