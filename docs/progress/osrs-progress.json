@@ -7127,7 +7127,7 @@
               "steps": [
                 "Say a wrong incantation to weakened Delrith and let the weakened timer run out.",
                 "Open the quest journal at each stage (changed 14 January 2026).",
-                "After completion, claim Aris's two lamps, destroy one and reclaim it; record the lamp XP packets.",
+                "After completion, destroy one of Aris's lamps and reclaim it.",
                 "Lose Silverlight and reclaim it from Sir Prysin."
               ]
             },
@@ -7288,11 +7288,12 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B, shared QuestRewardLamps): rubbing the Demon Slayer lamp opens the chatbox skill menu live (interface 219, \"Choose the skill you wish to gain XP in.\" / \"Attack.|Strength.|Defence.|Ranged.|More options...\"; 6b362d46 t608-649 / 885e3d5b t428-467) and counts the claim in varbit 16777 demon_slayer_lamps (0->1->2); TSPS opens the xpreward interface 240 (QuestRewardLamps.plugin.js, XpReward.plugin.js) and never writes that varbit.",
                   "Mismatch (Track B): Aris adds both antique lamps (obj 34749 x2) on the tick her opening gift line appears, before Continue (6b362d46 t608 vs Continue t612; 885e3d5b t428 vs t431); TSPS gives them on action T1i72z after that line is continued (DemonSlayer.Quest.js:494-520, docs/demon-slayer.md).",
                   "TSPS sends varp 101 with the stage on Continue (570); live sends it at 573, 3 ticks later",
                   "Live rev 243 opens quest_rating (983, chatbox) with the quest name on the completion tick; TSPS QuestRuntime opens no 983 (6b362d46 tick 573, 885e3d5b tick 392)",
                   "Journal text (changed 14 January 2026) not compared against a capture in this audit",
-                  "Lamp XP only from recording facts (+2,000 Attack in 6b362d46), not decoded packets; Kudos not checked"
+                  "Kudos not checked."
                 ]
               }
             ]
@@ -8361,7 +8362,7 @@
               "steps": [
                 "Normal world rev 243: open the quest journal before starting, at stage 1 and stage 2 (journal changed 14 Jan 2026).",
                 "Talk to Oddenstein before starting and Ernest-as-chicken mid-quest (pre-quest and chicken transcripts).",
-                "Rub the antique lamp with a full and an empty inventory; record the lamp interface."
+                "Rub the antique lamp with a full inventory."
               ]
             },
             "aspects": [
@@ -10742,7 +10743,7 @@
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -10777,6 +10778,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): with the 600 Crafting XP reward live sets varp 1535 bit 27 (3975 -> 134221703; varbit 4265 mistmyst_xpreward in the pinned rev 243 cache) at 9105ee12 t1668 and 3dbbd0ed t3745; TSPS never sets varbit 4265 (MisthalinMystery.Quest.js:1952-1968).",
                   "Live opens the quest_rating interface 983 with the scroll (ticks 1668/3745); the shared TSPS runtime does not.",
                   "Journal text at any stage not compared against a capture in this audit (journal changed 14 January 2026)."
                 ]
@@ -16107,7 +16109,7 @@
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -16125,7 +16127,7 @@
                     "covered": [
                       "Completion at tick 1835: varp 130 3->4 (completionValue 4), varp 101 31->34 (+3), completion message, jingle 152",
                       "Scroll at 1835: \"3 Quest Points\", \"2 Antique Lamps\", \"2,500 Coins\" (rewardOrder other, item)",
-                      "Lamps: \"Your wish has been granted! You have been awarded 1,000 Attack experience!\" at 1849 and 1868, +1,000 each, as QuestRewardLamps 34748"
+                      "Lamps: \"Your wish has been granted! You have been awarded 1,000 Attack experience!\" at 1849 and 1868, +1,000 each"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/236d4c27653e4032adaf7adf2f71e6a5/?from=1829&to=1845#t1829"
                   },
@@ -16167,6 +16169,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B, shared QuestRewardLamps): rubbing the Black Knights' Fortress lamp opens the chatbox skill menu live (interface 219, \"Choose the skill you wish to gain XP in.\" / \"Attack.|Strength.|Defence.|Ranged.|More options...\"; 236d4c27 t1845/1864) and counts the claim in varp 842 (varbit 16776 bkf_lamps 0->1->2 at t1849/t1868); TSPS opens the xpreward interface 240 (QuestRewardLamps.plugin.js, XpReward.plugin.js) and never writes that varbit. (BlackKnightsFortress.Quest.js:732-740)",
                   "Live rev 243 opens quest_rating (983, chatbox) with the quest name on the completion tick; TSPS QuestRuntime opens no 983 (236d4c27 tick 1835, aa99eee8 tick 10683)",
                   "Coin amount read from the scroll only; inventory update not decoded",
                   "Stage 1 journal not compared against a capture in this audit"
@@ -21735,7 +21738,7 @@
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -21769,7 +21772,8 @@
                   }
                 ],
                 "uncovered": [
-                  "Reldo, pie, portrait and Sir Vyvin conversations not compared against a capture in this audit"
+                  "Mismatch (Track B): at stage 1 live Reldo plays his first-time introduction (\"Hello, stranger.\" ... \"Sounds like a very noble goal!\", with varp 3403 0->32768 / varbit 11509) and then the menu \"I'm in search of a quest.|What do you know about the Imcando dwarves?|Do you have anything to trade?|I'd better get going.\" (ae760e45 t5773-5779, rev 241); TSPS forces the talking-to-reldo variant (\"Hello stranger.\", no introduction, no varbit 11509, a different menu with \"What do you do?\") (KnightsSword.Quest.js:280-282).",
+                  "Pie, portrait and Sir Vyvin conversations not compared against a capture in this audit."
                 ]
               },
               {
@@ -29947,7 +29951,7 @@
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -29981,6 +29985,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): when the completion scroll closes live reopens Oziach's menu \"Can I buy a rune platebody now please?|Thank you.\" (interface 219; 7746f46d t918 after the scroll at t915, 31ae2e18 t13135 after t13124); TSPS ends the conversation on 0KEI_n with no post-scroll menu (DragonSlayer.Quest.js:858-868, 1726-1760).",
                   "Oziach, Klarense, Oracle, Wormbrain, Duke and Ned pre-voyage conversations not compared against a capture in this audit"
                 ]
               },
@@ -30011,7 +30016,6 @@
                 "uncovered": [
                   "Mismatch (Track B): the beach box is continuable live (\"Click here to continue\", PAUSEBUTTON; 7746f46d t610, Continue t614; 31ae2e18 t12806/t12810) and holds the fade overlay and camera until Continue, then song 170; TSPS sends it non-continuable and auto-dismisses it on a 5-tick timer (DragonSlayer.Quest.js:489-498).",
                   "Mismatch (Track B): live 7746f46d moves the player to the beach at t607 but writes varp 176 7->8, fades in and opens the beach box at t610; TSPS (DragonSlayer.Quest.js:489-495) does the move, stage write, fade-in and box on the same tick (+4 after the crash).",
-                  "Mismatch (Track B): live closes the clouds overlay (interface 543) at t562 with Jenkins' line; TSPS (DragonSlayer.Quest.js:441-445) leaves it open until the Elvarg overlay replaces it.",
                   "CRASH! statement colour, secret-door message line break and camera sequence not compared",
                   "Ship repairs, offerings door, map pieces and Melzar's Maze not compared against a capture in this audit",
                   "varp 176 8->9 at Elvarg's death (7746f46d t852), the head message (t862) and the Oziach hand-in were not compared against TSPS stage handling in this audit.",
