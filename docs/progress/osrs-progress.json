@@ -5585,7 +5585,7 @@
               "targetMode": "normal",
               "steps": [
                 "Talk to Willow with fewer than 16 Quest Points and record the refusal.",
-                "Record the recruit varbit ticks (12064-12066) for Checkal, Marley and Burntof on rev 243, and Kaylee's \"dwarves and ale\" option.",
+                "Record the Marley and Burntof recruit hand-ins with varbits 12064 and 12066 decoded (47c392ab writes varp 2951 at t1337 and t1516; the bit fields were not decoded in this audit), and Kaylee's \"dwarves and ale\" option.",
                 "Mine all four structural pillars instead of fighting the Ancient Guardian, and record each pillar's damage and XP.",
                 "Open the quest journal at each stage.",
                 "Play the quest as a female character to resolve the gendered placeholders.",
@@ -5733,7 +5733,7 @@
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -5768,6 +5768,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): completing, live 47c392ab moves the player out of the guardian instance and ends the cutscene (varps 5589/5588/1697/4823 reset, tabs reopened, minimap on) at t2290, 5 ticks after \"Bless my beard...\" is continued, and completes at t2293; TSPS (BelowIceMountain.Quest.js:1336-1348) does the move and cutscene end at +8 together with the completion (6e92e721 t2077 vs t2080 likewise).",
                   "Live rev 243 opens quest_rating (983, chatbox) with the quest name on the completion tick; TSPS QuestRuntime opens no 983 (47c392ab tick 2293, 6e92e721 tick 2080)",
                   "Journal text not compared against a capture in this audit",
                   "Coins read from the scroll only; inventory not decoded"
@@ -6620,7 +6621,7 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "wiki-verified",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -6629,8 +6630,9 @@
                 },
                 "rsprox": [],
                 "uncovered": [
-                  "Gathering not compared against a capture in this audit; docs/quests/cooks-assistant/README.md keeps wheat, hopper, controls, flour bin and dairy cow timing differences open",
-                  "Item removal on each \"Here's a ...\" line rests on local captures cited in the doc, not on a rsprox.com window"
+                  "Mismatch (Track B): dairy cow - live fills the bucket two ticks after the milking op with synth 372 and continues with the next bucket unprompted (rsprox.net 3179, rev 232, world 367, pinned in server/tests/cooks-assistant-gathering-capture.test.cjs); TSPS waits 7 ticks (6 with the cowbell amulet) and plays no sound (DairyCow.plugin.js:61-70).",
+                  "Item removal on each \"Here's a ...\" line rests on local captures cited in the doc, not on a rsprox.com window",
+                  "Wheat picking, the hopper, the hopper controls and the flour bin match normal-world captures per server/tests/cooks-assistant-gathering-capture.test.cjs (fixed before b2ad265e); not re-audited against those captures here."
                 ],
                 "notes": "Wiki items (egg, bucket of milk incl. one use of a bottomless bucket, pot of flour) match REQUIRED_ITEMS/carries(); the Cook-o-matic range is gated on completion in Cookers.Cooking.js."
               },
@@ -7205,7 +7207,7 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -7240,6 +7242,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Unresolved difference (Track B candidate): in the Silverlight case scene (6b362d46 t247-268) live sends anim 4597 + sound 58, sound 50, varp 222 and the item box at +8/+13/+16/+21 from the chat close, while TSPS playSilverlightCase uses +4/+9/+12/+17 from the Continue: the same spacing with a constant 4-tick lead; the cause (e.g. Sir Prysin's walk) was not resolved.",
                   "Bones, keys, drain and Silverlight case steps not compared against a capture in this audit",
                   "Delrith's damage and weakened timeout are not compared"
                 ]
@@ -7409,8 +7412,7 @@
                 "Start Doric's Quest without the materials, ask \"Where can I find those?\" below 15 Mining, then return with only some materials and finally with all of them (more than the exact amounts).",
                 "Try Smith on Doric's anvil and Use on his whetstone before the quest, during it and after completion.",
                 "Start with a full inventory and record where the bronze pickaxe goes.",
-                "Open the quest journal at not started, started (none / some / all carried) and completed.",
-                "On rev 243, record the completion inventory update so the 400 coins can be read from the packet, not only the scroll."
+                "Open the quest journal at not started, started (none / some / all carried) and completed."
               ]
             },
             "aspects": [
@@ -7446,13 +7448,13 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Start at tick 2192: varp 31 0->10, \"You've started a new quest: Doric's Quest\" and an inventory update on Doric's \"Clay is what I use...\" line, where TSPS sets the stage and gives the pickaxe"
+                      "Start at tick 2192: varp 31 0->10, \"You've started a new quest: Doric's Quest\" and an inventory update on Doric's \"Clay is what I use...\" line, where TSPS sets the stage and gives the pickaxe",
+                      "t2192 inventory update adds obj 1265 (bronze pickaxe), as handleLine gives it"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/379eaee5872d459a8e5ddf70bf32336e/?from=2186&to=2202#t2186"
                   }
                 ],
                 "uncovered": [
-                  "Inventory contents (bronze pickaxe) not decoded from the update_inv_partial lines",
                   "Full-inventory pickaxe drop rests on a local capture cited in the doc",
                   "Relog not compared against a capture in this audit"
                 ]
@@ -7547,15 +7549,15 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "Completion at tick 2245: varp 31 10->100, varp 101 +1, completion message, jingle 154, +1,300 Mining XP",
-                      "Scroll at 2245: \"1 Quest Point\", \"1,300 Mining XP\", \"400 Coins\", \"Use of Doric's Anvils\" in TSPS rewardLines order"
+                      "Scroll at 2245: \"1 Quest Point\", \"1,300 Mining XP\", \"400 Coins\", \"Use of Doric's Anvils\" in TSPS rewardLines order",
+                      "t2245 inventory update puts 400 coins (obj 995) in an empty slot and removes the materials, matching reward()"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/379eaee5872d459a8e5ddf70bf32336e/?from=2239&to=2255#t2239"
                   }
                 ],
                 "uncovered": [
                   "Live rev 243 opens quest_rating (983, chatbox) with the quest name on the completion tick; TSPS QuestRuntime opens no 983 (379eaee5 tick 2245)",
-                  "Journal text not compared against a capture in this audit (TSPS cites local 105413)",
-                  "Coin amount read from the scroll only; inventory update not decoded"
+                  "Journal text not compared against a capture in this audit (TSPS cites local 105413)"
                 ]
               }
             ]
@@ -8355,7 +8357,6 @@
               "steps": [
                 "Normal world rev 243: open the quest journal before starting, at stage 1 and stage 2 (journal changed 14 Jan 2026).",
                 "Talk to Oddenstein before starting and Ernest-as-chicken mid-quest (pre-quest and chicken transcripts).",
-                "Search the bookcase to record the passage loc swap.",
                 "Rub the antique lamp with a full and an empty inventory; record the lamp interface."
               ]
             },
@@ -8472,7 +8473,6 @@
                   }
                 ],
                 "uncovered": [
-                  "Bookcase loc swap not verified (devNotes)",
                   "Hand-in 'You give a rubber tube, a pressure gauge,' split message matched by text only, timing not compared",
                   "Skeleton/wardrobe and possessed chair behaviour not compared"
                 ]
@@ -9129,7 +9129,7 @@
               "targetMode": "normal",
               "steps": [
                 "Normal world rev 243: open the quest journal before starting, after starting without orange mail, after each rejected fitting, and after completion.",
-                "Record varbit 2378 and 13594 at the start and at the end of each fitting.",
+                "Record varbit 13594 at the end of the orange and blue fittings.",
                 "Search the three crates before and after starting, and with a full inventory.",
                 "Complete on rev 243 to record whether quest_rating (983) opens after the scroll."
               ]
@@ -9663,7 +9663,7 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -9680,13 +9680,15 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "t886-891 first sample: first line, 1 HP drop 3 ticks later, rest of the conversation 5 ticks later - matches drinkFirstSample",
-                      "t1163 mesbox 'The bull enters. The cows scatter.' matches IdesOfMilk.Quest.js:706",
-                      "t1236-1237 Brutus tag as game message then statement, matches IdesOfMilk.Quest.js:774"
+                      "t1163 'The bull enters. The cows scatter.' text matches IdesOfMilk.Quest.js:706",
+                      "t1236-1237 Brutus tag game message and statement text match IdesOfMilk.Quest.js:774"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/1d928f8fcd02478bb3efd7a8b37f3b51/?from=886&to=1085#t886"
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): releasing the bull, live 1d928f8f fades out at t1163 (interface 174, script 948) with a non-continuable \"The bull enters. The cows scatter.\" box, fades back in at t1167 and reopens that box as continuable (Continue at t1169); TSPS spawnBull (IdesOfMilk.Quest.js:695-732) sends no fade and auto-dismisses the box after 4 ticks.",
+                  "Mismatch (Track B): after the Brutus tag box (1d928f8f t1237, Continue t1240) live fades out at t1241, moves the player out of the field instance at t1243 and fades in at t1245; TSPS handleNpcDeath (IdesOfMilk.Quest.js:752-777) leaves the fight on the death tick with no fade.",
                   "Brutus combat rolls, special timing and damage formula not compared",
                   "Gate replacement locs and private field instance not compared"
                 ]
@@ -9857,7 +9859,7 @@
               "steps": [
                 "Normal world, fresh account without beads: talk to Wizard Mizgog, accept the quest, record varp 160 0->1 and the start chat message.",
                 "Talk to Mizgog with no beads and again with one or two beads (no-beads and some-beads branches), and talk to Wizard Grayzag mid-quest.",
-                "Kill imps until beads drop (bead drop and imp teleport behaviour), then hand in all four beads and record the full ritual with varp 160 and varp 101.",
+                "Kill imps for each bead colour and record the bead drops and the imps teleporting away.",
                 "Open the quest journal before starting, while collecting beads, with all four beads, and after completion.",
                 "After completion, examine Mizgog's table and trade another bead set for an amulet (dialogue and Purchase Amulet op)."
               ]
@@ -9889,8 +9891,7 @@
                 ],
                 "uncovered": [
                   "Bug: capture f2d78b67 t6512 sends 'You've started a new quest: Imp Catcher' after Yes; ImpCatcher.Quest.js handleStartHook (221-225) sets the stage but sends no start message",
-                  "Requirement-free start checked against the Wiki only",
-                  "varp 160 1->2 is not in the examined completion window (f2d78b67 t6555-6571)."
+                  "Requirement-free start checked against the Wiki only"
                 ],
                 "notes": "Wiki (rev 15375330): start Wizard Mizgog top floor of the Wizards' Tower, no requirements, 1 QP - matches registerQuest. State left unverified because of the missing start message."
               },
@@ -9927,25 +9928,37 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "wiki-verified",
+                "state": "rsprox-partial",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
                   "ref": "docs/quests/imp-catcher/README.md",
                   "date": "2026-12-20"
                 },
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:f2d78b6760e1404bb83717557c94b738",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-17",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Ritual after the bead hand-in matches beginRitual (ImpCatcher.Quest.js:75-110) to the tick: t6542 non-continuable \"You give four coloured beads...\" box and fade-out, t6543 jingle 133 and camera, t6544 fade-in, t6547 anim 4285 + sound 1632, t6549 varp 160 1->2 and the beads removed, t6550 map_anim 714 + sound 1633, t6558 fade-out, t6561 completion"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f2d78b6760e1404bb83717557c94b738/?from=6542&to=6561#t6542"
+                  }
+                ],
                 "uncovered": [
                   "Bead drops from imps (Wiki 5/128) and imp teleporting not checked in code or capture",
-                  "Wiki 16 June 2016: beads appear on Mizgog's table after completion - not verified (no TSPS code found for it; may be cache multiloc on varp 160)",
-                  "Ritual timing compared only from completion window (see journal aspect)"
+                  "Wiki 16 June 2016: beads appear on Mizgog's table after completion - not verified (no TSPS code found for it; may be cache multiloc on varp 160)"
                 ],
                 "notes": "Wiki: all four beads handed in together (hasAllBeads gate); 2 Aug 2018 change (beads recognised at start) is implemented by the start-branch condition and action _JySdu."
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -9969,9 +9982,9 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): live places the quest scroll model at if_setposition 153:5 x=78, y=123 (f2d78b67 t6561); TSPS sets no scrollItemPosition, so the interface default (78, 128 in the pinned rev 243 questscroll.if3) is used.",
                   "Completion in rev 243 captures also opens quest_rating (983) in the chatbox; QuestRuntime never opens it (runtime-wide gap)",
-                  "Journal text at every stage not compared against a capture in this audit",
-                  "varp 160 1->2 is not in the examined completion window (t6555-6571)."
+                  "Journal text at every stage not compared against a capture in this audit"
                 ]
               }
             ]
@@ -10653,7 +10666,7 @@
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -10672,13 +10685,14 @@
                       "Abigale/Hewey opening lines ticks 133-232 match the transcript dump",
                       "Sid death scene lines and box ticks 273-374 match",
                       "Lacey quiz scene ticks 640-738 match (player-name line uses the [player name] template)",
-                      "Mandy, killer and unmasking scenes ticks 881-1625 match",
+                      "Mandy, killer and unmasking scene lines ticks 881-1625 match",
                       "Mandy reward line tick 1664 matches"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/9105ee12712c45c9a9b914fc02b94c1b/?from=1662&to=1678#t1662"
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): scene openings start one tick later live than in TSPS: the Sid scene fades in at +4 and its first line comes at +5 after the fade-out in both recordings (9105ee12 t268/272/273, 3dbbd0ed t2371/2375/2376), TSPS fade-in +3 and line +4; the reveal (9105ee12 fade-out t1321, camera/fade-in t1327) and rescue (fade-out t1546, camera t1550, fade-in t1552, first line t1557) likewise run one tick behind TSPS (fadeIn 5, camera +3/+5; MisthalinMystery.Quest.js:345-357).",
                   "Refusal and repeat-talk branches, the not-enough-space reward branch and post-quest talks not compared against a capture in this audit.",
                   "Chathead animations and line timing not compared (timeline has text only)."
                 ]
@@ -10686,7 +10700,7 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -10713,6 +10727,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): 9105ee12 mirror fight - the reflected-knife yells are \"Ow!\", \"Ouch!\", \"Ouch!\" (t1263/1282/1320), TSPS Ow!/Aaaargh!/Ow! (MisthalinMystery.Quest.js:481); after the third reflection live writes varp 1535 111->115 and fades out with the hitsplat at throw+5 (t1321), TSPS at throw+4 with the yell (:479-486).",
                   "Wrong piano and gem attempts, scene timing, NPC movement and instance behaviour not compared.",
                   "Intermediate varp 1535 stage writes (e.g. 20->25 at t383 and 25->30 at t422 in 9105ee12) were not compared against TSPS stage values in this audit."
                 ]
@@ -11379,7 +11394,7 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record the first dig in Falador Park (gardener spawn, overhead line, hint arrow) and the second dig on a normal world, with the windows before the treasure message.",
+                "Record the gardener's spawn tile from a first dig on each of the tiles around the treasure spot.",
                 "Record the journal at stages 3 and 4 and Frank's 'No.' start branch.",
                 "Record opening the casket with a full inventory and the customs officer Pay-fare option before and after completion."
               ]
@@ -11485,7 +11500,7 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -11511,14 +11526,14 @@
                   }
                 ],
                 "uncovered": [
-                  "The first dig and gardener spawn not compared against a capture in this audit; TSPS requires two digs (first wakes the gardener), unverified against capture.",
+                  "Mismatch (Track B): the first dig spawns gardener 3651 beside the player (f1b34443 t785 at 3001,3382 facing north-west; 1bf7a1b8 t3794 at 3000,3383 facing west, player on 2999,3383); TSPS always spawns him at 3001,3386 facing south-west (PiratesTreasure.Quest.js:49-50, spawnGardener :1058-1072).",
                   "Banana crate edge cases, teleport-with-rum and customs confiscation not compared here."
                 ]
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -11553,6 +11568,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): live places the quest scroll model at if_setposition 153:5 x=77, y=126 (1bf7a1b8 t3812 / f1b34443 t814); TSPS sets no scrollItemPosition, so the interface default (78, 128 in the pinned rev 243 questscroll.if3) is used.",
                   "Casket contents (450 coins, gold ring, emerald) not decoded from inventory updates.",
                   "Live opens quest_rating interface 983 with the scroll; the shared TSPS runtime does not.",
                   "Journal stages 3-4 not compared against a capture in this audit.",
@@ -12162,7 +12178,7 @@
               "steps": [
                 "Record a normal-world Prince Ali Rescue run with windows around the key print furnace, Leela's return, Joe's beers, tying Keli and the rescue, to capture varp 273 20/30/31/40/50/100.",
                 "Record the toll gate before and after completion and Hassan's post-quest talk.",
-                "Record the journal at each stage (changed 14 January 2026)."
+                "Record the journal at stages 30 to 100 (changed 14 January 2026)."
               ]
             },
             "aspects": [
@@ -12223,7 +12239,7 @@
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -12239,7 +12255,7 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Hassan, Osman, Ned, Aggie, Leela, Lady Keli, Joe and Prince Ali lines ticks 442-1262 match the transcript dump"
+                      "Hassan, Osman, Leela, Lady Keli, Joe and Prince Ali lines ticks 442-1262 match the transcript dump"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=442&to=641#t442"
                   },
@@ -12251,20 +12267,22 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Same conversations ticks 654-1431 match, including Leela's return 'I do indeed.'"
+                      "Hassan, Osman, Leela, Lady Keli, Joe and Prince Ali lines ticks 654-1431 match, including Leela's return 'I do indeed.'"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/02f343d46534479c9c5e0da30d1b49c3/?from=654&to=853#t654"
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): Aggie's menu (02f343d4 t911, 011907e1 t778) is \"Cool, do you turn people into frogs?|What could you make for me?|Can you make skin paste?|You mad old witch, you can't help me.|I'm okay, thanks.\"; TSPS draws the transcript page's \"What could you make for me?|Can you make skin paste?|Cool, do you turn people into frogs?|You mad old witch, you can't help me.|Can you make dyes for me please?\" (PrinceAliRescue.Quest.js:270-274).",
                   "Ned's greeting uses the [lad/lass] template; not compared for other genders.",
-                  "Osman key-print return talk, post-quest talks and refusal branches not compared against a capture in this audit."
+                  "Osman key-print return talk, post-quest talks and refusal branches not compared against a capture in this audit.",
+                  "Ned's wig menu: live shows \"I have them here. Please make me a wig.|Actually, I don't need one right now.\" (011907e1 t730, 02f343d4 t850); the TSPS menu for this branch was not confirmed in game."
                 ]
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -12280,17 +12298,17 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Wig box tick 739 and 'You dye the wig blonde.' tick 752 match",
-                      "Aggie paste boxes ticks 799-805 match",
-                      "Key imprint boxes ticks 978/991 match",
-                      "Beer hand-over boxes ticks 1195/1212, Keli tie box 1229 and prince escape box 1262 match"
+                      "'You dye the wig blonde.' tick 752 and Aggie's skin-paste object box (193, obj 2424) tick 805 match"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=739&to=938#t739"
                   }
                 ],
                 "uncovered": [
-                  "Live shows the Keli-tie and prince-escape boxes twice each (ticks 1229/1233 and 1262/1266); TSPS behaviour for the repeat not compared.",
-                  "Furnace key making (key print + bronze bar), toll gate payments and jail guard combat not compared against a capture in this audit."
+                  "Mismatch (Track B): live sends object boxes where TSPS sends a statement or a message: Ned's wig 193/obj 2421 (011907e1 t739), Aggie's ingredients double box 11 with objs 1951/1933 (t799), \"Keli shows you a small key...\" 193/obj 2418 (t978; TSPS a game message), the key imprint 193/obj 2423 (t991), Joe's beer 193/obj 1917 and two beers 11 with 1917/1917, each with synth 2401 (t1195/t1212); TSPS uses { statement: true } with no sound (PrinceAliRescue.Quest.js:529-588).",
+                  "Mismatch (Track B): using the key print on a furnace asks \"Create a key using the key print?\" Yes/No and plays seq 899 with synth 2725 (02f343d4 t1232-1239, 011907e1 t1063-1069); TSPS makeKey gives the key with no prompt or sound (PrinceAliRescue.Quest.js:704-726).",
+                  "Mismatch (Track B): the bronze key on the cell gate walks the player through with locs 38848/1548 and synth 2419 + 71 (011907e1 t1243-1247); TSPS openCell moves the player with no sound (PrinceAliRescue.Quest.js:741-754).",
+                  "Mismatch (Track B): tying Keli (011907e1 t1229-1233, 02f343d4 t1399-1403) and the prince's escape (t1262-1266, t1427-1431) are 4-tick fade cutscenes live: a non-continuable 229 box and fade-out (interface 174, script 948) at +0, varp 273 and the inventory update at +3, fade-in and the same box made continuable at +4; TSPS sends no fade and shows one continuable statement (PrinceAliRescue.Quest.js:562-607, 682-700).",
+                  "Toll gate payments and jail guard combat not compared against a capture in this audit."
                 ]
               },
               {
@@ -12330,11 +12348,13 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): live places the quest scroll model at if_setposition 153:5 x=75, y=128 (011907e1 t1419); TSPS sets no scrollItemPosition, so the interface default (78, 128 in the pinned rev 243 questscroll.if3) is used.",
+                  "Mismatch (Track B): live journal pages (02f343d4 t951/t1027, 011907e1 t817/t883) open with \"I spoke to Hassan, the Chancellor to the Emir of Al Kharid, in the Al Kharid Palace...\" and use @qj_normal@/@qj_highlight@ tags; TSPS buildJournal (PrinceAliRescue.Quest.js:121-202) sends different, paraphrased lines.",
                   "Mismatch: live completion jingle is 153 (ticks 1419/1606); TSPS sets no completionJingleId so the runtime default 238 plays.",
                   "Mismatch: live scroll ends with two lines 'Free use of the' / 'Al Kharid Toll Gate'; TSPS sends one line 'Free passage through the Al Kharid gate'.",
                   "Mismatch (Track B): both rev 243 completions show quest scroll model 153:5 = obj 2424 (011907e1 t1419, 02f343d4 t1606); TSPS sets scrollItemId COINS_ITEM_ID (995) at PrinceAliRescue.Quest.js:787.",
                   "Live opens quest_rating interface 983 with the scroll; the shared TSPS runtime does not.",
-                  "Coin reward and bronze key removal not decoded from inventory updates; journal not compared against a capture in this audit."
+                  "Coin reward and bronze key removal not decoded from inventory updates."
                 ]
               }
             ]
@@ -12844,7 +12864,7 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "wiki-verified",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -12853,8 +12873,9 @@
                 },
                 "rsprox": [],
                 "uncovered": [
+                  "Mismatch (Track B): at the release scene's exit live re-sends the fade (interface 174, script 948 out then in) and keeps busy (varbit 12393 = 1), the fade overlay and the ghost's chatbox until completion and the scroll close (b63de824 t2654, t2657, t2661); TSPS clears 12393 and closes the overlay and the chatbox at the exit with no fade (RestlessGhost.Quest.js:365-370, 409). Live also writes varp 107 4->5 with the scene start (t2635), a tick after the skull message; TSPS writes it on the message tick (:432).",
                   "Stage flow (Aereck, Urhney amulet, ghost, Wizards' Tower altar skull and skeleton, coffin) compared to the Wiki walkthrough only; not compared against a capture in this audit.",
-                  "Coffin, skeleton and river scene timing documented from local recordings, not re-checked against a public window."
+                  "Coffin opening and skeleton attack timing are documented from rsprox.net 105338/105419 in docs/quests/the-restless-ghost/README.md and were not re-audited here; the release scene's start and its t2637-2649 beats match b63de824."
                 ]
               },
               {
@@ -13248,7 +13269,7 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "wiki-verified",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -13257,14 +13278,15 @@
                 },
                 "rsprox": [],
                 "uncovered": [
+                  "Mismatch (Track B): crypt ending - live 428dcf6b fades out at t12008 after \"Who's Juliet?\", exits the instance at t12011, ends the cutscene with the fade-in at t12013 and completes (varp 144 60->100) at t12015 (+3/+5/+7); TSPS cryptEnding exits at +3 but ends the cutscene at +9 and completes at +11 (RomeoAndJuliet.Quest.js:877-900).",
                   "Stage flow (Juliet message, Father Lawrence, Apothecary cadava potion, crypt cutscene) compared to the Wiki walkthrough only.",
-                  "Cutscene and sermon timing documented from a local recording, not re-checked against a public window."
+                  "Sermon cutscene timing not compared against a capture in this audit."
                 ]
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -13286,6 +13308,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): crypt ending - live 428dcf6b fades out at t12008 after \"Who's Juliet?\", exits the instance at t12011, ends the cutscene with the fade-in at t12013 and completes (varp 144 60->100) at t12015 (+3/+5/+7); TSPS cryptEnding exits at +3 but ends the cutscene at +9 and completes at +11 (RomeoAndJuliet.Quest.js:877-900).",
                   "Lamp reward (500 XP, added 3 November 2026) and the scroll's 'An Antique Lamp' line not verified: the only public capture (2026-10-24) predates the change and shows '5 Quest Points' only.",
                   "Journal not compared against a capture in this audit."
                 ]
@@ -13876,8 +13899,8 @@
                 },
                 "rsprox": [],
                 "uncovered": [
-                  "The only rsprox.com recording matched (37523507, deadman world) has no Sheep Shearer start or completion; rsprox.net captures documented in docs/quests/sheep-shearer/README.md (3176) and docs/f2p-lumbridge-vampyre.md (1619-1621) were not re-audited here.",
-                  "Varp 179 values 1 and 21 and the start timing are taken from local/Leagues recordings cited in the repo docs, not a qualifying capture."
+                  "The only rsprox.com recording matched (37523507, deadman world) has no Sheep Shearer start or completion; rsprox.net captures documented in docs/quests/sheep-shearer/README.md (105335, 105407, 3176) and docs/f2p-lumbridge-vampyre.md (1619-1621) were not re-audited here.",
+                  "Varp 179 start (0->1), per-ball hand-in values and completion (21) are documented from rsprox.net 105335 (rev 240, a fresh run) in docs/quests/sheep-shearer/README.md and were not re-audited here; no rsprox.com quest capture exists."
                 ]
               },
               {
@@ -13939,7 +13962,7 @@
                 "rsprox": [],
                 "uncovered": [
                   "Rewards (1 QP, 150 Crafting XP, 60 coins) checked against the Wiki only; scroll, jingle 154 and completion tick not compared against a capture in this audit.",
-                  "Journal (rewritten 14 January 2026): in-progress lines come from a local recording; the enough-balls and completed journals are TSPS wording (README open)."
+                  "Journal (rewritten 14 January 2026): in-progress lines follow rsprox.net 105335 (ticks 528, 2566) per docs/quests/sheep-shearer/README.md, not re-audited here; no capture shows the enough-balls or completed journal (README open), so those are TSPS wording."
                 ]
               }
             ]
@@ -14253,6 +14276,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): live places the quest scroll model at if_setposition 153:5 x=78, y=124 (f3fc927e t568 / 15a777e3 t892); TSPS sets no scrollItemPosition, so the interface default (78, 128 in the pinned rev 243 questscroll.if3) is used.",
                   "Mismatch (Track B): both captures play completion jingle 154; TSPS sets no completionJingleId, so QuestRuntime plays 238.",
                   "Both captures also open interface 983 in the chatbox with \"Shield of Arrav\" alongside the scroll; TSPS sends nothing comparable (may be generic rev 243 quest behaviour).",
                   "Journal text at every stage not compared against a capture in this audit.",
@@ -14554,7 +14578,6 @@
                 "Open the quest journal at stage 1 holding none, then two, then all four ingredients.",
                 "Talk to Hetty holding only some of the ingredients (e.g. rat's tail and burnt meat).",
                 "Kill a rat while already carrying a rat's tail, and again between the hand-in and drinking.",
-                "Hand in the ingredients and record the varp 67 change on Hetty's \"Ok, now drink from the cauldron.\" line.",
                 "Click the cauldron before starting and after completion."
               ]
             },
@@ -14641,13 +14664,13 @@
                     "covered": [
                       "Tick 921: \"You deliberately burn the nicely cooked meat.\" matches the cooking plugin's deliberate burn message",
                       "Tick 1216: hand-in statement \"You pass the ingredients to Hetty...\" matches the transcript statement",
-                      "Ticks 1251-1259: cauldron statement \"You drink from the cauldron. It tastes horrible!...\" shown twice, completion only after the second is continued; matches TSPS completing on the drink step"
+                      "Ticks 1251-1259: cauldron statement \"You drink from the cauldron. It tastes horrible!...\" shown twice, completion only after the second is continued; matches TSPS completing on the drink step",
+                      "t1222: varp 67 1->2 as Hetty's 'Ok, now drink from the cauldron.' opens, after 'Well, is it ready?' (t1220); matches renderQuestLine setting STAGE_INGREDIENTS_GIVEN before that line"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/d0d49b036f294dd896da637d77e4861c/?from=1251&to=1269#t1251"
+                    "excerptRef": "https://rsprox.com/recordings/d0d49b036f294dd896da637d77e4861c/?from=1216&to=1269#t1216"
                   }
                 ],
                 "uncovered": [
-                  "Varp 67 1->2 tick at the hand-in not compared against a capture in this audit.",
                   "Rat's tail drop (only while in progress, repeat drops) not compared against a capture in this audit.",
                   "Onion picking and eye of newt purchase not compared beyond the timeline message \"You pick an onion.\"."
                 ]
@@ -15936,7 +15959,7 @@
                 "Talk to Sir Amik Varze with fewer than 12 Quest Points and record the refusal; repeat under combat level 15 to record the warning box.",
                 "Try the sturdy door and the guards without a disguise, in the iron chainbody/bronze med helm disguise and in black armour.",
                 "Use a Draynor Manor cabbage, and a normal cabbage before listening at the grill, on the hole.",
-                "Record mid-quest varp 130 changes (1->2 at the grill, 2->3 after the cabbage scene) and the journal at stages 1 to 3.",
+                "Record the journal at stages 1 to 3.",
                 "Talk to Sir Amik after completion, with Recruitment Drive incomplete and complete.",
                 "Lose the dossier and ask Sir Amik for another, also with a full inventory."
               ]
@@ -16033,13 +16056,13 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "\"You push against the wall. You find a secret passage.\" at ticks 1486, 1659 and 1683 matches the TSPS message",
-                      "Grill conversation (1566-1593) then cabbage scene (1711-1750) in the order TSPS drives them"
+                      "Grill conversation (1566-1593) then cabbage scene (1711-1750) in the order TSPS drives them",
+                      "varp 130 1->2 at t1596 on the Continue past Greldo's \"Yeth, Mithtreth.\" (TSPS sets STAGE_SABOTAGE after that line, BlackKnightsFortress.Quest.js:426-429) and 2->3 at t1750 after the cat scene"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/236d4c27653e4032adaf7adf2f71e6a5/?from=1486&to=1685#t1486"
                   }
                 ],
                 "uncovered": [
-                  "Stage changes 1->2 and 2->3 not compared against a capture in this audit",
                   "Disguise checks, the main door refusal, Draynor cabbage refusal and the fortress passages not compared against a capture in this audit"
                 ]
               },
@@ -16570,13 +16593,15 @@
               "docs/quests/the-corsair-curse/README.md",
               "docs/f2p-coastal-parity.md"
             ],
-            "wikiConflicts": [],
+            "wikiConflicts": [
+              "rsprox.com:22ca1fc5b92f44f1bb2ba42a6dd6a7cd t1030/t1032 and rsprox.com:8cba3165d6734bbf9e73618d277d208e t18644/t18646 (rev 243, normal): Ithoi casts Water Bolt on the driftwood fire (spotanim 120, projectile 121, synth 209/210); the Wiki says Water Strike, which TSPS plays."
+            ],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
                 "Record the start with Captain Tock on a rev 243 normal world (the start window of rsprox.com ce4595f3 tick 350 would do): varbit 6071 0->5, start message, the ship cutscene.",
-                "Record each crew report and its varbit (Arsen, Colin, Gnocci), the driftwood fire, Ithoi's fight and the kill order.",
+                "Record each crew report and its varbit (Arsen, Colin, Gnocci), Ithoi's fight and the kill order.",
                 "Open the quest journal at each stage.",
                 "Lose the ogre artefact and get another from Captain Tock.",
                 "Dig with 18 Crafting, and use the telescope after Big Chompy Bird Hunting."
@@ -16631,7 +16656,7 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "wiki-verified",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -16640,8 +16665,9 @@
                 },
                 "rsprox": [],
                 "uncovered": [
-                  "Investigation, dig, telescope, fire or Ithoi's fight not compared against a capture in this audit; the scenes follow local 1001340 (doc)",
-                  "Recorded difference (Wiki followed) in docs/quests/the-corsair-curse/README.md: Ithoi casts Water Strike graphics (93/94/95) on the fire, while local capture 1001340 shows Water Bolt (120/121, tick 6399); not compared against a public capture in this audit. The lost-artefact replacement path is marked fixed there (test-verified) and was not compared against a capture."
+                  "Investigation, dig, telescope and Ithoi's fight not compared against a capture in this audit; the scenes follow local 1001340 (doc).",
+                  "Mismatch (Track B): at the driftwood fire Ithoi casts Water Bolt in both public rev 243 normal-world captures (22ca1fc5 t1030/t1032, 8cba3165 t18644/t18646: spotanim 120, projectile 121, synth 209, impact map_anim 122 at 2531,2837, synth 210); TSPS plays Water Strike (93/94/95, sounds 211/212, impact at 2530,2837; Scenes.CorsairCurse.js:705-716), following the Wiki.",
+                  "The lost-artefact replacement path is marked fixed in docs/quests/the-corsair-curse/README.md (test-verified) and was not compared against a capture."
                 ],
                 "notes": "Wiki steps (Ithoi, Arsen and the relic, Colin and the telescope, Gnocci and the doll, Gnocci/Arsen/Ithoi, driftwood fire, kill Ithoi) match the plugin's stages and the doc's run."
               },
@@ -27515,7 +27541,7 @@
                 "uncovered": [
                   "Start timing mismatch (Track B): both captures set varp 178 with Morgan's \"If you speak to him...\" line, two dialogue steps after \"Yes.\"; TSPS sets it on the \"Yes.\" hook.",
                   "Below-combat-20 warning box not compared against a capture in this audit.",
-                  "Varp 178 1->2 on Dr Harlow's \"Now, buy ush a beer.\" line not compared against a capture in this audit."
+                  "Mismatch (Track B): live sets varp 178 1->2 as Harlow's \"Huh? No, I don't think ssho. Now, buy ush a beer.\" opens (c221acf6 t2070); TSPS sets it in event.after, once the player continues past that line (VampyreSlayer.Quest.js:314-316)."
                 ]
               },
               {
@@ -29923,7 +29949,7 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -29939,12 +29965,15 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "t557 statement 'Clouds surround the ship.', t610 'You are knocked unconscious and later awake on an ash-strewn beach.', t862 'You cut off Elvarg's head as proof of your victory!' match DragonSlayer.Quest.js:443/495/1613"
+                      "Text of t557 'Clouds surround the ship.', t610 'You are knocked unconscious and later awake on an ash-strewn beach.' and t862 'You cut off Elvarg's head as proof of your victory!' matches DragonSlayer.Quest.js:443/495/1613"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/7746f46d78154600ae6a04453de1c1a0/?from=557&to=756#t557"
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): the beach box is continuable live (\"Click here to continue\", PAUSEBUTTON; 7746f46d t610, Continue t614; 31ae2e18 t12806/t12810) and holds the fade overlay and camera until Continue, then song 170; TSPS sends it non-continuable and auto-dismisses it on a 5-tick timer (DragonSlayer.Quest.js:489-498).",
+                  "Mismatch (Track B): live 7746f46d moves the player to the beach at t607 but writes varp 176 7->8, fades in and opens the beach box at t610; TSPS (DragonSlayer.Quest.js:489-495) does the move, stage write, fade-in and box on the same tick (+4 after the crash).",
+                  "Mismatch (Track B): live closes the clouds overlay (interface 543) at t562 with Jenkins' line; TSPS (DragonSlayer.Quest.js:441-445) leaves it open until the Elvarg overlay replaces it.",
                   "CRASH! statement colour, secret-door message line break and camera sequence not compared",
                   "Ship repairs, offerings door, map pieces and Melzar's Maze not compared against a capture in this audit"
                 ]
@@ -29952,7 +29981,7 @@
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -29986,6 +30015,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): live places the quest scroll model at if_setposition 153:5 x=75, y=125 (31ae2e18 t13124 / 7746f46d t915); TSPS sets no scrollItemPosition, so the interface default (78, 128 in the pinned rev 243 questscroll.if3) is used.",
                   "Completion in rev 243 captures also opens quest_rating (983) in the chatbox; QuestRuntime never opens it (runtime-wide gap)",
                   "Journal (changed 14 Jan 2026) not compared against a capture in this audit on rev 243; rsprox.net 1581 journal predates that change",
                   "Banked Elvarg's head removal on completion not compared against a capture in this audit"

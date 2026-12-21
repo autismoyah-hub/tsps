@@ -146,10 +146,10 @@
         "mainModeAspects": 740,
         "states": {
           "unimplemented": 0,
-          "unverified": 664,
+          "unverified": 681,
           "cache-verified": 0,
-          "wiki-verified": 13,
-          "rsprox-partial": 63,
+          "wiki-verified": 8,
+          "rsprox-partial": 51,
           "rsprox-full": 0,
           "known-divergence": 0,
           "stale": 0
