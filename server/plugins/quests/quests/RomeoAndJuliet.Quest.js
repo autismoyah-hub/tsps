@@ -399,14 +399,14 @@ module.exports = function registerRomeoAndJulietQuest(api) {
     const { player } = event;
     if (scene.name === "juliet") {
       if (speech === "Right...bottoms up!") {
-        // Continued at 1637: she drinks at 1638 and says "Urk!" at 1640.
-        event.pauseTicks = 3;
-        chainAfter(event, () => Scenes.later(scene, 1, () => {
+        // She drinks as it is continued and says "Urk!" two ticks later (428dcf6b t11816-11818; 1638-1640).
+        event.pauseTicks = 2;
+        chainAfter(event, () => {
           const juliet = actorOf(scene, JULIET);
           juliet?.performAnimation(new Animation(ANIM.DRINK_CADAVA));
           juliet?.performGraphic(new Graphic(GFX.DRINK_CADAVA));
           player.getPacketSender().sendSoundEffect(SOUND.LIQUID, 1, 0);
-        }));
+        });
       } else if (speech === "Urk!" && event.npcId !== undefined && typeof event.step.player !== "string") {
         // Continued at 1642: she falls at 1643; Phillipa speaks at 1645.
         event.pauseTicks = 3;
@@ -427,6 +427,8 @@ module.exports = function registerRomeoAndJulietQuest(api) {
           Scenes.camera(player, [3156, 3421, 425], [3157, 3426, 125], glide(5));
         });
       } else if (speech === "What's all that screaming?") {
+        // The chat closes, and Draul speaks two ticks later (428dcf6b t11854-11856).
+        event.pauseTicks = 2;
         chainAfter(event, () => { const draul = actorOf(scene, DRAUL); if (draul) Scenes.walk(draul, [3158, 3426, 1]); });
       }
       return;
@@ -452,18 +454,17 @@ module.exports = function registerRomeoAndJulietQuest(api) {
         Scenes.later(scene, 15, () => Scenes.camera(player, [2330, 4641, 400], [2342, 4655, 25], STILL));
       });
     } else if (speech === "Ohhh, ok then...") {
-      // Continued at 1953: Romeo is put on 2330,4645 at 1954 and walks from 1955, west along the coffins and then
-      // down to Juliet (1965); Phillipa comes in at 1963 and walks from 1964; Romeo speaks at 1967. A teleport or a
-      // spawn clears the queue on its own tick, so each walk starts the tick after, through the recorded turns.
-      event.pauseTicks = 14;
+      // As it is continued Romeo is put on 2330,4645 (1954, 428dcf6b t11976) and walks from the next tick, west along
+      // the coffins and then down to Juliet; Phillipa comes in at +9 (1963, t11985) and walks from +10; Romeo speaks
+      // at +13 (1967, t11989). A teleport or a spawn clears the queue on its own tick, so each walk starts the tick
+      // after, through the recorded turns.
+      event.pauseTicks = 13;
       chainAfter(event, () => {
-        Scenes.later(scene, 1, () => {
-          const romeo = actorOf(scene, ROMEO);
-          romeo?.moveTo(Scenes.tileFor(scene, [2330, 4645, 0]));
-          Scenes.camera(player, [2322, 4639, 300], [2328, 4654, 25], STILL);
-          Scenes.later(scene, 1, () => walkPath(scene, romeo, ROMEO_CRYPT_PATH));
-        });
-        Scenes.later(scene, 10, () => {
+        const romeo = actorOf(scene, ROMEO);
+        romeo?.moveTo(Scenes.tileFor(scene, [2330, 4645, 0]));
+        Scenes.camera(player, [2322, 4639, 300], [2328, 4654, 25], STILL);
+        Scenes.later(scene, 1, () => walkPath(scene, romeo, ROMEO_CRYPT_PATH));
+        Scenes.later(scene, 9, () => {
           const cousin = Scenes.actor(scene, PHILLIPA, [2331, 4645, 0]);
           Scenes.later(scene, 1, () => walkPath(scene, cousin, PHILLIPA_CRYPT_PATH));
         });
@@ -596,6 +597,14 @@ module.exports = function registerRomeoAndJulietQuest(api) {
 
   function hold(player, show = () => StatementDialogue.send(player, "", false)) {
     player.getDialogueManager().startDialogues(new DialogueChainBuilder().add(new ActionDialogue(0, { execute: show }, true)));
+  }
+
+  /** The chat closes while the scene plays, as live sends it at each cutscene's way in and out (428dcf6b t11800-12008). */
+  function holdClosed(player) {
+    const packets = player.getPacketSender();
+    const open = packets.getChatboxGroupId();
+    if (open >= 0) packets.closeInterface(open);
+    hold(player, () => {});
   }
 
   function tail(steps, anchor) {
@@ -800,7 +809,7 @@ module.exports = function registerRomeoAndJulietQuest(api) {
   function julietScene(player) {
     if (Scenes.get(player) || stageOf(player) !== STAGE.APOTHECARY || !held(player, POTION)) return;
     inCutscene.add(player);
-    hold(player);
+    holdClosed(player);
     cutsceneOn(player);
     Scenes.fade(player, true);
     later(player, 3, () => {
@@ -812,7 +821,6 @@ module.exports = function registerRomeoAndJulietQuest(api) {
       cutsceneOn(player);
       Scenes.fade(player, false);
       player.getPacketSender().sendJingle(JINGLE.JULIET_DIES);
-      hold(player);
       Scenes.later(scene, 3, () => {
         Scenes.camera(player, [3153, 3422, 375], [3156, 3425, 175], STILL);
         resume(player, JULIET_MULTI, POTION_VARIANT, STEP.JULIET_SCENE);
@@ -834,7 +842,7 @@ module.exports = function registerRomeoAndJulietQuest(api) {
       player.getInventory().deleteNumber(POTION, 1);
     }
     Scenes.fade(player, true);
-    hold(player);
+    holdClosed(player);
     Scenes.later(scene, 3, () => {
       Scenes.end(player, false);
       player.moveTo(new api.core.Location(3157, 3425, 1));
@@ -855,7 +863,7 @@ module.exports = function registerRomeoAndJulietQuest(api) {
     const from = player.getLocation();
     const exit = [from.getX(), from.getY(), from.getZ()];
     inCutscene.add(player);
-    hold(player);
+    holdClosed(player);
     player.getMovementQueue().reset().setBlockMovement(true);
     Scenes.fade(player, true);
     player.getPacketSender().sendSoundEffect(SOUND.WALK_AWAY, 1, 0);
@@ -878,7 +886,7 @@ module.exports = function registerRomeoAndJulietQuest(api) {
     const scene = Scenes.get(player);
     if (!scene || scene.name !== "crypt") return;
     const exit = scene.exit;
-    hold(player);
+    holdClosed(player);
     Scenes.fade(player, true);
     Scenes.later(scene, 3, () => {
       Scenes.end(player, false, { release: false });
@@ -1002,6 +1010,7 @@ module.exports = function registerRomeoAndJulietQuest(api) {
     completionJingleId: 154,
     xpRewards: [],
     scrollItemId: POTION,
+    scrollItemZoom: 400,
     buildJournal,
     onReward: grantCompletionLamps,
   });

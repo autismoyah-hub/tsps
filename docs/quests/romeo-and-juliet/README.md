@@ -86,8 +86,10 @@ varbit 6530: 0 is two berries, 1 is one and 2 is none.
 - 1625: a copy of the room (rebuild from chunks 393,427, plane 1) with Juliet and Phillipa, the fade in
   and jingle 120.
 - 1628: the camera, then the dialogue.
-- 1638 and 1643: she drinks (3284, graphic and sound at +1) and falls (836).
-- 1675: Draul comes in behind the door, which goes for the player (`loc_del`). He steps through it at 1679.
+- 1638: she drinks (3284, graphic and sound) as the line is continued, and "Urk!" comes two ticks later (1640).
+- 1643: she falls (836), a tick after "Urk!" is continued.
+- 1675: Draul comes in behind the door, which goes for the player (`loc_del`). He steps through it at 1679,
+  as "What's all that screaming?" is continued, and speaks two ticks later.
 - 1688: the stage and the fade out.
 - 1691: back on 3157,3425,1 with everything restored; the screen returns at 1696.
 
@@ -95,8 +97,8 @@ varbit 6530: 0 is two berries, 1 is one and 2 is none.
 - 1915: the fade out and the walk-away sound.
 - 1918: a copy of the crypt (chunks 290,579) with Romeo and jingle 168.
 - The camera tour comes at +0, +5, +8 and +15, timed from the line that starts it.
-- 1954: Romeo is put on 2330,4645 and walks along the coffins from 1955.
-- 1963: Phillipa comes in and walks from 1964.
+- 1954: Romeo is put on 2330,4645 as "Ohhh, ok then..." is continued and walks along the coffins from 1955.
+- 1963: Phillipa comes in and walks from 1964. Romeo speaks at 1967.
 - 1991: back on the tile the talk started on.
 - 1997: the controls and screen come back.
 - Live sends hidelocops with the other menus. tsps has no packet for it yet.
@@ -116,6 +118,18 @@ keeps stage 10.
 
 ## Findings
 
+- **open** A second revision 243 recording waits less where the first shows the map loading: Juliet's first line two
+  ticks after the room opens ([428dcf6b tick 11803](https://rsprox.com/recordings/428dcf6b287543c3b26398200d78ac47/?from=11800&to=11806#t11803); first recording 1625, 1628), the
+  fade in two ticks after her scene ([11865](https://rsprox.com/recordings/428dcf6b287543c3b26398200d78ac47/?from=11861&to=11868#t11865); 1691, 1696) and the controls two ticks
+  after the crypt ([12011](https://rsprox.com/recordings/428dcf6b287543c3b26398200d78ac47/?from=12006&to=12016#t12011); 1991, 1997). Each comes a tick after the client reports
+  its map built, which the server doesn't read, so the first recording's waits are kept.
+- **fixed** The two cutscenes held the chat with an empty message box on the way in and out; live closes it
+  ([ticks 11800](https://rsprox.com/recordings/428dcf6b287543c3b26398200d78ac47/?from=11798&to=11806#t11800), [11862](https://rsprox.com/recordings/428dcf6b287543c3b26398200d78ac47/?from=11859&to=11868#t11862),
+  [11939](https://rsprox.com/recordings/428dcf6b287543c3b26398200d78ac47/?from=11937&to=11944#t11939) and [12008](https://rsprox.com/recordings/428dcf6b287543c3b26398200d78ac47/?from=12006&to=12012#t12008)).
+- **fixed** Juliet's drink and "Urk!", and Romeo's walk and "Hey...Juliet...", came a tick late, and Draul's "Oh no! My
+  poor daughter..." two ticks early ([ticks 11816-11818](https://rsprox.com/recordings/428dcf6b287543c3b26398200d78ac47/?from=11814&to=11819#t11816),
+  [11854-11856](https://rsprox.com/recordings/428dcf6b287543c3b26398200d78ac47/?from=11852&to=11858#t11854), [11976-11989](https://rsprox.com/recordings/428dcf6b287543c3b26398200d78ac47/?from=11973&to=11990#t11976)). The scroll's potion is
+  at zoom 400.
 - **open** Not recorded, so these are Ours or missing:
   - the journal before the start and after completion;
   - stage 50 without the potion;

@@ -748,3 +748,91 @@ test("the journal at each stage: live's struck lines and @qj_ highlights", async
   f.player.getInventory().add(new h.core.Item(POTION, 1), true);
   assert.equal(quest.buildJournal(f.player, quest, {}).at(-1), "@qj_normal@I should take this @qj_highlight@cadava potion@qj_normal@ to @qj_highlight@Juliet.");
 });
+
+/** Talks to `npc` up to the line starting with `stopAt` and continues it; returns that tick. */
+async function continueAt(f, npc, stopAt) {
+  await play(f, npc, [], { wait: 1, stopAt });
+  await h.continueLine(f);
+  return f.tick;
+}
+/** Ticks until the line starting with `text` opens, counted from `from`. */
+const opensOn = (f, from, text) => {
+  for (let i = 0; i < 40; i++) { if (h.shown(f)?.text.startsWith(text)) return f.tick - from; h.tick(f); }
+  return assert.fail(`${text}: ${JSON.stringify(h.shown(f))}`);
+};
+/** Continues the scene's lines up to the one starting with `text`, which is left up. */
+const onward = async (f, text) => {
+  for (let i = 0; i < 60; i++) {
+    if (h.shown(f)?.text.startsWith(text)) return;
+    if (h.shown(f) && chatGroup(f) > 0) await h.continueLine(f); else h.tick(f);
+  }
+  assert.fail(text);
+};
+const emptyBoxes = (f, from) => f.calls.filter((c) => c.tick >= from && c.name === "sendString" && c.args[1] === ((229 << 16) | 3) && c.args[0] === "");
+const chatGroup = (f) => f.player.getPacketSender().getChatboxGroupId();
+
+test("Juliet's scene: she drinks as the line is continued, \"Urk!\" at +2, Draul at +2, with the chat closed between (rsprox 428dcf6b)", async (t) => {
+  const f = actor(t, { at: [3158, 3426, 1], stage: 50, items: [POTION] });
+  const juliet = h.spawn(f, JULIET, [3158, 3425, 1]);
+  // Ticks 11800-11803: the chat closes with the fade out and stays closed until the room's first line.
+  const start = await continueAt(f, juliet, "Please go to Romeo");
+  assert.equal(chatGroup(f), -1);
+  for (let i = 1; i < 6; i++) { h.tick(f); assert.equal(chatGroup(f), -1, `+${i}`); }
+
+  // Ticks 11816-11818 (and 1638-1640 of the first recording).
+  const anims = [];
+  const proto = Object.getPrototypeOf(juliet), animate = proto.performAnimation;
+  proto.performAnimation = function (animation) { if (this.getId() === JULIET_ACTOR) anims.push([f.tick, animation.getId()]); return animate.call(this, animation); };
+  t.after(() => { proto.performAnimation = animate; });
+  opensOn(f, start, "Oh, here's Phillipa");
+  await onward(f, "Right...bottoms up!");
+  await h.continueLine(f);
+  const drink = f.tick;
+  assert.deepEqual(anims, [[drink, 3284]]);
+  assert.ok(f.calls.some((c) => c.name === "sendSoundEffect" && c.args[0] === 2401 && c.tick === drink));
+  assert.equal(chatGroup(f), -1);
+  assert.equal(opensOn(f, drink, "Urk!"), 2);
+
+  // Ticks 11854-11856.
+  await onward(f, "What's all that screaming?");
+  await h.continueLine(f);
+  const scream = f.tick;
+  assert.equal(chatGroup(f), -1);
+  assert.equal(opensOn(f, scream, "Oh no! My poor daughter"), 2);
+
+  // Ticks 11862-11865: closed again with the stage and the fade out.
+  await onward(f, "Poor Juliet...make preparations");
+  await h.continueLine(f);
+  assert.equal(h.stage(f), 60);
+  assert.equal(chatGroup(f), -1);
+  h.ticks(f, 12);
+  assert.deepEqual(emptyBoxes(f, start), []);
+  assert.equal(f.player.getMovementQueue().isMovementBlocked(), false);
+});
+
+test("the crypt: Romeo is moved as \"Ohhh, ok then...\" is continued and speaks at +13; no blank box on the way in or out (rsprox 428dcf6b)", async (t) => {
+  const f = actor(t, { at: [3215, 3425, 0], stage: 60 });
+  const romeo = h.spawn(f, ROMEO, [3214, 3425, 0]);
+  // Ticks 11939-11942: the chat closes with the fade out; the crypt's first line opens at +3.
+  const start = await continueAt(f, romeo, "Oh, ok...come on!");
+  assert.equal(chatGroup(f), -1);
+  assert.equal(opensOn(f, start, "This is pretty scary"), 3);
+
+  // Ticks 11976-11989: Romeo on 2330,4645 and the shot at once, his line at +13.
+  await onward(f, "Ohhh, ok then...");
+  const area = f.player.getPrivateArea();
+  const cryptRomeo = [...h.core.World.getNpcs()].find((n) => n?.getId() === ROMEO && n !== romeo && area.contains(n.getLocation()));
+  await h.continueLine(f);
+  const from = f.tick;
+  const on = area.toSource(cryptRomeo.getLocation());
+  assert.deepEqual([on.getX(), on.getY()], [2330, 4645]);
+  assert.ok(f.calls.some((c) => c.name === "sendCameraMoveTo" && c.tick === from && c.args[2] === 300));
+  assert.equal(chatGroup(f), -1);
+  assert.equal(opensOn(f, from, "Hey...Juliet..."), 13);
+  await onward(f, "Who's Juliet?");
+  await h.continueLine(f);
+  assert.equal(chatGroup(f), -1);
+  h.ticks(f, 15);
+  assert.equal(h.stage(f), 100);
+  assert.deepEqual(emptyBoxes(f, start), []);
+});
