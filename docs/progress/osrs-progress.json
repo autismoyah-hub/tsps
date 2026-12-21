@@ -14079,7 +14079,7 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Lose and replace the lamp, a shield half and the half-certificates; hand in a certificate made from another player's halves."
+                "Lose and replace the lamp and a shield half; hand in a certificate made from another player's halves."
               ]
             },
             "aspects": [
@@ -14199,7 +14199,7 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -14221,6 +14221,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): dropping a half-certificate for another player plays synth 2739 (drop) with both chat messages live (f3fc927e t361/t368 dropper, t373 recipient); TSPS sends the messages with no sound (ShieldOfArrav.Quest.js:1089-1106).",
                   "Book, Baraek payment, Straven's task, Jonny the Beard, the chest/cupboard, weapons store door and crossbows not compared against a capture in this audit or timeline.",
                   "Varbit 11514 (shield half given) and item models in the boxes not compared.",
                   "The Phoenix Gang route (Baraek, Straven, Jonny the Beard, the chest) exists in public rev 243 recordings b5689ba0/67f72b3f (with f3fc927e/15a777e3) and was not compared in this audit."
@@ -14634,7 +14635,7 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -14659,6 +14660,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B, shared Cookers.Cooking): the deliberate meat burn happens at once live (d0d49b03 t921: seq 897, synth 2577, item 2142->2146 and the message on the use tick, no busy varbit); TSPS offerCook sets varbit 12393 and burns after FIRST_COOK_TICKS (2) (Cookers.Cooking.js:14, 46-58, 450-458, 490-503, 842-862).",
                   "Rat's tail drop (only while in progress, repeat drops) not compared against a capture in this audit.",
                   "Onion picking and eye of newt purchase not compared beyond the timeline message \"You pick an onion.\"."
                 ]
@@ -14912,7 +14914,7 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -14930,7 +14932,7 @@
                     "covered": [
                       "Digs t3426/3473/3560/3611: spade op, seq 830 + synth 1470, varbit 8063 2->3->4->5->6, object boxes 23068/23069/23068/23071 and the casket text, varbit 12151 2->0 at the casket; match the dig steps in XMarksTheSpot.Quest.js",
                       "Orb t3479 \"The orb is cold.\" (varbit 8064 = 95, synth 1198), t3487 \"warm, and warmer than last time.\" (87, synth 1202), t3540 \"hot, and warmer than last time.\" (29, synth 1200); match feelOrb bands, sounds and Chebyshev distance to 3108,3263",
-                      "Map (interface 267) on Read at t3445; \"Hmm... Must have been the wind.\" (t3613) and the casket Open refusal (t3624) match",
+                      "Map interface 267 opens on Read at t3445 (opening packets differ, see Mismatch); \"Hmm... Must have been the wind.\" (t3613) and the casket Open refusal (t3624) match",
                       "Hand-in t3697-3698: \"Excellent. I'll take it off your hands now.\" then varbit 8063 6->7 with object box 23071 \"You give Veos the Ancient Casket.\""
                     ],
                     "excerptRef": "https://rsprox.com/recordings/68af9cfd89fc42c7ba5ec91a8eedd215/?from=3426&to=3625#t3426"
@@ -14950,6 +14952,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): reading the treasure scroll, live sets busy (varbit 12393 0->1) and runs client script 2524 (toplevel_mainmodal_open) before opening cluequest_map (267), clearing busy on close (68af9cfd t3445/t3447); TSPS only sends the interface (XMarksTheSpot.Quest.js:571-580).",
                   "The incredibly hot, very cold and incredibly cold orb bands are not shown in either public recording; the repo doc cites local recordings for them. No clue scroll text (interface 203) is read in either examined window."
                 ]
               },
