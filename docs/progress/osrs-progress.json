@@ -40810,7 +40810,7 @@
             "searchHints": [
               "text:Guardians of the Rift"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "43eb77f8f4bd47d8e6e6745d5fa21892cbeec344",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -40857,14 +40857,71 @@
               {
                 "id": "arena-mechanics-and-cleanup",
                 "name": "Arena mechanics and cleanup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:05fd6b2600734df79cdd5d99ecaa21a1",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-06",
+                    "worldActivity": "normal world 478",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "C+29 Great Guardian close power beam (t795, 3t before t798 close, 2t after t793 Brace yourselves!): portal_guardian_surge (9371), sound_area_v2 5406 at (3615,9506,0) range 15, 19x fx_beam_attack01 (2064, delay 109, heights 122/182/242, y=9507..9525), firewave_impact (157, delay 109, height 242, (3615,9526,0)), and zero 9372 idle flourishes during PHASE.CHARGED (t2657..t2689). Merged in PR #8955 (43eb77f8)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/05fd6b2600734df79cdd5d99ecaa21a1/?from=790&to=805"
+                  },
+                  {
+                    "id": "rsprox.com:62d9bedf8bd54fbbaffaacedea00ed70",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-09",
+                    "worldActivity": "normal world 464",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Full 20-tile C+29 close beam and sound_area_v2 5406 from (3609,9503,0) at t175 (t173 Brace yourselves! -> t178 close). Merged in PR #8955 (43eb77f8)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/62d9bedf8bd54fbbaffaacedea00ed70/?from=170&to=182"
+                  },
+                  {
+                    "id": "rsprox.com:2e9b54c6476148c78177f238fd5f990b",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-06",
+                    "worldActivity": "normal world 464",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "C+29 close beam at t444 clipped to y<=9519 (13 beam tiles + sound 5406) from (3613,9491,0) via OSRS +/-3-zone update window, plus 9372 flourish skipped during PHASE.CHARGED (t325, t375, skipped t425). Merged in PR #8955 (43eb77f8)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2e9b54c6476148c78177f238fd5f990b/?from=415&to=450"
+                  },
+                  {
+                    "id": "rsprox.com:97cd0690d8014510a2853568cc7e2be7",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-11",
+                    "worldActivity": "normal world 478",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "C+29 close beam at t396 clipped to y<=9519 from (3609,9488,0) via OSRS +/-3-zone update window. Merged in PR #8955 (43eb77f8)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/97cd0690d8014510a2853568cc7e2be7/?from=390&to=402"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "C+33 post-close rift loc_anim death_office_portal_death_loop (9357) and sound_area_v2 5474 remain unbuilt follow-ups.",
+                  "Abyssal lantern effects, combination runes, and exact creature damage/drain curves remain partial per docs/guardians-of-the-rift.md."
+                ],
+                "audit": {
+                  "ref": "docs/guardians-of-the-rift.md",
+                  "date": "2026-12-21"
+                }
               }
+            ],
+            "docs": [
+              "docs/guardians-of-the-rift.md"
             ]
           }
         },
