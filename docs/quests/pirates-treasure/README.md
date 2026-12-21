@@ -17,6 +17,15 @@ Community-reported completion accepted for scheduling (skip full manual replay).
 
 ## Findings
 
+- **fixed** "You've started a new quest: Pirate's Treasure" was never sent; it comes with varp 71 = 1, before the player's
+  line ([f1b34443 t354](https://rsprox.com/recordings/f1b344438d2e40c9aff4ee9d2567d0bd/?from=350&to=356#t354), [1bf7a1b8 t3286](https://rsprox.com/recordings/1bf7a1b86e094f7d96379abca7b8dc91/?from=3282&to=3288#t3286), revision 243).
+- **fixed** The gardener always rose at 3001,3386 facing south-west; live he comes up near the player and faces them
+  ([t785](https://rsprox.com/recordings/f1b344438d2e40c9aff4ee9d2567d0bd/?from=783&to=787#t785), [t3794](https://rsprox.com/recordings/1bf7a1b86e094f7d96379abca7b8dc91/?from=3792&to=3796#t3794)). The tile is random within 2 here, inferred
+  from three captures.
+- **fixed** The casket on the completion scroll now has its recorded zoom and place, 400 at 77,126
+  ([t814](https://rsprox.com/recordings/f1b344438d2e40c9aff4ee9d2567d0bd/?from=812&to=816#t814), [t3812](https://rsprox.com/recordings/1bf7a1b86e094f7d96379abca7b8dc91/?from=3810&to=3814#t3812)).
+- **open** The player's line on accepting is "Ok, I will bring you some Karamja Rum." live (t354, t3286); the generated
+  dialogue data has the Wiki's "Ok, I will bring you some rum."
 - **fixed** The Karamja boats used the pre-rev-227 ship_journey voyage, landing on the deck with an arrival box; live fades to the dock with "You pay the boarding charge of 30 coins." and "You board the ship and sail to ...". Seaman Morris's return from the Pandemonium was missing. Fixed on feat/pirates-treasure-capture.
 - **fixed** The customs officer's Travel option with rum played the search conversation; live takes the rum as the fare is paid. Teleporting off Karamja with rum kept it; live breaks it. Fixed on feat/pirates-treasure-capture.
 - **fixed** The journal was invented text; stages 1 and 2 now use the captured lines. Fixed on feat/pirates-treasure-capture.

@@ -156,13 +156,30 @@ test("Pirate note renders the captured handwriting and the first dig summons the
   assert.ok(p.packets.some(([method, script, args]) => method === 'sendInterfaceScript' && script === 2524 && args[0] === -1),
     'toplevel_mainmodal_open with no background before the note, as captured');
   p.moveTo(new core.Location(2999, 3383, 0)); q.call('onCanUseItem', { player: p, itemId: 952, option: 'Dig' });
-  // The rev 242 capture adds gardener 3651 at 3001,3386 facing south-west, and the dig plays digspade 1470.
+  // The gardener comes up near the player (the test below has his tiles), and the dig plays digspade 1470.
   assert.equal(q.spawned[0].getId(), 3651);
-  assert.deepEqual([q.spawned[0].getLocation().getX(), q.spawned[0].getLocation().getY()], [3001, 3386]);
-  assert.equal(q.spawned[0].definition.face, 5);
   assert.ok(p.packets.some(([method, id]) => method === 'sendSoundEffect' && id === 1470));
   q.call('onCanUseItem', { player: p, itemId: 952, option: 'Dig' }); q.tick(5); assert.equal(q.quest.getStage(p), 3);
   q.call('onPlayerLogout', { player: p }); assert.ok(q.removed.includes(q.spawned[0]));
+});
+
+test("the gardener appears on a free tile within 2 of the player, facing them (rsprox f1b34443 t785, 1bf7a1b8 t3794)", (t) => {
+  // Each recorded tile, with the player on 2999,3383: north-west (0) from 3001,3382 and west (3) from 3000,3383.
+  const recorded = new Map([['3001,3382', 0], ['3000,3383', 3]]);
+  const seen = new Map();
+  let roll = 0;
+  t.mock.method(Math, 'random', () => roll);
+  for (roll = 0; roll < 1; roll += 1 / 48) {
+    const q = register('PiratesTreasure', 'pirates_treasure'), p = player();
+    q.quest.setStage(p, 3);
+    p.moveTo(new core.Location(2999, 3383, 0));
+    q.call('onCanUseItem', { player: p, itemId: 952, option: 'Dig' });
+    const { x, y, face } = q.spawned[0].definition;
+    assert.ok(Math.max(Math.abs(x - 2999), Math.abs(y - 3383)) <= 2 && (x !== 2999 || y !== 3383), `${x},${y}`);
+    assert.equal(core.RegionManager.blocked(new core.Location(x, y, 0), null), false);
+    seen.set(`${x},${y}`, face);
+  }
+  for (const [tile, face] of recorded) assert.equal(seen.get(tile), face, `${tile} faces the player`);
 });
 
 test("Pirate's Treasure crate packing uses the captured message boxes and Luthas pays with his line", () => {

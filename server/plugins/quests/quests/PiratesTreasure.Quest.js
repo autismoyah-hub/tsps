@@ -1,7 +1,7 @@
 /** Pirate's Treasure. Capture evidence: docs/f2p-coastal-parity.md. */
 module.exports = function registerPiratesTreasureQuest(api) {
-  const { Equipment, Item, Location, ItemIdentifiers, NpcIdentifiers, ObjectIdentifiers, GameObject, Animation, Task, TaskManager, CountdownTask, StatementDialogue } = api.core;
-  const { registerQuest, startTranscript, questNamed } = require("../QuestRuntime");
+  const { Equipment, Item, Location, Direction, RegionManager, ItemIdentifiers, NpcIdentifiers, ObjectIdentifiers, GameObject, Animation, Task, TaskManager, CountdownTask, StatementDialogue } = api.core;
+  const { registerQuest, startTranscript, questNamed, questStartMessage } = require("../QuestRuntime");
 
   const FRANK_NPC_ID = NpcIdentifiers.REDBEARD_FRANK;
   const WYDIN_NPC_ID = NpcIdentifiers.WYDIN;
@@ -45,9 +45,13 @@ module.exports = function registerPiratesTreasureQuest(api) {
   /** locked: Open on the closed chest (rev 242 capture, ticks 1107 and 1123). */
   const CHEST_LOCKED_SOUND = 2402;
   const TREASURE_TILE = { x: 2999, y: 3383, z: 0 };
-  /** The gardener appears at 3001,3386 facing south-west (Direction 5), as the rev 242 capture adds him (tick 1197). */
-  const GARDENER_TILE = { x: 3001, y: 3386, z: 0 };
-  const GARDENER_FACE = 5;
+  /**
+   * The gardener appears within 2 tiles of the player, facing them: 3001,3382 facing north-west (rsprox f1b34443
+   * t785) and 3000,3383 facing west (1bf7a1b8 t3794) for a player on 2999,3383, and 3001,3386 facing south-west in
+   * the rev 242 capture (tick 1197). Any free tile alike is inferred from those three samples only.
+   */
+  const GARDENER_OFFSETS = [];
+  for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) if (dx || dy) GARDENER_OFFSETS.push([dx, dy]);
   const DIG_ANIMATION = 830;
   /** digspade, on both digs (rev 242 capture, ticks 1197 and 1226). */
   const DIG_SOUND = 1470;
@@ -396,6 +400,7 @@ module.exports = function registerPiratesTreasureQuest(api) {
     if (npcId !== FRANK_NPC_ID || hook !== START_HOOK) return;
     if (quest.getStage(player) >= STAGE_STARTED) return;
     quest.setStage(player, STAGE_STARTED);
+    player.sendMessage(questStartMessage(player, "Pirate's Treasure"));
   }
 
   function handleChoice({ player, npcId, option }) {
@@ -594,6 +599,9 @@ module.exports = function registerPiratesTreasureQuest(api) {
     xpRewards: COMPLETION_XP.map(([skill, amount, label]) => ({ skillId: skill.getIndex(), amount, label })),
     rewardItemId: CASKET_ITEM_ID,
     scrollItemId: CASKET_ITEM_ID,
+    // rsprox f1b34443 t814 and 1bf7a1b8 t3812.
+    scrollItemZoom: 400,
+    scrollItemPosition: [77, 126],
     completionJingleId: 153,
     rewardItemLabel: "One-Eyed Hector's Treasure",
     buildJournal,
@@ -1055,11 +1063,22 @@ module.exports = function registerPiratesTreasureQuest(api) {
     player.getPacketSender().sendSoundEffect(DIG_SOUND);
   }
 
+  function gardenerTile(player) {
+    const here = player.getLocation();
+    const area = player.getPrivateArea?.() ?? null;
+    const free = GARDENER_OFFSETS
+      .map(([dx, dy]) => new Location(here.getX() + dx, here.getY() + dy, here.getZ()))
+      .filter((tile) => !RegionManager.blocked(tile, area));
+    return free.length ? free[Math.floor(Math.random() * free.length)] : here.clone();
+  }
+
   function spawnGardener(player) {
+    const here = player.getLocation();
+    const tile = gardenerTile(player);
     const npc = api.spawnNpc({
       id: GARDENER_NPC_ID,
-      ...GARDENER_TILE,
-      face: GARDENER_FACE,
+      x: tile.getX(), y: tile.getY(), z: tile.getZ(),
+      face: Direction.fromDeltas(here.getX() - tile.getX(), here.getY() - tile.getY()).getId(),
       owner: player,
       ownerOnly: true,
       wanderRadius: 0,
