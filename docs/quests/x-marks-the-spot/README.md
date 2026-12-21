@@ -19,6 +19,16 @@ what differed.
 
 ## Findings
 
+- **fixed** Veos invited every player to Kourend once the completion scroll closed. A player he already met
+  (`cluequest_veos_already_met` 12152, set on accepting by one who has been to Kourend) hears nothing more: both captures
+  end with the scroll ([68af9cfd t3719-3720](https://rsprox.com/recordings/68af9cfd89fc42c7ba5ec91a8eedd215/?from=3715&to=3728#t3720), closed with Esc, and
+  [ed5bd154 t5198](https://rsprox.com/recordings/ed5bd154f7564d5cb0c225e6ef53e9d5/?from=5184&to=5206#t5198), closed with its button; revision 241; both log in with
+  `zeah_playerhasvisited` 1). Everyone else still gets the invitation, including a player who first sails during the
+  quest, which no capture shows.
+- **fixed** Reading the second scroll now sets busy (12393) and resets the modal's background before the map opens, and
+  closing the map clears busy ([t3445-3447](https://rsprox.com/recordings/68af9cfd89fc42c7ba5ec91a8eedd215/?from=3443&to=3449#t3445)).
+- **fixed** The casket on the completion scroll now has its recorded zoom, 400 ([t3717](https://rsprox.com/recordings/68af9cfd89fc42c7ba5ec91a8eedd215/?from=3715&to=3720#t3717),
+  [t5185](https://rsprox.com/recordings/ed5bd154f7564d5cb0c225e6ef53e9d5/?from=5184&to=5190#t5185)).
 - **fixed** The journal was paraphrased. It now sends the captured rows, with the shorter intro for a player who had
   already visited Kourend and the journal open from "Yes.", before the scroll.
 - **fixed** Retaking a scroll that was never handed over ("Ready to help with this treasure hunt?") replayed the

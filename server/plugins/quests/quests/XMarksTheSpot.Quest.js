@@ -24,6 +24,9 @@ module.exports = function registerXMarksTheSpotQuest(api) {
   const PREVIOUS_COORD_VARP = 3697;
   const CLUE_TEXT_INTERFACE = 203;
   const MAP_INTERFACE = 267;
+  const MAIN_MODAL_OPEN = 2524; // "toplevel_mainmodal_open"
+  const NO_MODAL_BACKGROUND = [-1, -1];
+  const BUSY_VARBIT = 12393;
   const HOT_COLD_SCRIPT = 6473;
   const COIN_REWARD_VARBIT = 8065;
   const LAMP_REWARD_VARBIT = 8066;
@@ -358,8 +361,11 @@ module.exports = function registerXMarksTheSpotQuest(api) {
     player.setAttribute(ALREADY_MET_ATTRIBUTE, hasVisitedKourend(player) ? 1 : 0);
   }
 
+  /** Had been to Kourend when they accepted: live's cluequest_veos_already_met. */
+  const alreadyMet = (player) => Number(player.getAttribute(ALREADY_MET_ATTRIBUTE)) === 1;
+
   function sendAlreadyMet(player) {
-    if (Number(player.getAttribute(ALREADY_MET_ATTRIBUTE)) === 1) player.getPacketSender().sendVarbit(ALREADY_MET_VARBIT, 1);
+    if (alreadyMet(player)) player.getPacketSender().sendVarbit(ALREADY_MET_VARBIT, 1);
   }
 
   /** "Yes." to the start prompt: the quest is on before the scroll changes hands. */
@@ -430,7 +436,9 @@ module.exports = function registerXMarksTheSpotQuest(api) {
     if (stepId === COMPLETE_ACTION_ID) {
       event.handled = true;
       if (quest.getStage(player) === STAGE_CASKET && player.getAttribute(HANDED_CASKET_ATTRIBUTE)) {
-        endings.add(player);
+        // Live says no more to a player he already met: their scroll closes and that is the end
+        // (rsprox 68af9cfd t3720, ed5bd154 t5198, both with cluequest_veos_already_met set).
+        if (!alreadyMet(player)) endings.add(player);
         quest.complete(player);
         ensureVeos(player);
         event.end = true;
@@ -571,7 +579,7 @@ module.exports = function registerXMarksTheSpotQuest(api) {
   function handleReadScroll(event) {
     if (![TREASURE_SCROLL_1, TREASURE_SCROLL_2, TREASURE_SCROLL_3].includes(event.itemId) || !held(event.player, event.itemId)) return false;
     const sender = event.player.getPacketSender();
-    if (event.itemId === TREASURE_SCROLL_2) sender.sendInterface(MAP_INTERFACE);
+    if (event.itemId === TREASURE_SCROLL_2) openMap(event.player);
     else {
       sender.sendInterface(CLUE_TEXT_INTERFACE);
       sender.sendString(event.itemId === TREASURE_SCROLL_1 ? FIRST_CLUE_TEXT : `The cipher reveals<br>where to dig next:<br><br>${CIPHER_TEXT}`, (CLUE_TEXT_INTERFACE << 16) | 2);
@@ -579,8 +587,23 @@ module.exports = function registerXMarksTheSpotQuest(api) {
     return true;
   }
 
+  /** The map as live opens it: busy, the modal's background reset, then 267; closing it clears busy (rsprox 68af9cfd t3445, t3447). */
+  function openMap(player) {
+    const sender = player.getPacketSender();
+    // Another modal's own busy 0 must not land after this busy 1.
+    const open = player.getInterfaceId?.() ?? -1;
+    if (open >= 0 && open !== MAP_INTERFACE) sender.sendInterfaceRemoval();
+    sender.sendVarbit(BUSY_VARBIT, 1);
+    sender.sendInterfaceScript(MAIN_MODAL_OPEN, NO_MODAL_BACKGROUND);
+    sender.sendInterface(MAP_INTERFACE);
+  }
+
   function closeMap({ player }) {
     player.getPacketSender().sendInterfaceRemoval();
+  }
+
+  function mapClosed({ player, interfaceId }) {
+    if (interfaceId === MAP_INTERFACE) player.getPacketSender().sendVarbit(BUSY_VARBIT, 0);
   }
 
   function feelOrb({ player, itemId }) {
@@ -799,7 +822,7 @@ module.exports = function registerXMarksTheSpotQuest(api) {
   function buildJournal(player, questHandle) {
     const stage = questHandle.getStage(player);
     if (stage <= 0 && !accepted(player)) return JOURNAL_NOT_STARTED;
-    const intro = JOURNAL_INTRO[Number(player.getAttribute(ALREADY_MET_ATTRIBUTE)) === 1 ? "met" : "unmet"];
+    const intro = JOURNAL_INTRO[alreadyMet(player) ? "met" : "unmet"];
     if (stage <= 0) return intro.open;
     if (stage >= STAGE_COMPLETE) {
       return [...intro.done, ...JOURNAL_STEPS.flatMap((step) => step.done), "", "<col=ff0000>QUEST COMPLETE!"];
@@ -839,6 +862,7 @@ module.exports = function registerXMarksTheSpotQuest(api) {
     completionValue: STAGE_COMPLETE,
     questPoints: 1,
     scrollItemId: ANCIENT_CASKET,
+    scrollItemZoom: 400,
     completionJingleId: 154,
     otherRewards: ["An Antique Lamp", "200 Coins", "Ability to receive Clue Scroll", "Boxes", "A Beginner Clue Scroll Box"],
     buildJournal,
@@ -853,6 +877,7 @@ module.exports = function registerXMarksTheSpotQuest(api) {
   api.onNpcDialogueCondition(answerCondition);
   api.onCustomEvent("npc-dialogue:line", fillTranscriptBlanks);
   api.onCustomEvent("interface:closed", completedScrollClosed);
+  api.onCustomEvent("interface:closed", mapClosed);
   api.onCustomEvent("npc-dialogue:action", handleAction);
   api.onCustomEvent("npc-dialogue:condition", handleCondition);
   api.onCanUseItem(claimDig);
