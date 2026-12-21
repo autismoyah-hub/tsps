@@ -5587,7 +5587,6 @@
                 "Talk to Willow with fewer than 16 Quest Points and record the refusal.",
                 "Record Kaylee's \"dwarves and ale\" option.",
                 "Mine all four structural pillars instead of fighting the Ancient Guardian, and record each pillar's damage and XP.",
-                "Open the quest journal at each stage.",
                 "Play the quest as a female character to resolve the gendered placeholders.",
                 "Log out during the workout and during the entrance scene and log back in."
               ]
@@ -6553,9 +6552,6 @@
               "targetMode": "normal",
               "steps": [
                 "Talk to the Cook carrying a bottomless milk bucket (regular milk), an egg and a pot of flour, accept the quest and play the carried-all hand-in through without opening other interfaces; record every chat box and item box.",
-                "Repeat the start carrying a normal bucket of milk, egg and pot of flour, to compare the item box \"You hand the cook all of the ingredients.\" path on rev 243.",
-                "Start empty-handed, ask each \"Where do I find...\" option (with and without an empty pot and bucket), then return with one ingredient, then with the rest.",
-                "Open the quest journal at not started, started with nothing, with one ingredient carried, after a partial hand-in, and completed (journal changed 14 January 2026).",
                 "After completion, cook on the Lumbridge Castle range; on another account try it before completion.",
                 "Log out after a partial hand-in and log back in; talk to the Cook again."
               ]
@@ -7127,7 +7123,6 @@
               "targetMode": "normal",
               "steps": [
                 "Say a wrong incantation to weakened Delrith and let the weakened timer run out.",
-                "Open the quest journal at each stage (changed 14 January 2026).",
                 "After completion, destroy one of Aris's lamps and reclaim it.",
                 "Lose Silverlight and reclaim it from Sir Prysin."
               ]
@@ -7416,10 +7411,8 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Start Doric's Quest without the materials, ask \"Where can I find those?\" below 15 Mining, then return with only some materials and finally with all of them (more than the exact amounts).",
                 "Try Smith on Doric's anvil and Use on his whetstone before the quest, during it and after completion.",
-                "Start with a full inventory and record where the bronze pickaxe goes.",
-                "Open the quest journal at not started, started (none / some / all carried) and completed."
+                "Start with a full inventory and record where the bronze pickaxe goes."
               ]
             },
             "aspects": [
@@ -8363,8 +8356,6 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Normal world rev 243: open the quest journal before starting, at stage 1 and stage 2 (journal changed 14 Jan 2026).",
-                "Talk to Oddenstein before starting and Ernest-as-chicken mid-quest (pre-quest and chicken transcripts).",
                 "Rub the antique lamp with a full inventory."
               ]
             },
@@ -9138,9 +9129,7 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Normal world rev 243: open the quest journal before starting, after starting without orange mail, after each rejected fitting, and after completion.",
-                "Search the three crates before and after starting, and with a full inventory.",
-                "Complete on rev 243 to record whether quest_rating (983) opens after the scroll."
+                "Search the three crates before and after starting, and with a full inventory."
               ]
             },
             "aspects": [
@@ -9591,10 +9580,7 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Normal world rev 243: start with Cassius and record the start message tick against varp 5412.",
                 "Below combat 15, open the start menu to record the recommendation box.",
-                "After completion, talk to Gillie for the cowbell amulet and lamp; record the lamp menus, XP and full-inventory branches.",
-                "Open the quest journal before starting and after completion.",
                 "Fight Demonic Brutus post-quest and record respawn and special-attack timing."
               ]
             },
@@ -9869,10 +9855,6 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Normal world, fresh account without beads: talk to Wizard Mizgog, accept the quest, record varp 160 0->1 and the start chat message.",
-                "Talk to Mizgog with no beads and again with one or two beads (no-beads and some-beads branches), and talk to Wizard Grayzag mid-quest.",
-                "Kill imps for each bead colour and record the bead drops and the imps teleporting away.",
-                "Open the quest journal before starting, while collecting beads, with all four beads, and after completion.",
                 "After completion, examine Mizgog's table and trade another bead set for an amulet (dialogue and Purchase Amulet op)."
               ]
             },
@@ -10283,9 +10265,6 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Fresh account on a normal world: record the whole of Tutorial Island from character creation, including the varp 281 0->1 start and every section's step writes.",
-                "Record the Wind Strike completion again on rev 243 to confirm jingle 153 and the two scroll reward lines (1 Quest Point, Access to the Mainland!).",
-                "Record the post-25 November 2026 Ironman tutor and Hardcore Worlds (Death's Delegate) talks and the updated Account Guide talk.",
                 "Record the Magic Instructor leaving talk's 'No, I'd like to stay a little longer.' and Ironman tutor options, then leave via Home Teleport."
               ]
             },
@@ -10628,7 +10607,6 @@
               "steps": [
                 "Record the 'No.' option at Abigale's start prompt.",
                 "Record the Mandy reward with fewer than three free inventory slots and her repeat talk after completion.",
-                "Record the quest journal at several stages (journal changed 14 January 2026).",
                 "Record a wrong piano and gem-panel attempt and a death or logout inside the manor."
               ]
             },
@@ -11410,7 +11388,7 @@
               "targetMode": "normal",
               "steps": [
                 "Record the gardener's spawn tile from a first dig on each of the tiles around the treasure spot.",
-                "Record the journal at stages 3 and 4 and Frank's 'No.' start branch.",
+                "Pick 'No.' at Redbeard Frank's start prompt.",
                 "Record opening the casket with a full inventory and the customs officer Pay-fare option before and after completion."
               ]
             },
@@ -12191,9 +12169,7 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a refused start and a relog mid-quest.",
-                "Record the toll gate before and after completion and Hassan's post-quest talk.",
-                "Record the journal at stages 30 to 100 (changed 14 January 2026)."
+                "Record a refused start and a relog mid-quest."
               ]
             },
             "aspects": [
@@ -12814,9 +12790,8 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a rev 243 normal-world run from Father Aereck to the coffin with the varp 107 writes, including the 'No.' start option.",
-                "Record taking the skull with a full inventory and the coffin closing by itself.",
-                "Record the journal at stages 1 to 4 after the 14 January 2026 journal change."
+                "Pick 'No.' at Father Aereck's start prompt.",
+                "Record taking the skull with a full inventory and the coffin closing by itself."
               ]
             },
             "aspects": [
@@ -13210,8 +13185,7 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a rev 243 normal-world completion after the 3 November 2026 lamp change, including the scroll and claiming the antique lamp.",
-                "Record the journal before start and after completion, and stage 50 without the potion."
+                "Pick 'No.' at Romeo's start prompt, and log out and back in mid-quest."
               ]
             },
             "aspects": [
@@ -13449,7 +13423,6 @@
               "targetMode": "normal",
               "steps": [
                 "Complete Rune Mysteries on a normal world after the 3 November 2026 update and record the completion tick: update_stat Runecraft, varp 63 5->6, and every quest scroll 153 line (order of the 500 Runecraft XP line).",
-                "Open the quest journal at stages 1 to 6 (journal rewritten 14 January 2026).",
                 "Talk to Sedridor first without the talisman, and take the \"No, I don't think you are Sedridor.\" doubt branch.",
                 "Lose the talisman, package and notes in turn and recover them from the Duke, Sedridor and Aubury, including with a full inventory.",
                 "Accept Aubury's tea and record run energy before and after."
@@ -13898,10 +13871,6 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "On a normal world, start Sheep Shearer with Fred without shears (record the shears hand-out and varp 179 0->1 with the start chat line).",
-                "Shear sheep and The Thing, spin 20 balls on the Lumbridge Castle wheel, and open the journal with 0, some and 20 balls carried.",
-                "Hand in wool over several visits (varp 179 per ball) and complete; record the scroll, jingle, Crafting XP and coins.",
-                "Open the completed journal and talk to Fred after completion, with and without having met The Thing.",
                 "Start a second account already carrying 20 balls of wool and complete through the fast path."
               ]
             },
@@ -14108,8 +14077,6 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a full Black Arm Gang run on a normal world: Katrine's task, Weaponsmaster, crossbows, cupboard half, curator, certificate, King Roald (varp 146 0->4).",
-                "Open the quest journal at every stage of both gangs.",
                 "Lose and replace the lamp, a shield half and the half-certificates; hand in a certificate made from another player's halves."
               ]
             },
@@ -14117,7 +14084,7 @@
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -14153,6 +14120,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): Reldo's first-time introduction writes varp 3403 0->32768 (varbit 11509 reldo_met 0->1) as \"Sounds like a very noble goal!\" opens (ae760e45 t5778, rev 241); TSPS sets it in request.after, once that line is continued (ShieldOfArrav.Quest.js:707-709).",
                   "Start (Reldo, varp 145 0->1, varbit 13716 0->1, start chat line) is not compared; the start windows of the two normal start recordings were not examined.",
                   "Black Arm varp 146 values and the gang/progress varbits (11509-11516) not compared against a capture in this audit."
                 ]
@@ -14594,7 +14562,6 @@
               "targetMode": "normal",
               "steps": [
                 "Start Witch's Potion through Hetty choosing \"I've heard that you are a witch.\" first, then \"No.\" at the start prompt, then accept.",
-                "Open the quest journal at stage 1 holding two, then all four ingredients.",
                 "Talk to Hetty holding only some of the ingredients (e.g. rat's tail and burnt meat).",
                 "Kill a rat while already carrying a rat's tail, and again between the hand-in and drinking.",
                 "Click the cauldron before starting and after completion."
@@ -16009,7 +15976,6 @@
                 "Talk to Sir Amik Varze with fewer than 12 Quest Points and record the refusal; repeat under combat level 15 to record the warning box.",
                 "Try the sturdy door and the guards without a disguise and in black armour.",
                 "Use a Draynor Manor cabbage, and a normal cabbage before listening at the grill, on the hole.",
-                "Record the journal at stages 1 to 3.",
                 "Talk to Sir Amik after completion, with Recruitment Drive incomplete and complete.",
                 "Lose the dossier and ask Sir Amik for another, also with a full inventory."
               ]
@@ -16653,7 +16619,6 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Open the quest journal at each stage.",
                 "Lose the ogre artefact and get another from Captain Tock.",
                 "Dig with 18 Crafting, and use the telescope after Big Chompy Bird Hunting."
               ]
@@ -16662,7 +16627,7 @@
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "wiki-verified",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -16671,6 +16636,7 @@
                 },
                 "rsprox": [],
                 "uncovered": [
+                  "Mismatch (Track B): lighting the driftwood, live opens \"You light the driftwood...\" at +0, starts sequence 733 at +1, writes varp 1677 15341->15345 (varbit 6071 45->49) with the fade at +3 and builds the instance at +4 (22ca1fc5 t1007-1011, 8cba3165 t18622-18626, rev 243); TSPS plays anim 733 at +0, writes varbit 6071 at +2 (hooks.fireLit) and opens the instance at +3 (Scenes.CorsairCurse.js:313-336, 663-681).",
                   "The start (rsprox.com ce4595f3, rev 243, tick 350) was not compared against a capture in this audit",
                   "Relog restore of the progress and crew varbits not compared against a capture in this audit"
                 ],
@@ -16701,7 +16667,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Mismatch (Track B, recorded difference in docs/quests/the-corsair-curse/README.md): Captain Tock says \"Arrr, ye've found my ship - good stuff...\" live (ce4595f3 t448, rev 243); TSPS plays \"good [lad/lass]\" (CorsairCurse.Quest.js:367, 419).",
+                  "Mismatch (Track B, recorded difference in docs/quests/the-corsair-curse/README.md): Captain Tock says \"Arrr, ye've found my ship - good stuff...\" live (ce4595f3 t448, rev 243); TSPS plays \"good [lad/lass]\" (variant chosen by selectTockVariant, CorsairCurse.Quest.js:367; line text in the generated server/data/definitions/npc-dialogues.json; recorded at docs/quests/the-corsair-curse/README.md:131).",
                   "Only the final Tock line is in an examined rsprox.com window; the other 52 transcript variants and the four capture-sourced lines are not compared"
                 ]
               },
@@ -16717,6 +16683,7 @@
                 },
                 "rsprox": [],
                 "uncovered": [
+                  "Mismatch (Track B): lighting the driftwood, live opens \"You light the driftwood...\" at +0, starts sequence 733 at +1, writes varp 1677 15341->15345 (varbit 6071 45->49) with the fade at +3 and builds the instance at +4 (22ca1fc5 t1007-1011, 8cba3165 t18622-18626, rev 243); TSPS plays anim 733 at +0, writes varbit 6071 at +2 (hooks.fireLit) and opens the instance at +3 (Scenes.CorsairCurse.js:313-336, 663-681).",
                   "Investigation, dig, telescope and Ithoi's fight not compared against a capture in this audit; the scenes follow local 1001340 (doc).",
                   "Mismatch (Track B): at the driftwood fire Ithoi casts Water Bolt in both public rev 243 normal-world captures (22ca1fc5 t1030/t1032, 8cba3165 t18644/t18646: spotanim 120, projectile 121, synth 209, impact map_anim 122 at 2531,2837, synth 210); TSPS plays Water Strike (93/94/95, sounds 211/212, impact at 2530,2837; Scenes.CorsairCurse.js:705-716), following the Wiki.",
                   "The lost-artefact replacement path is marked fixed in docs/quests/the-corsair-curse/README.md (test-verified) and was not compared against a capture.",
@@ -21711,8 +21678,6 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Normal world rev 243: record each stage change 1..6 (Reldo, Thurgo pie, Squire portrait request, cupboard portrait, portrait to Thurgo).",
-                "Open the quest journal at each stage.",
                 "Try the cupboard with Sir Vyvin watching, and hand in the sword while wielding it.",
                 "Start with Thurgo already met through The Giant Dwarf to record the Reldo skip."
               ]
@@ -21792,7 +21757,7 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -21815,6 +21780,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): opening Sir Vyvin's cupboard plays sequence 536 and synth 58 at t6163 and swaps the loc to 2272 at t6164, one tick later (ae760e45, rev 241); TSPS openCupboard swaps it on the same tick as the animation (KnightsSword.Quest.js:100-113, 512-519).",
                   "Portrait search, cupboard and redberry pie hand-in not compared against a capture in this audit",
                   "Blurite mining via shared engine not compared"
                 ]
@@ -27536,7 +27502,6 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Open the quest journal after the stake is given, after losing the stake, and after completion.",
                 "Talk to Dr Harlow while already holding a beer and pick each option of \"Alright, here you go.|No. I think you've had enough.\".",
                 "Lose the stake and ask Dr Harlow again; talk to Dr Harlow after completion.",
                 "Fight Count Draynor long enough to see the garlic weakening expire and, separately, let him time out back to his coffin.",
@@ -29928,8 +29893,7 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Normal world rev 243 with under 32 QP: try the Champions' Guild door and the Guildmaster quest option.",
-                "Open the quest journal at each stage (journal changed 14 Jan 2026)."
+                "Normal world rev 243 with under 32 QP: try the Champions' Guild door and the Guildmaster quest option."
               ]
             },
             "aspects": [
