@@ -69471,7 +69471,7 @@
             "searchHints": [
               "text:Dwarf multicannon"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "0eacf46bd3cd348ff46cc6c105a904888464d47e",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -69483,15 +69483,58 @@
             },
             "aspects": [
               {
-                "id": "task-1",
-                "name": "Task 1",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "id": "decay-repair-and-firing",
+                "name": "Decay, repair, and projectile firing parity",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:84ffdbe8d95b435bae2eb27d6a739ae5",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-25",
+                    "worldActivity": "normal world 338",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Cannon break at 2,490 ticks from last part/repair (varbit 13672 mcannon_decayed 0->1, loc 14916), Repair (+2t seq 827, varbit 13672 1->0, varbit 2180 reset, loc 6, spam line, next-tick firing resume) at t3029-3044; 15 shots projectile 53 duration 25 + 5*Chebyshev and SW-tile area sounds 2877/1667 at t568-660. Merged in PR #8875."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/84ffdbe8d95b435bae2eb27d6a739ae5/?from=3029&to=3044"
+                  },
+                  {
+                    "id": "rsprox.com:835c79e45b2b4b4780a9079678645039",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-25",
+                    "worldActivity": "normal world 338",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "3 Hellhound shots confirming projectile 53 duration 25 + 5*Chebyshev and SW-tile area sounds 2877/1667 at t6412-6460. Merged in PR #8875."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/835c79e45b2b4b4780a9079678645039/?from=6412&to=6460"
+                  },
+                  {
+                    "id": "rsprox.com:f0d893de3a4f427b95d521d0ecac9fee",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-25",
+                    "worldActivity": "normal world 338",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "70 Suqah/Kalphite shots across Chebyshev distances 1-13 (30-90 cycles) confirming 25 + 5*d formula and SW-tile area sounds 2877/1667 at t1535-1595 and t9590-9665. Merged in PR #8875."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f0d893de3a4f427b95d521d0ecac9fee/?from=1535&to=1595"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Cannon loss after the broken-state window (10 minutes / 1,000 ticks), Nulodion replacement dialogue, shattered ornament kit broken loc 43028, and Granite cannonball projectile 1443 flight timing not captured in these rev 241 recordings.",
+                  "Outer firing-zone polygons beyond the 49 central Wiki double-shot tiles and 43 prohibited-area outlines remain unverified."
+                ],
+                "audit": {
+                  "ref": "https://github.com/RSPSApp/tsps/pull/8875",
+                  "date": "2026-12-21"
+                },
+                "notes": "Live rev 241 audit and parity fix merged in PR #8875 (0eacf46)."
               },
               {
                 "id": "task-2",
@@ -69526,6 +69569,9 @@
                   "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
                 ]
               }
+            ],
+            "docs": [
+              "docs/dwarf-cannon.md"
             ]
           }
         }
