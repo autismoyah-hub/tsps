@@ -315,12 +315,18 @@ module.exports = function registerVampyreSlayerQuest(api) {
     }
   }
 
+  /** Both writes land with the line itself (rsprox c221acf6: Morgan's t1892, Harlow's t2070). */
   function handleDialogueLine(event) {
     const { player, npcId, text } = event;
-    if (MORGAN_NPC_IDS.has(npcId) && text === LAST_LEGENDS_LINE) remember(player, MORGAN_LEGENDS_ATTRIBUTE);
+    if (MORGAN_NPC_IDS.has(npcId) && text === LAST_LEGENDS_LINE) {
+      event.before = () => remember(player, MORGAN_LEGENDS_ATTRIBUTE);
+      return;
+    }
     if (!HARLOW_NPC_IDS.has(npcId) || quest.getStage(player) !== STAGE_STARTED) return;
     if (text === "Huh? No, I don't think ssho. Now, buy ush a beer.") {
-      event.after = () => quest.setStage(player, STAGE_HARLOW);
+      event.before = () => {
+        if (quest.getStage(player) === STAGE_STARTED) quest.setStage(player, STAGE_HARLOW);
+      };
     }
   }
 
@@ -442,6 +448,7 @@ module.exports = function registerVampyreSlayerQuest(api) {
     questPoints: 3,
     xpRewards: [{ skillId: Skill.ATTACK.getIndex(), amount: 4825, label: "Attack" }],
     scrollItemId: STAKE_ITEM_ID,
+    scrollItemZoom: 400,
     completionJingleId: 154,
     journalAsSent: true,
     buildJournal,

@@ -207,7 +207,7 @@ test('Harlow takes one beer, remembers it in vampire_secondary and hands over on
   start(h, p, N.MORGAN, 'quest:vampyre-slayer:start');
   assert.equal(variant(), 'dr-harlow');
   assert.equal(useBeer(), false, 'no beer is taken before he asks for one');
-  h.line(p, N.DR_HARLOW, "Huh? No, I don't think ssho. Now, buy ush a beer.").after();
+  h.line(p, N.DR_HARLOW, "Huh? No, I don't think ssho. Now, buy ush a beer.").before();
   assert.equal(h.quest.getStage(p), 2);
   assert.equal(variant(), 'dr-harlow-talking-to-him-again');
   assert.equal(h.hooks.onNpcDialogueCondition[0]({ npcId: N.DR_HARLOW, player: p, text: 'If the player has a beer:' }), true);
@@ -244,7 +244,7 @@ test('Morgan marks the legends and the relieved talk in vampire_secondary', () =
   const packet = p.getPacketSender();
   p.getPacketSender = () => new Proxy(packet, { get: (t, k) => k === 'sendVarbit' ? (id, value) => varbits.set(id, value) : t[k] });
   start(h, p, N.MORGAN, 'quest:vampyre-slayer:start');
-  h.line(p, N.MORGAN_2, "Even if the people here don't realise it, we will never be at peace until we know he's dead!");
+  h.line(p, N.MORGAN_2, "Even if the people here don't realise it, we will never be at peace until we know he's dead!").before();
   assert.equal(varbits.get(15608), 1, 'morgan_extra_dialogue');
   h.quest.setStage(p, 3);
   assert.equal(h.hooks.onNpcDialogueVariant[0]({ npcId: N.MORGAN_2, player: p }).variant, 'after-vampyre-slayer-first-time');

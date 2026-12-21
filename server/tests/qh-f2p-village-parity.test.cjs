@@ -1000,3 +1000,65 @@ test('Romeo defers the Apothecary outside its window so A Tail of Two Cats answe
     PluginManager.npcAnyInteractionHooks.length = 0;
   }
 });
+
+/** Clicks through (taking `choices` at the menus) until `pattern` is the line showing; returns the lines before it. */
+function advanceToLine(player, pattern, choices = []) {
+  const before = [];
+  const picks = [...choices];
+  for (let step = 0; step < 80; step++) {
+    if (player.prompt) { choosePrompt(player, picks.shift()); continue; }
+    const text = currentText(player) ?? '';
+    if (pattern.test(text.replace(/\s+/g, ' '))) return before;
+    assert.ok(player.manager.getCurrent(), `the chat ended before ${pattern}`);
+    before.push(text);
+    player.manager.advance();
+  }
+  throw new Error(`never reached ${pattern}`);
+}
+
+test('Vampyre Slayer varps move as Harlow asks for a beer and Morgan ends the legends (rsprox c221acf6 t2070, t1892)', () => {
+  const { quest, cleanup } = registerHarlowDispatch();
+  const restoreDialogues = registerRealDialoguesScoped();
+  const VAMPYRE = 178, LEGENDS_HEARD = 15608;
+  try {
+    const harlow = realPlayer();
+    quest.setStage(harlow, 1);
+    PluginManager.emitNpcInteraction(harlowEvent(harlow));
+    advanceToLine(harlow, /Are you sure you've not had enough/, ['I need your help dealing with a vampyre.']);
+    assert.equal(harlow.configs.get(VAMPYRE), 1);
+    advanceToLine(harlow, /Now, buy ush a beer/);
+    assert.equal(harlow.configs.get(VAMPYRE), 2, 'as the line shows, not once it is continued');
+    harlow.manager.reset(); // closed here: he waits for his beer
+    assert.equal(quest.getStage(harlow), 2);
+
+    const morgan = realPlayer();
+    quest.setStage(morgan, 1);
+    const actor = NPC.create(core.NpcIdentifiers.MORGAN, new core.Location(3098, 3268, 0));
+    PluginManager.emitNpcInteraction({
+      player: morgan, npc: actor, definition: actor.getCurrentDefinition(morgan), npcId: actor.getContentId(morgan),
+      npcIndex: actor.getIndex(), clickType: 1, handled: false, location: { x: 3098, y: 3268, z: 0 },
+    });
+    advanceToLine(morgan, /They even named the place after him/, ['What else can you tell me about Count Draynor?']);
+    assert.notEqual(morgan.varbits.get(LEGENDS_HEARD), 1, 'not while the legends are still being told');
+    advanceToLine(morgan, /we will never be at peace until we know he's dead/);
+    assert.equal(morgan.varbits.get(LEGENDS_HEARD), 1);
+  } finally {
+    restoreDialogues();
+    cleanup();
+  }
+});
+
+test('Vampyre Slayer completion scroll shows the stake at zoom 400 (rsprox c221acf6 t3002)', () => {
+  const { quest, cleanup } = registerHarlowDispatch();
+  try {
+    const p = realPlayer(), models = [];
+    const packet = p.getPacketSender();
+    p.getPacketSender = () => new Proxy(packet, { get: (target, key) => key === 'sendItemOnInterfaces'
+      ? (...args) => { models.push(args); return packet; } : target[key] });
+    quest.setStage(p, 2);
+    quest.complete(p);
+    assert.deepEqual(models, [[(153 << 16) | 5, core.ItemIdentifiers.STAKE, 400]]);
+  } finally {
+    cleanup();
+  }
+});

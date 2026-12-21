@@ -23,6 +23,10 @@ only they show. Facts: [docs/f2p-lumbridge-vampyre.md](../../f2p-lumbridge-vampy
 
 Newest first.
 
+- **fixed** Varp 178 went to 2 only once Dr Harlow's "Now, buy ush a beer." was continued, and the legends flag of varp
+  5662 as the talk with Morgan began. Both are now written as the line itself shows
+  ([Harlow](https://rsprox.com/recordings/c221acf6f68b47eb96e6a98193df3e39/?from=2062&to=2072#t2070), [Morgan](https://rsprox.com/recordings/c221acf6f68b47eb96e6a98193df3e39/?from=1874&to=1894#t1892), revision 241).
+- **fixed** The stake on the completion scroll now has its recorded zoom, 400 ([t3002](https://rsprox.com/recordings/c221acf6f68b47eb96e6a98193df3e39/?from=3000&to=3006#t3002)).
 - **fixed** Dr Harlow's single-time talk about Count Draynor after the quest was missing
   (Transcript:Dr Harlow 15432423). It plays once, also for players who finished before the fix.
 - **fixed** After The Blood Moon Rises Dr Harlow was nowhere: the cache hides him in the Blue Moon
