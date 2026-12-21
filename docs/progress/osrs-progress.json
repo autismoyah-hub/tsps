@@ -6589,7 +6589,7 @@
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -6612,7 +6612,8 @@
                   }
                 ],
                 "uncovered": [
-                  "\"Where do I find...\" answers, partial returns, the No branch and post-quest dialogue not compared against a capture in this audit",
+                  "Mismatch (Track B): after the 3 November 2026 Lumbridge tidy-up the Cook greets a player who completed the quest with \"Hello there. Hope the adventuring is going well, my friend.\" and the menu \"Do you have any other quests for me?|Could you give me some cooking advice?|Can I use your range?|I'd best be off.\" (88ee9bc8 t417-422, rev 242; also e9dd5383 t12709-12713); TSPS plays the earlier \"How is the adventuring going, my friend?\" talk without the cooking-advice and leave options (CooksAssistant.Quest.js:149, RecipeForDisaster.Quest.js:1159, npc-dialogues.json).",
+                  "\"Where do I find...\" answers, partial returns and the No branch not compared against a capture in this audit.",
                   "Ticks 1488-1512 of c221acf6 are not a dialogue mismatch: the player opened the quest list at 1492 (interface 119), closing the conversation, and re-talked to the Cook at 1506; the uninterrupted carried-all hand-in line order is not captured."
                 ]
               },
@@ -9870,7 +9871,7 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "After completion, examine Mizgog's table and trade another bead set for an amulet (dialogue and Purchase Amulet op)."
+                "After completion, examine Mizgog's table."
               ]
             },
             "aspects": [
@@ -14585,8 +14586,8 @@
               "steps": [
                 "Start Witch's Potion through Hetty choosing \"I've heard that you are a witch.\" first, then \"No.\" at the start prompt, then accept.",
                 "Talk to Hetty holding only some of the ingredients (e.g. rat's tail and burnt meat).",
-                "Kill a rat while already carrying a rat's tail, and again between the hand-in and drinking.",
-                "Click the cauldron before starting and after completion."
+                "Kill a rat between handing in the ingredients and drinking from the cauldron.",
+                "Click the cauldron before starting the quest."
               ]
             },
             "aspects": [
@@ -14839,8 +14840,7 @@
               "steps": [
                 "Start X Marks the Spot on an account that has never visited Great Kourend and open the journal before and after receiving the scroll.",
                 "Feel the mysterious orb in the incredibly hot, very cold and incredibly cold bands.",
-                "Lose the scroll and orb and ask Veos for replacements; decline the start, and accept with a full inventory.",
-                "After completion, sail with Veos to Kourend as a player who has not visited it."
+                "Lose the scroll and orb and ask Veos for replacements; decline the start, and accept with a full inventory."
               ]
             },
             "aspects": [
@@ -15998,7 +15998,7 @@
               "targetMode": "normal",
               "steps": [
                 "Talk to Sir Amik Varze with fewer than 12 Quest Points and record the refusal; repeat under combat level 15 to record the warning box.",
-                "Try the sturdy door and the guards without a disguise and in black armour.",
+                "Try the sturdy door and the guards in black armour.",
                 "Use a Draynor Manor cabbage, and a normal cabbage before listening at the grill, on the hole.",
                 "Talk to Sir Amik after completion with Recruitment Drive complete.",
                 "Lose the dossier and ask Sir Amik for another, also with a full inventory."
