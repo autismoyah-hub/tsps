@@ -1,7 +1,11 @@
 /** Prince Ali Rescue. Capture evidence: docs/f2p-coastal-parity.md. */
 module.exports = function registerPrinceAliRescueQuest(api) {
-  const { ItemIdentifiers, NpcIdentifiers, ObjectIdentifiers, Location, GameObject, Animation, Skill, Task, TaskManager, StatementDialogue, Item } = api.core;
+  const { ItemIdentifiers, NpcIdentifiers, ObjectIdentifiers, Location, GameObject, Animation, Skill, Task, TaskManager, ActionDialogue, DialogueChainBuilder, StatementDialogue, Item } = api.core;
   const { registerQuest, startTranscript, questStartMessage } = require("../QuestRuntime");
+  const { createQuestScenes } = require("../QuestScenes");
+  const PassThroughLoc = require("../../objects/PassThroughLoc");
+  const { crossingFor } = require("../../objects/WallDoor.Doors");
+  const Scenes = createQuestScenes(api);
 
   const VARP_PRINCE_ALI_RESCUE = 273;
   const STAGE_STARTED = 10;
@@ -13,6 +17,11 @@ module.exports = function registerPrinceAliRescueQuest(api) {
   const STAGE_GUARD_DRUNK = 40;
   const PRISON_GATE_ID = ObjectIdentifiers.PRISON_GATE_5;
   const CELL_TILE = new Location(3123, 3243, 0);
+  /** The cell gate stands open for two ticks as these: the frame on its own tile, the leaf on the tile north of it. */
+  const CELL_GATE_FRAME_OPEN_ID = 38848;
+  const CELL_GATE_LEAF_OPEN_ID = 1548;
+  const CELL_GATE_LEAF_TILE = new Location(3123, 3244, 0);
+  const CELL_GATE_OPEN_TICKS = 2;
   const STAGE_KELI_TIED = 50;
   const STAGE_PRINCE_SAVED = 100;
   const STAGE_COMPLETE = 110;
@@ -76,6 +85,19 @@ module.exports = function registerPrinceAliRescueQuest(api) {
   const KEY_REPLACEMENT_COST = 15;
   /** human_furnace: played as Smelt makes the key (rev 242 capture). */
   const FURNACE_ANIMATION_ID = 899;
+  /** Live synths: the furnace, Joe drinking, the bronze key turning and the cell gate opening. */
+  const FURNACE_SOUND = 2725;
+  const DRINK_SOUND = 2401;
+  const UNLOCK_SOUND = 2419;
+  const GATE_OPEN_SOUND = 71;
+
+  /**
+   * Tying Keli and the Prince's escape (011907e1 t1229-1233 and t1262-1266, 02f343d4 t1399-1403 and
+   * t1427-1431): the box without its continue and the fade-out, the change three ticks later, then the
+   * fade-in and the continue a tick after that.
+   */
+  const RESCUE_CHANGE_TICKS = 3;
+  const RESCUE_FADE_TICKS = 4;
 
   /** Quest transcript step ids whose action we execute. */
   const LEELA_GIVES_KEY = "NVdPNU";
@@ -87,6 +109,7 @@ module.exports = function registerPrinceAliRescueQuest(api) {
   const NED_GIVES_WIG_TEXT = "Ned gives you a pretty good wig.";
   const AGGIE_TAKES_INGREDIENTS = "NxwQUL";
   const AGGIE_GIVES_PASTE = "pJjbEz";
+  const KELI_SHOWS_KEY = "y-zvZE";
   const KELI_TAKES_IMPRINT = "yhHGpM";
   const KELI_TIED_UP = "aw4xu7";
   const JOE_TAKES_ONE_BEER = "TDhBVe";
@@ -121,6 +144,46 @@ module.exports = function registerPrinceAliRescueQuest(api) {
     held(player, SKIN_PASTE_ITEM_ID);
   const readyForRescue = (player) => hasDisguise(player) && held(player, BRONZE_KEY_ITEM_ID) && held(player, ROPE_ITEM_ID);
 
+  /** Live's journal markup, as the colours it stands for. */
+  const journalColours = (line) => line.replaceAll("@qj_normal@", "<col=000080>").replaceAll("@qj_highlight@", "<col=800000>");
+  const JOURNAL_HASSAN = [
+    "<str>I spoke to Hassan, the Chancellor to the Emir of Al Kharid, in",
+    "<str>the Al Kharid Palace. He asked for my help with an urgent",
+    "<str>matter, and directed me to speak to Osman, Al Kharid's",
+    "<str>Spymaster.",
+  ];
+  /** Before Leela has been met (02f343d4 t951, 011907e1 t817). */
+  const JOURNAL_FIND_LEELA = [
+    ...JOURNAL_HASSAN,
+    "@qj_normal@I spoke to @qj_highlight@Osman@qj_normal@ outside the @qj_highlight@Al Kharid Palace@qj_normal@. He informed me",
+    "@qj_normal@that @qj_highlight@Prince Ali@qj_normal@, the @qj_highlight@Emir's@qj_normal@ heir, was captured by a group of",
+    "@qj_normal@@qj_highlight@Bandits@qj_normal@ and taken to an @qj_highlight@Abandoned Jail@qj_normal@ east of @qj_highlight@Draynor",
+    "@qj_normal@@qj_highlight@Village@qj_normal@. @qj_highlight@Osman@qj_normal@ asked for my help in rescuing @qj_highlight@Prince Ali@qj_normal@, and",
+    "@qj_normal@suggested I speak with @qj_highlight@Leela@qj_normal@, who I can find spying on the",
+    "@qj_normal@@qj_highlight@Jail@qj_normal@.",
+  ].map(journalColours);
+  /** After Leela's plan, carrying the whole disguise and still without the key (02f343d4 t1027, 011907e1 t883). */
+  const JOURNAL_DISGUISE_READY = [
+    ...JOURNAL_HASSAN,
+    "<str>I spoke to Osman outside the Al Kharid Palace. He informed me",
+    "<str>that Prince Ali, the Emir's heir, was captured by a group of",
+    "<str>Bandits and taken to an Abandoned Jail east of Draynor",
+    "<str>Village. Osman asked for my help in rescuing Prince Ali, and",
+    "<str>suggested I speak with Leela in Draynor Village.",
+    "@qj_normal@To free @qj_highlight@Prince Ali@qj_normal@, I need to create him a disguise to make him",
+    "@qj_normal@look like @qj_highlight@Lady Keli@qj_normal@, the leader of the @qj_highlight@Bandits@qj_normal@. I also need to",
+    "@qj_normal@make a copy of the key to his cell.",
+    "",
+    "@qj_normal@I need a @qj_highlight@Blonde Wig@qj_normal@, a @qj_highlight@Pink Skirt@qj_normal@ and some @qj_highlight@Skin Paste@qj_normal@ for the",
+    "@qj_normal@disguise. I have all of these with me.",
+    "",
+    "@qj_normal@According to @qj_highlight@Leela@qj_normal@, @qj_highlight@Lady Keli@qj_normal@ has the only @qj_highlight@Cell Key@qj_normal@. However, if",
+    "@qj_normal@I can convince her to show it to me, I might be able to use",
+    "@qj_normal@some @qj_highlight@Soft Clay@qj_normal@ to make an @qj_highlight@Imprint@qj_normal@ of it. If I then take this",
+    "@qj_normal@@qj_highlight@Imprint@qj_normal@ and a @qj_highlight@Bronze Bar@qj_normal@ to @qj_highlight@Osman@qj_normal@ he will tell me what I need",
+    "@qj_normal@to do with them.",
+  ].map(journalColours);
+
   function buildJournal(player, questHandle) {
     const stage = questHandle.getStage(player);
     if (stage === 0) {
@@ -134,6 +197,10 @@ module.exports = function registerPrinceAliRescueQuest(api) {
         "<str>I offered to help Chancellor Hassan.</str>",
         "He told me to report to <col=800000>Osman</col>, the spymaster.",
       ];
+    }
+    if (stage === STAGE_SPOKEN_TO_OSMAN) {
+      if (!player.getAttribute(LEELA_MET_ATTRIBUTE)) return JOURNAL_FIND_LEELA.slice();
+      if (hasDisguise(player) && !held(player, KEY_PRINT_ITEM_ID) && !held(player, BRONZE_KEY_ITEM_ID)) return JOURNAL_DISGUISE_READY.slice();
     }
     const summary = [
       "<str>Prince Ali was kidnapped and is held near Draynor Village.</str>",
@@ -229,7 +296,8 @@ module.exports = function registerPrinceAliRescueQuest(api) {
 
   function leelaVariant(player, stage) {
     if (stage >= STAGE_PRINCE_SAVED) return PAR("prince-ali-rescued-talking-to-leela");
-    // Wiki: the first visit explains the plan; coming back asks "Do you have everything needed yet?".
+    // Wiki: the first visit explains the plan (handleLine cuts it short for a player who has everything);
+    // coming back asks "Do you have everything needed yet?".
     if (stage === STAGE_SPOKEN_TO_OSMAN) {
       if (!player.getAttribute(LEELA_MET_ATTRIBUTE)) return PAR("starting-out-talking-to-leela");
       if (readyForRescue(player)) return PAR("preparations-for-rescue-talking-to-leela-after-having-all-the-required-items");
@@ -424,6 +492,14 @@ module.exports = function registerPrinceAliRescueQuest(api) {
     if (OSMAN_NPC_IDS.has(npcId) && line.startsWith("Sounds like I should head on over")) event.before = () => {
       if (quest.getStage(player) === STAGE_STARTED) quest.setStage(player, STAGE_SPOKEN_TO_OSMAN);
     };
+    // Meeting Leela with everything already carried skips the plan and moves the quest on (f5089c30 t3475-3479).
+    if (npcId === LEELA_NPC_ID && line.startsWith("I need to obtain a copy of the key to the Prince's cell")
+      && quest.getStage(player) === STAGE_SPOKEN_TO_OSMAN && readyForRescue(player)) {
+      event.text = "Yes. In fact, I already have everything we need.";
+      event.after = () => startTranscript(api, player, npcId, "Prince Ali Rescue",
+        "preparations-for-rescue-talking-to-leela-after-having-all-the-required-items",
+        (steps) => steps.slice(steps.findIndex((step) => String(step.text ?? "").startsWith("Good work. Now, before breaking the Prince out"))), event.npc);
+    }
     // The plan has been told once Leela confirms the summary. Line events fire while the chain is
     // built, so the marker waits for `before` (the line being reached); closing earlier replays it.
     if (npcId === LEELA_NPC_ID && line.startsWith("I'd say that's a good summary.")) event.before = () => {
@@ -443,7 +519,7 @@ module.exports = function registerPrinceAliRescueQuest(api) {
   }
 
   function openOsmanGardenHelpMenu(player, npcId, npc) {
-    const { DialogueChainBuilder, OptionDialogue } = api.core;
+    const { OptionDialogue } = api.core;
     const menu = new OptionDialogue(0, {
       executeOption(option) {
         player.getPacketSender().sendInterfaceRemoval();
@@ -536,7 +612,7 @@ module.exports = function registerPrinceAliRescueQuest(api) {
       if (!held(player, BALL_OF_WOOL_ITEM_ID, 3)) return;
       player.getInventory().deleteNumber(BALL_OF_WOOL_ITEM_ID, 3);
       player.getInventory().adds(GREY_WIG_ITEM_ID, 1);
-      event.box = { statement: true };
+      event.box = { items: [GREY_WIG_ITEM_ID] };
       event.end = false;
       return;
     }
@@ -544,7 +620,7 @@ module.exports = function registerPrinceAliRescueQuest(api) {
     if (stepId === AGGIE_TAKES_INGREDIENTS) {
       if (!hasPasteIngredients(player)) { event.handled = true; event.end = true; return; }
       pastePending.add(player);
-      event.box = { statement: true };
+      event.box = { items: [REDBERRIES_ITEM_ID, POT_OF_FLOUR_ITEM_ID] };
       return;
     }
     if (stepId === AGGIE_GIVES_PASTE) {
@@ -556,18 +632,23 @@ module.exports = function registerPrinceAliRescueQuest(api) {
       return;
     }
 
+    if (stepId === KELI_SHOWS_KEY) {
+      event.box = { items: [BRONZE_KEY_ITEM_ID] };
+      return;
+    }
+
     if (stepId === KELI_TAKES_IMPRINT) {
       if (!held(player, SOFT_CLAY_ITEM_ID)) return;
       player.getInventory().deleteNumber(SOFT_CLAY_ITEM_ID, 1);
       player.getInventory().adds(KEY_PRINT_ITEM_ID, 1);
-      event.box = { statement: true };
+      event.box = { items: [KEY_PRINT_ITEM_ID] };
       event.end = false;
       return;
     }
 
     if (stepId === KELI_TIED_UP) {
       if (!tieKeli(player)) { event.handled = true; return; }
-      event.box = { statement: true };
+      event.box = { statement: true, holdTicks: RESCUE_FADE_TICKS };
       return;
     }
 
@@ -580,7 +661,8 @@ module.exports = function registerPrinceAliRescueQuest(api) {
       }
       player.getInventory().deleteNumber(BEER_ITEM_ID, 1);
       if (quest.getStage(player) === STAGE_PREPARATION_COMPLETE) quest.setStage(player, STAGE_FIRST_BEER);
-      event.box = { statement: true };
+      player.getPacketSender().sendSoundEffect(DRINK_SOUND, 1, 0);
+      event.box = { items: [BEER_ITEM_ID] };
       event.end = false;
       return;
     }
@@ -589,7 +671,8 @@ module.exports = function registerPrinceAliRescueQuest(api) {
       if (!held(player, BEER_ITEM_ID, 2)) return;
       player.getInventory().deleteNumber(BEER_ITEM_ID, 2);
       quest.setStage(player, STAGE_GUARD_DRUNK);
-      event.box = { statement: true };
+      player.getPacketSender().sendSoundEffect(DRINK_SOUND, 1, 0);
+      event.box = { items: [BEER_ITEM_ID, BEER_ITEM_ID] };
       event.end = false;
       return;
     }
@@ -599,7 +682,7 @@ module.exports = function registerPrinceAliRescueQuest(api) {
       if (!held(player, BRONZE_KEY_ITEM_ID) || !hasDisguise(player)) return;
       if (escaping.has(player)) { event.handled = true; return; }
       escaping.add(player);
-      later(player, 3, () => {
+      playRescueScene(player, () => {
         escaping.delete(player);
         if (quest.getStage(player) !== STAGE_KELI_TIED || !hasDisguise(player)) return;
         player.getInventory().deleteNumber(BLONDE_WIG_ITEM_ID, 1);
@@ -607,7 +690,7 @@ module.exports = function registerPrinceAliRescueQuest(api) {
         player.getInventory().deleteNumber(SKIN_PASTE_ITEM_ID, 1);
         quest.setStage(player, STAGE_PRINCE_SAVED);
       });
-      event.box = { statement: true };
+      event.box = { statement: true, holdTicks: RESCUE_FADE_TICKS };
       event.end = false;
       return;
     }
@@ -685,7 +768,7 @@ module.exports = function registerPrinceAliRescueQuest(api) {
         StatementDialogue.send(event.player, "You cannot tie Keli up until you have all equipment and disabled the guard!");
         return;
       }
-      if (tieKeli(event.player)) StatementDialogue.send(event.player, "You overpower Keli, tie her up, and put her in a cupboard.");
+      if (tieKeli(event.player)) showRescueBox(event.player, "You overpower Keli, tie her up, and put her in a cupboard.");
     }
     if (PRINCE_ALI_NPC_IDS.has(npcId) && stage === STAGE_KELI_TIED && [BLONDE_WIG_ITEM_ID, PINK_SKIRT_ITEM_ID, SKIN_PASTE_ITEM_ID].includes(event.itemId)) {
       event.handled = true;
@@ -693,10 +776,31 @@ module.exports = function registerPrinceAliRescueQuest(api) {
     }
   }
 
+  /** The scene's fades and its change; the player stands still until the screen is back. */
+  function playRescueScene(player, change) {
+    const movement = player.getMovementQueue();
+    movement.reset().setBlockMovement(true);
+    const hold = movement.getBlockMovementGeneration();
+    Scenes.fade(player, true);
+    later(player, RESCUE_CHANGE_TICKS, change);
+    later(player, RESCUE_FADE_TICKS, () => {
+      if (movement.getBlockMovementGeneration() === hold) movement.setBlockMovement(false);
+      Scenes.fade(player, false);
+    });
+  }
+
+  /** The scene's box outside a transcript: no continue until the fade-in, as `holdTicks` does in one. */
+  function showRescueBox(player, text) {
+    const manager = player.getDialogueManager();
+    const held = new ActionDialogue(0, { execute: () => StatementDialogue.send(player, text, false) }, true);
+    manager.startDialogues(new DialogueChainBuilder().add(held).add(new StatementDialogue(1, text)));
+    later(player, RESCUE_FADE_TICKS, () => { if (manager.getCurrent?.() === held) manager.advance(); });
+  }
+
   function tieKeli(player) {
     if (quest.getStage(player) !== STAGE_GUARD_DRUNK || !held(player, ROPE_ITEM_ID) || tying.has(player)) return false;
     tying.add(player);
-    later(player, 3, () => {
+    playRescueScene(player, () => {
       tying.delete(player);
       if (quest.getStage(player) !== STAGE_GUARD_DRUNK || !held(player, ROPE_ITEM_ID)) return;
       player.getInventory().deleteNumber(ROPE_ITEM_ID, 1);
@@ -707,9 +811,11 @@ module.exports = function registerPrinceAliRescueQuest(api) {
 
   const isFurnace = (definition) => String(definition?.getName?.() ?? "").toLowerCase().includes("furnace");
 
-  /** Live: the furnace animation, then the key and 2 Crafting XP a tick later; no prompt or message. */
+  /** Live: the furnace animation and sound, then the key and 2 Crafting XP a tick later; no message. */
   function createKey(player) {
+    if (!held(player, KEY_PRINT_ITEM_ID) || !held(player, BRONZE_BAR_ITEM_ID)) return;
     player.performAnimation(new Animation(FURNACE_ANIMATION_ID));
+    player.getPacketSender().sendSoundEffect(FURNACE_SOUND, 1, 0);
     later(player, 1, () => {
       if (!held(player, KEY_PRINT_ITEM_ID) || !held(player, BRONZE_BAR_ITEM_ID)) return;
       player.getInventory().deleteNumber(KEY_PRINT_ITEM_ID, 1);
@@ -719,14 +825,18 @@ module.exports = function registerPrinceAliRescueQuest(api) {
     });
   }
 
-  /** A key print used on a furnace makes the key while it is still needed, as Smelt does below. */
+  /**
+   * A key print used on a furnace asks first, then makes the key (02f343d4 t1232-1239, 011907e1 t1063-1070)
+   * while it is still needed; Smelt below makes it without asking.
+   */
   function makeKey(event) {
     if (event.itemId !== KEY_PRINT_ITEM_ID || !isFurnace(event.definition ?? event.object?.getDefinition?.())) return;
     const stage = quest.getStage(event.player);
     if (!held(event.player, KEY_PRINT_ITEM_ID) || stage < STAGE_SPOKEN_TO_OSMAN || stage >= STAGE_PRINCE_SAVED) return;
     event.handled = true;
     if (!held(event.player, BRONZE_BAR_ITEM_ID)) { event.player.sendMessage("You need a bronze bar to make the key."); return; }
-    createKey(event.player);
+    api.sendMultiChatboxPrompt(event.player, "Create a key using the key print?",
+      "Yes", () => createKey(event.player), "No", () => {});
   }
 
   /**
@@ -744,22 +854,46 @@ module.exports = function registerPrinceAliRescueQuest(api) {
     createKey(player);
   }
 
-  function openCell(event) {
+  /**
+   * The player walks through the cell gate: the step off its own side brings the open locs and the
+   * gate's sound, with the key's first when it was used on the gate, and it shuts two ticks later
+   * (011907e1 t1243-1247 with the key, t1279-1283 by Open; 02f343d4 t1405-1410).
+   */
+  function crossCellGate(event, unlocked) {
     if (event.objectId !== PRISON_GATE_ID) return;
     event.handled = true;
     const player = event.player, at = player.getLocation();
     if (at.getZ() !== 0 || !at.isWithinDistance(CELL_TILE, 2)) return;
     if (quest.getStage(player) < STAGE_KELI_TIED || !held(player, BRONZE_KEY_ITEM_ID)) { player.sendMessage("The gate is locked."); return; }
     const packet = player.getPacketSender();
-    const open = new GameObject(1548, new Location(3123, 3244, 0), 0, 2, player.getPrivateArea());
-    const closed = new GameObject(PRISON_GATE_ID, CELL_TILE, 0, 1, player.getPrivateArea());
-    packet.sendObjectRemoval(closed).sendObject(open);
-    player.moveTo(new Location(3123, at.getY() >= 3244 ? 3243 : 3244, 0));
-    later(player, 2, () => packet.sendObjectRemoval(open).sendObject(closed));
+    const area = player.getPrivateArea();
+    const closed = new GameObject(PRISON_GATE_ID, CELL_TILE, 0, 1, area);
+    const frame = new GameObject(CELL_GATE_FRAME_OPEN_ID, CELL_TILE, 0, 1, area);
+    const leaf = new GameObject(CELL_GATE_LEAF_OPEN_ID, CELL_GATE_LEAF_TILE, 0, 2, area);
+    const { approach, destination } = crossingFor(closed, at);
+    const path = at.getX() === approach.x && at.getY() === approach.y ? [] : [[approach.x, approach.y]];
+    PassThroughLoc.walk(api, player, [...path, [destination.x, destination.y]], {
+      onStep: (now) => {
+        if (now.getX() !== destination.x || now.getY() !== destination.y) return;
+        packet.sendObject(frame).sendObject(leaf);
+        if (unlocked) packet.sendSoundEffect(UNLOCK_SOUND, 1, 0);
+        packet.sendSoundEffect(GATE_OPEN_SOUND, 1, 0);
+        later(player, CELL_GATE_OPEN_TICKS, () => packet.sendObjectRemoval(leaf).sendObject(closed));
+      },
+    });
+  }
+
+  function openCell(event) {
+    crossCellGate(event, false);
   }
 
   function useKeyOnCell(event) {
-    if (event.itemId === BRONZE_KEY_ITEM_ID) openCell(event);
+    if (event.itemId === BRONZE_KEY_ITEM_ID) crossCellGate(event, true);
+  }
+
+  /** A crossing's borrowed clipping must not survive the logout save. */
+  function handleLogout({ player }) {
+    PassThroughLoc.endWalk(player);
   }
 
   function menuWarning(event) {
@@ -790,9 +924,13 @@ module.exports = function registerPrinceAliRescueQuest(api) {
     completionValue: STAGE_COMPLETE,
     questPoints: 3,
     xpRewards: COMPLETION_XP.map(([skill, amount, label]) => ({ skillId: skill.getIndex(), amount, label })),
-    scrollItemId: COINS_ITEM_ID,
+    // The scroll and its jingle as recorded (011907e1 t1419, 02f343d4 t1606).
+    scrollItemId: SKIN_PASTE_ITEM_ID,
+    scrollItemZoom: 400,
+    scrollItemPosition: [75, 128],
+    completionJingleId: 153,
     rewardItemLabel: "700 Coins",
-    otherRewards: ["Free passage through the Al Kharid gate"],
+    otherRewards: ["Free use of the", "Al Kharid Toll Gate"],
     buildJournal,
     onReward: rewardOnCompletion,
   });
@@ -817,4 +955,5 @@ module.exports = function registerPrinceAliRescueQuest(api) {
   api.onBeforeObjectInteraction(makeKeyOnSmelt);
   api.onItemOnObject(useKeyOnCell);
   api.onObjectInteraction("Prison Gate", { Open: openCell });
+  api.onPlayerLogout(handleLogout);
 };

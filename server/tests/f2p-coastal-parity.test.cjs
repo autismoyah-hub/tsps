@@ -258,7 +258,10 @@ test('Prince Ali key can be made at a furnace without Osman and Leela accepts th
   assert.deepEqual(p.messages, ['You need a bronze bar to make the key.']); assert.equal(p.items.get(2423), 1);
   p.items.set(2349, 1);
   q.call('onItemOnObject', { player: p, itemId: 2423, objectId: 24009, object: { getDefinition: () => furnace } });
-  assert.equal(q.prompts.length, 0); q.tick(1);
+  // Recorded (02f343d4 t1232-1239): the print used on the furnace asks first; the key comes a tick after Yes.
+  assert.deepEqual([q.prompts[0].title, q.prompts[0].options[0], q.prompts[0].options[2]], ['Create a key using the key print?', 'Yes', 'No']);
+  choose(q.prompts[0], 'No'); q.tick(2); assert.equal(p.items.get(2418), undefined); assert.equal(p.items.get(2423), 1);
+  choose(q.prompts[0], 'Yes'); q.tick(1);
   assert.equal(p.items.get(2418), 1); assert.equal(q.quest.getStage(p), 20); assert.deepEqual(p.xp, [[core.Skill.CRAFTING.getIndex(), 2]]);
   for (const id of [2419, 1013, 2424, 954]) p.items.set(id, 1);
   const leela = () => q.hooks.get('onNpcDialogueVariant')[0]({ player: p, npcId: core.NpcIdentifiers.LEELA }).variant;

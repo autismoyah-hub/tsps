@@ -24,6 +24,25 @@ ways across the river and went around it on the next call.
   3180, returned blocked with "You can't reach that!". The next call routed around the raft.
   The Al Kharid toll gate still worked: 10 coins at stage 20, free passage at stage 100.
 
+Compared with three rev 243 recordings on 2026-12-21 (`server/tests/prince-ali-rescue-rev243-parity.test.cjs`):
+
+- **fixed** Meeting Leela for the first time with the disguise, key and rope skips the plan and sets stage 30:
+  [f5089c30 tick 3464](https://rsprox.com/recordings/f5089c306358431e8e95309f6a9e9f20/?from=3462&to=3490#t3464).
+- **fixed** Ned's wig, Aggie's ingredients (redberries and flour), Keli's key, its imprint and Joe's beers are item
+  boxes, the beers with synth 2401: [011907e1 tick 739](https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=737&to=810#t739), [011907e1 tick 978](https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=976&to=995#t978), [011907e1 tick 1195](https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=1193&to=1215#t1195).
+- **fixed** The key print used on a furnace asks "Create a key using the key print?"; the furnace animation has synth
+  2725, for Smelt too: [02f343d4 tick 1232](https://rsprox.com/recordings/02f343d46534479c9c5e0da30d1b49c3/?from=1230&to=1240#t1232), [f5089c30 tick 3437](https://rsprox.com/recordings/f5089c306358431e8e95309f6a9e9f20/?from=3435&to=3440#t3437).
+- **fixed** Tying Keli and the Prince's escape fade out with a box that can't be continued, change the stage and
+  inventory 3 ticks later, and fade back in at 4: [011907e1 tick 1229](https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=1227&to=1235#t1229), [011907e1 tick 1262](https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=1260&to=1268#t1262).
+- **fixed** The cell gate is walked through and opens with synth 71 (2419 first when the key is used on it), shut 2
+  ticks later: [011907e1 tick 1243](https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=1241&to=1248#t1243), [011907e1 tick 1279](https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=1277&to=1284#t1279).
+- **fixed** The scroll shows the skin paste at 75, 128 and zoom 400 with "Free use of the" / "Al Kharid Toll Gate", and
+  the jingle is 153: [011907e1 tick 1419](https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=1417&to=1421#t1419), [02f343d4 tick 1606](https://rsprox.com/recordings/02f343d46534479c9c5e0da30d1b49c3/?from=1604&to=1609#t1606).
+- **fixed** The journal reads as live before Leela is met and, after her plan, while the whole disguise is carried
+  without the key: [02f343d4 tick 951](https://rsprox.com/recordings/02f343d46534479c9c5e0da30d1b49c3/?from=949&to=953#t951), [02f343d4 tick 1027](https://rsprox.com/recordings/02f343d46534479c9c5e0da30d1b49c3/?from=1025&to=1029#t1027). The other stages have not been recorded and keep their own words.
+- **open** Aggie's menu starts with "Cool, do you turn people into frogs?" and ends with "I'm okay, thanks." live
+  ([011907e1 tick 778](https://rsprox.com/recordings/011907e123d7459d82d33f4e76907333/?from=776&to=782#t778)); the order here is the generated transcript's.
+
 ## Live capture
 
 A full live run recorded with RSProx (revision 242.1, 2026-11-06, file sha256
@@ -31,7 +50,7 @@ A full live run recorded with RSProx (revision 242.1, 2026-11-06, file sha256
 sets varp 273 0, 10, 20, 30, 31, 40, 50, 100, 110. Facts the plugin relies on:
 
 - **Key.** Smelt on the Lumbridge furnace 24009 (3226, 3256) with the key print and a bronze bar
-  plays anim 899 and gives Bronze key 2418 and 2 Crafting XP, with no prompt or message. Osman is
+  plays anim 899 (with synth 2725) and gives Bronze key 2418 and 2 Crafting XP, with no prompt or message. Osman is
   never visited for the key and the stage stays 20.
 - **Leela.** Met for the first time with the disguise, key and rope: "You must be Leela...", "Yes,
   he sent word ahead...", "Yes. In fact, I already have everything we need.", then "Good work..."

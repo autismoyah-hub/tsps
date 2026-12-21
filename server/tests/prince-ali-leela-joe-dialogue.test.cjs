@@ -3,7 +3,8 @@
 // Prince Ali Rescue, Leela and Joe in the Wiki shape (Transcript:Prince Ali Rescue, imported from
 // osrsreboxed-db#96). Real engine: every plugin loaded, a real Player and Inventory, real NPC
 // dispatch (Talk-to) and the real transcript runner.
-//  - Leela's first visit explains the plan, even with the disguise, key and rope already held.
+//  - Leela's first visit explains the plan, unless the disguise, key and rope are already held: then it is
+//    cut short and moves the quest on, as recorded (rsprox f5089c30 ticks 3464-3487, rev 243).
 //  - Coming back at the same stage with everything plays "I do indeed." and moves the quest on;
 //    coming back without everything plays her "talking to Leela again" lines.
 //  - Joe asks "Not too drunk?" after the first beer whatever else the player holds.
@@ -89,16 +90,31 @@ function holdEverything(player) {
   }
 }
 
-test("stage 20 with disguise, key and rope: first Leela visit explains the plan, the return visit plays I do indeed.", (t) => {
+test("stage 20 with disguise, key and rope: the first Leela visit skips the plan and moves the quest on (f5089c30 t3464-3487)", (t) => {
   const player = actor(t);
   quest.setStage(player, 20);
   holdEverything(player);
+  assert.deepEqual(talkToLeela(player), [
+    "You must be Leela. Your father sent me to help rescue Prince Ali.",
+    "Yes, he sent word ahead that you'd be coming. Are you aware of the plan?",
+    "Yes. In fact, I already have everything we need.",
+    "Good work. Now, before breaking the Prince out, you'll need to find a way to deal with his personal guard. He's talkative, so try to find a weakness. Remember, we don't want any unneeded violence.",
+    "Alright. I'll go have a chat to this guard.",
+  ]);
+  assert.equal(quest.getStage(player), 30);
+});
+
+test("stage 20: the first Leela visit explains the plan, and the return visit with everything plays I do indeed.", (t) => {
+  const player = actor(t);
+  quest.setStage(player, 20);
 
   const first = talkToLeela(player).join("\n");
   assert.match(first, /You must be Leela/);
   assert.match(first, /Yes, he sent word ahead that you'd be coming/);
-  assert.doesNotMatch(first, /I already have everything we need/, "the Wiki first visit has no prepared branch");
+  assert.match(first, /I'd say that's a good summary/);
+  assert.doesNotMatch(first, /I already have everything we need/);
   assert.equal(quest.getStage(player), 20, "the first visit does not move the quest on");
+  holdEverything(player);
 
   const again = talkToLeela(player);
   assert.deepEqual(again, [
