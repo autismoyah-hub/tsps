@@ -15991,7 +15991,7 @@
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -16025,6 +16025,8 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): varp 842 (spy_cauldron) bit 0, varbit 2494 SPY_CAULDRON_MULTI, is set 0->1 at +6 after Continue past \"Hopefully Greldo...\" live (236d4c27 t1727->t1733, 1f33652f t758->t764); TSPS sends it at +7 (BlackKnightsFortress.Quest.js:365) and does not restore it in handleLogin (:577-581).",
+                  "Mismatch (Track B): rubbing the two lamps writes varp 842 1->9 (t1849) and 9->17 (t1868), varbit 16776 bkf_lamps 0->1->2 (236d4c27); TSPS never writes bkf_lamps (BlackKnightsFortress.Quest.js:732-740, QuestRewardLamps.plugin.js:58-74).",
                   "12 Quest Point refusal text \"You need at least 12 Quest Points to start Black Knights' Fortress.\" has no source",
                   "Combat-level warning text not compared against a capture in this audit",
                   "Dossier contents of the inventory update not decoded; relog not compared against a capture in this audit"
