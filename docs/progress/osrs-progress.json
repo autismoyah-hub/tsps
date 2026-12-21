@@ -6670,7 +6670,8 @@
                 "uncovered": [
                   "Journal at stage 0, stage 1 with missing or handed-in ingredients, and the completed journal not compared against a capture in this audit on rev 241-243.",
                   "The range unlock is not exercised in a capture",
-                  "No rev 243 completion window (quest_rating 983 behaviour unchecked for this quest)"
+                  "No rev 243 completion window (quest_rating 983 behaviour unchecked for this quest)",
+                  "Runtime-wide (shared QuestRuntime, does not by itself downgrade): live sends the completion scroll model (153:5) at zoom 400; TSPS sends it at zoom 1 because these quests set no scrollItemZoom (QuestRuntime.js:479-480)."
                 ]
               }
             ]
@@ -7135,7 +7136,7 @@
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "wiki-verified",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -7144,7 +7145,8 @@
                 },
                 "rsprox": [],
                 "uncovered": [
-                  "Start not compared against a capture in this audit: varbit 2561 0->1 and the 1-coin payment are not compared against a public capture (TSPS cites local captures)",
+                  "Mismatch (Track B): varp 101 +3 is written 3 ticks after the stage write live (6b362d46 t570->573, 885e3d5b t389->392); TSPS writes it with the stage on Continue (DemonSlayer.Quest.js:1447, 1454).",
+                  "Mismatch (Track B): the start (varbit 2561 0->1 with the start message) is written at 62814c96 t364, +6 after the vision-exit fade-out at t358 and +2 after the teleport at t362 (rev 243); TSPS runs startQuest at +5, one tick after the teleport (DemonSlayer.Quest.js:65, 280-295). The 1-coin payment was not compared.",
                   "Combat-level warning box not compared",
                   "Relog restore of stage and incantation not compared against a capture in this audit"
                 ],
@@ -7562,7 +7564,8 @@
                 ],
                 "uncovered": [
                   "Live rev 243 opens quest_rating (983, chatbox) with the quest name on the completion tick; TSPS QuestRuntime opens no 983 (379eaee5 tick 2245)",
-                  "Journal text not compared against a capture in this audit (TSPS cites local 105413)"
+                  "Journal text not compared against a capture in this audit (TSPS cites local 105413)",
+                  "Runtime-wide (shared QuestRuntime, does not by itself downgrade): live sends the completion scroll model (153:5) at zoom 400; TSPS sends it at zoom 1 because these quests set no scrollItemZoom (QuestRuntime.js:479-480)."
                 ]
               }
             ]
@@ -8443,7 +8446,7 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -8478,6 +8481,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B, kept on purpose per docs/draynor-manor-locs.md): leaving the secret room by the lever, live moves the player two tiles in one tick (3096,3358 -> 3098,3358) at +4 (2576473a t884-888); TSPS walks the step one tile per tick (ErnestTheChicken.Quest.js:734, PassThroughLoc.js:148).",
                   "Hand-in 'You give a rubber tube, a pressure gauge,' split message matched by text only, timing not compared",
                   "Skeleton/wardrobe and possessed chair behaviour not compared"
                 ]
@@ -9590,7 +9594,7 @@
                 "Normal world rev 243: start with Cassius and record the start message tick against varp 5412.",
                 "Below combat 15, open the start menu to record the recommendation box.",
                 "After completion, talk to Gillie for the cowbell amulet and lamp; record the lamp menus, XP and full-inventory branches.",
-                "Open the quest journal at each stage (not started, each state value, complete).",
+                "Open the quest journal before starting and after completion.",
                 "Fight Demonic Brutus post-quest and record respawn and special-attack timing."
               ]
             },
@@ -10289,7 +10293,7 @@
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -10399,6 +10403,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): f31903eb writes the tutorial varp 281 on different dialogue steps than TSPS: Combat Instructor 370->390 at t661 on \"I am Vannaka...\" and 410->420 at t689 on Talk-to before the box, Brother Brace 550->560 at t966 and 570->580->610 at t978, Magic Instructor 620->630 at t1003 on Continue after Terrova's line; TSPS writes 390, 560, 610 (skipping 580) and 630 in variantFor() on Talk-to before the first line, and 420 only at the receive step after Continue (Instructors.TutorialIsland.js:116-120, 125, 151-159, 164-168, 257-260).",
                   "Start (varp 281 0->1 at the past-experience screen, startedValue 1) not compared against a capture in this audit; the recording starts mid-tutorial.",
                   "Login resync for pre-quest accounts (quiet completion) and island-skip jump to 1000 not compared against a capture in this audit.",
                   "Wiki gives the Quest Guide as start NPC; TSPS treats the quest as started from tutorial step 1 via the shared varp (cache-mapped), not compared against a capture."
@@ -10440,7 +10445,7 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -10462,6 +10467,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B, inviswall omitted on purpose per docs/tutorial-island.md): f31903eb spawns an invisible wall (loc 38848) in the chapel doorway at t987; unlocks and flashes side tabs after dialogue lines (387 at t662, 541 at t967, 218 at t1003) where TSPS does so on Talk-to; and gives the bronze sword and wooden shield at t689 before the double-item box where TSPS gives them after Continue (Paths.TutorialIsland.js:59-69, Instructors.TutorialIsland.js).",
                   "Live writes 650->660->670 in tick 1027; TSPS jumps 650->670 without the 660 write (same tick, no visible difference observed).",
                   "Earlier sections (survival, cooking, quest guide, mining/smithing, rat pen, bank, poll booth, prayer) not compared against a capture window.",
                   "Arrival starter kit, 25 banked coins and progress 1000 on leaving the island not compared against a capture in this audit."
@@ -12810,7 +12816,7 @@
               "steps": [
                 "Record a rev 243 normal-world run from Father Aereck to the coffin with the varp 107 writes, including the 'No.' start option.",
                 "Record taking the skull with a full inventory and the coffin closing by itself.",
-                "Record the journal at each stage after the 14 January 2026 journal change."
+                "Record the journal at stages 1 to 4 after the 14 January 2026 journal change."
               ]
             },
             "aspects": [
@@ -12916,7 +12922,8 @@
                   }
                 ],
                 "uncovered": [
-                  "In-progress journal lines not compared here (journal changed 14 January 2026, capture is after it)."
+                  "In-progress journal lines not compared here (journal changed 14 January 2026, capture is after it).",
+                  "Runtime-wide (shared QuestRuntime, does not by itself downgrade): live sends the completion scroll model (153:5) at zoom 400; TSPS sends it at zoom 1 because these quests set no scrollItemZoom (QuestRuntime.js:479-480)."
                 ]
               }
             ]
@@ -13603,7 +13610,8 @@
                 "uncovered": [
                   "Reward XP and scroll reward lines: both captures predate the Wiki's 3 November 2026 change adding 500 Runecraft XP (they show no Runecraft XP and no XP line), so the current TSPS 500 Runecraft XP and its scroll line position are not capture-verified.",
                   "Journal text at every stage (Wiki: journal rewritten 14 January 2026) not compared against a capture in this audit.",
-                  "5 Kudos at Historian Minas (Museum.plugin.js) not compared against a capture."
+                  "5 Kudos at Historian Minas (Museum.plugin.js) not compared against a capture.",
+                  "Runtime-wide (shared QuestRuntime, does not by itself downgrade): live sends the completion scroll model (153:5) at zoom 400; TSPS sends it at zoom 1 because these quests set no scrollItemZoom (QuestRuntime.js:479-480)."
                 ]
               }
             ]
@@ -13973,7 +13981,8 @@
                 "rsprox": [],
                 "uncovered": [
                   "Rewards (1 QP, 150 Crafting XP, 60 coins) checked against the Wiki only; scroll, jingle 154 and completion tick not compared against a capture in this audit.",
-                  "Journal (rewritten 14 January 2026): in-progress lines follow RSProx recording 105335 (ticks 528, 2566) per docs/quests/sheep-shearer/README.md, not re-audited here; no capture shows the enough-balls or completed journal (README open), so those are TSPS wording."
+                  "Journal (rewritten 14 January 2026): in-progress lines follow RSProx recording 105335 (ticks 528, 2566) per docs/quests/sheep-shearer/README.md, not re-audited here; no capture shows the enough-balls or completed journal (README open), so those are TSPS wording.",
+                  "Runtime-wide (shared QuestRuntime, does not by itself downgrade): live sends the completion scroll model (153:5) at zoom 400; TSPS sends it at zoom 1 because these quests set no scrollItemZoom (QuestRuntime.js:479-480)."
                 ]
               }
             ]
@@ -14585,7 +14594,7 @@
               "targetMode": "normal",
               "steps": [
                 "Start Witch's Potion through Hetty choosing \"I've heard that you are a witch.\" first, then \"No.\" at the start prompt, then accept.",
-                "Open the quest journal at stage 1 holding none, then two, then all four ingredients.",
+                "Open the quest journal at stage 1 holding two, then all four ingredients.",
                 "Talk to Hetty holding only some of the ingredients (e.g. rat's tail and burnt meat).",
                 "Kill a rat while already carrying a rat's tail, and again between the hand-in and drinking.",
                 "Click the cauldron before starting and after completion."
@@ -14712,7 +14721,9 @@
                   }
                 ],
                 "uncovered": [
-                  "Stage 0 and stage 1 journal lines not compared against a capture in this audit."
+                  "Stage 0 and stage 1 journal lines not compared against a capture in this audit.",
+                  "Stage 1 journal pages with no ingredients held exist in d0d49b03 (t538, t565) and were not compared in this audit.",
+                  "Runtime-wide (shared QuestRuntime, does not by itself downgrade): live sends the completion scroll model (153:5) at zoom 400; TSPS sends it at zoom 1 because these quests set no scrollItemZoom (QuestRuntime.js:479-480)."
                 ]
               }
             ]
@@ -15996,7 +16007,7 @@
               "targetMode": "normal",
               "steps": [
                 "Talk to Sir Amik Varze with fewer than 12 Quest Points and record the refusal; repeat under combat level 15 to record the warning box.",
-                "Try the sturdy door and the guards without a disguise, in the iron chainbody/bronze med helm disguise and in black armour.",
+                "Try the sturdy door and the guards without a disguise and in black armour.",
                 "Use a Draynor Manor cabbage, and a normal cabbage before listening at the grill, on the hole.",
                 "Record the journal at stages 1 to 3.",
                 "Talk to Sir Amik after completion, with Recruitment Drive incomplete and complete.",
@@ -16103,7 +16114,8 @@
                 ],
                 "uncovered": [
                   "Mismatch (Track B): sabotage scene timing in both rev 243 captures (236d4c27 t1715-1736, 1f33652f t746-768) - live closes the chat (if_closesub 231) for each pause and never opens an empty statement box, where TSPS sends an empty interface 229 (StatementDialogue.send(player, \"\", false)); after \"Where has Greldo...\" the noise (synth 1414) and \"What's that noise?\" come at +2/+5 live, +3/+6 in TSPS; after \"Hopefully Greldo...\" projectile 772 + synth 1416 and varp 842 0->1 with \"My potion!\" come at +1/+6 live, +2/+7 in TSPS; after \"My potion!\" live waits one tick before \"Oh boy, this doesn't look good!\", TSPS advances at once (BlackKnightsFortress.Quest.js:118, 356-367, 435-460, 513-518).",
-                  "Disguise checks, the main door refusal, Draynor cabbage refusal and the fortress passages not compared against a capture in this audit"
+                  "Disguise checks, the main door refusal, Draynor cabbage refusal and the fortress passages not compared against a capture in this audit",
+                  "The sturdy door (236d4c27 t1477-1482) and the banquet guard (t1658-1666) in the iron chainbody/bronze med helm disguise exist in the cited recording and were not compared in this audit."
                 ]
               },
               {
@@ -16667,7 +16679,7 @@
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -16689,6 +16701,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B, recorded difference in docs/quests/the-corsair-curse/README.md): Captain Tock says \"Arrr, ye've found my ship - good stuff...\" live (ce4595f3 t448, rev 243); TSPS plays \"good [lad/lass]\" (CorsairCurse.Quest.js:367, 419).",
                   "Only the final Tock line is in an examined rsprox.com window; the other 52 transcript variants and the four capture-sourced lines are not compared"
                 ]
               },
@@ -21844,7 +21857,8 @@
                 ],
                 "uncovered": [
                   "Completion in rev 243 captures also opens quest_rating (983) in the chatbox; QuestRuntime never opens it (runtime-wide gap) (dfc94ffa t825)",
-                  "Journal text at each stage not compared against a capture in this audit"
+                  "Journal text at each stage not compared against a capture in this audit",
+                  "Runtime-wide (shared QuestRuntime, does not by itself downgrade): live sends the completion scroll model (153:5) at zoom 400; TSPS sends it at zoom 1 because these quests set no scrollItemZoom (QuestRuntime.js:479-480)."
                 ]
               }
             ]
@@ -27707,7 +27721,8 @@
                 "uncovered": [
                   "After-stake and lost-stake journal pages not compared against a capture in this audit.",
                   "varp 5662 on the lost-stake path was not compared against a capture in this audit (its 0->1, 1->3 and 3->7 writes are covered or recorded under the other aspects).",
-                  "Nightmare Zone Count Draynor unlock not checked."
+                  "Nightmare Zone Count Draynor unlock not checked.",
+                  "Runtime-wide (shared QuestRuntime, does not by itself downgrade): live sends the completion scroll model (153:5) at zoom 400; TSPS sends it at zoom 1 because these quests set no scrollItemZoom (QuestRuntime.js:479-480)."
                 ]
               }
             ]
