@@ -12217,7 +12217,8 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "Start tick 677: varp 273 0->10 on the same line",
-                      "Completion tick 1606: varp 273 100->110, varp 101 +3"
+                      "Completion tick 1606: varp 273 100->110, varp 101 +3",
+                      "varp 273 10->20 on 'Sounds like I should head on over...' (t796), 20->30 on 'Good work. Now, before breaking...' (t1316), 30->31 and 31->40 with Joe's beer boxes (t1366/t1386) match handleLine/handleAction"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/02f343d46534479c9c5e0da30d1b49c3/?from=671&to=687#t671"
                   },
@@ -12234,7 +12235,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Mismatch (Track B): varp 273 40->50 (tying Keli) and 50->100 (the prince's escape) are written at +3 of the 4-tick fade cutscenes live (011907e1 t1232/t1265, 02f343d4 t1402/t1430); TSPS writes them at +0 with the box (PrinceAliRescue.Quest.js:602, 697). Stage values 20/30/31 were not compared against TSPS in this audit.",
+                  "Mismatch (Track B): varp 273 40->50 (tying Keli) and 50->100 (the prince's escape) are written at +3 of the 4-tick fade cutscenes live (011907e1 t1232/t1265, 02f343d4 t1402/t1430); TSPS writes them at +0 with the box (PrinceAliRescue.Quest.js:602, 697).",
                   "No Wiki requirements beyond surviving jail guards; refusal branch not compared against a capture in this audit."
                 ]
               },
@@ -14869,13 +14870,13 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Start at tick 3356: start chat line with \"Sounds good, what should I do?\" right after the start menu (3354)"
+                      "Start at tick 3356: start chat line with \"Sounds good, what should I do?\" right after the start menu (3354)",
+                      "t3356: varbit 12152 (cluequest_veos_already_met) 0->1 with the accept, matching acceptQuest/sendAlreadyMet (XMarksTheSpot.Quest.js:357-370)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/68af9cfd89fc42c7ba5ec91a8eedd215/?from=3350&to=3366#t3350"
                   }
                 ],
                 "uncovered": [
-                  "A second bit of varp 2111 set on accept (4856) is not mapped here to cluequest_veos_already_met (12152).",
                   "No requirements per Wiki; declining the start and a full inventory at the scroll not compared against a capture in this audit."
                 ]
               },
@@ -14925,17 +14926,45 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "wiki-verified",
+                "state": "rsprox-partial",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
                   "ref": "docs/quests/x-marks-the-spot/README.md",
                   "date": "2026-12-20"
                 },
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:68af9cfd89fc42c7ba5ec91a8eedd215",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-16",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Digs t3426/3473/3560/3611: spade op, seq 830 + synth 1470, varbit 8063 2->3->4->5->6, object boxes 23068/23069/23068/23071 and the casket text, varbit 12151 2->0 at the casket; match the dig steps in XMarksTheSpot.Quest.js",
+                      "Orb t3479 \"The orb is cold.\" (varbit 8064 = 95, synth 1198), t3487 \"warm, and warmer than last time.\" (87, synth 1202), t3540 \"hot, and warmer than last time.\" (29, synth 1200); match feelOrb bands, sounds and Chebyshev distance to 3108,3263",
+                      "Map (interface 267) on Read at t3445; \"Hmm... Must have been the wind.\" (t3613) and the casket Open refusal (t3624) match",
+                      "Hand-in t3697-3698: \"Excellent. I'll take it off your hands now.\" then varbit 8063 6->7 with object box 23071 \"You give Veos the Ancient Casket.\""
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/68af9cfd89fc42c7ba5ec91a8eedd215/?from=3426&to=3625#t3426"
+                  },
+                  {
+                    "id": "rsprox.com:ed5bd154f7564d5cb0c225e6ef53e9d5",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-23",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Digs t4915/4960/5045/5091 repeat the same dig, varbit and object-box sequence as 68af9cfd",
+                      "Casket used on Veos at t5161-5162 goes straight to the hand-in box, as TSPS does"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ed5bd154f7564d5cb0c225e6ef53e9d5/?from=4915&to=5114#t4915"
+                  }
+                ],
                 "uncovered": [
-                  "The four digs, orb readings, clue texts/map and casket hand-in (varbit 8063 3-7) were not compared against the rsprox.com timelines of 68af9cfd/ed5bd154.",
-                  "Repo doc cites local recordings for dig spots and orb bands; incredibly hot, very cold and incredibly cold bands are uncaptured."
+                  "The incredibly hot, very cold and incredibly cold orb bands are not shown in either public recording; the repo doc cites local recordings for them. No clue scroll text (interface 203) is read in either examined window."
                 ]
               },
               {
@@ -14959,9 +14988,11 @@
                     "covered": [
                       "Journal at tick 3365 (accepted, already met): 4 intro lines equal TSPS JOURNAL_INTRO.met.open",
                       "Completion at tick 3717: scroll \"1 Quest Point\", \"An Antique Lamp\", \"200 Coins\", \"Ability to receive Clue Scroll\", \"Boxes\", \"A Beginner Clue Scroll Box\", jingle 154, completion chat line",
-                      "Journal at tick 3726 (complete): all 14 lines equal TSPS buildJournal output"
+                      "Journal at tick 3726 (complete): all 14 lines equal TSPS buildJournal output",
+                      "Completion t3717: varbits 8258 (cluequest_clue_reward) and 8065 (cluequest_coin_reward) 0->1 with varbit 8063 7->8, matching grantReward/settleClueBox (XMarksTheSpot.Quest.js:213, 250, 818)",
+                      "Journal at t3703 (stage 7): 12 lines equal buildJournal"
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/68af9cfd89fc42c7ba5ec91a8eedd215/?from=3711&to=3727#t3711"
+                    "excerptRef": "https://rsprox.com/recordings/68af9cfd89fc42c7ba5ec91a8eedd215/?from=3703&to=3727#t3703"
                   },
                   {
                     "id": "rsprox.com:ed5bd154f7564d5cb0c225e6ef53e9d5",
@@ -14977,9 +15008,8 @@
                   }
                 ],
                 "uncovered": [
-                  "Two further varp 2111 bits set at completion (5185) are not mapped here to the reward flags 8065/8258.",
                   "Inventory order of lamp, scroll box and coins, the lamp's 300 XP and 8066 are not compared.",
-                  "Unvisited-Kourend journal intro and mid-quest journal stages not compared against a capture in this audit."
+                  "Unvisited-Kourend journal intro and journal stages 2-6 not compared against a capture in this audit."
                 ]
               }
             ]
@@ -27602,7 +27632,9 @@
                       "Tick 2975: \"The vampyre seems to be weakened by the garlic you're carrying.\" matches",
                       "Candle burn message every 8 ticks while standing (2982, 2990, 2998, 3006, 3014, 3022) matches BURN_INTERVAL 8",
                       "Kill: stake message at 2998, sound 882 at 2999, completion at 3002 (stake + 4 ticks) matches TSPS timing",
-                      "Tick 3024: \"The coffin is sealed shut.\" as a message box after completion matches"
+                      "Tick 3024: \"The coffin is sealed shut.\" as a message box after completion matches",
+                      "Coffin rise matches CountDraynor.plugin.js OPEN_DELAY: player at the coffin t2964, loc 11208 t2965, rising npc 3482 + seq 3114 + loc 26209 t2969 (+4), Count 3481 + seq 3115 + coffin 46237 t2974 (+9), first hit t2975 (+10)",
+                      "Beer box t2224 (193, obj 1917, varp 5662 1->3) and stake box t2572 (193, obj 1549, varp 5662 3->7) match handleDialogueAction (box items BEER/STAKE, remember() before the box)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/c221acf6f68b47eb96e6a98193df3e39/?from=2852&to=3012#t2852"
                   },
@@ -27633,8 +27665,7 @@
                 ],
                 "uncovered": [
                   "Stake message colour mismatch (Track B): capture tick 2998 sends @mes_hl_red@, TSPS sends <col=ff3045>.",
-                  "Coffin rise timing, the no-hammer regenerate path, garlic drain/restore rates and the Count's timeout back to his coffin not compared against a capture in this audit (timeout not implemented).",
-                  "Beer purchase and stake item boxes not compared at packet level."
+                  "The no-hammer regenerate path, garlic drain/restore rates and the Count's timeout back to his coffin (not implemented) not compared against a capture in this audit."
                 ]
               },
               {
@@ -27657,13 +27688,14 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "Completion at tick 3002: varp 178 2->3, varp 101 +3, update_stat Attack +4,825, scroll 153 \"You have completed Vampyre Slayer!\", \"3 Quest Points\", \"4,825 Attack XP\", jingle 154, completion chat line",
-                      "Completion t3002: scroll model 153:5 = obj 1549 (stake), matching scrollItemId STAKE"
+                      "Completion t3002: scroll model 153:5 = obj 1549 (stake), matching scrollItemId STAKE",
+                      "Journal pages t2057 (stage 1), t2074 (stage 2, no beer), t2216 and t2228 (beer given) equal buildJournal (MORGAN_LINES, struck + NEEDS_BEER_LINES, struck + GAVE_BEER_LINES)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/c221acf6f68b47eb96e6a98193df3e39/?from=2996&to=3012#t2996"
                   }
                 ],
                 "uncovered": [
-                  "Journal lines at every stage not compared against a capture in this audit.",
+                  "After-stake and lost-stake journal pages not compared against a capture in this audit.",
                   "The vampire_secondary varbits (5662) not compared against a capture in this audit.",
                   "Nightmare Zone Count Draynor unlock not checked."
                 ]
