@@ -5702,7 +5702,7 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -5725,7 +5725,8 @@
                 ],
                 "uncovered": [
                   "Pillar mining damage and odds come from a single local recording (doc); not compared against a capture in this audit",
-                  "Recruit varbits move about 3 ticks before live (doc open item); not re-checked here",
+                  "Mismatch (Track B, kept on purpose per docs/below-ice-mountain.md): live 47c392ab fades out at t995 and writes the Checkal recruit varbits (varp 2951; varbit 12065 20->40, varbit 12063 10->15) at t997; TSPS writes them on Continue (BelowIceMountain.Quest.js:1288-1291), 2 ticks earlier.",
+                  "Mismatch (Track B, kept on purpose per docs/below-ice-mountain.md): returning from the Atlas workout, live 47c392ab fades out at t910 (interface 174, script 948), teleports to Barbarian Village at t912 and fades back in at t915; TSPS ends the training and only fades back in (BelowIceMountain.Quest.js:1293-1296).",
                   "Ancient Guardian combat not compared"
                 ]
               },
@@ -10755,8 +10756,7 @@
                 ],
                 "uncovered": [
                   "Live opens the quest_rating interface 983 with the scroll (ticks 1668/3745); the shared TSPS runtime does not.",
-                  "Journal text at any stage not compared against a capture in this audit (journal changed 14 January 2026).",
-                  "Level-up message ordering after the scroll is a documented open shared-runtime issue."
+                  "Journal text at any stage not compared against a capture in this audit (journal changed 14 January 2026)."
                 ]
               }
             ]
@@ -12810,7 +12810,6 @@
                 ],
                 "uncovered": [
                   "Mismatch: live sends 'You've started a new quest' at tick 2327; TSPS handleStartHook sets stage 1 but sends no start message.",
-                  "Start menu options 'Yes.'/'No.' vs TSPS 'Yes'/'Goodbye.' is a documented open dialogue-data difference.",
                   "varp 107 4->5 is not in the examined completion window (b63de824 t2651-2667), so completionValue 5 is not compared against capture."
                 ]
               },
@@ -12839,7 +12838,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Urhney, ghost and skull conversations not compared against a capture in this audit; documented open differences (Urhney's vow, 'Hurrah!' line, option punctuation) remain."
+                  "Urhney, ghost and skull conversations not compared against a capture in this audit."
                 ]
               },
               {
@@ -13497,7 +13496,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Doubt branch (\"No, I don't think you are Sedridor.\"), first talk without the talisman, short explanation and lost-item branches not compared against a capture in this audit (README lists the doubt branch hand-over as open).",
+                  "Doubt branch (\"No, I don't think you are Sedridor.\"), first talk without the talisman, short explanation and lost-item branches not compared against a capture in this audit.",
                   "Aubury's tea option and Sedridor's post-quest menu not compared against a capture in this audit.",
                   "Chat-head animations not compared."
                 ]
@@ -14183,7 +14182,7 @@
                   "Mismatch (Track B): Phoenix member's curator line at f3fc tick 191 / 15a7 tick 502 is \"...I wonder if the Black Arm Gang might have the other half.\"; TSPS replays \"...The Black Arm Gang might have the other half.\" (generated transcript).",
                   "Reldo, Baraek, Charlie, Straven, Katrine, Jonny and all Black Arm dialogue not compared against a capture in this audit.",
                   "Chat-head animations not compared.",
-                  "Rsprox.net 3218 (rev 232, 2025-09-01, worldActivity \"-\") is named in docs/quests/shield-of-arrav/README.md without documented quest behaviour, so it is not credited."
+                  "rsprox.net 3218 (rev 232, 2025-09-01, worldActivity \"-\") is named in docs/quests/shield-of-arrav/README.md without documented quest behaviour, so it is not credited."
                 ]
               },
               {
@@ -16642,7 +16641,7 @@
                 "rsprox": [],
                 "uncovered": [
                   "Investigation, dig, telescope, fire or Ithoi's fight not compared against a capture in this audit; the scenes follow local 1001340 (doc)",
-                  "Water Strike vs live Water Bolt graphics and the lost-artefact path remain open in the doc"
+                  "Recorded difference (Wiki followed) in docs/quests/the-corsair-curse/README.md: Ithoi casts Water Strike graphics (93/94/95) on the fire, while local capture 1001340 shows Water Bolt (120/121, tick 6399); not compared against a public capture in this audit. The lost-artefact replacement path is marked fixed there (test-verified) and was not compared against a capture."
                 ],
                 "notes": "Wiki steps (Ithoi, Arsen and the relic, Colin and the telescope, Gnocci and the doll, Gnocci/Arsen/Ithoi, driftwood fire, kill Ithoi) match the plugin's stages and the doc's run."
               },
