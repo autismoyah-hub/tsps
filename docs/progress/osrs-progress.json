@@ -51244,33 +51244,47 @@
               "npc:6502",
               "npc:12440"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "f77169d9ddba6c543c2ca0c0787d7f2b9f6b16b3",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "docs": [
-              "docs/audits/boss-fights.md"
+              "docs/audits/boss-fights.md",
+              "docs/king-black-dragon.md"
             ],
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world rev 243 King Black Dragon kill (Wilderness lever & paid private instance, fiery/icy/toxic/shocking breaths, stat drain & freeze durations, respawn). Zero public recordings exist on rsprox.net."
+                "Record a qualifying normal-world rev 243 King Black Dragon combat/drop kill (fiery/icy/toxic/shocking breaths, stat drain & freeze durations, drops/respawn) and dragonkinginlever Commune option; private lair entry & exit lever were captured in rsprox.com 4e067f43 and merged in PR #8909."
               ]
             },
             "aspects": [
               {
                 "id": "implement-access-and-encounter-setup",
                 "name": "Implement access and encounter setup",
-                "state": "wiki-verified",
+                "state": "rsprox-partial",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
                   "ref": "docs/audits/boss-fights.md",
-                  "date": "2026-12-20"
+                  "date": "2026-12-21"
                 },
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:4e067f435fb347878b852d8f71da2924",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 425",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "dragonkinginlever (1816) Private prompt ('Enter a private King Black Dragon lair?' / 'Pay 50,000 coins.' / 'Cancel.'), split inventory+bank spam payment lines (t1435), silent 5-tick lever pull (t1436-t1441), owned multi-combat private lair, red chat+mesbox lost-items warning, and easy Wilderness Diary credit (t1441, t1449). Merged in PR #8909 (f77169d9)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4e067f435fb347878b852d8f71da2924/?from=1358&to=1449"
+                  }
+                ],
                 "uncovered": [
-                  "Zero RSProx recordings exist for KBD (239/2642/6502) on rsprox.net; lever entry and private instance need a live capture."
+                  "dragonkinginlever Commune option (option 2), insufficient-coins message, and cut-short pull behavior are not captured in 4e067f43."
                 ]
               },
               {
@@ -51306,16 +51320,29 @@
               {
                 "id": "implement-failure-and-recovery",
                 "name": "Implement failure and recovery",
-                "state": "wiki-verified",
+                "state": "rsprox-partial",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
                   "ref": "docs/audits/boss-fights.md",
-                  "date": "2026-12-20"
+                  "date": "2026-12-21"
                 },
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:4e067f435fb347878b852d8f71da2924",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 425",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "dragonkingoutlever (1817) exit pull and captured spam landing line '... and teleport out of the Dragon's lair.' beside the spider-room lever at (3067, 10254, 0) (t1455-t1460) with private lair cleanup. Merged in PR #8909 (f77169d9)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4e067f435fb347878b852d8f71da2924/?from=1455&to=1460"
+                  }
+                ],
                 "uncovered": [
-                  "Lair lever exit and death recovery lack a live capture."
+                  "In-lair death gravestone/UIM death pile outside spider-room lever and mid-pull full-inventory fee refund are Wiki/test-verified (PR #8909) but not captured live in 4e067f43."
                 ]
               }
             ]
