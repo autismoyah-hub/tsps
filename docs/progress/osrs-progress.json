@@ -5649,7 +5649,7 @@
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -5665,7 +5665,7 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Timeline 306-1525: Willow, Checkal, Atlas, Marley, the Blue Moon cook, Burntof and Kaylee lines match transcript text (gender and sign placeholders aside)"
+                      "Timeline 306-1525: Willow, Checkal, Atlas, Marley, Burntof and Kaylee lines match transcript text (gender and sign placeholders aside)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/47c392abf2b04b3282b51bbc63abc81e/?from=358&to=374#t358"
                   },
@@ -5695,6 +5695,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B, noted in docs/below-ice-mountain.md): the Blue Moon Inn cook opens straight on the 4-option menu live (47c392ab t1196-1197, interface 219), with no greeting; TSPS plays \"What do you want? I'm busy!\" first (variant marley-the-thief-making-the-steak-sandwich-talking-to-the-cook, BelowIceMountain.Quest.js:540-550).",
                   "Gendered placeholders ([sir/miss], [lad/lass], [man/woman]) resolution not compared",
                   "Kaylee's \"dwarves and ale\" option, Charlie, post-quest Willow/Ramarno and No branches have no compared capture"
                 ]
@@ -7243,7 +7244,7 @@
                 ],
                 "uncovered": [
                   "Unresolved difference (Track B candidate): in the Silverlight case scene (6b362d46 t247-268) live sends anim 4597 + sound 58, sound 50, varp 222 and the item box at +8/+13/+16/+21 from the chat close, while TSPS playSilverlightCase uses +4/+9/+12/+17 from the Continue: the same spacing with a constant 4-tick lead; the cause (e.g. Sir Prysin's walk) was not resolved.",
-                  "Bones, keys, drain and Silverlight case steps not compared against a capture in this audit",
+                  "Bones, keys and drain steps not compared against a capture in this audit (the Silverlight case scene is in the unresolved-difference entry above).",
                   "Delrith's damage and weakened timeout are not compared"
                 ]
               },
@@ -7512,7 +7513,7 @@
                 },
                 "rsprox": [],
                 "uncovered": [
-                  "Hand-in amounts (6 clay, 4 copper ore, 2 iron ore) are taken from code and Wiki; the capture inventory lines are not decoded",
+                  "Hand-in amounts (6 clay, 4 copper ore, 2 iron ore) follow code and Wiki; the per-item counts removed in the 379eaee5 t2245 inventory update were not itemised in this audit.",
                   "Mining the ores and anvil access after completion not compared against a capture in this audit"
                 ],
                 "notes": "Wiki items (6 clay, 4 copper ore, 2 iron ore, not noted) and the bronze pickaxe on start match REQUIRED_ITEMS and handleLine; Doric's anvil and whetstone refuse until completion (handleSmithy)."
@@ -7550,7 +7551,7 @@
                     "covered": [
                       "Completion at tick 2245: varp 31 10->100, varp 101 +1, completion message, jingle 154, +1,300 Mining XP",
                       "Scroll at 2245: \"1 Quest Point\", \"1,300 Mining XP\", \"400 Coins\", \"Use of Doric's Anvils\" in TSPS rewardLines order",
-                      "t2245 inventory update puts 400 coins (obj 995) in an empty slot and removes the materials, matching reward()"
+                      "t2245 inventory update puts 400 coins (obj 995) in an empty slot and removes the materials, matching handleHandIn (materials removed) and reward() (400 coins)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/379eaee5872d459a8e5ddf70bf32336e/?from=2239&to=2255#t2239"
                   }
@@ -8455,7 +8456,7 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "Timeline: door slam t331, 'You poison the fish food.' t411, compost key t473-476, fountain/piranha t498-503, gauge t521, lever messages t645-819, secret door t624/t884 match ErnestTheChicken.Quest.js messages",
-                      "Machine t1015-1022: 'Oddenstein starts up the machine.', +2 'The machine hums and shakes.' + sound 1790, +3 sound 187 loops 2, +5 varp 32 2->3 + sound 1564 - matches transformErnest later(2/4/7/9)"
+                      "Machine, after the chat closes at t1013: t1015 'Oddenstein starts up the machine.', t1017 'The machine hums and shakes.' + sound 1790, t1020 sound 187 loops 2, t1022 varp 32 2->3 + sound 1564 (+2/+4/+7/+9) - matches transformErnest later(2/4/7/9)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/2576473a863e4e7bbdff61089e510c96/?from=331&to=530#t331"
                   },
@@ -8467,7 +8468,7 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Machine t892-897: hums + sound 1790, sound 187 loops 2 at +3, varp 32 2->3 + sound 1564 at +5"
+                      "Machine: t892 hums + sound 1790, t895 sound 187 loops 2, t897 varp 32 2->3 + sound 1564 (the same 3- and 2-tick gaps)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/32eebc31476a422eb7e0fab03a68da49/?from=892&to=908#t892"
                   }
@@ -9269,7 +9270,7 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "t747-748 200 Crafting XP, varp 101 +5, completion message, jingle 153, scroll '5 Quest Points', '200 Crafting XP', 'A Gold Bar' match registerQuest",
+                      "t748 varp 101 +5, completion message, jingle 153 and scroll '5 Quest Points', '200 Crafting XP', 'A Gold Bar' match registerQuest",
                       "Brown acceptance t745 varp 62 ->6, then completion t748: varp 101 25->30 (+5 QP), scroll model 153:5 = obj 288"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/d6cfc3ea671d48f8b9c212de8c00dd2c/?from=742&to=758#t742"
@@ -9289,11 +9290,12 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): live awards the 200 Crafting XP and the gold bar (obj 2357) on the fade-in tick, one tick before varp 101 +5, the jingle and the scroll (d6cfc3ea t747 vs t748, d197c6b7 t1798 vs t1799); TSPS awards both inside quest.complete on the same tick as the quest points (GoblinDiplomacy.Quest.js:187-191, 528-537).",
                   "Bug: journal text differs. Capture d197c6b7 t1677 (started, orange mail held): 'I spoke to General Wartface and General Bentnoze in Goblin Village. They've been trying to pick a new colour of armour...'; TSPS buildJournal (GoblinDiplomacy.Quest.js:171-177) shows 'The Goblin Generals want a suit of orange goblin mail...'",
                   "Bug: completed journal at t1804 is a 15-line struck-through history ending 'QUEST COMPLETE!'; TSPS (151-157) shows two different lines",
                   "Rejected-orange and rejected-blue journal pages not compared against a capture in this audit"
                 ],
-                "notes": "Unverified because the journal differs from the capture at two stages; rewards themselves match."
+                "notes": "Unverified because the journal differs from the capture at two stages and live awards the XP and gold bar one tick before the quest points."
               }
             ]
           }
@@ -12185,7 +12187,7 @@
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -12232,7 +12234,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Intermediate stages 20/30/31/40/50/100 not compared against a capture in this audit.",
+                  "Mismatch (Track B): varp 273 40->50 (tying Keli) and 50->100 (the prince's escape) are written at +3 of the 4-tick fade cutscenes live (011907e1 t1232/t1265, 02f343d4 t1402/t1430); TSPS writes them at +0 with the box (PrinceAliRescue.Quest.js:602, 697). Stage values 20/30/31 were not compared against TSPS in this audit.",
                   "No Wiki requirements beyond surviving jail guards; refusal branch not compared against a capture in this audit."
                 ]
               },
@@ -12830,7 +12832,7 @@
                 ],
                 "uncovered": [
                   "Mismatch: live sends 'You've started a new quest' at tick 2327; TSPS handleStartHook sets stage 1 but sends no start message.",
-                  "varp 107 4->5 is not in the examined completion window (b63de824 t2651-2667), so completionValue 5 is not compared against capture."
+                  "varp 107 reaches completionValue 5 at b63de824 t2635 with the release scene start, one tick after TSPS writes it (see the objectives Mismatch); it is outside the examined completion window t2651-2667."
                 ]
               },
               {
@@ -12875,7 +12877,7 @@
                 "uncovered": [
                   "Mismatch (Track B): at the release scene's exit live re-sends the fade (interface 174, script 948 out then in) and keeps busy (varbit 12393 = 1), the fade overlay and the ghost's chatbox until completion and the scroll close (b63de824 t2654, t2657, t2661); TSPS clears 12393 and closes the overlay and the chatbox at the exit with no fade (RestlessGhost.Quest.js:365-370, 409). Live also writes varp 107 4->5 with the scene start (t2635), a tick after the skull message; TSPS writes it on the message tick (:432).",
                   "Stage flow (Aereck, Urhney amulet, ghost, Wizards' Tower altar skull and skeleton, coffin) compared to the Wiki walkthrough only; not compared against a capture in this audit.",
-                  "Coffin opening and skeleton attack timing are documented from rsprox.net 105338/105419 in docs/quests/the-restless-ghost/README.md and were not re-audited here; the release scene's start and its t2637-2649 beats match b63de824."
+                  "Coffin opening and skeleton attack timing are documented from RSProx recordings 105338 and 105419 in docs/quests/the-restless-ghost/README.md and were not re-audited here; the release scene's start and its t2637-2649 beats match b63de824."
                 ]
               },
               {
@@ -13899,8 +13901,8 @@
                 },
                 "rsprox": [],
                 "uncovered": [
-                  "The only rsprox.com recording matched (37523507, deadman world) has no Sheep Shearer start or completion; rsprox.net captures documented in docs/quests/sheep-shearer/README.md (105335, 105407, 3176) and docs/f2p-lumbridge-vampyre.md (1619-1621) were not re-audited here.",
-                  "Varp 179 start (0->1), per-ball hand-in values and completion (21) are documented from rsprox.net 105335 (rev 240, a fresh run) in docs/quests/sheep-shearer/README.md and were not re-audited here; no rsprox.com quest capture exists."
+                  "The only rsprox.com recording matched (37523507, deadman world) has no Sheep Shearer start or completion; RSProx recordings 105335 and 105407 and rsprox.net 3176 documented in docs/quests/sheep-shearer/README.md, and rsprox.net 1619-1621 documented in docs/f2p-lumbridge-vampyre.md, were not re-audited here.",
+                  "Varp 179 start (0->1), per-ball hand-in values and completion (21) are documented from RSProx recording 105335 (rev 240, a fresh run) in docs/quests/sheep-shearer/README.md and were not re-audited here; no rsprox.com quest capture exists."
                 ]
               },
               {
@@ -13962,7 +13964,7 @@
                 "rsprox": [],
                 "uncovered": [
                   "Rewards (1 QP, 150 Crafting XP, 60 coins) checked against the Wiki only; scroll, jingle 154 and completion tick not compared against a capture in this audit.",
-                  "Journal (rewritten 14 January 2026): in-progress lines follow rsprox.net 105335 (ticks 528, 2566) per docs/quests/sheep-shearer/README.md, not re-audited here; no capture shows the enough-balls or completed journal (README open), so those are TSPS wording."
+                  "Journal (rewritten 14 January 2026): in-progress lines follow RSProx recording 105335 (ticks 528, 2566) per docs/quests/sheep-shearer/README.md, not re-audited here; no capture shows the enough-balls or completed journal (README open), so those are TSPS wording."
                 ]
               }
             ]
@@ -16039,7 +16041,7 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -16063,6 +16065,7 @@
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): sabotage scene timing in both rev 243 captures (236d4c27 t1715-1736, 1f33652f t746-768) - live closes the chat (if_closesub 231) for each pause and never opens an empty statement box, where TSPS sends an empty interface 229 (StatementDialogue.send(player, \"\", false)); after \"Where has Greldo...\" the noise (synth 1414) and \"What's that noise?\" come at +2/+5 live, +3/+6 in TSPS; after \"Hopefully Greldo...\" projectile 772 + synth 1416 and varp 842 0->1 with \"My potion!\" come at +1/+6 live, +2/+7 in TSPS; after \"My potion!\" live waits one tick before \"Oh boy, this doesn't look good!\", TSPS advances at once (BlackKnightsFortress.Quest.js:118, 356-367, 435-460, 513-518).",
                   "Disguise checks, the main door refusal, Draynor cabbage refusal and the fortress passages not compared against a capture in this audit"
                 ]
               },
