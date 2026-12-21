@@ -1101,11 +1101,9 @@ module.exports = function registerCorsairCurseQuest(api) {
     questPoints: 2,
     xpRewards: COMPLETION_XP.map(([skill, amount, label]) => ({ skillId: skill.getIndex(), amount, label })),
     onReward: grantCompletionXp,
-    otherRewards: [
-      "Access to Yusuf's bank in the Corsair Cove",
-      "The ability to dock your boat at the Corsair Cove Port",
-    ],
+    otherRewards: ["Corsair Cove Bank Access"], // rsprox 8cba3165 t18913, rev 243
     scrollItemId: SCROLL_ITEM,
+    scrollItemZoom: 400,
     buildJournal,
   });
 

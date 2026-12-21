@@ -356,7 +356,7 @@ test("the telescope: the lens five ticks after the click, Bugs in the sea, cabin
   assert.deepEqual(at(player), [2528, 2836, 1]);
 });
 
-test("the fire: progress 49 at +2 and 50 at +23, Ithoi out and back, the line continued at +28", (t) => {
+test("the fire: lit at +1, progress 49 at +3 and 50 at +24, Ithoi out and back, the line continued at +29 (rsprox 22ca1fc5, 8cba3165, rev 243)", (t) => {
   const player = actor(t, STAGE_CONFESSED, [2532, 2837, 0], { "corsair-curse:proof-plan": true });
   player.getInventory().adds(590, 1);
   now = 0;
@@ -366,12 +366,18 @@ test("the fire: progress 49 at +2 and 50 at +23, Ithoi out and back, the line co
   PluginManager.emitItemOnObject(event);
   assert.equal(event.handled, true);
   assert.equal(sent(player), "You light the driftwood...");
-  tick(13);
+  assert.deepEqual(player.log.anims, [], "only the box on the click");
+  tick(3);
+  assert.deepEqual(player.log.anims.map((entry) => [entry.tick, entry.id]), [[1, 733], [3, -1]]);
+  assert.ok(player.getLocation().getX() < 6400, "still by the driftwood as the fade starts");
+  tick(1);
+  assert.ok(player.getLocation().getX() > 6400, "in the copy of the hut at +4");
+  tick(10);
   assert.ok(owned(player, 7963), "Ithoi running (7963) out of his hut");
   tick(15);
   const progress = varbitAt(player, VARBIT_PROGRESS).map((entry) => [entry.tick, entry.value]);
-  assert.ok(progress.some(([at, value]) => at === 2 && value === 49));
-  assert.ok(progress.some(([at, value]) => at === 23 && value === 50));
+  assert.ok(progress.some(([at, value]) => at === 3 && value === 49));
+  assert.ok(progress.some(([at, value]) => at === 24 && value === 50));
   assert.equal(quest.getStage(player), STAGE_PROVED);
   assert.equal(text(player), "Well, I guess that proves he's well enough to get up! And apparently he knows some magic too.");
   assert.equal(continuable(player), true);
@@ -431,23 +437,34 @@ test("Tock's ship: the line held while the camera shows the ship west of Rimming
   assert.equal(varbitAt(player, CUTSCENE_STATUS).at(-1).value, 0);
 });
 
-test("the fire's spell is Water Strike's, as the Wiki transcript names it: cast 93, projectile 94", (t) => {
+test("the fire's spell is Water Bolt's: cast 120 and projectile 121 at +22, impact 122 at +24 (rsprox 22ca1fc5 t1030-1032, 8cba3165 t18644-18646)", (t) => {
   const player = actor(t, STAGE_CONFESSED, [2532, 2837, 0], { "corsair-curse:proof-plan": true });
   player.getInventory().adds(590, 1);
   const shots = [];
   const sendProjectile = player.getPacketSender().sendProjectile.bind(player.getPacketSender());
   player.getPacketSender().sendProjectile = (...args) => { shots.push({ tick: now, id: args[4] }); return sendProjectile(...args); };
+  const impacts = [], sounds = [];
+  const sendGraphic = player.getPacketSender().sendGraphic.bind(player.getPacketSender());
+  player.getPacketSender().sendGraphic = (graphic, tile, ...rest) => {
+    impacts.push({ tick: now, id: graphic.id, height: graphic.height, x: tile.getX() & 7, y: tile.getY() & 7 });
+    return sendGraphic(graphic, tile, ...rest);
+  };
+  const sendSoundEffect = player.getPacketSender().sendSoundEffect.bind(player.getPacketSender());
+  player.getPacketSender().sendSoundEffect = (id, ...rest) => { sounds.push([now, id]); return sendSoundEffect(id, ...rest); };
   now = 0;
   const object = core.MapObjects.get(31724, new core.Location(2530, 2837, 0));
   PluginManager.emitItemOnObject({ player, itemId: 590, objectId: 31724, object, handled: false });
-  tick(20);
+  tick(21);
   const ithoi = owned(player, 7963);
   const graphics = [];
   const perform = ithoi.performGraphic.bind(ithoi);
   ithoi.performGraphic = (graphic) => { graphics.push(graphic.id); return perform(graphic); };
   tick(1);
-  assert.deepEqual(graphics, [93]);
-  assert.deepEqual(shots, [{ tick: 21, id: 94 }]);
+  assert.deepEqual(graphics, [120]);
+  assert.deepEqual(shots, [{ tick: 22, id: 121 }]);
+  tick(2);
+  assert.deepEqual(impacts, [{ tick: 24, id: 122, height: 10, x: 2531 & 7, y: 2837 & 7 }]);
+  assert.deepEqual(sounds.filter(([, id]) => [209, 210, 211, 212].includes(id)), [[22, 209], [24, 210]]);
 });
 
 test("only the owner's fight counts: another Ithoi's death leaves the stage alone", (t) => {

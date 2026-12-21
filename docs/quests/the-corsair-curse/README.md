@@ -27,7 +27,7 @@ that recording's. Bug thread: issue #2410.
 swaggers off towards Rimmington." and sound 1753 (4414), 15 with "The ship sails to Corsair Cove..." (4702),
 20 when the last crew theory is ruled out (6050), 25 Tock's "Arrr, I don't rightly know..." (6128), 30 and 35
 on Gnocci's and Arsen's reports (6191, 6225), 40 Ithoi's confession (6314), 45 "The Corsairs all think I'm
-sick too..." (6345), 49 two ticks after the driftwood is lit (6380), 50 when Ithoi's spell lands (6401), 52
+sick too..." (6345), 49 three ticks after the tinderbox is used on the driftwood (two in the rev 240 capture, 6380), 50 when Ithoi's spell lands (6401), 52
 Tock's kill order (6497), 55 two ticks after Ithoi's death (7250), 60 on completion (7401).
 `corscurs_navigator` 1 on "Okay, it doesn't sound like you know..." (4882); `corscurs_thief` 1/2 on Arsen's
 story (5033, 5037), 3 with Tock's artefact box (5498), 4 on Tess's "Dis is tooth-pick." with the artefact
@@ -93,12 +93,15 @@ continues.
 
 ### The fire (6378-6406; instance from chunk 313,352)
 
-Tinderbox on the driftwood (`corscurs_driftwood_multi`): seq 733 and "You light the driftwood..." held; +2
-progress 49 (the multiloc burns), sound 2596, quick fade; +3 the player in the hut, Ithoi (7962) on his bed;
-camera at +5 with sound 2066, fade in at +6; "Arrr... uh-oh!" over him at +8; at +11 the player below the
-hut (2529,2838,0), at +13 Ithoi running (7963) from the foot of his stairs to 2532,2836 by +17; "Arrr!" at
-+20, his cast at +21; progress 50 (the driftwood wet), the player's line held at +23; he runs back by +26;
-the real map at +27 and the line's continue at +28.
+Two revision 243 captures ([22ca1fc5 t1007-1038](https://rsprox.com/recordings/22ca1fc5b92f44f1bb2ba42a6dd6a7cd/?from=1007&to=1041#t1007),
+[8cba3165 t18622-18651](https://rsprox.com/recordings/8cba3165d6734bbf9e73618d277d208e/?from=18622&to=18656#t18622)) play the scene a tick later after the box than the rev 240
+capture did; the plugin follows them. Tinderbox on the driftwood (`corscurs_driftwood_multi`): "You light the
+driftwood..." held; +1 seq 733; +3 progress 49 (the multiloc burns), sound 2596, quick fade; +4 the player in the hut,
+Ithoi (7962) on his bed; camera at +6 with sound 2066, fade in at +7; "Arrr... uh-oh!" over him at +9; at +12 the
+player below the hut (2529,2838,0), at +14 Ithoi running (7963) from the foot of his stairs to 2532,2836 by +18;
+"Arrr!" at +21, his Water Bolt at +22 (cast 120, projectile 121, sound 209); progress 50 (the driftwood wet), the
+impact (122 on 2531,2837, sound 210) and the player's line held at +24; he runs back by +27; the real map at +28 and
+the line's continue at +29 (8cba3165; 22ca1fc5 has it two ticks later).
 
 ### The fight (6964-7250)
 
@@ -124,13 +127,11 @@ ticks later the real hut and progress 55.
   blue with its red words, the older ones struck; the crew sections strike together at progress 20.
   The overview's start sentence is "talking to Captain Tock north of Port Sarim." (4352).
 
-## Recorded differences (Wiki followed)
+## Recorded differences
 
-- The Wiki has Ithoi cast Water Strike on the fire; the capture draws Water Bolt's graphics (cast 120,
-  projectile 121, sounds 209/210, tick 6399). Ours plays Water Strike's (93, 94, 95; sounds 211/212).
-- Tock's "Arrr, ye've found my ship - good [lad/lass]." is "good stuff." in the capture (4692).
-- The completion scroll here reads "2 Quest Points" and "Corsair Cove Bank Access" (7401). The 1,200
-  Firemaking XP came with the 3 November 2026 update, after this recording; ours follows the Wiki.
+- Tock's "Arrr, ye've found my ship - good [lad/lass]." is "good stuff." in the capture (4692)
+  and in a revision 243 one (ce4595f3 t448). The words are generated dialogue data, which has the Wiki's.
+- The Wiki has Ithoi cast Water Strike on the fire; all three captures draw Water Bolt, which ours follows.
 
 ## Dialogue the Wiki lacks (from the capture)
 
@@ -157,6 +158,10 @@ see what he stole?" before the hand-over, and the apology given to the player, n
 
 ## Findings
 
+- **fixed** The driftwood scene ran a tick early after its box, and Ithoi cast Water Strike where every capture has Water
+  Bolt ([t1030-1032](https://rsprox.com/recordings/22ca1fc5b92f44f1bb2ba42a6dd6a7cd/?from=1028&to=1034#t1030), [t18644-18646](https://rsprox.com/recordings/8cba3165d6734bbf9e73618d277d208e/?from=18642&to=18648#t18644)).
+- **fixed** The completion scroll listed two rewards of its own wording; live lists "Corsair Cove Bank Access" after the
+  XP, with the poison at zoom 400 ([t18913](https://rsprox.com/recordings/8cba3165d6734bbf9e73618d277d208e/?from=18910&to=18916#t18913), [t1292](https://rsprox.com/recordings/22ca1fc5b92f44f1bb2ba42a6dd6a7cd/?from=1290&to=1295#t1292)).
 - **fixed** The voyage back to Rimmington put the player straight onto the dock with no box, fade or jingle;
   live sails as on the way out and lands on the ship's deck (capture 1001340, 7436-7445).
 - **fixed** A lost ogre artefact could not be replaced: Tock spoke as if the relic step were done and Tess's

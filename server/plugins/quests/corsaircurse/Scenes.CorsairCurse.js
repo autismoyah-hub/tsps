@@ -655,73 +655,76 @@ module.exports = function createCorsairCurseScenes(api, hooks) {
   function fireBox() {
     return variantSteps(FIRE_VARIANT).find((step) => step.type === "message")?.text ?? "";
   }
+  const WATER_BOLT = { cast: 120, projectile: 121, impact: 122, castSound: 209, hitSound: 210 };
+  /** Where the bolt lands on the 2x2 driftwood. */
+  const FIRE_IMPACT_TILE = [2531, 2837, 0];
   /**
-   * The Wiki transcript has Ithoi cast Water Strike; the capture draws Water Bolt's graphics (cast 120,
-   * projectile 121, impact on the driftwood, sounds 209/210). Ours follows the Wiki: Water Strike's
-   * cast 93, projectile 94, impact 95 and sounds 211/212, at the captured ticks.
+   * Ticks from the tinderbox's click, as rsprox 22ca1fc5 (t1007) and 8cba3165 (t18622) play it, rev 243: the box at
+   * once, the lighting a tick later. Ithoi casts Water Bolt in both, as in the rev 240 capture (the Wiki transcript
+   * names Water Strike).
    */
   const FIRE_SCENE = {
     name: "fire",
     steps: [
       { events: [
         [0, (p, s) => {
-          anim(p, 733);
           present(p, s, new DialogueChainBuilder().add(
             new ActionDialogue(0, { execute: () => p.getPacketSender().withChatboxOwner(s, () => StatementDialogue.send(p, fireBox(), false)) }, true)));
         }],
-        [2, (p) => {
+        [1, (p) => anim(p, 733)],
+        [3, (p) => {
           hooks.fireLit(p);
           anim(p, -1);
           overlay(p, FADE_OUT_QUICK);
           sound(p, 2596);
         }],
-        [3, (p, s) => {
+        [4, (p, s) => {
           open(p, s, "fire", { sourceChunk: [313, 352], size: 7 }, [2530, 2841, 1], [[2504, 2559, 2816, 2871, 0], [2504, 2559, 2816, 2871, 1]]);
           s.actors.sick = actor(s.scene, ITHOI_SICK, [2529, 2839, 1]);
         }],
-        [4, (p) => emptyBox(p)],
-        [5, (p) => { camera(p, [2529, 2835, 200], [2529, 2841, 170]); sound(p, 2066); }],
-        [6, (p) => { overlay(p, FADE_IN); moveCamera(p, [2529, 2837, 200], SLOW); }],
-        [8, (p, s) => s.actors.sick?.forceChat(fireOverheads()[0] ?? "")],
-        [10, (p) => overlay(p, FADE_OUT_QUICK)],
-        [11, (p, s) => {
+        [5, (p) => emptyBox(p)],
+        [6, (p) => { camera(p, [2529, 2835, 200], [2529, 2841, 170]); sound(p, 2066); }],
+        [7, (p) => { overlay(p, FADE_IN); moveCamera(p, [2529, 2837, 200], SLOW); }],
+        [9, (p, s) => s.actors.sick?.forceChat(fireOverheads()[0] ?? "")],
+        [11, (p) => overlay(p, FADE_OUT_QUICK)],
+        [12, (p, s) => {
           Scenes.place(p, [2529, 2838, 0]);
           Scenes.face(p, [2531, 2837]);
           Scenes.removeActor(s.scene, s.actors.sick);
         }],
-        [12, (p) => camera(p, [2531, 2841, 300], [2531, 2835, 240])],
-        [13, (p, s) => {
+        [13, (p) => camera(p, [2531, 2841, 300], [2531, 2835, 240])],
+        [14, (p, s) => {
           s.actors.ithoi = actor(s.scene, ITHOI_RUNNING, [2529, 2833, 0]);
           overlay(p, FADE_IN);
         }],
-        [14, (p, s) => stepTo(ithoi(s), [2530, 2833, 0])],
-        [15, (p, s) => stepTo(ithoi(s), [2532, 2833, 0])],
-        [16, (p, s) => stepTo(ithoi(s), [2532, 2835, 0])],
-        [17, (p, s) => stepTo(ithoi(s), [2532, 2836, 0])],
-        [20, (p, s) => ithoi(s)?.forceChat(fireOverheads()[1] ?? "")],
-        [21, (p, s) => {
+        [15, (p, s) => stepTo(ithoi(s), [2530, 2833, 0])],
+        [16, (p, s) => stepTo(ithoi(s), [2532, 2833, 0])],
+        [17, (p, s) => stepTo(ithoi(s), [2532, 2835, 0])],
+        [18, (p, s) => stepTo(ithoi(s), [2532, 2836, 0])],
+        [21, (p, s) => ithoi(s)?.forceChat(fireOverheads()[1] ?? "")],
+        [22, (p, s) => {
           const caster = ithoi(s);
           if (!caster?.isRegistered?.()) return;
-          caster.performGraphic(new Graphic(93, 92));
+          caster.performGraphic(Graphic.atHeight(WATER_BOLT.cast, 92));
           anim(caster, 711);
           Scenes.face(caster, [2531, 2837]);
-          const target = Scenes.tileFor(p, [2530, 2837, 0]);
+          const target = Scenes.tileFor(p, FIRE_IMPACT_TILE);
           // Captured flight: start 51, end 56, angle 8, heights 172 -> 10 (the packet carries them x4).
-          p.getPacketSender().sendProjectile(caster.getLocation(), target, 0, 56, 94, 43, 3, null, 51, 8, 64);
-          sound(p, 211);
+          p.getPacketSender().sendProjectile(caster.getLocation(), target, 0, 56, WATER_BOLT.projectile, 43, 3, null, 51, 8, 64);
+          sound(p, WATER_BOLT.castSound);
         }],
-        [23, (p) => {
+        [24, (p) => {
           hooks.fireOut(p);
-          p.getPacketSender().sendGraphic(new Graphic(95), Scenes.tileFor(p, [2530, 2837, 0]));
-          sound(p, 212);
+          p.getPacketSender().sendGraphic(Graphic.atHeight(WATER_BOLT.impact, 10), Scenes.tileFor(p, FIRE_IMPACT_TILE));
+          sound(p, WATER_BOLT.hitSound);
           sound(p, 1148, 10);
         }],
-        [23, (p, s) => showLine(p, s, { line: s.line, held: true }, () => {})],
-        [24, (p, s) => { stepTo(ithoi(s), [2532, 2835, 0]); moveCamera(p, [2531, 2840, 300], SLOW); }],
-        [25, (p, s) => stepTo(ithoi(s), [2532, 2833, 0])],
-        [26, (p, s) => { stepTo(ithoi(s), [2529, 2833, 0]); overlay(p, FADE_OUT_QUICK); }],
-        [27, (p, s) => { close(p, s, [2529, 2838, 0]); Scenes.face(p, [2530, 2837]); }],
-        [28, (p, s) => {
+        [24, (p, s) => showLine(p, s, { line: s.line, held: true }, () => {})],
+        [25, (p, s) => { stepTo(ithoi(s), [2532, 2835, 0]); moveCamera(p, [2531, 2840, 300], SLOW); }],
+        [26, (p, s) => stepTo(ithoi(s), [2532, 2833, 0])],
+        [27, (p, s) => { stepTo(ithoi(s), [2529, 2833, 0]); overlay(p, FADE_OUT_QUICK); }],
+        [28, (p, s) => { close(p, s, [2529, 2838, 0]); Scenes.face(p, [2530, 2837]); }],
+        [29, (p, s) => {
           overlay(p, FADE_IN);
           finish(p, s);
           hooks.fireDone(p, variantSteps(FIRE_VARIANT).slice(-1));

@@ -27,9 +27,11 @@ before(async () => {
 function player() {
   const attributes = new Map();
   const xp = [];
-  const sender = new Proxy({}, { get: () => () => sender });
+  const packets = [];
+  const sender = new Proxy({}, { get: (_, key) => (...args) => { packets.push([key, ...args]); return sender; } });
   return {
     xp,
+    packets,
     getAttribute: (key) => attributes.get(key),
     setAttribute: (key, value) => attributes.set(key, value),
     getPacketSender: () => sender,
@@ -49,7 +51,10 @@ test('The Corsair Curse: 1,200 Firemaking XP on completion, once, and on the rew
   assert.equal(quest.complete(p), false, 'a second completion is refused');
   assert.deepEqual(p.xp, [[S.FIREMAKING, 1200]], 'and pays nothing more');
   const lines = runtime.rewardLines(quest);
-  assert.ok(lines.includes('1,200 Firemaking XP'), lines.join(' | '));
+  // The whole scroll, as rsprox 8cba3165 t18913 (rev 243) sends it.
+  assert.deepEqual(lines, ['You are awarded:', '2 Quest Points', '1,200 Firemaking XP', 'Corsair Cove Bank Access']);
+  assert.ok(p.packets.some(([key, uid, item, zoom]) => key === 'sendItemOnInterfaces' && uid === ((153 << 16) | 5) && item === 273 && zoom === 400),
+    'the poison at its recorded zoom');
 });
 
 test('The Corsair Curse: a completion not played through (experience: false) holds the XP back', () => {
