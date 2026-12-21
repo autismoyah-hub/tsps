@@ -41880,7 +41880,7 @@
             "searchHints": [
               "text:Motherlode Mine"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "af21c847b3bd1431fc7493fa31f513514314fa60",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -41905,13 +41905,67 @@
               {
                 "id": "implement-vein-mining-and-rockfalls",
                 "name": "Implement vein mining and rockfalls",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:d6cfc3ea671d48f8b9c212de8c00dd2c",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-25",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Rockfall collapse map_anim 305 (castlewars_catapult_splash, delay 30, height 0) at t3518/t3880/t5304 (up to 29t), lower inner-ring 175t respawn (5474=176 -> depleted remaining+1) and upper 100t respawn (5474=101), same-tick expiry+pay-dirt single 5474 (t3765), immediate miner animation reset on depletion (t3757), and 23-24t 5474 scene broadcasts. Merged in PR #8953 (af21c847)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/d6cfc3ea671d48f8b9c212de8c00dd2c/?from=3460&to=3925"
+                  },
+                  {
+                    "id": "rsprox.com:3e1b1cf9b3ea405c996e730b19cb059a",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-03",
+                    "worldActivity": "normal world 357",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Lower outer-ring 100t respawn and untouched expiring vein clean reset at (3729,5677) t5951->t6051 and t6561->t6661, plus untouched lower inner-ring reset at (3754,5654) t7729->t8146. Merged in PR #8953 (af21c847)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3e1b1cf9b3ea405c996e730b19cb059a/?from=5950&to=6665"
+                  },
+                  {
+                    "id": "rsprox.com:50e638d4327f4a82bda4bb9308d9ef19",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-04",
+                    "worldActivity": "normal world 306",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Lower SE alcove inner-ring veins (3770,5646-5647) 176 timer and 175t respawn (t1871->t1889 176->158, t1942 176). Merged in PR #8953 (af21c847)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/50e638d4327f4a82bda4bb9308d9ef19/?from=1870&to=1950"
+                  },
+                  {
+                    "id": "rsprox.com:b064973bcce444ad812df41099769b7e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 393",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "West lower outer-ring veins (3728,5663) t2147 101 and (3727,5667) t2281->t2283 101->99. Merged in PR #8953 (af21c847)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b064973bcce444ad812df41099769b7e/?from=2145&to=2290"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "105 lower-level outer veins unobserved in indexed recordings default to 100 ticks; rockfall respawn range (78-100t) and pay-dirt roll weights remain OpenRune/Wiki-based.",
+                  "Two Wiki Ore vein claims (150t inner ring; indefinite lower-vein expiry) were superseded by rev 241-243 normal-world captures."
+                ],
+                "audit": {
+                  "ref": "docs/motherlode-mine.md",
+                  "date": "2026-12-21"
+                }
               },
               {
                 "id": "implement-the-washing-machine-sack-and-percy-rew",
@@ -41935,6 +41989,9 @@
                   "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
                 ]
               }
+            ],
+            "docs": [
+              "docs/motherlode-mine.md"
             ]
           }
         },
