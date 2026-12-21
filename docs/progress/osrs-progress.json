@@ -5585,7 +5585,6 @@
               "targetMode": "normal",
               "steps": [
                 "Talk to Willow with fewer than 16 Quest Points and record the refusal.",
-                "Record Kaylee's \"dwarves and ale\" option.",
                 "Mine all four structural pillars instead of fighting the Ancient Guardian, and record each pillar's damage and XP.",
                 "Play the quest as a female character to resolve the gendered placeholders.",
                 "Log out during the workout and during the entrance scene and log back in."
@@ -7411,7 +7410,7 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Try Smith on Doric's anvil and Use on his whetstone before the quest, during it and after completion.",
+                "Try Smith on Doric's anvil and Use on his whetstone before the quest and during it.",
                 "Start with a full inventory and record where the bronze pickaxe goes."
               ]
             },
@@ -7503,15 +7502,30 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "wiki-verified",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
                   "ref": "server/plugins/quests/quests/DoricsQuest.Quest.js",
                   "date": "2026-12-20"
                 },
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:ae760e452d4f4940a5348afec5525323",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-12",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "After completion (t5347): Smith on the anvil without a hammer (t5360-5366) and Use on the whetstone (t5370-5372) are observed; both differ from TSPS (see the Mismatch entries)"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ae760e452d4f4940a5348afec5525323/?from=5358&to=5385#t5358"
+                  }
+                ],
                 "uncovered": [
+                  "Mismatch (Track B): after completion, Use on Doric's whetstone (10641) opens statement box 229 \"You don't have anything suitable to use with the whetstone.\" live (ae760e45 t5370-5372, rev 241); TSPS handles nothing once the quest is complete (DoricsQuest.Quest.js:154), so the click does nothing.",
+                  "Mismatch (Track B, shared Anvil.Smithing): Smith on Doric's anvil (2031) without a hammer after completion opens statement box 229 \"You need a hammer to work the metal with.\" live (ae760e45 t5360-5366); TSPS checks for bars first (\"You should select an item from your inventory and use it on the anvil.\") and only sends the chat line \"You need a hammer to work metal bars.\" (Anvil.Smithing.js:39, 118-120, 213-224).",
                   "Hand-in amounts (6 clay, 4 copper ore, 2 iron ore) follow code and Wiki; the per-item counts removed in the 379eaee5 t2245 inventory update were not itemised in this audit.",
                   "Mining the ores and anvil access after completion not compared against a capture in this audit"
                 ],
@@ -15983,7 +15997,7 @@
                 "Talk to Sir Amik Varze with fewer than 12 Quest Points and record the refusal; repeat under combat level 15 to record the warning box.",
                 "Try the sturdy door and the guards without a disguise and in black armour.",
                 "Use a Draynor Manor cabbage, and a normal cabbage before listening at the grill, on the hole.",
-                "Talk to Sir Amik after completion, with Recruitment Drive incomplete and complete.",
+                "Talk to Sir Amik after completion with Recruitment Drive complete.",
                 "Lose the dossier and ask Sir Amik for another, also with a full inventory."
               ]
             },
