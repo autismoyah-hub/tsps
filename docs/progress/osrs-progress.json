@@ -56017,15 +56017,15 @@
             "searchHints": [
               "npc:2042"
             ],
-            "verifiedCommit": "3994a896bf35357013b85b170e0f9c650de71ee7",
+            "verifiedCommit": "2d510feb2192af9d3953005c35a09b47fc76c92a",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record long normal-world Zulrah kills reaching late phases (rotation 1 phases 8-10, rotation 2 phases 9-10, rotation 3 past phase 3) and post-first-rotation phase deviations.",
-                "Capture pillar line-of-sight blocking, sound effect ids, boat/priestess dialogue, and Zul-Gwenwynig retrieval UI and daily resurrection."
+                "Capture post-first-rotation random phase deviations on a normal world to establish selection rules and odds.",
+                "Capture pillar line-of-sight attack skipping, dive-pause regen isolation, boat/priestess dialogue, and Zul-Gwenwynig item retrieval UI and daily resurrection."
               ]
             },
             "aspects": [
@@ -56033,20 +56033,20 @@
                 "id": "rotations-hazards-and-regen",
                 "name": "Forms, rotations, venom clouds, snakelings, and 5-tick HP regen",
                 "state": "rsprox-partial",
-                "provenance": "seeded-from-docs",
+                "provenance": "audited",
                 "targetMode": "normal",
                 "rsprox": [
                   {
                     "id": "241/911521",
-                    "visibility": "local",
+                    "visibility": "public",
                     "revision": 241,
-                    "captureDate": null,
+                    "captureDate": "2026-10-23",
                     "worldActivity": "normal world 405",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "South place tiles (docs/zulrah.md) and 5-tick HP regeneration corroborated over 835 ticks (docs/progress/osrs-progress.json 2026-12-19 note)"
+                      "Public normal-world rev 241 capture on rsprox.com (c3e724855b63454b9477ec92b5ecc275, World 405, 2026-10-23, 20 multi-rotation kills): verified and merged in PR #8872 (2d510fe) — positioned sound_area_v2 ids/ranges (213/162/790/788/1930/797/224/2496/2720), Ranged impact synth 214 (delay 90), removal of bogus cloud-expiry 795/796 and snakeling 794, deterministic tail timing (5807 +5t 62/62, 5806 +6t 52/52, +2t inter-swing, +3t post-strike), Rotation 1 P7 and Rotation 3 P3/P7/P9/P11 tiles/WAITs, plus south place tiles and 5-tick HP regeneration."
                     ],
-                    "excerptRef": "docs/progress/osrs-progress.json"
+                    "excerptRef": "https://rsprox.com/recordings/c3e724855b63454b9477ec92b5ecc275/?from=7620&to=7665"
                   },
                   {
                     "id": "3276",
@@ -56062,10 +56062,13 @@
                   }
                 ],
                 "uncovered": [
-                  "Zero normal-world Zulrah captures on public rsprox.net (5/5 public hits are non-normal worlds)",
-                  "Late rotation tiles (rot 1 phases 8-10, rot 2 phases 9-10, rot 3 past phase 3) uncaptured",
-                  "Pillar line-of-sight attack skipping, sound effect ids, dive-pause regen isolation, boat/priestess text, and Zulrah-specific retrieval UI/resurrection remain unverified (docs/zulrah.md)"
-                ]
+                  "Pillar line-of-sight attack skipping, dive-pause regen isolation, boat/priestess dialogue, and Zul-Gwenwynig retrieval UI/daily resurrection remain unverified (docs/zulrah.md)",
+                  "Unchanged rotation phases outside Rotation 1 P7 and Rotation 3 P3/P7/P9/P11 were not re-checked in PR #8872"
+                ],
+                "audit": {
+                  "ref": "https://github.com/RSPSApp/tsps/pull/8872",
+                  "date": "2026-12-21"
+                }
               },
               {
                 "id": "post-first-rotation-deviation",
