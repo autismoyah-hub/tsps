@@ -62,10 +62,13 @@ function player() {
   const inventory = new Map();
   const sounds = [], messages = [], boxes = [], blocks = [];
   const packet = new Proxy({}, { get: (_, name) => (...args) => { if (name === 'sendSoundEffect') sounds.push(args[0]); return packet; } });
+  let area = null, location = new (PluginManager.getCoreApi().Location)(3248, 3193, 0);
   return {
     inventory, sounds, messages, boxes, blocks,
+    isPlayer: () => true, isNpc: () => false, getAsPlayer() { return this; }, getIndex: () => 1, setUntargetable: noop,
+    getArea: () => area, setArea: value => { area = value; }, getLocation: () => location, moveTo: value => { location = value; },
     isRegistered: () => true,
-    getMovementQueue: () => ({ setBlockMovement(on) { blocks.push(on); return this; } }),
+    getMovementQueue: () => ({ reset() { return this; }, setBlockMovement(on) { blocks.push(on); return this; } }),
     performAnimation: noop,
     getAttribute: (key) => attributes.get(key),
     setAttribute: (key, value) => attributes.set(key, value),
@@ -130,7 +133,7 @@ test('the skull explanation advances only after the final ghost response is cont
 });
 
 test('returning the skull removes the ghost and saves the pending river scene', () => {
-  const { quest, objectClicks, itemOnObject, spawned, removed } = registerRestlessGhost();
+  const { quest, objectClicks, itemOnObject, spawned, removed, tick } = registerRestlessGhost();
 
   const p = player();
   quest.setStage(p, 3);
@@ -146,6 +149,10 @@ test('returning the skull removes the ghost and saves the pending river scene', 
     object: coffinObject(COFFIN_OPEN),
     handled: false,
   });
+  // A tick later, with the scene (rsprox b63de824 t2634-2635).
+  assert.equal(p.inventory.get(GHOSTS_SKULL), 1);
+  assert.equal(p.getAttribute('restless-ghost:release-pending'), undefined);
+  tick(1);
 
   assert.equal(quest.getStage(p), 4, 'rewards wait for the river scene');
   assert.equal(p.getAttribute('restless-ghost:release-pending'), 1);
@@ -154,13 +161,16 @@ test('returning the skull removes the ghost and saves the pending river scene', 
 });
 
 test('searching the open coffin with the skull places it (105338 tick 1570, 105419 tick 2632)', () => {
-  const { quest, objectClicks, spawned } = registerRestlessGhost();
+  const { quest, objectClicks, spawned, tick } = registerRestlessGhost();
   const p = player();
   quest.setStage(p, 4);
   p.inventory.set(GHOSTS_SKULL, 1);
   objectClicks.get(COFFIN_OPEN)({ player: p, object: coffinObject(COFFIN_OPEN) });
   assert.deepEqual(p.messages, ['You put the skull in the coffin.']);
   assert.deepEqual(p.sounds, [1744]);
+  objectClicks.get(COFFIN_OPEN)({ player: p, object: coffinObject(COFFIN_OPEN) });
+  assert.equal(p.messages.length, 1, 'a second search in the same tick places it once');
+  tick(1);
   assert.equal(p.inventory.get(GHOSTS_SKULL), 0);
   assert.equal(p.getAttribute('restless-ghost:release-pending'), 1);
   assert.equal(quest.getStage(p), 4, 'rewards wait for the river scene');
@@ -221,6 +231,7 @@ test('coffin clicks do nothing while it is opening (105419 tick 2477)', () => {
   assert.deepEqual(p.blocks, [true, false]);
   assert.equal(spawned.length, 1, 'the ghost rises from the open alone');
   objectClicks.get(COFFIN_OPEN)({ player: p, object: coffinObject(COFFIN_OPEN) });
+  tick(1);
   assert.equal(p.getAttribute('restless-ghost:release-pending'), 1, 'Search works once the coffin is open');
 });
 

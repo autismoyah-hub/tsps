@@ -133,8 +133,10 @@ function coffin(core,id=15061) { return new core.GameObject(id,new core.Location
 test('Restless river scene has three captured projectiles, delayed reward and safe recovery', () => {
   const h=harness('RestlessGhost'),p=player();h.quest.setStage(p,4);p.items.set(I.GHOSTS_SKULL,1);
   h.hooks.onItemOnObject[0]({player:p,itemId:I.GHOSTS_SKULL,objectId:15061,object:coffin(core)});
+  // Recorded (rsprox b63de824 t2634-2635): the skull leaves the inventory and varp 107 turns 5 with the scene, a tick after the message.
+  assert.equal(p.items.get(I.GHOSTS_SKULL),1);assert.equal(p.configs.get(107),4);h.tick(1);
   assert.equal(p.items.get(I.GHOSTS_SKULL),0);assert.equal(p.configs.get(107),5);assert.equal(p.xp.length,0);
-  h.tick(3);assert.ok(p.getArea() instanceof core.TemplatedInstanceArea);assert.equal(p.blocked,true);
+  h.tick(2);assert.ok(p.getArea() instanceof core.TemplatedInstanceArea);assert.equal(p.blocked,true);
   assert.deepEqual(p.log.find(row=>row[0]==='sendHideNpcOps'),['sendHideNpcOps',true]);assert.equal(p.varbits.get(6719),2);
   const release=p.getArea(),first=release.sourceTile(3252,3193);
   assert.deepEqual(p.log.find(row=>row[0]==='sendCameraMoveTo'),['sendCameraMoveTo',first.getX(),first.getY(),350,{rate:100,rate2:100,heightRelative:false}]);

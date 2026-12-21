@@ -8,7 +8,7 @@ const { setCutsceneInterface } = require("../QuestScenes");
 
 module.exports = function registerRestlessGhostQuest(api) {
   const { Skill, Equipment, Location, GameObject, ObjectManager, Animation, TemplatedInstanceArea, TaskManager, CountdownTask, DialogueChainBuilder, ItemStatementDialogue, ActionDialogue, StatementDialogue, ItemIdentifiers, NpcIdentifiers, ObjectIdentifiers } = api.core;
-  const { registerQuest } = require("../QuestRuntime");
+  const { registerQuest, questStartMessage, completionScrollKey } = require("../QuestRuntime");
 
   const VARP_RESTLESS_GHOST = 107;
   const STAGE_STARTED = 1;
@@ -42,7 +42,15 @@ module.exports = function registerRestlessGhostQuest(api) {
   const COFFIN_SKULL_VARBIT = 2129;
   const SKELETON_HIDDEN_VARBIT = 2128;
   const FINISH_ATTRIBUTE = "restless-ghost:release-pending";
+  const QUEST_KEY = "the_restless_ghost";
+  const BUSY_VARBIT = 12393;
+  const FADE_OVERLAY_UID = (161 << 16) | 1;
+  const COMPLETION_SCROLL_GROUP = 153;
   const ghostByPlayer = new Map(), scenes = new Map(), opening = new WeakMap();
+  /** Players between putting the skull in and the release scene, a tick later. */
+  const placing = new WeakSet();
+  /** Players out of the release scene whose busy varbit and fade overlay stay until the completion scroll closes. */
+  const finishing = new WeakSet();
   let skeleton = null;
   let quest;
 
@@ -106,6 +114,8 @@ module.exports = function registerRestlessGhostQuest(api) {
     if (scene) { scenes.delete(player); scene.leave(player, true); }
     const pending = opening.get(player); if (pending) TaskManager.cancelTasks(pending);
     opening.delete(player);
+    placing.delete(player);
+    finishing.delete(player);
   }
 
   /** Swap a coffin object for another id in place (the reference's loc change). */
@@ -273,6 +283,7 @@ module.exports = function registerRestlessGhostQuest(api) {
     if (npcId !== NpcIdentifiers.FATHER_AERECK || hook !== QUEST_START_HOOK) return;
     if (quest.getStage(player) >= STAGE_STARTED) return;
     quest.setStage(player, STAGE_STARTED);
+    player.sendMessage(questStartMessage(player, "The Restless Ghost"));
   }
 
   function handleAction(event) {
@@ -321,7 +332,7 @@ module.exports = function registerRestlessGhostQuest(api) {
     if (!atCoffin(event) || opening.has(event.player)) return;
     const { player } = event;
     if (quest.isComplete(player)) { statement(player, "There's a nice and complete skeleton in here!"); return; }
-    if (placeSkull(player)) return;
+    if (placing.has(player) || placeSkull(player)) return;
     ensureGhost(player);
     if (quest.getStage(player) >= STAGE_SPOKEN_GHOST) statement(player, "There's a skeleton without a skull in here.");
     else player.sendMessage("You search the coffin and find some human remains.");
@@ -367,7 +378,8 @@ module.exports = function registerRestlessGhostQuest(api) {
         scenes.delete(actor); TaskManager.cancelTasks(this);
         actor.getMovementQueue().setBlockMovement(false); actor.setUntargetable(false);
         setCutsceneInterface(actor, false);
-        actor.getPacketSender().sendVarbit(12393, 0).sendCameraUnlock(false).sendCameraReset().closeSubInterface((161 << 16) | 1);
+        actor.getPacketSender().sendCameraUnlock(false).sendCameraReset();
+        if (!finishing.has(actor)) actor.getPacketSender().sendVarbit(BUSY_VARBIT, 0).closeSubInterface(FADE_OVERLAY_UID);
       }
       super.postLeave(actor, logout);
     }
@@ -377,13 +389,13 @@ module.exports = function registerRestlessGhostQuest(api) {
     const options={rate,rate2:rate,heightRelative:false};
     player.getPacketSender().sendCameraMoveTo(c.getX(), c.getY(), camera[2], options).sendCameraLookAt(l.getX(), l.getY(), look[2], options);
   }
-  function fade(player, out) { player.getPacketSender().sendSubInterface((161 << 16) | 1, 174, 1, { postScripts: [{ scriptId: 948, args: out ? [0, 255, 0, 0, 50] : [0, 0, 0, 255, 50] }] }); }
+  function fade(player, out) { player.getPacketSender().sendSubInterface(FADE_OVERLAY_UID, 174, 1, { postScripts: [{ scriptId: 948, args: out ? [0, 255, 0, 0, 50] : [0, 0, 0, 255, 50] }] }); }
   function releaseSpirit(player) {
     const scene = new ReleaseScene(player); scenes.set(player, scene);
     player.getMovementQueue().reset().setBlockMovement(true); player.setUntargetable(true);
     // Menus hidden and side tabs closed for the scene, back as it ends (105419 ticks 2635 and 2654).
     setCutsceneInterface(player, true);
-    player.getPacketSender().sendVarbit(12393, 1);
+    player.getPacketSender().sendVarbit(BUSY_VARBIT, 1);
     for(let axis=0;axis<5;axis++)CameraShake.send(player.getPacketSender(), "atmospheric", axis,0,0,0);
     fade(player, true);
     player.moveTo(scene.sourceTile(3248, 3192)); scene.enter(player);
@@ -406,31 +418,56 @@ module.exports = function registerRestlessGhostQuest(api) {
     });
     later(scene, 19, () => {
       if (scene.ghost) api.removeNpc(scene.ghost);
-      scene.leave(player, false); player.moveTo(new Location(3247,3193,0)); player.getPacketSender().sendInterfaceRemoval();
-      later(player, 3, () => finishRelease(player));
+      // Live fades out and back in on the way out and stays busy, the ghost's line still up, until the scroll
+      // three ticks later (b63de824 t2654-2657); the varbit and the overlay go as the scroll closes (t2661).
+      finishing.add(player);
+      scene.leave(player, false); player.moveTo(new Location(3247,3193,0));
+      player.getMovementQueue().setBlockMovement(true);
+      fade(player, true); fade(player, false);
+      later(player, 3, () => {
+        if (player.isRegistered?.() === false) return;
+        player.getMovementQueue().setBlockMovement(false);
+        finishRelease(player);
+      });
     });
   }
   function finishRelease(player) {
     if (!player.getAttribute(FINISH_ATTRIBUTE)) return;
     player.setAttribute(FINISH_ATTRIBUTE, 0); quest.complete(player);
   }
+  /** The completion scroll closed, by its button or any other way. */
+  function scrollClosed({ player, interfaceId }) {
+    if (interfaceId !== COMPLETION_SCROLL_GROUP || completionScrollKey(player) !== QUEST_KEY || !finishing.delete(player)) return;
+    player.getPacketSender().sendVarbit(BUSY_VARBIT, 0).closeSubInterface(FADE_OVERLAY_UID);
+  }
   function putSkullInCoffin(event) {
     if (event.itemId !== GHOSTS_SKULL_ID || !atCoffin(event)) return;
-    if (opening.has(event.player)) { event.handled = true; return; }
+    if (opening.has(event.player) || placing.has(event.player)) { event.handled = true; return; }
     if (event.objectId === ObjectIdentifiers.COFFIN_4) { statement(event.player, "Maybe I should open it first."); event.handled = true; return; }
     if (![OPEN_COFFIN_ID, ObjectIdentifiers.COFFIN_12, ObjectIdentifiers.COFFIN_13].includes(event.objectId)) return;
     event.handled = true;
     placeSkull(event.player);
   }
-  /** The skull goes into the open coffin and the release begins. False when this player has none to place. */
+  const canPlaceSkull = (player) => quest.getStage(player) === STAGE_OBTAINED_SKULL && !player.getAttribute(FINISH_ATTRIBUTE)
+    && player.getInventory().getAmount(GHOSTS_SKULL_ID) > 0;
+  /**
+   * The skull goes into the open coffin; a tick later it leaves the inventory, varp 107 and the coffin's varbit
+   * change and the release begins (b63de824 t2634-2635). False when this player has none to place.
+   */
   function placeSkull(player) {
-    if (quest.getStage(player) !== STAGE_OBTAINED_SKULL || player.getAttribute(FINISH_ATTRIBUTE) || player.getInventory().getAmount(GHOSTS_SKULL_ID) <= 0) return false;
+    if (!canPlaceSkull(player)) return false;
     player.sendMessage("You put the skull in the coffin."); player.performAnimation(new Animation(832));
     player.getPacketSender().sendSoundEffect(1744, 1, 0);
-    player.getInventory().deleteNumber(GHOSTS_SKULL_ID, 1);
-    player.setAttribute(FINISH_ATTRIBUTE, 1);
-    player.getPacketSender().sendConfig(VARP_RESTLESS_GHOST, STAGE_COMPLETE).sendVarbit(COFFIN_SKULL_VARBIT, 1);
-    removeGhost(player); later(player, 1, () => { if (player.isRegistered()) releaseSpirit(player); });
+    placing.add(player);
+    later(player, 1, () => {
+      placing.delete(player);
+      if (!player.isRegistered() || !canPlaceSkull(player)) return;
+      player.getInventory().deleteNumber(GHOSTS_SKULL_ID, 1);
+      player.setAttribute(FINISH_ATTRIBUTE, 1);
+      player.getPacketSender().sendConfig(VARP_RESTLESS_GHOST, STAGE_COMPLETE).sendVarbit(COFFIN_SKULL_VARBIT, 1);
+      removeGhost(player);
+      releaseSpirit(player);
+    });
     return true;
   }
   function inspectSkull({ player }) { statement(player, "It's the skull of the ghost that is haunting Lumbridge graveyard. Maybe I should return this back to the ghost's coffin.", GHOSTS_SKULL_ID); return true; }
@@ -461,7 +498,7 @@ module.exports = function registerRestlessGhostQuest(api) {
   }
 
   quest = registerQuest(api, {
-    key: "the_restless_ghost",
+    key: QUEST_KEY,
     name: "The Restless Ghost",
     varpId: VARP_RESTLESS_GHOST,
     startedValue: STAGE_STARTED,
@@ -471,6 +508,7 @@ module.exports = function registerRestlessGhostQuest(api) {
     varpValue: (stage, player) => player.getAttribute(FINISH_ATTRIBUTE) ? STAGE_COMPLETE : stage,
     xpRewards: [{ skillId: Skill.PRAYER.getIndex(), amount: 1125, label: "Prayer" }],
     scrollItemId: GHOSTS_SKULL_ID,
+    scrollItemZoom: 400,
     otherRewards: ["A Ghostspeak Amulet"],
     journalAsSent: true,
     buildJournal,
@@ -483,6 +521,7 @@ module.exports = function registerRestlessGhostQuest(api) {
   api.onCustomEvent("npc-dialogue:menu", warnBeforeStart);
   api.onCustomEvent("npc-dialogue:action", handleAction);
   api.onCustomEvent("npc-dialogue:line", handleDialogueLine);
+  api.onCustomEvent("interface:closed", scrollClosed);
   api.persistAttribute(FINISH_ATTRIBUTE, 0);
   api.onPlayerLogin(restoreState);
   api.onPlayerLogout(handleLogout);
