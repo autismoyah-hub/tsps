@@ -9922,7 +9922,7 @@
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "rsprox-partial",
+                "state": "unverified",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
@@ -9938,12 +9938,14 @@
                     "worldActivity": "normal",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Ritual after the bead hand-in matches beginRitual (ImpCatcher.Quest.js:75-110) to the tick: t6542 non-continuable \"You give four coloured beads...\" box and fade-out, t6543 jingle 133 and camera, t6544 fade-in, t6547 anim 4285 + sound 1632, t6549 varp 160 1->2 and the beads removed, t6550 map_anim 714 + sound 1633, t6558 fade-out, t6561 completion"
+                      "Ritual beats that match beginRitual (ImpCatcher.Quest.js:75-110): t6542 non-continuable \"You give four coloured beads...\" box and fade-out, t6543 jingle 133 and camera, t6544 fade-in, t6547 anim 4285 + sound 1632, t6549 varp 160 1->2 and the beads removed, t6550 map_anim 714 + sound 1633, t6558 fade-out, t6561 completion"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/f2d78b6760e1404bb83717557c94b738/?from=6542&to=6561#t6542"
                   }
                 ],
                 "uncovered": [
+                  "Mismatch (Track B): live runs the ritual in the shared overworld room (worldentity root) with the shared Mizgog (5005/7746) and other NPCs visible (lesser demon 2005, Wizard Grayzag 5006; f2d78b67 t6540-6560); TSPS opens a private area with an owner-only transformed Mizgog actor at +1, hiding room NPCs and other players (ImpCatcher.Quest.js:84-86, QuestScenes.js).",
+                  "Mismatch (Track B): live keeps busy (varbit 12393 = 1) and the fade overlay (174) until the scroll is closed (t6588, with 153/983/174 closed), sends cam_reset once at t6559 and no cutscene-teardown varbits; TSPS unlock() at +19 (t6561) clears 12393 and 6719, resets the camera again and closes the overlay on the completion tick (ImpCatcher.Quest.js:66-69, 102-110; QuestScenes.js Scenes.end).",
                   "Bead drops from imps (Wiki 5/128) and imp teleporting not checked in code or capture",
                   "Wiki 16 June 2016: beads appear on Mizgog's table after completion - not verified (no TSPS code found for it; may be cache multiloc on varp 160)"
                 ],
@@ -14854,7 +14856,7 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "Start at tick 3356: start chat line with \"Sounds good, what should I do?\" right after the start menu (3354)",
-                      "t3356: varbit 12152 (cluequest_veos_already_met) 0->1 with the accept, matching acceptQuest/sendAlreadyMet (XMarksTheSpot.Quest.js:357-370)"
+                      "t3356: varbit 12152 (cluequest_veos_already_met) 0->1 with the accept, matching acceptQuest/sendAlreadyMet (XMarksTheSpot.Quest.js:357-374)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/68af9cfd89fc42c7ba5ec91a8eedd215/?from=3350&to=3366#t3350"
                   }
