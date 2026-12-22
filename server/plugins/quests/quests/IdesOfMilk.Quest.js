@@ -6,6 +6,7 @@ module.exports = function registerIdesOfMilkQuest(api) {
   const {
     Animation,
     StatementDialogue,
+    ActionDialogue,
     DialogueChainBuilder,
     Skill,
     HitDamage,
@@ -29,6 +30,7 @@ module.exports = function registerIdesOfMilkQuest(api) {
     World,
   } = api.core;
   const { registerQuest, refreshQuestList, startTranscript, openBook } = require("../QuestRuntime");
+  const Scenes = require("../QuestScenes").createQuestScenes(api);
 
   const PAGE = "The Ides of Milk";
   const BRUTUS_MONSTER = "Brutus";
@@ -78,6 +80,7 @@ module.exports = function registerIdesOfMilkQuest(api) {
   const STAGE_STARTED = 3;
   const STAGE_GROATS = 4;
   const STAGE_BOOK = 4;
+  const STAGE_BOOK_GIVEN = 5;
   const STAGE_SAMPLE = 6;
   const STAGE_SAMPLED = 8;
   const STAGE_PERMIT = 10;
@@ -161,6 +164,17 @@ module.exports = function registerIdesOfMilkQuest(api) {
       this.nextSpecial = "charge";
       this.stompsRemaining = 0;
       this.standingGates = [];
+      /** The screen is faded out, or on its way: a way out other than the scene's own must clear it. */
+      this.dark = false;
+      /** Set while the player reads a box: what follows once it closes, however it closes. */
+      this.afterBox = null;
+    }
+    process(mobile) {
+      super.process(mobile);
+      if (mobile !== this.player || !this.afterBox || Scenes.chatOpen(mobile)) return;
+      const next = this.afterBox;
+      this.afterBox = null;
+      next();
     }
     canAttack(attacker, target) {
       return (attacker === this.player && target === this.bull) || (attacker === this.bull && target === this.player);
@@ -182,13 +196,22 @@ module.exports = function registerIdesOfMilkQuest(api) {
         TaskManager.cancelTasks(this);
         fightsByPlayer.delete(mobile);
         bullsByPlayer.delete(mobile);
-        mobile.getPacketSender().sendVarbit(12393, 0);
-        mobile.getPacketSender().sendVarbit(6719, 0);
-        mobile.getMovementQueue().setBlockMovement(false);
-        mobile.setUntargetable(false);
+        // The walk out of the quest fight stays dark and held until its fade in (leaveAfterTag).
+        if (!this.fadingOut || logout) handBack(mobile, this);
       }
       super.postLeave(mobile, logout);
     }
+  }
+
+  /** The player's controls back, and the screen if the fight was still dark. */
+  function handBack(player, arena) {
+    const sender = player.getPacketSender();
+    if (arena?.dark) Scenes.closeFade(player);
+    if (arena) arena.dark = false;
+    sender.sendVarbit(12393, 0);
+    sender.sendVarbit(6719, 0);
+    player.getMovementQueue().setBlockMovement(false);
+    player.setUntargetable(false);
   }
 
   function stompTiles(at, target) {
@@ -384,6 +407,91 @@ module.exports = function registerIdesOfMilkQuest(api) {
     }
   }
 
+  // The journal pages rsprox.com 1d928f8f opened (ticks 612, 764, 779, 897, 917, 1173, 1249), line for line: each part
+  // done stays struck through on the later pages. The stages it never opened the journal at keep the server's own words.
+  const MET_CASSIUS_DONE = [
+    "<str>I have met an enigmatic man by the name of Cassius lurking",
+    "<str>around Farmer Fred's farm in Lumbridge.",
+    "<str>Cassius has offered me the chance to share the profits of",
+    "<str>his upcoming milk business, in exchange for a bit of help",
+    "<str>setting it up.",
+  ];
+  const BOOK_DONE = [
+    "<str>Having spoken to Seth and Gillie Groats, I found that they",
+    "<str>raise their animals following a set of principles that Seth",
+    "<str>keeps in a book. I took that book to Cassius as it may have",
+    "<str>been useful to his budding milk business.",
+  ];
+  const SAMPLE_DONE = [
+    "<str>Having returned Seth's book to Cassius, he then offered me",
+    "<str>a sample of the milk we will be selling. It wasn't the most",
+    "<str>pleasant thing to drink, but I managed to finish it.",
+  ];
+  const PERMIT_DONE = [
+    "<str>The next step in getting our business set up was to get a",
+    "<str>business permit. To that end, Cassius sent me to the Duke of",
+    "<str>Lumbridge with another milk sample, aiming to convince him to",
+    "<str>let us begin trading.",
+    "<str>I spoke to the Duke of Lumbridge about getting a business",
+    "<str>permit for Cassius' future milk empire, but unfortunately the",
+    "<str>Duke couldn't grant us one without us speaking to the Groats",
+    "<str>family first.",
+    "<str>I spoke to Gillie at the Duke of Lumbridge's request, and she",
+    "<str>asked me to drink the milk sample so that she could get a",
+    "<str>sense of the quality of the milk. It wasn't pleasant, but",
+    "<str>seemed to bring her around to my cause.",
+  ];
+  const BULL_DONE = [
+    "<str>Gillie sent me to deal with the aggressive bull that she had",
+    "<str>fenced in her field. It was a tough fight but I brought the",
+    "<str>beast down. Unfortunately it turned out the the bull was",
+    "<str>Brutus, who I believed to be Cassius business partner.",
+  ];
+
+  function capturedPage(player, stage) {
+    if (stage === STAGE_STARTED && !sethTalked(player) && !gillieTalked(player)) return [
+      ...MET_CASSIUS_DONE,
+      "<col=000080>I need to go and speak to <col=800000>Gillie and Seth Groats<col=000080> to research",
+      "<col=000080>their <col=800000>animal husbandry<col=000080> techniques. Apparently <col=800000>Cassius<col=000080>",
+      "<col=000080>already has an inside man in the Groats operation, <col=800000>Brutus<col=000080>.",
+    ];
+    if (stage === STAGE_GROATS) return held(player, BOOK_ITEM_ID) ? [
+      ...MET_CASSIUS_DONE,
+      "<col=000080>Having spoken to the Groats family, it seems they follow a",
+      "<col=000080>number of principles with their animal care. I should take",
+      "<col=000080><col=800000>Seth's book<col=000080> back to <col=800000>Cassius<col=000080>.",
+    ] : [
+      ...MET_CASSIUS_DONE,
+      "<col=000080>Having spoken to the Groats family, it seems they follow a",
+      "<col=000080>number of principles with their animal care. <col=800000>Seth<col=000080> mentioned he",
+      "<col=000080>had a book on a shelf in his house. <col=800000>Cassius<col=000080> might want to read",
+      "<col=000080>it.",
+    ];
+    if (stage === STAGE_SAMPLED) return [
+      ...MET_CASSIUS_DONE, ...BOOK_DONE,
+      "<col=000080>I've tried <col=800000>Cassius's<col=000080> milk sample. I should let him know my",
+      "<col=000080>thoughts.",
+    ];
+    if (stage === STAGE_PERMIT) return [
+      ...MET_CASSIUS_DONE, ...BOOK_DONE, ...SAMPLE_DONE,
+      "<col=800000>Cassius<col=000080> has asked me to take a second sample of milk to the",
+      "<col=000080><col=800000>Duke of Lumbridge<col=000080>, so that we can convince him to grant us",
+      "<col=000080>our <col=800000>business permit<col=000080>.",
+    ];
+    if (stage === STAGE_BULL_TASK) return [
+      ...MET_CASSIUS_DONE, ...BOOK_DONE, ...SAMPLE_DONE, ...PERMIT_DONE,
+      "<col=800000>Gillie<col=000080> does need another favour. There is a rather <col=800000>aggressive",
+      "<col=800000>bull<col=000080> that she has penned in her field that she has asked me to",
+      "<col=000080><col=800000>deal with<col=000080>.",
+    ];
+    if (stage === STAGE_BRUTUS_DEAD) return [
+      ...MET_CASSIUS_DONE, ...BOOK_DONE, ...SAMPLE_DONE, ...PERMIT_DONE, ...BULL_DONE,
+      "<col=000080>I have killed <col=800000>Brutus<col=000080>, the aggressive bull. I should return to",
+      "<col=000080><col=800000>Gillie<col=000080> and ask her again about the <col=800000>permit<col=000080>.",
+    ];
+    return null;
+  }
+
   function buildJournal(player, questHandle) {
     const stage = questHandle.getStage(player);
     if (stage >= STAGE_COMPLETE) {
@@ -399,59 +507,45 @@ module.exports = function registerIdesOfMilkQuest(api) {
     }
     if (stage <= 0) {
       return [
-        "I can start this quest by speaking to <col=800000>Cassius</col>",
-        "by the <col=800000>Lumbridge pond</col>, south of the windmill.",
+        "<col=000080>I can start this quest by speaking to <col=800000>Cassius<col=000080>",
+        "<col=000080>by the <col=800000>Lumbridge pond<col=000080>, south of the windmill.",
         "",
-        "There are no requirements for this quest.",
+        "<col=000080>There are no requirements for this quest.",
       ];
     }
+    const captured = capturedPage(player, stage);
+    if (captured) return captured;
     const lines = [
-      "Cassius wants me to learn how the <col=800000>Groats</col> family",
-      "make their animals so productive.",
+      "<col=000080>Cassius wants me to learn how the <col=800000>Groats<col=000080> family",
+      "<col=000080>make their animals so productive.",
       "",
     ];
     lines.push(
       sethTalked(player)
         ? "<str>I spoke to Seth Groats about his principles.</str>"
-        : "I should speak to <col=800000>Seth Groats</col> in the farmhouse north of the cow field."
+        : "<col=000080>I should speak to <col=800000>Seth Groats<col=000080> in the farmhouse north of the cow field."
     );
     lines.push(
       gillieTalked(player)
         ? "<str>I spoke to Gillie Groats about keeping her cows happy.</str>"
-        : "I should speak to <col=800000>Gillie Groats</col> in the cow field."
+        : "<col=000080>I should speak to <col=800000>Gillie Groats<col=000080> in the cow field."
     );
-    if (stage >= STAGE_BOOK && stage < STAGE_SAMPLE && held(player, BOOK_ITEM_ID)) {
+    if (stage === STAGE_BOOK_GIVEN && held(player, BOOK_ITEM_ID)) {
       lines.push("<str>I found Seth's book of principles on the shelves.</str>");
-      lines.push("I should take the <col=800000>book</col> to <col=800000>Cassius</col>.");
-    } else if (stage === STAGE_GROATS) {
-      lines.push("I should search the <col=800000>shelves</col> for Seth's book.");
+      lines.push("<col=000080>I should take the <col=800000>book<col=000080> to <col=800000>Cassius<col=000080>.");
     }
-    if (stage >= STAGE_SAMPLE && stage < STAGE_PERMIT) {
-      lines.push("<str>Cassius gave me a sample of his milk to try.</str>");
-      if (stage >= STAGE_SAMPLED) lines.push("<str>The milk was awful and made me cough.</str>");
-    }
-    if (stage >= STAGE_PERMIT && stage < STAGE_DUKE) {
-      lines.push("I should take <col=800000>Cassius' sample</col> to the <col=800000>Duke</col>.");
-    }
+    if (stage === STAGE_SAMPLE) lines.push("<str>Cassius gave me a sample of his milk to try.</str>");
     if (stage >= STAGE_DUKE && stage < STAGE_BULL_TASK) {
       lines.push("<str>The Duke said to speak to Gillie Groats about the permit.</str>");
-      lines.push("I should drink the sample in front of <col=800000>Gillie Groats</col>.");
-    }
-    if (stage === STAGE_BULL_TASK && !fightsByPlayer.has(player)) {
-      lines.push("<str>Gillie asked me to deal with the aggressive bull.</str>");
-      lines.push("I should open the <col=800000>gate</col> north-east of Gillie.");
-    }
-    if (stage >= STAGE_BULL_TASK && stage < STAGE_BRUTUS_DEAD && fightsByPlayer.has(player)) {
-      lines.push("<str>I released the bull into the field.</str>");
-      lines.push("I should defeat the <col=800000>bull</col>.");
+      lines.push("<col=000080>I should drink the sample in front of <col=800000>Gillie Groats<col=000080>.");
     }
     if (stage >= STAGE_BRUTUS_DEAD && stage < STAGE_COMPLETE) {
       lines.push("<str>I defeated the bull, which turned out to be Brutus.</str>");
-      lines.push("I should tell <col=800000>Gillie Groats</col>.");
+      lines.push("<col=000080>I should tell <col=800000>Gillie Groats<col=000080>.");
     }
     if (stage >= STAGE_GILLIE_TOLD) {
       lines.push("<str>Gillie told me to confront Cassius about the bull.</str>");
-      lines.push("I should speak to <col=800000>Cassius</col>.");
+      lines.push("<col=000080>I should speak to <col=800000>Cassius<col=000080>.");
     }
     return lines;
   }
@@ -599,7 +693,7 @@ module.exports = function registerIdesOfMilkQuest(api) {
     if (stepId === "CPf4Gm") {
       if (!held(player, BOOK_ITEM_ID) || quest.getStage(player) !== STAGE_BOOK) { event.end = true; return; }
       player.getInventory().deleteNumber(BOOK_ITEM_ID, 1);
-      quest.setStage(player, 5);
+      quest.setStage(player, STAGE_BOOK_GIVEN);
       event.box = { items: [BOOK_ITEM_ID] };
       return;
     }
@@ -704,8 +798,12 @@ module.exports = function registerIdesOfMilkQuest(api) {
     player.setUntargetable(true);
     // 105374: "The bull enters." during the quest (tick 1163), "Brutus enters." after it (tick 1555).
     const entry = quest.isComplete(player) ? "Brutus enters. The cows scatter." : "The bull enters. The cows scatter.";
-    player.getDialogueManager().startDialogues(new DialogueChainBuilder().add(new StatementDialogue(0, entry)));
-    StatementDialogue.send(player, entry, false);
+    // The box cannot be continued while the screen is dark, and opens again with the fade in (rsprox.com 1d928f8f
+    // ticks 1163-1169 in the quest, 1555-1561 after it).
+    Scenes.fade(player, true);
+    arena.dark = true;
+    player.getDialogueManager().startDialogues(new DialogueChainBuilder().add(
+      new ActionDialogue(0, { execute: () => StatementDialogue.send(player, entry, false) }, true)));
     player.getCombat().reset();
     later(arena, 2, () => {
       if (arena.isDestroyed() || fightsByPlayer.get(player) !== arena) return;
@@ -724,12 +822,13 @@ module.exports = function registerIdesOfMilkQuest(api) {
       if (!arena.bull) { leaveFight(player); return; }
       later(arena, 2, () => {
         if (arena.isDestroyed()) return;
-        sender.sendVarbit(12393, 0);
-        sender.sendVarbit(6719, 0);
-        player.getMovementQueue().setBlockMovement(false);
-        player.setUntargetable(false);
-        player.getDialogueManager().reset();
-        sender.sendInterfaceRemoval();
+        Scenes.fade(player, false);
+        arena.dark = false;
+        handBack(player, arena);
+        player.getDialogueManager().startDialogues(new DialogueChainBuilder().add(new StatementDialogue(0, entry)));
+        // The bull waits for the box: in both entries he first moves two ticks after its continue.
+        player.setUntargetable(true);
+        arena.afterBox = () => player.setUntargetable(false);
       });
     });
   }
@@ -738,10 +837,7 @@ module.exports = function registerIdesOfMilkQuest(api) {
     const arena = fightsByPlayer.get(player);
     if (!arena) return;
     TaskManager.cancelTasks(arena);
-    player.getPacketSender().sendVarbit(12393, 0);
-    player.getPacketSender().sendVarbit(6719, 0);
-    player.getMovementQueue().setBlockMovement(false);
-    player.setUntargetable(false);
+    handBack(player, arena);
     player.getCombat().reset();
     if (arena.bull) api.removeNpc(arena.bull);
     if (player.getArea() === arena) arena.leave(player, false);
@@ -773,12 +869,42 @@ module.exports = function registerIdesOfMilkQuest(api) {
       return;
     }
     countBrutusKill(player, 0, false);
-    leaveFight(player);
-    if (quest.getStage(player) === STAGE_BULL_TASK) {
-      quest.setStage(player, STAGE_BRUTUS_DEAD);
-      player.sendMessage("You notice a strange tag float to the ground as the bull falls. It reads 'Brutus'.");
+    if (quest.getStage(player) !== STAGE_BULL_TASK) { leaveFight(player); return; }
+    arena.bull = null;
+    bullsByPlayer.delete(player);
+    api.removeNpc(npc);
+    player.getCombat().reset();
+    quest.setStage(player, STAGE_BRUTUS_DEAD);
+    player.sendMessage("You notice a strange tag float to the ground as the bull falls. It reads 'Brutus'.");
+    later(arena, 1, () => {
       startTranscript(api, player, BULL_NPC_ID, PAGE, "facing-the-bull-after-killing-brutus");
-    }
+      arena.afterBox = () => leaveAfterTag(player, arena);
+    });
+  }
+
+  /**
+   * Out of the field once the tag's box closes, on the tile the player stands on: fade out a tick later, busy with the
+   * minimap off (+2), the real field (+3), fade in and the controls back (+5) (rsprox.com 1d928f8f ticks 1240-1245).
+   */
+  function leaveAfterTag(player, arena) {
+    const sender = player.getPacketSender();
+    later(arena, 1, () => {
+      player.getMovementQueue().reset().setBlockMovement(true);
+      player.setUntargetable(true);
+      Scenes.fade(player, true);
+      arena.dark = true;
+    });
+    later(arena, 2, () => { sender.sendVarbit(12393, 1); sender.sendVarbit(6719, 2); });
+    later(arena, 3, () => {
+      arena.fadingOut = true;
+      arena.leave(player, false);
+      later(player, 2, () => {
+        if (player.isRegistered?.() === false) return;
+        Scenes.fade(player, false);
+        arena.dark = false;
+        handBack(player, arena);
+      });
+    });
   }
 
   /** A fight's length as the game prints it: m:ss.cc. */
@@ -1110,6 +1236,7 @@ module.exports = function registerIdesOfMilkQuest(api) {
     completionValue: STAGE_COMPLETE,
     completionJingleId: 154,
     scrollItemId: SECOND_SAMPLE_ITEM_ID,
+    scrollItemZoom: 400, // if_setobject (rsprox.com 1d928f8f tick 1392)
     questPoints: 1,
     xpRewards: [],
     otherRewards: [
@@ -1117,6 +1244,7 @@ module.exports = function registerIdesOfMilkQuest(api) {
       "Gillie's Cowbell Supply",
     ],
     buildJournal,
+    journalAsSent: true,
   });
 
   api.registerArea(new BullPen());

@@ -12,8 +12,10 @@ const runtime = require('../plugins/quests/QuestRuntime');
 const core = PluginManager.getCoreApi();
 const I = core.ItemIdentifiers, N = core.NpcIdentifiers, O = core.ObjectIdentifiers;
 const noop = () => {};
+let players = [];
 
 function harness({ npcDrops = false, nativeNpc = false, refuseNpcId = null, pendingHit = null } = {}) {
+  players = [];
   const hooks = {}, events = {}, eventCounts = new Map(), tasks = [], transcripts = [], objects = [], npcs = [], prompts = [];
   const groundDrops = [];
   class PrivateArea {
@@ -23,6 +25,7 @@ function harness({ npcDrops = false, nativeNpc = false, refuseNpcId = null, pend
     enter(actor) { this.add(actor); }
     leave(actor, logout) { this.postLeave(actor, logout); }
     postLeave(actor) { this.entities = this.entities.filter(value => value !== actor); actor.setArea(null); this.destroy(); }
+    process() {}
     destroy() { this.destroyed = true; }
     isDestroyed() { return this.destroyed; }
     countsAsMainWorld() { return false; }
@@ -80,7 +83,8 @@ function harness({ npcDrops = false, nativeNpc = false, refuseNpcId = null, pend
     action(player, npcId, stepId) { const event = { player, npcId, stepId }; this.emit('npc-dialogue:action', event); return event; },
     item(player, itemId, option, item, slot) { const event = { player, itemId, option, item, slot }; hooks.onItemAction[0](event); return event; },
     itemOnNpc(player, target, itemId) { const event = { player, target, itemId }; hooks.onItemOnNpc[0](event); return event; },
-    tick(count) { while (count-- > 0) [...tasks].forEach(task => task.tick()); },
+    // As World.process: the tasks, then each player's area.
+    tick(count) { while (count-- > 0) { [...tasks].forEach(task => task.tick()); for (const p of players) p.getArea()?.process(p); } },
   };
 }
 
@@ -109,6 +113,7 @@ function player() {
       addExperience: (skill, amount) => { p.xp = (p.xp ?? 0) + amount; },
       addExperiences: (skill, amount) => { p.prayerXp = (p.prayerXp ?? 0) + amount; } }),
   };
+  players.push(p);
   return p;
 }
 
@@ -329,6 +334,9 @@ test('killing Brutus during the quest restores the gates before the field tears 
   const h = harness(), p = player(); h.quest.setStage(p, 18); h.action(p, N.BULL, 'mKQNRL'); h.tick(2);
   h.hooks.onNpcDeath[0]({ killer: p, npc: h.npcs[0], npcId: N.BRUTUS });
   assert.equal(h.quest.getStage(p), 20);
+  assert.ok(p.getArea(), 'the field stays until the tag has been read (rsprox.com 1d928f8f ticks 1236-1243)');
+  h.tick(5);
+  assert.equal(p.getArea(), null);
   assert.deepEqual(p.objectsSent.slice(-4).map(object => object.getId()).sort((a, b) => a - b), [O.GATE_18, O.GATE_20, O.GATE_319, O.GATE_322]);
 });
 

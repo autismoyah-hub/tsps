@@ -20,6 +20,17 @@ both are fixed.
 
 ## Findings
 
+- **fixed** (rsprox.com 1d928f8f, the ticks of 105374) The bull's entry fades out under a box that cannot be continued and fades in with
+  the box opened again, continuable; the bull waits for it ([1d928f8f ticks 1163-1171](https://rsprox.com/recordings/1d928f8fcd02478bb3efd7a8b37f3b51/?from=1163&to=1171#1163), the same after the quest:
+  [1d928f8f ticks 1555-1563](https://rsprox.com/recordings/1d928f8fcd02478bb3efd7a8b37f3b51/?from=1555&to=1563#1555)).
+- **fixed** The field ended on the bull's death. Live shows the tag's box in the field a tick after it; continuing it fades out a
+  tick later, returns the player to the same tile outside the copy two ticks after that and fades in after two more
+  ([1d928f8f ticks 1236-1245](https://rsprox.com/recordings/1d928f8fcd02478bb3efd7a8b37f3b51/?from=1236&to=1245#1236)).
+- **fixed** The journal follows live at every stage it was opened ([1d928f8f tick 612](https://rsprox.com/recordings/1d928f8fcd02478bb3efd7a8b37f3b51/?from=612&to=612#612), 764, 779, 897, 917, 1173, 1249). The other
+  stages keep our own words.
+- **fixed** The scroll's sample is at zoom 400 ([1d928f8f tick 1392](https://rsprox.com/recordings/1d928f8fcd02478bb3efd7a8b37f3b51/?from=1392&to=1392#1392)).
+- **open** The exit gate's Leave fades the same way ([1d928f8f ticks 1975-1981](https://rsprox.com/recordings/1d928f8fcd02478bb3efd7a8b37f3b51/?from=1975&to=1981#1975)); ours leaves at once.
+
 - **fixed** (2026-12-05, from captures 105374/105346) After the quest the pen gate asked
   "Release the bull?" and said "The bull enters."; live says "Release Brutus?" and "Brutus
   enters.". Ringing the cowbell while his return is pending now says "...and hear something
