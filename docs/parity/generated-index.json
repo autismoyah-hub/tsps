@@ -3102,7 +3102,7 @@
       }
     },
     "Quests/Land of the Goblins": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-22",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/Land_of_the_Goblins",
         "revid": 15397552,
@@ -3110,11 +3110,11 @@
         "latestChangeDate": "2022-02-16"
       },
       "publicArchive": {
-        "query": "text:Land of the Goblins",
-        "totalHits": 1,
-        "qualifyingHits": 1,
-        "newestQualifyingId": "1694",
-        "newestQualifyingDate": "2024-10-31",
+        "query": "varbit:13599 OR varbit:13608 OR varbit:13612 OR npc:11267 OR npc:11269 OR interface:738 OR interface:739 OR loc:43088",
+        "totalHits": 2,
+        "qualifyingHits": 2,
+        "newestQualifyingId": "1702",
+        "newestQualifyingDate": "2024-11-01",
         "newestQualifyingRevision": 226,
         "newestQualifyingWorldActivity": "-"
       }

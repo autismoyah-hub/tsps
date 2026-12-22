@@ -29649,66 +29649,158 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:Land of the Goblins"
+              "varbit:13599",
+              "varbit:13608",
+              "varbit:13612",
+              "npc:11267",
+              "npc:11269",
+              "interface:738",
+              "interface:739",
+              "loc:43088"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "fb405bc61cb8e64aba39cee6d9b50b6eb1297e18",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Land of the Goblins core flows, refusal/failure states, and logout/recovery edge cases."
+                "As a goblin near the Goblin Cave: walk into sunlight, attack something, teleport and put on ordinary armour, each with a fresh dose.",
+                "With several different goblin names, talk to the temple's guards and use Pass.",
+                "Walk out of the crypt without a teleport, by the south gate too.",
+                "Fail to pickpocket a tribal priest; try again while holding the key, and with a full inventory.",
+                "Say a wrong name at a grave, and leave a high priest's fight half-way.",
+                "Open the quest journal at each stage; log out and in part-way."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "1694",
+                    "visibility": "public",
+                    "revision": 226,
+                    "captureDate": "2024-10-31",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbit 13599 from 0 to 56 over the whole quest (t336-t2678): 2, 4, 6, 8, 10, 12, 14/16, 18, 20, 22, 24/26, 28, 30, 32, 34, 36, 38 and on in twos."
+                    ]
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Refusals for a missing requirement, and logging out part-way: no recording.",
+                  "Varbit 13608 is 1 inside the crypt in live (t1909 to t2246); not sent here."
+                ],
+                "audit": {
+                  "ref": "server/docs/land-of-the-goblins-path-of-glouphrie-parity.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "1694",
+                    "visibility": "public",
+                    "revision": 226,
+                    "captureDate": "2024-10-31",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Oldak's laboratory, the cave guards, Zanik, Bighead, Aggie, the high priests' ghosts and Yu'biusk on the shortest route (t336-t2678)."
+                    ]
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The player's goblin name: live shows it in the guards' lines, their menu and as the speaker's name (\"Wormnose\"); here the lines say \"[goblin name]\".",
+                  "The Makeover Mage's quest talk starts on entering the house here; live starts it from Talk-to.",
+                  "Refusals and repeat talks: no recording."
+                ],
+                "audit": {
+                  "ref": "server/docs/land-of-the-goblins-path-of-glouphrie-parity.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "1694",
+                    "visibility": "public",
+                    "revision": 226,
+                    "captureDate": "2024-10-31",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Berries (t728-t733), three-dose potion (t736-t738), equipment box (t932), first dose (t951).",
+                      "Dyed mail (t1001, t1724-t1822), sphere crate (t1029), six pickpockets (t1257-t1844), enclave throw-out (t1748-t1752), whitefish (t1485-t1489), Aggie's box (t1572).",
+                      "Crypt door unlocked and entered (t1868-t1910); graves and high priests (t1913-t2208)."
+                    ]
+                  },
+                  {
+                    "id": "1702",
+                    "visibility": "public",
+                    "revision": 226,
+                    "captureDate": "2024-11-01",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Equipment box (t4515), last dose with vial smashing (t4529), another type's effects (t4726).",
+                      "The crypt door with no question after the quest (t4753-t4780); step back and names at the graves (t4829-t4846, t4909-t4919)."
+                    ]
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the berries, potion, dyes, crate, pickpockets, enclave throw-out and whitefish differ until branch fix/land-of-the-goblins-rsprox-parity merges.",
+                  "On main the crypt door, graves and high priests' defeat differ until branch fix/land-of-the-goblins-crypt-rsprox-parity merges.",
+                  "The goblin form ending by sunlight, attacks, teleports or other armour, and the temple's throw-out that follows (1694 t1278-t1285), are not simulated.",
+                  "The way out of the crypt, failed pickpockets and wrong names at a grave: no recording."
+                ],
+                "audit": {
+                  "ref": "server/docs/land-of-the-goblins-path-of-glouphrie-parity.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "1694",
+                    "visibility": "public",
+                    "revision": 226,
+                    "captureDate": "2024-10-31",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Completion with 8,000 XP in each of the four skills (t2678)."
+                    ]
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The journal's text at each stage was not compared."
+                ],
+                "audit": {
+                  "ref": "server/docs/land-of-the-goblins-path-of-glouphrie-parity.md",
+                  "date": "2026-12-22"
+                }
               }
             ]
           }
