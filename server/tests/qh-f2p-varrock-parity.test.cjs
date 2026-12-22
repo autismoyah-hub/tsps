@@ -277,6 +277,7 @@ test('KnightsSword stage-3 interrupted pie recovery replays the captured sword r
 
 // Aris's November 2026 reward: real NPC input, canonical transcript, real lamp/UI and save model.
 const ARIS_LAMP = 34749;
+const { MultiChatboxPrompt } = require('../dist/game/model/menu/MultiChatboxPrompt');
 const ARIS_LAMPS_USED = 'demon-slayer:lamps-used';
 let arisNativeReady = false, arisSerial = 0;
 function arisFixture(t, { complete = true, withheld = false } = {}) {
@@ -329,9 +330,14 @@ function arisFixture(t, { complete = true, withheld = false } = {}) {
     p.closeInterruptibleInterfaces();
     const slot=p.getInventory().getSlotForItemId(ARIS_LAMP);
     await send({type:'inventory_action',slot,itemId:ARIS_LAMP,widgetId:149<<16,option:'Rub'});
-    const values=core.CacheDefinitions.getEnumValues(681);
-    const entry=[...values].find(([,stat])=>stat===skill.getClientId()); assert.ok(entry);
-    await send({type:'dialogue_continue',widgetId:240<<16,childIndex:entry[0]-1});
+    // rsprox 6b362d46 tick 622: the chatbox menu; false when the skill is on neither page.
+    for(let page=0;page<2;page++){
+      const menu=MultiChatboxPrompt.getPending(p); if(!menu)return false;
+      const label=menu.options.findIndex(text=>text.replace('.','').toLowerCase()===skill.getName().toLowerCase());
+      if(label>=0){await send({type:'dialogue_continue',widgetId:MultiChatboxPrompt.OPTIONS_WIDGET_ID,childIndex:label+1});return true;}
+      await send({type:'dialogue_continue',widgetId:MultiChatboxPrompt.OPTIONS_WIDGET_ID,childIndex:menu.options.length});
+    }
+    return false;
   }
   t.after(()=>{
     p.closeInterruptibleInterfaces(); core.TaskManager.cancelTasks(p); core.TaskManager.cancelTasks(p.getIndex());
@@ -340,12 +346,14 @@ function arisFixture(t, { complete = true, withheld = false } = {}) {
   return {p,npc,c,quest,packets,send,resume,talk,claim,rub,current,tick};
 }
 
-test('Aris lamps: native completed talk grants two canonical lamps only after the gift line',async t=>{
+test('Aris lamps: native completed talk grants two canonical lamps as the gift line shows',async t=>{
   const f=arisFixture(t); await f.talk();
   assert.match(f.current()?.getText?.()??'',/I have a little something here for you/);
-  assert.equal(f.p.getInventory().getAmount(ARIS_LAMP),0,'opening dialogue is not the grant');
+  // rsprox 6b362d46 tick 608, 885e3d5b tick 428: both lamps with the line, before Continue.
+  assert.equal(f.p.getInventory().getAmount(ARIS_LAMP),2,'the gift line delivers both lamps');
   await f.resume();
-  assert.equal(f.p.getInventory().getAmount(ARIS_LAMP),2,'canonical receive action delivers both lamps');
+  assert.equal(f.p.getInventory().getAmount(ARIS_LAMP),2,'continuing gives no more');
+  assert.match(f.current()?.getText?.()??'',/How do you know I killed it/);
   await f.claim(); assert.equal(f.p.getInventory().getAmount(ARIS_LAMP),2,'repeat talk cannot duplicate');
 });
 
@@ -389,11 +397,12 @@ test('Aris lamps: unfinished and persisted no-XP completions refuse both handout
   }
 });
 
-test('Aris lamps: actual cancelled dialogue and wrong canonical contexts do not deliver',async t=>{
+test('Aris lamps: walking off after the gift line keeps them, and wrong canonical contexts do not deliver',async t=>{
   const f=arisFixture(t); await f.talk();
   await f.send({type:'move',worldX:3203,worldY:3424,modifierFlags:0,run:false});
   await f.send({type:'dialogue_continue',widgetId:(231<<16)|5,childIndex:-1});
-  assert.equal(f.p.getInventory().getAmount(ARIS_LAMP),0,'same-tile walk cancelled the real pending handoff');
+  assert.equal(f.p.getInventory().getAmount(ARIS_LAMP),2,'they came with the line; the cancelled Continue adds none');
+  f.p.getInventory().deleteNumber(ARIS_LAMP,2);
   for(const playing of [undefined,{page:'Demon Slayer',variant:'after-demon-slayer'},{page:'Aris',variant:'after-demon-slayer'}]) {
     PluginManager.emitCustomEvent('npc-dialogue:action',{player:f.p,npc:f.npc,npcId:f.npc.getId(),stepId:'T1i72z',playing});
   }
@@ -417,9 +426,9 @@ test('Aris lamps: used count and inventory survive real PlayerSave application; 
 
 test('Aris lamps: noncombat choice, closed UI and XP lock preserve both lamp and remaining use',async t=>{
   const f=arisFixture(t),inv=f.p.getInventory();await f.claim();
-  await f.rub(core.Skill.COOKING); assert.equal(inv.getAmount(ARIS_LAMP),2);assert.equal(f.p.getAttribute(ARIS_LAMPS_USED)??0,0);
+  assert.equal(await f.rub(core.Skill.COOKING),false,'no Cooking on either page'); assert.equal(inv.getAmount(ARIS_LAMP),2);assert.equal(f.p.getAttribute(ARIS_LAMPS_USED)??0,0);
   f.p.closeInterruptibleInterfaces();
-  await f.send({type:'dialogue_continue',widgetId:240<<16,childIndex:0});
+  await f.send({type:'dialogue_continue',widgetId:MultiChatboxPrompt.OPTIONS_WIDGET_ID,childIndex:1});
   assert.equal(inv.getAmount(ARIS_LAMP),2,'closed confirmation cannot pay');
   f.p.setAttribute('skills:xp-locked',true); await f.rub(core.Skill.ATTACK);
   assert.equal(inv.getAmount(ARIS_LAMP),2); assert.equal(f.p.getAttribute(ARIS_LAMPS_USED)??0,0);
@@ -446,8 +455,9 @@ test('Aris lamps: reward preserves the existing world XP rate and still consumes
   assert.equal(f.p.getAttribute(ARIS_LAMPS_USED),1);
 });
 
-test('Aris lamps: relocation before the receive line cancels the handoff and a fresh talk recovers',async t=>{
-  const f=arisFixture(t); await f.talk(); f.p.moveTo(new core.Location(3210,3424,0));
+test('Aris lamps: with no room at the gift line, relocation before Continue refuses them and a fresh talk recovers',async t=>{
+  const f=arisFixture(t); f.p.getInventory().adds(I.LOGS,28); await f.talk();
+  f.p.getInventory().deleteNumber(I.LOGS,28); f.p.moveTo(new core.Location(3210,3424,0));
   await f.resume(); assert.equal(f.p.getInventory().getAmount(ARIS_LAMP),0);
   f.p.moveTo(new core.Location(3203,3424,0));f.tick();await f.claim();assert.equal(f.p.getInventory().getAmount(ARIS_LAMP),2);
 });

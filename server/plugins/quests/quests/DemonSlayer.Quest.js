@@ -13,6 +13,9 @@ module.exports = function registerDemonSlayerQuest(api) {
   const LAMPS_USED_ATTRIBUTE = "demon-slayer:lamps-used";
   const LAMP_CLAIM_VARIANT = "claiming-the-lamps-after-completion-of-demon-slayer";
   const LAMP_RECEIVE_ACTION = "T1i72z";
+  const LAMP_GIFT_LINE = "I have a little something here for you, young one.";
+  /** demon_slayer_lamps: rubbed lamps, 0 -> 1 -> 2 (rsprox 6b362d46 ticks 626, 645; 885e3d5b ticks 444, 463). */
+  const VARBIT_LAMPS_USED = 16777;
   const LAMP_ENTITLEMENT = 2;
   const TRAIBORN_NPC_ID = NpcIdentifiers.WIZARD_TRAIBORN;
   const PRYSIN_NPC_IDS = new Set([
@@ -63,6 +66,8 @@ module.exports = function registerDemonSlayerQuest(api) {
   /** Fade lead-ins and the banishment's holds, in ticks (capture 1723 10409, 10441; 1843 10179-10225). */
   const VISION_FADE_TICKS = 5;
   const VISION_END_FADE_TICKS = 4;
+  /** From the return to Aris to the start, her line and the fade in (rev 243: rsprox 62814c96 ticks 362 -> 364). */
+  const VISION_START_TICKS = 2;
   const INCANTATION_WORD_TICKS = 3;
   const VORTEX_TICKS = 16;
   /** The quick fade either side of the scurry away (clientscript 948's last argument, capture 105929 23264-23266). */
@@ -81,6 +86,14 @@ module.exports = function registerDemonSlayerQuest(api) {
   const PRYSIN_CASE_APPROACH_TILE = new Location(3204, 3470, 0);
   const PRYSIN_CASE_FACE_TILE = new Location(3204, 3468, 0);
   const PRYSIN_WANDER_RADIUS = 1;
+  /**
+   * The case scene runs from Sir Prysin's arrival, so it starts later the further he walks: he turns to the case two
+   * ticks after reaching it and opens it on the third (rev 243: rsprox 6b362d46 ticks 247-268, six tiles; 62814c96
+   * ticks 1413-1431, three).
+   */
+  const CASE_TURN_TICKS = 2;
+  /** Further than this from the case the player is no longer in the talk. */
+  const CASE_WALK_RANGE = 8;
   const SUMMONER_CHATHEADS = Object.freeze({
     "Dark wizards": { npcId: NpcIdentifiers.DARK_WIZARD_8, expression: 567 }, // chathap1
     "Dark wizard": { npcId: NpcIdentifiers.DARK_WIZARD_7, expression: 571 }, // chatshock1
@@ -276,7 +289,7 @@ module.exports = function registerDemonSlayerQuest(api) {
     });
   }
 
-  /** The vision's closing fade; the map returns under the black and the quest starts a tick later. */
+  /** The vision's closing fade; the map returns under the black and the quest starts two ticks later. */
   function closeVision(player) {
     const scene = visions.get(player);
     blankChatbox(player);
@@ -284,7 +297,7 @@ module.exports = function registerDemonSlayerQuest(api) {
     later(scene, VISION_END_FADE_TICKS, () => {
       scene.keepFade = true;
       endVision(player);
-      later(player, 1, () => {
+      later(player, VISION_START_TICKS, () => {
         if (player.isRegistered?.() === false) return;
         startQuest(player);
         fade(player, false);
@@ -491,32 +504,47 @@ module.exports = function registerDemonSlayerQuest(api) {
     return Math.max(0, LAMP_ENTITLEMENT - lampsUsed(player) - player.getInventory().getAmount(ARIS_LAMP_ID) - banked);
   }
 
-  /** The canonical receive step, after Aris's gift line; refused adds preserve the entitlement. */
+  function arisLampTalk({ npcId, playing }) {
+    return playing?.page === "Aris" && playing.variant === LAMP_CLAIM_VARIANT
+      && (npcId === ARIS_NPC_ID || npcId === ARIS_LEGACY_NPC_ID);
+  }
+
+  function besideAris(player, npc) {
+    return player?.isRegistered() && !player.isDyingReturn() && player.getHitpoints() > 0 && npc?.isRegistered()
+      && npc.getPrivateArea() === player.getPrivateArea() && npc.getLocation().getZ() === player.getLocation().getZ()
+      && npc.getLocation().getDistance(player.getLocation()) <= 2;
+  }
+
+  /** The lamps arrive as Aris's gift line shows, before Continue (rsprox 6b362d46 tick 608, 885e3d5b tick 428). */
+  function giveLampsWithLine(event) {
+    if (!arisLampTalk(event) || !event.text.startsWith(LAMP_GIFT_LINE)) return;
+    event.before = () => { if (besideAris(event.player, event.npc)) giveArisLamps(event.player); };
+  }
+
+  /** The canonical receive step, once her line is continued: nothing is left to give unless the bag had no room. */
   function receiveArisLamps(event) {
-    const { player, npc, npcId, playing } = event;
-    if (event.stepId !== LAMP_RECEIVE_ACTION || playing?.page !== "Aris" || playing.variant !== LAMP_CLAIM_VARIANT
-        || (npcId !== ARIS_NPC_ID && npcId !== ARIS_LEGACY_NPC_ID)) return;
+    const { player, npc } = event;
+    if (event.stepId !== LAMP_RECEIVE_ACTION || !arisLampTalk(event)) return;
     event.handled = true;
-    if (!player?.isRegistered() || player.isDyingReturn() || player.getHitpoints() <= 0 || !npc?.isRegistered()
-        || npc.getPrivateArea() !== player.getPrivateArea() || npc.getLocation().getZ() !== player.getLocation().getZ()
-        || npc.getLocation().getDistance(player.getLocation()) > 2) {
-      event.end = true;
-      return;
-    }
+    if (!besideAris(player, npc)) { event.end = true; return; }
+    if (giveArisLamps(player)) return;
+    player.sendMessage("Make room in your inventory for your lamps, then speak to Aris again.");
+    event.end = true;
+  }
+
+  /** Every missing lamp or none: false when they do not all fit, which preserves the entitlement. */
+  function giveArisLamps(player) {
     const needed = missingLamps(player);
-    if (needed <= 0) { event.end = true; return; }
+    if (needed <= 0) return true;
     const inventory = player.getInventory();
     const planned = new api.core.Inventory(player).setItems(inventory.getCopiedItems());
     const item = new api.core.Item(ARIS_LAMP_ID, needed);
-    if (planned.getAddableAmount(item) !== needed) {
-      player.sendMessage("Make room in your inventory for your lamps, then speak to Aris again.");
-      event.end = true;
-      return;
-    }
+    if (planned.getAddableAmount(item) !== needed) return false;
     planned.add(item, false);
     inventory.setItems(planned.getCopiedItems());
     inventory.refreshItems();
     api.emitCustomEvent("inventory:acquired", { player, itemId: ARIS_LAMP_ID, amount: needed });
+    return true;
   }
 
   function allowArisLamp(event) {
@@ -524,7 +552,13 @@ module.exports = function registerDemonSlayerQuest(api) {
   }
 
   function usedArisLamp({ player, itemId }) {
-    if (itemId === ARIS_LAMP_ID) player.setAttribute(LAMPS_USED_ATTRIBUTE, Math.min(LAMP_ENTITLEMENT, lampsUsed(player) + 1));
+    if (itemId !== ARIS_LAMP_ID) return;
+    player.setAttribute(LAMPS_USED_ATTRIBUTE, Math.min(LAMP_ENTITLEMENT, lampsUsed(player) + 1));
+    sendLampsUsed(player);
+  }
+
+  function sendLampsUsed(player) {
+    player.getPacketSender().sendVarbit(VARBIT_LAMPS_USED, lampsUsed(player));
   }
 
   function refuseArisLampBanking(event) {
@@ -693,6 +727,7 @@ module.exports = function registerDemonSlayerQuest(api) {
   // The dump keeps wiki placeholders in a few spoken lines; render them.
   function renderDialogueLine(event) {
     const text = String(event.text || "");
+    giveLampsWithLine(event);
     if (text === "Okay, here you go." && (event.npcId === ARIS_NPC_ID || event.npcId === ARIS_LEGACY_NPC_ID) &&
         quest.getStage(event.player) === 0) event.after = () => payAris(event.player);
     if (text === "I gave the other to the wizard Traiborn." && PRYSIN_NPC_IDS.has(event.npcId)) {
@@ -987,7 +1022,29 @@ module.exports = function registerDemonSlayerQuest(api) {
     };
   }
 
-  /** Prysin walks to the case, opens it and presents the sword (capture 1843, 10049-10066). */
+  /** The single-tile steps from one tile to another, along x and then along y, as Prysin and the player take them. */
+  function walkSteps(from, to) {
+    const dx = to.getX() - from.getX(), dy = to.getY() - from.getY();
+    return [...Array(Math.abs(dx)).fill([Math.sign(dx), 0]), ...Array(Math.abs(dy)).fill([0, Math.sign(dy)])];
+  }
+
+  /** The held player follows Prysin to the case a tile a tick, then faces it (62814c96 ticks 1417-1420). */
+  function walkToCase(player, scene) {
+    const steps = walkSteps(player.getLocation(), PRYSIN_CASE_APPROACH_TILE);
+    const step = (index) => {
+      if (player.isRegistered?.() === false || !player.getLocation().isWithinDistance(PRYSIN_CASE_APPROACH_TILE, CASE_WALK_RANGE)) return;
+      if (index < steps.length) {
+        player.getMovementQueue().stepWhileHeld(...steps[index]);
+        later(scene, 1, () => step(index + 1));
+        return;
+      }
+      if (!player.getLocation().equals(PRYSIN_CASE_APPROACH_TILE)) player.moveTo(PRYSIN_CASE_APPROACH_TILE);
+      player.setPositionToFace(PRYSIN_CASE_FACE_TILE);
+    };
+    step(0);
+  }
+
+  /** Prysin walks to the case, opens it and presents the sword (capture 1843, 10049-10066; see CASE_TURN_TICKS). */
   function playSilverlightCase(event) {
     const { player, npc, npcId } = event;
     if (!npc || !hasAllKeys(player) || ownsItem(player, SILVERLIGHT_ITEM_ID) || prysinsAtCase.has(npc)) return false;
@@ -999,22 +1056,29 @@ module.exports = function registerDemonSlayerQuest(api) {
     player.getMovementQueue().reset().setBlockMovement(true);
     npc.getMovementCoordinator().setRadius(0);
     npc.setMobileInteraction(null);
-    npc.getMovementQueue().reset().addSteps(PRYSIN_CASE_APPROACH_TILE);
-    later(scene, 2, () => { npc.moveTo(SILVERLIGHT_CASE_TILE); player.moveTo(PRYSIN_CASE_APPROACH_TILE); });
-    later(scene, 3, () => { npc.setPositionToFace(PRYSIN_CASE_FACE_TILE); player.setPositionToFace(PRYSIN_CASE_FACE_TILE); });
-    later(scene, 4, () => { npc.performAnimation(new Animation(ANIMATION.prysinOpens, 19)); sender.sendSound(SOUND.caseKey, 1, 19); });
-    later(scene, 9, () => {
+    const from = npc.getLocation(), queue = npc.getMovementQueue().reset();
+    queue.addSteps(new Location(SILVERLIGHT_CASE_TILE.getX(), from.getY(), from.getZ()));
+    queue.addSteps(SILVERLIGHT_CASE_TILE);
+    // His first step shows on the tick the chat closes, so n steps end n - 1 ticks later.
+    const turns = walkSteps(from, SILVERLIGHT_CASE_TILE).length - 1 + CASE_TURN_TICKS;
+    later(scene, turns, () => {
+      if (!npc.getLocation().equals(SILVERLIGHT_CASE_TILE)) npc.moveTo(SILVERLIGHT_CASE_TILE);
+      npc.setPositionToFace(PRYSIN_CASE_FACE_TILE);
+      walkToCase(player, scene);
+    });
+    later(scene, turns + 1, () => { npc.performAnimation(new Animation(ANIMATION.prysinOpens, 19)); sender.sendSound(SOUND.caseKey, 1, 19); });
+    later(scene, turns + 6, () => {
       new GameObject(SILVERLIGHT_CASE_LOC_ID, SILVERLIGHT_CASE_TILE, 4, 3, null).performAnimation(new Animation(ANIMATION.caseOpens));
       sender.sendSound(SOUND.caseOpens, 1, 0);
     });
-    later(scene, 12, () => {
+    later(scene, turns + 9, () => {
       sender.sendVarbit(VARBIT_SILVERLIGHT_CASE, 1);
       npc.setNpcTransformationId(NpcIdentifiers.SIR_PRYSIN_2);
       npc.performAnimation(new Animation(ANIMATION.prysinTakes));
     });
-    later(scene, 15, () => { npc.setMobileInteraction(player); npc.performAnimation(new Animation(ANIMATION.prysinPresents)); });
-    later(scene, 16, () => npc.performAnimation(new Animation(ANIMATION.prysinHolds)));
-    later(scene, 17, () => {
+    later(scene, turns + 12, () => { npc.setMobileInteraction(player); npc.performAnimation(new Animation(ANIMATION.prysinPresents)); });
+    later(scene, turns + 13, () => npc.performAnimation(new Animation(ANIMATION.prysinHolds)));
+    later(scene, turns + 14, () => {
       prysinsAtCase.delete(npc);
       npc.setNpcTransformationId(-1);
       npc.performAnimation(new Animation(ANIMATION.prysinGives));
@@ -1444,14 +1508,15 @@ module.exports = function registerDemonSlayerQuest(api) {
    * fades out quickly and, on that tick, moves the player out of the circle to (3212,3373) and sets the quest
    * varbit to done. Two ticks later "You scurry away..." and the fade lifts; a tick after that the sword pose,
    * the glint and the completion (points, chat line, jingle and scroll). The stage is committed on Continue,
-   * so a logout in the scurry keeps the quest; live sends the quest points at +3, we send them on Continue.
+   * so a logout in the scurry keeps the quest and its points; their varp shows at +3 with the rest, as live sends it
+   * (rsprox 6b362d46 ticks 570 -> 573, 885e3d5b ticks 389 -> 392).
    */
   function finishBanishment(player) {
     if (!demonEncounters.get(player)?.banished) return;
     clearDemonEncounter(player);
     player.getDialogueManager().reset();
     player.getPacketSender().sendInterfaceRemoval();
-    const completed = quest.getStage(player) === STAGE_SILVERLIGHT && quest.complete(player, { scroll: false, announce: false });
+    const completed = quest.getStage(player) === STAGE_SILVERLIGHT && quest.complete(player, { scroll: false, announce: false, holdPointsVarp: true });
     setSceneControls(player, true);
     player.moveTo(new Location(SCURRY_TILE.x, SCURRY_TILE.y, 0));
     fade(player, true, BANISHMENT_FADE_CYCLES);
@@ -1553,6 +1618,7 @@ module.exports = function registerDemonSlayerQuest(api) {
     if (player.getAttribute(INCANTATION_ATTRIBUTE)) sendIncantation(player);
     player.getPacketSender().sendVarbit(VARBIT_DRAIN_KEY, Math.max(0, Math.min(2, drainState(player) - 1)));
     player.getPacketSender().sendVarbit(VARBIT_SILVERLIGHT_CASE, quest.getStage(player) >= STAGE_SILVERLIGHT ? 1 : 0);
+    sendLampsUsed(player);
   }
 
   quest = registerQuest(api, {
@@ -1566,6 +1632,7 @@ module.exports = function registerDemonSlayerQuest(api) {
     completionValue: STAGE_COMPLETE,
     questPoints: 3,
     scrollItemId: SILVERLIGHT_ITEM_ID,
+    scrollItemZoom: 400,
     rewardItemLabel: "Silverlight",
     completionJingleId: DEMON_SLAYER_JINGLE,
     buildJournal,

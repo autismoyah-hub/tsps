@@ -19,11 +19,18 @@ Remaining gaps are listed under Findings.
 
 ## Findings
 
+- **fixed** The quest started 5 ticks after the vision's last fade; rev 243 starts it at 6, two after the return to Aris ([358-364](https://rsprox.com/recordings/62814c9635394087902d4feae4c1123e/?from=357&to=366#t358)).
+- **fixed** The Silverlight case scene ran on a fixed clock. It runs from Sir Prysin's arrival at the case, so it takes longer the further he walks: he turns to the case two ticks after reaching it and opens it a tick later (six tiles, [247-268](https://rsprox.com/recordings/6b362d4666b3425d8978126d75a5a5d9/?from=246&to=268#t247); three tiles, [1413-1431](https://rsprox.com/recordings/62814c9635394087902d4feae4c1123e/?from=1412&to=1431#t1413)). The player walks after him from the tick he turns, instead of being moved.
+- **fixed** The quest points showed with the stage; live sends them three ticks later with the scroll ([570 -> 573](https://rsprox.com/recordings/6b362d4666b3425d8978126d75a5a5d9/?from=570&to=573#t570), [389 -> 392](https://rsprox.com/recordings/885e3d5b022c47b7b33b0f2f78374532/?from=388&to=392#t389)). They are still saved with the stage, so a logout in between keeps them.
+- **fixed** Aris's two lamps arrive as her gift line shows, before Continue ([608](https://rsprox.com/recordings/6b362d4666b3425d8978126d75a5a5d9/?from=608&to=612#t608), [428](https://rsprox.com/recordings/885e3d5b022c47b7b33b0f2f78374532/?from=427&to=431#t428)).
+- **fixed** The lamp opens the chatbox menu "Choose the skill you wish to gain XP in." instead of the skill interface, and each one used is counted in varbit 16777, 0 -> 1 -> 2 ([622-645](https://rsprox.com/recordings/6b362d4666b3425d8978126d75a5a5d9/?from=621&to=649#t622), [440-463](https://rsprox.com/recordings/885e3d5b022c47b7b33b0f2f78374532/?from=440&to=467#t440)).
+- **fixed** The scroll's Silverlight is drawn at zoom 400 ([573](https://rsprox.com/recordings/6b362d4666b3425d8978126d75a5a5d9/?from=573&to=573#t573)).
+- **open** No recording of this quest's lamp opens "More options...". Its second page (Magic, Hitpoints, Prayer, "Previous options...") is taken from The Ides of Milk's lamp ([docs/ides-of-milk.md](../../ides-of-milk.md)).
 - **fixed** Aris's reading menus showed every option every time and the post-vision one was "Select an option"; live (105929 and six more captures) opens with three, drops only the option just picked, and titles both "What would you like to say?". Her after-quest menus carry that title too (3219).
 - **fixed** Captain Rovin's first menu had five options and his last read "Aris said..."; live: three, "Erm I forgot." and the ale delivery a step later, and "Fortune-teller Aris said...".
 - **fixed** Sir Prysin's key lay as a ground item at (3227,9898); live takes it from the mud, loc 17431 at (3225,9897), with an item box and sound 2582 (six captures).
 - **fixed** Side tabs stayed open during the vision and the summoning; live closes them and reopens them as each ends.
-- **fixed** The ending lacked "You scurry away from the enraged dark wizards having defeated the demon." and its quick fade, and left the player in the circle at (3226,3368); live moves them to (3212,3373) and sets the quest varbit on the Continue tick (105929 23264-23267, and the other rev 240-242 runs). The quest points come with the stage, three ticks before live's.
+- **fixed** The ending lacked "You scurry away from the enraged dark wizards having defeated the demon." and its quick fade, and left the player in the circle at (3226,3368); live moves them to (3212,3373) and sets the quest varbit on the Continue tick (105929 23264-23267, and the other rev 240-242 runs).
 - **fixed** A logout during the vortex or the last box lost the fight, and closing the last box without Continue left the player held at stage 29 until a relog. Both now finish the quest.
 - **fixed** `travel_to` reaches Traiborn in the Wizards' Tower without help now (planner change on main).
 - **open** Boxes don't send the chat mirror the captures show: combat warning, key and sword hand-overs, "The wizards cast...", "Delrith is sucked...", "...back into the dark dimension...". Shared dialogue code.
@@ -32,7 +39,6 @@ Remaining gaps are listed under Findings.
   `rsprox_transcripts/227/01723.txt:224` prints `[varbit] id=chatbox_transparency (4608), old=0, new=1` and the start link
   is `0ab0ff` at `:227782`; `227/01843.txt:954` with the completion link at `:184949`; `226/01694.txt` (4608 never set)
   carries `081190`. `tests/quest-chat-link-colour.test.cjs`.
-- **open** Since the Wiki's 3 November 2026 change Aris gives two antique lamps after the quest; nothing gives them yet (`quest-lamps:give` is never sent for Demon Slayer).
 - **open** The vision and the fight run in private areas on the real map, where live builds an instance.
 - **open** Possibly the Doorways music unlock overrides Delrith's song at the vision's start, from reading the code. Songs and jingles can't be read over MCP, so jingle 152, song return and the scroll's text weren't verified.
 - **open** Unproven: the 100-tick weakened timeout (41 ticks passed in the capture), "There is no reason to pour water there." (no source, kept for an existing test), Silverlight doubling damage on Delrith. Table 17454 at tick 10225 isn't played.
