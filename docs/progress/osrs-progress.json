@@ -13176,7 +13176,7 @@
             "Main 3e9ee2d67 (11 November 2026) changes touching recorded implementation: #3796 Fix quest interactions, passage routing and Fishing Trawler recovery. #3329 Animal Magnetism: restore adjacent undead-tree attacks. #3309 Animal Magnetism: block walking through undead tree trunks. 5 merged PRs changed recorded implementation files for this entry.",
             "2026-11-24, main 74609edfe: Undead-tree Chop progression is restored and no longer swallowed after the quest (https://github.com/RSPSApp/tsps/pull/4315, https://github.com/RSPSApp/tsps/pull/5477), the twig-cut line plays only when a twig is given (https://github.com/RSPSApp/tsps/pull/5835) and undead twigs give 5 Woodcutting XP (https://github.com/RSPSApp/tsps/pull/5566). Verified by server/tests/qh728-q001.test.cjs and server/tests/small-conversions-preset-copies.test.cjs. All tasks were already done; no status change.",
             "2026-12-05, branch feat/quest-animal-magnetism: reworked against the user's whole-quest RSProx capture AnimalMagnetism (rev 243). Player-visible: the quest start prompt; every conversation with live's chatheads, chat animations, menus and stage timing; Malcolm's chicken chase as an instanced cutscene (issue https://github.com/RSPSApp/tsps/issues/3300 item 1); the research notes' switches hide and show their scribbles and translate on the recorded six (item 4); hammer, tree, container and destroy feedback; live journal pages. Units in server/plugins/quests/animalmagnetism/, dialogue corrections in osrsreboxed-db capture-sources.json. Verified by server/tests/animal-magnetism-capture.test.cjs and docs/quests/animal-magnetism/README.md. Limitations: twig chance per chop and journal pages for stages 200-240 are ours; Commune on Ava's devices is not covered. All tasks were already done; no status change.",
-          "2026-12-22, branch fix/animal-magnetism-rsprox-parity: Malcolm's chicken chase checked against six rsprox.com recordings (revision 243, normal worlds). The player comes back to the tile the chase began from instead of one fixed tile, after a logout, a death or a server stop too, and the killed cow plays its death animation (5851). Every other recorded walk, turn, animation, graphic and sound of the chase already matched. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged."
+            "2026-12-22, branch fix/animal-magnetism-rsprox-parity: Malcolm's chicken chase checked against six rsprox.com recordings (revision 243, normal worlds). The player comes back to the tile the chase began from instead of one fixed tile, after a logout, a death or a server stop too, and the killed cow plays its death animation (5851). Every other recorded walk, turn, animation, graphic and sound of the chase already matched. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged."
           ],
           "taskDetails": [
             {
@@ -49541,62 +49541,227 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:Shades of Mort'ton"
+              "npc:1276",
+              "npc:1277",
+              "npc:1278",
+              "loc:4078",
+              "loc:4090",
+              "loc:4093",
+              "loc:4132",
+              "varp:343",
+              "varp:345",
+              "varbit:11",
+              "interface:171"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "81d43d80c7dc88178c45c8fe018655492b9e9b9b",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Shades of Mort'ton core flows, refusal/failure states, and logout/recovery edge cases."
+                "Repair the temple alone from 0%: the repair, resources and sanctity after each build, with a plain hammer, the Flamtaer hammer and a Flamtaer bracelet, then leave it and watch it fall.",
+                "Light the fire altar yourself and let it burn out with nobody building; sanctify olive oil below 10% sanctity.",
+                "Burn Phrin, Riyl, Asyn, Fiyr and Urium remains, each on more than one kind of pyre, with and without the Morytania Hard and Elite diaries.",
+                "Try a pyre in use, remains the logs are too weak for, a Firemaking level that is too low and no tinderbox; leave a pyre unlit.",
+                "Enter the Shade Catacombs with and without a key, use each door both ways, open every colour of chest with the right and a wrong key and with a full inventory, and leave.",
+                "Fight a shade in the open and beside the temple, and be attacked while repairing."
               ]
             },
             "aspects": [
               {
                 "id": "implement-entry-lobby-and-team-rules",
                 "name": "Implement entry, lobby and team rules",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:ea2716803db74e4eaff10031ee015b01",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-30",
+                    "worldActivity": "normal world 377",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The temple's fifteen wall pieces and the altar at 3506,3316, fully repaired (t295); the status interface 171 closes on leaving the temple (t234)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ea2716803db74e4eaff10031ee015b01/?from=226&to=300#t295"
+                  },
+                  {
+                    "id": "rsprox.com:5da7a0577277491b8173df00b3aa4767",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 377",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The catacombs' wooden doors opened by others: both leaves swing for 2 ticks (t75-t77, t96-t98)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/5da7a0577277491b8173df00b3aa4767/?from=75&to=98#t75"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the status interface opens on walking up to the temple from quest stage 50; in both recordings it opens with the first repair (ea271680 t20, 5da7a057 t26).",
+                  "Main swings one leaf of the wooden doors; both swing in 5da7a057 t75.",
+                  "Entering the catacombs, their doors and the way out: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/progress/osrs-progress.json",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-the-match-state-machine",
                 "name": "Implement the match state machine",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:ea2716803db74e4eaff10031ee015b01",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-30",
+                    "worldActivity": "normal world 377",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Repairing at Crafting 72 with a Flamtaer hammer: 26 builds in 33 attempts (t23-t217), one set of materials a build, half the units spent as Crafting experience, 1% sanctity for 28 units; 1% sanctity lost a minute (t125, t230); 2% for a shade's death (t157); sacred oil at 3.6% for 4 doses (t173); serum 208 at 5% a dose (t219)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ea2716803db74e4eaff10031ee015b01/?from=18&to=230#t23"
+                  },
+                  {
+                    "id": "rsprox.com:5da7a0577277491b8173df00b3aa4767",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 377",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same at Crafting 61: 42 builds in 50 attempts (t29-t229); a click lasts 101 ticks (t26-t127, t130-t231); the altar broken, restored, lit and burnt out after 99 ticks (t48-t161); oil and then serum 4 ticks later (t236-t243)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/5da7a0577277491b8173df00b3aa4767/?from=26&to=243#t29"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Main makes the first attempt at the click, takes every set at once and spends 1% of the resources a build for 76 experience and 3% sanctity, with no animation and no end; the recordings show the attempt 3 ticks on, one set a build and 7 to 56 of 15,000 units.",
+                  "Main keeps the altar lit until the repair falls below 90%; it burns out after 99 ticks in both recordings.",
+                  "Main wants 20% sanctity before the altar may be lit in the quest; both recordings allow it on the first build of the repaired temple at 0% (ea271680 t23, 5da7a057 t29).",
+                  "Main sanctifies every 3 ticks with no animation or sound, stops after the oil and shows no box for the serum.",
+                  "Repair below 100%, a plain hammer, the Flamtaer bracelet on the recorded player, the pool's top and sanctity at 100%: no public recording found.",
+                  "Shades hitting the walls (animation 1284, sound 2097) and the temple falling: seen in both recordings at 100% repair only; main has neither."
+                ],
+                "audit": {
+                  "ref": "docs/progress/osrs-progress.json",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-objectives-scoring-and-rewards",
                 "name": "Implement objectives, scoring and rewards",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:ea2716803db74e4eaff10031ee015b01",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-30",
+                    "worldActivity": "normal world 377",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Loar remains on plain pyre logs: lines, sounds, 25 Prayer and 50 Firemaking experience 3 ticks after lighting, the spirit at 5, a bronze key at 7, private for 500 ticks (t263-t284); 21 more burns by others with the same timing."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ea2716803db74e4eaff10031ee015b01/?from=263&to=284#t270"
+                  },
+                  {
+                    "id": "rsprox.com:9e40ac5d69c94d94b0438fc9987bea4f",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 473",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same burn (t38-t62), its key left on the stand while the burner walks off."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/9e40ac5d69c94d94b0438fc9987bea4f/?from=38&to=62#t48"
+                  },
+                  {
+                    "id": "rsprox.com:5da7a0577277491b8173df00b3aa4767",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 377",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Another player's burn with the same timing (t4-t8)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/5da7a0577277491b8173df00b3aa4767/?from=4&to=8#t4"
+                  },
+                  {
+                    "id": "rsprox.com:728aadba6aac4523a418204b50b283c2",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-08",
+                    "worldActivity": "normal world 406",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Two burns by others on magic pyre logs with the same timing (t9, t23)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/728aadba6aac4523a418204b50b283c2/?from=0&to=27#t9"
+                  },
+                  {
+                    "id": "rsprox.com:ed8f50f43012463eaa6831e80b7f2fee",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-08",
+                    "worldActivity": "normal world 336",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "A burn by another player with the same timing (t6469)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ed8f50f43012463eaa6831e80b7f2fee/?from=6465&to=6475#t6469"
+                  }
+                ],
                 "uncovered": [
-                  "Task is marked in-progress in osrs-progress.json; remaining behaviour requires implementation and Wiki/RSProx verification."
-                ]
+                  "Main gives the reward 6 ticks after the fire instead of 4, puts the fire and the spirit on the pyre's corner tile, and has none of the sounds.",
+                  "Every other remains, their experience, coins and keys, the odds of a key, and the Morytania diaries: no public recording found; they rest on the Wiki.",
+                  "Chests and their loot: no public recording found; the silver rates are provisional and the other metals keep older tables."
+                ],
+                "audit": {
+                  "ref": "docs/progress/osrs-progress.json",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-arena-mechanics-and-cleanup",
                 "name": "Implement arena mechanics and cleanup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:5da7a0577277491b8173df00b3aa4767",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 377",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Shades beside the temple rise (animation 1288), hit the walls (1284) and sink (1287) (t26-t61)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/5da7a0577277491b8173df00b3aa4767/?from=26&to=61#t26"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "A pyre in use, an unlit pyre left behind, logging out while one burns, and sanctity after a relog: no public recording found.",
+                  "The Undead Zealot and the Altar of the Damned: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/progress/osrs-progress.json",
+                  "date": "2026-12-22"
+                }
               }
             ]
           }

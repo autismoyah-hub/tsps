@@ -4740,7 +4740,7 @@
       }
     },
     "Minigames/Shades of Mort'ton": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-22",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/Shades_of_Mort%27ton_(minigame)",
         "revid": 15413761,
@@ -4748,13 +4748,13 @@
         "latestChangeDate": "2025-03-26"
       },
       "publicArchive": {
-        "query": "text:Shades of Mort'ton",
-        "totalHits": 1,
-        "qualifyingHits": 0,
-        "newestQualifyingId": null,
-        "newestQualifyingDate": null,
-        "newestQualifyingRevision": null,
-        "newestQualifyingWorldActivity": null
+        "query": "npc:1276 OR npc:1277 OR npc:1278 OR loc:4078 OR loc:4090 OR loc:4093 OR loc:4132 OR varp:343 OR varp:345 OR varbit:11 OR interface:171",
+        "totalHits": 47,
+        "qualifyingHits": 29,
+        "newestQualifyingId": "4288",
+        "newestQualifyingDate": "2026-06-30",
+        "newestQualifyingRevision": 239,
+        "newestQualifyingWorldActivity": "-"
       }
     },
     "Minigames/Tai Bwo Wannai Cleanup": {
