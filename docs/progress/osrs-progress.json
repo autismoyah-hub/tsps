@@ -54644,7 +54644,7 @@
                 "targetMode": "normal",
                 "audit": {
                   "ref": "docs/tempoross.md",
-                  "date": "2026-12-21"
+                  "date": "2026-12-22"
                 },
                 "rsprox": [
                   {
@@ -54670,11 +54670,36 @@
                       "Douse refusal without bucket of water (\"You need a bucket of water to put out the fire.\", 6/6 across 5 normal rev 241-243 captures; PR #8852 / 5efe1d0)"
                     ],
                     "excerptRef": "https://rsprox.com/recordings/0e9d7f0cbea341f4b39a64ff2903516f/?from=1018&to=1025#t1021"
+                  },
+                  {
+                    "id": "rsprox.com:6667abd0d5054cbab79cf729616d2525",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-24",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Routine lines are spam: boat out (t69), tether (t199), untether (t204), cannon loading (t251), bucket fill (t24), dousing (t1779) (PR #9105 / c77cde46)"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6667abd0d5054cbab79cf729616d2525/?from=68&to=70#t69"
+                  },
+                  {
+                    "id": "rsprox.com:66aab5f08d794d8da3f4b57b4e02ca7e",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-23",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Ferry south to the Ruins of Unkah is a spam line (PR #9105 / c77cde46)"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/66aab5f08d794d8da3f4b57b4e02ca7e/?from=15975&to=15977#t15976"
                   }
                 ],
                 "uncovered": [
                   "Spirit Angler stats board, Retired sailor exchange, and cove host Talk-to variants remain follow-ups.",
-                  "Mast wording of no-rope tether refusal is inferred from the captured totem-pole template."
+                  "Mast wording of no-rope tether refusal is inferred from the captured totem-pole template.",
+                  "The ferry north (rsprox.net 3169, rev 232), shrine cooking (552 and 1858, rev 227 Leagues V) and forfeit (552) lines are spam only in older captures; no rev 241-243 normal-world hit."
                 ]
               },
               {
@@ -54727,22 +54752,48 @@
                 ],
                 "uncovered": [
                   "Untethered wave and fire harpoonfish loss counts (1-3) are estimates; harpoon special attacks remain a follow-up.",
-                  "Exact south-east approach warning rule (4 unwarned casts at 3052,2840 / 3054,2842) and cannoneer knockdown loop (7211) remain follow-ups."
+                  "Exact south-east approach warning rule (4 unwarned casts at 3052,2840 / 3054,2842) remains a follow-up; the cannoneer knockdown (7211) and get-up (534) merged in PR #9098, not audited here."
                 ]
               },
               {
                 "id": "implement-drops-and-kill-credit",
                 "name": "Implement drops and kill credit",
-                "state": "wiki-verified",
+                "state": "rsprox-partial",
                 "provenance": "audited",
                 "targetMode": "normal",
                 "audit": {
                   "ref": "docs/tempoross.md",
-                  "date": "2026-12-20"
+                  "date": "2026-12-22"
                 },
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:0e9d7f0cbea341f4b39a64ff2903516f",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-24",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "A win at 1,935 points: uncoloured no-permit game message, personal bests and jingle 288, no kill-count line and no varp 2934 change (PR #9105 / c77cde46)"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/0e9d7f0cbea341f4b39a64ff2903516f/?from=718&to=720#t719"
+                  },
+                  {
+                    "id": "rsprox.com:f3b3009c4cee42759b7ed514844d7f58",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-05",
+                    "worldActivity": "normal",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Three no-permit wins add no kill (varp 2934 stays 2); Tempoross Novice completes at kill 5 (t4742) and Champion at kill 10 (t8624) (PR #9105 / c77cde46)"
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f3b3009c4cee42759b7ed514844d7f58/?from=4741&to=4743#t4742"
+                  }
+                ],
                 "uncovered": [
-                  "Reward pool item perks (tome of water charging, fish barrel, tackle box, spirit flakes) noted as follow-ups."
+                  "Reward pool item perks (tome of water charging, fish barrel, tackle box, spirit flakes) noted as follow-ups.",
+                  "No recording shows whether a win without a permit can complete Dress Like You Mean It, Why Cook?, The Lone Angler or a league task; ours withholds them."
                 ]
               },
               {
@@ -58544,24 +58595,6 @@
             "server/plugins/minigames/tfa/Xarth.FracturedArchive.js",
             "server/plugins/minigames/tfa/Rewards.FracturedArchive.js"
           ],
-          "devNotes": [
-            "Main fdf193b28: #1259 the rewards: Zorya's tome, elemental fragments, Ascension crossbows, Obligator, Horn of Bran/Zeal, the folio and the Rondache. Unique/pet rates and the other listed loot gaps remain.",
-            "Phase 1 (#727) supplies the lobby, parties, instances and Guardian. Phase 2 (#805) adds the Nexus, Bork, Ezekiel, Dreadnoth, the Quartermaster, Xarth, all three Ocellus phases, the vault, reward chests, completion records and external spectating. Loot/completion now earns partial credit.",
-            "Rooms and bosses remain partial: Moia and the Dagon'hai Elder are missing; fighter damage, prayer interactions and several Ocellus mechanics remain estimates from spectator captures. Loot also remains partial: unique/pet rates, the Loot Wheelbarrow, cape claims, cabbage, death discounts and some item effects need completion/verification. See docs/fractured-archive.md.",
-            "Main 8403b60db (4 November 2026): #2176 — Horn of Bran Inspect now describes the Camelot clue without consuming the horn or unlocking Zeal. Missing rooms, encounter estimates and loot gaps remain partial.",
-            "Main 3b61a15a8 (6 November 2026): #2538 Stop reward chests losing what a stack can't hold. Existing completion credit and documented limitations are retained unless explicitly updated below.",
-            "Main 3e9ee2d67 (11 November 2026) changes touching recorded implementation: #4344 Poison sources: pass severity (hit x 5) to poisonEntity. #4234 Settings: camera shake effects follow the combat and atmospheric camera shake settings. #2979 Fractured Archive vault: unclaimed loot is no longer deleted when the bank is full. 4 merged PRs changed recorded implementation files for this entry.",
-            "2026-11-24, main 74609edfe: Bork and the Smorks can no longer become unkillable at low HP, the party board shows completions, Dreadnoth, Ezekiel, the Guardian, Ocellus and Xarth use Wiki HP, max hits and attack speeds, and Dreadnoth's slam and missiles are separate prayer checks (https://github.com/RSPSApp/tsps/pull/6125). Parties use activity group sizes and channels (https://github.com/RSPSApp/tsps/pull/4817), the raid keeps a wider NPC view distance (https://github.com/RSPSApp/tsps/pull/5368), and the Obligator holds 30 charges per shard with 60 nature and death runes and its thrust no longer pierces Protect from Melee (https://github.com/RSPSApp/tsps/pull/4450, https://github.com/RSPSApp/tsps/pull/4451). Verified by server/tests/fractured-archive-records.test.cjs, server/tests/fractured-archive-weapons.test.cjs and docs/fractured-archive.md. Rooms, bosses and loot remain in-progress: Moia and the Dagon'hai Elder are still missing and the listed loot gaps remain. Existing task statuses are otherwise unchanged.",
-            "2026-12-16 (server/plugins/minigames/tfa/RaidState.FracturedArchive.js, Hub.FracturedArchive.js, Ocellus.FracturedArchive.js): every member gets out of a finished room. Only the first to click the Alliance Navigator or the Blade did before, and a member who died against Ocellus got up where the floor had gone. One who follows later no longer takes the raid back from a fight, and one who stayed behind can catch up. Rooms no longer disappear under members who travel at different times, nothing of a raid stays after its end, and giving up behind the vault banks the loot that is already rolled (ours). Logging in during a wipe, changing rooms during one and logging out during the fade into the Archive no longer leave a player or the raid stuck, and a member who returns during a fight takes part in it, except from Ocellus' third phase on, when they could not reach him (ours). Verified with two players and native packets in server/tests/tfa-finished-rooms.test.cjs.",
-            "2026-12-16 (server/plugins/minigames/tfa/, server/plugins/minigames/data/fractured-archive.json): the bosses' hitpoints for two to eight players and the party's chance of a unique (one roll a party, 1 in 17 for one or two players to 1 in 7.5 for eight) follow the Wiki after the updates of 11 and 18 November 2026. The monster data of the raid's NPCs is refreshed from osrsreboxed-db (Xarth's and the Guardian's defences, poison and venom immunities, Ezekiel's attack bonus), and only the Guardian's mushrooms poison. Who in the party gets the unique is an even draw (estimate), as the raid counts no contribution. Verified by server/tests/tfa-november-updates.test.cjs. Not done: the updates' other changes, such as binding Xarth's corpses. Rooms, bosses and loot remain in-progress.",
-            "2026-12-16 (server/plugins/minigames/tfa/Vault.FracturedArchive.js, server/plugins/minigames/data/fractured-archive.json): the chest has the rates that Jagex published on 3 November 2026 and changed on 11 November (Wiki: Chest (The Fractured Archive), revid 15430150): unique weights 5/4/3/2/1 of 15, an elite clue 1/10, the folio 1/15 unless one is owned, one fragment roll of 1/14 for an element the player does not have, and the Wiki's standard table out of 330, which Jagex did not publish, with its 91-95 ascension shards. Verified by server/tests/tfa-november-updates.test.cjs. Loot remains in-progress: contribution, cabbage and the Loot Wheelbarrow are missing.",
-            "2026-12-20 (https://github.com/RSPSApp/tsps/issues/8585): Xarth's fire shield makes melee hits on him land for 0 until his second phase, and dodging Ezekiel's swords or a finale strike restores 5% special attack energy, once a tick (Wiki: The Fractured Archive/Strategies, revid 15437710; Ezekiel, revid 15421824). Verified by server/tests/tfa-xarth-fire-shield.test.cjs and server/tests/tfa-ezekiel-dodge-energy.test.cjs. Xarth's bind and burn stacks, the Guardian's shared beam, prayer piercing, Dreadnoth's jellies and Ocellus' orb heal remain unsourced or need shared-system work.",
-            "2026-12-19 (https://github.com/RSPSApp/tsps/issues/8060): Ezekiel's flying swords start a bleed of 2 a hit on every player they go through (Wiki: The Fractured Archive/Strategies, revid 15437710). Verified by server/tests/tfa-ezekiel-sword-bleed.test.cjs. The Smorks' ranged volley and Xarth's melee still start none: no source gives their chance.",
-            "2026-12-16, main 6cebc4bb8f: correction to the loot gaps the earlier notes list and the 2026-11-24 note says remain. Two had shipped on 2026-11-04 (https://github.com/RSPSApp/tsps/pull/2466): the cape claims (Records.FracturedArchive.js; fractured-archive-records.test.cjs checks that a claim gives one item, is logged once and is reclaimable only when missing) and the Wiki's 1/750 pet rate. Since the 2026-11-24 note, the Zarosian censer answers to its revision 243 name, Ancient Censer (https://github.com/RSPSApp/tsps/pull/7890); the November updates and the finished-room fixes have their own notes. Verified by fractured-archive-records.test.cjs (7/7) and fractured-archive-vault-rewards.test.cjs (8/8). Task statuses are unchanged.",
-            "2026-12-17 (https://github.com/RSPSApp/tsps/issues/8084): the first Search that reveals a personal or unique chest's rewards adds one The Fractured Archive Loot Tracker entry using cache loc 63298. The native chest clicks and tracker scripts are covered in server/tests/tfa-finished-rooms.test.cjs. See docs/fractured-archive.md for the cache evidence and the choices for category, timing, Orion and unopened rewards in the absence of a live packet capture. Loot remains in-progress while contributions, the poor-run cabbage and the Loot Wheelbarrow are missing.",
-            "2026-12-20 (https://github.com/RSPSApp/tsps/issues/8061): a full run leaves the miniquest at tfa_miniquest 4, as rsprox 241/900111 shows, although the Wiki says a full run is needed to complete it. Guarded by server/tests/fractured-archive-miniquest.test.cjs. The closing conversation, the journal and what sets the cache endstate 8 are missing: docs/fractured-archive.md.",
-            "2026-12-20 (https://github.com/RSPSApp/tsps/issues/8585): in Ocellus' final stand, any unretrieved Soul Fragment orb despawns at expiry (loop ticks 21/50) without healing then and heals his pool for the health siphoned into it with hitsplat 6 when he switches to Soul Split in hybrid() at(1) (loop ticks 25/53, +22/+50 from the first soul_fragment_start), following the Wiki's order in The Fractured Archive/Strategies (oldid=15437710). Normal-world rev-241 spectator captures (rsprox_transcripts/241/900111, 900112, 900114, 900115, 900116) rule out an expiry-tick heal (+18/+47), while later heals land at +26..+28, +51 and +56 (vs our +22/+50 orb heal and +24/+52 blast heal) and cannot be attributed between uncollected orbs and unprayed hybrid blasts because spectator views hide owner-only orbs (server/plugins/minigames/tfa/Ocellus.FracturedArchive.js). Verified by server/tests/tfa-ocellus-soul-fragment-heal.test.cjs (no rendered-client check). Remaining #8585 items (Xarth's bind and burn stacks, the Guardian's shared beam, prayer piercing, Dreadnoth's jellies) remain open. Task statuses unchanged."
-          ],
           "parity": {
             "schemaVersion": 2,
             "targetMode": "normal",
@@ -58645,7 +58678,25 @@
                 ]
               }
             ]
-          }
+          },
+          "devNotes": [
+            "Main fdf193b28: #1259 the rewards: Zorya's tome, elemental fragments, Ascension crossbows, Obligator, Horn of Bran/Zeal, the folio and the Rondache. Unique/pet rates and the other listed loot gaps remain.",
+            "Phase 1 (#727) supplies the lobby, parties, instances and Guardian. Phase 2 (#805) adds the Nexus, Bork, Ezekiel, Dreadnoth, the Quartermaster, Xarth, all three Ocellus phases, the vault, reward chests, completion records and external spectating. Loot/completion now earns partial credit.",
+            "Rooms and bosses remain partial: Moia and the Dagon'hai Elder are missing; fighter damage, prayer interactions and several Ocellus mechanics remain estimates from spectator captures. Loot also remains partial: unique/pet rates, the Loot Wheelbarrow, cape claims, cabbage, death discounts and some item effects need completion/verification. See docs/fractured-archive.md.",
+            "Main 8403b60db (4 November 2026): #2176 — Horn of Bran Inspect now describes the Camelot clue without consuming the horn or unlocking Zeal. Missing rooms, encounter estimates and loot gaps remain partial.",
+            "Main 3b61a15a8 (6 November 2026): #2538 Stop reward chests losing what a stack can't hold. Existing completion credit and documented limitations are retained unless explicitly updated below.",
+            "Main 3e9ee2d67 (11 November 2026) changes touching recorded implementation: #4344 Poison sources: pass severity (hit x 5) to poisonEntity. #4234 Settings: camera shake effects follow the combat and atmospheric camera shake settings. #2979 Fractured Archive vault: unclaimed loot is no longer deleted when the bank is full. 4 merged PRs changed recorded implementation files for this entry.",
+            "2026-11-24, main 74609edfe: Bork and the Smorks can no longer become unkillable at low HP, the party board shows completions, Dreadnoth, Ezekiel, the Guardian, Ocellus and Xarth use Wiki HP, max hits and attack speeds, and Dreadnoth's slam and missiles are separate prayer checks (https://github.com/RSPSApp/tsps/pull/6125). Parties use activity group sizes and channels (https://github.com/RSPSApp/tsps/pull/4817), the raid keeps a wider NPC view distance (https://github.com/RSPSApp/tsps/pull/5368), and the Obligator holds 30 charges per shard with 60 nature and death runes and its thrust no longer pierces Protect from Melee (https://github.com/RSPSApp/tsps/pull/4450, https://github.com/RSPSApp/tsps/pull/4451). Verified by server/tests/fractured-archive-records.test.cjs, server/tests/fractured-archive-weapons.test.cjs and docs/fractured-archive.md. Rooms, bosses and loot remain in-progress: Moia and the Dagon'hai Elder are still missing and the listed loot gaps remain. Existing task statuses are otherwise unchanged.",
+            "2026-12-16 (server/plugins/minigames/tfa/RaidState.FracturedArchive.js, Hub.FracturedArchive.js, Ocellus.FracturedArchive.js): every member gets out of a finished room. Only the first to click the Alliance Navigator or the Blade did before, and a member who died against Ocellus got up where the floor had gone. One who follows later no longer takes the raid back from a fight, and one who stayed behind can catch up. Rooms no longer disappear under members who travel at different times, nothing of a raid stays after its end, and giving up behind the vault banks the loot that is already rolled (ours). Logging in during a wipe, changing rooms during one and logging out during the fade into the Archive no longer leave a player or the raid stuck, and a member who returns during a fight takes part in it, except from Ocellus' third phase on, when they could not reach him (ours). Verified with two players and native packets in server/tests/tfa-finished-rooms.test.cjs.",
+            "2026-12-16 (server/plugins/minigames/tfa/, server/plugins/minigames/data/fractured-archive.json): the bosses' hitpoints for two to eight players and the party's chance of a unique (one roll a party, 1 in 17 for one or two players to 1 in 7.5 for eight) follow the Wiki after the updates of 11 and 18 November 2026. The monster data of the raid's NPCs is refreshed from osrsreboxed-db (Xarth's and the Guardian's defences, poison and venom immunities, Ezekiel's attack bonus), and only the Guardian's mushrooms poison. Who in the party gets the unique is an even draw (estimate), as the raid counts no contribution. Verified by server/tests/tfa-november-updates.test.cjs. Not done: the updates' other changes, such as binding Xarth's corpses. Rooms, bosses and loot remain in-progress.",
+            "2026-12-16 (server/plugins/minigames/tfa/Vault.FracturedArchive.js, server/plugins/minigames/data/fractured-archive.json): the chest has the rates that Jagex published on 3 November 2026 and changed on 11 November (Wiki: Chest (The Fractured Archive), revid 15430150): unique weights 5/4/3/2/1 of 15, an elite clue 1/10, the folio 1/15 unless one is owned, one fragment roll of 1/14 for an element the player does not have, and the Wiki's standard table out of 330, which Jagex did not publish, with its 91-95 ascension shards. Verified by server/tests/tfa-november-updates.test.cjs. Loot remains in-progress: contribution, cabbage and the Loot Wheelbarrow are missing.",
+            "2026-12-20 (https://github.com/RSPSApp/tsps/issues/8585): Xarth's fire shield makes melee hits on him land for 0 until his second phase, and dodging Ezekiel's swords or a finale strike restores 5% special attack energy, once a tick (Wiki: The Fractured Archive/Strategies, revid 15437710; Ezekiel, revid 15421824). Verified by server/tests/tfa-xarth-fire-shield.test.cjs and server/tests/tfa-ezekiel-dodge-energy.test.cjs. Xarth's bind and burn stacks, the Guardian's shared beam, prayer piercing, Dreadnoth's jellies and Ocellus' orb heal remain unsourced or need shared-system work.",
+            "2026-12-19 (https://github.com/RSPSApp/tsps/issues/8060): Ezekiel's flying swords start a bleed of 2 a hit on every player they go through (Wiki: The Fractured Archive/Strategies, revid 15437710). Verified by server/tests/tfa-ezekiel-sword-bleed.test.cjs. The Smorks' ranged volley and Xarth's melee still start none: no source gives their chance.",
+            "2026-12-16, main 6cebc4bb8f: correction to the loot gaps the earlier notes list and the 2026-11-24 note says remain. Two had shipped on 2026-11-04 (https://github.com/RSPSApp/tsps/pull/2466): the cape claims (Records.FracturedArchive.js; fractured-archive-records.test.cjs checks that a claim gives one item, is logged once and is reclaimable only when missing) and the Wiki's 1/750 pet rate. Since the 2026-11-24 note, the Zarosian censer answers to its revision 243 name, Ancient Censer (https://github.com/RSPSApp/tsps/pull/7890); the November updates and the finished-room fixes have their own notes. Verified by fractured-archive-records.test.cjs (7/7) and fractured-archive-vault-rewards.test.cjs (8/8). Task statuses are unchanged.",
+            "2026-12-17 (https://github.com/RSPSApp/tsps/issues/8084): the first Search that reveals a personal or unique chest's rewards adds one The Fractured Archive Loot Tracker entry using cache loc 63298. The native chest clicks and tracker scripts are covered in server/tests/tfa-finished-rooms.test.cjs. See docs/fractured-archive.md for the cache evidence and the choices for category, timing, Orion and unopened rewards in the absence of a live packet capture. Loot remains in-progress while contributions, the poor-run cabbage and the Loot Wheelbarrow are missing.",
+            "2026-12-20 (https://github.com/RSPSApp/tsps/issues/8061): a full run leaves the miniquest at tfa_miniquest 4, as rsprox 241/900111 shows, although the Wiki says a full run is needed to complete it. Guarded by server/tests/fractured-archive-miniquest.test.cjs. The closing conversation, the journal and what sets the cache endstate 8 are missing: docs/fractured-archive.md.",
+            "2026-12-20 (https://github.com/RSPSApp/tsps/issues/8585): in Ocellus' final stand, any unretrieved Soul Fragment orb despawns at expiry (loop ticks 21/50) without healing then and heals his pool for the health siphoned into it with hitsplat 6 when he switches to Soul Split in hybrid() at(1) (loop ticks 25/53, +22/+50 from the first soul_fragment_start), following the Wiki's order in The Fractured Archive/Strategies (oldid=15437710). Normal-world rev-241 spectator captures (rsprox_transcripts/241/900111, 900112, 900114, 900115, 900116) rule out an expiry-tick heal (+18/+47), while later heals land at +26..+28, +51 and +56 (vs our +22/+50 orb heal and +24/+52 blast heal) and cannot be attributed between uncollected orbs and unprayed hybrid blasts because spectator views hide owner-only orbs (server/plugins/minigames/tfa/Ocellus.FracturedArchive.js). Verified by server/tests/tfa-ocellus-soul-fragment-heal.test.cjs (no rendered-client check). Remaining #8585 items (Xarth's bind and burn stacks, the Guardian's shared beam, prayer piercing, Dreadnoth's jellies) remain open. Task statuses unchanged."
+          ]
         }
       ]
     },
@@ -70090,14 +70141,6 @@
             "server/tests/dwarf-cannon.test.cjs",
             "docs/dwarf-cannon.md"
           ],
-          "devNotes": [
-            "Main 62d662706: #1495 cannon decay and firing feedback from captures.",
-            "PR #373 (3283f8bf): the multicannon from a full-life capture and the Wiki - captured setup timing, locs and vars; Fire/Empty/Load X with granite before steel; one turn per tick with the hit landing the next tick as the owner's; 25-minute decay, Repair and loss; Nulodion's replacement; the shattered ornament kit; Wiki accuracy, max hit 30/35 and 2 Ranged XP per damage; singles/line-of-sight/target exclusions.",
-            "Unique effects stay in progress: 43 of the Wiki's 71 prohibited areas have no outline yet, per-direction firing zones come from another server's code (unverified), and long-range projectile timing, Nulodion's sale and the Combat Achievements capacity are follow-ups. No Dwarf Cannon quest requirement, by choice.",
-            "PR #797 (4b572c780): finished the remaining Weapons & equipment tasks, so every task is now done.",
-            "Main 3e9ee2d67 (11 November 2026) changes touching recorded implementation: #4235 Settings: value warnings (drop, Alchemy, Grand Exchange, birdhouse seeds), loot drop notifications and cannon ammo popups. #4227 Settings: plugin-owned rows (Accept aid, Load-x, looting bag, auto-smash, warnings, farming protection) work from All Settings. #3222 fix: the dwarf multicannon skips the Mage Arena mages and rolls a powered staff's better accuracy. 6 merged PRs changed recorded implementation files for this entry.",
-            "2026-11-24, main 74609edfe: the cannon no longer targets sea creatures (https://github.com/RSPSApp/tsps/pull/4866), Spiked Turoth or King kurask (https://github.com/RSPSApp/tsps/pull/4761); an uncharged powered staff no longer gets the powered-staff accuracy roll (https://github.com/RSPSApp/tsps/pull/5374); a hit zeroed on landing pays no Ranged XP (https://github.com/RSPSApp/tsps/pull/4870); a part used on an unfinished cannon continues the setup as captured (https://github.com/RSPSApp/tsps/pull/6459). Verified by server/tests/dwarf-cannon.test.cjs and docs/dwarf-cannon.md. All tasks remain done."
-          ],
           "parity": {
             "schemaVersion": 2,
             "targetMode": "normal",
@@ -70206,7 +70249,15 @@
             "docs": [
               "docs/dwarf-cannon.md"
             ]
-          }
+          },
+          "devNotes": [
+            "Main 62d662706: #1495 cannon decay and firing feedback from captures.",
+            "PR #373 (3283f8bf): the multicannon from a full-life capture and the Wiki - captured setup timing, locs and vars; Fire/Empty/Load X with granite before steel; one turn per tick with the hit landing the next tick as the owner's; 25-minute decay, Repair and loss; Nulodion's replacement; the shattered ornament kit; Wiki accuracy, max hit 30/35 and 2 Ranged XP per damage; singles/line-of-sight/target exclusions.",
+            "Unique effects stay in progress: 43 of the Wiki's 71 prohibited areas have no outline yet, per-direction firing zones come from another server's code (unverified), and long-range projectile timing, Nulodion's sale and the Combat Achievements capacity are follow-ups. No Dwarf Cannon quest requirement, by choice.",
+            "PR #797 (4b572c780): finished the remaining Weapons & equipment tasks, so every task is now done.",
+            "Main 3e9ee2d67 (11 November 2026) changes touching recorded implementation: #4235 Settings: value warnings (drop, Alchemy, Grand Exchange, birdhouse seeds), loot drop notifications and cannon ammo popups. #4227 Settings: plugin-owned rows (Accept aid, Load-x, looting bag, auto-smash, warnings, farming protection) work from All Settings. #3222 fix: the dwarf multicannon skips the Mage Arena mages and rolls a powered staff's better accuracy. 6 merged PRs changed recorded implementation files for this entry.",
+            "2026-11-24, main 74609edfe: the cannon no longer targets sea creatures (https://github.com/RSPSApp/tsps/pull/4866), Spiked Turoth or King kurask (https://github.com/RSPSApp/tsps/pull/4761); an uncharged powered staff no longer gets the powered-staff accuracy roll (https://github.com/RSPSApp/tsps/pull/5374); a hit zeroed on landing pays no Ranged XP (https://github.com/RSPSApp/tsps/pull/4870); a part used on an unfinished cannon continues the setup as captured (https://github.com/RSPSApp/tsps/pull/6459). Verified by server/tests/dwarf-cannon.test.cjs and docs/dwarf-cannon.md. All tasks remain done."
+          ]
         }
       ]
     },
