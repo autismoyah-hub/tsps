@@ -25,6 +25,7 @@ and 105652 (the teleport refused before the quest). These are not on rsprox.net.
 
 ## Findings
 
+- **fixed** The scroll's talisman is at zoom 400 ([4f9cbc29 tick 814](https://rsprox.com/recordings/4f9cbc297b974e78a6dd90a39710a4fb/?from=814&to=814#814), [0a32e027 tick 1117](https://rsprox.com/recordings/0a32e0279abe4a0b9a8a83ee9da34814/?from=1117&to=1117#1117)).
 - **open** After "No, I don't think you are Sedridor." and the proof, "Okay, here you are." plays
   the "I don't seem to have it with me." scene to a player holding the talisman. The dialogue
   dumper links the Wiki's "above" to the wrong branch; fixed there, not yet imported. Talking to

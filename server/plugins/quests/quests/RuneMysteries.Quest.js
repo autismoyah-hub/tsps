@@ -653,6 +653,7 @@ module.exports = function registerRuneMysteriesQuest(api) {
     onReward: grantRunecraftExperience.bind(null, api),
     completionJingleId: 154,
     scrollItemPosition: [78, 128], // rsprox 105488 tick 814 if_setposition
+    scrollItemZoom: 400, // if_setobject (rsprox.com 4f9cbc29 tick 814, 0a32e027 tick 1117)
     rewardItemId: AIR_TALISMAN_ITEM_ID,
     rewardItemLabel: "An Air Talisman",
     otherRewards: ["Rune Essence Mine Access"],

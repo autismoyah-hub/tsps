@@ -49,6 +49,10 @@ function harness(t) {
   const sendMessage = sender.sendMessage.bind(sender);
   sender.sendMessage = (message) => { log.push(`message: ${message}`); return sendMessage(message); };
 
+  const models = [];
+  const sendModel = sender.sendItemOnInterfaces.bind(sender);
+  sender.sendItemOnInterfaces = (...args) => { models.push(args); return sendModel(...args); };
+
   const npcs = new Map();
   t.after(() => {
     player.getDialogueManager().reset(); player.setRegistered(false); core.TaskManager.cancelTasks(player);
@@ -107,7 +111,7 @@ function harness(t) {
   const varbits = () => VARBITS.map((id) => sender.getVarbit(id));
   const setStage = (value) => player.setAttribute('quest.rune_mysteries.stage', value);
 
-  return { player, sender, log, npc, tick, send, menu, choose, talk, converse, said, stage, has, varbits, setStage };
+  return { player, sender, log, models, npc, tick, send, menu, choose, talk, converse, said, stage, has, varbits, setStage };
 }
 
 const AFTER_COMPLETION = [
@@ -169,6 +173,7 @@ test('a whole run follows the captures: stages, items, flags, tea, scroll and te
   assert.equal(f.said("Congratulations, you've completed a quest"), 1);
   assert.equal(await f.menu(), null);
   assert.deepEqual(f.varbits(), [1, 1, 1, 1, 1, 1, 1, 0, 1]);
+  assert.deepEqual(f.models.filter(([uid]) => uid === ((153 << 16) | 5)), [[(153 << 16) | 5, AIR_TALISMAN, 400]], 'rsprox.com 4f9cbc29 tick 814');
 
   await f.send({ type: 'widget_action', widgetId: (153 << 16) | 16, groupId: 153, childId: 16, opId: 1 });
   assert.deepEqual(await f.menu(), AFTER_COMPLETION);
