@@ -78595,7 +78595,7 @@
                 "Beside a ring, use Zanaris and Last-destination twice each: once by clicking from several tiles away, once after standing beside it for a few ticks.",
                 "Leave AKQ, BIQ, DLQ, DIP, CLR and a house ring at least six times each, to record the creature that comes through.",
                 "Dial a locked code of each kind (quest unfinished, Varlamore not visited), dial AJQ without a light source and answer Yes, and use both one-way exit rings in Zanaris.",
-                "Use a ring with neither the staff nor the Fairy Godfather's permission, to record which refusal comes first.",
+                "Use a ring with the Fairy Godfather's permission but no staff wielded, to record the staff refusal.",
                 "Stand in the centre of a ring near aggressive monsters: at DIR with Goraks and at a ring with others, for example in the Haunted Woods."
               ]
             },
@@ -78729,9 +78729,9 @@
                     "worldActivity": "normal world 505",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Zanaris without permission: \"You don't have permission to use that fairy ring.\" as a game message."
+                      "Zanaris without permission: \"You don't have permission to use that fairy ring.\" as a game message (23280). The permission check comes before the staff check: the player wields no staff either (inference from the net catch, animation 6606, on 23269, with no equipment change after it)."
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/328523c1f6d14639b3fbeac7b29e1298/?from=23279&to=23280"
+                    "excerptRef": "https://rsprox.com/recordings/328523c1f6d14639b3fbeac7b29e1298/?from=23269&to=23280"
                   },
                   {
                     "id": "rsprox.com:8c1771c652764c49a9617ee0f1458e48",
@@ -78741,16 +78741,16 @@
                     "worldActivity": "normal world 309",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "The same refusal in a second recording."
+                      "The same refusal in the same order in a second recording (6663): the net catch is on 6654, with no equipment change after it."
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/8c1771c652764c49a9617ee0f1458e48/?from=6659&to=6663"
+                    "excerptRef": "https://rsprox.com/recordings/8c1771c652764c49a9617ee0f1458e48/?from=6654&to=6663"
                   }
                 ],
                 "uncovered": [
-                  "Main differs, fixed on branch fix/fairy-rings-rsprox-parity: Confirm from the ring's tile shows its flowers at once and again a tick later, Confirm from beside it runs a tick late, and the permission refusal is worded differently.",
+                  "Main differs: Confirm from the ring's tile shows its flowers at once and again a tick later, Confirm from beside it runs a tick late, the permission refusal is worded differently, and a player with neither permission nor a staff gets the staff's line, because the staff is checked first.",
                   "Recordings disagree on Zanaris and Last-destination from beside the ring: after a walk up to it everything comes a tick later (d53c688b, 198fb8ae) than for a player who stood there already (9b4349d8). Main has the standing player's ticks for both and is unchanged. Inference: the extra tick is the delay after arriving on the tile.",
                   "No public recording found of Zanaris, Last-destination or Favourites from the ring's own tile (all of rsprox.com's named ring recordings read; rsprox.net's not).",
-                  "No public recording shows the staff refusal, a locked quest code or the order of the staff and permission checks. The quest locks' lines are our wording."
+                  "No public recording shows the staff refusal or a locked quest code on a current revision. The quest locks' lines are our wording."
                 ],
                 "audit": {
                   "ref": "docs/fairy-rings.md",
