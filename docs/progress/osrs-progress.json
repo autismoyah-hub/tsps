@@ -23830,7 +23830,9 @@
             ],
             "verifiedCommit": "0cf0279ed7d9f652290898f3a79ccfd34428ed23",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
-            "wikiConflicts": [],
+            "wikiConflicts": [
+              "Weekly reminders: the Wiki's Changes of 23 June 2016 (Juna, and the minigame) say players speak to Juna \"to enable\" the login message. Live has it on with nobody having asked: rsprox.com 609f0313 t0 and d6035f9f t0, then 133b499a t18 and 303ae327 t21 offer to turn it off (all revision 243, normal worlds). Followed the recordings."
+            ],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
@@ -23888,7 +23890,7 @@
                   }
                 ],
                 "uncovered": [
-                  "The refusal below 43 Quest Points has no recording; ours is a system line.",
+                  "The refusal below 43 Quest Points has no public recording; ours is a system line.",
                   "The stage after a logout is covered by unit tests, not by a recording."
                 ],
                 "audit": {
@@ -23955,7 +23957,7 @@
                 "uncovered": [
                   "cam_lookat 3228,9495 height 500 joins the start pan in two recordings (100229f7 t428, 97d9f5be t541) and is missing from the other five; ours sends none.",
                   "The stories for quests not told in a recording come from the Wiki transcript.",
-                  "Juna's words before the bowl is made, and for the magic stone used on her, have no recording."
+                  "Juna's words before the bowl is made, and for the magic stone used on her, have no public recording."
                 ],
                 "audit": {
                   "ref": "docs/quests/tears-of-guthix/README.md",
@@ -23977,7 +23979,7 @@
                     "worldActivity": "normal world 664",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Juna asleep the tick after the player is 5 tiles away (t443), the climbs, the beam taken at 8 tiles (t462) and refused at 9 (t456), the crossing, the mining, the chisel and the south rocks."
+                      "Juna asleep the tick after the player is 5 tiles away (t443), the climbs, the beam taken at 8 tiles (t462) and refused at 9 (t455-456), the crossing, the mining, the chisel and the south rocks."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/100229f78e154250b51397f255f5b133/?from=441&to=530"
                   },
@@ -23989,7 +23991,7 @@
                     "worldActivity": "normal world 336",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Juna asleep at t555, the beam refused at 9 tiles where the player stands (t575), taken at 4 (t581), and the mining and chisel."
+                      "Juna asleep at t555, the beam used from 11 tiles, the player running until 10 away and then refused (t569-571), refused at 9 without a step (t575), taken at 4 (t581), and the mining and chisel."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/97d9f5be173a4026a085bbd28ea1b14d/?from=553&to=628"
                   },
@@ -24001,7 +24003,7 @@
                     "worldActivity": "normal world 493",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "The beam refused at 11 tiles twice (t16031, t16039) and taken at 6 (t16046)."
+                      "The beam used from 11 tiles twice, the player running to 10 away and then refused (t16031, t16039), and taken at 6 after a run of two tiles (t16046)."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/117ff6dde52a4f38976fa5920a44c288/?from=16031&to=16092"
                   },
@@ -24019,9 +24021,11 @@
                   }
                 ],
                 "uncovered": [
-                  "Main differs, fixed on branch fix/tears-of-guthix-rsprox-parity: beyond 8 tiles the player walks towards the creature instead of being told it is too far away, and Juna never wakes or sleeps.",
+                  "Main differs, fixed on branch fix/tears-of-guthix-rsprox-parity: Juna never wakes or sleeps.",
+                  "Main differs, fixed on branch fix/tears-of-guthix-lantern-rsprox-parity: the player walks to within 8 tiles of a light creature and it always comes; live walks to within 10 (inferred from six refusals) and refuses beyond 8.",
+                  "Why the player ran two tiles for a creature 6 away (117ff6dd t16046): probably line of sight, which the server does not ask for here.",
                   "How near a player keeps Juna awake is only bounded: 3 tiles does, 5 does not.",
-                  "The northbound crossing, Attract after the quest, the refusals for missing tools, levels or space, and a logout mid-crossing have no recording."
+                  "The northbound crossing, Attract after the quest, the refusals for missing tools, levels or space, and a logout mid-crossing have no public recording."
                 ],
                 "audit": {
                   "ref": "docs/quests/tears-of-guthix/README.md",
