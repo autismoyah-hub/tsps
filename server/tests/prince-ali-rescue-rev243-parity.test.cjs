@@ -218,6 +218,22 @@ test("a logout during the fade keeps the rope and the stage together", async (t)
   assert.equal(inv(f, ROPE), 1);
 });
 
+test("a second rope during the fade ties Keli once, and a hold taken in the fade is not let go", async (t) => {
+  const f = actor(t, { stage: 40, at: JAIL, items: [ROPE, ROPE] });
+  const keli = h.spawn(f, KELI, [3127, 3245, 0]);
+  await useOnNpc(f, ROPE, keli);
+  for (let i = 0; i < 10 && sceneStart(f) === undefined; i++) h.tick(f);
+  const start = sceneStart(f);
+  await useOnNpc(f, ROPE, keli);
+  h.tick(f);
+  f.player.getMovementQueue().setBlockMovement(true); // a death's or a teleport's
+  h.ticks(f, 8);
+  assert.equal(h.stage(f), 50);
+  assert.equal(inv(f, ROPE), 1);
+  assert.deepEqual(fades(f, start), [[0, "out"], [4, "in"]]);
+  assert.equal(f.player.getMovementQueue().isMovementBlocked(), true);
+});
+
 const objects = (f, from) => f.calls.filter((c) => c.tick >= from && ["sendObject", "sendObjectRemoval"].includes(c.name))
   .map((c) => [c.tick - from, c.name === "sendObject" ? "add" : "del", c.args[0].getId(), c.args[0].getLocation().getY(), c.args[0].getFace()]);
 
