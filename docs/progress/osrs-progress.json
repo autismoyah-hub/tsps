@@ -5019,7 +5019,7 @@
             "searchHints": [
               "text:Hunter"
             ],
-            "verifiedCommit": "9422a1baa2cf9e999881b33e2493356f7916e4e0",
+            "verifiedCommit": "c28c19a9f6eb6df92091826aebdd797a658e7509",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -5084,14 +5084,26 @@
                       "Natural unretrieved falcon 101-tick expiry (t12426->t12527) and game message line. Merged in PR #8979 (9422a1ba)."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/6358fd9ecf394b8d9339fe19af6e3a97/?from=12425&to=12530"
+                  },
+                  {
+                    "id": "rsprox.com:3a01727a1a714ead809d311fa7e1ed97",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-26",
+                    "worldActivity": "normal world 663",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Birdhouses: Scroll-box clue nest: empty nest 5075 enters the inventory and counts once in the summary (t2659, t22950). Merged in PR #9011 (c28c19a9)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3a01727a1a714ead809d311fa7e1ed97/?from=2658&to=2660"
                   }
                 ],
                 "uncovered": [
-                  "Falconry flights, mid-flight movement, floor+1 catch/miss timing, and 101-tick expiry verified against rev 242-243 captures (PR #8979, 9422a1ba); non-falconry Hunter methods (birdhouses, box/net/pitfall/deadfall traps, implings, butterflies, rumours, Herbiboar, aerial fishing), full-inventory open-pouch bypass, and Matthias empty-glove return on expiry remain uncovered."
+                  "Falconry flights, mid-flight movement, floor+1 catch/miss timing, and 101-tick expiry verified against rev 242-243 captures (PR #8979, 9422a1ba); birdhouse scroll-box empty-nest delivery verified against rev 241-242 captures (PR #9011, c28c19a9); other birdhouse actions on rev 241-243, remaining Hunter methods (box/net/pitfall/deadfall traps, implings, butterflies, rumours, Herbiboar, aerial fishing), full-inventory open-pouch bypass, and Matthias empty-glove return on expiry remain uncovered."
                 ],
                 "audit": {
                   "ref": "docs/falconry.md",
-                  "date": "2026-12-21"
+                  "date": "2026-12-22"
                 }
               },
               {
@@ -5172,19 +5184,56 @@
                       "Natural unretrieved falcon 101-tick expiry (t12426->t12527) and game message line. Merged in PR #8979 (9422a1ba)."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/6358fd9ecf394b8d9339fe19af6e3a97/?from=12425&to=12530"
+                  },
+                  {
+                    "id": "rsprox.com:fbeb42e043424fc28341e0daa0598370",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-24",
+                    "worldActivity": "normal world 351",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Birdhouses: Zero-nest dismantle summary omits \"0 nests, \" (t8467), one nest reads \"a nest\" (t8650), both as message:spam. Merged in PR #9011 (c28c19a9)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/fbeb42e043424fc28341e0daa0598370/?from=8466&to=8468"
+                  },
+                  {
+                    "id": "rsprox.com:0b5d4661861b49e6befd05377d173c81",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-08",
+                    "worldActivity": "normal world 424",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Birdhouses: Two-or-more-nest dismantle summary wording as message:spam (t6307). Merged in PR #9011 (c28c19a9)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/0b5d4661861b49e6befd05377d173c81/?from=6306&to=6308"
+                  },
+                  {
+                    "id": "rsprox.com:3a01727a1a714ead809d311fa7e1ed97",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-26",
+                    "worldActivity": "normal world 663",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Birdhouses: Scroll-box clue nest: empty nest 5075 enters the inventory and counts once in the summary (t2659, t22950). Merged in PR #9011 (c28c19a9)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3a01727a1a714ead809d311fa7e1ed97/?from=2658&to=2660"
                   }
                 ],
                 "uncovered": [
-                  "Falconry sounds (2633/2634/528/2581), falcon_hit_anim (923), immediate falcon visibility, add_overlaytimer_npc (5471), and spam vs game messages verified against rev 242-243 captures (PR #8979, 9422a1ba); client feedback for birdhouses (including 0-nest dismantle line/spam) and other Hunter methods remain uncovered."
+                  "Falconry sounds (2633/2634/528/2581), falcon_hit_anim (923), immediate falcon visibility, add_overlaytimer_npc (5471), and spam vs game messages verified against rev 242-243 captures (PR #8979, 9422a1ba); birdhouse dismantle summary wording and spam chat type verified against rev 241-242 captures (PR #9011, c28c19a9); Magic and Redwood birdhouse summaries, other birdhouse feedback on rev 241-243, and other Hunter methods remain uncovered."
                 ],
                 "audit": {
                   "ref": "docs/falconry.md",
-                  "date": "2026-12-21"
+                  "date": "2026-12-22"
                 }
               }
             ],
             "docs": [
-              "docs/falconry.md"
+              "docs/falconry.md",
+              "docs/bird-houses.md"
             ]
           }
         },
