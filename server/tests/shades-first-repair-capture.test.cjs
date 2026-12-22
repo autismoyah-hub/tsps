@@ -77,8 +77,8 @@ test("a first build on the fully repaired temple unlocks the altar at under 1% s
 test("below full repair a build does not unlock it", async (t) => {
   const f = actor(t, 55);
   // The shared repair falls by 1% a minute once nobody has built for a minute.
-  h.ticks(f, 330);
-  assert.ok(repaired(f) < 99, "the temple has decayed");
+  h.ticks(f, 630);
+  assert.ok(repaired(f) < 96, "the temple has decayed");
   t.mock.method(Math, "random", () => 0);
   f.player.setAttribute("shades-of-mortton:temple-resources", 1);
   await repair(f);
