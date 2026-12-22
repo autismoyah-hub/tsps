@@ -22252,62 +22252,258 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:Sea Slug"
+              "varp:159",
+              "npc:5065",
+              "npc:5067",
+              "npc:5069",
+              "npc:5071",
+              "npc:5074",
+              "npc:6241",
+              "interface:461"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "fb7f338f042b5e6d119133c281e883381b67b163",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Sea Slug core flows, refusal/failure states, and logout/recovery edge cases."
+                "Talk to Caroline below 30 Firemaking and answer No.; talk to Holgart without swamp paste, then with swamp tar.",
+                "Talk to every NPC between steps, and to Bailey before Kent.",
+                "Climb the ladder without a lit torch after Kent; take a sea slug; use the lit torch on a slug and a fisherman.",
+                "Use a tinderbox on the damp sticks and the unlit torch; rub the dry sticks near level 30, and with no torch.",
+                "Take Bailey's torch with a full inventory; drop it and ask again.",
+                "Turn the crane before it is needed, from the south side, and again after Kennith is down.",
+                "Teleport or log out during Kent's scene, the kick and each cutscene.",
+                "Open the quest journal at every stage."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:82ae8a2e56814a0a9da1d437506f487b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 505",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 159 through every stage but 2: 1 with \"You've started a new quest\" (t297), 3 (t342), 4 (t472), 5 (t539), 6 (t595), 7 (t693), 8 (t757), 9 (t770), 10 (t795), 11 (t828), 12 (t915). The start prompt (t285)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/82ae8a2e56814a0a9da1d437506f487b/?from=258&to=920"
+                  },
+                  {
+                    "id": "rsprox.com:ae23b865e17a4b718e37223966290dda",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 700",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same changes at the same lines: t311, t372, t530, t666, t736, t897, t977, t1043, t1083, t1125, t1253."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ae23b865e17a4b718e37223966290dda/?from=240&to=1260"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the quest starts on \"Yes.\", without the start message; live starts it once \"Ok, I'll go and see if they're ok.\" is continued. On main Kennith's talks move stages 3, 7 and 9 on as they open; live as their last line is continued.",
+                  "A refused start, Firemaking below 30, stage 2 (no swamp paste) and logging out part-way: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/sea-slug/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:82ae8a2e56814a0a9da1d437506f487b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 505",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk on the shortest route, line by line with heads and chat animations."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/82ae8a2e56814a0a9da1d437506f487b/?from=258&to=918"
+                  },
+                  {
+                    "id": "rsprox.com:961aabd82f464a089db149b78f3ab163",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same lines, heads and chat animations."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/961aabd82f464a089db149b78f3ab163/?from=1651&to=2361"
+                  },
+                  {
+                    "id": "rsprox.com:342140e743014fd5a3a74fe34409a832",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-20",
+                    "worldActivity": "normal world 516",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, and Kent's last lines (t5002-t5005)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/342140e743014fd5a3a74fe34409a832/?from=4695&to=5372"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main nearly every line has the default chat animation, and Holgart and Kennith have the head of the form they show (7324, 7789, 5070, 5063) where live sends the spawn's (5071, 6241, 5065).",
+                  "Caroline, Holgart, Kennith, Bailey and Kent between steps, Bailey before Kent, a lost torch and a full inventory: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/sea-slug/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:82ae8a2e56814a0a9da1d437506f487b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 505",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The boat repair (t342-t365), four crossings, doors, the glass on the sticks (t687), the torch (t693), the ladder (t713-t714), the kick (t763-t770), the crane from its controls' own tile (t805-t833), walking off during Kent's \"wait!\" (t596-t602)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/82ae8a2e56814a0a9da1d437506f487b/?from=342&to=867"
+                  },
+                  {
+                    "id": "rsprox.com:961aabd82f464a089db149b78f3ab163",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps; walking off during \"wait!\" again (t2004-t2010)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/961aabd82f464a089db149b78f3ab163/?from=1745&to=2315"
+                  },
+                  {
+                    "id": "rsprox.com:86c02ac8957541919d5ae5831030ae45",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-09",
+                    "worldActivity": "normal world 422",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Kent's slug scene (t859-t881); the kick after walking up (t1086-t1097); the crane from beside its controls (t1154-t1185)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/86c02ac8957541919d5ae5831030ae45/?from=519&to=1227"
+                  },
+                  {
+                    "id": "rsprox.com:53fafec2fb674c3eb73e5a90199f92af",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-06",
+                    "worldActivity": "normal world 306",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Kent's slug scene with a click ignored (t25158-t25165); the kick (t25411-t25421) and the crane (t25470-t25499) after walking up."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/53fafec2fb674c3eb73e5a90199f92af/?from=24884&to=25545"
+                  },
+                  {
+                    "id": "rsprox.com:dc66ff420374457db30ec0894ac9cf87",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-24",
+                    "worldActivity": "normal world 327",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same scene and ignored click (t13945-t13965); the kick (t14189-t14200); the crane (t14244-t14270)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/dc66ff420374457db30ec0894ac9cf87/?from=13726&to=14331"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the player is held while Kent's \"wait!\" is up; live lets them walk off, which skips the slug scene. On main the kick comes one tick early after walking up, and the crane's fade one tick late from its controls' own tile.",
+                  "On main the area's music starts during the first crossing; live keeps song 147 until the arrival box is closed.",
+                  "Taking a sea slug, the ladder without a lit torch, the torch on slugs and fishermen, a failed or refused rub, the tinderbox, the crane before it is needed and from too far away, and leaving a cutscene early: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/sea-slug/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:82ae8a2e56814a0a9da1d437506f487b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 505",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Stage 12, the quest point, the oyster pearls and 7,175 Fishing XP as the player says \"Thanks!\" (t915); the message, jingle 154 and the scroll with the sea slug at zoom 400, at 78,128, once Caroline's last line is continued (t920); the level-up after the scroll closes (t923)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/82ae8a2e56814a0a9da1d437506f487b/?from=911&to=923"
+                  },
+                  {
+                    "id": "rsprox.com:961aabd82f464a089db149b78f3ab163",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t2358, t2365, t2368)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/961aabd82f464a089db149b78f3ab163/?from=2353&to=2368"
+                  },
+                  {
+                    "id": "rsprox.com:ae23b865e17a4b718e37223966290dda",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 700",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t1253, t1260)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ae23b865e17a4b718e37223966290dda/?from=1244&to=1260"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the reward comes with the scroll, after Caroline's last line, and the scroll's model has no recorded zoom or place.",
+                  "The quest rating prompt live opens beside the scroll (interface 983) is not sent on main by any quest.",
+                  "The journal: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/sea-slug/README.md",
+                  "date": "2026-12-22"
+                }
               }
             ]
           }

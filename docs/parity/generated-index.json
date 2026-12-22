@@ -2292,7 +2292,7 @@
       }
     },
     "Quests/Sea Slug": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-22",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/Sea_Slug",
         "revid": 15421953,
@@ -2300,13 +2300,13 @@
         "latestChangeDate": "2017-08-03"
       },
       "publicArchive": {
-        "query": "text:Sea Slug",
-        "totalHits": 1,
-        "qualifyingHits": 0,
-        "newestQualifyingId": null,
-        "newestQualifyingDate": null,
-        "newestQualifyingRevision": null,
-        "newestQualifyingWorldActivity": null
+        "query": "varp:159 OR npc:5065 OR npc:5067 OR npc:5069 OR npc:5071 OR npc:5074 OR npc:6241 OR interface:461",
+        "totalHits": 7,
+        "qualifyingHits": 6,
+        "newestQualifyingId": "940",
+        "newestQualifyingDate": "2025-11-30",
+        "newestQualifyingRevision": 235,
+        "newestQualifyingWorldActivity": "-"
       }
     },
     "Quests/Shades of Mort'ton": {
