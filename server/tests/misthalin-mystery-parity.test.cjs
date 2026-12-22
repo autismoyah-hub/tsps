@@ -127,8 +127,11 @@ for (const [name, npcId] of [['Abigale', N.ABIGALE], ['Hewey', N.HEWEY]]) {
   test(`${name}'s complete starting conversation unlocks the rowboat and survives login`, () => {
     const h=harness('MisthalinMystery'),p=player();
     h.talk(p,npcId);continueToMenu(h,p);assert.equal(h.quest.getStage(p),0);
-    h.choose(p,'Yes.');assert.equal(h.quest.getStage(p),5);
-    assert.equal(p.messages.filter(text=>/^You've started a new quest: .*Misthalin Mystery/.test(text)).length,1,'the start message (rsprox 1001334, 4140)');
+    // Stage 5 and its message come with the line six into the talk (rsprox 9105ee12 t197, 3dbbd0ed t2293).
+    h.choose(p,'Yes.');h.continueUntil(p,()=>p.text.includes('Hewey bought me enough time'));
+    assert.equal(h.quest.getStage(p),0);assert.deepEqual(p.messages.filter(text=>/started a new quest/.test(text)),[]);
+    p.manager.advance();assert.match(p.text,/^You have to do something/);assert.equal(h.quest.getStage(p),5);
+    assert.equal(p.messages.filter(text=>/^You've started a new quest: .*Misthalin Mystery/.test(text)).length,1,'the start message');
     h.continueUntil(p,()=>p.text.includes('The boat we escaped on'));
     assert.equal(h.quest.getStage(p),5,'the briefing must finish before travel unlocks');
     h.continueUntil(p,()=>!p.manager.getCurrent());assert.equal(h.quest.getStage(p),10);
@@ -151,7 +154,7 @@ for (const [name, npcId] of [['Abigale', N.ABIGALE], ['Hewey', N.HEWEY]]) {
       if(choice!=='cancel')h.choose(p,choice);
       if(choice==='No.')h.continueUntil(p,()=>!p.manager.getCurrent());
       else p.getPacketSender().sendInterfaceRemoval();
-      assert.equal(h.quest.getStage(p),choice==='Yes.'?5:0);
+      assert.equal(h.quest.getStage(p),0,'closed before the starting line');
       const origin=p.getLocation().clone();object(h,p,core.ObjectIdentifiers.ROWBOAT_9);h.tick(5);
       assert.ok(p.getLocation().equals(origin));assert.equal(p.getArea(),null);
       assert.notEqual(p.blocked,true);
@@ -162,6 +165,7 @@ for (const [name, npcId] of [['Abigale', N.ABIGALE], ['Hewey', N.HEWEY]]) {
   test(`${name} can recover a saved stage-five introduction and unlock the rowboat`, () => {
     const h=harness('MisthalinMystery'),p=player();
     h.talk(p,npcId);continueToMenu(h,p);h.choose(p,'Yes.');
+    h.continueUntil(p,()=>p.text.includes('You have to do something'));
     assert.equal(h.quest.getStage(p),5);p.getPacketSender().sendInterfaceRemoval();
     h.hooks.onPlayerLogout[0]({player:p});const restored=player();
     for(const [key,value] of p.attrs)restored.attrs.set(key,value);
@@ -809,4 +813,38 @@ test('after each scene the manor is free again: no scene or exit left holding it
     assert.equal(area.scene,null,name);assert.ok(!area.leaving,name);assert.notEqual(p.blocked,true,name);
     const click={player:p,handled:false};h.emit('player:world-input',click);assert.equal(click.handled,false,`${name}: walking works again`);
   }
+});
+
+test('the third reflection: yell and wardrobe at throw +4, then the hitsplat, stage 115 and the fade-out at +5 (9105ee12 t1316-1321, 3dbbd0ed t3395-3400)',(t)=>{
+  const h=harness('MisthalinMystery'),p=player(),area=island(h,p,110);startFight(h,p,area);h.tick(10);
+  const mirror=area.actors.get(7436),reaction=area.actors.get(7639);
+  // The mirror faces the south-west wardrobe for every throw.
+  mirror.moveTo(new core.Location(1622,4828,0));area.mirrorDirection=[-1,0];
+  t.mock.method(Math,'random',()=>0.99);area.warning=[1619,4828,0];
+  const throws=()=>p.log.filter(row=>row[0]==='sendSoundEffect'&&row[1]===2707).length;
+  const fadeOuts=()=>fadeArgs(p).filter(args=>args==='0,255,0,0,50').length;
+  while(area.reflections<2)h.tick(1);
+  const before=throws();while(throws()===before)h.tick(1);
+  const fades=fadeOuts(),hits=reaction.hits.length;
+  h.tick(3);assert.equal(area.reflections,2);
+  h.tick(1);assert.equal(area.reflections,3);assert.equal(reaction.said,'Aaaargh!');
+  assert.equal(h.quest.getStage(p),111);assert.equal(reaction.hits.length,hits);assert.equal(fadeOuts(),fades);
+  h.tick(1);assert.equal(reaction.hits.length,hits+1);assert.equal(h.quest.getStage(p),115);assert.equal(fadeOuts(),fades+1);
+});
+test('a reflected knife\'s yell is one of three at random (9105ee12 Ow!/Ouch!/Ouch!, 3dbbd0ed Ow!/Ow!/Aaaargh!)',(t)=>{
+  const yell=(roll)=>{
+    const h=harness('MisthalinMystery'),p=player(),area=island(h,p,110);startFight(h,p,area);h.tick(10);
+    area.actors.get(7436).moveTo(new core.Location(1622,4828,0));area.mirrorDirection=[-1,0];area.warning=[1619,4828,0];
+    const mock=t.mock.method(Math,'random',()=>roll);
+    while(area.reflections<1)h.tick(1);
+    mock.mock.restore();const said=area.actors.get(7639).said;h.hooks.onPlayerLogout[0]({player:p});return said;
+  };
+  assert.deepEqual([yell(0.1),yell(0.5),yell(0.9)],['Ow!','Ouch!','Aaaargh!']);
+});
+test('completion sets mistmyst_xpreward 4265 with the Crafting XP, and login resends it (9105ee12 t1668, 3dbbd0ed t3745)',()=>{
+  const h=harness('MisthalinMystery'),p=player();island(h,p,130);assert.equal(p.varbits.get(4265),0);
+  p.free=3;h.talk(p,N.MANDY_2);h.continueUntil(p,()=>h.quest.isComplete(p));
+  assert.equal(p.varbits.get(3468),135);assert.equal(p.varbits.get(4265),1);assert.equal(h.quest.scrollItemZoom,400);
+  const back=player();for(const [key,value] of p.attrs)back.attrs.set(key,value);
+  h.hooks.onPlayerLogin.at(-1)({player:back});assert.equal(back.varbits.get(4265),1);
 });

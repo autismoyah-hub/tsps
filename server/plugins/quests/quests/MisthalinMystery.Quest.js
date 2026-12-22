@@ -35,6 +35,7 @@ module.exports = function registerMisthalinMysteryQuest(api) {
 
   const VARP_MISTHALIN_MYSTERY = 1535;
   const STAGE_VARBIT = 3468;
+  const XP_REWARD_VARBIT = 4265; // mistmyst_xpreward, varp 1535 bit 27
   const BUSY_VARBIT = 12393, FOV_CLAMP_VARBIT = 4606;
   const CANDLES_ATTRIBUTE = "misthalin-mystery:candles";
   const PIANO_GROUP = 554, GEM_GROUP = 555, NOTES_GROUP = 70;
@@ -199,6 +200,8 @@ module.exports = function registerMisthalinMysteryQuest(api) {
   const gemProgressByPlayer = new Map();
   const doorKeyByPlayer = new WeakMap();
   const rowingPlayers = new WeakSet();
+  /** Players who said "Yes." and have not reached the line that starts the quest. */
+  const startOffered = new WeakSet();
 
   const held = (player, itemId) => player.getInventory().getAmount(itemId) > 0;
 
@@ -219,6 +222,8 @@ module.exports = function registerMisthalinMysteryQuest(api) {
     [NpcIdentifiers.LACEY,7432,1629,4850],[NpcIdentifiers.MANDY,7433,1626,4840],
     [NpcIdentifiers.SHADY_FIGURE,7435,1644,4819],[MIRROR_ID,MIRROR_ID,1622,4828],
   ];
+  /** One at random as each reflected knife lands (9105ee12 t1263-1320: Ow!, Ouch!, Ouch!; 3dbbd0ed t3323-3399: Ow!, Ow!, Aaaargh!). */
+  const REFLECTION_YELLS = ["Ow!", "Ouch!", "Aaaargh!"];
   const WARDROBES = [[1622,4834,1],[1627,4831,2],[1624,4825,3],[1619,4828,0]];
   function later(key,ticks,fn) { TaskManager.submit(new CountdownTask(key,ticks,fn)); }
   // Every scene line and the explosion mark the player busy (12393); only the seven cutscenes
@@ -478,12 +483,16 @@ module.exports = function registerMisthalinMysteryQuest(api) {
     later(area,4,()=>{
       wardrobe(area,where,false);
       if(reflects){
-        area.reflections++;reaction?.forceChat(area.reflections===2?"Aaaargh!":"Ow!");player.getPacketSender().sendSoundEffect(510,1,0);
-        // The invisible cache target has40HP; three10-damage returns leave it alive.
-        later(area,1,()=>reaction?.getCombat().getHitQueue().addPendingDamage([new HitDamage(10,HitMask.RED).setSplatTypes(17,17)]));
+        area.reflections++;reaction?.forceChat(REFLECTION_YELLS[Math.floor(Math.random()*REFLECTION_YELLS.length)]);player.getPacketSender().sendSoundEffect(510,1,0);
       }
-      if(area.reflections>=3){area.fighting=false;quest.setStage(player,STAGE_BOSS_BEATEN);murderScene(player,"reveal");}
-      else later(area,1,()=>shadow(area));
+      // A tick after the yell: the hitsplat, and the next warning or, with the third, the stage and the
+      // reveal's fade-out (9105ee12 t1316-1321, 3dbbd0ed t3395-3400).
+      later(area,1,()=>{
+        // The invisible cache target has40HP; three10-damage returns leave it alive.
+        if(reflects)reaction?.getCombat().getHitQueue().addPendingDamage([new HitDamage(10,HitMask.RED).setSplatTypes(17,17)]);
+        if(area.reflections>=3){area.fighting=false;quest.setStage(player,STAGE_BOSS_BEATEN);murderScene(player,"reveal");}
+        else shadow(area);
+      });
     });
   }
   function pushMirror(event){
@@ -538,6 +547,7 @@ module.exports = function registerMisthalinMysteryQuest(api) {
   }
   function sceneLine(event){
     const {player,text}=event,area=island(player);
+    if(startOffered.has(player)&&text==="You have to do something... they can't get away with this!")event.before=()=>startQuest(player);
     if((ABIGALE_NPC_IDS.has(event.npcId)||HEWEY_NPC_IDS.has(event.npcId))&&text==="Okay, I'll see what I can do.")event.before=()=>{if(quest.getStage(player)===STAGE_STARTED)quest.setStage(player,STAGE_BRIEFED);};
     if(text.includes("You need [3 more spaces/2 more spaces/another space]")){
       const missing=3-freeSlots(player);event.text=text.replace("[3 more spaces/2 more spaces/another space]",missing===1?"another space":`${missing} more spaces`);
@@ -953,6 +963,8 @@ module.exports = function registerMisthalinMysteryQuest(api) {
 
   function grantReward(player) {
     player.getSkillManager().addExperiences(Skill.CRAFTING, 600);
+    // With the XP (9105ee12 t1668, 3dbbd0ed t3745: varp 1535 3975 -> 134221703).
+    player.getPacketSender().sendVarbit(XP_REWARD_VARBIT, 1);
     player.getInventory().adds(ItemIdentifiers.UNCUT_RUBY, 1);
     player.getInventory().adds(ItemIdentifiers.UNCUT_EMERALD, 1);
     player.getInventory().adds(ItemIdentifiers.UNCUT_SAPPHIRE, 1);
@@ -1065,8 +1077,14 @@ module.exports = function registerMisthalinMysteryQuest(api) {
   function handleStartHook({ player, npcId, hook }) {
     if (hook !== "quest:misthalin-mystery:start") return;
     if (!ABIGALE_NPC_IDS.has(npcId) && !HEWEY_NPC_IDS.has(npcId)) return;
-    // Live sends the start message with stage 5 (rsprox 1001334, 4140).
-    if (quest.getStage(player) === 0) {quest.setStage(player, STAGE_STARTED);player.sendMessage(questStartMessage(player, "Misthalin Mystery"));}
+    if (quest.getStage(player) === 0) startOffered.add(player);
+  }
+
+  /** Stage 5 and the start message come as "You have to do something..." opens, not on "Yes." (9105ee12 t197, 3dbbd0ed t2293). */
+  function startQuest(player) {
+    if (!startOffered.delete(player) || quest.getStage(player) !== 0) return;
+    quest.setStage(player, STAGE_STARTED);
+    player.sendMessage(questStartMessage(player, "Misthalin Mystery"));
   }
 
   /**
@@ -1919,6 +1937,7 @@ module.exports = function registerMisthalinMysteryQuest(api) {
   }
 
   function handleLogout({ player }) {
+    startOffered.delete(player);
     if (!player) return;
     TaskManager.cancelTasks(player);
     fuseLighting.delete(player);
@@ -1939,7 +1958,7 @@ module.exports = function registerMisthalinMysteryQuest(api) {
     // The client (and this player's loc/NPC resolvers) pick the manor's multi-loc
     // scenery and the static quest NPCs from varp 1535; without this they all fall
     // back to their stage-0 variants after a relog.
-    player.getPacketSender().sendVarbit(STAGE_VARBIT,quest.getStage(player));
+    player.getPacketSender().sendVarbit(STAGE_VARBIT,quest.getStage(player)).sendVarbit(XP_REWARD_VARBIT,Number(quest.isComplete(player)));
     const mask=Number(player.getAttribute(CANDLES_ATTRIBUTE))||(quest.getStage(player)>=STAGE_CANDLES_LIT?15:0);
     litCandlesByPlayer.set(player,new Set(Array.from(CANDLE_VARBIT_BY_PLACEMENT.values()).filter(id=>mask&(1<<(id-4039)))));
     resendLitCandles(player);
@@ -1959,6 +1978,7 @@ module.exports = function registerMisthalinMysteryQuest(api) {
     questPoints: 1,
     xpRewards: [{ skillId: Skill.CRAFTING.getIndex(), amount: 600, label: "Crafting" }],
     scrollItemId: KILLER_KNIFE_ITEM_ID,
+    scrollItemZoom: 400,
     completionJingleId: 153,
     rewardItemLabel: "An Uncut Ruby",
     otherRewards: ["An Uncut Emerald", "An Uncut Sapphire"],
