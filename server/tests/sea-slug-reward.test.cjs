@@ -5,12 +5,21 @@
 const assert = require("node:assert/strict");
 const { test, before, after } = require("node:test");
 const h = require("./quest-capture-harness.cjs");
+const { encodePlayJingle, encodeWidgetOpenSub, encodeWidgetCloseSub } = require("../dist/net/protocol/ClientProtocol");
 
 const CAROLINE = [5067, 2715, 3303, 0];
 const REWARD_LINE = "Here, take these Oyster pearls as a reward.";
 const LAST_LINE = "Thank you. Take care of yourself";
 const SCROLL = 153;
 const SCROLL_MODEL = (SCROLL << 16) | 5;
+const MAIN_MODAL = (161 << 16) | 16;
+// The packets of the ending, as the client gets them.
+const WIRE = {
+  "quest jingle": encodePlayJingle(154, 0),
+  scroll: encodeWidgetOpenSub(MAIN_MODAL, SCROLL, 0),
+  "window closed": encodeWidgetCloseSub(MAIN_MODAL),
+  "level-up jingle": encodePlayJingle(41, 0),
+};
 let I, Skill;
 
 before(async () => {
@@ -32,6 +41,14 @@ function actor(t, { full = false } = {}) {
     sender[name] = (...args) => { f.sent.push([name, ...args]); return original(...args); };
   }
   f.calls.length = 0;
+  f.wire = [];
+  const session = f.player.getSession();
+  const send = session.sendClientPacket.bind(session);
+  session.sendClientPacket = (frame) => {
+    const name = Object.keys(WIRE).find((key) => WIRE[key].equals(frame));
+    if (name) f.wire.push(name);
+    return send(frame);
+  };
   return f;
 }
 async function until(f, text) {
@@ -88,23 +105,75 @@ const LEAVE = {
   "a teleport": (f) => h.core.TeleportHandler.teleport(f.player, new h.core.Location(3222, 3218, 0), h.core.TeleportType.NORMAL, false),
   "a death": (f) => f.player.appendDeath(),
 };
+const settled = (f) => !f.player.isTeleportingReturn() && !f.player.isDyingReturn();
+
+/** The reward is in; the scroll is up and stays up, and only its closing brings the level-up. */
+function endsWithScroll(f, message) {
+  h.ticks(f, 20);
+  assert.ok(settled(f), message);
+  assert.equal(f.player.getInterfaceId(), SCROLL, `${message}: the scroll is still up`);
+  assert.deepEqual([h.stage(f), fishing(f), congratulated(f), levelUps(f)], [12, 7175, 1, 0], message);
+  assert.deepEqual(f.wire, ["quest jingle", "scroll"], message);
+  f.player.getPacketSender().sendInterfaceRemoval();
+  h.ticks(f, 4);
+  assert.equal(levelUps(f), 1, `${message}: the level-up, once the scroll is closed`);
+  assert.deepEqual(f.wire, ["quest jingle", "scroll", "window closed", "level-up jingle"], message);
+}
+
 for (const [how, leave] of Object.entries(LEAVE)) {
-  test(`${how} before the reward keeps stage 11; after it the scroll still comes, once`, async (t) => {
+  test(`${how} before the reward keeps stage 11; after it the scroll still comes, once, and then the level-up`, async (t) => {
     const early = actor(t);
     await until(early, REWARD_LINE);
     await leave(early);
-    h.ticks(early, 12);
-    assert.deepEqual([h.stage(early), pearls(early), fishing(early), scrolls(early)], [11, 0, 0, 0]);
+    h.ticks(early, 20);
+    assert.deepEqual([h.stage(early), pearls(early), fishing(early), levelUps(early)], [11, 0, 0, 0]);
+    assert.deepEqual(early.wire, []);
 
     for (const line of ["Thanks!", LAST_LINE]) {
       const f = actor(t);
       await until(f, line);
       await leave(f);
-      h.ticks(f, 12);
-      assert.deepEqual([h.stage(f), fishing(f), congratulated(f), jingles(f), scrolls(f)], [12, 7175, 1, 1, 1], line);
+      endsWithScroll(f, line);
     }
   });
 }
+
+test("a teleport on any tick from the reward line to the last one never has its landing close the scroll", async (t) => {
+  for (let at = 0; at < 9; at++) {
+    for (const first of ["teleport", "continue"]) {
+      const f = actor(t);
+      await until(f, REWARD_LINE);
+      const message = `tick ${at}, ${first} first`;
+      // A Continue every third tick, as the recording's (t914, t917, t920).
+      for (let i = 0; i <= at; i++) {
+        const group = f.player.getPacketSender().getChatboxGroupId();
+        const next = () => i % 3 === 2 && f.connection.dispatch([{ type: "dialogue_continue", widgetId: (group << 16) | 5, childIndex: -1 }]);
+        if (i === at && first === "teleport") LEAVE["a teleport"](f);
+        await next();
+        if (i === at && first === "continue") LEAVE["a teleport"](f);
+        h.tick(f);
+      }
+      assert.deepEqual(f.wire, [], `${message}: nothing while the teleport is under way`);
+      if (at >= 3) endsWithScroll(f, message);
+      else {
+        h.ticks(f, 20);
+        assert.deepEqual([h.stage(f), fishing(f), f.wire.length], [11, 0, 0], `${message}: the teleport ended the talk first`);
+      }
+    }
+  }
+});
+
+test("leaving for a talk with Holgart, the scroll waits until that is over", async (t) => {
+  const f = actor(t);
+  const holgart = h.spawn(f, 5071, [2717, 3303, 0]);
+  await until(f, "Thanks!");
+  await h.talk(f, holgart);
+  assert.ok(h.shown(f));
+  h.ticks(f, 6);
+  assert.deepEqual([f.wire, congratulated(f), levelUps(f)], [[], 0, 0]);
+  await LEAVE["walking off"](f);
+  endsWithScroll(f, "after Holgart");
+});
 
 test("a logout after the reward keeps it, and nothing is left to run", async (t) => {
   const f = actor(t);
@@ -113,6 +182,21 @@ test("a logout after the reward keeps it, and nothing is left to run", async (t)
   f.player.getDialogueManager().reset();
   h.ticks(f, 6);
   assert.deepEqual([h.stage(f), pearls(f), scrolls(f), congratulated(f)], [12, 1, 0, 0]);
+});
+
+test("a logout while the scroll waits for a teleport or a respawn leaves nothing to run", async (t) => {
+  for (const how of ["a teleport", "a death"]) {
+    const f = actor(t);
+    await until(f, "Thanks!");
+    await LEAVE[how](f);
+    h.tick(f);
+    // As World removes one: the logout event, then the player is gone.
+    h.PM.emitPlayerLogout({ player: f.player, username: f.player.getUsername() });
+    f.player.setRegistered(false);
+    h.ticks(f, 20);
+    assert.deepEqual([h.stage(f), pearls(f), fishing(f), congratulated(f), levelUps(f)], [12, 1, 7175, 0, 0], how);
+    assert.deepEqual(f.wire, [], how);
+  }
 });
 
 test("two Continues of the reward line in one tick reward once; a full pack drops the pearls", async (t) => {
