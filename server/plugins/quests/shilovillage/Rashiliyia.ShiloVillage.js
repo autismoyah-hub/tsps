@@ -89,8 +89,15 @@ module.exports = function attachRashiliyia(api, sv) {
 
   // --- Nazastarool ------------------------------------------------------------------------------
   const FORMS = NPC.NAZASTAROOL;
-  /** Where each form rises, from the dolmen's south-west tile 2892,9487 (t4612, t4682, t4746). */
-  const FORM_OFFSETS = [[-2, -1], [3, -2], [1, -3]];
+  /**
+   * Where a form can rise, from the dolmen's south-west tile 2892,9487: a different tile round it
+   * each time, for every form. These are the captured ones (t4612, t4682, t4746; be4024c7 t2135,
+   * t2265, t2326; 491323d8 t4556, t4789; 59a6ff70 t5415, t5465, t5512; 961aabd8 t648, t756, t823).
+   */
+  const FORM_OFFSETS = [
+    [-2, -1], [3, -2], [1, -3], [2, -2], [2, -3], [-2, 2],
+    [-1, -1], [-1, -3], [0, -2], [2, 2], [-1, -2], [-1, 0],
+  ];
   const FORM_SAYS = [
     ["Who dares disturb Rashiliyia's rest?", "I am Nazastarool! Prepare to die!"],
     ["Quake in fear, for I am reborn!", "Your death will be swift."],
@@ -106,7 +113,7 @@ module.exports = function attachRashiliyia(api, sv) {
     voice: "You hear a disembodied voice fading away into the distance, 'May you perish in the fires of Zamorak's furnace! Rashiliyia's curse is upon you!'", // 1uC0er
   });
   const RUMBLE_SOUND = 1678;
-  const ZOMBIE_SOUND = 920; // zombie_atmospheric1, a tile south-east of where he rises
+  const ZOMBIE_SOUND = 920; // zombie_atmospheric1, near where he rises
   /** The form rises six ticks after the box's continue (t4606 -> t4612); his second shout two ticks on. */
   const RISE_TICKS = 6;
   const SECOND_SHOUT_TICKS = 2;
@@ -446,7 +453,7 @@ module.exports = function attachRashiliyia(api, sv) {
   function riseForm(player, index, dolmen) {
     const previous = forms.get(player)?.npc;
     if (previous) api.removeNpc(previous);
-    const [dx, dy] = FORM_OFFSETS[index];
+    const [dx, dy] = FORM_OFFSETS[Math.floor(Math.random() * FORM_OFFSETS.length)];
     const x = dolmen[0] + dx;
     const y = dolmen[1] + dy;
     const npc = api.spawnNpc({ id: FORMS[index], x, y, z: player.getLocation().getZ(), wanderRadius: 0, owner: player, ownerOnly: true });

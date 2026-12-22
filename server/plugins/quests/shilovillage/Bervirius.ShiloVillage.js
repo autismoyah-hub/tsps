@@ -76,11 +76,15 @@ module.exports = function attachBervirius(api, sv) {
   ]);
 
   // --- Crafting ---------------------------------------------------------------------------------
-  /** Wiki (Bone beads, Beads of the Dead, Bone key): 20 Crafting each, 3, 4 and 3 XP. */
+  /**
+   * Wiki: 20 Crafting each. Each pays 3.5 XP, which shows as 3 or 4 whole points in turn (4, 3, 4 at
+   * be4024c7 t1610, t1617, t1987; 3, 4 at c01f812a t5573, t5581; 4 at 491323d8 t4332); the Wiki's
+   * 3, 4 and 3 are those rounded drops.
+   */
   const CRAFT_LEVEL = 20;
-  const BEADS_XP = 3;
-  const NECKLACE_XP = 4;
-  const KEY_XP = 3;
+  const BEADS_XP = 3.5;
+  const NECKLACE_XP = 3.5;
+  const KEY_XP = 3.5;
   /** Ours: the refusal for the beads and the necklace (the transcript words only the key's). */
   const CRAFT_REFUSAL = "You need a Crafting level of at least 20 to complete this task.";
   const BEADS_DONE_STEP = "TNglOw";

@@ -140,6 +140,9 @@ test("ancient gate: with the beads, the glow line, stage 11, the open gate for t
   assert.equal(shut - open, 2);
 });
 
+/** The stored XP, tenths kept. */
+const agilityXp = (f) => f.player.getSkillManager().getSkills().getExperiences()[h.core.Skill.AGILITY.getIndex()];
+
 test("rocks: without the beads no way down; with them two moves and the lines (t4535-4542); up the other way with its lines (t4891-4897)", async (t) => {
   const bare = h.actor(t, { at: [2929, 9515], stage: STAGE.BEADS });
   await objectClick(bare, [2257, ...ROCK_ABOVE], 1);
@@ -147,6 +150,7 @@ test("rocks: without the beads no way down; with them two moves and the lines (t
   assert.deepEqual(h.at(bare), [2929, 9515]);
 
   const f = h.actor(t, { at: [2929, 9515], stage: STAGE.BEADS, beads: true });
+  const before = agilityXp(f);
   await objectClick(f, [2257, ...ROCK_ABOVE], 1);
   const seen = [];
   for (let i = 0; i < 10; i++) { h.tick(f); seen.push(h.at(f).join()); }
@@ -155,11 +159,13 @@ test("rocks: without the beads no way down; with them two moves and the lines (t
   const down = ["You carefully try to pick your way down the rocks.", "You manage to carefully clamber down."]
     .map((text) => f.messages.find((m) => m.text === text));
   assert.ok(down.every(Boolean));
+  assert.equal(agilityXp(f) - before, 0.5, "half a point each way (be4024c7 t2036, t2485; Wiki)");
   assert.ok(down[1].tick - down[0].tick >= 5, `the second line a few ticks after the landing: ${down.map((m) => m.tick)}`);
 
   await objectClick(f, [2257, ...ROCK_BELOW], 1);
   h.ticks(f, 10);
   assert.deepEqual(h.at(f), [2929, 9515]);
+  assert.equal(agilityXp(f) - before, 1);
   assert.ok(lines(f).includes("You carefully pick your way through the rocks."));
   assert.ok(lines(f).includes("You manage to carefully clamber up."));
 });
@@ -197,27 +203,32 @@ test("Nazastarool: the dolmen box shakes the camera; six ticks after it the zomb
   assert.ok(sounds(f).includes(1678));
   await h.continueLine(f);
   const continued = f.tick;
+  // Every form rises on one of the tiles captured round the dolmen, picked anew each time.
+  const roll = t.mock.method(Math, "random", () => 0.99);
   h.ticks(f, 9);
+  roll.mock.restore();
   const forms = unit().forms;
   const first = forms.get(f.player);
   assert.ok(first, "the zombie rose");
   assert.equal(first.npc.getId(), 5353);
-  assert.deepEqual([first.npc.getLocation().getX(), first.npc.getLocation().getY()], [2890, 9486]);
+  assert.deepEqual([first.npc.getLocation().getX(), first.npc.getLocation().getY()], [2891, 9487]);
   const zombie = said.filter((s) => s.who === 5353);
   assert.deepEqual(zombie.map((s) => s.text), ["Who dares disturb Rashiliyia's rest?", "I am Nazastarool! Prepare to die!"]);
   assert.equal(zombie[0].tick - continued, 6);
 
-  const expected = [[5354, [2895, 9485]], [5355, [2893, 9484]]];
+  const expected = [[5354, 0, [2890, 9486]], [5355, 0.1, [2895, 9485]]];
   for (let index = 0; index < 2; index++) {
     const npc = forms.get(f.player).npc;
     h.PM.emitNpcDeath({ killer: f.player, npc, npcId: npc.getId() });
     h.ticks(f, 8);
     assert.match(h.shown(f)?.text ?? "", /^You defeat Nazastarool/);
     await h.continueLine(f);
+    const nextRoll = t.mock.method(Math, "random", () => expected[index][1]);
     h.ticks(f, 2);
+    nextRoll.mock.restore();
     const next = forms.get(f.player);
     assert.equal(next?.npc.getId(), expected[index][0]);
-    assert.deepEqual([next.npc.getLocation().getX(), next.npc.getLocation().getY()], expected[index][1]);
+    assert.deepEqual([next.npc.getLocation().getX(), next.npc.getLocation().getY()], expected[index][2]);
   }
   const ghost = forms.get(f.player).npc;
   const before = f.messages.length;

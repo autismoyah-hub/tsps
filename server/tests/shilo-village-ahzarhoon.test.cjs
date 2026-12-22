@@ -205,6 +205,8 @@ test("down the rope: the three lines a tick apart, 827 with the second, stage 7 
 
 test("loose rocks: the scroll on Yes's object box (t2644); searched again with it, the empty bookcase (t2648)", async (t) => {
   const f = h.actor(t, { at: [2886, 9318], stage: 7 });
+  const stored = () => f.player.getSkillManager().getSkills().getExperiences()[h.core.Skill.AGILITY.getIndex()];
+  const before = stored();
   await h.clickObject(f, LOOSE_ROCKS[0], LOOSE_ROCKS.slice(1), 1);
   assert.match(shownText(f), /^You can see that there is something hidden behind some rocks/);
   assert.equal(slot(f, TATTERED), -1, "nothing before the Yes");
@@ -215,6 +217,7 @@ test("loose rocks: the scroll on Yes's object box (t2644); searched again with i
   assert.match(shownText(f), /^You carefully manage to remove enough rocks/);
   assert.equal(h.shown(f).who, "ItemStatementDialogue");
   assert.ok(slot(f, TATTERED) >= 0);
+  assert.equal(stored() - before, 1.5, "1.5 Agility XP (be4024c7 t1086; Wiki)");
   await h.continueLine(f);
   await h.clickObject(f, LOOSE_ROCKS[0], LOOSE_ROCKS.slice(1), 1);
   assert.equal(shownText(f), "You see nothing here but an empty bookcase behind some rocks.");

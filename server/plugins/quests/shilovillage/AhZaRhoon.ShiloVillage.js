@@ -22,7 +22,7 @@
  *   apart with human_dig (830) and then 827, the box, the Spirit of Zadimus rising in smoke for his line,
  *   and on its continue the corpse turned into the bone shard in its slot (t3199-3227); stage 8 stays;
  * - leaving Ah Za Rhoon at stage 7 by any way out is stage 8 (a glory teleport at t2885).
- * The strange looking stone, the smashed table, the waterfall rocks and the stone-plaque were not played
+ * The smashed table and the waterfall rocks were not played
  * in the capture: their transcript lines and the old handling are kept.
  */
 module.exports = function attachAhZaRhoon(api, sv) {

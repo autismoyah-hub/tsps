@@ -19,6 +19,13 @@ plugin is `server/plugins/quests/quests/ShiloVillage.Quest.js` with its units in
 `server/plugins/quests/shilovillage/`; the words are the "Shilo Village", "Mosol Rei", "Trufitus" and "Yanni
 Salika" transcript pages, corrected from the same capture in osrsreboxed-db's `capture-sources.json`.
 
+Checked again on 2026-12-22 against four normal-world recordings on rsprox.com, cited by their first eight letters:
+[be4024c7](https://rsprox.com/recordings/be4024c7792b44e69dfc38272648832b/) (revision 243, the whole quest from
+Trufitus on), [59a6ff70](https://rsprox.com/recordings/59a6ff70e49b49f29d121f34b536292e/) (243),
+[c01f812a](https://rsprox.com/recordings/c01f812a6820446b8548e7fba08ddf07/) (243) and
+[f4b5faa8](https://rsprox.com/recordings/f4b5faa8dee14ade869d24513e9f9d26/). Ticks without a name are the first
+capture's.
+
 ## Stages (varp 116, zombiequeen)
 
 | Value | Set by (capture tick) |
@@ -26,7 +33,7 @@ Salika" transcript pages, corrected from the same capture in osrsreboxed-db's `c
 | 1 | the continue of Trufitus's "adventuring." line, which also takes the Wampum belt (t1926) |
 | 2 | Trufitus's answer to "Erm, I don't know where to look?" (t1935); the mound's Look-at sets nothing |
 | 3 | Search on the mound of earth (t2459) |
-| 4 | the spade's Dig beside the mound (t2464) |
+| 4 | the spade's Dig beside the mound (t2464), from stage 1 on: the search is not needed (be4024c7 t946) |
 | 5 | the continue of the light's object box at the fissure (t2511) |
 | 6 | the rope on the fissure (t2547) |
 | 7 | down into Ah Za Rhoon (t2566) |
@@ -68,6 +75,12 @@ palm trees' Search, t3972), 2 hillside entrance. The palm trees themselves stay,
 - **The dig** is the spade's Dig option: sequence 831 and sound 1470, the five lines two ticks apart, the fissure
   (2218) on the fifth (t2464-2472). The dug fissure is the mound again 49 ticks later (t2521); a re-dig plays 830
   then 846 with its box (t2539-2543).
+- **The strange looking stone.** The chisel on it plays 827, and a tick later the plaque comes with its object box
+  and 5 Crafting XP (be4024c7 t1029-1030; Wiki).
+- **Crafting XP.** The beads, the necklace and the bone key pay 3.5 each: live's drops alternate 4, 3, 4 (be4024c7
+  t1610, t1617, t1987) and 3, 4 (c01f812a t5573, t5581). The Wiki lists 3, 4 and 3.
+- **Agility XP.** 3 for the climb down the fissure, 1 for the narrow gap, 1.5 for the loose rocks and 0.5 each way
+  for the rocks in Rashiliyia's tomb (Wiki; be4024c7 t1008, t1051, t1086, t2036, t2485 agree).
 - **Ah Za Rhoon.** Items come on the Yes branch at the object box; repeat searches have their own lines; the
   gallows' "You search the gallows..." comes three ticks before its box. The tattered scroll opens interface 220
   and the crumpled scroll 222 (messagescroll_handwriting) with the captured lines from line 3 (t2652, t2711).
@@ -76,7 +89,8 @@ palm trees' Search, t3972), 2 hillside entrance. The palm trees themselves stay,
   Dropping the corpse is the same as burying it in the wrong place (t2763).
 - **Cairn Isle's bridge.** The roll comes a tick after crossing x 2779 (all four captured rolls). A fall is "You
   fall!", sound 2493, a walk through the river to 2782,2971 with a splash (68) and sound 1658, then twelve ticks
-  later two lines and three hits (t3394-3410).
+  later two lines, three hits of floor(HP / 10) and 1 Agility XP (t3394-3410 at 54 HP: 5 each; be4024c7 t1478 and
+  t2656, f4b5faa8 t2208 at 74: 7 each; c01f812a t4769 at 64: 6 each). The Wiki says floor(HP / 11).
 - **Bervirius' tomb.** The crawl's teleport comes on the third box, with 827 on the second (t3513-3519, t5224-5227);
   the dolmen gives each item as its object box shows (t3600-3604); Bervirius' notes open interface 222
   (t3679); the locating crystal asks first and drains a prayer point (t3660-3666).
@@ -84,12 +98,15 @@ palm trees' Search, t3972), 2 hillside entrance. The palm trees themselves stay,
   ancient gate opens for two ticks with sound 69. The rocks are two moves each way with their lines (down
   t4086-4093, up t4891-4897). Each bone is sequence 832 with an object box and a per-player door leaf (2248-2250);
   after the third the doors open by themselves (2251/2252, sound 46) and walk the player in (t4591-4599). The
-  tomb exit's Open is always locked; the bone key lets the player out (t4902-4911).
-- **Nazastarool.** The dolmen's box with a camera shake and sound 1678; the zombie at 2890,9486 six ticks after
-  its continue, "Who dares disturb Rashiliyia's rest?" then "I am Nazastarool! Prepare to die!" (t4605-4616). Each
-  death box comes seven ticks after the death animation, and the next form a tick after its continue (skeleton
-  2895,9485, ghost 2893,9484). No form drops the remains: after the ghost, the chat lines, then the two boxes,
-  and an owned ground item 609 on 2893,9487 for 200 ticks (t4837-4842). Taking it sets 14 (t4850).
+  tomb exit's Open is always locked (t4902-4911); the bone key on it is three lines two ticks apart, sound 2410 with
+  the first, and outside two ticks after the last (be4024c7 t2496-2504, 59a6ff70 t5728-5736).
+- **Nazastarool.** The dolmen's box with a camera shake and sound 1678; the zombie six ticks after its continue,
+  "Who dares disturb Rashiliyia's rest?" then "I am Nazastarool! Prepare to die!" (t4605-4616). Each death box
+  comes seven ticks after the death animation, and the next form a tick after its continue. Each rises on a
+  different tile round the dolmen every time (twelve tiles over be4024c7 t2135-2326, 491323d8 t4556-4789, 59a6ff70
+  t5415-5512, 961aabd8 t648-823 and the older capture); ours picks one of those. No form drops the remains: after
+  the ghost, the chat lines, then the two boxes, and an owned ground item 609 on 2893,9487 for 200 ticks
+  (t4837-4842). Taking it sets 14 (t4850).
 - **The ending.** The remains on Bervirius' dolmen: the object box, the mist at 2767,9367, Rashiliyia (5352) for
   her two lines, then "Without warning the spirit of Rashiliyia disappears.", the mist again and the completion
   (t5245-5257). The scroll lists "2 Quest Points", "Access to Shilo Village", "3,875 Crafting XP".
@@ -97,8 +114,6 @@ palm trees' Search, t3972), 2 hillside entrance. The palm trees themselves stay,
 
 ## Recorded differences (Wiki values kept)
 
-- Cairn Isle's bridge fall: the Wiki's three hits of floor(HP / 11); the capture shows floor(HP / 10) (54 HP: 5,5,5
-  at t3410; 39 HP: 3,3,3 at t3457).
 - Crafting the beads, the necklace and the bone key: the Wiki's 20 Crafting.
 
 ## Not covered
@@ -106,8 +121,8 @@ palm trees' Search, t3972), 2 hillside entrance. The palm trees themselves stay,
 - Ours: the courtyard mist's and the zombie gas's chances (the capture shows one of each; the Wiki says "a
   chance"); the number of Mosol's undead (1-3: the capture shows three and one); his undead going after 500 ticks;
   "Don't warn me again" being remembered; the crystal's brighter tiers and their distances.
-- Not captured: the strange looking stone, the smashed table and raft, the waterfall rocks, the stone-plaque,
-  dropping the crystal, pommel or beads, the loose rocks' falling ceiling.
+- Not captured: the smashed table and raft, the waterfall rocks, dropping the crystal,
+  pommel or beads, the loose rocks' falling ceiling.
 - Yanni's fifth quote-menu option ("Is there anything else interesting to do around here?") lives on One Small
   Favour's page; the stage-9 Trufitus lines that differ from stage 8 are not split out.
 - Live keeps a dead Nazastarool form standing until its box; ours removes it at the death.
