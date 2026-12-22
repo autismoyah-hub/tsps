@@ -261,6 +261,7 @@ module.exports = function registerWitchsPotionQuest(api) {
     completionJingleId: 154,
     xpRewards: [{ skillId: Skill.MAGIC.getIndex(), amount: 325, label: "Magic" }],
     scrollItemId: ItemIdentifiers.EYE_OF_NEWT,
+    scrollItemZoom: 400, // if_setobject (rsprox.com d0d49b03 tick 1259)
     buildJournal,
     journalAsSent: true,
     onReward: reward,

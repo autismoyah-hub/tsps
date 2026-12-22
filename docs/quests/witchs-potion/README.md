@@ -19,6 +19,9 @@ not on screen.
 
 ## Findings
 
+- **fixed** Burning a cooked meat took two ticks and set the busy varbit; the one meat carried now burns on the tick it is used
+  ([d0d49b03 tick 921](https://rsprox.com/recordings/d0d49b036f294dd896da637d77e4861c/?from=921&to=921#921)). Several still go through the menu, which no recording shows.
+- **fixed** The scroll's eye of newt is at zoom 400 ([d0d49b03 tick 1259](https://rsprox.com/recordings/d0d49b036f294dd896da637d77e4861c/?from=1259&to=1259#1259)).
 - **fixed** The journal showed its own short summary at every stage; it now sends the captured lines.
 - **fixed** No second rat's tail dropped while one was carried; live drops one (`20261014T020026-df49f48` ticks 680-682).
 - **fixed** Hetty's and the player's lines used the default chat head; the captured animations now play.
