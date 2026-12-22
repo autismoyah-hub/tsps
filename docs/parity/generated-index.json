@@ -4560,7 +4560,7 @@
       }
     },
     "Minigames/Tithe Farm": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-22",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/Tithe_Farm",
         "revid": 15370294,
@@ -4568,12 +4568,12 @@
         "latestChangeDate": "2025-10-01"
       },
       "publicArchive": {
-        "query": "text:Tithe Farm",
-        "totalHits": 4,
-        "qualifyingHits": 3,
-        "newestQualifyingId": "948",
-        "newestQualifyingDate": "2025-12-01",
-        "newestQualifyingRevision": 235,
+        "query": "npc:6920 OR loc:27383 OR loc:27430 OR loc:27431 OR loc:27445 OR varbit:4900 OR varbit:4893 OR interface:241",
+        "totalHits": 2,
+        "qualifyingHits": 2,
+        "newestQualifyingId": "3028",
+        "newestQualifyingDate": "2025-06-20",
+        "newestQualifyingRevision": 231,
         "newestQualifyingWorldActivity": "-"
       }
     },

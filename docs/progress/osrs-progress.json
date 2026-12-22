@@ -47214,61 +47214,138 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:Tithe Farm"
+              "npc:6920",
+              "loc:27383",
+              "loc:27430",
+              "loc:27431",
+              "loc:27445",
+              "varbit:4900",
+              "varbit:4893",
+              "interface:241"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "4792a75c01e68a9a2ee09da9285d0cdf19131e85",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Tithe Farm core flows, refusal/failure states, and logout/recovery edge cases."
+                "At the seed table, answer \"Nothing\" once, then take Bologano and Logavano seeds. Try to take a second seed type while holding one, and try a crop above your level.",
+                "Click the farm door with no seeds. Go in and answer Farmer Gricoller with \"Tell me how to grow these crops.\" and with \"I don't want to do this anymore.\".",
+                "Grow one Bologano and one Logavano plant to harvest, using Gricoller's fertiliser on one plant and Gricoller's can on another. Clear a dead plant and a living one with a spade.",
+                "Deposit fruit until the sack passes 75 and then 100. Leave through the door with seeds, fruit and fertiliser still held.",
+                "Talk to Farmer Gricoller, open the reward shop, buy one item, refund one, and try one you cannot afford.",
+                "Log out in the field with plants growing and log back in."
               ]
             },
             "aspects": [
               {
                 "id": "entry-plot-and-level-rules",
                 "name": "Entry, plot and level rules",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:af6afa0d78294779aa9b7d8bdf23f8a5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 489",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Seed table t201-219: menu, amount prompt (1-10000), 1,000 Golovanova seeds, animation 832 and the \"You grab some seeds.\" box.",
+                      "Farm door t225-249: Gricoller's question, the \"I'm an expert\" answer, varbit 4909, fade, both door sounds, arrival at 1806,3501, overlay 241.",
+                      "Leaving by the door t5367-5379: no question, fade, landing at 1804,3501, seeds, fertiliser and score removed two ticks later."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/af6afa0d78294779aa9b7d8bdf23f8a5/?from=201&to=250"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Differs on main, not fixed yet: the seed table's menu title, its Nothing option, the prompt text, the animation and the box.",
+                  "Differs on main, not fixed yet: Gricoller's question at the door, the fade, the door sounds and the minigame teleport line.",
+                  "Differs on main, not fixed yet: our door asks \"Leave and discard this batch\" or \"Stay\"; live asks nothing.",
+                  "No recording found: the refusals (level, no seeds, a second seed type), the other two answers at the door, and logging out in the field."
                 ]
               },
               {
                 "id": "crop-run-state-machine",
                 "name": "Crop run state machine",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:af6afa0d78294779aa9b7d8bdf23f8a5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 489",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Golovanova planting t322-323, watering t325-326, 100 ticks a stage, a dry plant dead at 100 ticks and its plot empty 100 ticks later (t1189, t1289, t1389; 30 samples).",
+                      "Harvest t1425-1426: animation 830, sound 1470, 1 fruit and 6 XP on the next tick.",
+                      "The plot in the south alcove at 1820,3482, planted t1143 and watered t1146."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/af6afa0d78294779aa9b7d8bdf23f8a5/?from=321&to=333"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Differs on main, fixed on branch fix/tithe-farm-rsprox-parity: the tick of every planting, watering and harvest, the drawn water, dead plants that never cleared, and the missing alcove plot.",
+                  "No recording found: Bologano and Logavano, Gricoller's fertiliser, Gricoller's can, and clearing a plant with a spade."
                 ]
               },
               {
                 "id": "objectives-and-rewards",
                 "name": "Objectives and rewards",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:af6afa0d78294779aa9b7d8bdf23f8a5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 489",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Deposit of 105 fruit t4691-4692: 100 taken, 9,060 XP, points 0 to 35, the 75-fruit line and the 100-fruit box.",
+                      "Deposit of 20 fruit t5359-5360: 120 XP, points 35 to 41, no line and no box."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/af6afa0d78294779aa9b7d8bdf23f8a5/?from=4688&to=4712"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Differs on main, fixed on branch fix/tithe-farm-rsprox-parity: the deposit's animation, sound and tick, both bonus texts, and a line of ours that live does not send.",
+                  "Differs on main, not fixed yet: the sack shows full (27432) after a deposit, once for 19 ticks (t4692-4711).",
+                  "No recording found: the reward shop, refunds, Auto-weed and the Bologa unlock."
                 ]
               },
               {
                 "id": "farm-mechanics-and-cleanup",
                 "name": "Farm mechanics and cleanup",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:af6afa0d78294779aa9b7d8bdf23f8a5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 489",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Overlay 241 opens three ticks after arrival (t249) and closes as the player steps to the door (t5374).",
+                      "Leaving returns the score to 0 and removes seeds and fertiliser at t5377."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/af6afa0d78294779aa9b7d8bdf23f8a5/?from=5367&to=5380"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Differs on main, not fixed yet: the overlay opens at once on entry.",
+                  "No recording found: logging out, dying or teleporting out of the field, and the seed box in the farm."
                 ]
               }
             ]
