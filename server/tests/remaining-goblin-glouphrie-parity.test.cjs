@@ -407,7 +407,7 @@ test('LOTG potion needs no equipment and the temple route reaches freed Zanik', 
   const drink = { player: p, itemId: I.GOBLIN_POTION_4_, option: 'Drink' };
   h.hooks.onItemAction[0](drink);
   assert.equal(h.quest.getStage(p), 16);
-  assert.match(p.messages.at(-1), /remove your equipment/);
+  assert.match(p.manager.getCurrent().getText(), /^You must unequip all of your items/);
 
   p.equipment.length = 0;
   h.hooks.onItemAction[0]({ player: p, itemId: I.GOBLIN_POTION_4_, option: 'Drink' });
@@ -475,7 +475,7 @@ test('LOTG potion ignores empty equipment placeholders but refuses a real worn i
   worn.equipment.push(new core.Item(I.GOBLIN_MAIL, 1));
   worn.items.set(I.GOBLIN_POTION_4_, 1);
   h.hooks.onItemAction[0]({ player: worn, itemId: I.GOBLIN_POTION_4_, option: 'Drink' });
-  assert.match(worn.messages.at(-1), /remove your equipment/);
+  assert.match(worn.manager.getCurrent().getText(), /^You must unequip all of your items/);
   assert.equal(h.quest.getStage(worn), 16, 'a real equipped item still refuses the potion');
 });
 
@@ -519,10 +519,11 @@ test('LOTG temple spawns and guard mail use the capture 1694 ids and tiles', () 
   });
   assert.equal(mailFor(N.GUARD_155, I.BLACK_GOBLIN_MAIL, 3733, 4320), false, 'white guard rejects black mail');
 
-  const passAt = (guard, x, y, mail) => {
+  const passAt = (guard, x, y, mail, ticks = 0) => {
     p.getEquipment = () => ({ get: () => ({ getId: () => mail }) });
     p.moveTo(new core.Location(x, y, 0));
     npcInteraction(h, p, guard, 2, actions(['Talk-to', 'Pass']));
+    h.tick(ticks);
     return [p.getLocation().getX(), p.getLocation().getY()];
   };
   const guardTos = [
@@ -537,14 +538,14 @@ test('LOTG temple spawns and guard mail use the capture 1694 ids and tiles', () 
   });
   assert.deepEqual(passAt(N.GUARD_154, 3754, 4329, I.BLACK_GOBLIN_MAIL), [3752, 4328],
     'actual cardinal guard approach reverses through the black mouth');
-  assert.deepEqual(passAt(N.GUARD_154, 3754, 4329, I.WHITE_GOBLIN_MAIL), [3752, 4328],
+  assert.deepEqual(passAt(N.GUARD_154, 3754, 4329, I.WHITE_GOBLIN_MAIL, 3), [3752, 4328],
     'wrong mail from the cardinal inside approach is thrown out');
-  assert.equal(condition({ player: p, npcId: N.GUARD_154, stepId: 'uDN0yd' }), true);
+  assert.equal(p.manager.getCurrent().getText(), 'You are thrown out of the Huzamogaarb enclave.');
   assert.deepEqual(passAt(N.GUARD_154, 3752, 4329, I.WHITE_GOBLIN_MAIL), [3752, 4329],
     'wrong mail from the outside cardinal approach does not enter');
   assert.deepEqual(passAt(N.GUARD_155, 3733, 4320, I.BLACK_GOBLIN_MAIL), [3733, 4320],
     'denied entry does not move');
-  assert.deepEqual(passAt(N.GUARD_155, 3731, 4320, I.BLACK_GOBLIN_MAIL), [3733, 4320],
+  assert.deepEqual(passAt(N.GUARD_155, 3731, 4320, I.BLACK_GOBLIN_MAIL, 3), [3733, 4320],
     'wrong mail exit is thrown out');
   assert.equal(p.flags.has('movement:ignore-clipping'), false, 'scoped clipping flag is restored');
 
@@ -690,6 +691,7 @@ test('LOTG Bighead unlocks keys and the six keys open the crypt', () => {
   ];
   for (const [priest, key, tribe] of priestKeys) {
     npcInteraction(h, p, priest, 2, actions(['Talk-to', 'Pickpocket', null, null]));
+    h.tick(1);
     assert.equal(p.items.get(key), 1, `${tribe} priest ${priest} gives its own key`);
   }
   npcInteraction(h, p, N.PRIEST_12, 2, actions(['Talk-to', 'Pickpocket', null, null]));
@@ -1560,6 +1562,7 @@ test('LOTG lost or full-bag priest keys can be re-earned without a permanent key
   h.quest.setStage(p, 34);
   p.attrs.set('quest.land_of_the_goblins.keys', 1 << 0); // key previously stolen, item lost
   npcInteractionWith(h, p, priest(N.PRIEST_12), 2, actions(['Talk-to', 'Pickpocket']));
+  h.tick(1);
   assert.equal(p.items.get(I.SARAGORGAK_KEY), 1, 'lost key is pickpocketed again');
 
   const full = player();
