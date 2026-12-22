@@ -185,10 +185,19 @@ function milker(t, items, amulet = null) {
 }
 const milk = (f) => f.connection.dispatch([{ type: "object_option", id: COW.loc, x: COW.x, y: COW.z, clickType: COW.op }]);
 const amount = (f, id) => f.player.getInventory().getAmount(id);
-/** The ticks buckets filled on, counted from the tick the milking animation began. */
+/** Walks to the cow and milks: the Milk op runs the tick after the arrival (1718 ticks 2208-2209). */
+function milkFor(f, ticks) {
+  for (let i = 0, at = f.player.getLocation(); i < ticks; i++) {
+    worldTick(h, f);
+    if (!f.player.getLocation().equals(at)) f.op = f.tick + 1;
+    at = f.player.getLocation().clone();
+  }
+}
+/** The ticks buckets filled on, counted from the op; the milking animation plays on those ticks (3179 tick 11866, 1718 tick 2211). */
 const fills = (f) => {
-  const from = f.animations.find((a) => a.id === MILKING).tick;
-  return f.messages.filter((m) => m.text === "You milk the cow.").map((m) => m.tick - from);
+  const ticks = f.messages.filter((m) => m.text === "You milk the cow.").map((m) => m.tick - f.op);
+  assert.deepEqual(f.animations.filter((a) => a.id === MILKING).map((a) => a.tick - f.op), ticks);
+  return ticks;
 };
 const sounds = (f) => f.calls.filter((c) => c.name === "sendSoundEffect" && c.args[0] === MILK_SOUND).length;
 
@@ -196,7 +205,7 @@ test("one click fills every bucket: after 2 ticks, then every 8, or every 6 with
   for (const [amulet, expected] of [[null, [2, 10, 18]], [I.COWBELL_AMULET, [2, 8, 14]], [I.COWBELL_AMULET_2, [2, 8, 14]]]) {
     const f = milker(t, [I.BUCKET, I.BUCKET, I.BUCKET], amulet);
     await milk(f);
-    h.ticks(f, 30);
+    milkFor(f, 30);
     assert.deepEqual(fills(f), expected);
     assert.equal(sounds(f), 3);
     assert.deepEqual([amount(f, I.BUCKET), amount(f, I.BUCKET_OF_MILK)], [0, 3]);
@@ -206,7 +215,7 @@ test("one click fills every bucket: after 2 ticks, then every 8, or every 6 with
 test("a bucket used on the cow takes a tick more for the first", async (t) => {
   const f = milker(t, [I.BUCKET, I.BUCKET]);
   await f.connection.dispatch([{ type: "inventory_use_on", slot: 0, itemId: I.BUCKET, target: { kind: "loc", id: COW.loc, x: COW.x, y: COW.z } }]);
-  h.ticks(f, 20);
+  milkFor(f, 25);
   assert.deepEqual(fills(f), [3, 11]);
 });
 

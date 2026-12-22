@@ -3,7 +3,7 @@
  *
  *   Dairy cow > Milk            empty bucket -> bucket of milk (milking animation), then the next
  *                               one until they run out; with no empty bucket, a bottomless milk
- *                               bucket fills a use every 7 ticks
+ *                               bucket fills a use every 7 ticks (6 with the cowbell amulet)
  *   Dairy cow > Steal-cowbell   15 Thieving, 16 XP; success 50%@1 -> 78%@99,
  *                               stuns you on failure
  *
@@ -25,7 +25,7 @@ const MILKING_ANIMATION = new Animation(2305);
 const MILK_SOUND = 372;
 /**
  * The first bucket comes two ticks after the Milk op (rsprox 1718 ticks 2209-2211; 3179 ticks
- * 11608-11611, a tick more from the arrival) and each one after it eight ticks later without a click
+ * 11864-11866 and 11870-11872) and each one after it eight ticks later without a click
  * (3179). Wiki (Bucket of milk): "Left-clicking a dairy cow [...] is 3 ticks, using a bucket is 4
  * ticks. Auto-milking after either of those two methods is 8 ticks."
  */
@@ -82,7 +82,6 @@ function milkBuckets(player, firstTicks) {
   const token = {};
   milking.set(player, token);
   const fillAfter = (ticks) => {
-    player.performAnimation(MILKING_ANIMATION);
     // Keyed on the index, so a walk click or another interaction ends it.
     token.task = new pluginApi.core.CountdownTask(player.getIndex(), ticks, () => {
       if (milking.get(player) !== token) return;
@@ -97,7 +96,6 @@ function milkBuckets(player, firstTicks) {
         return;
       }
       milking.delete(player);
-      player.performAnimation(Animation.DEFAULT_RESET_ANIMATION);
     });
     TaskManager.submit(token.task);
   };
@@ -109,6 +107,8 @@ function fillBucket(player) {
   filledOn.set(player, pluginApi.core.World.getProcessCycle());
   player.getInventory().deleteNumber(ItemIdentifiers.BUCKET, 1);
   player.getInventory().adds(ItemIdentifiers.BUCKET_OF_MILK, 1);
+  // Live animates on the fill tick, not on the click (rsprox 3179 t11866, 1718 t2211).
+  player.performAnimation(MILKING_ANIMATION);
   // rsprox: a spam line (10 recordings), with the sound (1718 tick 2211).
   player.getPacketSender().sendTypedMessage(pluginApi.core.ChatType.SPAM, "You milk the cow.");
   player.getPacketSender().sendSoundEffect(MILK_SOUND, 1, 0);
