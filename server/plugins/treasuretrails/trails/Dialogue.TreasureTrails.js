@@ -173,13 +173,18 @@ function named(text, player) {
   return require("../../npcs/NpcDialogues.plugin").formatPlayerText(out, player);
 }
 
+/** One spoken line as a dialogue; `expression` is a recorded chathead animation, else the default one. */
+function spokenLine(player, npcId, index, line) {
+  return line.player != null ? new core.PlayerDialogue(index, named(line.player, player), line.expression) :
+    new core.NpcDialogue(index, npcId, named(line.npc, player), undefined, line.expression);
+}
+
 /** Plays spoken lines, then `onEnd` (if any) once the player has continued past them. */
 function play(player, npcId, spoken, onEnd) {
   // A dialogue of only an action never shows, so its action would never run.
   if (!spoken.length) { onEnd?.(); return; }
   const chain = new core.DialogueChainBuilder();
-  spoken.forEach((line, index) => chain.add(line.player != null ? new core.PlayerDialogue(index, named(line.player, player)) :
-    new core.NpcDialogue(index, npcId, named(line.npc, player))));
+  spoken.forEach((line, index) => chain.add(spokenLine(player, npcId, index, line)));
   if (onEnd) chain.add(new core.ActionDialogue(spoken.length, { execute: onEnd }));
   chain.add(new core.EndDialogue(spoken.length + 1));
   player.getDialogueManager().startDialogues(chain);
@@ -192,8 +197,7 @@ function play(player, npcId, spoken, onEnd) {
 function playHandOver(player, npcId, before, give, itemId, text, after = []) {
   const chain = new core.DialogueChainBuilder();
   let index = 0;
-  const say = line => chain.add(line.player != null ? new core.PlayerDialogue(index++, named(line.player, player)) :
-    new core.NpcDialogue(index++, npcId, named(line.npc, player)));
+  const say = line => chain.add(spokenLine(player, npcId, index++, line));
   before.forEach(say);
   chain.add(new core.ActionDialogue(index++, { execute: give }));
   chain.add(new core.ItemStatementDialogue(index++, itemId, text));
