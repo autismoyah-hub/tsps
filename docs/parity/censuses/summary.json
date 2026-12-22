@@ -104,8 +104,8 @@
     "totalAspects": 2094,
     "mainModeAspects": 2093,
     "variantModeAspects": 1,
-    "itemsWithStaleImplementedIn": 26,
-    "staleImplementedInPathCount": 77,
+    "itemsWithStaleImplementedIn": 25,
+    "staleImplementedInPathCount": 74,
     "byCategory": [
       {
         "category": "Core engine",
@@ -162,10 +162,10 @@
         "mainModeAspects": 204,
         "states": {
           "unimplemented": 0,
-          "unverified": 196,
+          "unverified": 193,
           "cache-verified": 0,
           "wiki-verified": 1,
-          "rsprox-partial": 7,
+          "rsprox-partial": 10,
           "rsprox-full": 0,
           "known-divergence": 0,
           "stale": 0
