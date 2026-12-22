@@ -47223,7 +47223,7 @@
               "varbit:4893",
               "interface:241"
             ],
-            "verifiedCommit": "7c160868e82a644ac65efd07b4aa5daca23655c4",
+            "verifiedCommit": "28752c85e2609626ed2063a65465541b49cc0b69",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -47292,7 +47292,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Differs on main, not fixed yet: a planting, watering or harvest changes the plot on the swing's tick, not the next; watering and harvesting after a walk swing one tick after the last step, not two; a can used on a Golovanova plant does not draw its water; dead plants never clear; the alcove plot is missing.",
+                  "Differs on main, not fixed yet: a planting, watering or harvest changes the plot on the swing's tick, not the next; watering and harvesting after a walk swing one tick after the last step, not two; a can used on a Golovanova plant does not draw its water; dead plants never clear; the alcove plot is missing; a harvest does not enter the loot tracker (scripts 7197 and 7198, t1426, all 120 harvests); the busy varbit (12393) is not set from the swing to the landing of a walked watering or harvest (t520-521, t1425-1426; 432 of 432).",
                   "No public recording: Bologano and Logavano, the plants' left-click Water option, a harvest from beside the plant, Gricoller's fertiliser, Gricoller's can, and clearing a plant with a spade."
                 ]
               },
@@ -47319,7 +47319,7 @@
                 ],
                 "uncovered": [
                   "Differs on main, not fixed yet: the deposit's animation, sound and ticks, both bonus texts, and a line of ours that live does not send.",
-                  "Differs on main, not fixed yet: the sack shows full (27432) after a deposit, once for 19 ticks (t4692-4711).",
+                  "Differs on main, not fixed yet: the sack shows full (27432) after a deposit, once for 19 ticks (t4692-4711; full again at t5360); the busy varbit is set from a walked deposit's swing to its landing (t5359-5360) or until the box closes (t4691-4693); a click sent for the empty sack while it shows full does nothing (t4692-4693).",
                   "No public recording: the reward shop, refunds, Auto-weed and the Bologa unlock."
                 ]
               },
