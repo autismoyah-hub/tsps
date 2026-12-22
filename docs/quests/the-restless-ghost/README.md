@@ -27,7 +27,8 @@ Newest first.
   varp 107 0 -> 1 ([b63de824 tick 2327, rev 243](https://rsprox.com/recordings/b63de824bdba4e69aa92d65753388aa8/?from=2320&to=2330#t2327)).
 - **fixed** The skull left the inventory and varp 107 turned 5 with the "You put the skull in the coffin." message;
   live does both a tick later, as the release scene starts
-  ([ticks 2634-2635](https://rsprox.com/recordings/b63de824bdba4e69aa92d65753388aa8/?from=2632&to=2637#t2634)).
+  ([ticks 2634-2635](https://rsprox.com/recordings/b63de824bdba4e69aa92d65753388aa8/?from=2632&to=2637#t2634)). A logout, death or
+  teleport in that tick keeps the skull, and it can be placed again.
 - **fixed** The release scene ended by closing the ghost's chatbox and the fade overlay and clearing the busy varbit
   12393. Live fades out and in there, keeps the chatbox and stays busy until the scroll three ticks later, and clears
   12393 and the overlay when the scroll closes ([ticks 2654-2661](https://rsprox.com/recordings/b63de824bdba4e69aa92d65753388aa8/?from=2652&to=2662#t2654)). The scroll's skull is

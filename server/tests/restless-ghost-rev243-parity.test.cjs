@@ -132,6 +132,55 @@ test("a logout before the skull has gone keeps it, and one after the scene's exi
   assert.equal(prayer() - before, paid);
 });
 
+test("a teleport or death in the tick between keeps the skull, and it can be placed again", async (t) => {
+  const { core } = h;
+  const f = actor(t, { stage: 4, at: [3248, 3193, 0], items: [SKULL] });
+  const kept = () => {
+    assert.equal(inv(f, SKULL), 1);
+    assert.equal(h.stage(f), 4);
+    assert.equal(f.player.getAttribute("restless-ghost:release-pending") || 0, 0);
+    assert.equal(f.player.getPacketSender().getVarbit(BUSY) || 0, 0);
+    assert.equal(f.player.getPrivateArea() ?? null, null);
+    f.messages.length = 0;
+  };
+  await placeSkull(f);
+  f.player.moveTo(new core.Location(3210, 3220, 0));
+  h.ticks(f, 3);
+  assert.deepEqual(at(f), [3210, 3220, 0]);
+  kept();
+
+  f.player.moveTo(new core.Location(3248, 3193, 0));
+  h.ticks(f, 2);
+  await placeSkull(f);
+  f.player.setTeleporting(true); // cast, not yet gone
+  h.tick(f);
+  f.player.setTeleporting(false);
+  kept();
+
+  await placeSkull(f);
+  const hitpoints = f.player.getHitpoints();
+  f.player.getSkillManager().setCurrentLevel(core.Skill.HITPOINTS, 0, true);
+  h.tick(f);
+  f.player.getSkillManager().setCurrentLevel(core.Skill.HITPOINTS, hitpoints, true);
+  kept();
+
+  await placeSkull(f);
+  h.tick(f);
+  assert.equal(inv(f, SKULL), 0);
+  assert.equal(f.player.getPacketSender().getVarbit(BUSY), 1);
+});
+
+test("a teleport cast in the three ticks before the scroll keeps its own hold, and the quest still completes once", async (t) => {
+  const f = actor(t, { stage: 4, at: [3248, 3193, 0], items: [SKULL] });
+  await placeSkull(f);
+  h.ticks(f, 21);
+  assert.deepEqual(at(f), [3247, 3193, 0]);
+  f.player.getMovementQueue().setBlockMovement(true); // TeleportHandler.teleport's
+  h.ticks(f, 2);
+  assert.equal(h.stage(f), 5);
+  assert.equal(f.player.getMovementQueue().isMovementBlocked(), true);
+});
+
 test("a second click in the tick between places the skull once", async (t) => {
   const f = actor(t, { stage: 4, at: [3248, 3193, 0], items: [SKULL] });
   await placeSkull(f);

@@ -41,6 +41,9 @@ module.exports = function registerRestlessGhostQuest(api) {
   const SKULL_TAKEN_VARBIT = 2130;
   const COFFIN_SKULL_VARBIT = 2129;
   const SKELETON_HIDDEN_VARBIT = 2128;
+  const COFFIN_TILE = new Location(3249, 3192, 0);
+  /** The coffin's edge and a running step taken in the tick before the scene. */
+  const COFFIN_REACH = 4;
   const FINISH_ATTRIBUTE = "restless-ghost:release-pending";
   const QUEST_KEY = "the_restless_ghost";
   const BUSY_VARBIT = 12393;
@@ -307,7 +310,7 @@ module.exports = function registerRestlessGhostQuest(api) {
 
   function atCoffin(event) {
     const at = event.object.getLocation();
-    return at.getX() === 3249 && at.getY() === 3192 && at.getZ() === 0;
+    return at.getX() === COFFIN_TILE.getX() && at.getY() === COFFIN_TILE.getY() && at.getZ() === COFFIN_TILE.getZ();
   }
   function openCoffin(event) {
     if (!atCoffin(event) || opening.has(event.player)) return;
@@ -422,11 +425,14 @@ module.exports = function registerRestlessGhostQuest(api) {
       // three ticks later (b63de824 t2654-2657); the varbit and the overlay go as the scroll closes (t2661).
       finishing.add(player);
       scene.leave(player, false); player.moveTo(new Location(3247,3193,0));
-      player.getMovementQueue().setBlockMovement(true);
+      const movement = player.getMovementQueue();
+      movement.setBlockMovement(true);
+      const hold = movement.getBlockMovementGeneration?.();
       fade(player, true); fade(player, false);
       later(player, 3, () => {
         if (player.isRegistered?.() === false) return;
-        player.getMovementQueue().setBlockMovement(false);
+        // A death or teleport that took the hold over keeps it.
+        if (movement.getBlockMovementGeneration?.() === hold) movement.setBlockMovement(false);
         finishRelease(player);
       });
     });
@@ -450,6 +456,9 @@ module.exports = function registerRestlessGhostQuest(api) {
   }
   const canPlaceSkull = (player) => quest.getStage(player) === STAGE_OBTAINED_SKULL && !player.getAttribute(FINISH_ATTRIBUTE)
     && player.getInventory().getAmount(GHOSTS_SKULL_ID) > 0;
+  /** Alive, still by the coffin and not on the way out by teleport. */
+  const besideCoffin = (player) => !(player.getHitpoints?.() <= 0) && !player.isTeleportingReturn?.()
+    && player.getLocation().isWithinDistance(COFFIN_TILE, COFFIN_REACH);
   /**
    * The skull goes into the open coffin; a tick later it leaves the inventory, varp 107 and the coffin's varbit
    * change and the release begins (b63de824 t2634-2635). False when this player has none to place.
@@ -461,7 +470,8 @@ module.exports = function registerRestlessGhostQuest(api) {
     placing.add(player);
     later(player, 1, () => {
       placing.delete(player);
-      if (!player.isRegistered() || !canPlaceSkull(player)) return;
+      // Nothing has been taken yet: a player who left or died in between keeps the skull and can place it again.
+      if (!player.isRegistered() || !canPlaceSkull(player) || !besideCoffin(player)) return;
       player.getInventory().deleteNumber(GHOSTS_SKULL_ID, 1);
       player.setAttribute(FINISH_ATTRIBUTE, 1);
       player.getPacketSender().sendConfig(VARP_RESTLESS_GHOST, STAGE_COMPLETE).sendVarbit(COFFIN_SKULL_VARBIT, 1);
