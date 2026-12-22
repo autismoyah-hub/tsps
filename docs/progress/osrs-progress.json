@@ -20038,7 +20038,7 @@
                 ],
                 "uncovered": [
                   "Varbit 537 stays 0 (Hans) for every witness on main, and the quest starts and the Duke's permission counts a line early, until branch fix/the-lost-tribe-rsprox-parity merges.",
-                  "Refused starts (skills or quests missing) and logging out part-way: no recording."
+                  "Refused starts (skills or quests missing) and logging out part-way: no public recording."
                 ],
                 "audit": {
                   "ref": "docs/quests/the-lost-tribe/README.md",
@@ -20104,7 +20104,7 @@
                 "uncovered": [
                   "After Dragon Slayer I Sigmund vouches twice on main until branch fix/the-lost-tribe-rsprox-parity merges.",
                   "Greetings and menu orders of Hans, the Cook, Father Aereck and Bob differ from live (generated dialogue data).",
-                  "Talks to Sigmund and the Duke between steps, the witness's repeat line, the Goblin Salute at Mistag, the brooch on Mistag, and the replacement treaty: no recording."
+                  "Talks to Sigmund and the Duke between steps, the witness's repeat line, the Goblin Salute at Mistag, the brooch on Mistag, and the replacement treaty: no public recording."
                 ],
                 "audit": {
                   "ref": "docs/quests/the-lost-tribe/README.md",
@@ -20168,10 +20168,11 @@
                   }
                 ],
                 "uncovered": [
-                  "The treaty comes with the signing box instead of after it, and a teleport over the open book loses its last line, on main until branch fix/the-lost-tribe-rsprox-parity merges.",
+                  "The treaty comes with the signing box instead of after it, on main until branch fix/the-lost-tribe-rsprox-parity merges.",
+                  "With the goblin book open the server refuses a teleport spell and worn teleport jewellery; live closes the book, teleports and says the book's last line on landing (30e858e7 t3203-t3207, d00b6958 t719-t722). The refusal is shared teleport code, which that branch does not change.",
                   "The tunnel's darkness overlay is not drawn, and the fades do not follow the light carried.",
                   "How the dismissed Sigmund leaves varies between recordings; ours always stops at the door.",
-                  "Wrong turns in the tunnel, a full inventory at the chest or crate, the brooch for a mining helmet: no recording."
+                  "Wrong turns in the tunnel, a full inventory at the chest or crate, the brooch for a mining helmet: no public recording."
                 ],
                 "audit": {
                   "ref": "docs/quests/the-lost-tribe/README.md",
