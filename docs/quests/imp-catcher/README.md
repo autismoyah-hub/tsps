@@ -19,6 +19,11 @@ farm them from imps.
 
 ## Findings
 
+- **fixed** After the ritual the client stays busy, with the faded-in overlay up, until the quest scroll closes, and the camera is
+  reset once ([f2d78b67 ticks 6559-6588](https://rsprox.com/recordings/f2d78b6760e1404bb83717557c94b738/?from=6559&to=6588#6559)). We freed it and reset the camera again as the scroll opened.
+- **fixed** The scroll's amulet is at 78, 123 and zoom 400 ([f2d78b67 tick 6561](https://rsprox.com/recordings/f2d78b6760e1404bb83717557c94b738/?from=6561&to=6561#6561)).
+- **open** Live plays the ritual in the shared room, with the other NPCs in sight ([f2d78b67 ticks 6542-6561](https://rsprox.com/recordings/f2d78b6760e1404bb83717557c94b738/?from=6542&to=6561#6542)); ours is a private
+  scene, so that rituals side by side do not share one Mizgog.
 - **fixed** The post-quest spare amulet trade sent "Mizgog removes the beads from your backpack
   and gives you another Amulet of accuracy." as a chat message. Live shows it in objectbox 193
   holding amulet 1478 (recording 3202). Fixed in the PR that adds this page.

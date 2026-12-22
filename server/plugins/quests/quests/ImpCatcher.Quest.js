@@ -57,7 +57,10 @@ module.exports = function registerImpCatcherQuest(api) {
 
   const PENDING_ATTRIBUTE = "imp-catcher:ritual-pending";
   const REWARDED_ATTRIBUTE = "imp-catcher:amulet-issued";
+  const QUEST_SCROLL_INTERFACE = 153;
   const rituals = new Map();
+  /** Players whose ritual ended with the quest scroll still up. */
+  const underScroll = new WeakSet();
   const Scenes = createQuestScenes(api, { onEnd: releaseRitual });
   let quest;
   function later(key, ticks, fn) { TaskManager.submit(new CountdownTask(key, ticks, fn)); }
@@ -66,7 +69,13 @@ module.exports = function registerImpCatcherQuest(api) {
     const ritual=rituals.get(player); if (ritual) TaskManager.cancelTasks(ritual);
     rituals.delete(player);
     player.getMovementQueue().setBlockMovement(false); player.setUntargetable(false);
+    if (underScroll.has(player)) return;
     player.getPacketSender().sendVarbit(12393, 0).sendVarbit(6719, 0).sendCameraReset().closeSubInterface((161 << 16) | 1);
+  }
+  /** Live leaves the client busy, with the faded-in overlay up, until the scroll closes (rsprox.com f2d78b67 ticks 6561-6588). */
+  function scrollClosed({ player, interfaceId }) {
+    if (interfaceId !== QUEST_SCROLL_INTERFACE || !underScroll.delete(player)) return;
+    player.getPacketSender().sendVarbit(12393, 0).closeSubInterface((161 << 16) | 1);
   }
   function unlock(player, logout = false) {
     if (Scenes.get(player)) Scenes.end(player, logout);
@@ -105,8 +114,11 @@ module.exports = function registerImpCatcherQuest(api) {
     });
     later(ritual,19,()=> {
       player.getDialogueManager().reset(); player.getPacketSender().sendInterfaceRemoval();
-      if (player.getAttribute(PENDING_ATTRIBUTE)) { player.setAttribute(PENDING_ATTRIBUTE,0); quest.complete(player); }
-      unlock(player);
+      if (!player.getAttribute(PENDING_ATTRIBUTE)) { unlock(player); return; }
+      player.setAttribute(PENDING_ATTRIBUTE,0); quest.complete(player);
+      if (player.getInterfaceId?.() !== QUEST_SCROLL_INTERFACE) { unlock(player); return; }
+      underScroll.add(player);
+      Scenes.end(player, false, { release: false });
     });
   }
   function restoreRitual({ player }) {
@@ -276,6 +288,8 @@ module.exports = function registerImpCatcherQuest(api) {
     varpValue: (stage,player)=>player.getAttribute(PENDING_ATTRIBUTE) ? STAGE_COMPLETE : stage,
     xpRewards: [{ skillId: Skill.MAGIC.getIndex(), amount: 875, label: "Magic" }],
     scrollItemId: ItemIdentifiers.AMULET_OF_ACCURACY,
+    scrollItemPosition: [78, 123], // if_setposition and if_setobject (rsprox.com f2d78b67 tick 6561)
+    scrollItemZoom: 400,
     rewardItemLabel: "An Amulet of Accuracy",
     buildJournal,
     onReward: reward,
@@ -284,6 +298,7 @@ module.exports = function registerImpCatcherQuest(api) {
   api.persistAttribute(PENDING_ATTRIBUTE,0);
   api.persistAttribute(REWARDED_ATTRIBUTE,0);
   api.onPlayerLogin(restoreRitual);
+  api.onCustomEvent("interface:closed", scrollClosed);
   api.onPlayerLogout(({player})=>unlock(player,true));
   api.onNpcDialogueVariant(selectVariant);
   api.onNpcDialogueCondition(answerCondition);
