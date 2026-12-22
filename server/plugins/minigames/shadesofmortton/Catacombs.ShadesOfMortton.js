@@ -35,6 +35,25 @@ function swap(object, toName, ticks) {
 
 // ---------------------------------------------------------------- the entrance
 
+/** The other leaf of the pair, on the next tile. */
+function otherLeaf(object, name) {
+  const { MapObjects, Location } = Common.core;
+  const other = Common.locId(cat().entranceDoors.find((n) => n !== name));
+  const at = object.getLocation();
+  for (const [dx, dy] of THROUGH) {
+    const leaf = MapObjects.get(other, new Location(at.getX() + dx, at.getY() + dy, at.getZ()), object.getPrivateArea?.() ?? null);
+    if (leaf) return leaf;
+  }
+  return null;
+}
+
+/** Both leaves swing open for 2 ticks, whichever was clicked (rsprox.com ea2716803db74e4eaff10031ee015b01 t54-t56). */
+function swingOpen(object, name) {
+  const other = otherLeaf(object, name);
+  swap(object, cat().openDoors[name], 2);
+  if (other) swap(other, cat().openDoors[cat().entranceDoors.find((n) => n !== name)], 2);
+}
+
 function entrance({ player, object }) {
   const names = cat().entranceDoors;
   const name = names.find((n) => Common.locId(n) === object?.getId?.());
@@ -47,7 +66,7 @@ function entrance({ player, object }) {
   player.sendMessage(Common.message("keyUnlock"));
   player.performAnimation?.(new Common.core.Animation(cat().unlockAnimation));
   sound(player, cat().sounds.locked);
-  Common.later(1, () => swap(object, cat().openDoors[name], 2));
+  Common.later(1, () => swingOpen(object, name));
   Common.later(2, () => player.moveTo(new Common.core.Location(...cat().inside)));
   return true;
 }
