@@ -46,9 +46,10 @@ module.exports = function registerPiratesTreasureQuest(api) {
   const CHEST_LOCKED_SOUND = 2402;
   const TREASURE_TILE = { x: 2999, y: 3383, z: 0 };
   /**
-   * The gardener appears within 2 tiles of the player, facing them: 3001,3382 facing north-west (rsprox f1b34443
-   * t785) and 3000,3383 facing west (1bf7a1b8 t3794) for a player on 2999,3383, and 3001,3386 facing south-west in
-   * the rev 242 capture (tick 1197). Any free tile alike is inferred from those three samples only.
+   * The gardener appears beside the player, facing them: 3001,3382 facing north-west (rsprox f1b34443 t785) and
+   * 3000,3383 facing west (1bf7a1b8 t3794), both for a player on 2999,3383. Any free tile within 2 alike is inferred
+   * from those two. The rev 242 capture's 3001,3386 facing south-west (tick 1197) fits a player digging from
+   * 2999,3384; where they stood is not on record.
    */
   const GARDENER_OFFSETS = [];
   for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) if (dx || dy) GARDENER_OFFSETS.push([dx, dy]);
