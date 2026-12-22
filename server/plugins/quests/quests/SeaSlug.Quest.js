@@ -25,6 +25,8 @@
  *   brings "You've started a new quest".
  * - The platform's and cabin's doors are ordinary doors (Doors.plugin.js): live opens them
  *   in place (18168 -> 11617) and walks the player through.
+ * - Caroline's reward (stage 12, the quest point, the pearls and the Fishing XP) lands as the player says "Thanks!";
+ *   the message, the jingle and the scroll come once her last line is continued.
  * - The platform Holgart is the world's 6241, which shows 5070 while slug2_npc_track1 is 0.
  *
  * Gaps: the swamp-paste mixing recipe (flour + swamp tar on a fire) is not wired here.
@@ -129,7 +131,11 @@ module.exports = function registerSeaSlugQuest(api) {
   const PAGE = "Sea Slug";
   // Capture tick 450: the completion scroll's model and lines, and jingle 154.
   const SCROLL_ITEM_ID = ItemIdentifiers.SEA_SLUG; // seasluginv
+  const SCROLL_ITEM_ZOOM = 400;
+  const SCROLL_ITEM_POSITION = [78, 128];
   const COMPLETION_JINGLE = 154; // quest complete 3
+  // Caroline's line whose Continue brings the reward.
+  const REWARD_LINE = "Here, take these Oyster pearls as a reward. They're worth quite a bit and can be used to make lethal crossbow bolts.";
 
   let quest;
 
@@ -401,14 +407,39 @@ module.exports = function registerSeaSlugQuest(api) {
     return true;
   }
 
+  /** Players rewarded whose completion scroll waits for the end of Caroline's talk. */
+  const awaitingScroll = new WeakSet();
+
+  function rewardAfterLine(request) {
+    if (request.npcId !== CAROLINE_NPC_ID || request.playing?.page !== PAGE || request.step.text !== REWARD_LINE) return;
+    const { player, after } = request;
+    request.after = () => {
+      after?.();
+      if (quest.getStage(player) !== STAGE_SAVED_KENNITH) return;
+      quest.complete(player, { scroll: false, announce: false });
+      awaitingScroll.add(player);
+      showScrollIfTalkLeft(player);
+    };
+  }
+
+  /** Ours (no public recording): a talk left between the reward and her last line shows the scroll then. */
+  function showScrollIfTalkLeft(player) {
+    api.core.TaskManager.submit(new api.core.CountdownTask(player, 1, () => {
+      if (!awaitingScroll.has(player) || player.isRegistered?.() === false) return;
+      if (player.getDialogueManager().isActive()) showScrollIfTalkLeft(player);
+      else announceReward(player);
+    }));
+  }
+
+  function announceReward(player) {
+    if (awaitingScroll.delete(player)) quest.announceCompletion(player);
+  }
+
   function handleAction(event) {
     const { player, npcId, stepId } = event;
     if (Scenes.marker(event)) return;
     if (stepId === COMPLETE_ACTION_ID) {
-      if (npcId === CAROLINE_NPC_ID && !quest.isComplete(player)) {
-        if (quest.getStage(player) < STAGE_SAVED_KENNITH) return;
-        quest.complete(player);
-      }
+      if (npcId === CAROLINE_NPC_ID) announceReward(player);
       return;
     }
     if (stepId === KENT_ACTION_ID && npcId === KENT_NPC_ID) {
@@ -643,6 +674,8 @@ module.exports = function registerSeaSlugQuest(api) {
     rewardItemId: ItemIdentifiers.OYSTER_PEARLS,
     otherRewards: ["Fishing Platform Access", "Some Oyster Pearls"],
     scrollItemId: SCROLL_ITEM_ID,
+    scrollItemZoom: SCROLL_ITEM_ZOOM,
+    scrollItemPosition: SCROLL_ITEM_POSITION,
     completionJingleId: COMPLETION_JINGLE,
     buildJournal,
     onReward: grantReward,
@@ -656,6 +689,8 @@ module.exports = function registerSeaSlugQuest(api) {
   api.onObjectInteraction(handleObjectInteraction);
   api.onItemOnItem(BROKEN_GLASS_ITEM_NAME, DAMP_STICKS_ITEM_NAME, handleGlassOnSticks, { noted: false });
   api.onItemAction(DRY_STICKS_ITEM_NAME, { [RUB_TOGETHER_OPTION]: handleRubSticks });
+  api.onCustomEvent("npc-dialogue:line", rewardAfterLine);
+  api.onPlayerLogout(({ player }) => awaitingScroll.delete(player));
   api.onNpcInteraction("Holgart", { Travel: handleHolgartTravel });
   api.onPlayerLogin(handleLogin);
   api.onPlayerLogout(Scenes.interrupted);
