@@ -7810,66 +7810,248 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
+              "varbit:2780",
+              "varbit:3089",
+              "varbit:3099",
+              "varbit:3100",
+              "npc:1494",
+              "loc:19980",
+              "loc:19456",
               "text:Eagles' Peak"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "03f3d7ff12d265bacb10b82a0eeeb67cb9c02d87",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Eagles' Peak core flows, refusal/failure states, and logout/recovery edge cases."
+                "Open the quest journal at each stage.",
+                "Walk past the eagle without the disguise.",
+                "In the silver room search the wrong rocks and the rocks out of order; threaten the kebbit and choose \"Try something else.\", then attack it.",
+                "In the gold room put seed in a feeder whose bird is already there, pull the reset lever with and without anything to reset, and take a second golden feather.",
+                "Operate a winch before the net trap has sprung, and one already wound.",
+                "Talk to Charlie with under 27 Hunter, and to Charlie, Asyff and Nickolaus again after each stage and after completion.",
+                "Log out in each feather room and in the ferret lesson."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:d9ad5cd6336d405b9846d3c12ce75460",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 470",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Stage (varbit 2780) 5 at t5449, 10 at t5653, 15 at t5769, 20 at t7478, 25 at t7555, 30 at t7638, 35 at t7781, 40 at t7908."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/d9ad5cd6336d405b9846d3c12ce75460/?from=5449&to=7908"
+                  },
+                  {
+                    "id": "rsprox.com:c0a13f5c367f463f9e9a3d554be12b4a",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-05",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same eight stages (t16611-t18821)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c0a13f5c367f463f9e9a3d554be12b4a/?from=16611&to=18821"
+                  },
+                  {
+                    "id": "rsprox.com:19639f2a03b846a8a3638c5a50ad84d2",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-18",
+                    "worldActivity": "normal world 516",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same eight stages (t8428-t10571)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/19639f2a03b846a8a3638c5a50ad84d2/?from=8428&to=10571"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Refusal under 27 Hunter: no public recording; Wiki.",
+                  "Logout and login part-way through the quest: no public recording."
+                ],
+                "audit": {
+                  "ref": "docs/quests/eagles-peak/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:d9ad5cd6336d405b9846d3c12ce75460",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 470",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The shortest route line by line: Charlie, the camp boxes, Nickolaus across the chasm, Asyff, the nest, the lesson and the hand-in (t5449-t7908)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/d9ad5cd6336d405b9846d3c12ce75460/?from=5449&to=7908"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The eagle door's feather box says \"engravings\" on main, \"engraving\" in six recordings (d9ad5cd6 t7467), until branch fix/eagles-peak-door-wording merges.",
+                  "Asyff's \"Errr... what are you saying exactly?\" lacks its space here (d9ad5cd6 t6107, c0a13f5c t17211); osrsreboxed-db.",
+                  "Repeat talks, refusals and post-quest talks: not seen in the public recordings read.",
+                  "Nickolaus's \"See, it's all just a matter of patience.\" comes 5 ticks after \"You dismantle the trap.\" in six public recordings and 7 in the recording this was built from (and here). Recordings disagree; unchanged."
+                ],
+                "audit": {
+                  "ref": "docs/quests/eagles-peak/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:d9ad5cd6336d405b9846d3c12ce75460",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 470",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Bronze room: net trap and four winches (t6524-t6591). Silver room: rocks, opening and jump, the kebbit wandering, its stare, flight and feather (t6697-t6822). Gold room: levers, feeders, flights and a bird turned back (t6945-t7390). Door and Walk-past both ways (t7467-t7583)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/d9ad5cd6336d405b9846d3c12ce75460/?from=6524&to=7583"
+                  },
+                  {
+                    "id": "rsprox.com:c0a13f5c367f463f9e9a3d554be12b4a",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-05",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same rooms; the opening (t17735) and two feeders (t17918, t18064) used by a player already standing there, who does not wait."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c0a13f5c367f463f9e9a3d554be12b4a/?from=17562&to=18483"
+                  },
+                  {
+                    "id": "rsprox.com:2a5cc9796b6a4f60bf2b342fa6e7fe89",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-16",
+                    "worldActivity": "normal world 334",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same rooms (t1457-t2221); the kebbit threatened before it moved (t1654-t1676)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2a5cc9796b6a4f60bf2b342fa6e7fe89/?from=1457&to=2402"
+                  },
+                  {
+                    "id": "rsprox.com:6df563b3d2464995b3e1f4e246ff5207",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-11",
+                    "worldActivity": "normal world 575",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "From the second rock on; the kebbit (t81-t113) and the gold room."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6df563b3d2464995b3e1f4e246ff5207/?from=33&to=873"
+                  },
+                  {
+                    "id": "rsprox.com:ca4bb6bb85f44d9db1b9510d8a718e33",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-20",
+                    "worldActivity": "normal world 347",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same rooms; the kebbit wanders for 22 ticks (t10904-t10949)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ca4bb6bb85f44d9db1b9510d8a718e33/?from=10708&to=11702"
+                  },
+                  {
+                    "id": "rsprox.com:19639f2a03b846a8a3638c5a50ad84d2",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-18",
+                    "worldActivity": "normal world 516",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same rooms; the kebbit wanders up to three tiles west (t9533-t9569)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/19639f2a03b846a8a3638c5a50ad84d2/?from=9326&to=10299"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The kebbit stands still and flees a tick late on main until branch fix/eagles-peak-kebbit-rsprox-parity merges.",
+                  "Winches, levers, feeders and rocks act a tick early after a walk on main until branch fix/eagles-peak-arrive-delay merges.",
+                  "The net trap moves the camera on the walk's last step and starts the take two ticks on in five recordings (d9ad5cd6 t6527-t6529); a tick later here.",
+                  "Live re-sends the feeder two ticks after a feed; not sent here.",
+                  "The eagle's swipe without the disguise, a kebbit fight, \"Try something else.\", rocks out of order, a second feather, a feeder whose bird is already there and the reset lever: no public recording read."
+                ],
+                "audit": {
+                  "ref": "docs/quests/eagles-peak/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:d9ad5cd6336d405b9846d3c12ce75460",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 470",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Completion scroll: \"2 Quest Points\" and \"2,500 Hunter XP\" (t7908)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/d9ad5cd6336d405b9846d3c12ce75460/?from=7908&to=7908"
+                  },
+                  {
+                    "id": "rsprox.com:ca4bb6bb85f44d9db1b9510d8a718e33",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-20",
+                    "worldActivity": "normal world 347",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Completion at stage 40 (t11991)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ca4bb6bb85f44d9db1b9510d8a718e33/?from=11991&to=11991"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The journal is not opened in any of the seven public recordings.",
+                  "A second hand-in after completion: not seen in the public recordings read."
+                ],
+                "audit": {
+                  "ref": "docs/quests/eagles-peak/README.md",
+                  "date": "2026-12-22"
+                }
               }
             ]
           }

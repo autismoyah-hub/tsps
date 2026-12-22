@@ -780,7 +780,7 @@
       }
     },
     "Quests/Eagles' Peak": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-22",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/Eagles%27_Peak",
         "revid": 15389796,
@@ -788,7 +788,7 @@
         "latestChangeDate": "2018-06-28"
       },
       "publicArchive": {
-        "query": "text:Eagles' Peak",
+        "query": "varbit:2780 OR varbit:3089 OR varbit:3099 OR varbit:3100 OR npc:1494 OR loc:19980 OR loc:19456 OR text:Eagles' Peak",
         "totalHits": 4,
         "qualifyingHits": 2,
         "newestQualifyingId": "948",
