@@ -3,7 +3,7 @@
 // The 3 November 2026 update's free-to-play quest rewards (Wiki: Update:Quest Month Kick Off, TFA
 // Tweaks & More, "XP Rewards Added"): XP on completion for Prince Ali Rescue, Pirate's Treasure and
 // Below Ice Mountain; antique lamps for Romeo & Juliet, Shield of Arrav, Ernest the Chicken and
-// Black Knights' Fortress, rubbed through the shared xpreward interface. Each quest's real
+// Black Knights' Fortress, rubbed through the shared xpreward interface or (Black Knights') a chatbox menu. Each quest's real
 // registerQuest/complete runs on a stand-in player.
 const assert = require('node:assert/strict');
 const path = require('node:path');
@@ -18,6 +18,7 @@ const core = PluginManager.getCoreApi();
 const S = core.Skill;
 const events = {};
 let xpreward = null;
+let menu = null;
 
 const XP = [
   { file: 'PrinceAliRescue', key: 'prince_ali_rescue', xp: [[S.SMITHING, 500, 'Smithing'], [S.CRAFTING, 500, 'Crafting']] },
@@ -37,6 +38,7 @@ before(async () => {
     core: { ...core, TaskManager: { submit() {} } },
     onServerStartup: (fn) => fn(),
     onCustomEvent: (name, fn) => (events[name] ??= []).push(fn),
+    sendMultiChatboxPrompt: (player, title, ...pairs) => { menu = { title, options: pairs.filter((_, i) => i % 2 === 0), pick: (text) => pairs[pairs.indexOf(text) + 1]() }; },
     emitCustomEvent: (name, event) => {
       if (name === 'xpreward:open') { xpreward = event; return; }
       for (const fn of events[name] ?? []) fn(event);
@@ -99,10 +101,12 @@ test('rubbing a lamp: any skill for 500, a combat skill or Prayer for 1,000; the
     const removed = [];
     const gained = [];
     let experience = 0;
+    const sender = new Proxy({}, { get: () => () => sender });
     const p = {
       getInventory: () => ({ get: () => item, deleteAtSlot: (slot, n) => removed.push([slot, n]) }),
       getSkillManager: () => ({ getExperience: () => experience, addExperience: (skill, amount) => { experience += amount; gained.push([skill, amount]); } }),
-      sendMessage() {},
+      sendMessage() {}, setAttribute() {}, getAttribute: () => 0,
+      getPacketSender: () => sender, getDialogueManager: () => ({ startDialogues() {} }),
     };
     return { p, item, removed, gained };
   };
@@ -113,9 +117,16 @@ test('rubbing a lamp: any skill for 500, a combat skill or Prayer for 1,000; the
   assert.deepEqual(romeo.gained, [[S.FLETCHING, 500]]);
   assert.deepEqual(romeo.removed, [[3, 1]]);
   const knights = make(34748);
+  xpreward = null;
   rub({ player: knights.p, item: knights.item, itemId: 34748, slot: 0 });
-  assert.ok(xpreward.skills.includes(S.PRAYER) && !xpreward.skills.includes(S.FLETCHING));
-  assert.equal(xpreward.onConfirm(S.FLETCHING, 'Fletching'), null, 'not a combat skill');
+  // rsprox 236d4c27 tick 1845: a chatbox menu, not the interface.
+  assert.equal(xpreward, null);
+  assert.equal(menu.title, 'Choose the skill you wish to gain XP in.');
+  assert.deepEqual(menu.options, ['Attack.', 'Strength.', 'Defence.', 'Ranged.', 'More options...']);
+  menu.pick('More options...');
+  assert.deepEqual(menu.options, ['Magic.', 'Hitpoints.', 'Prayer', 'Previous options...']);
   assert.equal(knights.removed.length, 0);
+  menu.pick('Prayer');
+  assert.deepEqual(knights.gained, [[S.PRAYER, 1000]]); assert.deepEqual(knights.removed, [[0, 1]]);
   assert.equal(rub({ player: knights.p, item: new core.Item(4447, 1), itemId: 4447, slot: 0 }), false, 'another antique lamp is left to its own plugin');
 });

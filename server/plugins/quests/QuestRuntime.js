@@ -166,7 +166,7 @@ function sendQuestHeaderStats(player) {
       && Number.isInteger(value) && Number.isInteger(end) && end >= 0 && value >= end;
   }).length;
   // Earned QP remains the saved gameplay value. Native maximum/counts describe the cache list.
-  packet.sendConfig(QUEST_POINTS_VARP, Number(player.getAttribute(QUEST_POINTS_ATTRIBUTE)) || 0);
+  if (!heldPointsVarps.has(player)) packet.sendConfig(QUEST_POINTS_VARP, Number(player.getAttribute(QUEST_POINTS_ATTRIBUTE)) || 0);
   // Rev 242 renamed the column `questpoints` to `questpoints_override` (same values).
   const questPoints = row => Number((row.questpoints_override ?? row.questpoints)?.[0] ?? 0);
   packet.sendVarbit(QUEST_POINTS_TOTAL_VARBIT, all.reduce((sum, row) => sum + questPoints(row), 0));
@@ -193,6 +193,7 @@ function refreshQuestList(player, forceEvents = false) {
 
 /** Login started: hold quest list refreshes until the bootstrap completes. */
 function holdLoginQuestList({ player }) {
+  heldPointsVarps.delete(player);
   loginQuestLists.set(player, false);
 }
 
@@ -442,6 +443,8 @@ function rewardLines(quest, player) {
 const completionScrolls = new WeakMap();
 /** A completion scroll waiting for the open chatbox to close, by player: { quest, questPoints }. */
 const pendingCompletedScrolls = new WeakMap();
+/** Players whose quest-points varp waits for the announcement (complete's `holdPointsVarp`); the points are already saved. */
+const heldPointsVarps = new WeakSet();
 /** Players whose completion rewards are being applied just before their completion scroll opens. */
 const preparingCompletionScrolls = new WeakSet();
 
@@ -985,7 +988,8 @@ function registerQuest(api, def) {
      * `experience: false` asks onReward (its third argument) to hold back experience it would hand
      * out later, such as a prompt a tick on, and is saved for the quest's post-quest claims
      * (`experienceWithheld`); `scroll: false` skips the jingle and the scroll; `announce: false`
-     * skips the "Congratulations, you've completed a quest" chat line.
+     * skips the "Congratulations, you've completed a quest" chat line. `holdPointsVarp: true`, for a
+     * completion announced later (announceCompletion), saves the points now but shows them only then.
      */
     complete(player, options = {}) {
       if (quest.isComplete(player)) return false;
@@ -997,7 +1001,8 @@ function registerQuest(api, def) {
 
       const points = (Number(player.getAttribute(QUEST_POINTS_ATTRIBUTE)) || 0) + (def.questPoints || 0);
       player.setAttribute(QUEST_POINTS_ATTRIBUTE, points | 0);
-      player.getPacketSender().sendConfig(QUEST_POINTS_VARP, points | 0);
+      if (options.holdPointsVarp) heldPointsVarps.add(player);
+      else player.getPacketSender().sendConfig(QUEST_POINTS_VARP, points | 0);
 
       if (def.onReward) {
         // A reward's XP may level a skill: hold that level-up until the scroll below has been
@@ -1024,6 +1029,8 @@ function registerQuest(api, def) {
      */
     announceCompletion(player, options = {}) {
       const points = Number(player.getAttribute(QUEST_POINTS_ATTRIBUTE)) || 0;
+      // complete() announces through here too, and leaves the held points to a later call.
+      if (!options.holdPointsVarp && heldPointsVarps.delete(player)) player.getPacketSender().sendConfig(QUEST_POINTS_VARP, points | 0);
       if (options.scroll !== false) player.getPacketSender().sendJingle(def.completionJingleId ?? QUEST_COMPLETE_JINGLE, 0);
       if (options.announce !== false) {
         player.sendMessage(`Congratulations, you've completed a quest: ${questLink(player, def.name)}`);
