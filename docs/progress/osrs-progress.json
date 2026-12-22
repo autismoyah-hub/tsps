@@ -22781,7 +22781,7 @@
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [
               "Cairn Isle's bridge fall: the Wiki says three hits of floor(HP / 11); recordings show floor(current HP / 10) (74 HP: 7 each; c01f812a at 64/73 HP: 6 each, at 59/73 HP: 5 each).",
-              "Bone beads and Beads of the Dead: the Wiki says 3 and 4 Crafting XP; recordings show whole-point drops of both 4 then 3 and 3 then 4, so 3.5 each. Bone key: the Wiki says 3; every recorded drop is 4, and 3.5 is an inference."
+              "Bone beads and Beads of the Dead: the Wiki says 3 and 4 Crafting XP; recordings show whole-point drops of both 4 then 3 and 3 then 4, so 3.5 each. Bone key: the Wiki says 3; all four recorded drops are 4 (be4024c7 t1987, 59a6ff70 t5265, 491323d8 t4407, 961aabd8 t525), which rules 3 out, and the Wiki's rounded 3 rules 4 out; 3.5 is an inference."
             ],
             "captureRequest": {
               "needed": true,
@@ -22862,7 +22862,7 @@
                     "worldActivity": "normal world 563",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "The dig, fissure, plaque (t1029-1030, anim 827 then box and 5 Crafting XP), gap, loose rocks, burial, Cairn Isle bridge falls (t1478, t2656: 7 each at 74 HP), bone crafting XP (t1610, t1617, t1987), tomb doors, Nazastarool's three forms (t2135, t2265, t2326) and the tomb exit's key (arrival t2497, line 1 + sound 2410 t2498, busy 1 t2499, lines 2-3 t2500/t2502, busy 0 + outside t2504)."
+                      "The dig, fissure, plaque (t1029-1030, anim 827 then box and 5 Crafting XP), gap, loose rocks, burial, Cairn Isle bridge falls (t1478, t2656: 7 each at 74 HP), bone crafting XP (t1610, t1617, t1987), tomb doors, Nazastarool's three forms (t2135, t2265, t2326), the dolmen between a form's death and its box (its own box 54 and 84 ticks after the form rose, t2319 and t2410; silence at 119 and 122, t2254 and t2257) and the tomb exit's key (arrival t2497, line 1 + sound 2410 t2498, busy 1 t2499, lines 2-3 t2500/t2502, busy 0 + outside t2504)."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/be4024c7792b44e69dfc38272648832b/?from=946&to=2726"
                   },
@@ -22898,7 +22898,7 @@
                     "worldActivity": "normal world 662",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "The forms' tiles (t648, t756, t823)."
+                      "The forms' tiles (t648, t756, t823); the dolmen between a form's death and its box: its own box 98 and 58 ticks after the form rose (t746, t814), silence at 114 (t937)."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/961aabd82f464a089db149b78f3ab163/?from=648&to=823"
                   },
