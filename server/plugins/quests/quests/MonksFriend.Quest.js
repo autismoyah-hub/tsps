@@ -68,7 +68,8 @@ module.exports = function registerMonksFriendQuest(api) {
    * The party as live plays it (RSProx 105422 ticks 984-1020, 105691 2237-2267): the overheads of
    * the transcript's "brother-cedric-dancing-cutscene", each with the dance, three ticks apart from
    * the tick "OK, let's party!" is continued; the quest completes three ticks after the last. The
-   * player keeps control throughout (105422 pops a balloon at 1011).
+   * player is busy throughout (varbit 12393): the balloon clicked at 105422 tick 1011 is popped only after the
+   * scroll, by another click at 1024.
    */
   const PARTY_LINES = [
     ["omad", "Party!"], ["player", "Woop!"], ["monk", "Yeah!"],
@@ -121,6 +122,8 @@ module.exports = function registerMonksFriendQuest(api) {
   const balloons = new Map();
   /** Players whose party overheads are playing. */
   const partying = new Set();
+  /** The world cycle each player's party ends on: until then their world clicks do nothing. */
+  const partyEnds = new WeakMap();
 
   const hasItem = (player, itemId) => player.getInventory().getAmount(itemId) > 0;
   const hasWood = (player) => hasItem(player, LOGS_ITEM_ID) || hasItem(player, PLANK_ITEM_ID);
@@ -279,6 +282,7 @@ module.exports = function registerMonksFriendQuest(api) {
   function startParty(player, omad) {
     if (partying.has(player)) return;
     partying.add(player);
+    partyEnds.set(player, api.core.World.getProcessCycle() + PARTY_LINES.length * PARTY_LINE_TICKS);
     releaseBalloons();
     PARTY_LINES.forEach(([who, text], index) => {
       const say = () => {
@@ -298,6 +302,10 @@ module.exports = function registerMonksFriendQuest(api) {
       if (!isRegistered(player)) return;
       if (!quest.isComplete(player) && quest.getStage(player) >= STAGE_FIXED_CART) quest.complete(player);
     });
+  }
+
+  function holdPartyInput(input) {
+    if (api.core.World.getProcessCycle() < (partyEnds.get(input.player) ?? 0)) input.handled = true;
   }
 
   function omadVariant(stage, player) {
@@ -527,6 +535,7 @@ module.exports = function registerMonksFriendQuest(api) {
   api.onNpcDialogueCondition(answerCondition);
   api.onCustomEvent("npc-dialogue:line", handleLine);
   api.onCustomEvent("npc-dialogue:action", handleAction);
+  api.onCustomEvent("player:world-input", holdPartyInput);
   api.onObjectInteraction(handleLadderInteraction);
   api.registerArea(createStoneCircleArea());
 };
