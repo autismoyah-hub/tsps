@@ -422,13 +422,26 @@ module.exports = function registerSeaSlugQuest(api) {
     };
   }
 
-  /** Ours (no public recording): a talk left between the reward and her last line shows the scroll then. */
+  /**
+   * Ours (no public recording): a talk left between the reward and her last line shows the scroll then, once
+   * nothing would close it again: a teleport's landing, a respawn, or another talk, menu or window.
+   */
   function showScrollIfTalkLeft(player) {
     api.core.TaskManager.submit(new api.core.CountdownTask(player, 1, () => {
       if (!awaitingScroll.has(player) || player.isRegistered?.() === false) return;
-      if (player.getDialogueManager().isActive()) showScrollIfTalkLeft(player);
+      const talking = player.getDialogueManager().isActive() || api.core.MultiChatboxPrompt?.getPending?.(player);
+      if (talking || player.busy() || player.isDyingReturn()) showScrollIfTalkLeft(player);
       else announceReward(player);
     }));
+  }
+
+  /** The reward's Fishing level-up waits for the scroll, which QuestRuntime then holds it behind until it is closed. */
+  function holdLevelUp(request) {
+    if (awaitingScroll.has(request.player)) request.hold = true;
+  }
+
+  function forgetScroll({ player }) {
+    awaitingScroll.delete(player);
   }
 
   function announceReward(player) {
@@ -690,7 +703,8 @@ module.exports = function registerSeaSlugQuest(api) {
   api.onItemOnItem(BROKEN_GLASS_ITEM_NAME, DAMP_STICKS_ITEM_NAME, handleGlassOnSticks, { noted: false });
   api.onItemAction(DRY_STICKS_ITEM_NAME, { [RUB_TOGETHER_OPTION]: handleRubSticks });
   api.onCustomEvent("npc-dialogue:line", rewardAfterLine);
-  api.onPlayerLogout(({ player }) => awaitingScroll.delete(player));
+  api.onCustomEvent("skill-level-up:hold", holdLevelUp);
+  api.onPlayerLogout(forgetScroll);
   api.onNpcInteraction("Holgart", { Travel: handleHolgartTravel });
   api.onPlayerLogin(handleLogin);
   api.onPlayerLogout(Scenes.interrupted);
