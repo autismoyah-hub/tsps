@@ -9960,62 +9960,378 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:Monk's Friend"
+              "varp:30",
+              "npc:4244",
+              "npc:4245",
+              "loc:16680",
+              "obj:90"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "fb7f338f042b5e6d119133c281e883381b67b163",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Monk's Friend core flows, refusal/failure states, and logout/recovery edge cases."
+                "Talk to Omad, Cedric and a monastery monk at every stage without the item they want, and turn down each offer.",
+                "Give Cedric a plank instead of logs.",
+                "Drop the blanket after taking it, and walk off part-way through each hand-over.",
+                "Try to walk, and to log out, during the party.",
+                "Talk to Omad, Cedric and the monks straight after the quest and again 20 minutes later, and ask Omad for another party.",
+                "Stand in the stone circle for ten minutes, and leave it with another player inside.",
+                "Finish the quest with a full inventory."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:29dea3267cbf4eecba1aada91edf2acd",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-16",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 30: 10 (t542), 20 (t742), 30 (t771), 40 (t895), 50 (t915), 60 (t926), 70 (t937), 80 (t1020)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/29dea3267cbf4eecba1aada91edf2acd/?from=517&to=1020"
+                  },
+                  {
+                    "id": "rsprox.com:0dba39ab814c4739a04638b69b08c918",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-29",
+                    "worldActivity": "normal world 327",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 30: 10 (t3242), 20 (t3411), 30 (t3488), 40 (t3541), 50 (t3573), 60 (t3592), 70 (t3621), 80 (t3732)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/0dba39ab814c4739a04638b69b08c918/?from=3217&to=3732"
+                  },
+                  {
+                    "id": "rsprox.com:2eb3dce4281d41f5bdb5b7a54ad9d273",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-11-02",
+                    "worldActivity": "normal world 305",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 30: 10 (t1801), 20 (t1967), 30 (t2035), 40 (t2088), 50 (t2122), 60 (t2139), 70 (t2168), 80 (t2267)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2eb3dce4281d41f5bdb5b7a54ad9d273/?from=1776&to=2267"
+                  },
+                  {
+                    "id": "rsprox.com:2ffabf3c62dd482587cd002761c781e9",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-10",
+                    "worldActivity": "normal world 325",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 30: 10 (t27587), 20 (t27755), 30 (t27826), 40 (t27881), 50 (t27914), 60 (t27929), 70 (t27955), 80 (t28055)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2ffabf3c62dd482587cd002761c781e9/?from=27562&to=28055"
+                  },
+                  {
+                    "id": "rsprox.com:35a6a5651a824063a17fb1a434cc158e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 388",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 30: 10 (t480), 20 (t632), 30 (t690), 40 (t733), 50 (t762), 60 (t778), 70 (t804), 80 (t906)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/35a6a5651a824063a17fb1a434cc158e/?from=455&to=906"
+                  },
+                  {
+                    "id": "rsprox.com:64d3e30e43ad471484756cf1939fcdfe",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 30: 10 (t330), 20 (t479), 30 (t539), 40 (t583), 50 (t614), 60 (t631), 70 (t657), 80 (t742)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/64d3e30e43ad471484756cf1939fcdfe/?from=305&to=742"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the stages change earlier than live: 10 at the menu, 20, 50 and 70 as the item box opens, 30 and 60 at the menu, 40 as the talk begins. Live changes them at a later line of the same talk in all six recordings.",
+                  "Logging out part-way and refused starts: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/monks-friend/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:29dea3267cbf4eecba1aada91edf2acd",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-16",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk of the shortest route, line by line with heads and chat animations; closes the talk before \"Ok! I'll see you later!\"."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/29dea3267cbf4eecba1aada91edf2acd/?from=520&to=984"
+                  },
+                  {
+                    "id": "rsprox.com:35a6a5651a824063a17fb1a434cc158e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 388",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same talks, with \"Ok! I'll see you later!\" (t808)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/35a6a5651a824063a17fb1a434cc158e/?from=430&to=870"
+                  },
+                  {
+                    "id": "rsprox.com:64d3e30e43ad471484756cf1939fcdfe",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same talks, with \"Ok! I'll see you later!\" (t661)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/64d3e30e43ad471484756cf1939fcdfe/?from=290&to=721"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main Cedric's \"Gulp... gulp!\" holds the talk for two ticks and has no sound; live has it, sound 2401 and \"Aah! That's better!\" on one tick (29dea326 t915 and the other five).",
+                  "Talks without the item, turned-down offers, the plank, the monks and every talk after the quest: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/monks-friend/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:29dea3267cbf4eecba1aada91edf2acd",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-16",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The circle and both ladders (t578-t621), the cave door (t596), the blanket (t604, back at t612), a jug used on Cedric does nothing (t904), three balloons popped (t1025, t1032, t1071), balloons gone at t1184-t1188."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/29dea3267cbf4eecba1aada91edf2acd/?from=575&to=1188"
+                  },
+                  {
+                    "id": "rsprox.com:0dba39ab814c4739a04638b69b08c918",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-29",
+                    "worldActivity": "normal world 327",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The circle, both ladders walked up to (t3289, t3337) and the blanket (t3317, back at t3325)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/0dba39ab814c4739a04638b69b08c918/?from=3280&to=3345"
+                  },
+                  {
+                    "id": "rsprox.com:2eb3dce4281d41f5bdb5b7a54ad9d273",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-11-02",
+                    "worldActivity": "normal world 305",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, the first ladder from beside it (t1849-t1851); the blanket back after 6 ticks (t1879-t1885)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2eb3dce4281d41f5bdb5b7a54ad9d273/?from=1840&to=1900"
+                  },
+                  {
+                    "id": "rsprox.com:2ffabf3c62dd482587cd002761c781e9",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-10",
+                    "worldActivity": "normal world 325",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t27637-t27688); the blanket back after 7 ticks (t27668-t27675)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2ffabf3c62dd482587cd002761c781e9/?from=27630&to=27690"
+                  },
+                  {
+                    "id": "rsprox.com:35a6a5651a824063a17fb1a434cc158e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 388",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t529-t575); the blanket back after 8 ticks (t556-t564)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/35a6a5651a824063a17fb1a434cc158e/?from=525&to=580"
+                  },
+                  {
+                    "id": "rsprox.com:64d3e30e43ad471484756cf1939fcdfe",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t365-t414); the blanket back after 8 ticks (t395-t403)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/64d3e30e43ad471484756cf1939fcdfe/?from=360&to=415"
+                  },
+                  {
+                    "id": "rsprox.com:9d2729d2b4e6440a9ecc7e8781d5c267",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 531",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The circle's east edge: nothing at 2564,3222 (t1830-t1834), the ladder a tick after 2562,3223 (t1835-t1836)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/9d2729d2b4e6440a9ecc7e8781d5c267/?from=1828&to=1840"
+                  },
+                  {
+                    "id": "rsprox.com:c526cb2390354bd5854b3d1e4a3718ce",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 329",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The circle's north edge: nothing at 2559,3225 (t5035), the ladder a tick after 2559,3223 (t5036-t5037)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c526cb2390354bd5854b3d1e4a3718ce/?from=5033&to=5040"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the cave's ladder moves the player at once with no animation and the circle's plays 827; live plays 828 for both and moves the player a tick later.",
+                  "On main the circle reaches four tiles from its centre, brings the ladder up at once, takes it away as the last player leaves and announces it again on the way back; live differs in all four.",
+                  "On main the blanket is back after 50 ticks; the six recordings have 6, 7 and 8.",
+                  "On main a jug used on Cedric gives no line; live says \"Nothing interesting happens.\" (one recording).",
+                  "How long the circle's ladder stays: no public recording found shows it go."
+                ],
+                "audit": {
+                  "ref": "docs/quests/monks-friend/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:29dea3267cbf4eecba1aada91edf2acd",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-16",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The journal at stages 10 to 80 (t552, t744, t773, t898, t917, t929, t940, t1038); the party (t984-t1017) with the player busy, a balloon clicked at t1011 ignored; 8 law runes, 2,000 Woodcutting XP, 1 quest point and the scroll (t1020)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/29dea3267cbf4eecba1aada91edf2acd/?from=552&to=1040"
+                  },
+                  {
+                    "id": "rsprox.com:0dba39ab814c4739a04638b69b08c918",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-29",
+                    "worldActivity": "normal world 327",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The party and the rewards; none of the monk's four lines is seen."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/0dba39ab814c4739a04638b69b08c918/?from=3702&to=3732"
+                  },
+                  {
+                    "id": "rsprox.com:2eb3dce4281d41f5bdb5b7a54ad9d273",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-11-02",
+                    "worldActivity": "normal world 305",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The party and the rewards."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2eb3dce4281d41f5bdb5b7a54ad9d273/?from=2237&to=2267"
+                  },
+                  {
+                    "id": "rsprox.com:2ffabf3c62dd482587cd002761c781e9",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-10",
+                    "worldActivity": "normal world 325",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The party and the rewards, with the quest rating prompt under the scroll."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2ffabf3c62dd482587cd002761c781e9/?from=28019&to=28084"
+                  },
+                  {
+                    "id": "rsprox.com:35a6a5651a824063a17fb1a434cc158e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 388",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/35a6a5651a824063a17fb1a434cc158e/?from=870&to=908"
+                  },
+                  {
+                    "id": "rsprox.com:64d3e30e43ad471484756cf1939fcdfe",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/64d3e30e43ad471484756cf1939fcdfe/?from=721&to=744"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the scroll shows law runes; live shows the child's blanket at zoom 400 and 78,128 in all six.",
+                  "On main the journal's words are ours at every stage from 10 to 80.",
+                  "On main the player can walk and pop balloons during the party.",
+                  "The quest rating prompt (interface 983) in the revision 242 and 243 recordings is not sent by any quest on main.",
+                  "A full inventory at completion and later parties: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/monks-friend/README.md",
+                  "date": "2026-12-22"
+                }
               }
             ]
           }

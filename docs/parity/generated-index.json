@@ -1014,7 +1014,7 @@
       }
     },
     "Quests/Monk's Friend": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-22",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/Monk%27s_Friend",
         "revid": 15240952,
@@ -1022,13 +1022,13 @@
         "latestChangeDate": null
       },
       "publicArchive": {
-        "query": "text:Monk's Friend",
-        "totalHits": 0,
-        "qualifyingHits": 0,
-        "newestQualifyingId": null,
-        "newestQualifyingDate": null,
-        "newestQualifyingRevision": null,
-        "newestQualifyingWorldActivity": null
+        "query": "varp:30 OR npc:4244 OR npc:4245 OR loc:16680 OR obj:90",
+        "totalHits": 13,
+        "qualifyingHits": 9,
+        "newestQualifyingId": "3250",
+        "newestQualifyingDate": "2025-09-15",
+        "newestQualifyingRevision": 233,
+        "newestQualifyingWorldActivity": "-"
       }
     },
     "Quests/Murder Mystery": {
