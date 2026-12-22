@@ -1374,7 +1374,7 @@
       }
     },
     "Quests/Animal Magnetism": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-22",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/Animal_Magnetism",
         "revid": 15395095,
@@ -1382,13 +1382,13 @@
         "latestChangeDate": "2018-11-08"
       },
       "publicArchive": {
-        "query": "text:Animal Magnetism",
-        "totalHits": 0,
-        "qualifyingHits": 0,
-        "newestQualifyingId": null,
-        "newestQualifyingDate": null,
-        "newestQualifyingRevision": null,
-        "newestQualifyingWorldActivity": null
+        "query": "varp:939 OR varbit:3185 OR npc:4408 OR npc:4410 OR npc:4414 OR npc:4415 OR npc:4418 OR npc:4420 OR interface:480",
+        "totalHits": 34,
+        "qualifyingHits": 13,
+        "newestQualifyingId": "4001",
+        "newestQualifyingDate": "2026-04-02",
+        "newestQualifyingRevision": 237,
+        "newestQualifyingWorldActivity": "-"
       }
     },
     "Quests/Another Slice of H.A.M.": {

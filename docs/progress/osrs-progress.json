@@ -13244,66 +13244,283 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:Animal Magnetism"
+              "varp:939",
+              "varbit:3185",
+              "npc:4408",
+              "npc:4410",
+              "npc:4414",
+              "npc:4415",
+              "npc:4418",
+              "npc:4420",
+              "interface:480"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "e89cccd5014dae3f3d1773417950986cbfd2fc0c",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Animal Magnetism core flows, refusal/failure states, and logout/recovery edge cases."
+                "Talk to Ava below the skill requirements, and use Trade and Devices before the quest.",
+                "Talk to every NPC between steps, and to Malcolm without a ghostspeak amulet and with Morytania legs.",
+                "Buy one chicken and hand it to Ava alone; talk to her wielding one; buy with a full inventory.",
+                "Drop the crone-made amulet, selected iron, research notes, pattern and container and ask for each again.",
+                "After Ghosts Ahoy, talk to the crone holding the crone-made amulet, and again once Malcolm has it.",
+                "Log out during the chicken chase and talk to Malcolm afterwards.",
+                "Hammer the selected iron outside the mine and facing south; chop an undead tree 100 times with the blessed axe.",
+                "Open the quest journal at every stage."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:bddf481588aa420ea6249abd7f2f843b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 407",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbit 3185 through every stage but 110: 10 (t6291), 20, 30, 40, 50, 60, 70 (t7149), 73, 76, 80 (t7569), 90, 100 (t7698), 120, 130, 140, 150 (t8407), 160 (t8522), 170, 180 (t8747), 190, 200, 210 (t9005), 220, 230, 240 (t9076)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/bddf481588aa420ea6249abd7f2f843b/?from=6242&to=9076"
+                  },
+                  {
+                    "id": "rsprox.com:6a2e12566b9e46298af1fce846130f3c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The start prompt and the start on the continue of Ava's last line (t585-t620)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6a2e12566b9e46298af1fce846130f3c/?from=581&to=2449"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Refused starts, stage 110 (one chicken handed over) and logging out part-way: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/animal-magnetism/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:bddf481588aa420ea6249abd7f2f843b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 407",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk on the shortest route, line by line with heads and chat animations; Alice before Malcolm (t6839-t6867); Ava after the bounce (t8596-t8637); the crone without Ghosts Ahoy (t7283, t7353)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/bddf481588aa420ea6249abd7f2f843b/?from=6242&to=9076"
+                  },
+                  {
+                    "id": "rsprox.com:6a2e12566b9e46298af1fce846130f3c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same route; after Ghosts Ahoy the crone's two-option menu at stages 70 (t1033) and 73 (t1081) and the Necrovarus line (t1051)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6a2e12566b9e46298af1fce846130f3c/?from=581&to=2449"
+                  },
+                  {
+                    "id": "rsprox.com:c8aad1271f484ae8b7d09803c79f8a0d",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same menu (t5745, t5798) and line (t5764)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c8aad1271f484ae8b7d09803c79f8a0d/?from=5254&to=7183"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The crone's menu after Ghosts Ahoy is missing on main until branch fix/animal-magnetism-crone-rsprox-parity merges, and six lines have the default chat animation until fix/animal-magnetism-chat-rsprox-parity merges.",
+                  "Alice says \"my husband Malcolm\" in her first talk; the generated dialogue data leaves the name out.",
+                  "Talks between steps, lost items, items used on Ava and Malcolm, and Malcolm without an amulet: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/animal-magnetism/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:6a2e12566b9e46298af1fce846130f3c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The chicken chase event by event (t1193-t1313), two chickens for 20 ecto-tokens (t1343), the magnet (t1762), the bounce (t2090), a twig with 5 Woodcutting XP (t2253), the notes (t2390-t2396), the container (t2439)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6a2e12566b9e46298af1fce846130f3c/?from=1193&to=2439"
+                  },
+                  {
+                    "id": "rsprox.com:c8aad1271f484ae8b7d09803c79f8a0d",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps; two misses and a cut (t6976-t6982)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c8aad1271f484ae8b7d09803c79f8a0d/?from=5934&to=7169"
+                  },
+                  {
+                    "id": "rsprox.com:bddf481588aa420ea6249abd7f2f843b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 407",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps; two cuts, the second with a twig held (t8887, t8891)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/bddf481588aa420ea6249abd7f2f843b/?from=7595&to=9061"
+                  },
+                  {
+                    "id": "rsprox.com:31a9052e37cf465e86c9ec9226ab5ea1",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-07",
+                    "worldActivity": "normal world 357",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The chase (t10234-t10363), the magnet (t10847), two misses and two cuts (t19392-t19398), the notes and the container (t19508-t19580)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/31a9052e37cf465e86c9ec9226ab5ea1/?from=10225&to=19580"
+                  },
+                  {
+                    "id": "rsprox.com:1ae59776f43d47c69a7cdb2f70bb93c7",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-06",
+                    "worldActivity": "normal world 477",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The chase (t2767-t2894), the magnet (t3442), the bounce (t3781)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/1ae59776f43d47c69a7cdb2f70bb93c7/?from=2759&to=3784"
+                  },
+                  {
+                    "id": "rsprox.com:76753355245c48b2a3c9eab7bdce9c8e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-06",
+                    "worldActivity": "normal world 484",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The chase (t2143-t2269), the magnet (t2801), the bounce (t3203)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/76753355245c48b2a3c9eab7bdce9c8e/?from=2136&to=3204"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The chase returns the player to one fixed tile and the cow has no death animation on main until branch fix/animal-magnetism-rsprox-parity merges.",
+                  "The chance of a twig is ours (one in two); the public recordings have six cuts and four misses.",
+                  "Hammering in the wrong place or direction, a full inventory at the tree or at Malcolm, and leaving the chase early: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/animal-magnetism/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:6a2e12566b9e46298af1fce846130f3c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Below 50 Ranged: the attractor, with the accumulator on the scroll at zoom 400 and 78,128; 2,500 Woodcutting and 1,000 Crafting, Fletching and Slayer XP; the scroll's six lines."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6a2e12566b9e46298af1fce846130f3c/?from=2444&to=2449"
+                  },
+                  {
+                    "id": "rsprox.com:c8aad1271f484ae8b7d09803c79f8a0d",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "At 50 Ranged or more: Ava's second line and the accumulator; the same scroll."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c8aad1271f484ae8b7d09803c79f8a0d/?from=7174&to=7183"
+                  },
+                  {
+                    "id": "rsprox.com:bddf481588aa420ea6249abd7f2f843b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 407",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same as the last."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/bddf481588aa420ea6249abd7f2f843b/?from=9065&to=9076"
+                  },
+                  {
+                    "id": "rsprox.com:31a9052e37cf465e86c9ec9226ab5ea1",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-07",
+                    "worldActivity": "normal world 357",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same as the last."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/31a9052e37cf465e86c9ec9226ab5ea1/?from=19585&to=19596"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The scroll shows the attractor below 50 Ranged, and no zoom or position is sent, on main until branch fix/animal-magnetism-scroll-rsprox-parity merges.",
+                  "The quest rating prompt beside the scroll (interface 983) is not sent.",
+                  "The journal: not opened in any public recording read."
+                ],
+                "audit": {
+                  "ref": "docs/quests/animal-magnetism/README.md",
+                  "date": "2026-12-22"
+                }
               }
             ]
           }
