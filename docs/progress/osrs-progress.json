@@ -78970,7 +78970,7 @@
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Chop and shape at Barbarian Village and Ferox Enclave, clicking from both ends of the tree.",
+                "Chop and shape at Barbarian Village and Ferox Enclave, clicking from both ends of the tree, and ride to Edgeville.",
                 "Take a waka to Ferox Enclave and to the Wilderness pond, once with the warning left on.",
                 "Chop with a bronze axe at a low level until an attempt fails; carve a log, and carve with an axe other than steel until an attempt fails.",
                 "Click Float and Paddle from a tile other than the shape tile; click Shape-Canoe without an axe; drop the axe, and log out, while carving and during the ride."
@@ -79046,7 +79046,7 @@
                   }
                 ],
                 "uncovered": [
-                  "No public recording shows the Ferox Enclave or Wilderness pond landing and sinking tiles.",
+                  "No public recording shows the Edgeville, Ferox Enclave or Wilderness pond landing and sinking tiles.",
                   "No public recording shows a canoe made at Barbarian Village or Ferox Enclave."
                 ]
               },
