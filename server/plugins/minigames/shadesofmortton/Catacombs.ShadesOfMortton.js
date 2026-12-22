@@ -16,6 +16,7 @@
 const Common = require("./Common.ShadesOfMortton");
 const Rewards = require("./Rewards.ShadesOfMortton");
 const awardClue = require("../../treasuretrails/Award.ClueCapacity");
+const LocRevert = require("../../objects/LocRevert");
 
 const COINS = 995;
 const SWAMP_PASTE = "swamppaste";
@@ -25,24 +26,34 @@ const THROUGH = [[-1, 0], [0, 1], [1, 0], [0, -1]];
 const cat = () => Common.data.catacombs;
 const sound = (player, id) => player.getPacketSender().sendSound?.(id, 100, 0);
 
+/** Puts the open loc in the closed one's place for `ticks`. */
 function swap(object, toName, ticks) {
-  const { GameObject, ObjectManager } = Common.core;
-  const open = new GameObject(Common.locId(toName), object.getLocation().clone(), object.getType(), object.getFace(), object.getPrivateArea?.() ?? null);
-  // A loc registered over another of its type on the tile replaces it, and back again.
-  ObjectManager.register(open, true);
-  Common.later(ticks, () => ObjectManager.register(object, true));
+  const { GameObject, MapObjects, ObjectManager } = Common.core;
+  const area = object.getPrivateArea?.() ?? null;
+  const openId = Common.locId(toName);
+  const standing = MapObjects.getType(object.getLocation().clone(), object.getType(), area) ?? object;
+  let open = standing;
+  if (standing.getId() !== openId) {
+    open = new GameObject(openId, object.getLocation().clone(), object.getType(), object.getFace(), area);
+    ObjectManager.replaceInPlace(standing, open);
+  }
+  // Someone else opening it while it stands open starts its time again.
+  LocRevert.swapped(Common.core, standing, open, ticks);
 }
 
 // ---------------------------------------------------------------- the entrance
 
-/** The other leaf of the pair, on the next tile. */
+/** The other leaf of the pair, on the next tile: shut, or standing open from someone else's key. */
 function otherLeaf(object, name) {
   const { MapObjects, Location } = Common.core;
-  const other = Common.locId(cat().entranceDoors.find((n) => n !== name));
+  const other = cat().entranceDoors.find((n) => n !== name);
+  const ids = [other, cat().openDoors[other]].map(Common.locId);
   const at = object.getLocation();
   for (const [dx, dy] of THROUGH) {
-    const leaf = MapObjects.get(other, new Location(at.getX() + dx, at.getY() + dy, at.getZ()), object.getPrivateArea?.() ?? null);
-    if (leaf) return leaf;
+    for (const id of ids) {
+      const leaf = MapObjects.get(id, new Location(at.getX() + dx, at.getY() + dy, at.getZ()), object.getPrivateArea?.() ?? null);
+      if (leaf) return leaf;
+    }
   }
   return null;
 }
@@ -52,6 +63,12 @@ function swingOpen(object, name) {
   const other = otherLeaf(object, name);
   swap(object, cat().openDoors[name], 2);
   if (other) swap(other, cat().openDoors[cat().entranceDoors.find((n) => n !== name)], 2);
+}
+
+/** Still in the world, alive, and on the tile the door was unlocked from, not teleporting away. */
+function stillAt(player, tile) {
+  return player.isRegistered?.() !== false && (player.getHitpoints?.() ?? 1) > 0 &&
+    !player.isTeleportingReturn?.() && player.getLocation().equals(tile);
 }
 
 function entrance({ player, object }) {
@@ -66,8 +83,13 @@ function entrance({ player, object }) {
   player.sendMessage(Common.message("keyUnlock"));
   player.performAnimation?.(new Common.core.Animation(cat().unlockAnimation));
   sound(player, cat().sounds.locked);
-  Common.later(1, () => swingOpen(object, name));
-  Common.later(2, () => player.moveTo(new Common.core.Location(...cat().inside)));
+  const tile = player.getLocation().clone();
+  Common.later(1, () => {
+    if (stillAt(player, tile)) swingOpen(object, name);
+  });
+  Common.later(2, () => {
+    if (stillAt(player, tile)) player.moveTo(new Common.core.Location(...cat().inside));
+  });
   return true;
 }
 
