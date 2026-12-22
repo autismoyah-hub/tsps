@@ -1,7 +1,7 @@
 /** The Knight's Sword: revision 240 capture 20260817T113003 and the OSRS Wiki. */
 module.exports = function registerKnightsSwordQuest(api) {
-  const { Skill, Equipment, Location, GameObject, ObjectManager, Animation, CountdownTask, TaskManager, World, DialogueChainBuilder, ActionDialogue, StatementDialogue, ItemStatementDialogue, NpcDialogue, Item, ItemOnGroundManager, ItemIdentifiers, NpcIdentifiers, ObjectIdentifiers } = api.core;
-  const { registerQuest, startTranscript, questStartMessage } = require("../QuestRuntime");
+  const { Skill, Equipment, Location, GameObject, MapObjects, ObjectManager, Animation, CountdownTask, TaskManager, World, DialogueChainBuilder, ActionDialogue, StatementDialogue, ItemStatementDialogue, NpcDialogue, Item, ItemOnGroundManager, ItemIdentifiers, NpcIdentifiers, ObjectIdentifiers } = api.core;
+  const { registerQuest, startTranscript, loadTranscripts, questStartMessage } = require("../QuestRuntime");
 
   const SQUIRE_NPC_ID = NpcIdentifiers.SQUIRE_14;
   const THURGO_NPC_ID = NpcIdentifiers.THURGO;
@@ -38,6 +38,8 @@ module.exports = function registerKnightsSwordQuest(api) {
   const CUPBOARD_OPEN_ANIM = 536;
   const CUPBOARD_SHUT_ANIM = 535;
   const CUPBOARD_OPEN_SOUND = 58;
+  /** The open cupboard appears the tick after the animation (rsprox.com ae760e45 ticks 6163-6164). */
+  const CUPBOARD_OPEN_TICKS = 1;
   const CUPBOARD_SHUT_SOUND = 57;
   const PIE_EAT_SOUND = 2393;
   const VYVIN_ANGRY_ANIM = 615;
@@ -83,6 +85,7 @@ module.exports = function registerKnightsSwordQuest(api) {
   const CONDITION_SWORD_IN_INVENTORY = "sword is in the player's inventory";
   const CONDITION_NOT_ALREADY_MET_THURGO = "hasn't already met thurgo";
 
+  const CHOICE_RELDO_QUEST = "I'm in search of a quest.";
   const CHOICE_IMCANDO_DWARVES = "What do you know about the Imcando dwarves?";
   const LINE_PICTURE_REQUEST = "Could you bring me a picture";
 
@@ -278,6 +281,11 @@ module.exports = function registerKnightsSwordQuest(api) {
     }
 
     if (RELDO_NPC_IDS.has(npcId) && stage === STAGE_FIND_RELDO) {
+      // Before Shield of Arrav live plays Reldo's own opening, the introduction on a first meeting, and
+      // offerImcandoQuestion adds the question to its menu (rsprox.com ae760e45 ticks 5773-5779).
+      const request = { player, variant: null };
+      api.emitCustomEvent("shield-of-arrav:reldo-opening", request);
+      if (request.variant) return request.variant;
       return { page: PAGE_QUESTS, variant: VARIANT_RELDO };
     }
     return null;
@@ -331,6 +339,15 @@ module.exports = function registerKnightsSwordQuest(api) {
     if (npcId === SQUIRE_NPC_ID && text === "Ok, I'll try and get that then." && quest.getStage(player) >= STAGE_GAVE_THURGO_PIE && quest.getStage(player) <= STAGE_ASK_SQUIRE_FOR_PORTRAIT) {
       event.before = () => quest.setStage(player, STAGE_FIND_PORTRAIT);
     }
+  }
+
+  /** The dwarves question goes second in Reldo's menu, after the quest (rsprox.com ae760e45 tick 5779). */
+  function offerImcandoQuestion(event) {
+    if (!RELDO_NPC_IDS.has(event.npcId) || quest.getStage(event.player) !== STAGE_FIND_RELDO) return;
+    if (event.options[0]?.text !== CHOICE_RELDO_QUEST || event.options.some((option) => option.text === CHOICE_IMCANDO_DWARVES)) return;
+    const question = loadTranscripts(api)[PAGE_QUESTS].variants[VARIANT_RELDO]
+      .find((step) => step.type === "choice").options.find((option) => option.text === CHOICE_IMCANDO_DWARVES);
+    event.options = [event.options[0], question, ...event.options.slice(1)];
   }
 
   function warnBeforeStart(event) {
@@ -514,7 +531,11 @@ module.exports = function registerKnightsSwordQuest(api) {
     event.handled = true;
     event.player.performAnimation(new Animation(CUPBOARD_OPEN_ANIM));
     event.player.getPacketSender().sendSound(CUPBOARD_OPEN_SOUND, 1, 0);
-    replaceObject(event.object, CUPBOARD_OPEN_ID);
+    const { object } = event;
+    TaskManager.submit(new CountdownTask(object, CUPBOARD_OPEN_TICKS, () => {
+      // Another player may have opened it on the same tick.
+      if (MapObjects.get(CUPBOARD_CLOSED_ID, object.getLocation(), object.getPrivateArea() ?? null) === object) replaceObject(object, CUPBOARD_OPEN_ID);
+    }));
     return true;
   }
 
@@ -556,6 +577,7 @@ module.exports = function registerKnightsSwordQuest(api) {
     completionJingleId: 153,
     xpRewards: [{ skillId: Skill.SMITHING.getIndex(), amount: 12725, label: "Smithing" }],
     scrollItemId: BLURITE_SWORD_ITEM_ID,
+    scrollItemZoom: 400, // if_setobject (rsprox.com ae760e45 tick 6819, dfc94ffa tick 825)
     buildJournal,
     onReward: reward,
   });
@@ -565,6 +587,7 @@ module.exports = function registerKnightsSwordQuest(api) {
   api.onCustomEvent("npc-dialogue:hook", handleStartHook);
   api.onCustomEvent("npc-dialogue:line", handleQuestLine);
   api.onCustomEvent("npc-dialogue:menu", warnBeforeStart);
+  api.onCustomEvent("npc-dialogue:menu", offerImcandoQuestion);
   api.onCustomEvent("npc-dialogue:action", handleDialogueAction);
   api.onObjectInteraction("Cupboard", { Open: openCupboard, Search: searchCupboardObject, Shut: shutCupboard });
   api.onNpcInteraction("Thurgo", { "Talk-to": thurgoTalkTo });

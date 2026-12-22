@@ -24,6 +24,11 @@ be walked or routed around by hand.
 
 Newest first. One line each, linked to its issue or PR when there is one.
 
+- **fixed** While the Squire's errand to Reldo is on and Shield of Arrav is not started, Reldo played the Wiki's short variant.
+  Live plays his own opening, the introduction on a first meeting, then "I'm in search of a quest." / "What do you know about the
+  Imcando dwarves?" / "Do you have anything to trade?" / "I'd better get going." ([ae760e45 ticks 5773-5779](https://rsprox.com/recordings/ae760e452d4f4940a5348afec5525323/?from=5773&to=5779#5773)).
+- **fixed** Sir Vyvin's cupboard opens a tick after its animation and sound ([ae760e45 ticks 6163-6164](https://rsprox.com/recordings/ae760e452d4f4940a5348afec5525323/?from=6163&to=6164#6163)).
+- **fixed** The scroll's sword is at zoom 400 ([ae760e45 tick 6819](https://rsprox.com/recordings/ae760e452d4f4940a5348afec5525323/?from=6819&to=6819#6819), [dfc94ffa tick 825](https://rsprox.com/recordings/dfc94ffa405245d99ed33c1057fb3c4b/?from=825&to=825#825)).
 - **fixed** Quest journal text was invented; it now follows the captured text for each stage
   (captures 105410, 105412, 105344). Stage 6 before the sword is not captured.
 - **fixed** Cupboard "junk" reply and Sir Vyvin catching the player were chat messages; live
