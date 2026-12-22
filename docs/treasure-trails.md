@@ -337,7 +337,8 @@ assumption.
   - **Torn parts:** each part gives its own torn part (1, 2 or 3, by its place on the clue). Dig
     parts say "You find a torn part of a clue scroll."; NPCs speak their transcript ("Here you
     go."), hand it over with "You are handed a torn part of a clue scroll.", then their
-    compliment. With no space they say "Hey, I have something for you but you don't have any space
+    compliment (Juna's too, rsprox 3929 tick 2187). The part comes with the last line before that
+    box, and the recorded lines have their recorded chatheads (`RECORDED` in `Parts.TreasureTrails.js`). With no space they say "Hey, I have something for you but you don't have any space
     for it!".
   - **A lost part:** a destroyed or lost part is given again by solving its part again (Wiki: "You'll
     have to solve another clue to re-obtain it"). While it is still carried or banked, its NPC talks
