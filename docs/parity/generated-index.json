@@ -4182,7 +4182,7 @@
       }
     },
     "Minigames/TzHaar-Ket-Rak's Challenges": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-22",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/TzHaar-Ket-Rak%27s_Challenges",
         "revid": 15300386,
@@ -4190,13 +4190,13 @@
         "latestChangeDate": "2022-02-09"
       },
       "publicArchive": {
-        "query": "text:TzHaar-Ket-Rak's Challenges",
-        "totalHits": 1,
-        "qualifyingHits": 0,
-        "newestQualifyingId": null,
-        "newestQualifyingDate": null,
-        "newestQualifyingRevision": null,
-        "newestQualifyingWorldActivity": null
+        "query": "npc:10623 OR npc:10624 OR interface:35",
+        "totalHits": 30,
+        "qualifyingHits": 1,
+        "newestQualifyingId": "3891",
+        "newestQualifyingDate": "2026-01-07",
+        "newestQualifyingRevision": 235,
+        "newestQualifyingWorldActivity": "2200 skill total"
       }
     },
     "Minigames/Archery Competition": {

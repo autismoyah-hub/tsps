@@ -43107,42 +43107,110 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:TzHaar-Ket-Rak's Challenges"
+              "npc:10623",
+              "npc:10624",
+              "interface:35"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "b20e1702a20841568bb8afcabfd63e85cce96239",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising TzHaar-Ket-Rak's Challenges core flows, refusal/failure states, and logout/recovery edge cases."
+                "Complete a First Challenge: kill the JalTok-Jad, tag the healers, and stay until TzHaar-Ket-Rak has finished talking.",
+                "Die to a JalTok-Jad inside a challenge, once with no kill and, in a later challenge, once after a kill.",
+                "Play the Second to Sixth Challenges far enough to see every JalTok-Jad arrive and make its first attack.",
+                "Try the Third Challenge without an Inferno completion, and a challenge whose predecessor is not done.",
+                "Open the scoreboard before and after beating a best time.",
+                "Log out during the fade and again during the fight, then log in."
               ]
             },
             "aspects": [
               {
                 "id": "entry-and-challenge-selection",
                 "name": "Entry and challenge selection",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "3886",
+                    "visibility": "public",
+                    "revision": 235,
+                    "captureDate": "2026-01-07",
+                    "worldActivity": "normal world 523",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "14 First Challenge entries (first pick t137, last t1635), all with the same timing: fade and enter line at the pick, minimap off 1 tick later, landing on 2271,5344 at 3, fade back in at 6, player released (busy 0) and overlay closed at 13, JalTok-Jad at 18.",
+                      "The challenge menu, opened directly by the Challenge option, and repeat attempts with no wait."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/3886"
+                  },
+                  {
+                    "id": "3891",
+                    "visibility": "public",
+                    "revision": 235,
+                    "captureDate": "2026-01-07",
+                    "worldActivity": "normal world 526",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "One more entry with the same timing (pick t98)."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/3891"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the player is released 6 ticks after the pick instead of 13, the cleared overlay closes at 8 instead of 13, and minimap_state and player_in_inferno are not sent.",
+                  "Music: live silences the track at the pick and starts the Inferno track at 17 ticks; main leaves it to the area.",
+                  "The archive index counts only 3891 as qualifying, because the world of 3886 is labelled \"Nex FFA\"; it is a normal world.",
+                  "Refusals, the Second to Sixth Challenges and logging out: no public normal-world recording."
+                ],
+                "audit": {
+                  "ref": "server/plugins/minigames/data/tzhaar-ket-rak.json",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "challenge-state-machine",
                 "name": "Challenge state machine",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "3886",
+                    "visibility": "public",
+                    "revision": 235,
+                    "captureDate": "2026-01-07",
+                    "worldActivity": "normal world 523",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Leaving by the cave exit before a kill, 14 times: outside at 2544,5111 facing east, the \"You survived for\" line, then the failure talk."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/3886"
+                  },
+                  {
+                    "id": "3891",
+                    "visibility": "public",
+                    "revision": 235,
+                    "captureDate": "2026-01-07",
+                    "worldActivity": "normal world 526",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same once more."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/3891"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The failure line and talk come 1 tick after the player is outside in 12 of 15 runs and 2 ticks after in 3; main sends them on the same tick. What separates the two is not known.",
+                  "Completion, death inside and the unlocking of the next challenge: no public normal-world recording."
+                ],
+                "audit": {
+                  "ref": "server/plugins/minigames/data/tzhaar-ket-rak.json",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "objectives-and-rewards",
@@ -43152,21 +43220,49 @@
                 "targetMode": "normal",
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Tokkul, completion counts, best times and the scoreboard: seen in public recordings of Leagues worlds only, which do not qualify."
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "notes": "In Leagues V recording rsprox.net:228 the completion lines come 5 ticks after the last JalTok-Jad's death animation and the player is outside 8 ticks after it, in all five completions, and other Leagues recordings agree on the 5; main sends the lines at the death. A lead only, as it is not a normal world."
               },
               {
                 "id": "boss-mechanics-and-cleanup",
                 "name": "Boss mechanics and cleanup",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "3886",
+                    "visibility": "public",
+                    "revision": 235,
+                    "captureDate": "2026-01-07",
+                    "worldActivity": "normal world 523",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The First Challenge's JalTok-Jad: tile, facing, first attack 4 ticks after it arrives, and one magic attack (t1657-t1663) with its sounds, projectiles and hit."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/3886"
+                  },
+                  {
+                    "id": "3891",
+                    "visibility": "public",
+                    "revision": 235,
+                    "captureDate": "2026-01-07",
+                    "worldActivity": "normal world 526",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same magic attack (t120-t123)."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/3891"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The ranged and melee attacks, the healers and every challenge with more than one JalTok-Jad: no public normal-world recording."
+                ],
+                "audit": {
+                  "ref": "server/plugins/minigames/data/tzhaar-ket-rak.json",
+                  "date": "2026-12-22"
+                }
               }
             ]
           }
