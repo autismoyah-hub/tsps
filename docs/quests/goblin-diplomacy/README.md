@@ -73,6 +73,13 @@ reward. Ticks are the capture's.
 
 ## Findings
 
+- **fixed** The journal follows live at every stage, with the armour asked for carried ([d197c6b7 tick 1677](https://rsprox.com/recordings/d197c6b7bed8405f839e1481e466a95e/?from=1677&to=1677#1677), 1721, 1765, 1804).
+  Without it, and before the quest, no recording opens it: those pages keep our own words.
+- **fixed** The brown fitting paid the XP and the gold bar with the quest points; live pays them a tick earlier, with the fade in
+  ([d6cfc3ea ticks 747-748](https://rsprox.com/recordings/d6cfc3ea671d48f8b9c212de8c00dd2c/?from=747&to=748#747), [d197c6b7 ticks 1798-1799](https://rsprox.com/recordings/d197c6b7bed8405f839e1481e466a95e/?from=1798&to=1799#1798)), and announces a level once the scroll is closed (1802-1803). A logout
+  between the two finishes the quest at login without paying twice.
+- **fixed** Dyeing goblin mail plays sound 2392 ([d6cfc3ea ticks 489-494](https://rsprox.com/recordings/d6cfc3ea671d48f8b9c212de8c00dd2c/?from=489&to=494#489)).
+- **fixed** The scroll's armour is at zoom 400 ([d6cfc3ea tick 748](https://rsprox.com/recordings/d6cfc3ea671d48f8b9c212de8c00dd2c/?from=748&to=748#748)).
 - **fixed** Scenes were missing; repeated NPC conversations could be needed to progress. [#1257](https://github.com/RSPSApp/tsps/pull/1257) The fittings and the mid-quest menu follow the capture since [#4685](https://github.com/RSPSApp/tsps/pull/4685).
 
 ## Runs

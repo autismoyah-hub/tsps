@@ -58,7 +58,9 @@ function actor(t, { stage, items = [] }) {
   core.World.getNpcs().add(bentnoze);
   // The real login gameframe: its tab mounts are raw packets the sender does not track.
   connection.sendPlayerBootstrap();
-  const f = { t, player, connection, bentnoze, tick: 0, calls: [], said: [] };
+  const f = { t, player, connection, bentnoze, tick: 0, calls: [], said: [], messages: [] };
+  const sendMessage = player.sendMessage.bind(player);
+  player.sendMessage = (text, ...rest) => { f.messages.push(text); return sendMessage(text, ...rest); };
   record(f);
   t.after(() => {
     core.World.getNpcs().remove(bentnoze);
@@ -302,15 +304,116 @@ test("the brown fitting completes the quest a tick after the fade in, with the g
   const end = f.tick;
   ticks(f, 2);
   assert.equal(quest().isComplete(f.player), false, "not yet at the fade in");
+  // rsprox.com d6cfc3ea ticks 747-748, d197c6b7 ticks 1798-1799: the bar and the XP come with the fade in.
+  assert.equal(f.player.getInventory().getAmount(core.ItemIdentifiers.GOLD_BAR), 1);
+  assert.equal(f.player.getSkillManager().getExperience(core.Skill.CRAFTING), 200);
+  assert.equal(points(f), 0);
+  assert.deepEqual(levelUps(f), [], "the level waits for the scroll");
   tick(f);
   assert.equal(f.tick, end + 3);
   assert.equal(quest().isComplete(f.player), true);
+  assert.equal(points(f), 5);
+  ticks(f, 2);
+  assert.deepEqual(levelUps(f), [], "and for its closing");
   assert.equal(f.player.getInventory().getAmount(core.ItemIdentifiers.GOLD_BAR), 1);
   assert.equal(f.player.getInventory().getAmount(core.ItemIdentifiers.GOBLIN_MAIL), 0);
   assert.equal(f.player.getSkillManager().getExperience(core.Skill.CRAFTING), 200);
   assert.equal(varbit(f, "gobdip_main"), 6);
   assert.equal(quest().scrollItemId, core.ItemIdentifiers.GOBLIN_MAIL);
   assert.equal(quest().rewardItemLabel, "A Gold Bar");
+  assert.equal(quest().scrollItemZoom, 400);
+  await f.connection.dispatch([{ type: "widget_action", widgetId: (153 << 16) | 16, groupId: 153, childId: 16, opId: 1 }]);
+  ticks(f, 3);
+  assert.equal(levelUps(f).length, 1, "d197c6b7 ticks 1802-1803");
+});
+
+const points = (f) => Number(f.player.getAttribute("quest.points")) || 0;
+const levelUps = (f) => f.messages.filter((text) => /advanced your Crafting level/.test(text));
+
+test("a logout around the brown fitting's reward pays it once and completes the quest at login", async (t) => {
+  for (const after of [1, 2]) {
+    const f = actor(t, { stage: STAGE.blueRejected, items: [core.ItemIdentifiers.GOBLIN_MAIL] });
+    ticks(f, 2);
+    await talk(f);
+    await untilMenu(f);
+    await choose(f, "I have some brown armour here.");
+    await until(f, "Thanks... I think...");
+    await continueLine(f);
+    ticks(f, after);
+    PM.emitPlayerLogout({ player: f.player, username: f.player.getUsername() });
+    f.player.setRegistered(false);
+    ticks(f, 3);
+    assert.equal(points(f), 0, `logout ${after} ticks on`);
+    f.player.setRegistered(true);
+    PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername() });
+    PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername() });
+    assert.equal(quest().isComplete(f.player), true);
+    assert.equal(points(f), 5);
+    assert.equal(f.player.getInventory().getAmount(core.ItemIdentifiers.GOLD_BAR), 1);
+    assert.equal(f.player.getSkillManager().getExperience(core.Skill.CRAFTING), 200);
+  }
+});
+
+test("dyeing goblin mail sounds 2392 with its message (rsprox.com d6cfc3ea ticks 489, 494)", async (t) => {
+  const I = core.ItemIdentifiers;
+  for (const [dye, result] of [[I.BLUE_DYE, I.BLUE_GOBLIN_MAIL], [I.ORANGE_DYE, I.ORANGE_GOBLIN_MAIL]]) {
+    const f = actor(t, { stage: STAGE.started, items: [dye, I.GOBLIN_MAIL] });
+    const sounds = [], sender = f.player.getPacketSender(), send = sender.sendSoundEffect.bind(sender);
+    t.mock.method(sender, "sendSoundEffect", (...args) => { sounds.push(args); return send(...args); });
+    ticks(f, 2);
+    await f.connection.dispatch([{ type: "inventory_use_on", slot: 0, itemId: dye, target: { kind: "inventory", slot: 1, itemId: I.GOBLIN_MAIL } }]);
+    tick(f);
+    assert.equal(f.player.getInventory().getAmount(result), 1);
+    assert.deepEqual(sounds, [[2392, 1, 0]]);
+  }
+});
+
+// The journal as rsprox.com d197c6b7 opened it, the armour asked for carried (ticks 1677, 1721, 1765) and after the quest (1804).
+const ASKED = ["<str>I spoke to General Wartface and General Bentnoze in Goblin", "<str>Village. They were trying to pick a new colour of armour for the",
+  "<str>goblins in the village, but were unable to agree on a colour. I", "<str>offered to help, so they asked me to bring them some Orange", "<str>Goblin Mail to try out."];
+const ORANGE_GIVEN = ["<str>I gave some Orange Goblin Mail to General Wartface and", "<str>General Bentnoze, but they didn't like it. They asked me to",
+  "<str>bring them some Blue Goblin Mail to try out instead."];
+const JOURNAL = {
+  1677: [STAGE.started, "ORANGE_GOBLIN_MAIL", [
+    "<col=000080>I spoke to <col=800000>General Wartface<col=000080> and <col=800000>General Bentnoze<col=000080> in <col=800000>Goblin",
+    "<col=800000>Village<col=000080>. They've been trying to pick a new colour of armour for",
+    "<col=000080>the goblins in the village, but have been unable to agree on a",
+    "<col=000080>colour. I offered to help, so they asked me to bring them",
+    "<col=000080>some <col=800000>Orange Goblin Mail<col=000080> to try out. I should give them the",
+    "<col=000080><col=800000>Orange Goblin Mail<col=000080> that I have."]],
+  1721: [STAGE.orangeRejected, "BLUE_GOBLIN_MAIL", [...ASKED,
+    "<col=000080>I gave some <col=800000>Orange Goblin Mail<col=000080> to <col=800000>General Wartface<col=000080> and",
+    "<col=000080><col=800000>General Bentnoze<col=000080>, but they didn't like it. They asked me to",
+    "<col=000080>bring them some <col=800000>Blue Goblin Mail<col=000080> to try out instead. I should",
+    "<col=000080>give them the <col=800000>Blue Goblin Mail<col=000080> that I have."]],
+  1765: [STAGE.blueRejected, "GOBLIN_MAIL", [...ASKED, ...ORANGE_GIVEN,
+    "<col=000080>I gave some <col=800000>Blue Goblin Mail<col=000080> to <col=800000>General Wartface<col=000080> and <col=800000>General",
+    "<col=800000>Bentnoze<col=000080>, but they didn't like it. They asked me to bring them",
+    "<col=000080>some of their original <col=800000>Brown Goblin Mail<col=000080> to try out instead. I",
+    "<col=000080>should give them the <col=800000>Brown Goblin Mail<col=000080> that I have."]],
+  1804: [STAGE.complete, null, [...ASKED, ...ORANGE_GIVEN,
+    "<str>I gave some Blue Goblin Mail to General Wartface and General", "<str>Bentnoze, but they didn't like it. They asked me to bring them",
+    "<str>some of their original Brown Goblin Mail to try out instead.", "<str>I gave General Wartface and General Bentnoze some of their",
+    "<str>original Brown Goblin Mail, and it turned out to be their", "<str>favourite. They're clearly not the smartest, but that's goblins",
+    "<str>for you.", "", "<col=ff0000>QUEST COMPLETE!"]],
+};
+
+/** The journal's lines as they are sent (interface 119, from its first line), opened from the quest list. */
+function journal(f) {
+  return QuestRuntime.journalWidgets(quest(), f.player)[1].staticChildren.map((line) => line.text);
+}
+
+test("the journal is the recorded one at every stage it was opened", (t) => {
+  for (const [at, [stage, item, lines]] of Object.entries(JOURNAL)) {
+    const f = actor(t, { stage, items: item ? [core.ItemIdentifiers[item]] : [] });
+    assert.deepEqual(journal(f), lines, `tick ${at}`);
+  }
+});
+
+test("without the armour asked for, the journal keeps saying what to find", (t) => {
+  const f = actor(t, { stage: STAGE.started });
+  assert.deepEqual(journal(f).slice(0, 2), ["<col=000080>The Goblin Generals want a suit of",
+    "<col=000080><col=800000>orange goblin mail<col=000080> to test on Grubfoot."]);
 });
 
 test("a logout inside a fitting keeps the mail and saves the player on the tile they talked from", async (t) => {

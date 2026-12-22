@@ -8,7 +8,7 @@ const { createQuestScenes } = require("../QuestScenes");
 
 module.exports = function registerGoblinDiplomacyQuest(api) {
   const { Skill, Location, Animation, ItemStatementDialogue, ItemIdentifiers, NpcIdentifiers, ObjectIdentifiers, CacheDefinitions } = api.core;
-  const { registerQuest, refreshQuestList, startTranscript, loadTranscripts, questStartMessage } = require("../QuestRuntime");
+  const { registerQuest, refreshQuestList, startTranscript, loadTranscripts, questStartMessage, giveReward } = require("../QuestRuntime");
 
   const GENERAL_BENTNOZE_NPC_ID = NpcIdentifiers.GENERAL_BENTNOZE;
   const GENERAL_WARTFACE_NPC_ID = NpcIdentifiers.GENERAL_WARTFACE;
@@ -22,6 +22,8 @@ module.exports = function registerGoblinDiplomacyQuest(api) {
   const LEGACY_SCENE_ATTRIBUTE = "goblin-diplomacy:cutscene";
   const LEGACY_SCENE_EXIT = new Location(2957, 3509, 0);
   const CRATES_ATTRIBUTE = "goblin-diplomacy:crates";
+  /** 1 from the reward (the fade in) to the quest's completion a tick later, so a logout between them neither loses nor repeats it. */
+  const REWARD_PAID_ATTRIBUTE = "goblin-diplomacy:reward-paid";
   const STAGE_STARTED = 1;
   const STAGE_ORANGE_REJECTED = 3;
   const STAGE_BLUE_REJECTED = 4;
@@ -52,6 +54,9 @@ module.exports = function registerGoblinDiplomacyQuest(api) {
   /** Condition step ids of the "showing the generals ... armour" hand-ins and wrong-colour answers. */
   const HAND_IN_STEP_IDS = ["mZ3adF", "bypXXZ", "IEyrMp"];
   const WRONG_COLOUR_STEP_IDS = ["wrZYpt", "HPfEZV", "M4wLnN"];
+
+  /** Dyeing goblin mail blue and orange (rsprox.com d6cfc3ea ticks 489, 494). */
+  const DYE_SOUND = 2392;
 
   /** Custom-event slug carried by "Yes." on "Start the Goblin Diplomacy quest?". */
   const START_HOOK = "quest:goblin-diplomacy:start";
@@ -146,47 +151,105 @@ module.exports = function registerGoblinDiplomacyQuest(api) {
     return player.getInventory().getAmount(itemId) > 0;
   }
 
+  // The journal's finished parts (rsprox.com d197c6b7 ticks 1677, 1721, 1765, 1804), kept struck through at every later stage.
+  const ORANGE_ASKED_DONE = [
+    "<str>I spoke to General Wartface and General Bentnoze in Goblin",
+    "<str>Village. They were trying to pick a new colour of armour for the",
+    "<str>goblins in the village, but were unable to agree on a colour. I",
+    "<str>offered to help, so they asked me to bring them some Orange",
+    "<str>Goblin Mail to try out.",
+  ];
+  const ORANGE_GIVEN_DONE = [
+    "<str>I gave some Orange Goblin Mail to General Wartface and",
+    "<str>General Bentnoze, but they didn't like it. They asked me to",
+    "<str>bring them some Blue Goblin Mail to try out instead.",
+  ];
+  const BLUE_GIVEN_DONE = [
+    "<str>I gave some Blue Goblin Mail to General Wartface and General",
+    "<str>Bentnoze, but they didn't like it. They asked me to bring them",
+    "<str>some of their original Brown Goblin Mail to try out instead.",
+  ];
+
   function buildJournal(player, questHandle) {
     const stage = questHandle.getStage(player);
     if (stage >= STAGE_COMPLETE) {
       return [
-        "<str>I helped the Goblin Generals choose brown armour.</str>",
-        "<str>The goblins have stopped arguing about colours.</str>",
+        ...ORANGE_ASKED_DONE, ...ORANGE_GIVEN_DONE, ...BLUE_GIVEN_DONE,
+        "<str>I gave General Wartface and General Bentnoze some of their",
+        "<str>original Brown Goblin Mail, and it turned out to be their",
+        "<str>favourite. They're clearly not the smartest, but that's goblins",
+        "<str>for you.",
         "",
-        "<col=ff0000>QUEST COMPLETE!</col>",
+        "<col=ff0000>QUEST COMPLETE!",
       ];
     }
+    // The pages below were opened with the armour asked for carried; without it they keep the server's own words.
+    const carried = has(player, armourFor(player));
     if (stage >= STAGE_BLUE_REJECTED) {
-      return [
+      return carried ? [
+        ...ORANGE_ASKED_DONE, ...ORANGE_GIVEN_DONE,
+        "<col=000080>I gave some <col=800000>Blue Goblin Mail<col=000080> to <col=800000>General Wartface<col=000080> and <col=800000>General",
+        "<col=800000>Bentnoze<col=000080>, but they didn't like it. They asked me to bring them",
+        "<col=000080>some of their original <col=800000>Brown Goblin Mail<col=000080> to try out instead. I",
+        "<col=000080>should give them the <col=800000>Brown Goblin Mail<col=000080> that I have.",
+      ] : [
         "<str>The generals rejected orange and blue armour.</str>",
-        "They now want to try the original <col=800000>brown goblin mail</col>.",
+        "<col=000080>They now want to try the original <col=800000>brown goblin mail<col=000080>.",
       ];
     }
     if (stage >= STAGE_ORANGE_REJECTED) {
-      return [
+      return carried ? [
+        ...ORANGE_ASKED_DONE,
+        "<col=000080>I gave some <col=800000>Orange Goblin Mail<col=000080> to <col=800000>General Wartface<col=000080> and",
+        "<col=000080><col=800000>General Bentnoze<col=000080>, but they didn't like it. They asked me to",
+        "<col=000080>bring them some <col=800000>Blue Goblin Mail<col=000080> to try out instead. I should",
+        "<col=000080>give them the <col=800000>Blue Goblin Mail<col=000080> that I have.",
+      ] : [
         "<str>The generals rejected orange armour.</str>",
-        "They now want a suit of <col=800000>blue goblin mail</col>.",
+        "<col=000080>They now want a suit of <col=800000>blue goblin mail<col=000080>.",
       ];
     }
     if (stage >= STAGE_STARTED) {
-      return [
-        "The Goblin Generals want a suit of",
-        "<col=800000>orange goblin mail</col> to test on Grubfoot.",
-        "Goblin mail can be found in crates around the village.",
-        "<col=800000>Aggie</col> in Draynor Village knows about dyes.",
+      return carried ? [
+        "<col=000080>I spoke to <col=800000>General Wartface<col=000080> and <col=800000>General Bentnoze<col=000080> in <col=800000>Goblin",
+        "<col=800000>Village<col=000080>. They've been trying to pick a new colour of armour for",
+        "<col=000080>the goblins in the village, but have been unable to agree on a",
+        "<col=000080>colour. I offered to help, so they asked me to bring them",
+        "<col=000080>some <col=800000>Orange Goblin Mail<col=000080> to try out. I should give them the",
+        "<col=000080><col=800000>Orange Goblin Mail<col=000080> that I have.",
+      ] : [
+        "<col=000080>The Goblin Generals want a suit of",
+        "<col=000080><col=800000>orange goblin mail<col=000080> to test on Grubfoot.",
+        "<col=000080>Goblin mail can be found in crates around the village.",
+        "<col=000080><col=800000>Aggie<col=000080> in Draynor Village knows about dyes.",
       ];
     }
     return [
-      "I can start this quest by speaking to either",
-      "<col=800000>Goblin General</col> in the hut at",
-      "<col=800000>Goblin Village</col>.",
+      "<col=000080>I can start this quest by speaking to either",
+      "<col=000080><col=800000>Goblin General<col=000080> in the hut at",
+      "<col=000080><col=800000>Goblin Village<col=000080>.",
       "",
-      "There aren't any requirements for this quest.",
+      "<col=000080>There aren't any requirements for this quest.",
     ];
   }
 
+  /** The 200 Crafting XP and the gold bar. Paid already as the brown fitting fades in, unless a logout or a quest pack skipped that. */
   function reward(player) {
+    if (player.getAttribute(REWARD_PAID_ATTRIBUTE)) {
+      player.setAttribute(REWARD_PAID_ATTRIBUTE, 0);
+      return;
+    }
+    payReward(player);
+  }
+
+  function payReward(player) {
     player.getSkillManager().addExperiences(Skill.CRAFTING, 200);
+    giveReward(player, GOLD_BAR_ITEM_ID, 1);
+  }
+
+  /** A level from the XP waits for the scroll, as live announces it after the scroll closes (rsprox.com d197c6b7 ticks 1798-1803). */
+  function holdRewardLevelUp(request) {
+    if (request.player?.getAttribute(REWARD_PAID_ATTRIBUTE)) request.hold = true;
   }
 
   // Which transcript variant the clicked NPC plays, by quest stage.
@@ -508,13 +571,14 @@ module.exports = function registerGoblinDiplomacyQuest(api) {
   /**
    * The continue past the fitting's last line: the armour goes, the stage moves on, the chat is held and the screen fades
    * out (ticks 215, 249, 287); next tick the player is back where they talked from with the client state and tabs restored
-   * (216, 250, 288); then the fade in and the chat closes (217, 251, 289), and the brown fitting completes the quest a tick
-   * later (290).
+   * (216, 250, 288); then the fade in and the chat closes (217, 251, 289). The brown fitting pays the XP and the gold bar
+   * with that fade in and completes the quest a tick later (rsprox.com d6cfc3ea ticks 747-748, d197c6b7 ticks 1798-1799).
    */
   function finishScene(player, fitting) {
     if (!fitting || !has(player, armourFor(player)) || quest.getStage(player) !== fitting.stage) return;
     player.getInventory().deleteNumber(armourFor(player), 1);
     quest.setStage(player, fitting.stage === STAGE_STARTED ? STAGE_ORANGE_REJECTED : fitting.stage === STAGE_ORANGE_REJECTED ? STAGE_BLUE_REJECTED : STAGE_BROWN_ACCEPTED);
+    player.setAttribute(REWARD_PAID_ATTRIBUTE, 0);
     sync(player);
     Scenes.fade(player, true, FADE_CYCLES);
     Scenes.hold(player);
@@ -530,6 +594,9 @@ module.exports = function registerGoblinDiplomacyQuest(api) {
       Scenes.fade(player, false, FADE_CYCLES);
       player.getDialogueManager().reset();
       player.getPacketSender().sendInterfaceRemoval();
+      if (fitting.stage !== STAGE_BLUE_REJECTED || quest.getStage(player) !== STAGE_BROWN_ACCEPTED) return;
+      player.setAttribute(REWARD_PAID_ATTRIBUTE, 1); // first: it holds the XP's level-up
+      payReward(player);
     });
     Scenes.later(player, 3, () => {
       // A logout before this completes it at the next login.
@@ -590,6 +657,7 @@ module.exports = function registerGoblinDiplomacyQuest(api) {
     inventory.deleteNumber(mail, 1);
     inventory.adds(result, 1);
     event.player.sendMessage(result === ORANGE_GOBLIN_MAIL_ITEM_ID ? "You dye the goblin mail orange." : "You dye the goblin mail blue.");
+    event.player.getPacketSender().sendSoundEffect(DYE_SOUND, 1, 0);
     event.handled = true;
   }
 
@@ -637,11 +705,12 @@ module.exports = function registerGoblinDiplomacyQuest(api) {
     questPoints: 5,
     completionJingleId: 153,
     xpRewards: [{ skillId: Skill.CRAFTING.getIndex(), amount: 200, label: "Crafting" }],
-    rewardItemId: GOLD_BAR_ITEM_ID,
     rewardItemLabel: "A Gold Bar",
     // The scroll shows the goblin armour (questscroll:quest_model, tick 290).
     scrollItemId: GOBLIN_MAIL_ITEM_ID,
+    scrollItemZoom: 400, // if_setobject (rsprox.com d6cfc3ea tick 748, d197c6b7 tick 1799)
     buildJournal,
+    journalAsSent: true,
     onReward: reward,
   });
 
@@ -660,5 +729,7 @@ module.exports = function registerGoblinDiplomacyQuest(api) {
   api.onNpcInteraction("General Bentnoze", { "Talk-to": handleGeneralTalk });
   api.onNpcInteraction("General Wartface", { "Talk-to": handleGeneralTalk });
   api.persistAttribute(CRATES_ATTRIBUTE, 0);
+  api.persistAttribute(REWARD_PAID_ATTRIBUTE, 0);
+  api.onCustomEvent("skill-level-up:hold", holdRewardLevelUp);
   api.persistAttribute(LEGACY_SCENE_ATTRIBUTE, 0);
 };
