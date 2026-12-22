@@ -88756,66 +88756,312 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:Master clues"
+              "obj:19835",
+              "obj:19836",
+              "obj:19939",
+              "npc:7310",
+              "npc:7312",
+              "npc:7304",
+              "varbit:5195"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "b6b6c65990b4cc8942433cce0d1214bc33ca276b",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
-            "wikiConflicts": [],
+            "wikiConflicts": [
+              "Double agent: the Wiki says the first step of a trail has no double agent. Two master trails have one on their first step (1034 t188-t193, 3929 t261-t456).",
+              "Watson: the Wiki transcript offers \"Hand over all clues.\"; live offers \"Hand over all.\" (3931 t2924).",
+              "Sherlock: the Wiki transcript has no line for an open challenge; live says \"Come back to me when you've completed your challenge.\" (1034 t1514)."
+            ],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Master clues core flows, refusal/failure states, and logout/recovery edge cases."
+                "Solve a master light box step and a Falo the Bard step, reading the clue before and after.",
+                "Dig up a hot/cold target or a master coordinate that sends Ancient Wizards.",
+                "Use a protection prayer against the Brassican Mage.",
+                "Hand Watson two of the four lower tiers, then talk to him and use Check; talk to him with a master clue held.",
+                "Receive a master clue from another tier's reward casket.",
+                "Talk to Jorral before Making History, and feel the strange device while holding a master clue on another step.",
+                "Log out on a hot/cold step and in the middle of a three-part step."
               ]
             },
             "aspects": [
               {
                 "id": "define-entries-and-requirements",
                 "name": "Define entries and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Task is marked in-progress in osrs-progress.json; remaining behaviour requires implementation and Wiki/RSProx verification."
+                "rsprox": [
+                  {
+                    "id": "1034",
+                    "visibility": "public",
+                    "revision": 235,
+                    "captureDate": "2026-01-19",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Texts of an anagram, an emote, Sherlock's challenge and the Jorral cryptic."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  },
+                  {
+                    "id": "1035",
+                    "visibility": "public",
+                    "revision": 235,
+                    "captureDate": "2026-01-19",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Texts of an anagram and of Sherlock's \"Burn a magic log.\"."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  },
+                  {
+                    "id": "3929",
+                    "visibility": "public",
+                    "revision": 236,
+                    "captureDate": "2026-02-13",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Texts of the Jorral cryptic, one other cryptic, an emote and a three-part cryptic with its solved lines struck through."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  },
+                  {
+                    "id": "3931",
+                    "visibility": "public",
+                    "revision": 236,
+                    "captureDate": "2026-02-14",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Texts of three emotes, the Jorral cryptic, one other cryptic, two three-part cryptics and the coordinate 2 degrees 9 minutes south (t4261)."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Live writes anagrams in capitals, \"helm of Neitiznot\", \"Goblin salute in the Goblin village.\" and the degrees of a master coordinate without a leading zero; main differs in those details only.",
+                  "Light box and Falo the Bard steps, and a master clue from another tier's casket: no public recording found.",
+                  "Eight of the 27 Sherlock tasks have no detector and are not rolled (docs/treasure-trails.md)."
+                ],
+                "audit": {
+                  "ref": "docs/treasure-trails.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-generation-and-progression",
                 "name": "Implement generation and progression",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "1034",
+                    "visibility": "public",
+                    "revision": 235,
+                    "captureDate": "2026-01-19",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Emote and double agent on the first step (t188-t193), Sherlock's challenge (t1404-t1901), Jorral's talks (t2338-t2772), two Brassican Mages (t3659, t3764)."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  },
+                  {
+                    "id": "1035",
+                    "visibility": "public",
+                    "revision": 235,
+                    "captureDate": "2026-01-19",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Sherlock's challenge on the last step (t363-t554)."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  },
+                  {
+                    "id": "3929",
+                    "visibility": "public",
+                    "revision": 236,
+                    "captureDate": "2026-02-13",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Watson given the last tier (t70-t162), an agent on the first step (t456), hot/cold without a talk to Jorral (t595-t783), two mages (t1108, t1153), torn parts from Robin (t1974) and Juna (t2183)."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  },
+                  {
+                    "id": "3931",
+                    "visibility": "public",
+                    "revision": 236,
+                    "captureDate": "2026-02-14",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Watson given all four by talking (t2912-t2934), hot/cold (t3695-t3958), three mages (t3914, t4092, t4323), torn parts from Wizard Cromperty (t138), Ewesey (t3088) and Laidee Gnonock (t3175)."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  },
+                  {
+                    "id": "1042",
+                    "visibility": "public",
+                    "revision": 235,
+                    "captureDate": "2026-01-25",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The strange device with no master clue: \"The strange device is inactive.\" (t31, t131)."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  },
+                  {
+                    "id": "2804",
+                    "visibility": "public",
+                    "revision": 229,
+                    "captureDate": "2025-04-03",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Talking to Watson without a clue: greeting, options and answers (t5035-t5076)."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  },
+                  {
+                    "id": "403",
+                    "visibility": "public",
+                    "revision": 231,
+                    "captureDate": "2025-07-05",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Two Brassican Mages, a throw every 3 ticks (t5001, t5325)."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  },
+                  {
+                    "id": "2969",
+                    "visibility": "public",
+                    "revision": 230,
+                    "captureDate": "2025-06-07",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "One Brassican Mage, a throw every 3 ticks (t634)."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main Talk-to does nothing on Watson, and he keeps the form without Check; live takes the clues through his options (3931 t2912-t2934).",
+                  "On main a master clue for Sherlock shows its task at once and counts it before he sets it; live reads \"Show this to Sherlock.\" first (1034 t1404, 1035 t363).",
+                  "On main the first step of a master trail has no double agent.",
+                  "On main the Brassican Mage comes with a smoke puff and a hint arrow and without a shout, and does not throw cabbages every 3 ticks.",
+                  "On main Jorral skips the clue, the key question and the full talk before asking for room; the device does nothing on his clue until he is spoken to, and says \"This device won't function yet.\" without a clue.",
+                  "On main a torn part comes after \"Here you go.\" instead of with it, and Juna has no closing line.",
+                  "Ancient Wizards, light boxes, Falo the Bard and logging out part-way: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/treasure-trails.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-rewards-and-unlocks",
                 "name": "Implement rewards and unlocks",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "1035",
+                    "visibility": "public",
+                    "revision": 235,
+                    "captureDate": "2026-01-19",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Reward casket: messages, reward interface 73, completion count and value lines (t601)."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  },
+                  {
+                    "id": "3931",
+                    "visibility": "public",
+                    "revision": 236,
+                    "captureDate": "2026-02-14",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Two reward caskets, the 12th and 13th (t2762, t4358)."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Live plays jingle 193 as the reward interface opens; main does not send it. All tiers share this code.",
+                  "Drop rates and the Mimic offer: three caskets are too few to judge."
+                ],
+                "audit": {
+                  "ref": "docs/treasure-trails.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "connect-journals-and-interfaces",
                 "name": "Connect journals and interfaces",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "1034",
+                    "visibility": "public",
+                    "revision": 235,
+                    "captureDate": "2026-01-19",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Clue interface 203, and Check steps with 0 steps (t188) and 1 step (t1609)."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  },
+                  {
+                    "id": "1035",
+                    "visibility": "public",
+                    "revision": 235,
+                    "captureDate": "2026-01-19",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The 11 master Treasure Trails line in colour ef1020, and the collection log line (t601)."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  },
+                  {
+                    "id": "3931",
+                    "visibility": "public",
+                    "revision": 236,
+                    "captureDate": "2026-02-14",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same lines for the 12th and 13th casket (t2762, t4358)."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Live also sends varbits for the trail's length and progress, which main does not.",
+                  "The collection log pages for master clues were not opened in the ticks read."
+                ],
+                "audit": {
+                  "ref": "docs/treasure-trails.md",
+                  "date": "2026-12-22"
+                }
               }
             ]
           }
