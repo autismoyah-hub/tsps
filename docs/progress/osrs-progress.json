@@ -13177,8 +13177,8 @@
             "Main 3e9ee2d67 (11 November 2026) changes touching recorded implementation: #3796 Fix quest interactions, passage routing and Fishing Trawler recovery. #3329 Animal Magnetism: restore adjacent undead-tree attacks. #3309 Animal Magnetism: block walking through undead tree trunks. 5 merged PRs changed recorded implementation files for this entry.",
             "2026-11-24, main 74609edfe: Undead-tree Chop progression is restored and no longer swallowed after the quest (https://github.com/RSPSApp/tsps/pull/4315, https://github.com/RSPSApp/tsps/pull/5477), the twig-cut line plays only when a twig is given (https://github.com/RSPSApp/tsps/pull/5835) and undead twigs give 5 Woodcutting XP (https://github.com/RSPSApp/tsps/pull/5566). Verified by server/tests/qh728-q001.test.cjs and server/tests/small-conversions-preset-copies.test.cjs. All tasks were already done; no status change.",
             "2026-12-05, branch feat/quest-animal-magnetism: reworked against the user's whole-quest RSProx capture AnimalMagnetism (rev 243). Player-visible: the quest start prompt; every conversation with live's chatheads, chat animations, menus and stage timing; Malcolm's chicken chase as an instanced cutscene (issue https://github.com/RSPSApp/tsps/issues/3300 item 1); the research notes' switches hide and show their scribbles and translate on the recorded six (item 4); hammer, tree, container and destroy feedback; live journal pages. Units in server/plugins/quests/animalmagnetism/, dialogue corrections in osrsreboxed-db capture-sources.json. Verified by server/tests/animal-magnetism-capture.test.cjs and docs/quests/animal-magnetism/README.md. Limitations: twig chance per chop and journal pages for stages 200-240 are ours; Commune on Ava's devices is not covered. All tasks were already done; no status change.",
-          "2026-12-22, branch fix/animal-magnetism-rsprox-parity: Malcolm's chicken chase checked against six rsprox.com recordings (revision 243, normal worlds). The player comes back to the tile the chase began from instead of one fixed tile, after a logout, a death or a server stop too, and the killed cow plays its death animation (5851). Every other recorded walk, turn, animation, graphic and sound of the chase already matched. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged.",
-          "2026-12-22, branch fix/animal-magnetism-scroll-rsprox-parity: the completion scroll shows Ava's accumulator at the recorded size and place whichever device is handed out, as four rsprox.com recordings (revision 243, normal worlds) have it; one of them hands out the attractor. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged."
+            "2026-12-22, branch fix/animal-magnetism-rsprox-parity: Malcolm's chicken chase checked against six rsprox.com recordings (revision 243, normal worlds). The player comes back to the tile the chase began from instead of one fixed tile, after a logout, a death or a server stop too, and the killed cow plays its death animation (5851). Every other recorded walk, turn, animation, graphic and sound of the chase already matched. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged.",
+            "2026-12-22, branch fix/animal-magnetism-scroll-rsprox-parity: the completion scroll shows Ava's accumulator at the recorded size and place whichever device is handed out, as four rsprox.com recordings (revision 243, normal worlds) have it; one of them hands out the attractor. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged."
           ],
           "taskDetails": [
             {
@@ -46540,30 +46540,55 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:Sorceress's Garden"
+              "npc:1808",
+              "npc:1801",
+              "npc:5796",
+              "npc:2956",
+              "npc:5802",
+              "loc:21794",
+              "varbit:3329",
+              "mapsquare:11605"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "9d73b1c882e4abe3373d8be7ae6bc82a93a32576",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Sorceress's Garden core flows, refusal/failure states, and logout/recovery edge cases."
+                "On a normal world, ask Osman (or Selim) if he needs help, then talk to the apprentice until she teleports you for the first time; return and use her Teleport option, once with a pet out.",
+                "In each of the four gardens stand still outside every elemental's sight for at least 30 ticks near each patrol, then get caught once by an elemental ahead of you and once by one you run onto.",
+                "In each garden try the gate below its Thieving level and with a boost, pick a sq'irk, and pick the herbs.",
+                "Squeeze each kind of sq'irk with a pestle and a beer glass, once with too few and once with no glass; drink each juice below full run energy; hand several in at once.",
+                "Talk to Del-Monty with and without a catspeak amulet, drink from the fountain, use the minigame teleport, and log out in a garden and while being caught."
               ]
             },
             "aspects": [
               {
                 "id": "entry-garden-and-level-rules",
                 "name": "Entry, garden and level rules",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "3170",
+                    "visibility": "public",
+                    "revision": 232,
+                    "captureDate": "2025-08-22",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Being asked for sq'irk juice by Selim, t4457-4462 and t4475-4477: varbit 3329 goes from 0 to 1 with his line; his menu offers help before it and the sq'irk topic after it."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main: asking Selim does not open the garden (only Osman's ask does), varbit 3329 is not sent, his menu has both options at once, and with no juice carried he thanks the player for some.",
+                  "The apprentice's first talk, her teleport and its requirements, the gates and their Thieving levels, the fountain, Del-Monty and logging out in a garden. No public normal-world recording found on 2026-12-22. rsprox.net: map square 11605 and the elementals' NPC ids are only in 1842, 1843 and 1863, all Leagues V. rsprox.com: full-text searches found nothing; its npc, loc and map square searches time out."
+                ],
+                "notes": "The teleport cast, landings and gate timing in the code come from recordings 1842, 1843 and 1863, which are Leagues V worlds and do not count for normal mode. Recordings 3169, 323, 322 and 2922 (normal worlds) only show the apprentice walking about her house."
               },
               {
                 "id": "patrol-and-pick-state-machine",
@@ -46573,9 +46598,9 @@
                 "targetMode": "normal",
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "All four gardens (winter, spring, autumn, summer): patrol routes and timing, sight, being caught and where the player lands, and the sq'irk trees. No public normal-world recording found on 2026-12-22. rsprox.net: map square 11605 and the elementals' NPC ids are only in 1842, 1843 and 1863, all Leagues V. rsprox.com: full-text searches found nothing; its npc, loc and map square searches time out."
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "notes": "The routes and the catch follow recordings 1842, 1843 and 1863. Their worlds are Leagues V, so they are not credited here."
               },
               {
                 "id": "objectives-and-rewards",
@@ -46585,9 +46610,9 @@
                 "targetMode": "normal",
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Squeezing, hand-in and its experience by season, and drinking each juice. No public normal-world recording found on 2026-12-22. rsprox.net: map square 11605 and the elementals' NPC ids are only in 1842, 1843 and 1863, all Leagues V. rsprox.com: full-text searches found nothing; its npc, loc and map square searches time out."
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "notes": "The Wiki lists a Drink option with run energy and Thieving effects for each juice; main has no handler for it."
               },
               {
                 "id": "garden-mechanics-and-cleanup",
@@ -46597,9 +46622,61 @@
                 "targetMode": "normal",
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "The herbs in each garden, patrols with nobody in the garden, and leaving by teleport or logout. No public normal-world recording found on 2026-12-22. rsprox.net: map square 11605 and the elementals' NPC ids are only in 1842, 1843 and 1863, all Leagues V. rsprox.com: full-text searches found nothing; its npc, loc and map square searches time out."
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "notes": "The Wiki has two herbs a trip for 50 Farming experience; main has no herb picking in the gardens."
+              },
+              {
+                "id": "house-shelves",
+                "name": "Beer glasses from the house shelves",
+                "state": "rsprox-partial",
+                "provenance": "seeded-from-docs",
+                "targetMode": "normal",
+                "rsprox": [
+                  {
+                    "id": "3169",
+                    "visibility": "public",
+                    "revision": 232,
+                    "captureDate": "2025-08-22",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Four searches at 3319,3137,0. Walked up: last step t128, first message t130, second message and glass t133. Already there: t215, t221 and t227, with the glass at t218, t224 and t230. Both messages are spam; no animation or sound."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  }
+                ],
+                "uncovered": [
+                  "On main: a player who walked up gets the first message one tick early, both messages are plain game messages, and the second has a space after its dots that the recording does not.",
+                  "A full backpack, and leaving during the search: no public recording."
+                ],
+                "notes": "The three ticks from the first message to the glass match."
+              },
+              {
+                "id": "selim-dialogue",
+                "name": "Selim's talk",
+                "state": "rsprox-partial",
+                "provenance": "seeded-from-docs",
+                "targetMode": "normal",
+                "rsprox": [
+                  {
+                    "id": "3170",
+                    "visibility": "public",
+                    "revision": 232,
+                    "captureDate": "2025-08-22",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "First talk, t4452-4457: his introduction, varbit 13852 and his menu. Later talks, t4465-5281: his menu, the Keris talk (too dear for both, no money for the dagger, both sales), and every line's chathead animation."
+                    ],
+                    "excerptRef": "https://rsprox.net/database"
+                  }
+                ],
+                "uncovered": [
+                  "On main: he never introduces himself, varbit 13852 is not set, and all 13 of his recorded later lines and the replies to them have the default chathead animation instead of the recorded one.",
+                  "His sq'irk topics, a first talk with a player Osman already asked, and a hand-in: no public recording."
+                ],
+                "notes": "The Keris prices, item boxes and wording match."
               }
             ]
           }

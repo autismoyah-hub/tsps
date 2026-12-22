@@ -4488,7 +4488,7 @@
       }
     },
     "Minigames/Sorceress's Garden": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-22",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/Sorceress%27s_Garden",
         "revid": 15397456,
@@ -4496,13 +4496,13 @@
         "latestChangeDate": "2026-03-11"
       },
       "publicArchive": {
-        "query": "text:Sorceress's Garden",
-        "totalHits": 3,
-        "qualifyingHits": 0,
-        "newestQualifyingId": null,
-        "newestQualifyingDate": null,
-        "newestQualifyingRevision": null,
-        "newestQualifyingWorldActivity": null
+        "query": "npc:1808 OR npc:1801 OR npc:5796 OR npc:2956 OR npc:5802 OR loc:21794 OR varbit:3329 OR mapsquare:11605",
+        "totalHits": 16,
+        "qualifyingHits": 6,
+        "newestQualifyingId": "3170",
+        "newestQualifyingDate": "2025-08-22",
+        "newestQualifyingRevision": 232,
+        "newestQualifyingWorldActivity": "-"
       }
     },
     "Minigames/Stealing artefacts": {
