@@ -45747,66 +45747,279 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:Mastering Mixology"
+              "npc:13919",
+              "npc:13918",
+              "loc:54917",
+              "loc:54868",
+              "loc:55395",
+              "loc:55390",
+              "loc:55391",
+              "varbit:11329",
+              "varbit:11328"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "1fb24f58b80e9696619bb00785ca43eacaed10b6",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Mastering Mixology core flows, refusal/failure states, and logout/recovery edge cases."
+                "Hand in potions that fill one, two and all three orders, with and without digweed in one of them, and stay until the next orders are drawn.",
+                "Finish a potion on the retort, once without clicking and once clicking every tick.",
+                "On the alembic, click on the cue once, and click at the wrong moment once. On the agitator, click at the wrong moment once.",
+                "Wait for a digweed, take it and mix it in; let another die, and let one die while walking to it.",
+                "Use each station with no potion, with a finished potion and with a full inventory; click Check on each station.",
+                "Fill the hopper until it refuses, and click it with no paste.",
+                "Leave by the stairs with an unfinished potion, with paste in the hopper and with a potion in a station; log out and in again inside the lab.",
+                "Open Mixology Rewards, buy one item, refund one, and try one you cannot afford and one with a full inventory."
               ]
             },
             "aspects": [
               {
                 "id": "entry-and-order-rules",
                 "name": "Entry and order rules",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "4184",
+                    "visibility": "public",
+                    "revision": 238,
+                    "captureDate": "2026-05-26",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Down the stairs t69-74 with the fade.",
+                      "Supervisor Lalo's refusal before he has been met t89-93; his introduction sets varbit 11336 at t147."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/4184"
+                  },
+                  {
+                    "id": "4186",
+                    "visibility": "public",
+                    "revision": 238,
+                    "captureDate": "2026-05-26",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Clanila's introduction sets varbit 11335 at t73; the stairs t74-79; Lalo's varbit 11336 at t88.",
+                      "The account's first three orders are drawn with the lab HUD at t128, not at login."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/4186"
+                  },
+                  {
+                    "id": "4197",
+                    "visibility": "public",
+                    "revision": 238,
+                    "captureDate": "2026-05-28",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "After a hand-in all three orders are cleared and drawn again on the same tick (t16 and t134)."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/4197"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Differs on main: the first three orders are drawn at login, not on first entering the lab (4186 t128, one recording).",
+                  "Differs on main: the stairs do not set varbit busy (12393) during the fade, nor hide the hitpoints orb's bar (4184 t69-74, 4186 t74-79, 4191 t110-115).",
+                  "Wiki only: the 60 Herblore requirement and the order weights.",
+                  "No public recording on a normal world: the entrance refused below the level, and logging out inside the lab."
+                ]
               },
               {
                 "id": "mixology-state-machine",
                 "name": "Mixology state machine",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "4186",
+                    "visibility": "public",
+                    "revision": 238,
+                    "captureDate": "2026-05-26",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Hopper t128-132: animation t129, paste, sound 2739 and box t130, box closed by walking t132.",
+                      "Levers and vessel t137-146."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/4186"
+                  },
+                  {
+                    "id": "4187",
+                    "visibility": "public",
+                    "revision": 238,
+                    "captureDate": "2026-05-26",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Hopper t102-105.",
+                      "Three pulls that leave the vessel's potion unchanged, and taking it, t67-70 and t109-112.",
+                      "Missing reagents box t79-88."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/4187"
+                  },
+                  {
+                    "id": "4184",
+                    "visibility": "public",
+                    "revision": 238,
+                    "captureDate": "2026-05-26",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Levers t258-265 to a Mixalot; missing reagents box t267-269."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/4184"
+                  },
+                  {
+                    "id": "4191",
+                    "visibility": "public",
+                    "revision": 238,
+                    "captureDate": "2026-05-26",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Levers and vessel t127-134."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/4191"
+                  },
+                  {
+                    "id": "4197",
+                    "visibility": "public",
+                    "revision": 238,
+                    "captureDate": "2026-05-28",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Levers and vessel t49-59."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/4197"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Differs on main: the hopper takes the paste and opens its box on the animation's tick, not one tick later, and does not set varbit busy while the box is up (4186 t129-132, 4187 t103-105).",
+                  "Differs on main: a lever pull animates only the mixers that change colour; live animates all three, and fills the vessel again when its potion stays the same (4186 t138-141, 4187 t68-70, 4197 t53-55).",
+                  "Differs on main: the vessel's varbit clears with the emptying, not one tick later (4186 t144-146, 4187 t110-112, 4191 t132-134, 4197 t57-59).",
+                  "Differs on main: the missing reagents box does not set varbit busy (4184 t268-269, 4187 t80-88).",
+                  "No public recording on a normal world: both hopper refusals, a lever pulled with a potion in the vessel, and leaving with a mix set."
+                ]
               },
               {
                 "id": "objectives-and-rewards",
                 "name": "Objectives and rewards",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "4197",
+                    "visibility": "public",
+                    "revision": 238,
+                    "captureDate": "2026-05-28",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Two unordered hand-ins, t16 and t134: 10 Mox resin each, Herblore XP 63 then 64 (a third of the potion's 190), the reward line, sound, projectile and the +10 Mox text for ten ticks."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/4197"
+                  },
+                  {
+                    "id": "4186",
+                    "visibility": "public",
+                    "revision": 238,
+                    "captureDate": "2026-05-26",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Another player's potion on the belt is seen, t176."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/4186"
+                  },
+                  {
+                    "id": "4187",
+                    "visibility": "public",
+                    "revision": 238,
+                    "captureDate": "2026-05-26",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Another player's potions on the belt are seen, t102 and t123."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/4187"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Differs on main: only the player who hands in a potion is sent its projectile (4186 t176, 4187 t102 and t123, and thirteen more in 4191).",
+                  "Wiki only: XP and resin of a filled order, the 1.2 and 1.4 bonus for two and three orders, and the doubled reward for digweed.",
+                  "The shop's prices on main are read from the cache and equal the Wiki's. No public recording on a normal world: the shop, a filled order and the 9512 sound."
+                ]
               },
               {
                 "id": "station-mechanics-and-cleanup",
                 "name": "Station mechanics and cleanup",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "4186",
+                    "visibility": "public",
+                    "revision": 238,
+                    "captureDate": "2026-05-26",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Refiner after a walk t116-122: first herb t118, then every second tick. Alembic t160-180, 20 ticks at 75 Herblore."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/4186"
+                  },
+                  {
+                    "id": "4187",
+                    "visibility": "public",
+                    "revision": 238,
+                    "captureDate": "2026-05-26",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Refiner t55-59: first herb t57 after a walk, then one on each click's tick. Alembic t115-127, 12 ticks."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/4187"
+                  },
+                  {
+                    "id": "4191",
+                    "visibility": "public",
+                    "revision": 238,
+                    "captureDate": "2026-05-26",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Alembic t141-152, 11 ticks at a boosted 103."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/4191"
+                  },
+                  {
+                    "id": "4197",
+                    "visibility": "public",
+                    "revision": 238,
+                    "captureDate": "2026-05-28",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Agitator t78-84: cue t80, hits t81 (14 XP) and t82 (2 XP), finished t84."
+                    ],
+                    "excerptRef": "https://rsprox.net/recordings/4197"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Differs on main: a player who has just walked up to the refiner refines one tick too early (4186 t116-118, 4187 t55-57).",
+                  "Differs on main: the \"You start ...\" line is a game message; live sends it as spam (4186 t160, 4187 t115, 4191 t141, 4197 t78).",
+                  "Differs on main: an agitator hit plays only its loop; live plays idle02 and then the loop (4197 t81, t82).",
+                  "Wiki only: the retort is about 10% faster than the other two by default, and a second chance on the alembic seven pumps after a miss.",
+                  "No public recording on a normal world: the retort, digweed, an alembic hit or miss, an agitator miss, Check, the refusals, and leaving with a potion in a station."
+                ]
               }
             ]
           }

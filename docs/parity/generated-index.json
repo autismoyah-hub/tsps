@@ -4416,7 +4416,7 @@
       }
     },
     "Minigames/Mastering Mixology": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-22",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/Mastering_Mixology",
         "revid": 15422498,
@@ -4424,13 +4424,13 @@
         "latestChangeDate": "2026-03-11"
       },
       "publicArchive": {
-        "query": "text:Mastering Mixology",
-        "totalHits": 0,
-        "qualifyingHits": 0,
-        "newestQualifyingId": null,
-        "newestQualifyingDate": null,
-        "newestQualifyingRevision": null,
-        "newestQualifyingWorldActivity": null
+        "query": "npc:13919 OR npc:13918 OR loc:54917 OR loc:54868 OR loc:55395 OR loc:55390 OR loc:55391 OR varbit:11329 OR varbit:11328",
+        "totalHits": 23,
+        "qualifyingHits": 5,
+        "newestQualifyingId": "4197",
+        "newestQualifyingDate": "2026-05-28",
+        "newestQualifyingRevision": 238,
+        "newestQualifyingWorldActivity": "-"
       }
     },
     "Minigames/Motherlode Mine": {
