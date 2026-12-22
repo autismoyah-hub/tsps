@@ -35,6 +35,8 @@ module.exports = function attachBervirius(api, sv) {
   const BRIDGE_LOW = 75;
   const BRIDGE_HIGH = 250;
   const BRIDGE_XP = 10;
+  /** A fall pays 1 as the player lands (rsprox.com be4024c7 t1478, t2656). */
+  const BRIDGE_FALL_XP = 1;
   const BRIDGE_LINES = Object.freeze({
     balance: "You manage to keep your balance on the bridge.",
     fall: "You fall!",
@@ -42,10 +44,10 @@ module.exports = function attachBervirius(api, sv) {
     drowned: "Though you nearly drowned in the river!",
   });
   /**
-   * Each of the three hits is floor(HP / 11) (Wiki, Cairn Isle). Recorded difference: the capture's falls hit
-   * floor(HP / 10) (54 HP -> 5, 5, 5 at t3410; 39 HP -> 3, 3, 3 at t3456).
+   * Each of the three hits is floor(HP / 10): 54 HP -> 5, 5, 5 (t3410), 39 HP -> 3, 3, 3 (t3456) and 74 HP ->
+   * 7, 7, 7 (rsprox.com be4024c7 t1478, t2656). The Wiki (Cairn Isle) says floor(HP / 11).
    */
-  const BRIDGE_HIT_DIVISOR = 11;
+  const BRIDGE_HIT_DIVISOR = 10;
 
   // --- Bervirius' tomb --------------------------------------------------------------------------
   const BERVIRIUS_TOMB_TILE = [2760, 9389, 0];
@@ -262,6 +264,7 @@ module.exports = function attachBervirius(api, sv) {
       { hit },
       { hit },
       { hit },
+      { xp: BRIDGE_FALL_XP },
       { say: "Gasp!" },
     ], { busyVarbit: true });
   }

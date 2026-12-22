@@ -18,6 +18,7 @@ const BY_THE_MOUND = [2920, 2999];
 const SPADE = 952;
 const TORCH = 594;
 const ROPE = 954;
+const CHISEL = 1755;
 const TATTERED = 607;
 const CRUMPLED = 608;
 const CORPSE = 610;
@@ -33,6 +34,7 @@ after(() => h.teardown());
 const unit = () => h.unit("AhZaRhoon");
 const fissure = (f) => unit().ownedFissure(f.player)?.getId() ?? null;
 const slot = (f, id) => f.player.getInventory().getItems().findIndex((item) => item?.getId?.() === id);
+const xp = (f, skill) => f.player.getSkillManager().getExperience(h.core.Skill[skill]);
 const shownText = (f) => h.shown(f)?.text;
 
 async function untilShown(f, limit = 20) {
@@ -106,11 +108,45 @@ test("the dug fissure turns back into the mound 49 ticks on (t2521), and a dig o
   assert.equal(h.stage(f), 4);
 });
 
-test("a dig before the mound is searched is not this quest's (the spade's own answer)", async (t) => {
-  const f = h.actor(t, { at: BY_THE_MOUND, stage: 2, items: [SPADE] });
+for (const stage of [1, 2]) {
+  test(`a dig at stage ${stage}, the mound not searched, is the first dig too: stage 4 and its lines (be4024c7 t946-954)`, async (t) => {
+    const f = h.actor(t, { at: BY_THE_MOUND, stage, items: [SPADE] });
+    await dig(f);
+    assert.equal(h.stage(f), 4);
+    h.ticks(f, 10);
+    assert.ok(h.lines(f).includes("You might just be able to crawl through it..."));
+    assert.equal(fissure(f), FISSURE);
+  });
+}
+
+test("the plaque: the chisel's 827, a tick later the plaque, its object box and 5 Crafting XP (be4024c7 t1029-1030; Wiki)", async (t) => {
+  const f = h.actor(t, { at: [2901, 9378], stage: 7, items: [CHISEL] });
+  const before = xp(f, "CRAFTING");
+  await use(f, CHISEL, [2221, 2901, 9379]);
+  await untilShown(f);
+  assert.match(shownText(f), /^You cleanly cut the plaque of letters away/);
+  assert.equal(h.shown(f).who, "ItemStatementDialogue");
+  assert.ok(slot(f, 606) >= 0);
+  assert.equal(xp(f, "CRAFTING") - before, 5);
+  assert.equal(f.animations.find((a) => a.id === 827)?.tick, f.said.at(-1).tick - 1);
+});
+
+test("the narrow gap: through it for 1 Agility XP (be4024c7 t1044-1051; Wiki, Cave in)", async (t) => {
+  const f = h.actor(t, { at: [2888, 9372], stage: 7 });
+  const before = xp(f, "AGILITY");
+  await h.clickObject(f, 2220, [2887, 9373], 2);
+  await h.continueLine(f);
+  await h.choose(f, "Yes, I'll wriggle through.");
+  h.ticks(f, 2);
+  assert.deepEqual(h.at(f), [2888, 9283]);
+  assert.equal(xp(f, "AGILITY") - before, 1);
+});
+
+test("a dig before the quest starts is not this quest's (the spade's own answer)", async (t) => {
+  const f = h.actor(t, { at: BY_THE_MOUND, stage: 0, items: [SPADE] });
   await dig(f);
   h.ticks(f, 3);
-  assert.equal(h.stage(f), 2);
+  assert.equal(h.stage(f), 0);
   assert.ok(h.lines(f).includes("Nothing interesting happens."));
 });
 
@@ -156,6 +192,7 @@ test("down the rope: the three lines a tick apart, 827 with the second, stage 7 
   assert.match(shownText(f), /would you like to climb down\?$/);
   await h.continueLine(f);
   assert.equal(h.shown(f).title, "Climb into the fissure?");
+  const before = xp(f, "AGILITY");
   await h.choose(f, "Yes, I'll give it a go!");
   h.ticks(f, 5);
   const lines = f.messages.filter((m) => /contort your body|small crack in the rock|lower yourself to the floor/.test(m.text));
@@ -163,6 +200,7 @@ test("down the rope: the three lines a tick apart, 827 with the second, stage 7 
   assert.equal(f.animations.find((a) => a.id === 827)?.tick, lines[1].tick);
   assert.deepEqual(h.at(f), IN_AH_ZA_RHOON);
   assert.equal(h.stage(f), 7);
+  assert.equal(xp(f, "AGILITY") - before, 3, "the climb's XP (be4024c7 t1008; Wiki)");
 });
 
 test("loose rocks: the scroll on Yes's object box (t2644); searched again with it, the empty bookcase (t2648)", async (t) => {

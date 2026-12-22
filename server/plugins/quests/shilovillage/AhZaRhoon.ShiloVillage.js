@@ -27,7 +27,7 @@
  */
 module.exports = function attachAhZaRhoon(api, sv) {
   const { ObstacleRunner, STAGE, MECH, NPC, ITEM, LOC } = sv;
-  const { Location, GameObject, ObjectManager, CacheDefinitions, Graphic, Area, Boundary } = api.core;
+  const { Location, GameObject, ObjectManager, CacheDefinitions, Graphic, Area, Boundary, Skill } = api.core;
 
   const MOUND_TILE = { x: 2921, y: 2999, z: 0 };
   const MOUND_SIZE = 3;
@@ -36,6 +36,13 @@ module.exports = function attachAhZaRhoon(api, sv) {
   /** The dug fissure turns back into the mound (2218 at t2472, the mound at t2521). */
   const FISSURE_REVERT_TICKS = 49;
   const FISSURE_IDS = new Set([LOC.FISSURE, LOC.ROPE_FISSURE]);
+
+  /** Agility XP (Wiki: Fissure, Cave in, Loose rocks; the recordings' XP totals agree). */
+  const CLIMB_DOWN_XP = 3;
+  const WRIGGLE_XP = 1;
+  const LOOSE_ROCKS_XP = 1.5;
+  /** Crafting XP for cutting the plaque (Wiki, Strange looking stone). */
+  const PLAQUE_XP = 5;
 
   const DIG_LONG = 831; // human_dig_long
   const DIG = 830; // human_dig
@@ -198,7 +205,7 @@ module.exports = function attachAhZaRhoon(api, sv) {
     sv.scene(player, NPC.TRUFITUS, "visiting-ah-za-rhoon-look-at-mound-of-earth");
   }
 
-  /** Stage 3: the first dig (t2464-2474). The quest's stage is set on the click. */
+  /** Up to stage 3: the first dig (t2464-2474). The quest's stage is set on the click. */
   function firstDig(player) {
     sv.advance(player, STAGE.DUG_MOUND);
     ObstacleRunner.run({ player }, [
@@ -229,12 +236,15 @@ module.exports = function attachAhZaRhoon(api, sv) {
     ], { keepAnimation: true });
   }
 
-  /** The spade at the mound: Dig from the inventory or the spade used on it. False when it isn't this dig. */
+  /**
+   * The spade at the mound: Dig from the inventory or the spade used on it. Searching the mound first is not
+   * needed (rsprox.com be4024c7 t946: varp 116 1 -> 4). False when it isn't this dig.
+   */
   function digMound(player) {
     if (ObstacleRunner.isBusy(player)) return true;
     const stage = sv.stage(player);
-    if (stage < STAGE.SEARCHED_MOUND) return false;
-    if (stage === STAGE.SEARCHED_MOUND) firstDig(player);
+    if (stage < STAGE.STARTED) return false;
+    if (stage <= STAGE.SEARCHED_MOUND) firstDig(player);
     else digAgain(player);
     return true;
   }
@@ -306,6 +316,7 @@ module.exports = function attachAhZaRhoon(api, sv) {
       { wait: 1 }, { msg: CLIMB_DOWN_LINES[2] },
       { run: () => sv.advance(player, STAGE.ENTERED_TEMPLE) },
       { tele: AH_ZA_RHOON_TILE },
+      { xp: CLIMB_DOWN_XP },
     ]);
   }
 
@@ -356,13 +367,22 @@ module.exports = function attachAhZaRhoon(api, sv) {
       : "visiting-ah-za-rhoon-craft-smashed-table");
   }
 
+  /** The chisel: seq 827, and a tick later the plaque with its object box (rsprox.com be4024c7 t1029-1030). */
   function cutPlaque(player) {
+    if (ObstacleRunner.isBusy(player)) return;
     if (sv.held(player, ITEM.STONE_PLAQUE)) {
       player.sendMessage("It looks as if something has been cut from this stone.");
       return;
     }
-    sv.give(player, ITEM.STONE_PLAQUE);
-    sv.scene(player, NPC.TRUFITUS, "visiting-ah-za-rhoon-use-chisel-on-strange-looking-stone");
+    ObstacleRunner.run({ player }, [
+      { anim: PICK_UP },
+      { wait: 1 },
+      { run: () => {
+        sv.give(player, ITEM.STONE_PLAQUE);
+        player.getSkillManager().addExperiences(Skill.CRAFTING, PLAQUE_XP);
+        sv.scene(player, NPC.TRUFITUS, "visiting-ah-za-rhoon-use-chisel-on-strange-looking-stone");
+      } },
+    ], { keepAnimation: true });
   }
 
   function openScroll(player, scroll) {
@@ -487,6 +507,7 @@ module.exports = function attachAhZaRhoon(api, sv) {
       climbDown(player);
     } else if (option === "Yes, I'll wriggle through.") {
       sv.teleport(player, player.getLocation().getY() > 9344 ? CAVE_IN_UPPER_TILE : CAVE_IN_LOWER_TILE);
+      player.getSkillManager().addExperiences(Skill.AGILITY, WRIGGLE_XP);
     }
   }
 
@@ -521,6 +542,7 @@ module.exports = function attachAhZaRhoon(api, sv) {
     }
     if (stepId === STEP_SCROLL_FROM_ROCKS) {
       if (!sv.held(player, ITEM.TATTERED_SCROLL)) sv.give(player, ITEM.TATTERED_SCROLL);
+      player.getSkillManager().addExperiences(Skill.AGILITY, LOOSE_ROCKS_XP);
       return;
     }
     if (stepId === STEP_CORPSE_FROM_GALLOWS) {

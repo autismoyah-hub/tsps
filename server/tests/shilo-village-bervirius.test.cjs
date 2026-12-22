@@ -77,9 +77,10 @@ test("bridge: a run across its middle rolls once, a tick on; a success is the li
   assert.equal(lines(f).filter((line) => /keep your balance/.test(line)).length, 1);
 });
 
-test("bridge: a fall carries the player through the river to 2782,2971 and, 12 ticks on, the two lines and three hits of floor(HP/11) (t3398-3410; Wiki)", async (t) => {
+test("bridge: a fall carries the player through the river to 2782,2971 and, 12 ticks on, the two lines and three hits of floor(HP/10), with 1 Agility XP (t3398-3410; be4024c7 t1466-1478)", async (t) => {
   const f = h.actor(t, { at: [2782, BRIDGE_Y], stage: STAGE.LEFT_TEMPLE, levels: { HITPOINTS: 54 } });
   const damage = hits(f, t);
+  const before = xp(f, "AGILITY");
   t.mock.method(Math, "random", () => 0.999);
   runOverTheMiddle(f);
   h.tick(f);
@@ -90,7 +91,8 @@ test("bridge: a fall carries the player through the river to 2782,2971 and, 12 t
   const ashore = f.messages.find((m) => m.text === "You just manage to drag your pitiful frame onto the river bank.");
   assert.ok(ashore && lines(f).includes("Though you nearly drowned in the river!"));
   assert.equal(ashore.tick - fell.tick, 12);
-  assert.deepEqual(damage, [4, 4, 4], "floor(54 / 11) each (the capture's floor(HP / 10) is the recorded difference)");
+  assert.deepEqual(damage, [5, 5, 5], "floor(54 / 10) each, as captured at 54 hitpoints (t3410)");
+  assert.equal(xp(f, "AGILITY") - before, 1);
   assert.ok(f.graphics.some((g) => g.id === 68 && g.at.join() === "2778,2978"), "the splash");
 });
 

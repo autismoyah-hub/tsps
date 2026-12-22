@@ -103,9 +103,21 @@ test("tomb exit: Open is locked even with the key, the line then three overhead 
   assert.deepEqual(own.map((s) => s.text), ["Oh no, I'm going to be stuck in here forever!", "How will I ever get out!", "I'm too young to die!"]);
   assert.deepEqual(own.map((s) => s.tick - own[0].tick), [0, 2, 4]);
   assert.deepEqual(h.at(f), [2928, 9526], "still inside");
+});
+
+test("tomb exit: the bone key's three lines two ticks apart, sound 2410 with the first, outside two ticks after the last (be4024c7 t2496-2504, 59a6ff70 t5728-5736)", async (t) => {
+  const f = h.actor(t, { at: [2928, 9526], stage: STAGE.BEADS, items: [BONE_KEY], beads: true });
   await itemOn(f, BONE_KEY, EXIT);
-  h.ticks(f, 2);
+  let left = null;
+  for (let i = 0; i < 12 && left == null; i++) {
+    h.tick(f);
+    if (h.at(f)[1] < 9000) left = f.tick;
+  }
   assert.deepEqual(h.at(f), [2916, 3093]);
+  const out = f.messages.filter((m) => /unlock the door with the key|bright daylight|jungle heat/.test(m.text));
+  assert.equal(out.length, 3, JSON.stringify(f.messages));
+  assert.deepEqual([...out.map((m) => m.tick), left].map((tick) => tick - out[0].tick), [0, 2, 4, 6]);
+  assert.equal(f.calls.find((c) => c.name === "sendSoundEffect" && c.args[0] === 2410)?.tick, out[0].tick);
 });
 
 test("ancient gate: with the beads, the glow line, stage 11, the open gate for two ticks with sound 69, through to 2929,9515; Search doesn't open it (t4062-4069)", async (t) => {
@@ -214,8 +226,8 @@ test("Nazastarool: the dolmen box shakes the camera; six ticks after it the zomb
   // The boxes' text also goes to the chat as mesbox lines, as live's message_game does: only the chat lines here.
   assert.deepEqual(f.messages.slice(before).map((m) => m.text).filter((text) => !/^You hear a disembodied/.test(text)).slice(0, 3), [
     "You see something appear on the dolmen.",
-    "Nazastarool: May you perish in the fires of Zamorak's furnace! Rashiliyia's",
-    "Nazastarool: curse is upon you!",
+    "Nazastarool: May you perish in the fires of Zamorak's furnace!",
+    "Nazastarool: Rashiliyia's curse is upon you!",
   ]);
   assert.match(h.shown(f)?.text ?? "", /^You hear a disembodied voice/);
   await h.continueLine(f);

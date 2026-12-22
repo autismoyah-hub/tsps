@@ -8,7 +8,7 @@
  *   the second line and sound 2410, no teleport (t4021-4022); the entrance's Enter: "You walk into the
  *   darkness of the cavern.", the player inside with sound 68, then the "doors close" box (t4025, t4523);
  * - the tomb exit (2242/2243): Open is always locked, the line then three overhead lines two ticks apart
- *   (t4037-4054, t4905-4911); the bone key on it lets the player out (the transcript, not captured);
+ *   (t4037-4054, t4905-4911); the bone key on it lets the player out (rsprox.com be4024c7 t2494-2504);
  * - the ancient metal gate (2255/2256, a north-edge wall at y 9516): with the beads, "The Beads of the Dead
  *   start to glow...", stage 11, the gate open (inviswall, 1573/1574 north of it) for two ticks with sound
  *   69 while the player moves through (t4062-4069, t4530-4534, t4899-4902); Search is only its look;
@@ -48,6 +48,11 @@ module.exports = function attachRashiliyia(api, sv) {
     keyring: "You use your keyring to unlock the door.",
     locked: "The door seems to be locked!", // VKFDeo
     stuck: ["Oh no, I'm going to be stuck in here forever!", "How will I ever get out!", "I'm too young to die!"],
+    keyOut: [
+      "You unlock the door with the key.", // jHmmwh
+      "The doors creak open revealing bright daylight.", // So-UNu
+      "You walk outside into the warmth of the jungle heat.", // C1xukL
+    ],
     rocksDown: ["You carefully try to pick your way down the rocks.", "You manage to carefully clamber down."], // ZTWGUS, Yq_UYp
     rocksUp: ["You carefully pick your way through the rocks.", "You manage to carefully clamber up."], // Ht3xLJ, ksPeKy
     noBeads: "You can't bring yourself to climb down there without some protection.", // Ours: no source has a refusal
@@ -69,6 +74,7 @@ module.exports = function attachRashiliyia(api, sv) {
   const ROCKS_MIDDLE_Y = 9512;
   const ROCKS_TOP = [2929, 9515];
   const ROCKS_BOTTOM = [2928, 9511];
+  const ROCKS_XP = 0.5; // Wiki, Rocks (Rashiliyia's Tomb)
 
   // --- The tomb doors ---------------------------------------------------------------------------
   const DOOR_XS = [2892, 2893];
@@ -96,7 +102,7 @@ module.exports = function attachRashiliyia(api, sv) {
   ];
   const CURSE = Object.freeze({
     appears: "You see something appear on the dolmen.", // dBR0dC (chat), WVfIey (box)
-    chat: ["Nazastarool: May you perish in the fires of Zamorak's furnace! Rashiliyia's", "Nazastarool: curse is upon you!"], // J26ciO, olIIJD
+    chat: ["Nazastarool: May you perish in the fires of Zamorak's furnace!", "Nazastarool: Rashiliyia's curse is upon you!"], // J26ciO, olIIJD, split as rsprox.com be4024c7 t2412
     voice: "You hear a disembodied voice fading away into the distance, 'May you perish in the fires of Zamorak's furnace! Rashiliyia's curse is upon you!'", // 1uC0er
   });
   const RUMBLE_SOUND = 1678;
@@ -248,9 +254,18 @@ module.exports = function attachRashiliyia(api, sv) {
     sv.scene(player, NPC.RASHILIYIA, "visiting-the-tomb-of-rashiliyia-open-tomb-exit");
   }
 
+  /**
+   * The bone key on the exit: the three lines two ticks apart from two ticks after the player is there, and outside
+   * two ticks after the last (rsprox.com be4024c7 t2496-2504, 59a6ff70 t5728-5736).
+   */
   function useKeyOnExit(player) {
-    sv.scene(player, NPC.TRUFITUS, "visiting-the-tomb-of-rashiliyia-use-bone-key-on-tomb-exit");
-    sv.teleport(player, TOMB_OUTSIDE);
+    if (ObstacleRunner.isBusy(player)) return;
+    ObstacleRunner.run({ player }, [
+      { wait: 2 }, { msg: LINES.keyOut[0] }, { sound: UNLOCK_SOUND },
+      { wait: 2 }, { msg: LINES.keyOut[1] },
+      { wait: 2 }, { msg: LINES.keyOut[2] },
+      { wait: 2 }, { tele: TOMB_OUTSIDE },
+    ]);
   }
 
   // --- The ancient gate -------------------------------------------------------------------------
@@ -312,6 +327,7 @@ module.exports = function attachRashiliyia(api, sv) {
         { walk: [ROCKS_BOTTOM], tilesPerTick: 2, arrive: true },
         { wait: 3 },
         { msg: LINES.rocksDown[1] },
+        { xp: ROCKS_XP },
       ]);
       return;
     }
@@ -323,6 +339,7 @@ module.exports = function attachRashiliyia(api, sv) {
       { walk: [ROCKS_TOP], tilesPerTick: 2, arrive: true },
       { wait: 2 },
       { msg: LINES.rocksUp[1] },
+      { xp: ROCKS_XP },
     ]);
   }
 
