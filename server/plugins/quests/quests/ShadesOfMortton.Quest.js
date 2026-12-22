@@ -138,7 +138,7 @@ module.exports = function registerShadesOfMorttonQuest(api) {
   const OIL_COST_TENTHS_PER_DOSE = 9; // Wiki: 0.9% per dose
   const SERUM_MIN_SANCTITY_TENTHS = 200; // Wiki: 20%
   const SERUM_COST_TENTHS_PER_DOSE = 50; // Wiki: 5% per dose
-  const QUEST_MIN_SANCTITY_TENTHS = 200; // quest: 100% repair and 20 sanctity
+  const KILL_MIN_SANCTITY_TENTHS = 200; // a shade's death unlocks the altar from 20% sanctity on
   const ALTAR_BREAKS_BELOW = 50; // the restored altar crumbles again below this repair
   const ALTAR_GOES_OUT_BELOW = 90; // the flame goes out below this repair
   const SANCTIFY_TICKS = 3;
@@ -521,7 +521,9 @@ module.exports = function registerShadesOfMorttonQuest(api) {
     }
     for (const player of world.getPlayers()) {
       if (!player) continue;
-      if (inTempleArea(player) && quest.getStage(player) >= STAGE_ULSQUIRE_TEMPLE) showHud(player);
+      // Walking in before a first repair shows none; the repair opens it (rsprox.com ea2716803db74e4eaff10031ee015b01
+      // t20, 5da7a0577277491b8173df00b3aa4767 t26).
+      if (inTempleArea(player) && quest.getStage(player) >= STAGE_REBUILD_TEMPLE) showHud(player);
       if (templeTicks % SANCTITY_DECAY_TICKS === 0 && sanctityOf(player) > 0) {
         setSanctity(player, sanctityOf(player) - 10);
       }
@@ -931,7 +933,7 @@ module.exports = function registerShadesOfMorttonQuest(api) {
     // Wiki: killing the shades around the temple gives 2% sanctity.
     if (inTempleArea(killer) && quest.getStage(killer) >= STAGE_ULSQUIRE_TEMPLE) {
       setSanctity(killer, sanctityOf(killer) + SHADE_KILL_SANCTITY_TENTHS);
-      checkAltarUnlock(killer);
+      if (sanctityOf(killer) >= KILL_MIN_SANCTITY_TENTHS) checkAltarUnlock(killer);
     }
     const stage = quest.getStage(killer);
     if (stage < STAGE_KILL_SHADES || stage >= STAGE_SHADES_TO_RAZMIRE) return;
@@ -1414,10 +1416,10 @@ module.exports = function registerShadesOfMorttonQuest(api) {
     return added;
   }
 
+  /** A build on the fully repaired temple is enough, whatever the sanctity (ea271680 t23, 5da7a057 t29: at 0%). */
   function checkAltarUnlock(player) {
     if (
       templeRepaired >= 100 &&
-      sanctityOf(player) >= QUEST_MIN_SANCTITY_TENTHS &&
       quest.getStage(player) >= STAGE_REBUILD_TEMPLE &&
       quest.getStage(player) < STAGE_CAN_LIGHT_ALTAR
     ) {
