@@ -239,3 +239,10 @@ test("clicking the cow every tick is never faster than the Wiki's 3 ticks a buck
     for (let i = 1; i < ticks.length; i++) assert.ok(ticks[i] - ticks[i - 1] >= 3, `a click every ${every}: ${ticks}`);
   }
 });
+
+test("the completion scroll shows the cake at zoom 400 (rsprox.com c221acf6 tick 1524)", (t) => {
+  const f = h.actor(t, { done: [], stage: 1, at: MILK_FROM });
+  h.quest().complete(f.player);
+  h.tick(f);
+  assert.deepEqual(f.calls.filter((c) => c.name === "sendItemOnInterfaces" && c.args[0] === ((153 << 16) | 5)).map((c) => c.args.slice(1, 3)), [[I.CAKE, 400]]);
+});

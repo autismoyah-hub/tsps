@@ -24,6 +24,7 @@ answer of the "Where do I find..." menu has a capture (105335); the other answer
   sound. It now fills the first two ticks after the op with sound 372 and goes on to the next bucket 8 ticks later by itself
   (rsprox 1718 ticks 2208-2211; 3179, rev 232, world 367: arrival 11608, milk 11611, the second bucket 8 ticks later). From
   the Wiki alone: a bucket used on the cow takes a tick more, and the worn cowbell amulet makes the later buckets 6 ticks.
+- **fixed** The scroll's cake was drawn at the wrong zoom; live sends 400 ([c221acf6 tick 1524](https://rsprox.com/recordings/c221acf6f68b47eb96e6a98193df3e39/?from=1524&to=1524#1524)).
 - **fixed** A return visit carrying all three ingredients opened on the Cook's "How are you getting on with
   finding the ingredients?". Live skips it and opens on the first "Here's a ..." line (rsprox 100656
   tick 2495, 105335 tick 2452, 105381 tick 1506). The Wiki transcript puts the question before both

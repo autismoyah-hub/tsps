@@ -257,6 +257,7 @@ module.exports = function registerCooksAssistantQuest(api) {
     completionJingleId: 152,
     xpRewards: [{ skillId: Skill.COOKING.getIndex(), amount: 300, label: "Cooking" }],
     scrollItemId: ItemIdentifiers.CAKE,
+    scrollItemZoom: 400, // if_setobject (rsprox.com c221acf6 tick 1524)
     buildJournal,
     onReward: grantReward,
   });
