@@ -47223,7 +47223,7 @@
               "varbit:4893",
               "interface:241"
             ],
-            "verifiedCommit": "4792a75c01e68a9a2ee09da9285d0cdf19131e85",
+            "verifiedCommit": "7c160868e82a644ac65efd07b4aa5daca23655c4",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -47265,7 +47265,7 @@
                   "Differs on main, not fixed yet: the seed table's menu title, its Nothing option, the prompt text, the animation and the box.",
                   "Differs on main, not fixed yet: Gricoller's question at the door, the fade, the door sounds and the minigame teleport line.",
                   "Differs on main, not fixed yet: our door asks \"Leave and discard this batch\" or \"Stay\"; live asks nothing.",
-                  "No recording found: the refusals (level, no seeds, a second seed type), the other two answers at the door, and logging out in the field."
+                  "No public recording: the refusals (level, no seeds, a second seed type), the other two answers at the door, and logging out in the field."
                 ]
               },
               {
@@ -47283,7 +47283,8 @@
                     "worldActivity": "normal world 489",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Golovanova planting t322-323, watering t325-326, 100 ticks a stage, a dry plant dead at 100 ticks and its plot empty 100 ticks later (t1189, t1289, t1389; 30 samples).",
+                      "Golovanova planting t322-323, watering with a can used on the plant t325-326, 100 ticks a stage, a dry plant dead at 100 ticks and its plot empty 100 ticks later (second stage t1189, dead t1289, empty t1389; dead to empty is 100 ticks in all 80 deaths).",
+                      "After a walk, planting swings one tick after the last step (t328-329; 192 of 192), watering and harvesting two (t518-520, 312 of 312; t1423-1425, 120 of 120). Watering from beside the plant does not wait (t325).",
                       "Harvest t1425-1426: animation 830, sound 1470, 1 fruit and 6 XP on the next tick.",
                       "The plot in the south alcove at 1820,3482, planted t1143 and watered t1146."
                     ],
@@ -47291,8 +47292,8 @@
                   }
                 ],
                 "uncovered": [
-                  "Differs on main, fixed on branch fix/tithe-farm-rsprox-parity: the tick of every planting, watering and harvest, the drawn water, dead plants that never cleared, and the missing alcove plot.",
-                  "No recording found: Bologano and Logavano, Gricoller's fertiliser, Gricoller's can, and clearing a plant with a spade."
+                  "Differs on main, not fixed yet: a planting, watering or harvest changes the plot on the swing's tick, not the next; watering and harvesting after a walk swing one tick after the last step, not two; a can used on a Golovanova plant does not draw its water; dead plants never clear; the alcove plot is missing.",
+                  "No public recording: Bologano and Logavano, the plants' left-click Water option, a harvest from beside the plant, Gricoller's fertiliser, Gricoller's can, and clearing a plant with a spade."
                 ]
               },
               {
@@ -47310,16 +47311,16 @@
                     "worldActivity": "normal world 489",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Deposit of 105 fruit t4691-4692: 100 taken, 9,060 XP, points 0 to 35, the 75-fruit line and the 100-fruit box.",
-                      "Deposit of 20 fruit t5359-5360: 120 XP, points 35 to 41, no line and no box."
+                      "Deposit of 105 fruit, last step t4689, swing t4691, landing t4692: 100 taken, 9,060 XP, points 0 to 35, the 75-fruit line and the 100-fruit box.",
+                      "Deposit of 20 fruit, last step t5357, swing t5359, landing t5360: 1,200 XP, points 35 to 41, no line and no box."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/af6afa0d78294779aa9b7d8bdf23f8a5/?from=4688&to=4712"
                   }
                 ],
                 "uncovered": [
-                  "Differs on main, fixed on branch fix/tithe-farm-rsprox-parity: the deposit's animation, sound and tick, both bonus texts, and a line of ours that live does not send.",
+                  "Differs on main, not fixed yet: the deposit's animation, sound and ticks, both bonus texts, and a line of ours that live does not send.",
                   "Differs on main, not fixed yet: the sack shows full (27432) after a deposit, once for 19 ticks (t4692-4711).",
-                  "No recording found: the reward shop, refunds, Auto-weed and the Bologa unlock."
+                  "No public recording: the reward shop, refunds, Auto-weed and the Bologa unlock."
                 ]
               },
               {
@@ -47345,7 +47346,7 @@
                 ],
                 "uncovered": [
                   "Differs on main, not fixed yet: the overlay opens at once on entry.",
-                  "No recording found: logging out, dying or teleporting out of the field, and the seed box in the farm."
+                  "No public recording: logging out, dying or teleporting out of the field, and the seed box in the farm."
                 ]
               }
             ]
