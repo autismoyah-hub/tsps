@@ -9,7 +9,8 @@
  * (898) on the same tick, then each item comes 3 ticks later and every 5 after, with "You hammer
  * the steel and make ten dart tips." on the spam channel and human_smithing again, 15 client
  * cycles late. Smith with no bar: a message box "You should select an item from your inventory
- * and use it on the anvil." A product above the player's level closes the interface with a
+ * and use it on the anvil." Smith without a hammer: a message box "You need a hammer to work the
+ * metal with." A product above the player's level closes the interface with a
  * message box: "You need a Smithing level of 7 to make a Bronze Full Helm."
  *
  * The Smiths' uniform (Wiki): each piece is a 20% chance (the full set 100%) that an item takes
@@ -37,6 +38,8 @@ const FIRST_DELAY_TICKS = 3;
 /** Each item's hammering starts this many client cycles into its tick. */
 const ITEM_ANIMATION_DELAY = 15;
 const NO_BAR_MESSAGE = "You should select an item from your inventory and use it on the anvil.";
+/** Smith on an anvil without a hammer (rsprox.com ae760e45 ticks 5362, 5366). Ours: asked before the bar. */
+const NO_HAMMER_MESSAGE = "You need a hammer to work the metal with.";
 const ALL_QUANTITY_CAP = 28;
 /** The quantity row left of the products: components 3-7 select 1, 5, 10, X and All. */
 const QUANTITY_MODE_COMPONENTS = new Map([[3, 1], [4, 5], [5, 10], [6, "x"], [7, "all"]]);
@@ -332,6 +335,10 @@ function smith(event) {
 
 function smithNormally(player, object) {
   if (Godswords.smithAtAnvil(player) || DragonShields.smithAtAnvil(player)) return;
+  if (!hasHammer(player)) {
+    messageBox(player, NO_HAMMER_MESSAGE);
+    return;
+  }
   openInterface(player, null, object);
 }
 
