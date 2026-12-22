@@ -144,6 +144,13 @@ module.exports = function registerShadesOfMorttonQuest(api) {
   const ALTAR_BREAKS_BELOW = 50; // the restored altar crumbles again below this repair
   const ALTAR_GOES_OUT_BELOW = 90; // the flame goes out below this repair
   const SANCTIFY_TICKS = 3;
+  const CURE_TICKS_FRESH_207 = 300;
+  const CURE_TICKS_STALE_207 = 30; // "not too fresh": about one conversation
+  const CURE_TICKS_208 = 1000;
+  const CURE_TICKS_VILLAGER = 100;
+  // The temple island, where the HUD shows and shade kills count.
+  const TEMPLE_AREA = { minX: 3496, maxX: 3516, minY: 3306, maxY: 3326 };
+
   // rsprox.com ea2716803db74e4eaff10031ee015b01 t61-t160 and 5da7a0577277491b8173df00b3aa4767 t60-t159: the lit
   // altar burns for 99 ticks, then is broken (4092) until the walls are worked on again.
   const ALTAR_FLAME_TICKS = 99;
@@ -153,12 +160,6 @@ module.exports = function registerShadesOfMorttonQuest(api) {
   /** [sound, delay, radius]: a puff of smoke and a placed stone; the light. */
   const ALTAR_RESTORED_SOUNDS = [[1930, 0, 3], [1703, 10, 3]];
   const ALTAR_LIT_SOUND = [2594, 0, 2];
-  const CURE_TICKS_FRESH_207 = 300;
-  const CURE_TICKS_STALE_207 = 30; // "not too fresh": about one conversation
-  const CURE_TICKS_208 = 1000;
-  const CURE_TICKS_VILLAGER = 100;
-  // The temple island, where the HUD shows and shade kills count.
-  const TEMPLE_AREA = { minX: 3496, maxX: 3516, minY: 3306, maxY: 3326 };
 
   const STAGE_NOT_STARTED = 0;
   const STAGE_READ_DIARY = 5;
@@ -544,13 +545,17 @@ module.exports = function registerShadesOfMorttonQuest(api) {
 
   function setTempleRepaired(value) {
     const next = Math.max(0, Math.min(100, value));
-    if (next === templeRepaired) return;
+    if (next === templeRepaired) {
+      if (value > next) restoreAltar();
+      return;
+    }
     templeRepaired = next;
     for (const player of world.getPlayers()) {
       if (player) player.getPacketSender().sendConfig(VARP_TEMPLE_REPAIRED, templeRepaired);
     }
     refreshWalls();
     refreshAltar();
+    restoreAltar();
   }
 
   /** Once a tick: HUD in the temple area, idle repair decay and sanctity decay. */
@@ -1512,7 +1517,6 @@ module.exports = function registerShadesOfMorttonQuest(api) {
       if (Math.random() >= chance) return true;
       setResources(player, resourcesOf(player) - 1);
       setTempleRepaired(templeRepaired + 1);
-      restoreAltar();
       player.getSkillManager().addExperiences(Skill.CRAFTING, BUILD_CRAFTING_XP);
       let gain = BUILD_SANCTITY_TENTHS;
       if (wearingBracelet(player)) {
