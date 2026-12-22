@@ -1707,8 +1707,7 @@ test('native cooking on a live fire', async suite => {
     assert.equal(inventory.getAmount(I.COOKED_MEAT), 1, 'native raw beef produced cooked meat');
     turn();
     const meatXp = skills.getExperience(core.Skill.COOKING);
-    await useFire(I.COOKED_MEAT); assert.equal(Cooking.isCookingActive(p), true, 'cooked meat admits reburning');
-    awaitOutput(I.BURNT_MEAT);
+    await useFire(I.COOKED_MEAT); assert.equal(Cooking.isCookingActive(p), false, 'the one cooked meat burns as it is used (rsprox.com d0d49b03 tick 921)');
     assert.equal(inventory.getAmount(I.COOKED_MEAT), 0);
     assert.equal(inventory.getAmount(I.BURNT_MEAT), 1, 'same fire burns cooked meat');
     assert.equal(skills.getExperience(core.Skill.COOKING), meatXp, 'existing deliberate-meat path awards no XP');

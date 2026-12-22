@@ -493,6 +493,10 @@ function offerCook(player, object, cookables, singleClick = false, selected = nu
     const [cookable] = cookables;
     if (!canCook(player, object, cookable)) return;
     const carried = inventory.getAmount(cookable.raw);
+    if (carried <= 1 && cookable.deliberate) {
+      burnAtOnce(player, object, cookable);
+      return;
+    }
     if (carried <= 1 || cookable.alwaysBurns) {
       if (startCooking(player, object, cookable, activeSessions, 1, selected) && singleClick && cookable.firstCookTicks === undefined) {
         // Wiki Cooking#2-tick_cooking: left-clicking a range with one raw item cooks without delay.
@@ -534,6 +538,18 @@ function offerCook(player, object, cookables, singleClick = false, selected = nu
       if (activeSessions.get(player)?.remaining <= 0) stopCooking(player, false);
     }
   });
+}
+
+/**
+ * The one cooked meat carried burns on the click's own tick, with no busy varbit (rsprox.com d0d49b03
+ * tick 921). Several go through the menu and the usual first-food delay, which no recording shows.
+ */
+function burnAtOnce(player, object, cookable) {
+  const { Sound, Sounds } = Common.core;
+  stopCooking(player, false);
+  Sounds.sendSound(player, Sound.COOKING_COOK);
+  player.performAnimation(cookAnimationFor(object.getDefinition()));
+  cookOne(player, { cookable });
 }
 
 function openCookMenu(player, title, items, most, choose) {

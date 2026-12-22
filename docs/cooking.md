@@ -119,7 +119,8 @@ highest). Every charted food stops burning by 150 on every cooker.
   bluefin, marlin), "You successfully cook a swordtip squid." / "a jumbo squid". Baking: "You
   successfully bake a traditional apple pie.", "You successfully bake a delicious redberry pie.",
   "You successfully bake a pizza." A burn is "You accidentally burn the herring." Cooked meat on
-  a cooker: "You deliberately burn the nicely cooked meat." Cooked chicken (Wiki): "You deliberately burn
+  a cooker: "You deliberately burn the nicely cooked meat.", on the tick it is used when it is the only one
+  ([d0d49b03 tick 921](https://rsprox.com/recordings/d0d49b036f294dd896da637d77e4861c/?from=921&to=921#921)). Cooked chicken (Wiki): "You deliberately burn
   the nicely cooked chicken."
 - **`cooking_success_count`** goes up one for each food cooked and back to 0 on a burn, the
   Gauntlet's paddlefish included. It is saved with the player.
