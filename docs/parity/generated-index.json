@@ -3084,21 +3084,21 @@
       }
     },
     "Quests/A Kingdom Divided": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-22",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/A_Kingdom_Divided",
-        "revid": 15380978,
-        "pageTimestamp": "2026-10-24T07:05:06Z",
+        "revid": 15439116,
+        "pageTimestamp": "2026-12-22T05:24:42Z",
         "latestChangeDate": "2021-06-23"
       },
       "publicArchive": {
-        "query": "text:A Kingdom Divided",
-        "totalHits": 34,
-        "qualifyingHits": 34,
-        "newestQualifyingId": "2954",
-        "newestQualifyingDate": "2025-05-25",
-        "newestQualifyingRevision": 230,
-        "newestQualifyingWorldActivity": "-"
+        "query": "varp:3063 OR varbit:12296 OR npc:10938 OR npc:10939 OR npc:10940 OR npc:10955 OR npc:11149 OR npc:11151",
+        "totalHits": 0,
+        "qualifyingHits": 0,
+        "newestQualifyingId": null,
+        "newestQualifyingDate": null,
+        "newestQualifyingRevision": null,
+        "newestQualifyingWorldActivity": null
       }
     },
     "Quests/Land of the Goblins": {

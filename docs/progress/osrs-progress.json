@@ -29495,62 +29495,196 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:A Kingdom Divided"
+              "varp:3063",
+              "varbit:12296",
+              "npc:10938",
+              "npc:10939",
+              "npc:10940",
+              "npc:10955",
+              "npc:11149",
+              "npc:11151"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "cb6d693dccc9ced180c7590352606f2d3635f230",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising A Kingdom Divided core flows, refusal/failure states, and logout/recovery edge cases."
+                "Fight the Judge of Yama with a weak weapon, so that his hitpoints fall in small steps past 211, 134 and 67, to show at what hitpoints he throws the player back.",
+                "In the same fight stand in a wave without Protect from Melee, then with Protect from Magic; and log out and in on the pier.",
+                "Talk to Martin Holt without the requirements, and start the quest with a full inventory.",
+                "Talk again to Martin, Fullore, Fuggy and Herbert at the stages between their scenes, and open the quest journal at each stage.",
+                "Press a wrong statue in the Legless Faun and enter a wrong code on the Forthos panel.",
+                "Lose or drop Rose's diary, a note and a key, then go back for another; log out and in part-way.",
+                "Die to Xamphur, then go back in."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "known-divergence",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:832babad1e2b4c2d95c87d16d32050e7",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 515",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbit 12296 goes 2 at the start (t1804), 4 (t1857), 6 (t2030), 8 (t2043), 10 (t2176), 12 (t2442), 14 (t2460), 16 (t2633), 18 (t2818)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/832babad1e2b4c2d95c87d16d32050e7/?from=1804&to=2818"
+                  },
+                  {
+                    "id": "rsprox.com:9405d6837b8244138374f753124a1f84",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 322",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbit 12296 goes by twos from 20 (t4179) to 120 (t9544), with 86 and 88 in one tick (t7401), then 146 to 148 (t15981) and 150 (t16080)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/9405d6837b8244138374f753124a1f84/?from=4179&to=16080"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Ours skips most of the native steps and holds 1, 11, 25, 35, 57, 65, 67 and 119, which live never holds; the Judge's 18 matches.",
+                  "The requirements and their refusal, and logout part-way: no public recording.",
+                  "The steps between 120 (t9544) and 146 (before t15981) were not read."
+                ],
+                "audit": {
+                  "ref": "docs/quests/a-kingdom-divided/README.md",
+                  "date": "2026-12-22"
+                },
+                "notes": "Our saved stages are fewer than live's and eight of them are values live never sends, so the stage varbit differs between scenes. A follow-up of its own."
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:832babad1e2b4c2d95c87d16d32050e7",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 515",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The talks from the start to the Judge's last line: Martin, Fullore, Tomas, Fuggy, Herbert (t1804-2821)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/832babad1e2b4c2d95c87d16d32050e7/?from=1804&to=2822"
+                  },
+                  {
+                    "id": "rsprox.com:9405d6837b8244138374f753124a1f84",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 322",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The portal's question (t3941) and the talks from the Judge's death to the fifth House leader (t4192-9544)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/9405d6837b8244138374f753124a1f84/?from=3936&to=9544"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Neither recording has been compared with the transcript data line by line; only the Judge's last line and the portal's question were.",
+                  "After the kill live plays Councillor Andrews' meeting in a cutscene (t4181-4298); ours does not play that transcript.",
+                  "Repeat talks and refusals: no public recording.",
+                  "Dialogue from t9544 to t15981 was not read."
+                ],
+                "audit": {
+                  "ref": "docs/quests/a-kingdom-divided/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "known-divergence",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:832babad1e2b4c2d95c87d16d32050e7",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 515",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The Judge of Yama from his last line until the player dies: the pier, his swings and waves, the fires' hits and burn, three throws back up the pier."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/832babad1e2b4c2d95c87d16d32050e7/?from=2818&to=3162"
+                  },
+                  {
+                    "id": "rsprox.com:9405d6837b8244138374f753124a1f84",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 322",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The Judge again, from the portal until he dies (t3936-4181).",
+                      "Istoria's pocket (t4878), the diary (t4888), Forthos (t5268-5446), the Settlement Ruins (t6150-6333), the Legless Faun (t6477-6656), the shack (t6825-7214), Molch (t7300-7682), Xamphur (t7920-8232) and his notes (t8302)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/9405d6837b8244138374f753124a1f84/?from=3936&to=8302"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "The Judge has no pier, waves or portal question on main until branch fix/a-kingdom-divided-rsprox-parity merges. The branch leaves out his throws: the hitpoints he does them at are only bounded (189-211, 129-134 and 47-67 of 260).",
+                  "Molch: live gives the egg on the first search and its lizardman attacks after it (t7511-7514); ours sends a brute first and gives the egg on a second search.",
+                  "Forthos: live's stones each show a letter and a number, O - 8, E - 2, R - 3 and S - 4 (t5289-5322), for a code on the panel; ours opens the panel once all four are read.",
+                  "The Legless Faun: live saves each press in varbits 12306-12309 and 12312 (t6543-6597); ours sends none of them.",
+                  "Cutscenes in copies of the map (t4181, t6662, t6847, t7014, t7733, t8232, t8274, t8523, t8656; the first recording's t2043 and t2645) are played as plain dialogue.",
+                  "Xamphur's fight was not read tick by tick; ours has none of his hands or phases.",
+                  "The Houses' favours were not read."
+                ],
+                "audit": {
+                  "ref": "docs/quests/a-kingdom-divided/README.md",
+                  "date": "2026-12-22"
+                },
+                "notes": "The Judge's fight is fixed on branch fix/a-kingdom-divided-rsprox-parity. Molch's egg, the Forthos code, the statue varbits and the cutscenes still differ, each a follow-up of its own."
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "known-divergence",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:9405d6837b8244138374f753124a1f84",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 322",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "148 at t15981, the last talk with Commander Fullore (t16000-16076), then all in one tick (t16080): stage 150, 2 quest points, the Book of the Dead, the lamps, jingle 153 and the scroll's five rows."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/9405d6837b8244138374f753124a1f84/?from=15981&to=16084"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Live puts the Book of the Dead and the lamps in the inventory as the quest completes; ours has the player ask Commander Fullore for them.",
+                  "The scroll's rows are worded differently (live: \"The Book of the Dead\", \"2 Antique Lamps\", \"Kourend Castle Respawn Point\", \"Additional Arceuus Spells\") and live shows model item 25821 at zoom 400 and 78,128.",
+                  "Completing with a full inventory, the quest journal's text and the Kourend respawn: no public recording read."
+                ],
+                "audit": {
+                  "ref": "docs/quests/a-kingdom-divided/README.md",
+                  "date": "2026-12-22"
+                },
+                "notes": "The rewards are the same, given later and by hand; the scroll's wording and picture differ. A follow-up of its own."
               }
             ]
           }
