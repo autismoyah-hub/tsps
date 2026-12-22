@@ -115,6 +115,8 @@ module.exports = function registerShieldOfArravQuest(api) {
 
   const SHIELDOFARRAV_VARBIT = 13716;
   const RELDO_MET_VARBIT = 11509;
+  /** Heard by both players as one drops half a certificate for the other (rsprox.com f3fc927e ticks 361, 368 and 373). */
+  const ITEM_DROP_SOUND = 2739;
   const CHARLIE_MET_VARBIT = 11510;
   const CHARLIE_PAID_VARBIT = 11511;
   const WEAPONSMASTER_DEAD_VARBIT = 11513;
@@ -406,17 +408,24 @@ module.exports = function registerShieldOfArravQuest(api) {
       : "phoenix-gang-talking-to-straven-or-attempting-to-open-the-door";
   }
 
+  function reldoOpening(player) {
+    // The first-time and "otherwise" branches are sibling conditions in one
+    // transcript; remember which one this talk is before they are resolved.
+    reldoFirstTalk.set(player, !attr(player, RELDO_MET_ATTRIBUTE));
+    return { page: PAGE, variant: "shared-starting-talking-to-reldo" };
+  }
+
+  /** `shield-of-arrav:reldo-opening` { player, variant }: his talk before this quest, for The Knight's Sword to play. */
+  function answerReldoOpening(request) {
+    if (quest.getStage(request.player) === STAGE_NOT_STARTED) request.variant = reldoOpening(request.player);
+  }
+
   function selectDialogueVariant({ npcId, player }) {
     const stage = quest.getStage(player);
 
     if (RELDO_NPC_IDS.has(npcId)) {
       if (tailOfTwoCatsOwnsReldo(player)) return null;
-      if (stage === STAGE_NOT_STARTED) {
-        // The first-time and "otherwise" branches are sibling conditions in one
-        // transcript; remember which one this talk is before they are resolved.
-        reldoFirstTalk.set(player, !attr(player, RELDO_MET_ATTRIBUTE));
-        return { page: PAGE, variant: "shared-starting-talking-to-reldo" };
-      }
+      if (stage === STAGE_NOT_STARTED) return reldoOpening(player);
       if (stage === STAGE_STARTED) {
         return hasItem(player, BOOK_ID)
           ? { page: PAGE, variant: "shared-starting-talking-to-reldo-before-reading-the-book" }
@@ -703,9 +712,10 @@ module.exports = function registerShieldOfArravQuest(api) {
     if (npcId === KATRINE_NPC_ID && pendingKatrineTask.has(player) && KATRINE_ACCEPTS.has(request.step?.player)) {
       request.after = () => { pendingKatrineTask.delete(player); acceptKatrineTask(player); };
     }
-    // rsprox 1705: the met bits are set on these lines, not when the talk opens.
+    // rsprox 1705: the met bits are set on these lines, not when the talk opens; Reldo's as the line
+    // shows (rsprox.com ae760e45 tick 5778).
     if (RELDO_NPC_IDS.has(npcId) && text === "Sounds like a very noble goal!" && !attr(player, RELDO_MET_ATTRIBUTE)) {
-      request.after = () => { player.setAttribute(RELDO_MET_ATTRIBUTE, true); syncGangProgress(player); };
+      request.before = () => { player.setAttribute(RELDO_MET_ATTRIBUTE, true); syncGangProgress(player); };
     }
     if (npcId === CHARLIE_NPC_ID && text.startsWith("You never know") && !attr(player, CHARLIE_MET_ATTRIBUTE)) {
       request.before = () => markCharlieMet(player);
@@ -1100,7 +1110,9 @@ module.exports = function registerShieldOfArravQuest(api) {
         groundItems.registerLocation(target, new Item(itemId, 1), location);
         player.getInventory().deleteNumber(itemId, 1);
         player.sendMessage(`${target.getDisplayName()} can now take the item from the ground.`);
+        player.getPacketSender().sendSoundEffect(ITEM_DROP_SOUND, 1, 0);
         target.sendMessage(`<col=ef1020>${player.getDisplayName()} has dropped something for you to take.</col>`);
+        target.getPacketSender().sendSoundEffect(ITEM_DROP_SOUND, 1, 0);
       },
       "No", () => {});
   }
@@ -1309,7 +1321,11 @@ module.exports = function registerShieldOfArravQuest(api) {
     questPoints: 1,
     otherRewards: ["An Antique Lamp", "600 Coins"],
     xpRewards: [],
+    completionJingleId: 154,
     scrollItemId: SCROLL_ITEM_ID,
+    // if_setposition and if_setobject (rsprox.com f3fc927e tick 568, 15a777e3 tick 892; the jingle too).
+    scrollItemPosition: [78, 124],
+    scrollItemZoom: 400,
     buildJournal,
     journalAsSent: true,
     onReward: rewardOnCompletion,
@@ -1327,6 +1343,7 @@ module.exports = function registerShieldOfArravQuest(api) {
   api.persistAttribute(CHARLIE_PAID_ATTRIBUTE, 0);
   api.persistAttribute(CHARLIE_MET_ATTRIBUTE, false);
   api.persistAttribute(RELDO_MET_ATTRIBUTE, false);
+  api.onCustomEvent("shield-of-arrav:reldo-opening", answerReldoOpening);
 
   groundItems = api.getItemOnGroundManager();
 

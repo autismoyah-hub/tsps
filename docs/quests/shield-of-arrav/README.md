@@ -43,6 +43,11 @@ ticks. The earlier recordings are rsprox 1705 and 1710 (revision 227), 3218, and
 | 11515 / 11516 | Straven's two member talks | PH1322, PH1306 |
 | 16795 | The lamp is used | BA1474 |
 
+**Checked against later recordings.** All three are fixed.
+- Reldo's met bit (11509) is set as "Sounds like a very noble goal!" shows, not once it is continued ([ae760e45 tick 5778](https://rsprox.com/recordings/ae760e452d4f4940a5348afec5525323/?from=5778&to=5778#5778)).
+- A half certificate dropped for another player sounds 2739 for both ([f3fc927e ticks 361-373](https://rsprox.com/recordings/f3fc927e934042eeafca730c6555ffa7/?from=361&to=373#361)).
+- The scroll's model is at 78, 124 and zoom 400, and the jingle is 154 ([f3fc927e tick 568](https://rsprox.com/recordings/f3fc927e934042eeafca730c6555ffa7/?from=568&to=568#568), [15a777e3 tick 892](https://rsprox.com/recordings/15a777e3384040ec96e4dc50bd78824b/?from=892&to=892#892)).
+
 **Joining.** Both gangs can be investigated. Paying Baraek or taking a task doesn't commit the player;
 handing in the report or the crossbows does.
 
