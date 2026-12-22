@@ -313,7 +313,7 @@ test('Black Knights listening and private sabotage commit only when the captured
   h.player.moveTo(new h.core.Location(3031, 3506, 1)); h.inventory.set(I.CABBAGE, 1); h.action(N.WITCH_5, 'lUsX9u');
   assert.equal(h.inventory.get(I.CABBAGE), 0); assert.equal(h.quest.getStage(h.player), 2); h.runAt(7); assert.equal(h.spawned.length, 0); h.runAt(9); assert.equal(h.spawned.length, 3);
   assert.equal(h.player.getPrivateArea().getName(), "Black Knights' secret weapon");
-  h.action(N.WITCH_5, 'Ug7RZ1'); h.runAt(7); assert.equal(h.varbits.get(2494), 1); assert.equal(h.quest.getStage(h.player), 2);
+  h.action(N.WITCH_5, 'Ug7RZ1'); h.runAt(6); assert.equal(h.varbits.get(2494), 1); assert.equal(h.quest.getStage(h.player), 2);
   h.line(N.WITCH_5, 'Meow!').after(); h.runAt(5); assert.equal(h.quest.getStage(h.player), 2); h.runAt(8);
   assert.equal(h.quest.getStage(h.player), 3); assert.equal(h.player.getPrivateArea(), null); assert.equal(h.player.untargetable, false);
   h.action(N.SIR_AMIK_VARZE_4, 'uMmzNj');
@@ -385,8 +385,9 @@ test('Black Knights sabotage plays the captured throw, noise, splash and meow so
   h.runAt(1); assert.equal(h.varbits.get(12393), 1);
   h.runAt(7); h.runAt(40); assert.deepEqual(sounds(), [1420], 'the noise is not on a fixed scene tick');
   h.line(N.WITCH_5, 'Where has Greldo got to with that magic cabbage!').after();
-  assert.deepEqual(sounds(), [1420]); h.runAt(3); assert.deepEqual(sounds(), [1420, 1414]);
-  h.action(N.WITCH_5, 'Ug7RZ1'); h.runAt(2); assert.deepEqual(sounds(), [1420, 1414, 1416]);
+  // Rev 243 (236d4c27 ticks 1715-1728, 1f33652f 746-759): the noise 2 ticks after its line closes, the splash 1.
+  assert.deepEqual(sounds(), [1420]); h.runAt(2); assert.deepEqual(sounds(), [1420, 1414]);
+  h.action(N.WITCH_5, 'Ug7RZ1'); h.runAt(1); assert.deepEqual(sounds(), [1420, 1414, 1416]);
   // No scripted track: rev 241 plays none at "My potion!", and rev 240's 374 is the area track after jingle 5 ends.
   assert.equal(h.line(N.WITCH_5, 'My potion!').before, undefined);
   h.line(N.WITCH_5, 'Meow!').after();

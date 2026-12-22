@@ -114,8 +114,19 @@ module.exports = function registerBlackKnightsFortressQuest(api) {
   const CAT_MEOW_SOUND = 333;
   /** The meow's area-sound range in tiles (sound_area range=5 in both recordings). */
   const CAT_MEOW_RANGE = 5;
-  /** Ticks after continuing past "Where has Greldo..." (rev 240: 3105 -> 3108; rev 242: 913 -> 916). */
-  const NOISE_SOUND_DELAY = 3;
+  /**
+   * The scene's waits, from the tick each line closes on (rev 243: rsprox 236d4c27 and 1f33652f agree). "Where has
+   * Greldo..." closes at 1715/746: the noise at 1717/748, "What's that noise?" at 1720/751. "Hopefully Greldo..." at
+   * 1727/758: the cabbage falls at 1728/759, the potion is spoilt as "My potion!" shows at 1733/764. "My potion!" at
+   * 1735/767: the captain speaks at 1736/768. The chatbox stays closed through each wait.
+   */
+  const NOISE_SOUND_DELAY = 2;
+  const NOISE_LINE_DELAY = 5;
+  const CABBAGE_FALLS_DELAY = 1;
+  const POTION_SPOILT_DELAY = 6;
+  const CAPTAIN_LINE_DELAY = 1;
+  /** spy_cauldron_multi: the witch's cauldron is broken. Set in the scene and kept afterwards. */
+  const VARBIT_CAULDRON_BROKEN = 2494;
   /**
    * The scene's clock runs from the throw. Rev 242 throws on the tick the scene starts (887: cutscene
    * varbits, camera shake, anim, spotanim, projectile and sound together); rev 240/241 threw a tick after
@@ -356,14 +367,14 @@ module.exports = function registerBlackKnightsFortressQuest(api) {
     if (stepId === "Ug7RZ1" && npcId === FORTRESS_WITCH_NPC_ID) {
       const state = scenes.get(player);
       if (!state) { event.end = true; event.handled = true; return; }
-      later(player, state, 2, () => {
+      later(player, state, CABBAGE_FALLS_DELAY, () => {
         const from = state.area.sourceTile(3032, 3507), to = state.area.sourceTile(3031, 3507);
         player.getPacketSender().sendProjectile(from, to, 0, 100, 772, 500, 50, null, 0, 192, 128);
         const graphic = new Graphic(773); graphic.delay = 100;
         player.getPacketSender().sendGraphic(graphic, to).sendSound(SPLASH_SOUND, 1, 0);
       });
-      later(player, state, 7, () => player.getPacketSender().sendVarbit(2494, 1));
-      pauseSabotage(player, state, 7, stepId);
+      later(player, state, POTION_SPOILT_DELAY, () => player.getPacketSender().sendVarbit(VARBIT_CAULDRON_BROKEN, 1));
+      pauseSabotage(player, state, POTION_SPOILT_DELAY, stepId);
       event.handled = true;
       return;
     }
@@ -432,19 +443,21 @@ module.exports = function registerBlackKnightsFortressQuest(api) {
     if (text === "Purrr....") event.after = () => player.performAnimation(new Animation(STOP_LISTENING_ANIMATION));
     const state = scenes.get(player);
     if (!state) return;
-    if (text === "My potion!") event.after = () => state.witch?.performAnimation(new Animation(860));
+    if (text === "My potion!") event.after = () => {
+      state.witch?.performAnimation(new Animation(860));
+      pauseSabotage(player, state, CAPTAIN_LINE_DELAY, text);
+    };
     if (text === "Oh boy, this doesn't look good!") event.after = () => state.captain?.performAnimation(new Animation(2105));
     if (text === "Where has Greldo got to with that magic cabbage!") event.after = () => {
       later(player, state, NOISE_SOUND_DELAY, () => player.getPacketSender().sendSound(NOISE_SOUND, 1, 0));
-      pauseSabotage(player, state, 6, text);
+      pauseSabotage(player, state, NOISE_LINE_DELAY, text);
     };
     if (text === "Meow!") {
       event.speakerId = NpcIdentifiers.BLACK_CAT;
       event.after = () => {
         const cat = state.area.sourceTile(3027, 3507);
         player.getPacketSender().sendAreaSound(CAT_MEOW_SOUND, cat.getX(), cat.getY(), 0, 1, 0, CAT_MEOW_RANGE);
-        player.getDialogueManager().reset();
-        StatementDialogue.send(player, "", false);
+        closeChat(player);
         later(player, state, MEOW_FADE_OUT, () => fade(player, true));
         // The minimap comes back with the return, not with the rest of the controls (rev 242 953, rev 241 10103).
         later(player, state, MEOW_RETURN, () => { returnFromScene(player, state); fade(player, false); player.getPacketSender().sendVarbit(6719, 0); });
@@ -510,9 +523,13 @@ module.exports = function registerBlackKnightsFortressQuest(api) {
     player.getPacketSender().sendCameraReset();
   }
 
-  function pauseSabotage(player, state, ticks, after) {
+  function closeChat(player) {
     player.getDialogueManager().reset();
-    StatementDialogue.send(player, "", false);
+    player.getPacketSender().sendInterfaceRemoval();
+  }
+
+  function pauseSabotage(player, state, ticks, after) {
+    closeChat(player);
     later(player, state, ticks, () => playVariant(api, player, FORTRESS_WITCH_NPC_ID, BKF_PAGE, V_CABBAGE_NORMAL,
       steps => steps.slice(steps.findIndex(step => step.id === after || step.text === after) + 1)));
   }
@@ -571,10 +588,17 @@ module.exports = function registerBlackKnightsFortressQuest(api) {
     player.setAttribute(SCENE_ATTRIBUTE, 0);
     controls(player, false);
     player.getPacketSender().sendCameraReset().closeSubInterface(FADE_UID);
+    syncCauldron(player);
+  }
+
+  /** Still set after the quest (rsprox 236d4c27 tick 1849); a scene cut short leaves the potion whole. */
+  function syncCauldron(player) {
+    player.getPacketSender().sendVarbit(VARBIT_CAULDRON_BROKEN, quest.getStage(player) >= STAGE_RETURN_TO_AMIK ? 1 : 0);
   }
 
   function handleLogout({ player }) { cleanup(player); }
   function handleLogin({ player }) {
+    syncCauldron(player);
     if (!player.getAttribute(SCENE_ATTRIBUTE)) return;
     player.moveTo(new Location(3031, 3506, 1));
     cleanup(player);
@@ -751,6 +775,7 @@ module.exports = function registerBlackKnightsFortressQuest(api) {
     rewardOrder: ["other", "item"],
     completionJingleId: 152,
     scrollItemId: ItemIdentifiers.BROKEN_CAULDRON,
+    scrollItemZoom: 400,
     rewardItemLabel: "2,500 Coins",
     buildJournal,
     onReward: rewardOnCompletion,
