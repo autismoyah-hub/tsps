@@ -7241,8 +7241,8 @@
                   }
                 ],
                 "uncovered": [
-                  "Unresolved difference (Track B candidate): in the Silverlight case scene (6b362d46 t247-268) live sends anim 4597 + sound 58, sound 50, varp 222 and the item box at +8/+13/+16/+21 from the chat close, while TSPS playSilverlightCase uses +4/+9/+12/+17 from the Continue: the same spacing with a constant 4-tick lead; the cause (e.g. Sir Prysin's walk) was not resolved.",
-                  "Bones, keys and drain steps not compared against a capture in this audit (the Silverlight case scene is in the unresolved-difference entry above).",
+                  "Mismatch (Track B): the Silverlight case scene runs from Sir Prysin's arrival at the case, so its start depends on how far he walks: anim 4597 + sound 58 come 8 ticks after the chat closes in 6b362d46 (t247->t255) and 5 in 62814c96 (t1413->t1418), with sound 50 five ticks later in both; TSPS playSilverlightCase uses a fixed +4 from the Continue and moves him there.",
+                  "Bones, keys and drain steps not compared against a capture in this audit (the Silverlight case scene is in the Mismatch above).",
                   "Delrith's damage and weakened timeout are not compared",
                   "Captain Rovin, the palace drain and sewer key, and partial Traiborn bone deliveries exist in public recordings (e.g. dbfdf3f7, 62814c96, 6b362d46) and were not compared in this audit."
                 ]
@@ -10702,7 +10702,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Mismatch (Track B): scene openings start one tick later live than in TSPS: the Sid scene fades in at +4 and its first line comes at +5 after the fade-out in both recordings (9105ee12 t268/272/273, 3dbbd0ed t2371/2375/2376), TSPS fade-in +3 and line +4; the reveal (9105ee12 fade-out t1321, camera/fade-in t1327) and rescue (fade-out t1546, camera t1550, fade-in t1552, first line t1557) likewise run one tick behind TSPS (fadeIn 5, camera +3/+5; MisthalinMystery.Quest.js:345-357).",
+                  "Unresolved difference (Track B candidate): the Sid, reveal and rescue scenes open one tick later in 9105ee12 (Sid fade-out t268, fade-in t272, first line t273) and 3dbbd0ed (Sid t2371/2375/2376) than in TSPS (fade-in +3, line +4; MisthalinMystery.Quest.js:345-357), but the gap appears to follow the client's map load: Tayten's scene opens at +3 in 3dbbd0ed, as in TSPS, and at +4 in 9105ee12.",
                   "Refusal and repeat-talk branches, the not-enough-space reward branch and post-quest talks not compared against a capture in this audit.",
                   "Chathead animations and line timing not compared (timeline has text only)."
                 ]
@@ -10737,7 +10737,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Mismatch (Track B): 9105ee12 mirror fight - the reflected-knife yells are \"Ow!\", \"Ouch!\", \"Ouch!\" (t1263/1282/1320), TSPS Ow!/Aaaargh!/Ow! (MisthalinMystery.Quest.js:481); after the third reflection live writes varp 1535 111->115 and fades out with the hitsplat at throw+5 (t1321), TSPS at throw+4 with the yell (:479-486).",
+                  "Mismatch (Track B): in the mirror fight the reflected-knife yells vary between recordings (9105ee12 t1263/1282/1320 Ow!/Ouch!/Ouch!; 3dbbd0ed t3323/3361/3399 Ow!/Ow!/Aaaargh!), TSPS always yells Ow!/Aaaargh!/Ow! (MisthalinMystery.Quest.js:481); after the third reflection live writes varp 1535 111->115 and fades out with the hitsplat at throw+5 (9105ee12 t1321), TSPS at throw+4 with the yell (:479-486).",
                   "Wrong piano and gem attempts, scene timing, NPC movement and instance behaviour not compared.",
                   "Intermediate varp 1535 stage writes (e.g. 20->25 at t383 and 25->30 at t422 in 9105ee12) were not compared against TSPS stage values in this audit."
                 ]
@@ -13247,7 +13247,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Mismatch (Track B): completionValue 100 for varp 144 is written at t12015, +7 after \"Who's Juliet?\" live (428dcf6b), but +11 in TSPS cryptEnding (RomeoAndJuliet.Quest.js:877-900; see the objectives aspect).",
+                  "Unresolved difference (Track B candidate): completionValue 100 for varp 144 is written +7 after \"Who's Juliet?\" in 428dcf6b (t12015) and +11 in TSPS, which follows another recording (see the objectives aspect).",
                   "Intermediate stages 20/30/40/50 not compared against a capture in this audit."
                 ]
               },
@@ -13292,7 +13292,7 @@
                 },
                 "rsprox": [],
                 "uncovered": [
-                  "Mismatch (Track B): crypt ending - live 428dcf6b fades out at t12008 after \"Who's Juliet?\", exits the instance at t12011, ends the cutscene with the fade-in at t12013 and completes (varp 144 60->100) at t12015 (+3/+5/+7); TSPS cryptEnding exits at +3 but ends the cutscene at +9 and completes at +11 (RomeoAndJuliet.Quest.js:877-900).",
+                  "Unresolved difference (Track B candidate): crypt ending - rsprox.com 428dcf6b (rev 241) fades out at t12008 after \"Who's Juliet?\", exits the instance at t12011, ends the cutscene at t12013 and completes (varp 144 60->100) at t12015 (+3/+5/+7); TSPS cryptEnding exits at +3, ends the cutscene at +9 and completes at +11 (RomeoAndJuliet.Quest.js:877-900), following the rev 243 recording cited in docs/quests/romeo-and-juliet/README.md, so the two recordings disagree.",
                   "Stage flow (Juliet message, Father Lawrence, Apothecary cadava potion, crypt cutscene) compared to the Wiki walkthrough only.",
                   "Sermon cutscene timing not compared against a capture in this audit."
                 ]
@@ -13322,7 +13322,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Mismatch (Track B): crypt ending - live 428dcf6b fades out at t12008 after \"Who's Juliet?\", exits the instance at t12011, ends the cutscene with the fade-in at t12013 and completes (varp 144 60->100) at t12015 (+3/+5/+7); TSPS cryptEnding exits at +3 but ends the cutscene at +9 and completes at +11 (RomeoAndJuliet.Quest.js:877-900).",
+                  "Unresolved difference (Track B candidate): crypt ending - rsprox.com 428dcf6b (rev 241) fades out at t12008 after \"Who's Juliet?\", exits the instance at t12011, ends the cutscene at t12013 and completes (varp 144 60->100) at t12015 (+3/+5/+7); TSPS cryptEnding exits at +3, ends the cutscene at +9 and completes at +11 (RomeoAndJuliet.Quest.js:877-900), following the rev 243 recording cited in docs/quests/romeo-and-juliet/README.md, so the two recordings disagree.",
                   "Lamp reward (500 XP, added 3 November 2026) and the scroll's 'An Antique Lamp' line not verified: the only public capture (2026-10-24) predates the change and shows '5 Quest Points' only.",
                   "Journal not compared against a capture in this audit."
                 ]
