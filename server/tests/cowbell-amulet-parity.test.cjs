@@ -27,6 +27,7 @@ function scene() {
     getPacketSender: () => ({ sendVarbit: (...args) => varbits.push(args), sendSoundEffect: (...args) => sounds.push(args), sendEnterAmountPrompt: title => { p.prompt = title; }, sendTypedMessage: (type, text) => messages.push(type === core.ChatType.SPAM ? `spam: ${text}` : text) }),
     getDialogueManager: () => ({ startDialogues: chain => { p.dialogue = [...chain.getDialogues().values()][0]; } }),
     getUpdateFlag: () => ({ flag: noop }), setEnteredAmountAction: action => { p.entered = action; },
+    getIndex: () => 1, getHitpoints: () => 10,
     getLocation: () => p.location ?? new core.Location(3252, 3270, 0), getPrivateArea: () => null,
     sendMessage: text => messages.push(text),
   };
@@ -168,12 +169,12 @@ test('Steal-cowbell is refused before Cold War starts, then keeps its success an
   }
 });
 
-test('milking takes seven ticks, six with either worn cowbell, and never consumes a cancelled bucket', () => {
+test('the first bucket takes two ticks with or without a worn cowbell, and a cancelled one is never consumed (the ticks between buckets: cooks-assistant-gathering-capture)', () => {
   const tasks = [], handlers = {}, emitted = [];
   require('../plugins/objects/DairyCow.plugin').register({ core, onCustomEvent: noop, getTaskManager: () => ({ submit: task => tasks.push(task) }),
     onObjectInteraction: (name, actions) => { handlers[name] = actions; }, onItemOnObject: noop, emitCustomEvent: name => emitted.push(name),
   });
-  for (const [amuletId, delay] of [[0, 7], [I.COWBELL_AMULET, 6], [I.COWBELL_AMULET_2, 6]]) {
+  for (const [amuletId, delay] of [[0, 2], [I.COWBELL_AMULET, 2], [I.COWBELL_AMULET_2, 2]]) {
     const s = scene(); s.p.performAnimation = noop; s.p.isRegistered = () => true;
     s.counts.set(I.BUCKET, 1);
     s.equipment[core.Equipment.AMULET_SLOT] = new core.Item(amuletId, 1);

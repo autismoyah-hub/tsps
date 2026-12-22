@@ -1,8 +1,9 @@
 /**
  * Dairy cow (a scenery loc, not a killable NPC), as per OSRS:
  *
- *   Dairy cow > Milk            empty bucket -> bucket of milk (milking animation); with no
- *                               empty bucket, a bottomless milk bucket fills a use every 7 ticks
+ *   Dairy cow > Milk            empty bucket -> bucket of milk (milking animation), then the next
+ *                               one until they run out; with no empty bucket, a bottomless milk
+ *                               bucket fills a use every 7 ticks
  *   Dairy cow > Steal-cowbell   15 Thieving, 16 XP; success 50%@1 -> 78%@99,
  *                               stuns you on failure
  *
@@ -21,6 +22,18 @@ const { CombatFactory } = require("../../src/main/typescript/elvarg/game/content
 const { ItemIdentifiers } = require("../../src/main/typescript/elvarg/util/ItemIdentifiers");
 
 const MILKING_ANIMATION = new Animation(2305);
+const MILK_SOUND = 372;
+/**
+ * The first bucket comes two ticks after the Milk op (rsprox 1718 ticks 2209-2211; 3179 ticks
+ * 11608-11611, a tick more from the arrival) and each one after it eight ticks later without a click
+ * (3179). Wiki (Bucket of milk): "Left-clicking a dairy cow [...] is 3 ticks, using a bucket is 4
+ * ticks. Auto-milking after either of those two methods is 8 ticks."
+ */
+const FIRST_MILK_TICKS = 2;
+const FIRST_MILK_WITH_BUCKET_TICKS = 3;
+const NEXT_MILK_TICKS = 8;
+/** Wiki (Cowbell amulet): "Whilst worn, players can milk dairy cows in 6 ticks (3.6s)". The first bucket is never slower for it. */
+const COWBELL_MILK_TICKS = 6;
 const THIEVING_ANIMATION = new Animation(881);
 
 const STEAL_LEVEL = 15;
@@ -36,6 +49,8 @@ const COLD_WAR_REQUIRED_MESSAGE = "You need to have started Cold War to steal a 
 let TaskManager;
 let pluginApi;
 const milking = new WeakMap();
+/** The cycle each player's last bucket filled on. */
+const filledOn = new WeakMap();
 
 /** Mod Ash: 50% at level 1, 78% at level 99, interpolated. */
 function stealChance(level) {
@@ -47,30 +62,58 @@ function wearsCowbell(player) {
   return amulet === ItemIdentifiers.COWBELL_AMULET || amulet === ItemIdentifiers.COWBELL_AMULET_2;
 }
 
-function milkCow(event) {
-  const { player } = event;
-  if (!player.getInventory().containsNumber(ItemIdentifiers.BUCKET)) {
+const hasBucket = (player) => player.getInventory().containsNumber(ItemIdentifiers.BUCKET);
+
+function milkCow({ player }) {
+  if (!hasBucket(player)) {
     milkIntoBottomless(player);
     return;
   }
+  milkBuckets(player, FIRST_MILK_TICKS);
+}
+
+function useBucketOnCow({ player }) {
+  if (hasBucket(player)) milkBuckets(player, FIRST_MILK_WITH_BUCKET_TICKS);
+}
+
+/** Fills one empty bucket after another until none is left or the player does something else. */
+function milkBuckets(player, firstTicks) {
   const from = player.getLocation().clone();
   const token = {};
-  const faster = wearsCowbell(player);
   milking.set(player, token);
-  player.performAnimation(MILKING_ANIMATION);
-  TaskManager.submit(new pluginApi.core.CountdownTask(player, faster ? 6 : 7, () => {
-    if (milking.get(player) !== token) return;
-    milking.delete(player);
-    if (!player.isRegistered() || !player.getLocation().equals(from) ||
-        !player.getInventory().containsNumber(ItemIdentifiers.BUCKET)) return;
-    player.getInventory().deleteNumber(ItemIdentifiers.BUCKET, 1);
-    player.getInventory().adds(ItemIdentifiers.BUCKET_OF_MILK, 1);
-    player.performAnimation(Animation.DEFAULT_RESET_ANIMATION);
-    // rsprox: a spam line (10 recordings).
-    player.getPacketSender().sendTypedMessage(pluginApi.core.ChatType.SPAM, "You milk the cow.");
-    // `dairy-cow:milked` { player }: a bucket filled (a league's "Milk a Cow").
-    pluginApi.emitCustomEvent("dairy-cow:milked", { player });
-  }));
+  const fillAfter = (ticks) => {
+    player.performAnimation(MILKING_ANIMATION);
+    // Keyed on the index, so a walk click or another interaction ends it.
+    token.task = new pluginApi.core.CountdownTask(player.getIndex(), ticks, () => {
+      if (milking.get(player) !== token) return;
+      if (!player.isRegistered() || player.getHitpoints() <= 0 || !player.getLocation().equals(from) || !hasBucket(player)) {
+        milking.delete(player);
+        return;
+      }
+      fillBucket(player);
+      if (milking.get(player) !== token) return;
+      if (hasBucket(player)) {
+        fillAfter(wearsCowbell(player) ? COWBELL_MILK_TICKS : NEXT_MILK_TICKS);
+        return;
+      }
+      milking.delete(player);
+      player.performAnimation(Animation.DEFAULT_RESET_ANIMATION);
+    });
+    TaskManager.submit(token.task);
+  };
+  // Clicks run after the tick's tasks: one on the tick a bucket filled still waits its three.
+  fillAfter(filledOn.get(player) === pluginApi.core.World.getProcessCycle() ? firstTicks + 1 : firstTicks);
+}
+
+function fillBucket(player) {
+  filledOn.set(player, pluginApi.core.World.getProcessCycle());
+  player.getInventory().deleteNumber(ItemIdentifiers.BUCKET, 1);
+  player.getInventory().adds(ItemIdentifiers.BUCKET_OF_MILK, 1);
+  // rsprox: a spam line (10 recordings), with the sound (1718 tick 2211).
+  player.getPacketSender().sendTypedMessage(pluginApi.core.ChatType.SPAM, "You milk the cow.");
+  player.getPacketSender().sendSoundEffect(MILK_SOUND, 1, 0);
+  // `dairy-cow:milked` { player }: a bucket filled (a league's "Milk a Cow").
+  pluginApi.emitCustomEvent("dairy-cow:milked", { player });
 }
 
 /**
@@ -114,8 +157,10 @@ function milkIntoBottomless(player) {
  * ends a milking under way, as it ends a chop or a mining action (Woodcutting, Mining).
  */
 function stopMilking({ player }) {
-  if (!milking.has(player)) return;
+  const token = milking.get(player);
+  if (!token) return;
   milking.delete(player);
+  if (token.task?.isStopped()) return; // another click ended it already
   player.performAnimation(Animation.DEFAULT_RESET_ANIMATION);
 }
 
@@ -187,8 +232,8 @@ module.exports = {
     const actions = { Milk: milkCow, "Steal-cowbell": stealCowbell };
     api.onObjectInteraction("Dairy cow", actions);
     api.onObjectInteraction("Dairy Cow", actions);
-    api.onItemOnObject("Bucket", "Dairy cow", milkCow, { noted: false });
-    api.onItemOnObject("Bucket", "Dairy Cow", milkCow, { noted: false });
+    api.onItemOnObject("Bucket", "Dairy cow", useBucketOnCow, { noted: false });
+    api.onItemOnObject("Bucket", "Dairy Cow", useBucketOnCow, { noted: false });
     api.onItemOnObject("Bottomless milk bucket", "Dairy cow", bottomlessOnCow);
     api.onItemOnObject("Bottomless milk bucket", "Dairy Cow", bottomlessOnCow);
     api.onItemOnObject("Bottomless milk bucket (empty)", "Dairy cow", bottomlessOnCow);

@@ -20,6 +20,10 @@ answer of the "Where do I find..." menu has a capture (105335); the other answer
 
 ## Findings
 
+- **fixed** The dairy cow filled a bucket after 7 ticks (6 with the cowbell amulet), one bucket a click and with no
+  sound. It now fills the first two ticks after the op with sound 372 and goes on to the next bucket 8 ticks later by itself
+  (rsprox 1718 ticks 2208-2211; 3179, rev 232, world 367: arrival 11608, milk 11611, the second bucket 8 ticks later). From
+  the Wiki alone: a bucket used on the cow takes a tick more, and the worn cowbell amulet makes the later buckets 6 ticks.
 - **fixed** A return visit carrying all three ingredients opened on the Cook's "How are you getting on with
   finding the ingredients?". Live skips it and opens on the first "Here's a ..." line (rsprox 100656
   tick 2495, 105335 tick 2452, 105381 tick 1506). The Wiki transcript puts the question before both
@@ -66,9 +70,6 @@ answer of the "Where do I find..." menu has a capture (105335); the other answer
   - Flour bin: live plays sound 2584 with each pot and sends both messages as spam lines (3181 ticks 3351, 3419).
     Live sends no loc for the bin (the client resolves it from varbit 5325); this server re-sends the resolved bin
     each time.
-  - Dairy cow: live fills the bucket two ticks after the op, with sound 372 (3179: arrival 11608, milk 11611; a
-    second bucket followed 8 ticks later without a click). This server waits 7 ticks for every bucket (6 with the
-    cowbell amulet) and plays no sound.
   - Not a difference: wheat depletion. On a normal world each pick removes the wheat (3181 tick 1627 and the
     next four picks), as `pickables.json` does. 1718 (one wheat picked twice) and rsprox 75 (one wheat picked
     eight times) never removed it; both are Leagues V worlds, so the test lists that as the recording's Leagues
