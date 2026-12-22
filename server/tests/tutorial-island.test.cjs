@@ -1084,16 +1084,33 @@ test("the chapel doorway holds an invisible wall while its door stands open (tic
   const { player } = tutorialPlayer(610, 3122, 3103);
   const doorway = new core.Location(3122, 3102, 0);
   const standing = () => core.ObjectManager.objectsAt(doorway).map((object) => [object.getId(), object.getType(), object.getFace()]);
+  const passable = () => core.RegionManager.canMove(3122, 3103, 3122, 3102, 0, 1, 1, null);
+  const clipping = () => [3102, 3103].map((y) => core.RegionManager.getClipping(3122, y, 0, null));
+  const closed = clipping();
   PluginManager.emitCustomEvent("door:toggle", { player, objectId: 9723, location: doorway, handled: false });
   assert.deepEqual(standing(), [[38848, 0, 1]]);
+  assert.equal(passable(), false, "nobody else walks through meanwhile");
   assert.equal(core.ObjectManager.objectsAt(new core.Location(3122, 3103, 0))[0]?.getId(), 1539);
   ticks(2);
   assert.ok(!standing().some(([id]) => id === 38848), "gone when the door closes");
   assert.equal(core.MapObjects.getType(doorway.clone(), 0, null)?.getId(), 9723);
   assert.equal(core.ObjectManager.objectsAt(new core.Location(3122, 3103, 0)).length, 0);
+  assert.deepEqual(clipping(), closed, "the doorway's collision is as before");
   ticks(2);
   assert.equal(player.getLocation().getY(), 3102, "the player still gets through");
   assert.equal(progress(player), 620);
+});
+
+test("both leaves of the rat pen's gate leave an invisible wall (tick 724)", () => {
+  const { player } = tutorialPlayer(430, 3111, 9518);
+  const tiles = [[3111, 9518], [3111, 9519]].map(([x, y]) => new core.Location(x, y, 0));
+  const ids = () => tiles.map((tile) => core.ObjectManager.objectsAt(tile).map((object) => [object.getId(), object.getFace()]));
+  PluginManager.emitCustomEvent("door:toggle", { player, objectId: 9719, location: tiles[0], handled: false });
+  assert.deepEqual(ids(), [[[38848, 0]], [[38848, 0]]]);
+  ticks(2);
+  assert.ok(!ids().flat().some(([id]) => id === 38848));
+  ticks(2);
+  assert.equal(player.getLocation().getX(), 3110);
 });
 
 test("completing at 671 plays jingle 153 and lists only the point and the mainland (tick 1028)", () => {
