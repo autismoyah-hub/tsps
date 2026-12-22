@@ -29671,7 +29671,7 @@
               "interface:739",
               "loc:43088"
             ],
-            "verifiedCommit": "fb405bc61cb8e64aba39cee6d9b50b6eb1297e18",
+            "verifiedCommit": "b909f3b5eebb672940b12547de377e5708ebc286",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -29683,7 +29683,9 @@
                 "Walk out of the crypt without a teleport, by the south gate too.",
                 "Fail to pickpocket a tribal priest; try again while holding the key, and with a full inventory.",
                 "Say a wrong name at a grave, and leave a high priest's fight half-way.",
-                "Open the quest journal at each stage; log out and in part-way."
+                "Open the quest journal at each stage; log out and in part-way.",
+                "Take the mail off, and change it for another tribe's, in the white, black, blue, orange and purple enclaves.",
+                "As goblin types 1, 5 and 6, drink the potion and call a high priest."
               ]
             },
             "aspects": [
@@ -29707,7 +29709,7 @@
                   }
                 ],
                 "uncovered": [
-                  "Refusals for a missing requirement, and logging out part-way: no recording.",
+                  "Refusals for a missing requirement, and logging out part-way: no public recording.",
                   "Varbit 13608 is 1 inside the crypt in live (t1909 to t2246); not sent here."
                 ],
                 "audit": {
@@ -29737,7 +29739,8 @@
                 "uncovered": [
                   "The player's goblin name: live shows it in the guards' lines, their menu and as the speaker's name (\"Wormnose\"); here the lines say \"[goblin name]\".",
                   "The Makeover Mage's quest talk starts on entering the house here; live starts it from Talk-to.",
-                  "Refusals and repeat talks: no recording."
+                  "Refusals and repeat talks: no public recording.",
+                  "The enclave guards' lines say \"[tribe name]\"; the names are only on the Wiki, with no public recording."
                 ],
                 "audit": {
                   "ref": "server/docs/land-of-the-goblins-path-of-glouphrie-parity.md",
@@ -29759,9 +29762,10 @@
                     "worldActivity": "-",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Berries (t728-t733), three-dose potion (t736-t738), equipment box (t932), first dose (t951).",
-                      "Dyed mail (t1001, t1724-t1822), sphere crate (t1029), six pickpockets (t1257-t1844), enclave throw-out (t1748-t1752), whitefish (t1485-t1489), Aggie's box (t1572).",
-                      "Crypt door unlocked and entered (t1868-t1910); graves and high priests (t1913-t2208)."
+                      "Berries (t730-t733), three-dose potion and 55 Herblore XP (t736-t738), equipment box (t932), doses and goblin type 4 (t951, t1661), Bighead at 3744,4328 (t995, t1074).",
+                      "Dyed mail: black on plain (t1001), yellow on white (t1724), blue on yellow (t1755), orange on blue (t1789), purple on orange (t1822).",
+                      "Sphere crate (t1029), six pickpockets (t1257-t1844), whitefish by Bait (t1485-t1489), Aggie's box (t1572), the Yurkolgokh enclave's throw-out (t1748-t1752).",
+                      "Crypt door unlocked and entered (t1868-t1910); graves, the goblin form's end as a priest rises, and the high priests' surrender (t1913-t2208)."
                     ]
                   },
                   {
@@ -29772,16 +29776,53 @@
                     "worldActivity": "-",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Equipment box (t4515), last dose with vial smashing (t4529), another type's effects (t4726).",
+                      "Berries and mixing (t4643-t4647), equipment box (t4502, t4515), last dose and goblin type 3 (t4529), type 2 (t4726).",
                       "The crypt door with no question after the quest (t4753-t4780); step back and names at the graves (t4829-t4846, t4909-t4919)."
                     ]
+                  },
+                  {
+                    "id": "469",
+                    "visibility": "public",
+                    "revision": 233,
+                    "captureDate": "2025-09-12",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Berries: the animation, then the berries a tick later (t441-t443), and one pick every two ticks however fast the clicks (t448-t453)."
+                    ]
+                  },
+                  {
+                    "id": "rsprox.com:d197c6b7bed8405f839e1481e466a95e",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-16",
+                    "worldActivity": "normal world 556",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Blue (t1501) and orange (t1503) dye on plain goblin mail: in its slot, with sound 2392."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/d197c6b7bed8405f839e1481e466a95e/?from=1500&to=1503"
+                  },
+                  {
+                    "id": "rsprox.com:d6cfc3ea671d48f8b9c212de8c00dd2c",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-25",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Blue (t489) and orange (t494) dye on plain goblin mail: in its slot, with sound 2392."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/d6cfc3ea671d48f8b9c212de8c00dd2c/?from=488&to=495"
                   }
                 ],
                 "uncovered": [
-                  "On main the berries, potion, dyes, crate, pickpockets, enclave throw-out and whitefish differ until branch fix/land-of-the-goblins-rsprox-parity merges.",
-                  "On main the crypt door, graves and high priests' defeat differ until branch fix/land-of-the-goblins-crypt-rsprox-parity merges.",
+                  "On main these differ until their branches merge: the potion's lines and boxes, the crate, Aggie's box and Bighead's tile (fix/land-of-the-goblins-recorded-lines); dyeing goblin mail (fix/goblin-mail-dyeing-rsprox-parity); berries, mixing, pickpockets and whitefish (fix/land-of-the-goblins-recorded-actions); the enclave throw-out (fix/land-of-the-goblins-enclave-throw-out).",
+                  "On main the crypt door (fix/land-of-the-goblins-crypt-door) and the graves and high priests' surrender (fix/land-of-the-goblins-crypt-graves) differ until their branches merge.",
+                  "Inferred, no public recording: the effects of goblin types 1, 5 and 6 (and 3 on turning human), the other dye and mail pairs, and the throw-out of the five other enclaves.",
                   "The goblin form ending by sunlight, attacks, teleports or other armour, and the temple's throw-out that follows (1694 t1278-t1285), are not simulated.",
-                  "The way out of the crypt, failed pickpockets and wrong names at a grave: no recording."
+                  "Smashing the vial of the last dose (1702 t4529) depends on a Barbarian Training unlock; not simulated.",
+                  "The way out of the crypt, failed pickpockets, wrong names at a grave, and red and green dye on goblin mail: no public recording."
                 ],
                 "audit": {
                   "ref": "server/docs/land-of-the-goblins-path-of-glouphrie-parity.md",
