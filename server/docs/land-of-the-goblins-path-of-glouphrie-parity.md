@@ -41,8 +41,8 @@ Trouble); no all-32 claim.
 | 20 -> 22 | Enter the Goblin Temple | guard acceptance or staircase loc 43261 (2581,9852): walk to 2581,9851, fade, arrive at 3744,4305 (rsprox 1694 ticks 983-988, 1663-1672); humans get the guard's "Go away, human!" (tick 1654); stage 22 on entering the temple zone |
 | 22 -> 24 -> 26 | Search sphere crate, talk to Zanik, free her | crate object, cell transcript, `Z18uaI`/`EPc9qL` |
 | 26 -> 28 -> 30 -> 32 -> 34 | Bighead: Zanik's location, faith test (True/False/False), crypt lore, six keys | Bighead transcript selector, action `jarIa4`, crypt line |
-| 34 -> 36 -> 38 | Six keys unlock the crypt; enter and summon Snothead | key mask + inventory keys, gate object, crypt teleport |
-| 38 -> 40 -> 42 -> 44 -> 46 -> 48 | Defeat each high priest and ask the predecessor's name / Yu'biusk | grave objects, owned NPC fights, ghost lines |
+| 34 -> 36 -> 38 | Six keys unlock the crypt; enter and summon Snothead | six keys in the inventory at the north door 43088: ten ticks to unlock (stage 36), "Enter the Crypt?", then under the door to 3742,4382 (stage 38); rsprox 1694 ticks 1868-1910. After that, and after the quest, it opens with no question (1702 ticks 4753-4780) |
+| 38 -> 40 -> 42 -> 44 -> 46 -> 48 | Defeat each high priest and ask the predecessor's name / Yu'biusk | graves offer the names learned so far, the first none (1694 ticks 1913-1922, 1967-1978); the goblin form ends as a priest rises; a beaten priest gives up into its ghost, which speaks (ticks 1952-1955) |
 | 48 -> 50 | Return to Oldak and Zanik; meet at the fungus ring | Oldak line, ring Oldak/Zanik spawns |
 | 50 -> 52 | Adjust the 9-4-1 relay | object opens native interface 738, Add/Subtract widgets 21-26, Confirm 38, varbits 13603-13605, arrival action `UszKmx` |
 | 52 -> 54 -> 56 | Open the strange box; Zanik is taken; complete | Yu'biusk and box camera tracks, `Eh5lL0`, portal `oeHSHw`, `dfkFWY` |
@@ -102,9 +102,10 @@ migrations, including completed old saves.
   the leaves rotate but both doorway tiles remain clipped, so native4 cannot walk into the
   city. This is not recorded as a Land of the Goblins pass.
 - Goblin form uses the supported player appearance transform and native interface 739
-  (six unarmoured goblin types), with relog restoration and removal on completion.
+  (six unarmoured goblin types), with relog restoration and removal on completion and as a high priest rises.
   Reversal by sunlight, attacking, teleporting or other armour is not simulated, nor the temple's own throw-out
   (rsprox 1694 ticks 1278-1285); `[goblin name]` is a name bit.
+- No recording shows how a player walks out of the crypt. Its south gate 43278 opens on a dead-end corridor.
 - The storeroom is not instanced: the tree swap and monolith positions are world state; the
   singing bowl's Inspect/Sing-crystal forms follow each player's varbit 15289.
 - Yewnock's machine uses the real 848 interface and a random first-slot target plus a

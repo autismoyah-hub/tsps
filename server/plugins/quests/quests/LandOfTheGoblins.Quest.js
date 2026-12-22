@@ -62,7 +62,7 @@
  *    starts the same descent.
  *  - Goblin form uses the supported player appearance transform
  *    (setNpcTransformationId with the six lotg unarmoured goblins), the type varbit and
- *    transform graphic/animation. It ends with the quest;
+ *    transform graphic/animation. It ends as a high priest rises and at the quest's end;
  *    reversal by sunlight, attacking, teleporting or other armour and the custom name chathead
  *    are not simulated; "[goblin name]" placeholders play verbatim.
  *  - The Makeover Mage's Talk-to is owned by plugins/npcs/MakeOverMage.plugin.js
@@ -77,8 +77,8 @@
  *    against Quest Helper's guard/priest names (the ids are not sequential by tribe).
  *    Each tribe's priest/guard pair stands in its enclave. The Preacher's sermon has no
  *    interaction in the cache and is not played.
- *  - Crypt priests are summoned by Say-name (a message, the wiki has no line), turn
- *    into their Talk-to ghosts on death, and are owned per player.
+ *  - Crypt priests are called by name at their graves (HopespearsWill.Quest.js plays the call),
+ *    give up into their Talk-to ghosts instead of dying, and are owned per player.
  *  - The 9-4-1 power distribution uses the real cache interface 738 (Add/Subtract on
  *    widgets 21-26, Confirm 38) and drives varbits 13603-13605.
  */
@@ -176,7 +176,6 @@ module.exports = function registerLandOfTheGoblinsQuest(api) {
 
   const BITS_ATTRIBUTE = "quest.land_of_the_goblins.bits";
   const KEYS_ATTRIBUTE = "quest.land_of_the_goblins.keys";
-  const CRYPT_ATTRIBUTE = "quest.land_of_the_goblins.crypt";
 
   const BIT_FOLLOWING = 1 << 0;
   // 1 << 1 is set in older saves (the first talk with Zanik): do not reuse it.
@@ -454,6 +453,9 @@ module.exports = function registerLandOfTheGoblinsQuest(api) {
   /** Where Oldak's free trip lands (rsprox 1694, revision 226, tick 569). */
   const OLDAK_TRIP_TILE = { x: 2610, y: 9807 };
   const TEMPLE_INSIDE_TILE = { x: 3744, y: 4306 };
+  /** Where the player stands to open the crypt door, and where it leads (rsprox 1694, ticks 1870-1909). */
+  const CRYPT_DOOR_TILE = { x: 3744, y: 4331 };
+  const CRYPT_ARRIVAL_TILE = { x: 3742, y: 4382 };
   /** The staircase walk stops on this tile, facing the stairs to the north (rsprox 1694, ticks 985 and 1669). */
   const TEMPLE_STAIRS_TILE = { x: 2581, y: 9851 };
   /** Where the staircase lands in the temple (rsprox 1694, ticks 988 and 1672). */
@@ -521,8 +523,12 @@ module.exports = function registerLandOfTheGoblinsQuest(api) {
   const guardPassMoves = new WeakMap();
   /** Player -> the tribe whose guard last let them in. */
   const insideEnclave = new WeakMap();
+  /** Players the crypt door is opening for: a second click does not start it again. */
+  const usingCryptDoor = new WeakSet();
   /** Player -> their last cast for whitefish; a new one replaces it. */
   const whitefishCast = new WeakMap();
+  /** High priests beaten and about to become their ghosts. */
+  const givingUp = new WeakSet();
   /** Potion showed the makeover interface but has not been confirmed. */
   const pendingGoblinPotion = new WeakMap();
   /** The 9-4-1 relay values while the player is using interface 738. */
@@ -563,18 +569,6 @@ module.exports = function registerLandOfTheGoblinsQuest(api) {
     return (keysMask(player) & (1 << tribe)) !== 0;
   }
 
-  function cryptMask(player) {
-    return Number(player.getAttribute(CRYPT_ATTRIBUTE)) || 0;
-  }
-
-  function hasCryptBit(player, index) {
-    return (cryptMask(player) & (1 << index)) !== 0;
-  }
-
-  function setCryptBit(player, index) {
-    player.setAttribute(CRYPT_ATTRIBUTE, cryptMask(player) | (1 << index));
-  }
-
   const spam = (player, text) => player.getPacketSender().sendTypedMessage(api.core.ChatType.SPAM, text);
 
   /** One dialogue box, continued to close. */
@@ -595,9 +589,7 @@ module.exports = function registerLandOfTheGoblinsQuest(api) {
     syncQuestVarbits(player);
   }
 
-  function allKeysHeld(player) {
-    return keysMask(player) === (1 << TRIBE_COUNT) - 1;
-  }
+  const holdsAllKeys = (player) => TRIBE_KEY_IDS.every((keyId) => held(player, keyId));
 
   const held = (player, itemId, amount = 1) => player.getInventory().getAmount(itemId) >= amount;
 
@@ -1846,49 +1838,74 @@ module.exports = function registerLandOfTheGoblinsQuest(api) {
   // Crypt fights
   // ==========================================================================
 
-  // Walkable crypt tiles beside each grave (the grave tiles themselves block).
-  const GRAVE_SPAWN_TILES = [
-    { x: 3740, y: 4385 },
-    { x: 3744, y: 4385 },
-    { x: 3740, y: 4389 },
-    { x: 3744, y: 4389 },
-    { x: 3742, y: 4391 },
-  ];
-
-  function sayGraveName(player, objectId) {
+  /**
+   * A grave: step back from it and say a high priest's name. The menu holds the names learned so far, and the first
+   * grave, with one name known, asks nothing (rsprox 1694 ticks 1913-1922 and 1967-1978).
+   */
+  function callHighPriest(player, objectId, grave) {
     if (!questActive(player) || !hasBit(player, BIT_CRYPT_UNLOCKED)) {
       player.sendMessage("The crypt gate is sealed.");
       return;
     }
     const index = CRYPT_GRAVE_OBJECT_IDS.indexOf(objectId);
-    if (index === -1 || hasCryptBit(player, index)) return;
-    if (tracked(player).has(`crypt-attacker-${index}`)) return;
-    player.sendMessage("You say the name of the ancient high priest.");
-    const npc = spawnTracked(player, `crypt-attacker-${index}`, CRYPT_ATTACKER_NPC_IDS[index], GRAVE_SPAWN_TILES[index]);
+    const answered = (quest.getStage(player) - STAGE_SNOTHEAD) / 2;
+    if (index < answered || cryptBusy(player, index)) return;
+    // Played by HopespearsWill.Quest.js, whose miniquest calls the same priests.
+    api.emitCustomEvent("high-priest:call", { player, index, grave, known: answered + 1, raise: raiseHighPriest });
+  }
+
+  /** This grave's priest is up already, as a fighter or as a ghost still to be asked. */
+  function cryptBusy(player, index) {
+    return tracked(player).has(`crypt-attacker-${index}`) || tracked(player).has(`crypt-ghost-${index}`);
+  }
+
+  function raiseHighPriest(player, index, tile) {
+    if (cryptBusy(player, index)) return;
+    player.sendMessage("An undead goblin high priest rises from the grave...");
+    // The last ghost goes as the next priest rises (rsprox 1694 ticks 1978, 2030, 2081 and 2146).
+    for (let ghost = 0; ghost < index; ghost++) removeTracked(player, `crypt-ghost-${ghost}`);
+    const npc = spawnTracked(player, `crypt-attacker-${index}`, CRYPT_ATTACKER_NPC_IDS[index], tile);
     // The fight itself, Strongbones' skoblins too: hopespearswill/Combat.HopespearsWill.js.
     if (npc) api.emitCustomEvent("high-priest:rise", { player, npc });
   }
 
-  function handleNpcDeath(event) {
-    const { killer, npc } = event;
-    if (!killer || !npc) return;
-    const index = CRYPT_ATTACKER_NPC_IDS.indexOf(npc.getId?.());
-    // Only the quest's own fights turn into ghosts; Hopespear's Will priests die and drop bones.
-    if (index === -1 || tracked(killer).get(`crypt-attacker-${index}`) !== npc) return;
-    const location = npc.getLocation();
-    api.removeNpc(npc);
-    tracked(killer).delete(`crypt-attacker-${index}`);
-    setCryptBit(killer, index);
-    const ghost = api.spawnNpc({
-      id: CRYPT_GHOST_NPC_IDS[index],
-      x: location.getX(),
-      y: location.getY(),
-      z: location.getZ(),
-      wanderRadius: 0,
-      owner: killer,
-      ownerOnly: true,
+  /** The goblin form ends a tick after a high priest rises (rsprox 1694 ticks 1922-1923). */
+  function endFormAtRise({ player }) {
+    Scenes.later(player, 1, () => {
+      if (hasBit(player, BIT_GOBLIN_FORM)) setGoblinForm(player, false);
     });
-    trackNpc(killer, `crypt-ghost-${index}`, ghost);
+  }
+
+  /**
+   * The quest's high priests give up instead of dying: a tick after the last hit the ghost stands there with
+   * lotg_high_priest_giving_up, and speaks two ticks later (rsprox 1694 ticks 1952-1955 and 2205-2208).
+   * Hopespear's Will priests die and drop bones.
+   */
+  function handleNpcBeforeDeath(event) {
+    const { npc } = event;
+    const index = CRYPT_ATTACKER_NPC_IDS.indexOf(npc?.getId?.());
+    const player = index === -1 ? null : npc.getOwner?.();
+    if (!player || tracked(player).get(`crypt-attacker-${index}`) !== npc) return;
+    event.preventDeath = true;
+    npc.setHitpoints(1);
+    if (givingUp.has(npc)) return;
+    givingUp.add(npc);
+    npc.setUntargetable(true);
+    npc.getCombat().reset();
+    npc.getMovementQueue().reset().setBlockMovement(true);
+    player.getCombat().reset();
+    Scenes.later(player, 1, () => {
+      const at = npc.getLocation();
+      removeTracked(player, `crypt-attacker-${index}`);
+      const ghost = spawnTracked(player, `crypt-ghost-${index}`, CRYPT_GHOST_NPC_IDS[index], { x: at.getX(), y: at.getY() });
+      ghost?.performAnimation(new api.core.Animation(9312)); // lotg_high_priest_giving_up
+      player.getPacketSender().sendSound(5328, 1, 0);
+    });
+    Scenes.later(player, 3, () => {
+      if (!tracked(player).has(`crypt-ghost-${index}`) || Scenes.chatOpen(player)) return;
+      if (player.getLocation().getDistance(npc.getLocation()) > 15) return;
+      startTranscript(api, player, CRYPT_GHOST_NPC_IDS[index], PAGE, CRYPT_GHOST_VARIANTS[index]);
+    });
   }
 
   // ==========================================================================
@@ -1947,24 +1964,102 @@ module.exports = function registerLandOfTheGoblinsQuest(api) {
     player.getInventory().adds(GOBLIN_MAIL_ITEM_ID, 1);
   }
 
+  /** The gate at the crypt's south end. No recording uses it. */
   function openCryptGate(player) {
-    if (hasBit(player, BIT_CRYPT_UNLOCKED)) {
-      teleport(player, player.getLocation().getY() <= 4380 ? { x: 3742, y: 4383 } : { x: 3742, y: 4380 });
+    teleport(player, player.getLocation().getY() <= 4380 ? { x: 3742, y: 4383 } : { x: 3742, y: 4380 });
+  }
+
+  /**
+   * The crypt door in the temple's north wall. rsprox 1694 ticks 1868-1910: the player faces it, steps to its middle
+   * and turns north; the six keys take ten ticks, and "Yes." opens it. 1702 ticks 4753-4780 open it with no question.
+   */
+  function openCryptDoor(player, door) {
+    if (usingCryptDoor.has(player)) return;
+    const unlocked = hasBit(player, BIT_CRYPT_UNLOCKED) || quest.isComplete(player);
+    if (!unlocked && !(questActive(player) && quest.getStage(player) >= STAGE_KEYS && holdsAllKeys(player))) {
+      player.sendMessage("The door is locked. It needs the keys of all six tribal priests.");
       return;
     }
-    if (!allKeysHeld(player)) {
-      player.sendMessage("The gate is locked. It needs the keys of all six tribal priests.");
-      return;
-    }
-    for (let tribe = 0; tribe < TRIBE_COUNT; tribe++) {
-      player.getInventory().deleteNumber(TRIBE_KEY_IDS[tribe], 1);
-    }
-    setKeysMask(player, 0);
-    setBit(player, BIT_CRYPT_UNLOCKED);
-    setStage(player, STAGE_CRYPT);
-    player.sendMessage("You unlock the crypt gate with the six keys.");
-    teleport(player, { x: 3742, y: 4383 });
-    setStage(player, STAGE_SNOTHEAD);
+    usingCryptDoor.add(player);
+    const face = () => player.setPositionToFace?.(new Location(CRYPT_DOOR_TILE.x, CRYPT_DOOR_TILE.y + 1, 0));
+    face();
+    player.getMovementQueue().reset().addSteps(new Location(CRYPT_DOOR_TILE.x, CRYPT_DOOR_TILE.y, 0));
+    Scenes.later(player, 2, face);
+    Scenes.later(player, 3, () => {
+      if (!atCryptDoor(player)) {
+        usingCryptDoor.delete(player);
+        return;
+      }
+      if (unlocked) enterCrypt(player, door);
+      else unlockCrypt(player, door);
+    });
+  }
+
+  /** On the tile before the door, or up to `through` tiles into it. */
+  function atCryptDoor(player, through = 0) {
+    const here = player.getLocation();
+    const past = here.getY() - CRYPT_DOOR_TILE.y;
+    return here.getX() === CRYPT_DOOR_TILE.x && past >= 0 && past <= through;
+  }
+
+  function unlockCrypt(player, door) {
+    const { ActionDialogue, Animation, DialogueChainBuilder, OptionDialogue, StatementDialogue } = api.core;
+    const text = "You unlock the door using the six keys.";
+    Scenes.controls(player, true);
+    player.getDialogueManager().reset();
+    StatementDialogue.send(player, text, false);
+    player.performAnimation(new Animation(9321)); // lotg_unlocking_the_crypt_door
+    for (const delay of [50, 89, 118, 150, 189, 218]) player.getPacketSender().sendSound(2419, 1, delay);
+    Scenes.later(player, 10, () => {
+      Scenes.controls(player, false);
+      usingCryptDoor.delete(player);
+      if (!holdsAllKeys(player)) return;
+      for (const keyId of TRIBE_KEY_IDS) player.getInventory().deleteNumber(keyId, 1);
+      setKeysMask(player, 0);
+      setBit(player, BIT_CRYPT_UNLOCKED);
+      setStage(player, STAGE_CRYPT);
+      player.getDialogueManager().startDialogues(new DialogueChainBuilder()
+        .add(new StatementDialogue(0, text))
+        .add(new OptionDialogue(1, { executeOption: (option) => {
+          player.getDialogueManager().reset();
+          player.getPacketSender().sendInterfaceRemoval();
+          if (option === 1 && atCryptDoor(player)) enterCrypt(player, door);
+        } }, "Yes.", "No.").setTitle("Enter the Crypt?")));
+    });
+  }
+
+  function enterCrypt(player, door) {
+    const { Animation } = api.core;
+    const sender = player.getPacketSender();
+    usingCryptDoor.add(player);
+    Scenes.controls(player, true);
+    sender.sendObjectAnimation(door, new Animation(9330)); // lotg_door_opening
+    sender.sendSound(5327, 1, 25).sendSound(5326, 1, 100).sendSound(5325, 1, 200);
+    Scenes.later(player, 14, () => {
+      Scenes.controls(player, false);
+      walkGuardPass(player, { x: CRYPT_DOOR_TILE.x, y: CRYPT_DOOR_TILE.y + 2 });
+      player.performAnimation(new Animation(9315, 25)); // lotg_sneak_under_crypt_door
+    });
+    // A player who has gone elsewhere (a teleport) is not brought back.
+    Scenes.later(player, 17, () => {
+      if (!atCryptDoor(player, 2)) return;
+      Scenes.controls(player, true);
+      Scenes.fade(player, true);
+    });
+    Scenes.later(player, 21, () => {
+      usingCryptDoor.delete(player);
+      Scenes.controls(player, false);
+      if (!atCryptDoor(player, 2)) {
+        Scenes.closeFade(player);
+        return;
+      }
+      teleport(player, CRYPT_ARRIVAL_TILE);
+      if (questActive(player) && quest.getStage(player) < STAGE_SNOTHEAD) setStage(player, STAGE_SNOTHEAD);
+      Scenes.later(player, 1, () => {
+        player.setPositionToFace?.(new Location(CRYPT_ARRIVAL_TILE.x, CRYPT_ARRIVAL_TILE.y + 1, 0));
+        Scenes.fade(player, false);
+      });
+    });
   }
 
   function machineValues(player) {
@@ -2089,10 +2184,7 @@ module.exports = function registerLandOfTheGoblinsQuest(api) {
       return;
     }
     if (objectId === TEMPLE_HUGE_DOOR_OBJECT_ID) {
-      // The crypt corridor north of the door is only reachable through the unmapped
-      // east passage, so the door moves the player across the wall directly.
-      const y = player.getLocation().getY();
-      teleport(player, y <= 4331 ? { x: 3742, y: 4370 } : { x: 3743, y: 4330 });
+      openCryptDoor(player, event.object);
       return;
     }
     if (objectId === CRYPT_GATE_OBJECT_ID) {
@@ -2108,7 +2200,7 @@ module.exports = function registerLandOfTheGoblinsQuest(api) {
       return;
     }
     if (CRYPT_GRAVE_OBJECT_IDS.includes(objectId)) {
-      sayGraveName(player, objectId);
+      callHighPriest(player, objectId, event.location);
     }
   }
 
@@ -2547,7 +2639,6 @@ module.exports = function registerLandOfTheGoblinsQuest(api) {
 
   api.persistAttribute(BITS_ATTRIBUTE);
   api.persistAttribute(KEYS_ATTRIBUTE);
-  api.persistAttribute(CRYPT_ATTRIBUTE);
   api.persistAttribute(GOBLIN_TYPE_ATTRIBUTE, 1);
   MACHINE_POWER_ATTRIBUTES.forEach((key) => api.persistAttribute(key, 0));
   api.persistAttribute(MIGRATION_ATTRIBUTE, 0);
@@ -2580,7 +2671,8 @@ module.exports = function registerLandOfTheGoblinsQuest(api) {
   api.onCustomEvent("npc-dialogue:line", handleDialogueLine);
   api.onCustomEvent("npc-dialogue:choice", handleDialogueChoice);
   api.onNpcInteraction(handleNpcInteraction);
-  api.onNpcDeath(handleNpcDeath);
+  api.onNpcBeforeDeath(handleNpcBeforeDeath);
+  api.onCustomEvent("high-priest:rise", endFormAtRise);
   api.onCustomEvent("equipment:changed", checkEnclaveMail);
   api.onCustomEvent("fishing-contest:bait-after-win", baitWithEel);
   api.onItemOnItem(handleItemOnItem);

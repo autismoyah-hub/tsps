@@ -1,24 +1,26 @@
 // Run after `yarn build`: node --test tests/land-of-the-goblins-temple-capture.test.cjs
-// Land of the Goblins from the goblin potion to the six priests, from rsprox 1694 (revision 226, the whole quest) and 1702
-// (revision 226, the potion after the quest). Real packets, real plugins, cache and map. Ticks are
+// Land of the Goblins from the goblin potion to the crypt, from rsprox 1694 (revision 226, the whole quest) and 1702
+// (revision 226, the potion and the crypt door after the quest). Real packets, real plugins, cache and map. Ticks are
 // counted from the player's arrival at what they clicked, as in the recordings.
 const assert = require("node:assert/strict");
 const { test, before, after } = require("node:test");
 const h = require("./quest-capture-harness.cjs");
 
-const MAGE = 14, GOBLIN = 18, TEMPLE = 20, KEYS = 34;
-const BUSH = 43158, CRATE = 43085;
+const MAGE = 14, GOBLIN = 18, TEMPLE = 20, KEYS = 34, CRYPT = 36, SNOTHEAD = 38, COMPLETE = 56;
+const BUSH = 43158, CRATE = 43085, CRYPT_DOOR = 43088, GRAVES = [43122, 43123];
 const BERRIES = 26569, TOADFLAX_UNF = 3002, POTION_3 = 26583, POTION_1 = 26587;
 const TRIBE_KEYS = [26574, 26576, 26575, 26571, 26572, 26573];
 const EEL = 3379, WHITEFISH = 26579;
 const WHITE_PRIEST = 11309, YELLOW_GUARD = 11321, PICKPOCKET = 3;
+const SNOTHEAD_FIGHTER = 11269, SNAILFEET_FIGHTER = 11270, SNOTHEAD_GHOST = 11274;
 const FORM = 13612;
+const BITS = "quest.land_of_the_goblins.bits", FORM_BIT = 1 << 6, UNLOCKED_BIT = 1 << 12;
 const TYPE_BUTTON = { 2: 15, 3: 18, 4: 21 }, CONFIRM = 30, BODY_WIDGET = 19;
 let core;
 
 before(async () => {
   h.key = "land_of_the_goblins";
-  await h.setup([[2922, 3326], [3744, 4320], [2636, 3444]]);
+  await h.setup([[2922, 3326], [3744, 4320], [3742, 4385], [2636, 3444]]);
   core = h.core;
 });
 after(() => h.teardown());
@@ -52,6 +54,16 @@ async function click(f, id, [x, y], tile) {
   }
   assert.fail(`never reached ${tile}; stands at ${at(f.player)}`);
 }
+/** The quest's own option menus (OptionDialogue), which h.shown does not see. */
+function menu(f) {
+  const current = f.player.getDialogueManager().getCurrent();
+  return current instanceof core.OptionDialogue ? current : null;
+}
+async function choose(f, option) {
+  const childIndex = menu(f).getOptions().indexOf(option) + 1;
+  await f.connection.dispatch([{ type: "dialogue_continue", widgetId: core.OptionDialogue.OPTIONS_WIDGET_ID, childIndex }]);
+  h.tick(f);
+}
 function until(f, done, limit = 30) {
   for (let i = 0; i < limit && !done(); i++) h.tick(f);
   assert.ok(done(), `not within ${limit} ticks; shown: ${JSON.stringify(h.shown(f))}`);
@@ -72,6 +84,42 @@ test("the berries take three ticks to pick, and the mix gives three doses and He
   assert.equal(count(f, BERRIES) + count(f, TOADFLAX_UNF), 0);
   assert.ok(f.player.getSkillManager().getExperience(core.Skill.HERBLORE) > xp);
   assert.equal(spam(f).at(-1), "You mix the pharmakos berries into your potion.");
+});
+
+test("the crypt door: six keys, ten ticks, a question, then through it into the crypt", async (t) => {
+  const f = actor(t, { stage: KEYS, at: [3742, 4330, 0], items: TRIBE_KEYS });
+  const arrived = await click(f, CRYPT_DOOR, [3743, 4332], [3743, 4331]);
+  until(f, () => animatedAt(f, 9321) !== undefined);
+  assert.equal(f.tick - arrived, 5, "the keys go in");
+  assert.deepEqual(at(f.player), [3744, 4331]);
+  assert.equal(h.stage(f), KEYS);
+  until(f, () => h.stage(f) === CRYPT);
+  assert.equal(f.tick - arrived, 15);
+  for (const key of TRIBE_KEYS) assert.equal(count(f, key), 0);
+  assert.equal(h.shown(f).text, "You unlock the door using the six keys.");
+  await h.continueLine(f);
+  assert.deepEqual([menu(f).getTitle(), ...menu(f).getOptions()], ["Enter the Crypt?", "Yes.", "No."]);
+  await choose(f, "Yes.");
+  const yes = f.tick;
+  until(f, () => h.stage(f) === SNOTHEAD);
+  assert.equal(f.tick - yes, 21, "answered at 1888, in the crypt at 1909");
+  assert.deepEqual(at(f.player), [3742, 4382]);
+});
+
+test("after the quest the door opens with no question, and a second click does not open it twice", async (t) => {
+  const f = actor(t, { stage: COMPLETE, at: [3742, 4330, 0] });
+  const packet = { type: "object_option", id: CRYPT_DOOR, x: 3743, y: 4332, clickType: 1 };
+  const arrived = await click(f, CRYPT_DOOR, [3743, 4332], [3743, 4331]);
+  h.ticks(f, 3);
+  await f.connection.dispatch([packet]);
+  h.ticks(f, 6);
+  await f.connection.dispatch([packet]);
+  until(f, () => at(f.player).join() === "3742,4382", 40);
+  assert.equal(f.tick - arrived, 26, "the opening takes 21 ticks from tick 5");
+  assert.equal(f.animations.filter((entry) => entry.id === 9315).length, 1);
+  assert.equal(h.stage(f), COMPLETE);
+  h.ticks(f, 5);
+  assert.deepEqual(at(f.player), [3742, 4382]);
 });
 
 test("the potion: bare of equipment, the doses in spam, and the goblin's own effects", async (t) => {
@@ -160,6 +208,46 @@ test("taking the tribe's mail off in its enclave gets the player thrown out", as
   assert.equal(f.tick - off, 3, "off at 1748, outside at 1751");
   h.tick(f);
   assert.equal(h.shown(f).text, "You are thrown out of the Yurkolgokh enclave.");
+});
+
+test("the first grave asks nothing; Snothead gives up instead of dying, and the form is gone by then", async (t) => {
+  const f = actor(t, { stage: SNOTHEAD, at: [3742, 4382, 0], attributes: { [BITS]: UNLOCKED_BIT | FORM_BIT } });
+  h.PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername() });
+  assert.equal(varbit(f, FORM), 1);
+  const arrived = await click(f, GRAVES[0], [3738, 4385], [3739, 4385]);
+  until(f, () => h.shown(f));
+  assert.equal(f.tick - arrived, 6, "at the grave at 1914, the name at 1920");
+  assert.deepEqual(at(f.player), [3740, 4385]);
+  assert.deepEqual([h.shown(f).who, h.shown(f).text], ["PLAYER", "Snothead."]);
+  assert.equal(animatedAt(f, 9290), f.tick, "the goblin's call");
+  await h.continueLine(f);
+  assert.equal(f.messages.at(-1).text, "An undead goblin high priest rises from the grave...");
+  const [priest] = own(f, SNOTHEAD_FIGHTER);
+  assert.deepEqual(at(priest), [3739, 4385]);
+  h.ticks(f, 2);
+  assert.equal(varbit(f, FORM), 0);
+
+  priest.setHitpoints(0);
+  priest.appendDeath();
+  const beaten = f.tick;
+  until(f, () => own(f, SNOTHEAD_GHOST).length === 1);
+  assert.equal(f.tick - beaten, 1);
+  assert.deepEqual(own(f, SNOTHEAD_FIGHTER), []);
+  until(f, () => h.shown(f));
+  assert.equal(f.tick - beaten, 3);
+  assert.equal(h.shown(f).text, "You beat me. What you want?");
+  await h.converse(f, async () => {}, ["What was your predecessor's name?"]);
+  assert.equal(h.stage(f), SNOTHEAD + 2);
+
+  // The next grave offers the two names known, and the last ghost goes as the priest rises.
+  await click(f, GRAVES[1], [3746, 4385], [3745, 4385]);
+  until(f, () => menu(f));
+  assert.deepEqual(menu(f).getOptions(), ["Snothead.", "Snailfeet."]);
+  await choose(f, "Snailfeet.");
+  assert.equal(f.animations.at(-1).id, 9289, "the player's own call");
+  await h.continueLine(f);
+  assert.equal(own(f, SNAILFEET_FIGHTER).length, 1);
+  assert.deepEqual(own(f, SNOTHEAD_GHOST), []);
 });
 
 test("after the contest a slimy eel on Bait catches the whitefish", async (t) => {

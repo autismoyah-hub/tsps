@@ -700,8 +700,10 @@ test('LOTG Bighead unlocks keys and the six keys open the crypt', () => {
   const keys = [I.SARAGORGAK_KEY, I.YURKOLGOKH_KEY, I.HUZAMOGAARB_KEY, I.EKELESHUUN_KEY, I.NAROGOSHUUN_KEY, I.HOROGOTHGAR_KEY];
   for (const key of keys) p.items.set(key, 1);
   p.attrs.set('quest.land_of_the_goblins.keys', 63);
-  const gate = object(h, p, core.ObjectIdentifiers.GATE_231);
-  assert.equal(gate.handled, true);
+  p.moveTo(new core.Location(3743, 4331, 0));
+  const door = object(h, p, core.ObjectIdentifiers.DOOR_657, 3743, 4332);
+  assert.equal(door.handled, true);
+  h.tick(13);
   assert.equal(p.attrs.get('quest.land_of_the_goblins.bits') & (1 << 12), 1 << 12);
   assert.equal(p.getInventory().getAmount(I.SARAGORGAK_KEY), 0);
 });
