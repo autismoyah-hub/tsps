@@ -25573,66 +25573,257 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:Tribal Totem"
+              "varp:200",
+              "varbit:14807",
+              "npc:5313",
+              "npc:5316",
+              "loc:2705",
+              "loc:2706",
+              "loc:2709",
+              "interface:369"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "81d43d80c7dc88178c45c8fe018655492b9e9b9b",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Tribal Totem core flows, refusal/failure states, and logout/recovery edge cases."
+                "Talk to Horacio, to a GPDT employee and to Kangai Mau at every stage, and pick the menu options no recording picks.",
+                "Investigate both crates before the quest, with the label held, and after relabelling.",
+                "Ask Cromperty for the teleport before the crate is delivered.",
+                "Try the front door from outside, enter a wrong code, and reopen the solved door on a second visit.",
+                "Investigate the stairs below 21 Thieving; climb them without investigating and fall.",
+                "Search and close the chest with the totem held, banked and handed in, and with a full inventory.",
+                "Read the guide book and open the quest journal at every stage.",
+                "Log out and die during the teleport."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:2276f7ac90cb4a36a739db56c2701ce4",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-07",
+                    "worldActivity": "normal world 315",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 200 goes 0 to 1 on Yes with the start message (t339), 2 as the label box is continued (t404), 3 with the employee's agreement (t431), 4 on landing in the mansion (t536) and 5 on the hand-over (t795)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2276f7ac90cb4a36a739db56c2701ce4/?from=304&to=795"
+                  },
+                  {
+                    "id": "rsprox.com:b3ad9e0e3b004712aa75126a9c0300e8",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-09",
+                    "worldActivity": "normal world 531",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same changes at t360, t431, t464, t571 and t837."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b3ad9e0e3b004712aa75126a9c0300e8/?from=328&to=837"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Declining the quest, starting below 21 Thieving and logging out part-way: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/tribal-totem/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:2276f7ac90cb4a36a739db56c2701ce4",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-07",
+                    "worldActivity": "normal world 315",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Kangai Mau's start and hand-in, the employee after the relabelling, and Cromperty up to the teleport: every line, menu and chat animation as ours."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2276f7ac90cb4a36a739db56c2701ce4/?from=304&to=795"
+                  },
+                  {
+                    "id": "rsprox.com:c5ebcfaaf93d46f9bb935590bfaf8742",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-10",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same lines; Cromperty asked for a second teleport at stage 4 (t16283-t16355)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c5ebcfaaf93d46f9bb935590bfaf8742/?from=15942&to=16652"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Horacio, the menu options not picked, Kangai Mau without the totem, and the employee outside stage 2: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/tribal-totem/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:2276f7ac90cb4a36a739db56c2701ce4",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-07",
+                    "worldActivity": "normal world 315",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Crate, relabelling, four-tick teleport (t532-t536), combination lock (t543-t647), KURT door (t650-t654), stairs investigated and climbed (t654-t664), the chest opened by a player already beside it (t682-t684) and searched (t686-t688)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2276f7ac90cb4a36a739db56c2701ce4/?from=381&to=688"
+                  },
+                  {
+                    "id": "rsprox.com:b3ad9e0e3b004712aa75126a9c0300e8",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-09",
+                    "worldActivity": "normal world 531",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps, with the chest opened by a player already beside it (t722-t724)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b3ad9e0e3b004712aa75126a9c0300e8/?from=408&to=732"
+                  },
+                  {
+                    "id": "rsprox.com:1b8a7d5f18914ed68a72fe7275a0ca5c",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-16",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The front door left from inside (t5761-t5765); the chest opened by a player who walked up (t5985-t5991)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/1b8a7d5f18914ed68a72fe7275a0ca5c/?from=5591&to=5994"
+                  },
+                  {
+                    "id": "rsprox.com:b2614bb21a4d4a9c917e44aaf5e3671b",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-16",
+                    "worldActivity": "normal world 334",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t16259-t16262, t16449-t16454)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b2614bb21a4d4a9c917e44aaf5e3671b/?from=16115&to=16458"
+                  },
+                  {
+                    "id": "rsprox.com:76224f498a3f477ba7cd59ff7be580f8",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-17",
+                    "worldActivity": "normal world 307",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t14007-t14010, t14290-t14296)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/76224f498a3f477ba7cd59ff7be580f8/?from=13823&to=14300"
+                  },
+                  {
+                    "id": "rsprox.com:c5ebcfaaf93d46f9bb935590bfaf8742",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-10",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t16225-t16228, t16502-t16508)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c5ebcfaaf93d46f9bb935590bfaf8742/?from=16037&to=16514"
+                  },
+                  {
+                    "id": "rsprox.com:5aa13e264b3e400e8ed3e20e2c9578d6",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-18",
+                    "worldActivity": "normal world 567",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t572-t576, t790-t796)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/5aa13e264b3e400e8ed3e20e2c9578d6/?from=414&to=799"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "A player already beside the chest lifts its lid with the message (2276f7ac t683, b3ad9e0e t723); ours always waits a tick, right only for one who walked up.",
+                  "Both mansion doors: live steps the player across on the tick the door opens (2276f7ac t652, 1b8a7d5f t5763); ours steps a tick later, as every walk-over door in the shared door code does.",
+                  "Below A the lock's letters pass through 0 before 26 in the same tick on live (2276f7ac t582); ours sends 26 only.",
+                  "The teleport before delivery, the wrong code, the trap fall, the refusals and the repeat looks at crates and chest: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/tribal-totem/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:2276f7ac90cb4a36a739db56c2701ce4",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-07",
+                    "worldActivity": "normal world 315",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The hand-over box, then the totem for five swordfish, 1,775 Thieving XP, one quest point, jingle 154 and the scroll with the totem at 78,128 (t795)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2276f7ac90cb4a36a739db56c2701ce4/?from=792&to=795"
+                  },
+                  {
+                    "id": "rsprox.com:b3ad9e0e3b004712aa75126a9c0300e8",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-09",
+                    "worldActivity": "normal world 531",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t837)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b3ad9e0e3b004712aa75126a9c0300e8/?from=834&to=837"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The scroll's totem has zoom 400 in all seven recordings (2276f7ac t795); ours sends none.",
+                  "The quest rating prompt (interface 983) that live opens with or after the scroll is not sent by any quest here.",
+                  "The journal and the guide book: no public recording found; ours are not from live."
+                ],
+                "audit": {
+                  "ref": "docs/quests/tribal-totem/README.md",
+                  "date": "2026-12-22"
+                }
               }
             ]
           }

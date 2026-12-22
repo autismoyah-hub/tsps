@@ -2580,7 +2580,7 @@
       }
     },
     "Quests/Tribal Totem": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-22",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/Tribal_Totem",
         "revid": 15240951,
@@ -2588,13 +2588,13 @@
         "latestChangeDate": "2025-06-11"
       },
       "publicArchive": {
-        "query": "text:Tribal Totem",
-        "totalHits": 0,
-        "qualifyingHits": 0,
-        "newestQualifyingId": null,
-        "newestQualifyingDate": null,
-        "newestQualifyingRevision": null,
-        "newestQualifyingWorldActivity": null
+        "query": "varp:200 OR varbit:14807 OR npc:5313 OR npc:5316 OR loc:2705 OR loc:2706 OR loc:2709 OR interface:369",
+        "totalHits": 58,
+        "qualifyingHits": 14,
+        "newestQualifyingId": "4287",
+        "newestQualifyingDate": "2026-07-12",
+        "newestQualifyingRevision": 239,
+        "newestQualifyingWorldActivity": "-"
       }
     },
     "Quests/Troll Romance": {
