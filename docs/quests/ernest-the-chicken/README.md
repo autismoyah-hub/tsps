@@ -18,6 +18,16 @@ Three local captures play the whole quest: 106205 and 105728 (start to completio
 
 ## Findings
 
+- **fixed** Veronica now asks "Start the Ernest the Chicken quest?" / "Yes." / "No."
+  ([2576473a ticks 265-268](https://rsprox.com/recordings/2576473a863e4e7bbdff61089e510c96/?from=265&to=268#265), [32eebc31 ticks 169-173](https://rsprox.com/recordings/32eebc31476a422eb7e0fab03a68da49/?from=169&to=173#169)), and the quest starts as "Ok, I'll see what I can do." shows, not a line
+  later ([2576473a tick 283](https://rsprox.com/recordings/2576473a863e4e7bbdff61089e510c96/?from=283&to=283#283), [32eebc31 tick 188](https://rsprox.com/recordings/32eebc31476a422eb7e0fab03a68da49/?from=188&to=188#188)).
+- **fixed** Breaking off Ernest's thanks left the quest unfinished until Oddenstein was talked to again. Live completes it at
+  once: in both recordings a click (on the professor, on the floor) closes his first line and the scroll opens on that tick
+  ([2576473a ticks 1022-1023](https://rsprox.com/recordings/2576473a863e4e7bbdff61089e510c96/?from=1022&to=1023#1022), [32eebc31 ticks 897-898](https://rsprox.com/recordings/32eebc31476a422eb7e0fab03a68da49/?from=897&to=898#897)). Heard to the end, the talk completes it as before.
+- **fixed** The secret-room lever's exit took the bookcases a tile a tick; live moves both tiles in one tick at walk speed
+  ([2576473a tick 888](https://rsprox.com/recordings/2576473a863e4e7bbdff61089e510c96/?from=888&to=888#888), [32eebc31 tick 770](https://rsprox.com/recordings/32eebc31476a422eb7e0fab03a68da49/?from=770&to=770#770)).
+- **fixed** The scroll's feather is at zoom 400 ([2576473a tick 1023](https://rsprox.com/recordings/2576473a863e4e7bbdff61089e510c96/?from=1023&to=1023#1023)).
+- **open** Both recordings also enter the bookcases in one tick ([2576473a tick 624](https://rsprox.com/recordings/2576473a863e4e7bbdff61089e510c96/?from=624&to=624#624), [32eebc31 tick 524](https://rsprox.com/recordings/32eebc31476a422eb7e0fab03a68da49/?from=524&to=524#524)); ours is a tile a tick.
 - **fixed** Reward was 300 coins; live (106205 and the Wiki, since 3 November 2026) gives 500
   coins and the lamp, and the scroll lists "An Antique Lamp" before "500 Coins".
 - **fixed** Hand-in sent only the first of its two messages; "and a can of oil to the
@@ -61,7 +71,7 @@ Three local captures play the whole quest: 106205 and 105728 (start to completio
   longer sends a resolved 11449/11450 leaf per player, which had left two locs on the tile on the
   first crossing.
 - **fixed** Every forced crossing is a real walk (movement queue, `setWalkOnly`) so run cannot
-  outpace a closed gate; the lever's exit walks +4/+5 and the panels are back at +6. The bookcase
+  outpace a closed gate; the lever's exit goes at +4 (both tiles, above) and the panels are back at +6. The bookcase
   entry picks the nearer middle row (3096,3358/3359) and the backdoor is used from the player's
   own side with no forced north route step.
 - **open** The journal's not-started and stage 1 pages have no capture. 105337 opens the journal

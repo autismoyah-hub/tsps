@@ -711,14 +711,15 @@ test("the lever steps the player out at +2 and through the bookcases at +4", () 
   tick(1);
   assert.ok(hasLoc(3096, 3357, 0, O.LEVER), "the lever is up again at +3");
   tick(1);
-  assert.deepEqual(at(player), [3097, 3358, 0], "the walk through the bookcases starts at +4");
+  assert.deepEqual(at(player), [3098, 3358, 0], "both tiles through the bookcases at +4 (rsprox.com 2576473a tick 888, 32eebc31 tick 770)");
+  assert.equal(player.getTemporaryMovementType(), 1, "at walk speed");
   assert.ok(sounds.some(([id]) => id === 42), "bookcase_open_and_close 42");
   assert.ok(hasLoc(3097, 3357, 0, O.BOOKCASE_OPEN) && hasLoc(3097, 3360, 0, O.BOOKCASE_OPEN),
     "the bookcases are out");
   assert.deepEqual(varbits.filter(([id]) => id === BUSY_VARBIT), [[BUSY_VARBIT, 1], [BUSY_VARBIT, 0]],
     "BUSY cleared at +4");
   tick(1);
-  assert.deepEqual(at(player), [3098, 3358, 0], "the player is through at +5");
+  assert.deepEqual(at(player), [3098, 3358, 0], "and no further");
   tick(1);
   assert.ok(hasLoc(3097, 3358, 0, O.BOOKCASE_L), "the bookcases are back at +6");
   assert.ok(hasLoc(3097, 3359, 0, O.BOOKCASE_R));

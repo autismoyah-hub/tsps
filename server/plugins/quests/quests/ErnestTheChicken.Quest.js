@@ -10,7 +10,7 @@ module.exports = function registerErnestTheChickenQuest(api) {
     NpcIdentifiers,
     ObjectIdentifiers,
     RegionManager,
-    Animation, Graphic, GraphicHeight, PrivateArea, Boundary, CountdownTask, TaskManager,
+    Animation, Direction, Graphic, GraphicHeight, PrivateArea, Boundary, CountdownTask, TaskManager,
     DialogueChainBuilder, PlayerDialogue, ActionDialogue,
   } = api.core;
   const { registerQuest, startTranscript, questStartMessage } = require("../QuestRuntime");
@@ -130,10 +130,20 @@ module.exports = function registerErnestTheChickenQuest(api) {
   /** The current secret-room lever pull, so a later walk or teleport cancels its delayed steps. */
   const secretRoomExits = new WeakMap();
   const START_HOOK = "quest:ernest-the-chicken:start";
+  const START_PROMPT = "Start the Ernest the Chicken quest?";
+  const START_ACCEPT = "Aha, sounds like a quest. I'll help.";
+  const START_ANSWERS = ["Yes.", "No."];
+  const START_LINE = "Ok, I'll see what I can do.";
   class ErnestScene extends PrivateArea {
     constructor(player) { super([new Boundary(3106, 3115, 3362, 3370, 2)]); this.player = player; }
     canTeleport() { return false; }
     canAttack() { return false; }
+    process(mobile) {
+      super.process(mobile);
+      if (mobile !== this.player || !this.thanked) return;
+      if (!mobile.getDialogueManager().isActive()) finishBrokenOffTalk(mobile);
+      else mobile.getMovementQueue().setBlockMovement(false); // only his next line replaced the last (holdBrokenOffTalk)
+    }
     postLeave(mobile, logout) {
       if (mobile === this.player) {
         TaskManager.cancelTasks(this);
@@ -187,7 +197,31 @@ module.exports = function registerErnestTheChickenQuest(api) {
       player.getPacketSender().sendConfig(VARP_ERNEST, 3).sendSoundEffect(1564, 1, 0);
       player.getMovementQueue().setBlockMovement(false); player.setUntargetable(false);
       startTranscript(api, player, ODDENSTEIN_NPC_ID, PAGE_ERNEST, FINISHING_UP_VARIANT, steps => steps.slice(9));
+      scene.thanked = true;
     });
+  }
+
+  /**
+   * Breaking off Ernest's thanks completes the quest at once: in both recordings a click (an NPC, the floor) closes his
+   * first line and the scroll opens on that tick (rsprox.com 2576473a ticks 1022-1023, 32eebc31 ticks 897-898).
+   */
+  function finishBrokenOffTalk(player) {
+    player.getDialogueManager().reset();
+    player.getPacketSender().sendInterfaceRemoval();
+    player.getMovementQueue().reset().setBlockMovement(false);
+    completeAfterTransformation(player);
+  }
+
+  /** One of his talk's chatboxes closed: no step is taken before the scene's process() sees whether the talk is over. */
+  function holdBrokenOffTalk({ player }) {
+    const scene = scenes.get(player);
+    if (scene?.thanked) player.getMovementQueue().setBlockMovement(true);
+  }
+
+  function completeAfterTransformation(player) {
+    if (quest.isComplete(player) || !attr(player, HANDIN_ATTRIBUTE) || !attr(player, TRANSFORMED_ATTRIBUTE)) return;
+    quest.complete(player);
+    leaveScene(player);
   }
 
   /** The secret room's eastern-wall lever (160); pulling it opens the bookcase and shoves you out. */
@@ -731,10 +765,25 @@ module.exports = function registerErnestTheChickenQuest(api) {
       secretRoomExits.delete(player);
       playSound(player, SOUND_BOOKCASE_LEVER);
       const restore = PassThroughLoc.swapLocs(api.core, BOOKCASE_PANELS, BOOKCASE_OPEN_PANELS);
-      PassThroughLoc.walk(api, player, [[SECRET_ROOM_EXIT_X, 3358]]);
+      stepThroughBookcases(player);
       clearBusy();
       later(null, 2, restore);
     });
+  }
+
+  /**
+   * Both tiles in one tick at walk speed, whatever the run setting (rsprox.com 2576473a tick 888, 32eebc31 tick 770), taken by
+   * hand as Doors.plugin.js carries a player across a diagonal door: a queued run step would show as running.
+   */
+  function stepThroughBookcases(player) {
+    const queue = player.getMovementQueue().reset();
+    const here = player.getLocation();
+    player.setLocation(here.transform(1, 0));
+    player.setWalkingDirection(Direction.EAST);
+    player.setLocation(here.transform(2, 0));
+    player.setRunningDirection(Direction.EAST);
+    queue.handleRegionChange();
+    player.setTemporaryMovementType(1);
   }
 
   /**
@@ -769,6 +818,11 @@ module.exports = function registerErnestTheChickenQuest(api) {
 
   function handleOddensteinTalk(event) {
     const { player, npcId } = event;
+    if (scenes.get(player)?.thanked) {
+      event.handled = true;
+      finishBrokenOffTalk(player);
+      return;
+    }
     if (npcId !== ODDENSTEIN_NPC_ID || quest.isComplete(player) || quest.getStage(player) < STAGE_ODDENSTEIN) return;
     if (!attr(player, HANDIN_ATTRIBUTE)) return;
     event.handled = true;
@@ -824,12 +878,27 @@ module.exports = function registerErnestTheChickenQuest(api) {
 
   function handleStartHook({ player, npcId, hook }) {
     if (npcId !== VERONICA_NPC_ID || hook !== START_HOOK) return;
+    startQuest(player);
+  }
+
+  function startQuest(player) {
     if (quest.getStage(player) >= STAGE_STARTED) return;
     quest.setStage(player, STAGE_STARTED);
     player.sendMessage(questStartMessage(player, "Ernest the Chicken"));
   }
 
+  /** Live asks the start question with plain answers; the player's own line follows the pick (rsprox.com 2576473a ticks 265-268). */
+  function askToStart(event) {
+    if (event.npcId !== VERONICA_NPC_ID || quest.getStage(event.player) >= STAGE_STARTED) return;
+    if (event.options[0]?.text !== START_ACCEPT || event.options.length !== START_ANSWERS.length) return;
+    event.prompt = START_PROMPT;
+    event.options = event.options.map((option, index) => ({ ...option, text: START_ANSWERS[index] }));
+  }
+
   function handleLine(request) {
+    // The quest starts as this line shows, a line before the transcript's own start step (rsprox.com
+    // 2576473a tick 283, 32eebc31 tick 188).
+    if (request.npcId === VERONICA_NPC_ID && request.text === START_LINE) request.before = () => startQuest(request.player);
     if (request.npcId !== ODDENSTEIN_NPC_ID && request.npcId !== ERNEST_NPC_ID) return;
     if (String(request.text).startsWith("I'm missing the pressure gauge")) {
       request.before = () => { if (quest.getStage(request.player) < STAGE_ODDENSTEIN) quest.setStage(request.player, STAGE_ODDENSTEIN); };
@@ -862,9 +931,7 @@ module.exports = function registerErnestTheChickenQuest(api) {
     if (event.stepId === MACHINE_ACTION_ID) { event.handled = true; return; }
     if (event.stepId !== COMPLETE_ACTION_ID) return;
     event.handled = true; event.end = true;
-    if (attr(player, HANDIN_ATTRIBUTE) && attr(player, TRANSFORMED_ATTRIBUTE)) {
-      quest.complete(player); leaveScene(player);
-    }
+    completeAfterTransformation(player);
   }
 
   /** The lever/door state lives in a persisted attribute; restore its visuals on login. */
@@ -982,6 +1049,7 @@ module.exports = function registerErnestTheChickenQuest(api) {
     questPoints: 4,
     otherRewards: ["An Antique Lamp"],
     scrollItemId: ItemIdentifiers.FEATHER,
+    scrollItemZoom: 400, // if_setobject (rsprox.com 2576473a tick 1023, 32eebc31 tick 898)
     completionJingleId: 153,
     rewardItemLabel: "500 Coins",
     // rsprox 106205 [12458]: the scroll lists the lamp, then the coins.
@@ -997,8 +1065,10 @@ module.exports = function registerErnestTheChickenQuest(api) {
 
   api.onNpcDialogueVariant(selectVariant);
   api.onCustomEvent("npc-dialogue:hook", handleStartHook);
+  api.onCustomEvent("npc-dialogue:menu", askToStart);
   api.onCustomEvent("npc-dialogue:line", handleLine);
   api.onCustomEvent("npc-dialogue:action", handleAction);
+  api.onCustomEvent("interface:closed", holdBrokenOffTalk);
   api.onCustomEvent("ladders:climb", claimPuzzleLadder);
   api.onCustomEvent("door:toggle", handleManorDoorToggle);
   api.onNpcInteraction(handleOddensteinTalk);

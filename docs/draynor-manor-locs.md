@@ -97,8 +97,7 @@ south for doors 6-9); the levers open the state and the gate is then used normal
 | +0 | `"The lever opens the secret door!"`; `human_leverdown` **834**; `hauntedleverdown` 161 on the same tile (shape 4, rotation 2); `lever` **2400**; the client BUSY varbit 12393 = 1. |
 | +2 | The player steps south to 3096,3358. |
 | +3 | 160 is back on the lever tile. |
-| +4 | The bookcases move outward with **42**; the player's walk through the cleared middle starts (3097,3358); BUSY varbit 0. |
-| +5 | The walk reaches 3098,3358 (the capture's live player runs this two-tile step in one tick; ours is a walk, per the "every forced move is a walk" rule). |
+| +4 | The bookcases move outward with **42**; the player goes through the cleared middle to 3098,3358, both tiles in this tick at walk speed ([2576473a tick 888](https://rsprox.com/recordings/2576473a863e4e7bbdff61089e510c96/?from=888&to=888#888), [32eebc31 tick 770](https://rsprox.com/recordings/32eebc31476a422eb7e0fab03a68da49/?from=770&to=770#770)); BUSY varbit 0. |
 | +6 | 155/156 are back in the middle (t119). |
 
 ### Backdoor (136 at 3123,3361; t161-163)
