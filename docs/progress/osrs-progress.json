@@ -7910,7 +7910,6 @@
                   }
                 ],
                 "uncovered": [
-                  "The eagle door's feather box says \"engravings\" on main, \"engraving\" in six recordings (d9ad5cd6 t7467), until branch fix/eagles-peak-door-wording merges.",
                   "Asyff's \"Errr... what are you saying exactly?\" lacks its space here (d9ad5cd6 t6107, c0a13f5c t17211); osrsreboxed-db.",
                   "Repeat talks, refusals and post-quest talks: not seen in the public recordings read.",
                   "Nickolaus's \"See, it's all just a matter of patience.\" comes 5 ticks after \"You dismantle the trap.\" in six public recordings and 7 in the recording this was built from (and here). Recordings disagree; unchanged."
@@ -8001,8 +8000,8 @@
                   }
                 ],
                 "uncovered": [
-                  "The kebbit stands still and flees a tick late on main until branch fix/eagles-peak-kebbit-rsprox-parity merges.",
-                  "Winches, levers, feeders and rocks act a tick early after a walk on main until branch fix/eagles-peak-arrive-delay merges.",
+                  "In six public recordings the kebbit wanders, turns to the player with the stare's box and flees with its line (d9ad5cd6 t6779-t6822). On main it stands still, turns with the threat, flees a tick later, and drops two feathers if killed as it flees.",
+                  "In every public recording that uses them (seven in all), winches, levers, feeders and rocks act two ticks after the last step of a walk (d9ad5cd6 t6543-t6547, 7a913a61 t16294-t16323). On main they act one tick after it, and the opening's search is a tick late for a player already there (c0a13f5c t17735).",
                   "The net trap moves the camera on the walk's last step and starts the take two ticks on in five recordings (d9ad5cd6 t6527-t6529); a tick later here.",
                   "Live re-sends the feeder two ticks after a feed; not sent here.",
                   "The eagle's swipe without the disguise, a kebbit fight, \"Try something else.\", rocks out of order, a second feather, a feeder whose bird is already there and the reset lever: no public recording read."
