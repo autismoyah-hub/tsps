@@ -5019,7 +5019,7 @@
             "searchHints": [
               "text:Hunter"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "9422a1baa2cf9e999881b33e2493356f7916e4e0",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -5033,14 +5033,66 @@
               {
                 "id": "implement-training-actions",
                 "name": "Implement training actions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:ee08cc1921074a3098419c7cca89a65f",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-19",
+                    "worldActivity": "normal world 515",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Falconry launch sounds 2633/2634, launch-tick falcon_hit_anim (923, delay=arrival), catch sound 528, retrieve sound 2581, spam chat lines, immediate falcon visibility, and distance-3 miss timing (96 cycles -> 4t). Merged in PR #8979 (9422a1ba)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ee08cc1921074a3098419c7cca89a65f/?from=17490&to=17630"
+                  },
+                  {
+                    "id": "rsprox.com:00650d2d79154542bd31b46236896fd2",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 612",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Rev 243 Falconry launch/catch/miss/retrieve packets, add_overlaytimer_npc (script 5471, duration 109), and live miss line wording. Merged in PR #8979 (9422a1ba)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/00650d2d79154542bd31b46236896fd2/?from=4960&to=5065"
+                  },
+                  {
+                    "id": "rsprox.com:c998521c25a34ea38d53134b5632f310",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-04",
+                    "worldActivity": "normal world 472",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Distance-4 miss (120 cycles -> 5t) and distance-3 miss (96 cycles -> 4t) proving floor(cycles/30)+1 arrival timing. Merged in PR #8979 (9422a1ba)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c998521c25a34ea38d53134b5632f310/?from=1155&to=1185"
+                  },
+                  {
+                    "id": "rsprox.com:6358fd9ecf394b8d9339fe19af6e3a97",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-26",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Natural unretrieved falcon 101-tick expiry (t12426->t12527) and game message line. Merged in PR #8979 (9422a1ba)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6358fd9ecf394b8d9339fe19af6e3a97/?from=12425&to=12530"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Falconry flights, mid-flight movement, floor+1 catch/miss timing, and 101-tick expiry verified against rev 242-243 captures (PR #8979, 9422a1ba); non-falconry Hunter methods (birdhouses, box/net/pitfall/deadfall traps, implings, butterflies, rumours, Herbiboar, aerial fishing), full-inventory open-pouch bypass, and Matthias empty-glove return on expiry remain uncovered."
+                ],
+                "audit": {
+                  "ref": "docs/falconry.md",
+                  "date": "2026-12-21"
+                }
               },
               {
                 "id": "implement-levels-xp-and-success-formulas",
@@ -5069,15 +5121,70 @@
               {
                 "id": "connect-client-feedback",
                 "name": "Connect client feedback",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:ee08cc1921074a3098419c7cca89a65f",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-19",
+                    "worldActivity": "normal world 515",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Falconry launch sounds 2633/2634, launch-tick falcon_hit_anim (923, delay=arrival), catch sound 528, retrieve sound 2581, spam chat lines, immediate falcon visibility, and distance-3 miss timing (96 cycles -> 4t). Merged in PR #8979 (9422a1ba)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ee08cc1921074a3098419c7cca89a65f/?from=17490&to=17630"
+                  },
+                  {
+                    "id": "rsprox.com:00650d2d79154542bd31b46236896fd2",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 612",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Rev 243 Falconry launch/catch/miss/retrieve packets, add_overlaytimer_npc (script 5471, duration 109), and live miss line wording. Merged in PR #8979 (9422a1ba)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/00650d2d79154542bd31b46236896fd2/?from=4960&to=5065"
+                  },
+                  {
+                    "id": "rsprox.com:c998521c25a34ea38d53134b5632f310",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-04",
+                    "worldActivity": "normal world 472",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Distance-4 miss (120 cycles -> 5t) and distance-3 miss (96 cycles -> 4t) proving floor(cycles/30)+1 arrival timing. Merged in PR #8979 (9422a1ba)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c998521c25a34ea38d53134b5632f310/?from=1155&to=1185"
+                  },
+                  {
+                    "id": "rsprox.com:6358fd9ecf394b8d9339fe19af6e3a97",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-26",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Natural unretrieved falcon 101-tick expiry (t12426->t12527) and game message line. Merged in PR #8979 (9422a1ba)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6358fd9ecf394b8d9339fe19af6e3a97/?from=12425&to=12530"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Falconry sounds (2633/2634/528/2581), falcon_hit_anim (923), immediate falcon visibility, add_overlaytimer_npc (5471), and spam vs game messages verified against rev 242-243 captures (PR #8979, 9422a1ba); client feedback for birdhouses (including 0-nest dismantle line/spam) and other Hunter methods remain uncovered."
+                ],
+                "audit": {
+                  "ref": "docs/falconry.md",
+                  "date": "2026-12-21"
+                }
               }
+            ],
+            "docs": [
+              "docs/falconry.md"
             ]
           }
         },
