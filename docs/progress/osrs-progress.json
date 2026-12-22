@@ -22493,61 +22493,240 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:Shilo Village"
+              "varp:116",
+              "varbit:8180",
+              "npc:5353",
+              "npc:5354",
+              "npc:5355",
+              "npc:5352",
+              "npc:5341",
+              "loc:2258",
+              "loc:2235"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "7c160868e82a644ac65efd07b4aa5daca23655c4",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
-            "wikiConflicts": [],
+            "wikiConflicts": [
+              "Cairn Isle's bridge fall: the Wiki says three hits of floor(HP / 11); recordings show floor(current HP / 10) (74 HP: 7 each, 64 HP: 6 each, 59 HP: 5 each).",
+              "Bone beads and Beads of the Dead: the Wiki says 3 and 4 Crafting XP; recordings drop both 3 and 4 for each, so each pays a fraction in between (3.5 is an inference).",
+              "Bone key: the Wiki says 3 Crafting XP; all four recorded drops are 4, which rules 3 out and fits 3.5 and 4 alike."
+            ],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Shilo Village core flows, refusal/failure states, and logout/recovery edge cases."
+                "In Ah Za Rhoon search the smashed table, build the raft and leave by the waterfall rocks.",
+                "Search the loose rocks and climb Rashiliyia's tomb rocks at a low Agility level until each fails.",
+                "Drop the locating crystal, the sword pommel and the bone beads, and get each back.",
+                "Open the quest journal at each stage.",
+                "Let one of Nazastarool's forms stand for more than five minutes; log out and in during the fight.",
+                "After the quest, Board (not Pay-fare) both carts, and Pay-fare Vigroy's; also with fewer than 200 coins."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:be4024c7792b44e69dfc38272648832b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 563",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Start with Trufitus (t850); varp 116 stages through the quest, a first dig from stage 1 straight to 4 (t946), remains taken 14, completion 15 (t2926); varbit 8180 with the bone key."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/be4024c7792b44e69dfc38272648832b/?from=850&to=2926"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "On main: a dig before the mound is searched is refused; live digs and takes varp 116 from 1 to 4 (be4024c7 t946, c01f812a t4146, 0854cee5 t27005, 491323d8 t2832).",
+                  "Refusals below the skill levels, and logout part-way through: no public recording."
                 ]
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:be4024c7792b44e69dfc38272648832b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 563",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Trufitus's talks, Zadimus and Rashiliyia line by line; the boxes of Ah Za Rhoon and both tombs; Nazastarool's shouts."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/be4024c7792b44e69dfc38272648832b/?from=850&to=2926"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Lines for the smashed table, raft and waterfall: no public recording, Wiki transcript only.",
+                  "Trufitus's stage 9 words that differ from stage 8 are not told apart.",
+                  "On main: Nazastarool's curse is split over its two chat lines at other words than in live (be4024c7 t2412, 59a6ff70 t5577, 961aabd8 t938, 491323d8 t4851)."
                 ]
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:be4024c7792b44e69dfc38272648832b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 563",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The dig (t946-954), climb down (t1006-1008), plaque (t1029-1030), gap (t1051), loose rocks (t1086), burial, bridge falls (t1478, t2656: 7 each at 74 HP), beads, necklace and key XP (t1610, t1617, t1987), tomb rocks (t2036, t2485), tomb doors, Nazastarool's three forms (t2135, t2265, t2326) and the tomb exit's key (arrival t2497, first line t2498, outside t2504)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/be4024c7792b44e69dfc38272648832b/?from=946&to=2726"
+                  },
+                  {
+                    "id": "rsprox.com:59a6ff70e49b49f29d121f34b536292e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 610",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The climb down, gap, loose rocks and tomb rocks' XP (t4075, t4109, t4157, t5303, t5645), crafting XP (t5189, t5232, t5265), the forms' tiles (t5415, t5465, t5512) and the tomb exit's key (arrival t5729, first line t5730, outside t5736)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/59a6ff70e49b49f29d121f34b536292e/?from=4070&to=5736"
+                  },
+                  {
+                    "id": "rsprox.com:c01f812a6820446b8548e7fba08ddf07",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 509",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The dig (t4146), climb down, plaque, gap and loose rocks (t4210, t4230-4231, t4316, t4358), bridge falls at 64 HP for 6 each (t4769) and 59 HP for 5 each (t5000), crafting XP (t5573, t5581)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c01f812a6820446b8548e7fba08ddf07/?from=4146&to=5581"
+                  },
+                  {
+                    "id": "rsprox.com:961aabd82f464a089db149b78f3ab163",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The bone key's XP (t525), the forms' tiles (t648, t756, t823), the tomb rocks up (t1012) and the tomb exit's key (arrival t1025, first line t1026, outside t1032)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/961aabd82f464a089db149b78f3ab163/?from=525&to=1032"
+                  },
+                  {
+                    "id": "rsprox.com:f4b5faa8dee14ade869d24513e9f9d26",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 532",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "A bridge fall at 74 HP for 7 each and 1 Agility XP."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f4b5faa8dee14ade869d24513e9f9d26/?from=2196&to=2208"
+                  },
+                  {
+                    "id": "rsprox.com:0854cee583594b4780c42e46a87c517e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-02",
+                    "worldActivity": "normal world 312",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The dig (t27005), climb down (t27076) and plaque (t27097-27098)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/0854cee583594b4780c42e46a87c517e/?from=27005&to=27098"
+                  },
+                  {
+                    "id": "rsprox.com:491323d8b48845ae80855a6025cdb6b3",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-23",
+                    "worldActivity": "normal world 494",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The dig, climb down, plaque, gap and loose rocks (t2832, t2922, t2950-2951, t3034, t3110), crafting XP (t4332, t4381, t4407), tomb rocks (t4453, t4957), the forms' tiles (t4556, t4726, t4789) and the tomb exit's key (first line t4972, outside t4978)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/491323d8b48845ae80855a6025cdb6b3/?from=2832&to=4978"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "On main: a bridge fall hits for floor(HP / 11), not a tenth of the current hitpoints, and pays no Agility XP (live 1).",
+                  "On main: the strange looking stone gives the plaque at once with a chat line: no animation 827, object box or 5 Crafting XP (all four recordings). It also ignores the Wiki's 9 Crafting, a full inventory and a finished quest.",
+                  "On main: the bone beads and the Beads of the Dead pay 3 and 4 Crafting XP; live drops both 3 and 4 for each. The bone key pays 3; live drops 4.",
+                  "On main: no Agility XP for the climb down the fissure (live 3), the narrow gap (1), the loose rocks (1 or 2 a drop) and the rocks in Rashiliyia's tomb (0 or 1 a drop).",
+                  "On main: each Nazastarool form rises on one fixed tile; live's fifteen recorded rises use thirteen tiles. Whether live uses more is unknown.",
+                  "On main: the bone key on the tomb exit is instant; live plays three lines two ticks apart with sound 2410 and BUSY (varbit 12393), and leaves six ticks after the first.",
+                  "On main: a Nazastarool form or its death box still comes after the player has left the tomb, the bridge still rolls for a player who has teleported off it, and logging out part-way down the fissure or through the river skips the stage or the damage. No public recording shows live's answer.",
+                  "Smashed table, raft and waterfall exit; failing the loose rocks or the tomb rocks; dropping the crystal, pommel or beads: no public recording.",
+                  "Live keeps a dead form standing until its box; ours removes it at the death.",
+                  "The number of Mosol Rei's undead, the mist's chance and the zombie gas's chance are our choice."
                 ]
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:be4024c7792b44e69dfc38272648832b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 563",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The remains on the dolmen, Rashiliyia's two lines, the completion message, scroll (2 Quest Points, Access to Shilo Village, 3,875 Crafting XP) and jingle 154."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/be4024c7792b44e69dfc38272648832b/?from=2909&to=2926"
+                  },
+                  {
+                    "id": "rsprox.com:f673928b76b143c5a5ade7db184d28a6",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-06",
+                    "worldActivity": "normal world 408",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The cart's Pay-fare with Hajedy: 200 coins, spam fare line and fade, landing at +2, spam arrival line and fade in at +4 (+2 after landing; live waits for map_build_complete, at least +2: +2 in 8/13 rides, +3 in 4/13, +5 in 1/13 e20d3f86 t981-t986)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f673928b76b143c5a5ade7db184d28a6/?from=2561&to=2569"
+                  },
+                  {
+                    "id": "rsprox.com:189a3dd87a9e497aace800f48c3bfed1",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 352",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Hajedy Pay-fare rides: BUSY sets 1 tick after the fare line (t3533) until fade-in; two rides in this recording wait +3 after landing for map_build_complete (t3981->t3984, t4304->t4307)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/189a3dd87a9e497aace800f48c3bfed1/?from=3530&to=3538"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "On main: the cart's Pay-fare teleports instantly with no fare line, fade, BUSY, or delay, and sends the arrival line as a game message instead of spam.",
+                  "Vigroy's Pay-fare (fare line seen in Leagues V rsprox.net 1858), the carts' Board fare and a player without 200 coins: no normal-world public recording.",
+                  "The quest journal's text at each stage: no public recording."
                 ]
               }
             ]
