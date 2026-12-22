@@ -275,7 +275,9 @@ module.exports = function registerDragonSlayerQuest(api) {
     if (stage === STAGE_REPAIR_1 || stage === STAGE_REPAIR_2) return 3;
     return stage;
   }
-  function syncState({player}) {
+  /** A player saved on the beach before the stage was written has it at login. */
+  function syncState({player}) { finishLanding(player); sendProgress(player); }
+  function sendProgress(player) {
     unlockShortcutAfterLeaving(player);
     const stage = quest.getStage(player), sender = player.getPacketSender();
     sender.sendVarbit(1832, oracleState(player) >= 2 ? 1 : 0).sendVarbit(SHORTCUT_VARBIT, player.getAttribute(ATTR_SHORTCUT) === true ? 1 : 0)
@@ -524,7 +526,7 @@ module.exports = function registerDragonSlayerQuest(api) {
     if (!saved(player, LANDING_ATTRIBUTE)) return;
     player.setAttribute(LANDING_ATTRIBUTE, 0);
     if (quest.getStage(player) === STAGE_NED_READY) quest.setStage(player, STAGE_CRANDOR);
-    syncState({player});
+    sendProgress(player);
   }
   function releaseFromBeach(player, token) {
     if (actions.get(player) !== token) return false;
@@ -537,8 +539,6 @@ module.exports = function registerDragonSlayerQuest(api) {
     const token = actions.get(player);
     if (interfaceId === STATEMENT_INTERFACE && token?.box) releaseFromBeach(player, token);
   }
-  /** A player saved on the beach before the stage was written has it now. */
-  function handleLandingLogin({player}) { finishLanding(player); }
   function cleanup({player}) {
     pendingStart.delete(player); oziachWaiting.delete(player);
     finishLanding(player);
@@ -1791,7 +1791,6 @@ module.exports = function registerDragonSlayerQuest(api) {
   api.onCustomEvent("npc-dialogue:hook", handleStartHook);
   api.onCustomEvent("npc-dialogue:line", handleLine);
   api.onPlayerLogin(syncState);
-  api.onPlayerLogin(handleLandingLogin);
   api.onCustomEvent("interface:closed", beachBoxClosed);
   api.onCustomEvent("quest:completed-scroll-closed", completionScrollClosed);
   api.onPlayerMapSquareChange(handleMapSquareChange);

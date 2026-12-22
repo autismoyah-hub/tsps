@@ -153,8 +153,8 @@ module.exports = function registerDoricsQuestQuest(api) {
     const objectId = event.objectId ?? event.object?.getId();
     // false: an object hook that returns anything else claims the click, and Smith on every
     // other anvil would never reach the Smithing plugin.
-    if (objectId !== DORICS_ANVIL_ID && objectId !== DORICS_WHETSTONE_ID) return false;
-    if (quest.isComplete(event.player)) return objectId === DORICS_WHETSTONE_ID && useWhetstone(event);
+    if (objectId === DORICS_WHETSTONE_ID && quest.isComplete(event.player)) return useWhetstone(event);
+    if (objectId !== DORICS_ANVIL_ID && objectId !== DORICS_WHETSTONE_ID || quest.isComplete(event.player)) return false;
     event.handled = true;
     event.denied = true;
     // Mid-quest, Smith on his anvil opens Doric's "Have you got my materials yet" chat (rsprox 105413, tick 955).
