@@ -10117,6 +10117,7 @@
                   }
                 ],
                 "uncovered": [
+                  "On main 51 of the 55 recorded lines have the default chat head (589) where the six recordings agree on another.",
                   "On main Cedric's \"Gulp... gulp!\" holds the talk for two ticks and has no sound; live has it, sound 2401 and \"Aah! That's better!\" on one tick (29dea326 t915 and the other five).",
                   "Talks without the item, turned-down offers, the plank, the monks and every talk after the quest: no public recording found."
                 ],
