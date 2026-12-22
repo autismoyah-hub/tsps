@@ -155,7 +155,9 @@ test('Dragon Slayer sails through the private fire and crash sequence, then coll
   p.manager.advance(); assert.equal(p.text, 'Oh, well. The weather had been so good up until now.');
   p.manager.advance();assert.ok(p.log.some(entry=>entry[0]==='sendSubInterface'&&entry[2]===545));h.tick(1);assert.equal(p.text,'Did you see that?');
   p.manager.advance();p.manager.advance();p.manager.advance();h.tick(4);assert.equal(p.text,"It's the dragon!");
-  p.manager.advance();assert.ok(p.log.some(entry=>entry[0]==='sendSubInterface'&&entry[2]===546));h.tick(9);assert.equal(p.text,"We're going to sink!");p.manager.advance();p.manager.advance();p.manager.advance();h.tick(4);assert.equal(h.quest.getStage(p),9);assert.equal(p.configs.get(176),8);h.tick(5);assert.equal(p.blocked,false);
+  p.manager.advance();assert.ok(p.log.some(entry=>entry[0]==='sendSubInterface'&&entry[2]===546));h.tick(9);assert.equal(p.text,"We're going to sink!");p.manager.advance();p.manager.advance();p.manager.advance();h.tick(4);assert.equal(p.configs.get(176),7);h.tick(1);assert.equal(h.quest.getStage(p),9);assert.equal(p.configs.get(176),8);
+  // rev 243 (31ae2e18 ticks 12806-12810): the box waits for Continue, however long.
+  h.tick(20);assert.equal(p.blocked,true);assert.match(p.text,/ash-strewn/);p.manager.advance();assert.equal(p.blocked,false);
   assert.deepEqual([p.getLocation().getX(),p.getLocation().getY()],[2849,3238],'the captured beach landing (rev242 tick 3339)');assert.equal(p.getArea(),null);
   p.moveTo(new core.Location(2849,9638,0));const npc={getLocation:()=>new core.Location(2853,9637,0)};h.hooks.onNpcDeath[0]({killer:p,npcId:8033,npc});
   h.tick(1);assert.equal(p.configs.get(176),9);assert.equal(p.items.get(I.ELVARGS_HEAD),undefined);assert.equal(h.quest.isComplete(p),false);
@@ -411,8 +413,10 @@ test('Dragon Slayer replays captured camera commands in order, with dialogue-tri
   assert.deepEqual(line("We're going to crash!"), [shot('sendCameraMoveTo', 2064, 5518, 400, 2)]);
   p.log.length = 0; h.action(p, N.CAPTAIN_NED, '9r5-VW'); h.tick(2); assert.ok(!p.log.some(row => row[0] === 'sendCameraReset'));
   h.tick(1); assert.equal(p.log.filter(row => row[0] === 'sendCameraReset').length, 1);
+  h.tick(1); assert.equal(p.log.filter(row => /sendCamera(MoveTo|LookAt)/.test(row[0])).length, 0);
   h.tick(1); assert.deepEqual(p.log.filter(row => /sendCamera(MoveTo|LookAt)/.test(row[0])), [shot('sendCameraMoveTo', 2854, 3241, 300, 232), shot('sendCameraLookAt', 2849, 3238, 200, 232)]);
-  h.tick(5); assert.deepEqual(p.log.filter(row => row[0] === 'sendCameraUnlock'), [['sendCameraUnlock', false]]);
+  h.tick(5); assert.ok(!p.log.some(row => row[0] === 'sendCameraUnlock'), 'the shot holds until Continue');
+  p.manager.advance(); assert.deepEqual(p.log.filter(row => row[0] === 'sendCameraUnlock'), [['sendCameraUnlock', false]]);
 });
 
 test('Elvarg introduction uses both recorded shots and releases the camera only at tick twenty', () => {

@@ -17,6 +17,10 @@ Community-reported completion accepted for scheduling (skip full manual replay).
 
 ## Findings
 
+- **fixed** The crash put the player on the beach, wrote the stage, faded in and showed the box on one tick, and the box closed itself after five. Rev 243 moves the player at 3, still black; the stage, fade in and box follow two ticks later, and the box, its camera and the overlay stay until Continue, when track 170 starts ([12801-12810](https://rsprox.com/recordings/31ae2e183e8f41c5b7bbb6367b949c67/?from=12801&to=12811#t12801), [604-614](https://rsprox.com/recordings/7746f46d78154600ae6a04453de1c1a0/?from=603&to=615#t604), where the box is one more tick on). A logout under the black keeps the landing.
+- **fixed** Closing the completion scroll brings up Oziach's "Can I buy a rune platebody now please?" / "Thank you." on the same tick ([918](https://rsprox.com/recordings/7746f46d78154600ae6a04453de1c1a0/?from=915&to=921#t918), [13135](https://rsprox.com/recordings/31ae2e183e8f41c5b7bbb6367b949c67/?from=13124&to=13137#t13135)).
+- **fixed** The scroll's head is drawn at zoom 400 and moved to 75,125 ([915](https://rsprox.com/recordings/7746f46d78154600ae6a04453de1c1a0/?from=915&to=915#t915), [13124](https://rsprox.com/recordings/31ae2e183e8f41c5b7bbb6367b949c67/?from=13124&to=13124#t13124)).
+- **open** Both players walk away from that menu, so what its options lead to isn't recorded. The first opens the shop as his usual "Can I buy a rune platebody now" does; "Thank you." is only said.
 - **open** Some optional dialogue was incomplete or missing; completion was possible. [#1257](https://github.com/RSPSApp/tsps/pull/1257)
 
 ## Runs

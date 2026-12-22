@@ -219,6 +219,14 @@ module.exports = function registerDragonSlayerQuest(api) {
   };
   const ORACLE_LID_STEPS = new Set(["kMeD2O", "a4P9BG", "BHT54J", MAP_CHESTS.oracle.lidLast]);
   const CRASH_LANDING = { x: 2849, y: 3238 };
+  /**
+   * The wreck, from "CRASH!" (rsprox 31ae2e18 12801, 7746f46d 604): on the beach at 3, still black; the stage, the fade
+   * in and the box two ticks later (12806; 7746f46d waits one more for its client's map). The box, its camera and the
+   * overlay stay until Continue.
+   */
+  const CRASH_MOVE_TICKS = 3, BEACH_WAKE_TICKS = 2, STATEMENT_INTERFACE = 229;
+  /** Set while the player lies on the beach with the stage still to come, so a logout or a crash there keeps it. */
+  const LANDING_ATTRIBUTE = "dragon-slayer:landing";
   const HEAD_CUT_SOUND = 3744, HEAD_OFF_SOUND = 3745, SILENCE_TRACK = 147;
   const HEAD_CUT_WALK_TICKS = 3, HEAD_CUT_WALK_MAX_TILES = 10;
   /** The lair's west edge (east of the low wall) and Elvarg's footprint (cache size 4). */
@@ -238,6 +246,8 @@ module.exports = function registerDragonSlayerQuest(api) {
   // Cache rev241: dragonsecretdoor 2606 is a shape-0 wall at 2836,9600 face3; the
   // Crandor side is north (walkable 2836,9601) and Karamja is south (2836,9598).
   const scenes = new WeakMap(), actions = new WeakMap(), doorWalks = new WeakMap(), pendingStart = new WeakSet();
+  /** Players whose completion scroll came from Oziach, who has a menu for them once it closes. */
+  const oziachWaiting = new WeakSet();
   const saved = (player, key) => Number(player.getAttribute(key)) || 0;
   const askedAbout = (player, bit) => (saved(player, INSTRUCTIONS_ATTRIBUTE) & (1 << bit)) === 0;
   const completedQuest = (player, key) => getRegisteredQuests().find(entry => entry.key === key)?.isComplete?.(player) === true;
@@ -384,7 +394,8 @@ module.exports = function registerDragonSlayerQuest(api) {
         scenes.delete(mobile); TaskManager.cancelTasks(this);
         for (const npc of this.actors) api.removeNpc(npc);
         mobile.getMovementQueue().setBlockMovement(false); mobile.setUntargetable(false);
-        mobile.getPacketSender().sendVarbit(6719, 0).sendVarbit(542, 0).sendVarbit(4606, 0).closeSubInterface(SCENE_OVERLAY_UID);
+        mobile.getPacketSender().sendVarbit(6719, 0).sendVarbit(542, 0).sendVarbit(4606, 0);
+        if (!this.keepOverlay) mobile.getPacketSender().closeSubInterface(SCENE_OVERLAY_UID);
         if (!this.cameraReleased) mobile.getPacketSender().sendCameraUnlock(false).sendCameraReset();
         if (logout) mobile.moveTo(this.returnTile);
       }
@@ -485,21 +496,52 @@ module.exports = function registerDragonSlayerQuest(api) {
     if (stepId === "9r5-VW") {
       event.handled = true; event.end = true; freeze(player);
       CameraShake.send(player.getPacketSender(), "atmospheric", 0, 20).sendSoundEffect(3742, 1, 0); StatementDialogue.send(player, "<col=800000>CRASH!", false); fade(player, true);
-      later(scene, 3, () => { scene.cameraReleased = true; player.getPacketSender().sendCameraReset(); });
-      later(scene, 4, () => {
-        // rev242 tick 3339: the beach landing, where the player stays (and the camera looks) until released.
-        scene.returnTile = new Location(CRASH_LANDING.x, CRASH_LANDING.y, 0); scene.leave(player, false); player.moveTo(scene.returnTile);
-        quest.setStage(player, STAGE_CRANDOR); syncState({player});
-        player.getMovementQueue().setBlockMovement(true); player.setUntargetable(true); player.performAnimation(new Animation(4191));
-        camera(player, null, [2854, 3241, 300], [2849, 3238, 200]); fade(player, false);
-        StatementDialogue.send(player, "You are knocked unconscious and later awake on an ash-strewn<br>beach.", false);
-        const token = {}; actions.set(player, token);
-        later(token, 5, () => { if (actions.get(player) !== token) return; actions.delete(player); player.getMovementQueue().setBlockMovement(false); player.setUntargetable(false); player.getPacketSender().sendCameraUnlock(false).sendCameraReset().sendInterfaceRemoval().closeSubInterface(SCENE_OVERLAY_UID).sendSong(170); });
-      });
+      later(scene, CRASH_MOVE_TICKS, () => landOnBeach(player, scene));
     }
   }
+  function landOnBeach(player, scene) {
+    const token = { landing: true };
+    scene.cameraReleased = true; scene.keepOverlay = true; player.getPacketSender().sendCameraReset();
+    scene.returnTile = new Location(CRASH_LANDING.x, CRASH_LANDING.y, 0); scene.leave(player, false); player.moveTo(scene.returnTile);
+    player.setAttribute(LANDING_ATTRIBUTE, 1);
+    actions.set(player, token); holdOnBeach(player, true);
+    later(token, BEACH_WAKE_TICKS, () => {
+      if (actions.get(player) !== token) return;
+      finishLanding(player);
+      player.performAnimation(new Animation(4191));
+      camera(player, null, [2854, 3241, 300], [2849, 3238, 200]); fade(player, false);
+      player.getDialogueManager().startDialogues(new DialogueChainBuilder()
+        .add(new StatementDialogue(0, "You are knocked unconscious and later awake on an ash-strewn<br>beach."))
+        .add(new ActionDialogue(1, { execute: () => { if (releaseFromBeach(player, token)) player.getPacketSender().sendInterfaceRemoval(); } })));
+      token.box = true;
+    });
+  }
+  function holdOnBeach(player, held) {
+    player.getMovementQueue().setBlockMovement(held); player.setUntargetable(held);
+    player.getPacketSender().sendVarbit(6719, held ? 2 : 0).sendVarbit(542, held ? 1 : 0).sendVarbit(4606, held ? 1 : 0);
+  }
+  function finishLanding(player) {
+    if (!saved(player, LANDING_ATTRIBUTE)) return;
+    player.setAttribute(LANDING_ATTRIBUTE, 0);
+    if (quest.getStage(player) === STAGE_NED_READY) quest.setStage(player, STAGE_CRANDOR);
+    syncState({player});
+  }
+  function releaseFromBeach(player, token) {
+    if (actions.get(player) !== token) return false;
+    actions.delete(player); holdOnBeach(player, false);
+    player.getPacketSender().sendCameraUnlock(false).sendCameraReset().closeSubInterface(SCENE_OVERLAY_UID).sendSong(170);
+    return true;
+  }
+  /** The beach box closed some other way than its Continue: the player is let go all the same. */
+  function beachBoxClosed({player, interfaceId}) {
+    const token = actions.get(player);
+    if (interfaceId === STATEMENT_INTERFACE && token?.box) releaseFromBeach(player, token);
+  }
+  /** A player saved on the beach before the stage was written has it now. */
+  function handleLandingLogin({player}) { finishLanding(player); }
   function cleanup({player}) {
-    pendingStart.delete(player);
+    pendingStart.delete(player); oziachWaiting.delete(player);
+    finishLanding(player);
     const scene = scenes.get(player);
     if (scene) {
       if (player.getArea() === scene) scene.leave(player, true);
@@ -510,6 +552,7 @@ module.exports = function registerDragonSlayerQuest(api) {
     const token = actions.get(player);
     if (token) {
       TaskManager.cancelTasks(token); actions.delete(player);
+      if (token.landing) holdOnBeach(player, false);
       player.getPacketSender().sendCameraUnlock(false).sendCameraReset().closeSubInterface(SCENE_OVERLAY_UID);
     }
     player.setForceMovement(null);
@@ -862,6 +905,7 @@ module.exports = function registerDragonSlayerQuest(api) {
         player.setAttribute(ATTR_OZIACH_CONGRATS, true); event.handled = true; event.end = true; return;
       }
       if (stage !== STAGE_CRANDOR || !saved(player, ELVARG_KILLED_ATTRIBUTE)) { event.handled = true; event.end = true; return; }
+      oziachWaiting.add(player);
       quest.complete(player);
       player.setAttribute(ATTR_OZIACH_CONGRATS, true);
       event.handled = true;
@@ -874,6 +918,21 @@ module.exports = function registerDragonSlayerQuest(api) {
     }
     if (scenes.has(player) && npcId === NED_SCENE_ID) handleVoyageAction(event);
 
+  }
+
+  /**
+   * Closing the scroll brings Oziach's menu up on the same tick (rsprox 7746f46d 918, 31ae2e18 13135). Neither player
+   * picks from it: his shop is his usual "Can I buy a rune platebody now" reply, and "Thank you." is only said.
+   */
+  function completionScrollClosed({player, key}) {
+    if (key !== quest.key || !oziachWaiting.delete(player)) return;
+    startTranscript(api, player, OZIACH_NPC_ID, OZIACH_PAGE, "after-completing-dragon-slayer-i", (steps) => {
+      const buy = steps.find((step) => step.type === "choice").options.find((option) => option.text.startsWith("Can I buy a rune platebody"));
+      return [{ type: "choice", options: [
+        { ...buy, text: "Can I buy a rune platebody now please?" },
+        { text: "Thank you.", steps: [{ player: "Thank you." }] },
+      ] }];
+    });
   }
 
   // ============================================================================
@@ -1707,6 +1766,8 @@ module.exports = function registerDragonSlayerQuest(api) {
       { skillId: Skill.DEFENCE.getIndex(), amount: 18650, label: "Defence" },
     ],
     scrollItemId: ITEM.elvargsHead,
+    scrollItemZoom: 400,
+    scrollItemPosition: [75, 125],
     completionJingleId: 152,
     otherRewards: [
       "Ability to equip Rune and",
@@ -1716,7 +1777,7 @@ module.exports = function registerDragonSlayerQuest(api) {
     onReward: reward,
   });
 
-  for (const key of [OFFERINGS_ATTRIBUTE, INSTRUCTIONS_ATTRIBUTE, NED_KNOWS_ATTRIBUTE, ELVARG_SEEN_ATTRIBUTE, ELVARG_KILLED_ATTRIBUTE, EXPLAINED_ATTRIBUTE]) api.persistAttribute(key, 0);
+  for (const key of [OFFERINGS_ATTRIBUTE, INSTRUCTIONS_ATTRIBUTE, NED_KNOWS_ATTRIBUTE, ELVARG_SEEN_ATTRIBUTE, ELVARG_KILLED_ATTRIBUTE, EXPLAINED_ATTRIBUTE, LANDING_ATTRIBUTE]) api.persistAttribute(key, 0);
   api.registerArea(createMelzarMazeArea());
   api.registerNpcCombatMethodProvider(MELZAR_NPC_ID, MelzarCombat, { singleton: false });
   api.persistAttribute(ATTR_ORACLE, 0);
@@ -1730,6 +1791,9 @@ module.exports = function registerDragonSlayerQuest(api) {
   api.onCustomEvent("npc-dialogue:hook", handleStartHook);
   api.onCustomEvent("npc-dialogue:line", handleLine);
   api.onPlayerLogin(syncState);
+  api.onPlayerLogin(handleLandingLogin);
+  api.onCustomEvent("interface:closed", beachBoxClosed);
+  api.onCustomEvent("quest:completed-scroll-closed", completionScrollClosed);
   api.onPlayerMapSquareChange(handleMapSquareChange);
   api.onPlayerLogout(cleanup);
   api.onPlayerDisconnect(cleanup);
