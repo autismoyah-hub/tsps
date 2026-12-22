@@ -384,6 +384,29 @@ test("the fire: lit at +1, progress 49 at +3 and 50 at +24, Ithoi out and back, 
   assert.deepEqual(at(player), [2529, 2838, 0]);
 });
 
+test("a logout in the fire scene leaves it to replay before the spell lands, and proved after", (t) => {
+  // +2 lit but still outside, +10 on the hut's upper floor, +23 the bolt in flight, +26 Ithoi running back.
+  for (const [ticks, stage] of [[2, STAGE_CONFESSED], [10, STAGE_CONFESSED], [23, STAGE_CONFESSED], [26, STAGE_PROVED]]) {
+    const player = actor(t, STAGE_CONFESSED, [2532, 2837, 0], { "corsair-curse:proof-plan": true });
+    player.getInventory().adds(590, 1);
+    const object = core.MapObjects.get(31724, new core.Location(2530, 2837, 0));
+    const light = () => {
+      const event = { player, itemId: 590, objectId: 31724, object, handled: false };
+      PluginManager.emitItemOnObject(event);
+      return event.handled && sent(player) === "You light the driftwood...";
+    };
+    assert.ok(light());
+    tick(ticks);
+    PluginManager.emitPlayerLogout({ player, username: player.getUsername() });
+    assert.equal(quest.getStage(player), stage, `+${ticks}`);
+    assert.deepEqual(at(player), [2532, 2837, 0], `saved where the scene started (+${ticks})`);
+    assert.equal(player.getInventory().getAmount(590), 1, "the tinderbox is kept");
+    tick(30);
+    assert.equal(quest.getStage(player), stage, "nothing left running");
+    assert.equal(owned(player, 7963), null);
+  }
+});
+
 test("the dig: a tick later cook 2 and the doll, a tile a tick, gone with the line eleven ticks after", (t) => {
   const player = actor(t, STAGE_INVESTIGATING, [2503, 2839, 0], { "quest.the_corsair_curse.cook": 1 });
   now = 0;
