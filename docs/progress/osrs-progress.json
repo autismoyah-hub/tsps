@@ -33944,6 +33944,7 @@
                 "Search the spare controls' crate in the hangar and take them.",
                 "Pick one banana from a tree in Marim, then leave it until it is full again; search an empty tree.",
                 "In the final battle stand 3 to 6 tiles and 9 or more tiles from the Jungle Demon while it casts, then fight it in melee range.",
+                "Walk, teleport and log out while Zooknock is silent before each spell; walk into the tunnel's traps in monkey form.",
                 "Open the quest journal in each chapter.",
                 "Lose the seal, the orders, the sigil and the zoo monkey and get each back; log out in the cell, in the tunnel and in the battle.",
                 "Try each hand-over and reward with a full inventory."
@@ -33983,9 +33984,9 @@
                   }
                 ],
                 "uncovered": [
-                  "Refusal without The Grand Tree and Tree Gnome Village: no recording read.",
+                  "Refusal without The Grand Tree and Tree Gnome Village: no public recording read.",
                   "Varp 365 values 4 to 7 were not read again in this audit; the repository's test follows them.",
-                  "Logout and login part-way: no recording read."
+                  "Logout and login part-way: no public recording read."
                 ],
                 "audit": {
                   "ref": "docs/quests/monkey-madness-i/README.md",
@@ -34025,9 +34026,10 @@
                   }
                 ],
                 "uncovered": [
+                  "A walk, teleport or logout in Zooknock's four-tick pause: no public recording; clicks on Zooknock there are dropped (317dacf4 t6558, c083e0bc t6949, t7132 and t7204).",
                   "Zooknock gives the items at once, without the four-tick pause and the light, on main until branch fix/monkey-madness-i-rsprox-parity merges.",
                   "Zooknock's praise varies in live and is fixed in the Wiki's transcript.",
-                  "Conversations after t2204 were compared only where listed; post-quest, refusal and lost-item talks: no recording read."
+                  "Conversations after t2204 were compared only where listed; post-quest, refusal and lost-item talks: no public recording read."
                 ],
                 "audit": {
                   "ref": "docs/quests/monkey-madness-i/README.md",
@@ -34049,7 +34051,7 @@
                     "worldActivity": "normal world 573",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Hangar puzzle's interface (t1049-t1275), glider scenes (t1275-t1386), knock-out, cell and lock (t1738-t1821), warehouse door and both crates (t2113-t2182), tunnel roof and traps (t2600-t2852), the demon's spells at seven tiles (t8902-t9112)."
+                      "Hangar puzzle's interface (t1049-t1275), glider scenes (t1275-t1386), knock-out, cell and lock (t1738-t1821), warehouse door and both crates, each with its sound (t2113-t2182), tunnel roof and traps (t2600-t2852), all 56 of the demon's spells, at seven tiles (t8782-t9112)."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/317dacf489ae4a2db13f59e894d3a491/?from=1049&to=9112"
                   },
@@ -34061,16 +34063,16 @@
                     "worldActivity": "normal world 591",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Two banana trees picked empty (t4860-t4877, t5139-t5154) and one full again (t5376); tunnel roof and traps (t2835-t2948); the sigil, landing, curtain, squad and demon (t9219-t9259) and its spells at eight tiles (t9260-t9332)."
+                      "The mould crate's sound (t2294); two banana trees picked empty (t4860-t4877, t5139-t5154) and one full again (t5376); tunnel roof and traps (t2835-t2948); the sigil, landing, curtain, squad and demon (t9219-t9259) and all 40 of its spells, at eight tiles (t9260-t9494)."
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/c083e0bca0444119b7e065a14d8b64d3/?from=2835&to=9332"
+                    "excerptRef": "https://rsprox.com/recordings/c083e0bca0444119b7e065a14d8b64d3/?from=2294&to=9494"
                   }
                 ],
                 "uncovered": [
-                  "The tunnel's hurt voices, the mould crate's sound, the tree at 2742,2797 and the flight time of the demon's spells differ on main until branch fix/monkey-madness-i-rsprox-parity merges.",
+                  "The tunnel's hurt voices, the mould crate's sound, the trees at 2742,2797, 2741,2795 and 2744,2792 (the last two by the Wiki) and the flight time of the demon's spells at eight tiles differ on main until branch fix/monkey-madness-i-rsprox-parity merges.",
                   "The demon and the squad arrive on other tiles in the two recordings; ours are fixed. The curtain rises 6 ticks after the landing in one and 10 in the other.",
                   "Roof shakes 14 ticks apart (c083e0bc t2884 and t2898); ours come 20 to 30 apart. An emptied tree fills after 499 ticks there, 500 here.",
-                  "The demon's spells at other distances, the spare controls' crate, an empty tree's message: no recording.",
+                  "The demon's spells at other distances than seven and eight tiles, the spare controls' crate, an empty tree's message, a tunnel hit in monkey form: no public recording.",
                   "The dungeon plank, Tutab's talismans and the banana clue are not implemented (Wiki only)."
                 ],
                 "audit": {
@@ -34113,7 +34115,7 @@
                 "uncovered": [
                   "The scroll's picture and reward lines differ on main until branch fix/monkey-madness-i-rsprox-parity merges.",
                   "The quest journal's text is paraphrased. One page is recorded, on reaching Ape Atoll (c083e0bc t1948): it is laid out by chapter, chapter 1 struck through in live's words; ours has no chapters.",
-                  "Daero's training and a full inventory at the reward: no recording read."
+                  "Daero's training and a full inventory at the reward: no public recording read."
                 ],
                 "audit": {
                   "ref": "docs/quests/monkey-madness-i/README.md",
