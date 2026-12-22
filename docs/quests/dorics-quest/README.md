@@ -19,6 +19,12 @@ journal, hand-in, rewards, scroll, post-quest dialogue, anvil access and relog a
 
 ## Findings
 
+- **fixed** After the quest, Use on Doric's whetstone did nothing; live says "You don't have anything suitable to use with the
+  whetstone." in a message box ([ae760e45 ticks 5370-5372](https://rsprox.com/recordings/ae760e452d4f4940a5348afec5525323/?from=5370&to=5372#5370)). With a mithril 2h sword (Devious Minds) carried it still does
+  nothing: no capture shows that.
+- **fixed** Smith on an anvil without a hammer asked for a bar, or opened the interface; live opens the message box "You need a
+  hammer to work the metal with." ([ae760e45 ticks 5360-5366](https://rsprox.com/recordings/ae760e452d4f4940a5348afec5525323/?from=5360&to=5366#5360)). This is every anvil's Smith (`Anvil.Smithing.js`).
+- **fixed** The scroll's pickaxe is at zoom 400 ([ae760e45 tick 5347](https://rsprox.com/recordings/ae760e452d4f4940a5348afec5525323/?from=5347&to=5347#5347)).
 - **fixed** A full inventory refused the start; live starts the quest and drops the bronze
   pickaxe under the player (105413 tick 631).
 - **fixed** Journal wording while started and after completion differed from live (105413
@@ -52,7 +58,7 @@ journal, hand-in, rewards, scroll, post-quest dialogue, anvil access and relog a
 - **Review fixes (commit 2fa1943825):** the missing-item journal count, the owner-only pickaxe
   drop and the scroll model position were checked with server tests, not replayed in game.
 - **Not checked:** mining the ores in the Dwarven Mine (supplied instead); the "Where can I
-  find those?" low-Mining branch; the whetstone, which no capture shows a reply for.
+  find those?" low-Mining branch; the whetstone.
 
 ### 2026-11-02 — agent — DeepSeek V4.1 Flash
 

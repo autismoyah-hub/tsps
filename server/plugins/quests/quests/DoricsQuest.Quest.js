@@ -12,7 +12,7 @@
  */
 module.exports = function registerDoricsQuestQuest(api) {
   const { giveReward } = require("../QuestRuntime");
-  const { Skill, Animation, ItemIdentifiers, NpcIdentifiers, Item, ItemOnGroundManager } = api.core;
+  const { Skill, Animation, ItemIdentifiers, NpcIdentifiers, Item, ItemOnGroundManager, DialogueChainBuilder, StatementDialogue } = api.core;
   const { registerQuest, startTranscript, questStartMessage } = require("../QuestRuntime");
 
   const VARP_DORICS_QUEST = 31;
@@ -21,6 +21,8 @@ module.exports = function registerDoricsQuestQuest(api) {
   const DORICS_ANVIL_ID = 2031;
   const DORICS_WHETSTONE_ID = 10641;
   const HAND_IN_MESSAGES = new Set(["NpBbL9", "n6fQmN"]);
+  /** Use on the whetstone after the quest (rsprox.com ae760e45 tick 5372). */
+  const WHETSTONE_NOTHING_MESSAGE = "You don't have anything suitable to use with the whetstone.";
 
   const REQUIRED_ITEMS = [
     { itemId: ItemIdentifiers.CLAY, amount: 6, name: "Clay" },
@@ -151,7 +153,8 @@ module.exports = function registerDoricsQuestQuest(api) {
     const objectId = event.objectId ?? event.object?.getId();
     // false: an object hook that returns anything else claims the click, and Smith on every
     // other anvil would never reach the Smithing plugin.
-    if (objectId !== DORICS_ANVIL_ID && objectId !== DORICS_WHETSTONE_ID || quest.isComplete(event.player)) return false;
+    if (objectId !== DORICS_ANVIL_ID && objectId !== DORICS_WHETSTONE_ID) return false;
+    if (quest.isComplete(event.player)) return objectId === DORICS_WHETSTONE_ID && useWhetstone(event);
     event.handled = true;
     event.denied = true;
     // Mid-quest, Smith on his anvil opens Doric's "Have you got my materials yet" chat (rsprox 105413, tick 955).
@@ -163,6 +166,15 @@ module.exports = function registerDoricsQuestQuest(api) {
     startTranscript(api, event.player, NpcIdentifiers.DORIC, "Doric's Quest", objectId === DORICS_ANVIL_ID
       ? "starting-off-attempting-to-use-his-anvils-before-the-quest"
       : "starting-off-attempting-to-use-his-whetstone-before-the-quest");
+    return true;
+  }
+
+  /** Devious Minds grinds a mithril 2h sword here; what Use says while one is carried is not captured. */
+  function useWhetstone(event) {
+    const { player } = event;
+    if (player.getInventory().getAmount(ItemIdentifiers.MITHRIL_2H_SWORD) > 0) return false;
+    event.handled = true;
+    player.getDialogueManager().startDialogues(new DialogueChainBuilder().add(new StatementDialogue(0, WHETSTONE_NOTHING_MESSAGE)));
     return true;
   }
 
@@ -188,6 +200,7 @@ module.exports = function registerDoricsQuestQuest(api) {
     xpRewards: [{ skillId: Skill.MINING.getIndex(), amount: 1300, label: "Mining" }],
     scrollItemId: ItemIdentifiers.STEEL_PICKAXE,
     scrollItemPosition: [78, 128], // if_setposition on the scroll model (rsprox 105413 tick 959)
+    scrollItemZoom: 400, // if_setobject (rsprox.com ae760e45 tick 5347)
     // Live scroll order (rsprox 105413, tick 959): 1 Quest Point, 1,300 Mining XP, coins, Use of Doric's Anvils.
     // Coins are 400 since rev 243 (921392 tick 2245, normal world; rev 241 911386 tick 5347 paid 180; Wiki still says 180, no listed update).
     rewardItemLabel: "400 Coins",
