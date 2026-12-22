@@ -78957,50 +78957,275 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:Canoes"
+              "varbit:1846",
+              "varbit:1843",
+              "interface:416",
+              "interface:953",
+              "interface:952"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "ffaa5911fed89c466330a62cd1769f93f5e6966b",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Canoes core flows, refusal/failure states, and logout/recovery edge cases."
+                "Chop and shape at Barbarian Village and Ferox Enclave, clicking from both ends of the tree.",
+                "Take a waka to Ferox Enclave and to the Wilderness pond, once with the warning left on.",
+                "Chop with a bronze axe at a low level until an attempt fails; carve a log, and carve with an axe other than steel until an attempt fails.",
+                "Click Float and Paddle from a tile other than the shape tile; click Shape-Canoe without an axe; drop the axe, and log out, while carving and during the ride."
               ]
             },
             "aspects": [
               {
                 "id": "add-world-definitions",
                 "name": "Add world definitions",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:9bb0c6e286dd4ffaa4dd75ab83f20d05",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-18",
+                    "worldActivity": "normal world 498",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Landing at Lumbridge (3240,3242) with the sinking canoe at (3239,3240), as on main."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/9bb0c6e286dd4ffaa4dd75ab83f20d05/?from=5167&to=5227"
+                  },
+                  {
+                    "id": "rsprox.com:08ff605c5d6640bbbb4e8e47c744e88b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 498",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Lumbridge station states 0, 9, 10, 3, 7, 13, 0; landing at the Champions' Guild (3199,3344), sinking canoe at (3197,3342)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/08ff605c5d6640bbbb4e8e47c744e88b/?from=2056&to=2156"
+                  },
+                  {
+                    "id": "rsprox.com:df89a2d4ff8d4d1095dd7e0999fc9de3",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 498",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Dugout at the Champions' Guild: state 2, 6, 12 and 60 Woodcutting XP."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/df89a2d4ff8d4d1095dd7e0999fc9de3/?from=4099&to=4178"
+                  },
+                  {
+                    "id": "4005",
+                    "visibility": "public",
+                    "revision": 237,
+                    "captureDate": "2026-04-03",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Nine waka trips from all five River Dougne stations (ticks 1578-7280): states 0, 9, 10, 4, 8, 14, 0 and all five landings, as on main."
+                    ],
+                    "excerptRef": "https://rsprox.net/download/4005"
+                  },
+                  {
+                    "id": "4045",
+                    "visibility": "public",
+                    "revision": 237,
+                    "captureDate": "2026-04-09",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Edgeville to Barbarian Village by waka (ticks 125-186): states 9, 10, 4, 8, 14, 0 and the landing 3109,3415."
+                    ],
+                    "excerptRef": "https://rsprox.net/download/4045"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "No public recording shows the Ferox Enclave or Wilderness pond landing and sinking tiles.",
+                  "No public recording shows a canoe made at Barbarian Village or Ferox Enclave."
                 ]
               },
               {
                 "id": "implement-interactions-and-routing",
                 "name": "Implement interactions and routing",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:9bb0c6e286dd4ffaa4dd75ab83f20d05",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-18",
+                    "worldActivity": "normal world 498",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Champions' Guild: the walk to the chop tile and the swing 3 ticks after it; the walk to the shape tile and the menu on its last step; carving from the tick after the choice, a failed attempt adding 6 ticks; Float."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/9bb0c6e286dd4ffaa4dd75ab83f20d05/?from=1113&to=1148"
+                  },
+                  {
+                    "id": "rsprox.com:08ff605c5d6640bbbb4e8e47c744e88b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 498",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same at Lumbridge, with 3 failed carving attempts (23 ticks); a click during carving does not stop it."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/08ff605c5d6640bbbb4e8e47c744e88b/?from=2056&to=2113"
+                  },
+                  {
+                    "id": "rsprox.com:2548e99ed5fc44d0a82776f1de48dede",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 498",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The menu opens on the click's tick from the shape tile itself."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2548e99ed5fc44d0a82776f1de48dede/?from=8701&to=8770"
+                  },
+                  {
+                    "id": "4005",
+                    "visibility": "public",
+                    "revision": 237,
+                    "captureDate": "2026-04-03",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same walks at Castle Wars, Tree Gnome Village, Ardougne Zoo, Chaos Druid Tower and Tree Gnome Stronghold; a waka carved with an infernal axe is done on the 5th tick, nine times of nine."
+                    ],
+                    "excerptRef": "https://rsprox.net/download/4005"
+                  },
+                  {
+                    "id": "4045",
+                    "visibility": "public",
+                    "revision": 237,
+                    "captureDate": "2026-04-09",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Edgeville: without an axe the player walks to the chop tile and is refused 2 ticks later (ticks 48-54); the walks, and a waka carved with a stored dragon axe (ticks 125-146)."
+                    ],
+                    "excerptRef": "https://rsprox.net/download/4045"
+                  },
+                  {
+                    "id": "3996",
+                    "visibility": "public",
+                    "revision": 237,
+                    "captureDate": "2026-04-01",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Edgeville again: the walks and a waka carved with a stored infernal axe (ticks 2892-2913)."
+                    ],
+                    "excerptRef": "https://rsprox.net/download/3996"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "On main the player acts where they stand: no walk to the chop or shape tile, and the refusal without an axe comes at once.",
+                  "On main carving starts and ends a tick early, and a failed attempt takes 4 ticks instead of 6.",
+                  "On main a better axe dropped during a carving or chopping attempt still counts for that attempt.",
+                  "No public recording shows the chop and shape tiles of Barbarian Village or Ferox Enclave.",
+                  "Failed carving attempts are recorded with a steel axe only, and no public recording shows a log being carved.",
+                  "No public recording shows a failed Chop-down attempt, a level or distance refusal, or Float and Paddle used away from the shape tile."
                 ]
               },
               {
                 "id": "connect-dialogue-animation-and-ui",
                 "name": "Connect dialogue, animation and UI",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:9bb0c6e286dd4ffaa4dd75ab83f20d05",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-18",
+                    "worldActivity": "normal world 498",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The map, the fade, the river scene, its camera, sound, scenery and closed side tabs, the arrival line, sounds, fade-in and sinking canoe. Rowing 3 and arrival 29 ticks after the choice, on all three trips."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/9bb0c6e286dd4ffaa4dd75ab83f20d05/?from=1156&to=1192"
+                  },
+                  {
+                    "id": "rsprox.com:08ff605c5d6640bbbb4e8e47c744e88b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 498",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Rowing 4 and arrival 31 ticks after the choice: each comes the tick after the client's map_build_complete (2125, 2152). The recording's other two trips take 3 and 29."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/08ff605c5d6640bbbb4e8e47c744e88b/?from=2122&to=2155"
+                  },
+                  {
+                    "id": "rsprox.com:df89a2d4ff8d4d1095dd7e0999fc9de3",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 498",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Rowing 3 and arrival 29 ticks after the choice, on both trips."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/df89a2d4ff8d4d1095dd7e0999fc9de3/?from=533&to=570"
+                  },
+                  {
+                    "id": "4005",
+                    "visibility": "public",
+                    "revision": 237,
+                    "captureDate": "2026-04-03",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "River Dougne: rowing 3 and arrival 29 ticks after the choice on all nine trips; side tabs closed and the fade-in at the landing."
+                    ],
+                    "excerptRef": "https://rsprox.net/download/4005"
+                  },
+                  {
+                    "id": "4045",
+                    "visibility": "public",
+                    "revision": 237,
+                    "captureDate": "2026-04-09",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Rowing 3 and arrival 30 ticks after the choice (ticks 156-186)."
+                    ],
+                    "excerptRef": "https://rsprox.net/download/4045"
+                  },
+                  {
+                    "id": "3996",
+                    "visibility": "public",
+                    "revision": 237,
+                    "captureDate": "2026-04-01",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Rowing 3 and arrival 30 ticks after the choice (ticks 3177-3207)."
+                    ],
+                    "excerptRef": "https://rsprox.net/download/3996"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Live's rowing starts 3 or 4 ticks and its arrival comes 29 to 31 ticks after the choice, waiting for the client's map. On main they are fixed at 2 and 28.",
+                  "On main the side tabs stay open during the ride and the landing does not fade in.",
+                  "Live moves the player to the landing 1 or 2 ticks before the arrival, under the black screen; main does both on the arrival.",
+                  "Main does not close the XP drops, send busy, or set the area-sound override during the ride.",
+                  "The assistants' dialogue in 3996, 4005 and 4045 was not compared line by line.",
+                  "No public recording was found of the cave ride or the native Wilderness warning."
                 ]
               },
               {
@@ -79011,7 +79236,9 @@
                 "targetMode": "normal",
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Checked against the Wiki (Canoe, Canoe Station): one use, cleared by logout or by starting at another station, kept through teleports, axe storage shared by all assistants.",
+                  "No public recording shows a logout, death, teleport or dropped axe during the walk, carving or ride.",
+                  "The Wiki says free players can use a stored members' axe at a station, and that a stored axe ignores its Woodcutting requirement; main refuses both."
                 ]
               }
             ]
