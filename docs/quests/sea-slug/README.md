@@ -69,8 +69,10 @@ the kick and both cutscenes now play as the capture does
   crane (seq 4795, loc anim 4796 on 18327, sound 3021) at +8; Kennith rides it as 5062 from 2770,3289
   (+13); seq 4797, the crane is 18326 and sound 3020 at +14; fade out at +21, the real platform at
   +24 and "Down below, you see Holgart collect the boy from the crane and lead him away to safety."
-- **The reward** (448-450): varp 159 12, 1 quest point, oyster pearls 413; jingle 154; the scroll
-  shows the sea slug 1466 with "1 Quest Point", "7,175 Fishing XP", "Fishing Platform Access" and
+- **The reward** (448-450): varp 159 12, 1 quest point, oyster pearls 413 and the Fishing XP as the player says
+  "Thanks!" (rsprox.com 82ae8a2e56814a0a9da1d437506f487b t915; six more recordings agree). Once Caroline's last line
+  is continued (t920): the message, jingle 154 and the scroll, which
+  shows the sea slug 1466 (zoom 400, at 78,128) with "1 Quest Point", "7,175 Fishing XP", "Fishing Platform Access" and
   "Some Oyster Pearls".
 
 ## Findings
