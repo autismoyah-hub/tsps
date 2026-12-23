@@ -36,7 +36,8 @@
  * - the six spies are spawned per player (ownerOnly) when the machine activates, at
  *   fixed tiles; the cute-creature models, the Brimstail-kills-his-creature case and
  *   the entrance re-spawn are not simulated.
- * - cutscene stage directions (camera, maps, flashbacks) are chatbox text only.
+ * - cutscene stage directions (camera, maps, flashbacks) are chatbox text only, but for the
+ *   machine's start (docs/quests/eyes-of-glouphrie-activation.md).
  * - while this quest is in progress Hazelmere plays its variants; the shared Grand Tree
  *   dialogue resumes when it is not (Grand Tree registers after this quest).
  * - pre-sabotage machine clicks and the interface-less puzzle steps answer with short
@@ -47,6 +48,7 @@
  *   (varbit 2514) are not tracked, and extracting sap from the pine tree is not.
  */
 const Saws = require("../../items/Saws");
+const { createActivation } = require("../eyesofglouphrie/Activation.EyesOfGlouphrie");
 
 module.exports = function registerEyesOfGlouphrieQuest(api) {
   const {
@@ -185,7 +187,6 @@ module.exports = function registerEyesOfGlouphrieQuest(api) {
   const TRANSCRIPT_WRONG_UNLOCK = "the-anti-illusion-machine-using-the-machine-attempting-to-unlock-the-machine-without-the-correct-disc";
   const TRANSCRIPT_UNLOCKED_PANEL = "the-anti-illusion-machine-using-the-machine-unlocking-the-machine-s-front-panel";
   const TRANSCRIPT_EXCHANGER_NO_DISC = "the-anti-illusion-machine-using-the-machine-attempting-to-accept-an-exchange-without-a-disc-in-the-exchanger";
-  const TRANSCRIPT_ACTIVATION = "the-anti-illusion-machine-unlocking-the-machine";
   const TRANSCRIPT_ALL_SPIES_DEAD = "assassination-killing-all-evil-creatures";
 
   /**
@@ -194,7 +195,12 @@ module.exports = function registerEyesOfGlouphrieQuest(api) {
    */
   const CONTINUE_MARKER_STEP_IDS = new Set(["nEEScV", "B-nJgN", "Lhdq1_", "ggcPD6"]);
 
+  const VARBIT_IZZIE = 2504; // eyeglo_killed_eye_1: 0 cute, 1 evil, 2 gone
+  const PROGRESS_STARTING = 35; // eyeglo_quest while the machine starts; it is 36 once the scene is over
+  const MACHINE_STARTS = "The machine is now fully operational. Congratulations!";
+
   let quest;
+  const activation = createActivation(api, { reveals: showIzzie, finish: machineStarted, cut: machineStarted });
   const spiesByPlayer = new Map();
   // Cache 2757: the side layer is populated by interface_inv_init (149).
   const EXCHANGER_INTERFACE = 111, LOCK_INTERFACE = 145, MACHINE_INTERFACE = 189, DISC_SIDE_INTERFACE = 185;
@@ -959,7 +965,19 @@ module.exports = function registerEyesOfGlouphrieQuest(api) {
     if (quest.getStage(player) < STAGE_PANEL_UNLOCKED) return;
     quest.setStage(player, STAGE_OPERATIONAL);
     ensureSpies(player);
-    playVariant(player, BRIMSTAIL_SPAWN_NPC_ID, TRANSCRIPT_ACTIVATION);
+    player.sendMessage(MACHINE_STARTS);
+    player.getPacketSender().sendVarbit(VARBIT_EYEGLO_QUEST, PROGRESS_STARTING).sendVarbit(VARBIT_IZZIE, 0);
+    activation.play(player);
+  }
+
+  function showIzzie(player) {
+    player.getPacketSender().sendVarbit(VARBIT_IZZIE, 1);
+  }
+
+  /** The scene is over, seen or not: the discs are paid and the machine works from the moment it starts. */
+  function machineStarted(player) {
+    showIzzie(player);
+    player.getPacketSender().sendVarbit(VARBIT_EYEGLO_QUEST, nativeProgress(quest.getStage(player), player));
   }
 
   /**
