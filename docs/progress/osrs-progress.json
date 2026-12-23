@@ -19929,66 +19929,230 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:Lost City"
+              "varp:147",
+              "npc:1162",
+              "npc:1163",
+              "npc:1164"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "64f29df69ee6f9a0b2afa275f6af4f5a29c4bfc6",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Lost City core flows, refusal/failure states, and logout/recovery edge cases."
+                "Talk to the Archer, the Monk and the Wizard before the start, after it and after Shamus's directions; talk to the Warrior by every branch.",
+                "Start below 31 Crafting or 36 Woodcutting and below 45 combat; answer No.",
+                "Chop Shamus's tree before the start, twice in a row, and without an axe; talk to him again after his directions and take both answers.",
+                "Take the monks' talk instead of Take-boat, with and without a forbidden item.",
+                "Chop the Dramen tree before Shamus's directions, without an axe, below 36 Woodcutting, with a full inventory, with a better axe than bronze, and while the Tree spirit is alive; walk away from the spirit and come back.",
+                "Click elsewhere or teleport in the two ticks of a cut.",
+                "Carve the branch below 31 Crafting.",
+                "Read the journal before the start."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:577cff7c3c554709a8a85bb1017992dc",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 521",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 147 through every stage: 1 with \"You've started a new quest\" (t2004), 2 (t2085), 3 (t2585), 4 (t2601), 5 (t2624), 6 (t2688). The start prompt (t1990)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/577cff7c3c554709a8a85bb1017992dc/?from=1940&to=2688"
+                  },
+                  {
+                    "id": "rsprox.com:f6804888ba4c4ab2afcfeffeb2555a3c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 514",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same changes at the same steps: t422, t499, t1136, t1151, t1174, t1242."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f6804888ba4c4ab2afcfeffeb2555a3c/?from=364&to=1242"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the quest starts on \"Yes.\", without the start message; live starts it as \"So a leprechaun knows where Zanaris is eh?\" is continued.",
+                  "The low-level warning, a refused start and logging out part-way: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/lost-city/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:577cff7c3c554709a8a85bb1017992dc",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 521",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The Warrior by \"What makes you think it's out here?\", Shamus by \"I've been in that shed\", the Cave monk: lines, heads and chat animations."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/577cff7c3c554709a8a85bb1017992dc/?from=1940&to=2278"
+                  },
+                  {
+                    "id": "rsprox.com:4f8a1d720ffe42c292355240a8c97880",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-28",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The Warrior by \"Who's Zanaris?\", Shamus by \"How does it fit in a shed then?\", the Cave monk."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4f8a1d720ffe42c292355240a8c97880/?from=3490&to=3970"
+                  },
+                  {
+                    "id": "rsprox.com:f4478f73c7bc4581a3e045833ec148e6",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-17",
+                    "worldActivity": "normal world 550",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The player's question to the Wizard (t92); Shamus talked to again after his directions (t182)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f4478f73c7bc4581a3e045833ec148e6/?from=90&to=184"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main every line has the default chat animation, right for 3 of the 36 recorded lines, and \"The leprechaun magically disappears.\" is never shown; live shows it in a message box.",
+                  "The Archer, the Monk, the Wizard's answers, the Warrior's other branches, the adventurers after Shamus, Shamus before the quest and his later answers: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/lost-city/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:577cff7c3c554709a8a85bb1017992dc",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 521",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Shamus out of his tree (t2028) and gone as his box is continued (t2088), the crossing (t2175-t2199), the ladder (t2278), the Tree spirit (t2505-t2585), four branches (t2599-t2613), the staff (t2624), the shed door (t2681-t2686)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/577cff7c3c554709a8a85bb1017992dc/?from=2028&to=2688"
+                  },
+                  {
+                    "id": "rsprox.com:f4478f73c7bc4581a3e045833ec148e6",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-17",
+                    "worldActivity": "normal world 550",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps; Shamus staying after his box was closed another way (t175-t182); four branches with the busy varbit (t930-t943, t1264-t1266)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f4478f73c7bc4581a3e045833ec148e6/?from=143&to=1340"
+                  },
+                  {
+                    "id": "rsprox.com:f5656a49c93243aba1c8e26152dd664a",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-26",
+                    "worldActivity": "normal world 500",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps; Shamus gone after 100 ticks (t279-t379)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f5656a49c93243aba1c8e26152dd664a/?from=276&to=978"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main Shamus leaves as his last line is continued; live as the box after it is. On main the ladder says nothing and drains no prayer; live says \"You climb down the ladder.\" and leaves about 5% of the points. On main a chop at the Dramen tree can miss; live cuts a branch two ticks after every swing. On main the Tree spirit stands where it appears until it can see the player; live it comes round the tree on the next tick and strikes on the third.",
+                  "The Tree spirit's combat stats and its ten-minute limit (Wiki) were not compared.",
+                  "The Dramen tree before Shamus, without an axe or below 36 Woodcutting, carving below 31 Crafting, the spirit left alive, and the item search refusing the player on this quest: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/lost-city/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:f4478f73c7bc4581a3e045833ec148e6",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-17",
+                    "worldActivity": "normal world 550",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The journal at stages 1 to 5 (t140, t179, t924, t951, t987) and completed (t1406); completion a tick after the landing (t1340-t1341), before the XP reward existed."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f4478f73c7bc4581a3e045833ec148e6/?from=140&to=1408"
+                  },
+                  {
+                    "id": "rsprox.com:577cff7c3c554709a8a85bb1017992dc",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 521",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The scroll with 1,500 Woodcutting and 1,500 Crafting XP, jingle 153, the staff at zoom 400 and 78,128 (t2688)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/577cff7c3c554709a8a85bb1017992dc/?from=2686&to=2690"
+                  },
+                  {
+                    "id": "rsprox.com:4f8a1d720ffe42c292355240a8c97880",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-28",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same scroll and rewards (t4294)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4f8a1d720ffe42c292355240a8c97880/?from=4291&to=4323"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the journal's text is our own at every stage; the scroll lists the XP first, adds two lines live does not have and leaves the model's zoom and place out; the jingle is 238; and the quest completes on the landing. Live completes it once the client has loaded, one to three ticks later.",
+                  "The quest rating prompt beside the scroll (interface 983) is not sent on main.",
+                  "The journal before the start: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/lost-city/README.md",
+                  "date": "2026-12-22"
+                }
               }
             ]
           }

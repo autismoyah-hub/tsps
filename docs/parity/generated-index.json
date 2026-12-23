@@ -2058,7 +2058,7 @@
       }
     },
     "Quests/Lost City": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-23",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/Lost_City",
         "revid": 15398217,
@@ -2066,12 +2066,12 @@
         "latestChangeDate": "2026-11-03"
       },
       "publicArchive": {
-        "query": "text:Lost City",
-        "totalHits": 5,
+        "query": "varp:147 OR npc:1162 OR npc:1163 OR npc:1164",
+        "totalHits": 2,
         "qualifyingHits": 2,
-        "newestQualifyingId": "3174",
-        "newestQualifyingDate": "2025-08-22",
-        "newestQualifyingRevision": 232,
+        "newestQualifyingId": "4283",
+        "newestQualifyingDate": "2026-07-12",
+        "newestQualifyingRevision": 239,
         "newestQualifyingWorldActivity": "-"
       }
     },
