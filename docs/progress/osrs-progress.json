@@ -15488,66 +15488,350 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
+              "varp:2071",
+              "varbit:7856",
+              "npc:7208",
+              "npc:8514",
+              "npc:8624",
+              "npc:8625",
+              "loc:34602",
               "text:The Ascent of Arceuus"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "ef857747f211e2ab1418ded3779f9b24019073c2",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising The Ascent of Arceuus core flows, refusal/failure states, and logout/recovery edge cases."
+                "Ask Mori for the quest without Client of Kourend or 12 Hunter; decline it; talk to Mori, Councillor Andrews, the Tower Mage, Asteros and the Tasakaal again between steps.",
+                "Click the Tower of Magic's door before Mori sends the player there. Leave the fight by the door, by teleport and by logging out, and come back.",
+                "Leave Asteros half-way through his talk and return to him. Click Lord Trobin in his trance after that talk.",
+                "Inspect the trail's plants out of order and twice, and the grave a second time.",
+                "Leave the trapped soul: run out of its sight, wait until it disappears, log out; then inspect the plants again.",
+                "Open the quest journal at every stage; complete the quest with a full inventory."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:c8df92f4cf4b4463ae64a527ce666da5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 620",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbit 7856: 1 with \"You've started a new quest\" as Mori says \"Thank you... Could you head to Kourend Castle\" (t438), 2 (t514), 3 (t639), 4 (t731), 5 (t843), 6 and 7 inside Asteros' talk (t896, t979), 8 (t1268), 9 (t1334), 10 (t1434), 11 (t1458), 12 with the trail varbits cleared (t1630), 13 (t1782), 14 (t1925)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c8df92f4cf4b4463ae64a527ce666da5/?from=435&to=1925"
+                  },
+                  {
+                    "id": "rsprox.com:ec0ac4a8dcc448f7881f9295ec3c5f49",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 464",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same lines and scenes (t3139 to t4988)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ec0ac4a8dcc448f7881f9295ec3c5f49/?from=3136&to=4988"
+                  },
+                  {
+                    "id": "rsprox.com:58d96786c5ea4535bc5b0f6f51a45e55",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-08",
+                    "worldActivity": "normal world 343",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t628 to t2405)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/58d96786c5ea4535bc5b0f6f51a45e55/?from=626&to=2405"
+                  },
+                  {
+                    "id": "rsprox.com:f9557f420da644d390b337c3608a4ee9",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-17",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t14416 to t16183)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f9557f420da644d390b337c3608a4ee9/?from=14412&to=16183"
+                  },
+                  {
+                    "id": "rsprox.com:3191da8428044e688cba2c652e1a1eee",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-20",
+                    "worldActivity": "normal world 439",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t4005 to t6522)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3191da8428044e688cba2c652e1a1eee/?from=3998&to=6522"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the quest starts when \"Yes.\" is chosen, and without the \"You've started a new quest\" message.",
+                  "On main Councillor Andrews moves the quest on as the option is picked; live does two lines before he is done.",
+                  "On main 6 comes with Asteros' talk, 7 and 8 as the Tasakaal's talk opens; live has 6 and 7 at two of Asteros' lines and 8 as the Tasakaal give their task.",
+                  "On main the trail's six varbits stay on until the quest is complete; live clears them with 12.",
+                  "A refused or declined start: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/the-ascent-of-arceuus/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:c8df92f4cf4b4463ae64a527ce666da5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 620",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk of the route with its menus and chat animations; the Tower Mage's talk started by a click on the door, which goes on to the door's question (t717-t740); Asteros answering for Lord Trobin in his trance (t865-t873); Lord Trobin's question and menu after the scroll (t1927-t1930)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c8df92f4cf4b4463ae64a527ce666da5/?from=383&to=1930"
+                  },
+                  {
+                    "id": "rsprox.com:ec0ac4a8dcc448f7881f9295ec3c5f49",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 464",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The talks of the route; the Tower Mage talked to, whose talk ends without a question (t3521-t3542)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ec0ac4a8dcc448f7881f9295ec3c5f49/?from=3080&to=4988"
+                  },
+                  {
+                    "id": "rsprox.com:58d96786c5ea4535bc5b0f6f51a45e55",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-08",
+                    "worldActivity": "normal world 343",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, with Lord Trobin's question after the scroll (t2409)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/58d96786c5ea4535bc5b0f6f51a45e55/?from=581&to=2409"
+                  },
+                  {
+                    "id": "rsprox.com:f9557f420da644d390b337c3608a4ee9",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-17",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same as the third (t16186)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f9557f420da644d390b337c3608a4ee9/?from=14372&to=16186"
+                  },
+                  {
+                    "id": "rsprox.com:3191da8428044e688cba2c652e1a1eee",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-20",
+                    "worldActivity": "normal world 439",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same as the second."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3191da8428044e688cba2c652e1a1eee/?from=3915&to=6522"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The words on main are the recorded ones but for the capital in \"the Council\" and the option \"I need to go.\" to Mori, which are missing from the dialogue dump.",
+                  "On main none of the 157 recorded lines of the quest's page has a recorded chat animation of its own.",
+                  "On main a click on the door at stage 3 starts the mage's talk but not the question after it.",
+                  "On main Lord Trobin in his trance greets the player; live has Asteros answer for him.",
+                  "Refusals and every repeat talk: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/the-ascent-of-arceuus/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:c8df92f4cf4b4463ae64a527ce666da5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 620",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The grave after a walk (t1332-t1334), six searches after a walk (t1354-t1434), the soul (t1434-t1458), two empty rocks (t1760, t1771) and the device at 1722,3881 (t1782)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c8df92f4cf4b4463ae64a527ce666da5/?from=1331&to=1786"
+                  },
+                  {
+                    "id": "rsprox.com:ec0ac4a8dcc448f7881f9295ec3c5f49",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 464",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The grave (t4294), two searches from beside the plants (t4339-t4341, t4417-t4419), the soul under attack (t4423), the device at 1722,3881 (t4781)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ec0ac4a8dcc448f7881f9295ec3c5f49/?from=4291&to=4785"
+                  },
+                  {
+                    "id": "rsprox.com:58d96786c5ea4535bc5b0f6f51a45e55",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-08",
+                    "worldActivity": "normal world 343",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The tower's fight and its refused stairs (t1014-t1152), the grave from beside it (t1568), the trail, the soul (t1673-t1709), four empty rocks and the device at 1722,3881 (t2202)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/58d96786c5ea4535bc5b0f6f51a45e55/?from=1010&to=2206"
+                  },
+                  {
+                    "id": "rsprox.com:f9557f420da644d390b337c3608a4ee9",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-17",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same scenes (tower t14786-t14911, trail t15484-t15612), three empty rocks and the device at 1722,3881 (t16001)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f9557f420da644d390b337c3608a4ee9/?from=14786&to=16005"
+                  },
+                  {
+                    "id": "rsprox.com:3191da8428044e688cba2c652e1a1eee",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-20",
+                    "worldActivity": "normal world 439",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same scenes (tower t4497-t4642, trail t5449-t5577), four empty rocks and the device at 1713,3892 (t6262)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3191da8428044e688cba2c652e1a1eee/?from=4497&to=6271"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the grave and each stop of the trail answer at once with our own chat lines; live has a message box, and a two-tick search (animation 5216, busy) with its own lines.",
+                  "On main the trapped soul stands at 1281,3724 with no arrow and attacks only as any aggressive monster does; live's jumps out near the player under a hint arrow and strikes a tick later. Five recordings give five tiles and not the rule.",
+                  "On main the device can be in any of the four rocks and an empty one answers with our own line; live uses two of them, by varbit 7865, and has a message box.",
+                  "On main the smash is a chat message without the item box or glass_break, and Lord Trobin awake is a second one of the player's own; live shows the map's by varbit 12147.",
+                  "On main the soul's death has no zombie_death (922), and it is gone three ticks after the last hit; live's six.",
+                  "The soul leaving (Wiki: out of its sight, or after too long), a stop out of order or twice, and leaving the tower's fight: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/the-ascent-of-arceuus/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:c8df92f4cf4b4463ae64a527ce666da5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 620",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The scroll on the tick Lord Trobin's thanks are continued: five reward lines, object 22778 at zoom 400 and 78,128, jingle 153, varbit 7857, 2,000 coins, the page and both experience drops (t1925)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c8df92f4cf4b4463ae64a527ce666da5/?from=1920&to=1930"
+                  },
+                  {
+                    "id": "rsprox.com:ec0ac4a8dcc448f7881f9295ec3c5f49",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 464",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t4988)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ec0ac4a8dcc448f7881f9295ec3c5f49/?from=4988&to=4988"
+                  },
+                  {
+                    "id": "rsprox.com:58d96786c5ea4535bc5b0f6f51a45e55",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-08",
+                    "worldActivity": "normal world 343",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t2405)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/58d96786c5ea4535bc5b0f6f51a45e55/?from=2405&to=2409"
+                  },
+                  {
+                    "id": "rsprox.com:f9557f420da644d390b337c3608a4ee9",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-17",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, without the rating prompt (t16183)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f9557f420da644d390b337c3608a4ee9/?from=16183&to=16186"
+                  },
+                  {
+                    "id": "rsprox.com:3191da8428044e688cba2c652e1a1eee",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-20",
+                    "worldActivity": "normal world 439",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t6522)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3191da8428044e688cba2c652e1a1eee/?from=6522&to=6522"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the coins, the experience and the page are the recorded ones; the scroll shows the page, words its lines its own way and plays another jingle, and varbit 7857 is not sent.",
+                  "On main Lord Trobin's \"Now, can I help you further?\" does not wait for the scroll and does not open his menu.",
+                  "The quest rating prompt (interface 983), in four of the five: not on main.",
+                  "The journal, a full inventory and a lost page: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/the-ascent-of-arceuus/README.md",
+                  "date": "2026-12-23"
+                }
               }
             ]
           }
