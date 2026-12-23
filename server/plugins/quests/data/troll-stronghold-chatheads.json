@@ -1,0 +1,31 @@
+{
+  "$comment": "The chat-head animations of Troll Stronghold's conversations, by speaker and exact transcript text, from the public rsprox.com recordings docs/quests/troll-stronghold/README.md lists. Kept apart from chathead-animations.json so common lines (Hello!) don't change other talks' heads.",
+  "player": {
+    "Hello!": 567,
+    "How goes your fight with the trolls?": 588,
+    "What happened?": 588,
+    "Is there anything I can do to help?": 588,
+    "I'll get Godric back!": 614,
+    "I'll be going now.": 567,
+    "Has Godric returned home?": 588,
+    "I'm glad to hear it.": 567
+  },
+  "Denulth": {
+    "Welcome back friend!": 567,
+    "I'm afraid I have bad news. We made our attack as planned, but we met unexpected resistance.": 611,
+    "We were ambushed by trolls coming from the north. They captured Dunstan's son, Godric, who we enlisted at your request; we tried to follow but we were repelled at the foot of their stronghold.": 613,
+    "The way to the stronghold is treacherous, friend. Even if you manage to climb your way up, there will be many trolls defending the stronghold.": 612,
+    "God speed friend! I would send some of my men with you, but none of them are brave enough to follow.": 568
+  },
+  "Dad": {
+    "No human pass through arena without defeating Dad!": 614,
+    "Tiny human brave. Dad squish!": 567,
+    "Stop! You win. Not hurt Dad.": 596
+  },
+  "Eadgar": { "Thanks! I'm off back home!": 567 },
+  "Godric": { "Thank you, my friend.": 567 },
+  "Dunstan": {
+    "He is safe and sound, thanks to you my friend!": 567,
+    "I have very little to offer you in way of thanks, but perhaps you will accept this family heirloom. It was found by my great-great-grandfather, but we still don't have any idea what it does.": 570
+  }
+}

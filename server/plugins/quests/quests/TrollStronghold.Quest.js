@@ -24,6 +24,7 @@
  * prison's Exit and the Secret Door outside are the back way in and out.
  */
 const guardPickpocket = require("../data/troll-stronghold-pickpocket.json");
+const CHATHEADS = require("../data/troll-stronghold-chatheads.json");
 const guardAttempts = new WeakMap();
 // Select the result locally: generic condition hooks can answer these prose
 // conditions for other quests before this quest sees its own attempt.
@@ -844,6 +845,15 @@ module.exports = function registerTrollStrongholdQuest(api) {
     }
   }
 
+  /** The recorded chat head of a line on this quest's page; a line no recording shows keeps the default. */
+  function setRecordedHead(request) {
+    if (request.playing?.page !== PAGE) return;
+    const { step } = request;
+    const speaker = typeof step.player === "string" ? "player" : step.speaker;
+    const head = CHATHEADS[speaker]?.[step.player ?? step.text];
+    if (head !== undefined) request.expression = head;
+  }
+
   function handleAction(event) {
     const { player, npc, npcId, stepId } = event;
     if (npcId === DUNSTAN_NPC_ID && stepId === BUY_LAW_TALISMAN_ACTION_ID) {
@@ -948,6 +958,7 @@ module.exports = function registerTrollStrongholdQuest(api) {
   api.onCustomEvent("npc-drops:context", withholdPrisonKey);
   api.onCustomEvent("npc-dialogue:hook", handleStartHook);
   api.onCustomEvent("npc-dialogue:line", wakePickpocketGuard);
+  api.onCustomEvent("npc-dialogue:line", setRecordedHead);
   api.onCustomEvent("npc-dialogue:action", handleAction);
   api.onNpcDeath(handleNpcDeath);
   api.onPlayerLogin(handleLogin);

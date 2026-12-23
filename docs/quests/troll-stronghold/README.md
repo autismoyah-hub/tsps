@@ -15,10 +15,21 @@ travel:
 
 No native playthrough recorded; natural completion pending.
 
+## Recordings
+
+Public recordings on rsprox.com, all normal worlds, each playing the quest from start to end:
+
+| Recording | Date | Revision | Started | Completed |
+| --- | --- | --- | --- | --- |
+| 6246aaf50a0b49e09046af97d38ae021 | 2026-11-17 | 242 | t21742 | t22975 |
+| 13e499ba511e42998cd4ae7c54da083c | 2026-11-27 | 243 | t7200 | t8286 |
+| eccb0e8991794333b2b680e655c7bfc1 | 2026-12-11 | 243 | t277 | t1504 |
+| ddea51bff7a64971af5b0ad9cd810bb4 | 2026-12-14 | 243 | t323 | t1282 |
+
 ## Findings
 
 Audit for issue [#1983](https://github.com/RSPSApp/tsps/issues/1983) against the Wiki and rsprox
-captures 3, 738-742 and 1633 (no capture of Dad's arena exists).
+captures 3, 738-742 and 1633 (none of those shows Dad's arena).
 
 - Fixed: the first rocks north of the Death Plateau (loc 3748) were the 44 Agility Trollheim
   shortcut; they need 15 Agility and worn climbing boots, as captured (capture 3).
@@ -26,6 +37,9 @@ captures 3, 738-742 and 1633 (no capture of Dad's arena exists).
   attack; he surrenders ("Stop! You win.") instead of dying, which advances the quest; only
   "Prepare to die!" kills him and turns the spectators on the player; afterwards he can't be
   attacked or talked to.
+- Fixed: every recorded line has live's chat head (all four recordings agree on each line they share);
+  "I'll be going now." is in ddea51bf t619 and eccb0e89 t613 only. Lines no public recording shows
+  keep the default head.
 - Fixed: the arena entrance and exit open (pass-through gates); Dad blocks the exit until beaten.
 - Fixed: the Trollheim thrower path is multi-combat (Wiki multicombat map, capture 1633), and the
   throwers hold their tiles while throwing instead of chasing players down the mountain.
