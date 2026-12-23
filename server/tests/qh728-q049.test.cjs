@@ -211,7 +211,7 @@ function player() {
     clear() { items.clear(); },
     setFull(value) { full = value; },
   };
-  const equipment = { get: () => null };
+  const equipment = { get: () => null, refreshItems: noop };
   const packet = new Proxy({
     sendConfig(id, value) { configs.set(id, value); return packet; },
     sendVarbit(id, value) { varbits.set(id, value); return packet; },
@@ -247,6 +247,7 @@ function player() {
     getArea: () => area,
     setArea: value => { area = value; },
     getPrivateArea: () => area,
+    getSpellbook: () => ({ getInterfaceId: () => 218 }),
     isPlayer: () => true,
     isNpc: () => false,
     getAsPlayer: () => p,

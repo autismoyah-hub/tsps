@@ -68,7 +68,7 @@ function harness(name) {
 function player() {
   const attrs = new Map(), items = new Map(), configs = new Map(), varbits = new Map(), log = [], xp = [];
   let location = new core.Location(3210, 3220, 0), area = null;
-  const inv = { getAmount: id => items.get(id) ?? 0, isFull: () => Boolean(p.full), getFreeSlots: () => p.full ? 0 : 28, contains: id => (items.get(id)??0)>0,
+  const inv = { getAmount: id => items.get(id) ?? 0, isFull: () => Boolean(p.full), getFreeSlots: () => p.full ? 0 : 28, refreshItems: noop, contains: id => (items.get(id)??0)>0,
     adds(id, amount) { items.set(id, (items.get(id) ?? 0) + amount); },
     deleteNumber(id, amount) { assert.ok((items.get(id) ?? 0) >= amount); items.set(id, items.get(id) - amount); },
   };
@@ -80,7 +80,7 @@ function player() {
   }, { get: (t, key) => t[key] ?? ((...args) => { log.push([key, ...args]); return packet; }) });
   const p = { setEnteredSyntaxAction: action => { p.syntaxAction = action; }, setEnteredAmountAction: action => { p.amountAction = action; }, attrs, items, configs, varbits, log, xp, messages: [], animations: [], prompt: null, text: '', index: nextIndex++,
     getAttribute: key => attrs.get(key), setAttribute: (key, value) => attrs.set(key, value), getInventory: () => inv,
-    getBanks: () => [{ getAmount: id => p.bank?.get(id) ?? 0 }], getEquipment: () => ({ get: slot => { const id = slot === core.Equipment.WEAPON_SLOT ? p.weapon : slot === core.Equipment.SHIELD_SLOT ? p.shield : slot === core.Equipment.AMULET_SLOT ? p.amulet : null; return id ? { getId: () => id } : null; } }),
+    getBanks: () => [{ getAmount: id => p.bank?.get(id) ?? 0 }], getSpellbook: () => ({ getInterfaceId: () => 218 }), getEquipment: () => ({ refreshItems: noop, get: slot => { const id = slot === core.Equipment.WEAPON_SLOT ? p.weapon : slot === core.Equipment.SHIELD_SLOT ? p.shield : slot === core.Equipment.AMULET_SLOT ? p.amulet : null; return id ? { getId: () => id } : null; } }),
     getPacketSender: () => packet, getDialogueManager: () => p.manager, getUpdateFlag: () => ({ flag: noop }),
     getSkillManager: () => ({ addExperiences: (skill, amount) => xp.push([skill.getIndex(),amount]), getCombatLevel: () => p.combat ?? 3, getCurrentLevel: skill => skill === core.Skill.CONSTRUCTION ? p.level ?? 99 : p.magic ?? 99, getMaxLevel: () => p.level ?? 99 }),
     getMovementQueue: () => ({ reset() { return this; }, setBlockMovement(value) { p.blocked = value; return this; }, isBlockMovement: () => Boolean(p.blocked), didMovePreviousCycle: () => false }), getHitpoints: () => 10,
