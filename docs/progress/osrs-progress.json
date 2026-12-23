@@ -11006,62 +11006,262 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:Priest in Peril"
+              "varp:302",
+              "npc:3487",
+              "npc:3486",
+              "npc:9804",
+              "npc:9805"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "3c329fb2c72da61d951ce903f60e6420d33f1c92",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Priest in Peril core flows, refusal/failure states, and logout/recovery edge cases."
+                "Knock before the quest, with every answer at the door, and again after agreeing while the dog is alive; tell King Roald before killing the dog.",
+                "Climb down the trapdoor after starting but before talking to the voice, and attack the guardian before the quest.",
+                "Meet Drezel without a key; talk to him again with neither key, with each key, with murky water and with blessed water.",
+                "Drop or destroy the golden key, then the iron key, and go back for another.",
+                "Take-from each monument, swap the six golden items, and swap the golden key with an iron key banked.",
+                "Unlock the cell without water; use normal and murky water on the coffin.",
+                "Hand in rune essence and noted essence, and use the last essence on Drezel.",
+                "Take \"Is there anything else I can do to help you out?\" after the blessing.",
+                "Read the journal at every step on a current revision."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:cd06b7e1b28f4a0b89f455018a1cbbd6",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-06",
+                    "worldActivity": "normal world 341",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 302 through every stage: 1 (t322), 2 (t557), 3 (t604), 4 (t701), 5 (t984), 6 (t1211), 7 (t1249), 8 (t1274), 10 (t1433), 59 with the last essence (t2184), 60 on completion (t2204), 61 with the blessing (t2261)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/cd06b7e1b28f4a0b89f455018a1cbbd6/?from=322&to=2261"
+                  },
+                  {
+                    "id": "rsprox.com:fe1eb0e6708f4afc83d109e92ec258de",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-06",
+                    "worldActivity": "normal world 509",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same changes at the same steps, from t300 to t2205."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/fe1eb0e6708f4afc83d109e92ec258de/?from=300&to=2205"
+                  },
+                  {
+                    "id": "rsprox.com:b63de824bdba4e69aa92d65753388aa8",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-16",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps before live's update of early November, with 60 at the last essence (t1983)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b63de824bdba4e69aa92d65753388aa8/?from=265&to=2019"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the King's anger, the meeting with Drezel, the sealed coffin and the essence request move the quest on as the talk starts; live moves it on as a line near its end is shown.",
+                  "On main varp 302 is 60 with the last essence; live has sent 59 there since early November.",
+                  "A refused start, the low-level warning and logging out part-way: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/priest-in-peril/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:cd06b7e1b28f4a0b89f455018a1cbbd6",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-06",
+                    "worldActivity": "normal world 341",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The King, the voices, Drezel's cell with the golden key in hand, the mausoleum, the hand-ins and the last talk: lines, heads, chat animations and boxes."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/cd06b7e1b28f4a0b89f455018a1cbbd6/?from=301&to=2268"
+                  },
+                  {
+                    "id": "rsprox.com:ff298b272aa3422bacb43862f3a02bec",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-08",
+                    "worldActivity": "normal world 406",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same talks; the last one picked up again after it was broken off (t22380)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ff298b272aa3422bacb43862f3a02bec/?from=17480&to=22444"
+                  },
+                  {
+                    "id": "rsprox.com:b63de824bdba4e69aa92d65753388aa8",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-16",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The other answer in the cell, the voices after the dog (t592-t598), how much essence is left (t1429), and the older words."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b63de824bdba4e69aa92d65753388aa8/?from=243&to=2021"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main every line has the default chat animation, right for 8 of the 130 recorded lines, and the message lines go to the chat; live shows them in boxes.",
+                  "On main a player who meets Drezel with a key is told to find it, Drezel does not know the guardian is dead, and the King is told \"I tried to tell you...\" by a player who never did.",
+                  "The other answers at the door, the knock before the quest, the meeting without a key, repeat talks and noted essence: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/priest-in-peril/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:b63de824bdba4e69aa92d65753388aa8",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-16",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The dog in an instance (t522-t577), the locked gate (t566), the monks and the key (t823-t922), all seven monuments (t1137-t1171), the key swap (t1180), the well, the cell, the coffin, the hand-ins and the barrier (t2041-t2044)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b63de824bdba4e69aa92d65753388aa8/?from=521&to=2044"
+                  },
+                  {
+                    "id": "rsprox.com:e17eda3ce5a24aaea111ee7aba5d8353",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-03",
+                    "worldActivity": "normal world 582",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The dog's instance, the monks, six monuments with the key on the western one (t8448-t8508)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/e17eda3ce5a24aaea111ee7aba5d8353/?from=7847&to=8590"
+                  },
+                  {
+                    "id": "rsprox.com:fa1a85db5eac42f38cefcc2750ca4b91",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-18",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, with the key on the southern one (t20791-t20800)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/fa1a85db5eac42f38cefcc2750ca4b91/?from=19932&to=21245"
+                  },
+                  {
+                    "id": "rsprox.com:e68afb9808ff4aff87ca11799ccae242",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-18",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Essence used on Drezel."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/e68afb9808ff4aff87ca11799ccae242/?from=1114&to=1117"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the iron key is always on the north-eastern monument; live gives each player their own arrangement.",
+                  "On main the dog is fought in the shared mausoleum; live makes a copy with its own guardian.",
+                  "On main three hooded monks stand in the temple, stay after giving up their key, and each monk casts only two of the three curses; live has one, who is gone for that player.",
+                  "On main essence cannot be used on Drezel, and the blessed water is poured a tick early.",
+                  "A lost key, Take-from, the golden souvenirs, and other water on the coffin: no public recording found.",
+                  "The guardian's and the monks' combat stats were not compared."
+                ],
+                "audit": {
+                  "ref": "docs/quests/priest-in-peril/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:fe1eb0e6708f4afc83d109e92ec258de",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-06",
+                    "worldActivity": "normal world 509",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The completion: the scroll and its four lines, the dagger at zoom 400 and 76,128, jingle 153 (t2174), and the talk going on as it closes (t2176)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/fe1eb0e6708f4afc83d109e92ec258de/?from=2151&to=2230"
+                  },
+                  {
+                    "id": "rsprox.com:f1af1a4548214cc99975ccd2dddb7d5f",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-26",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same; the talk broken off and picked up again (t1894)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f1af1a4548214cc99975ccd2dddb7d5f/?from=1851&to=1989"
+                  },
+                  {
+                    "id": "rsprox.com:b63de824bdba4e69aa92d65753388aa8",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-16",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The journal at twelve steps."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b63de824bdba4e69aa92d65753388aa8/?from=275&to=2026"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the scroll waits for the whole of Drezel's last talk; live opens it with the completion and goes on with the talk when it closes.",
+                  "On main the journal has our own short text.",
+                  "The rating prompt beside the scroll (interface 983) is not sent by any quest.",
+                  "The journal on a revision after 241, and before the start: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/priest-in-peril/README.md",
+                  "date": "2026-12-23"
+                }
               }
             ]
           }
