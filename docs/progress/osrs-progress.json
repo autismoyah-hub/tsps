@@ -12197,62 +12197,383 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
+              "npc:10436",
               "text:A Porcine of Interest"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "ff025ba22544f6725d96a5746034dfaed79a7225",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising A Porcine of Interest core flows, refusal/failure states, and logout/recovery edge cases."
+                "Decline the notice in Draynor Village; talk to Sarah and Spria before the quest.",
+                "Climb the hole without the goggles, take them off in the cave, lose them and ask Spria for another pair.",
+                "Wear gnome goggles in the Pig Thing's scene.",
+                "Fight the Sourhog with protection prayers on, from melee range and from afar; let him fall facing north, east and south.",
+                "Cut the foot with a full pack, with nothing sharp, with a whip; use other items on the body.",
+                "Tell Spria about the kill with 0 Slayer reward points, and with some.",
+                "Log out and die in the cave; climb down again after the quest.",
+                "Open the quest journal at every step and after completion."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:f63dde9689ae49f994b8686b3d13c38a",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-15",
+                    "worldActivity": "normal world 331",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 2748 goes 5, 10, 15, 20, 25, 30, 94, 99 and 104 (t6622, 6722, 6819, 6996, 7050, 7215, 7229, 7355, 7423)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f63dde9689ae49f994b8686b3d13c38a/?from=6605&to=7423"
+                  },
+                  {
+                    "id": "rsprox.com:554f05c8cb2a47e583ba6ae4fca47675",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-12",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps, t579 to t1414, with the cart's own bit (128) from t1041."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/554f05c8cb2a47e583ba6ae4fca47675/?from=574&to=1427"
+                  },
+                  {
+                    "id": "rsprox.com:657b862185944d3ca694360fa98f96e1",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-24",
+                    "worldActivity": "normal world 338",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps, t324 to t1172."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/657b862185944d3ca694360fa98f96e1/?from=302&to=1172"
+                  },
+                  {
+                    "id": "rsprox.com:1c2f1fe142bd49ffa18ac4313701507b",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-15",
+                    "worldActivity": "normal world 307",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps, t4934 to t5900."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/1c2f1fe142bd49ffa18ac4313701507b/?from=4910&to=5900"
+                  },
+                  {
+                    "id": "rsprox.com:c5626bac1a624b5ba2c357712bce254c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-17",
+                    "worldActivity": "normal world 410",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps, t5440 to t6407."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c5626bac1a624b5ba2c357712bce254c/?from=5420&to=6407"
+                  },
+                  {
+                    "id": "1693",
+                    "visibility": "public",
+                    "revision": 226,
+                    "captureDate": "2024-10-31",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps, varbit 10582 at t109 to t725."
+                    ]
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the quest starts without the \"You've started a new quest\" message, and Sarah's talk counts as heard from its first choice rather than from her story's last line.",
+                  "Declining the notice, and a logout between steps: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/a-porcine-of-interest/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:f63dde9689ae49f994b8686b3d13c38a",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-15",
+                    "worldActivity": "normal world 331",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The notice board, Sarah, the trail, the cave, Spria and the hand-in, with their chat heads."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f63dde9689ae49f994b8686b3d13c38a/?from=6605&to=7428"
+                  },
+                  {
+                    "id": "rsprox.com:554f05c8cb2a47e583ba6ae4fca47675",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-12",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, with Spria's lines about 30 Slayer reward points."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/554f05c8cb2a47e583ba6ae4fca47675/?from=574&to=1427"
+                  },
+                  {
+                    "id": "rsprox.com:657b862185944d3ca694360fa98f96e1",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-24",
+                    "worldActivity": "normal world 338",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, with Spria's lines about 30 Slayer reward points."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/657b862185944d3ca694360fa98f96e1/?from=302&to=1172"
+                  },
+                  {
+                    "id": "rsprox.com:1c2f1fe142bd49ffa18ac4313701507b",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-15",
+                    "worldActivity": "normal world 307",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same as the first."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/1c2f1fe142bd49ffa18ac4313701507b/?from=4910&to=5905"
+                  },
+                  {
+                    "id": "rsprox.com:c5626bac1a624b5ba2c357712bce254c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-17",
+                    "worldActivity": "normal world 410",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same as the first, and Spria's Slayer helmet lines (t6389-6403)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c5626bac1a624b5ba2c357712bce254c/?from=5420&to=6407"
+                  },
+                  {
+                    "id": "1693",
+                    "visibility": "public",
+                    "revision": 226,
+                    "captureDate": "2024-10-31",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same as the first, 60 recorded lines with the same chat heads."
+                    ]
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main every line uses the default chat head.",
+                  "On main the four lines on the Slayer reward points are missing; two of the five recordings have them, both of accounts without points.",
+                  "Refusals (no rope, no edge, no goggles, a full pack), the lost-goggles talk and Spria before the quest is known: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/a-porcine-of-interest/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:f63dde9689ae49f994b8686b3d13c38a",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-15",
+                    "worldActivity": "normal world 331",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The climb down (t6823-6826), the blockage (t6842, t7191), the Pig Thing's scene (t6896-6996), the Sourhog's fall (t7208-7215) and the foot (t7228-7229)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f63dde9689ae49f994b8686b3d13c38a/?from=6819&to=7229"
+                  },
+                  {
+                    "id": "rsprox.com:554f05c8cb2a47e583ba6ae4fca47675",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-12",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t764-767; t779, 1130, 1196; t827-918; t1165-1172; t1176-1177)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/554f05c8cb2a47e583ba6ae4fca47675/?from=760&to=1205"
+                  },
+                  {
+                    "id": "rsprox.com:657b862185944d3ca694360fa98f96e1",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-24",
+                    "worldActivity": "normal world 338",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t903-906; t562, 927; t633-737; t947-954; t961-962)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/657b862185944d3ca694360fa98f96e1/?from=543&to=962"
+                  },
+                  {
+                    "id": "rsprox.com:1c2f1fe142bd49ffa18ac4313701507b",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-15",
+                    "worldActivity": "normal world 307",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t5182-5185; t5203; t5287-5390; t5647-5654; t5667-5668)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/1c2f1fe142bd49ffa18ac4313701507b/?from=5179&to=5668"
+                  },
+                  {
+                    "id": "rsprox.com:c5626bac1a624b5ba2c357712bce254c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-17",
+                    "worldActivity": "normal world 410",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t5665-5668; t5687, 6126; t5810-5913; t6149-6156; t6170-6171)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c5626bac1a624b5ba2c357712bce254c/?from=5661&to=6171"
+                  },
+                  {
+                    "id": "1693",
+                    "visibility": "public",
+                    "revision": 226,
+                    "captureDate": "2024-10-31",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t266-269, 495-498; t275, 509, 549; t318-410; t532-539; t540-541)."
+                    ]
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the climb down and the blockage move the player at once; live slides them with a sequence, and fades the climb down.",
+                  "On main nobody speaks overhead in the Pig Thing's scene, and the foot comes without the cut a tick before it.",
+                  "On main a kill credited to nobody leaves the cave without a body and the quest on its step until the player returns.",
+                  "The Sourhog's choice of attack, his wander and which of locs 40348 and 40349 his body is are not settled by the recordings.",
+                  "A death or a logout in the cave: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/a-porcine-of-interest/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:f63dde9689ae49f994b8686b3d13c38a",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-15",
+                    "worldActivity": "normal world 331",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "5,000 coins from Sarah (t7355), then the scroll with its lines, foot and jingle, and 1,000 Slayer experience and 30 points (t7423)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f63dde9689ae49f994b8686b3d13c38a/?from=7355&to=7428"
+                  },
+                  {
+                    "id": "rsprox.com:554f05c8cb2a47e583ba6ae4fca47675",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-12",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t1348, t1414), with Spria's offer of a task after the scroll."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/554f05c8cb2a47e583ba6ae4fca47675/?from=1348&to=1427"
+                  },
+                  {
+                    "id": "rsprox.com:657b862185944d3ca694360fa98f96e1",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-24",
+                    "worldActivity": "normal world 338",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t1089, t1172)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/657b862185944d3ca694360fa98f96e1/?from=1089&to=1172"
+                  },
+                  {
+                    "id": "rsprox.com:1c2f1fe142bd49ffa18ac4313701507b",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-15",
+                    "worldActivity": "normal world 307",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t5819, t5900)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/1c2f1fe142bd49ffa18ac4313701507b/?from=5819&to=5905"
+                  },
+                  {
+                    "id": "rsprox.com:c5626bac1a624b5ba2c357712bce254c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-17",
+                    "worldActivity": "normal world 410",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t6310, t6407)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c5626bac1a624b5ba2c357712bce254c/?from=6310&to=6407"
+                  },
+                  {
+                    "id": "1693",
+                    "visibility": "public",
+                    "revision": 226,
+                    "captureDate": "2024-10-31",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t654, t725)."
+                    ]
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the scroll has no foot, no jingle and other reward lines, and Spria offers a task before it.",
+                  "On main the quest rating prompt (interface 983) and varp 2748's bits 2048 and 4096 are not sent.",
+                  "The quest journal at any step: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/a-porcine-of-interest/README.md",
+                  "date": "2026-12-23"
+                }
               }
             ]
           }
