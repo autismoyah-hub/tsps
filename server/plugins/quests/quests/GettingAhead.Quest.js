@@ -1,6 +1,8 @@
 /** Getting Ahead: recorded dialogue boundaries, crafting, encounter and final inspection.
 * RSProx1692 (rev226); current-cache ids. See docs/p2p-kourend-parity.md.
 */
+const CHATHEADS = require("../data/getting-ahead-chatheads.json");
+
 module.exports = function registerGettingAheadQuest(api) {
   const { Animation, Boundary, ChatType, ItemStatementDialogue, CountdownTask, TaskManager, TemplatedInstanceArea, StatementDialogue, DialogueChainBuilder, ActionDialogue, GameObject, ObjectManager, ItemIdentifiers, Location, NpcIdentifiers, ObjectIdentifiers, Skill, MeleeCombatMethod, Graphic, HitDamage, HitMask, PrivateArea, Equipment } = api.core;
   const { registerQuest, refreshQuestList, startTranscript } = require("../QuestRuntime");
@@ -1025,6 +1027,16 @@ module.exports = function registerGettingAheadQuest(api) {
     }
   }
 
+  /** The recorded chat head of a line on this quest's page; a line no public recording shows keeps the default. */
+  function setRecordedHead(request) {
+    if (request.playing?.page !== PAGE) return;
+    const { step } = request;
+    const speaker = typeof step.player === "string" ? "player" : step.speaker;
+    const speech = step.player ?? step.text;
+    const head = typeof speech === "string" ? CHATHEADS[speaker]?.[speech.replace(/\s+/g, " ").trim()] : undefined;
+    if (head !== undefined) request.expression = head;
+  }
+
   class Inspection extends TemplatedInstanceArea {
     constructor(player) {
       super(4, 3);
@@ -1168,6 +1180,7 @@ module.exports = function registerGettingAheadQuest(api) {
   api.onCustomEvent("npc-dialogue:hook", handleStartHook);
   api.onCustomEvent("npc-dialogue:action", handleDialogueAction);
   api.onCustomEvent("npc-dialogue:line", line);
+  api.onCustomEvent("npc-dialogue:line", setRecordedHead);
   api.onCustomEvent("player:bootstrap-complete", syncCoinReward);
   api.onItemOnObject(handleItemOnObject, { noted: false });
   api.onItemOnItem(handleItemOnItem);
