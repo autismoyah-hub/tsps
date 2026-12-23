@@ -51,13 +51,19 @@ one around somewhere" (765).
 **The dig (188-194).** Spade on the soft mud: the animation, the fade out and the box; three ticks
 later the player is on 2518,9759 in the sewer, the fade comes back in and the box shows again.
 
+**The grill and the rope.** Six public recordings: the pull comes a tick after the player turns to the grill,
+also from beside it (ece7460b t8963-8964). With the rope the player turns, steps back a tile, ties it a tick
+later with stage 9, and has the rope at the grill (1787) and its box the tick after (ff5de9ca t709-712).
+Ours: clicks during the tie are ignored.
+
 **The grill scene (266-304).** "Alright, let's get to it..." then a fade out over an empty message
 box; three ticks later a copy of the sewer (rebuild_region from 2496,9728) with the player on
 2514,9740 facing 2514,9738, Edmond (4256) on 2514,9741, and the grill and the tied rope replaced by
 the animated ropes 11416/11412/11414; the camera (2518,9744 h375 looking at 2511,9738 h125, rates 90)
 and the fade in a tick later; three ticks after that both play `lift_and_pull` 3187, the player says
 "1... 2... 3... Pull!", the ropes play 3189/3188 and sound 1730; six ticks later Edmond's Jethick
-line and the player's answer; then a fade out and, two ticks on, the real sewer at 2514,9740 with
+line and, 11 ticks later, the player's answer, both without a continue (six public recordings, 4d03aefa
+t820-831); 7 ticks after that a fade out and, two ticks on, the real sewer at 2514,9740 with
 the pipe open.
 
 **Travel.** The pipe (2542 at 2514,9737): without a worn gas mask Edmond's "I can't let you enter

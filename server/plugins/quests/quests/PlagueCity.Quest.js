@@ -134,6 +134,8 @@ module.exports = function registerPlagueCityQuest(api) {
   const HANGING_ROPE_LIFT_ANIMATION = 3189;
   const STRAIGHT_ROPE_LIFT_ANIMATION = 3188;
   const PULL_GRILL_SOUND = 1730;
+  const EDMOND_ADVICE_TICKS = 11, PLAYER_THANKS_TICKS = 7;
+  const EDMOND_ADVICE_HEAD = 590, PLAYER_THANKS_HEAD = 588;
   const PIPE_SQUEEZE_ANIMATION = 3195; // plaguecity_human_doublepipesqueeze, delay 30, tick 316
   const SQUEEZE_SOUND = 2489;
   const MANHOLE_OPEN_SOUND = 75; // as the player comes up in West Ardougne, tick 322
@@ -241,6 +243,7 @@ module.exports = function registerPlagueCityQuest(api) {
   /** The fade overlay (174) as live sends it over the dig, the pipe and the manhole. */
   const fadeOut = (player) => Scenes.fade(player, true);
   const fadeIn = (player) => Scenes.fade(player, false);
+  const alive = (player) => player.getHitpoints() > 0 && !player.isDyingReturn();
 
   function biohazardStarted(player) {
     const request = { player, key: "biohazard", started: false };
@@ -752,17 +755,24 @@ module.exports = function registerPlagueCityQuest(api) {
     startTranscript(api, event.player, event.npcId, PAGE, "finding-elena-talking-to-bravek-after-getting-the-hangover-cure", undefined, event.npc ?? null);
   }
 
-  /** Ticks 221, 232, 257: the pull, the locked rattle and the box; the first pull at stage 8 is remembered. */
+  /**
+   * The pull, the locked rattle and the box, a tick after the player turns to the grill, also for one who was already
+   * there (ece7460b t8963-8964); the first pull at stage 8 is remembered.
+   */
   function openGrill(event) {
     if (!GRILL_IDS.includes(event.objectId) || !at(event.location, 2514, 9739)) return false;
     const { player } = event;
-    if (quest.getStage(player) === STAGE_TUNNEL_OPEN && !player.getAttribute(GRILL_CHECKED_ATTRIBUTE)) {
-      player.setAttribute(GRILL_CHECKED_ATTRIBUTE, true);
-      player.getPacketSender().sendVarbit(VARBIT_CHECKED_GRILL, 1);
-    }
-    player.performAnimation(new Animation(PULL_PIPE_ANIMATION));
-    sound(player, GRILL_LOCKED_SOUND);
-    statement(player, "The grill is too secure.<br>You can't pull it off alone.");
+    const here = player.getLocation().clone();
+    Scenes.later(player, 1, () => {
+      if (!alive(player) || !player.getLocation().equals(here)) return;
+      if (quest.getStage(player) === STAGE_TUNNEL_OPEN && !player.getAttribute(GRILL_CHECKED_ATTRIBUTE)) {
+        player.setAttribute(GRILL_CHECKED_ATTRIBUTE, true);
+        player.getPacketSender().sendVarbit(VARBIT_CHECKED_GRILL, 1);
+      }
+      player.performAnimation(new Animation(PULL_PIPE_ANIMATION));
+      sound(player, GRILL_LOCKED_SOUND);
+      statement(player, "The grill is too secure.<br>You can't pull it off alone.");
+    });
     return true;
   }
 
@@ -844,18 +854,49 @@ module.exports = function registerPlagueCityQuest(api) {
     });
   }
 
-  /** Ticks 240-243: the tie and the sound with the stage, then the varbit and the rope's box a tick later. */
+  /** Players between turning to the grill with the rope and its box. */
+  const tying = new WeakSet();
+
+  /**
+   * Six public recordings (ff5de9ca t709-712): the player turns to the grill, steps back a tile, ties the rope with the
+   * sound and the stage a tick after that, and gets the rope at the grill and its box a tick later still.
+   */
   function tieRope(player) {
     if (!player.getAttribute(GRILL_CHECKED_ATTRIBUTE)) {
       startTranscript(api, player, EDMOND_NPC_ID, PAGE, "starting-the-quest-interacting-with-the-pipe-using-rope-on-the-grill-before-trying-to-open-it-first");
       return;
     }
-    if (!held(player, ItemIdentifiers.ROPE)) return;
+    if (tying.has(player) || !held(player, ItemIdentifiers.ROPE)) return;
+    tying.add(player);
+    player.getDialogueManager().reset();
+    player.getPacketSender().sendInterfaceRemoval();
+    player.getMovementQueue().reset();
+    Scenes.later(player, 1, () => {
+      if (!alive(player) || player.getMovementQueue().size() > 0 || player.getLocation().getDistance(tile(GRILL_SCENE.at)) > 1) {
+        tying.delete(player);
+        return;
+      }
+      player.getMovementQueue().addSteps(tile(GRILL_SCENE.at));
+      Scenes.later(player, 1, () => knotRope(player));
+    });
+  }
+
+  function knotRope(player) {
+    if (!alive(player) || !at(player.getLocation(), ...GRILL_SCENE.at) || quest.getStage(player) !== STAGE_TUNNEL_OPEN
+      || !held(player, ItemIdentifiers.ROPE)) {
+      tying.delete(player);
+      return;
+    }
     player.getInventory().deleteNumber(ItemIdentifiers.ROPE, 1);
+    Scenes.face(player, PIPE_FOOT);
     player.performAnimation(new Animation(ROPE_TIE_ANIMATION));
     sound(player, ROPE_ATTACH_SOUND);
     quest.setStage(player, STAGE_ROPE_TIED);
-    later(player, 1, () => itemBox(player, ItemIdentifiers.ROPE, "You tie the end of the rope to the sewer pipe's grill."));
+    Scenes.later(player, 1, () => {
+      tying.delete(player);
+      syncObjects({ player });
+      if (alive(player) && at(player.getLocation(), ...GRILL_SCENE.at)) itemBox(player, ItemIdentifiers.ROPE, "You tie the end of the rope to the sewer pipe's grill.");
+    });
   }
 
   function handleItemOnObject(event) {
@@ -886,8 +927,9 @@ module.exports = function registerPlagueCityQuest(api) {
   /**
    * The grill pull (ticks 268-304): fade out over an empty box, the scene in a copy of the sewer
    * three ticks later with Edmond behind the player and the tied rope's animated locs, the camera
-   * and the fade back in, the pull three ticks after that, Edmond's advice six ticks later, then
-   * after the player's answer a fade out and, two ticks on, the real sewer with the pipe open.
+   * and the fade back in, the pull three ticks after that, Edmond's advice six ticks later. The advice and the
+   * player's answer move on by themselves after 11 and 7 ticks (six public recordings, 4d03aefa t820-838): a fade out
+   * and, two ticks on, the real sewer with the pipe open.
    */
   function pullGrill(player) {
     if (Scenes.get(player)) return;
@@ -922,12 +964,19 @@ module.exports = function registerPlagueCityQuest(api) {
         player.performAnimation(new Animation(-1));
         edmond?.performAnimation(new Animation(-1));
         Scenes.face(player, GRILL_SCENE.edmond);
-        player.getDialogueManager().startDialogues(new DialogueChainBuilder()
-          .add(new NpcDialogue(0, EDMOND_NPC_ID, "Once you're in the city look for a man called Jethick. He's an old friend of the family. Hopefully he can help you."))
-          .add(new PlayerDialogue(1, "Alright, thanks I will."))
-          .add(new ActionDialogue(2, { execute: () => leaveGrillScene(player) })));
+        heldLine(player, new NpcDialogue(0, EDMOND_NPC_ID, "Once you're in the city look for a man called Jethick. He's an old friend of the family. Hopefully he can help you.", undefined, EDMOND_ADVICE_HEAD));
+        Scenes.later(scene, EDMOND_ADVICE_TICKS, () => {
+          heldLine(player, new PlayerDialogue(0, "Alright, thanks I will.", PLAYER_THANKS_HEAD));
+          Scenes.later(scene, PLAYER_THANKS_TICKS, () => leaveGrillScene(player));
+        });
       });
     });
+  }
+
+  /** A line of the scene, without "Click here to continue": it moves on by itself. */
+  function heldLine(player, line) {
+    player.getDialogueManager().startDialogues(new DialogueChainBuilder().add(
+      new ActionDialogue(0, { execute: () => line.sendHeld(player) }, true)));
   }
 
   function leaveGrillScene(player) {
@@ -1146,7 +1195,7 @@ module.exports = function registerPlagueCityQuest(api) {
     sender.sendVarbit(VARBIT_CAN_SEE_EDMOND_UP_TOP, stage >= STAGE_TUNNEL_OPEN && stage < STAGE_FREED_ELENA ? 1 : 0);
     sender.sendVarbit(VARBIT_ELENA_AT_HOME, stage >= STAGE_FREED_ELENA ? 1 : 0);
     sender.sendVarbit(VARBIT_CHECKED_GRILL, player.getAttribute(GRILL_CHECKED_ATTRIBUTE) ? 1 : 0);
-    sender.sendVarbit(VARBIT_PIPE, stage >= STAGE_PIPE_OPEN ? 2 : stage >= STAGE_ROPE_TIED ? 1 : 0);
+    if (!tying.has(player)) sender.sendVarbit(VARBIT_PIPE, stage >= STAGE_PIPE_OPEN ? 2 : stage >= STAGE_ROPE_TIED ? 1 : 0);
     sender.sendVarbit(VARBIT_KEY_ASKED, player.getAttribute(KEY_ASKED_ATTRIBUTE) ? 1 : 0);
   }
 
@@ -1210,6 +1259,8 @@ module.exports = function registerPlagueCityQuest(api) {
   api.onObjectInteraction("Cupboard", { Open: cupboard, Close: cupboard, Search: cupboard });
   api.onObjectInteraction("Barrel", { Search: searchBarrel });
   api.onItemOnObject(handleItemOnObject);
+  // A click while the rope is tied is ignored: live's script has the player meanwhile.
+  api.onCustomEvent("player:world-input", (input) => { if (tying.has(input.player)) input.handled = true; });
   api.onItemOnNpc(useCure);
   api.onCanEquip(keepMaskOn);
   api.onCanUnequip(keepMaskOnUnequip);
