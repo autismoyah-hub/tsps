@@ -15,13 +15,30 @@ travel:
 
 No native playthrough recorded; natural completion pending.
 
+## Recordings
+
+Public recordings on rsprox.com, all normal worlds, each playing the quest from start to end:
+
+| Recording | Date | Revision | Started | Completed |
+| --- | --- | --- | --- | --- |
+| 6246aaf50a0b49e09046af97d38ae021 | 2026-11-17 | 242 | t21742 | t22975 |
+| 13e499ba511e42998cd4ae7c54da083c | 2026-11-27 | 243 | t7200 | t8286 |
+| eccb0e8991794333b2b680e655c7bfc1 | 2026-12-11 | 243 | t277 | t1504 |
+| ddea51bff7a64971af5b0ad9cd810bb4 | 2026-12-14 | 243 | t323 | t1282 |
+
 ## Findings
 
 Audit for issue [#1983](https://github.com/RSPSApp/tsps/issues/1983) against the Wiki and rsprox
-captures 3, 738-742 and 1633 (no capture of Dad's arena exists).
+captures 3, 738-742 and 1633 (none of those shows Dad's arena).
 
 - Fixed: the first rocks north of the Death Plateau (loc 3748) were the 44 Agility Trollheim
   shortcut; they need 15 Agility and worn climbing boots, as captured (capture 3).
+- Fixed: the quest starts, with "You've started a new quest: Troll Stronghold", as the player says "I'll get
+  Godric back!", two lines after "Yes." (ddea51bf t323, eccb0e89 t277, 13e499ba t7200, 6246aaf5 t21742). Open: they
+  show head 614 on that line, the default (589) is sent.
+- Fixed: 15 Agility is no longer asked for at the start. The Wiki's Troll Stronghold page lists it as "not
+  required to start", and its transcript warns a player below it or below combat level 50, in a box. No
+  public recording shows either player.
 - Fixed: Dad's challenge plays on walking into the arena; "I accept your challenge!" starts his
   attack; he surrenders ("Stop! You win.") instead of dying, which advances the quest; only
   "Prepare to die!" kills him and turns the spectators on the player; afterwards he can't be
