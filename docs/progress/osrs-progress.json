@@ -7653,66 +7653,352 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
+              "varp:0",
+              "npc:5191",
+              "npc:5190",
+              "interface:409",
+              "loc:15590",
               "text:Dwarf Cannon"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "d3a9448c201060b180356b9a3530ba97241f43b6",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Dwarf Cannon core flows, refusal/failure states, and logout/recovery edge cases."
+                "Talk to Lawgof between every step, with a railing short, with a full pack, and after losing the toolkit, the notes, the mould and the remains.",
+                "Inspect a broken railing without a hammer and without a railing; use a hammer and a railing on broken and fixed railings.",
+                "Click a railing again on each tick between a stat-drain failure and the next swing, and walk away in between.",
+                "In the toolkit puzzle, use each wrong tool on each part, and the gear before the safety and spring; close it half-way.",
+                "Climb the mud pile from beside it; search the crate before handing in the remains and after the rescue.",
+                "Walk off and teleport while Lawgof looks at the cannon.",
+                "Open the quest journal at every stage."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:eb578e8de56041d48c724740d2af2a04",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 325",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 0 through every stage: 1 (t319), 2 (t566), 3 (t602), 4 (t656), 5 (t745), 6 (t795), 7 (t950), 8 (t969), 9 (t1039), 10 (t1144), 11 (t1284)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/eb578e8de56041d48c724740d2af2a04/?from=300&to=1284"
+                  },
+                  {
+                    "id": "rsprox.com:59a6ff70e49b49f29d121f34b536292e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 610",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The start, 1 with \"You've started a new quest\" (t2296), and the same changes at the same lines to 11 (t3461)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/59a6ff70e49b49f29d121f34b536292e/?from=2272&to=3461"
+                  },
+                  {
+                    "id": "rsprox.com:835c79e45b2b4b4780a9079678645039",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-25",
+                    "worldActivity": "normal world 338",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The start prompt and 1 (t4717), and the same changes to 11 (t5895)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/835c79e45b2b4b4780a9079678645039/?from=4693&to=5895"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The start prompt's \"No.\" and logging out part-way: no public recording found.",
+                  "On main varp 0 is 3 as the player lands at the top of the watchtower; live a tick sooner, with the climb animation (eb578e8d t602, a1f3b1ae t2590, 835c79e4 t5087)."
+                ],
+                "audit": {
+                  "ref": "docs/quests/dwarf-cannon/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:eb578e8de56041d48c724740d2af2a04",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 325",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk on the shortest route, line by line with heads and chat animations."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/eb578e8de56041d48c724740d2af2a04/?from=300&to=1284"
+                  },
+                  {
+                    "id": "rsprox.com:a1f3b1aef1b04ca39ea2dc302b13ceec",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-11",
+                    "worldActivity": "normal world 334",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same talks, with \"The Black Guard, what's that?\" at the start (t2323-3283)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/a1f3b1aef1b04ca39ea2dc302b13ceec/?from=2323&to=3286"
+                  },
+                  {
+                    "id": "rsprox.com:59a6ff70e49b49f29d121f34b536292e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 610",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same talks (t2272-3454)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/59a6ff70e49b49f29d121f34b536292e/?from=2272&to=3461"
+                  },
+                  {
+                    "id": "rsprox.com:835c79e45b2b4b4780a9079678645039",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-25",
+                    "worldActivity": "normal world 338",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same talks (t4693-5891)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/835c79e45b2b4b4780a9079678645039/?from=4693&to=5895"
+                  },
+                  {
+                    "id": "rsprox.com:f2d78b6760e1404bb83717557c94b738",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-17",
+                    "worldActivity": "normal world 457",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "From Lawgof after the rescue to the end (t6778-7212)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f2d78b6760e1404bb83717557c94b738/?from=6778&to=7215"
+                  },
+                  {
+                    "id": "rsprox.com:c35b54b017f44af5bd22eb63602ba855",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-13",
+                    "worldActivity": "normal world 387",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "From the start to Lollk (t1882-2429). Inspecting a railing already fixed: \"I think I've already fixed this one.\" (t2000, t2041)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c35b54b017f44af5bd22eb63602ba855/?from=1882&to=2429"
+                  },
+                  {
+                    "id": "rsprox.com:483e34495bdf4903bddcc1b51892195c",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-29",
+                    "worldActivity": "normal world 403",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The start (t3043-3092); the same line on a fixed railing (t3433), and on the fence's sound part \"This part of the railing seems fine.\" (t3399)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/483e34495bdf4903bddcc1b51892195c/?from=3043&to=3437"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the quest's lines have the default chat animation; live gives each its own (seven recordings, no conflict).",
+                  "On main a fixed railing answers \"I've fixed all these railings now.\"; live \"I think I've already fixed this one.\" (c35b54b0, 59a6ff70, 483e3449).",
+                  "On main Lawgof stays where he is and speaks at once after \"That's fantastic, well done!\"; live he walks to the cannon and speaks 3 ticks after the chat closes (eb578e8d t990-996, a1f3b1ae t2989-2995, 835c79e4 t5510-5516, 59a6ff70 t3153-3159, f2d78b67 t6877-6883).",
+                  "Talks between steps, refusals, a full pack and lost items (toolkit, notes, mould, remains, railings): no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/dwarf-cannon/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:eb578e8de56041d48c724740d2af2a04",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 325",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "All six railings with their failures (t377-529), the remains (t608), the cave (t743), the crate and Lollk (t790-817), the toolkit puzzle (t955-973)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/eb578e8de56041d48c724740d2af2a04/?from=377&to=973"
+                  },
+                  {
+                    "id": "rsprox.com:a1f3b1aef1b04ca39ea2dc302b13ceec",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-11",
+                    "worldActivity": "normal world 334",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t2386-2972), and the mud pile: animation 2 ticks after the last step, outside a tick later (t2856-2860)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/a1f3b1aef1b04ca39ea2dc302b13ceec/?from=2386&to=2972"
+                  },
+                  {
+                    "id": "rsprox.com:835c79e45b2b4b4780a9079678645039",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-25",
+                    "worldActivity": "normal world 338",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t4762-5497), the mud pile included (t5358-5362)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/835c79e45b2b4b4780a9079678645039/?from=4762&to=5497"
+                  },
+                  {
+                    "id": "rsprox.com:59a6ff70e49b49f29d121f34b536292e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 610",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The railings from the other end (t2349-2646), the crate (t2947), the puzzle (t3117-3127)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/59a6ff70e49b49f29d121f34b536292e/?from=2346&to=3127"
+                  },
+                  {
+                    "id": "rsprox.com:c35b54b017f44af5bd22eb63602ba855",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-13",
+                    "worldActivity": "normal world 387",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The railings (t1950-2143) and the crate (t2411)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c35b54b017f44af5bd22eb63602ba855/?from=1950&to=2429"
+                  },
+                  {
+                    "id": "rsprox.com:483e34495bdf4903bddcc1b51892195c",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-29",
+                    "worldActivity": "normal world 403",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The railings (t3127-3432)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/483e34495bdf4903bddcc1b51892195c/?from=3127&to=3437"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the mud pile's animation and move come a tick late after walking up to it.",
+                  "A click on the same railing while the player is about to swing again: ignored at 483e3449 t3180, 59a6ff70 t2526 and eb578e8d t417, but answered with the box at 483e3449 t3375 and 59a6ff70 t2510. On main it always opens the box and ends the attempt.",
+                  "The hammer check, no railing left, another item on a railing, the toolkit puzzle's wrong tools and the crate before the remains: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/dwarf-cannon/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:eb578e8de56041d48c724740d2af2a04",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 325",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Completion: varp 0 = 11, 750 Crafting XP, the scroll's four lines and the toolkit at zoom 400, placed at 78,128 (t1284)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/eb578e8de56041d48c724740d2af2a04/?from=1246&to=1290"
+                  },
+                  {
+                    "id": "rsprox.com:a1f3b1aef1b04ca39ea2dc302b13ceec",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-11",
+                    "worldActivity": "normal world 334",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t3286)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/a1f3b1aef1b04ca39ea2dc302b13ceec/?from=3253&to=3290"
+                  },
+                  {
+                    "id": "rsprox.com:59a6ff70e49b49f29d121f34b536292e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 610",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t3461)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/59a6ff70e49b49f29d121f34b536292e/?from=3411&to=3465"
+                  },
+                  {
+                    "id": "rsprox.com:835c79e45b2b4b4780a9079678645039",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-25",
+                    "worldActivity": "normal world 338",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t5895)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/835c79e45b2b4b4780a9079678645039/?from=5880&to=5900"
+                  },
+                  {
+                    "id": "rsprox.com:f2d78b6760e1404bb83717557c94b738",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-17",
+                    "worldActivity": "normal world 457",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t7215)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f2d78b6760e1404bb83717557c94b738/?from=7177&to=7220"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the scroll's model is sent at zoom 1 and is not placed.",
+                  "The journal at every stage: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/dwarf-cannon/README.md",
+                  "date": "2026-12-22"
+                }
               }
             ]
           }

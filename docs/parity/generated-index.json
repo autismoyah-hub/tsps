@@ -762,7 +762,7 @@
       }
     },
     "Quests/Dwarf Cannon": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-23",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/Dwarf_Cannon",
         "revid": 15421952,
@@ -770,13 +770,13 @@
         "latestChangeDate": "2006-06-13"
       },
       "publicArchive": {
-        "query": "text:Dwarf Cannon",
-        "totalHits": 0,
-        "qualifyingHits": 0,
-        "newestQualifyingId": null,
-        "newestQualifyingDate": null,
-        "newestQualifyingRevision": null,
-        "newestQualifyingWorldActivity": null
+        "query": "varp:0 OR npc:5191 OR npc:5190 OR interface:409 OR loc:15590 OR text:Dwarf Cannon",
+        "totalHits": 3,
+        "qualifyingHits": 3,
+        "newestQualifyingId": "3894",
+        "newestQualifyingDate": "2026-01-07",
+        "newestQualifyingRevision": 235,
+        "newestQualifyingWorldActivity": "2200 skill total"
       }
     },
     "Quests/Eagles' Peak": {
