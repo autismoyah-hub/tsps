@@ -798,7 +798,7 @@
       }
     },
     "Quests/Elemental Workshop I": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-23",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/Elemental_Workshop_I",
         "revid": 15432274,
@@ -806,7 +806,7 @@
         "latestChangeDate": "2016-06-23"
       },
       "publicArchive": {
-        "query": "text:Elemental Workshop I",
+        "query": "text:Elemental Workshop I OR varp:299 OR varbit:13718 OR npc:1367 OR npc:1368",
         "totalHits": 1,
         "qualifyingHits": 0,
         "newestQualifyingId": null,

@@ -7982,66 +7982,245 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:Elemental Workshop I"
+              "text:Elemental Workshop I",
+              "varp:299",
+              "varbit:13718",
+              "npc:1367",
+              "npc:1368"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "1c1d0c9020e63945338fb93e0d7d1ce774e5c1b7",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Elemental Workshop I core flows, refusal/failure states, and logout/recovery edge cases."
+                "Start it below combat level 15; search the bookcase and cut the book with a full inventory.",
+                "Open the odd wall without the key, and use another item on it.",
+                "Turn the east water control while the west one is green; pull the water lever with one gate open; stop and restart the wheel and the bellows.",
+                "Pull the bellows lever and use Fix without the materials; use ore, a tinderbox and coal on the cold furnace; smelt with fewer than four coal and with the wheel stopped.",
+                "Turn a water control, fill the bowl and use the workbench when already standing there for a few ticks.",
+                "Wake an elemental and walk away from it until it is a rock again; make two shields.",
+                "Use the workbench without the hammer and without the book.",
+                "Open the quest journal at every stage."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:6e2a6d8942414d80ad822608784bd7c9",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-06",
+                    "worldActivity": "normal world 624",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The bookcase (t549), the start prompt (t556), the start with its message, varp 299 and varbit 13718 (t560), the cut spine and varbit 2057 (t563)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6e2a6d8942414d80ad822608784bd7c9/?from=549&to=563"
+                  },
+                  {
+                    "id": "rsprox.com:6b75afd3625a491e9d0738cfbd91c2c3",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, with named varbits (t13353, t13370, t13373, t13383)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6b75afd3625a491e9d0738cfbd91c2c3/?from=13353&to=13383"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main varbit 2064 (elemental_workshop_boxes) is never sent; live sets it as the quest starts, to 5, 2, 6 and 5 in the four recordings. Nothing recorded depends on it.",
+                  "The combat level warning, a full inventory at the bookcase or the cut, levels below 20 and logging out part-way: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/elemental-workshop-i/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:6e2a6d8942414d80ad822608784bd7c9",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-06",
+                    "worldActivity": "normal world 624",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The bookcase box, the two lines and the book, and the line at the foot of the stairs (t586)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6e2a6d8942414d80ad822608784bd7c9/?from=549&to=590"
+                  },
+                  {
+                    "id": "rsprox.com:f1b344438d2e40c9aff4ee9d2567d0bd",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t1093, t1103, t1133)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f1b344438d2e40c9aff4ee9d2567d0bd/?from=1093&to=1138"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the music track Twilight unlocks as the player lands; live says so once the line at the foot of the stairs is continued (6e2a t590, f1b3 t1138).",
+                  "The refusals (no key, wrong item, no materials, no coal, no hammer, no book, a cold furnace): no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/elemental-workshop-i/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:6e2a6d8942414d80ad822608784bd7c9",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-06",
+                    "worldActivity": "normal world 624",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The odd wall from its own tile (t579-t582), the stairs (t586), both water controls (t606-t630), the levers (t640, t719), the crates (t667, t687, t743), the bellows (t706), the bowl (t761-t764), the furnace (t777-t781), the rock and the elemental (t801-t851), the ore (t873-t877)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6e2a6d8942414d80ad822608784bd7c9/?from=578&to=893"
+                  },
+                  {
+                    "id": "rsprox.com:f1b344438d2e40c9aff4ee9d2567d0bd",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps; the odd wall from beside it (t1121-t1125) and the stairs from their own tile (t1133)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f1b344438d2e40c9aff4ee9d2567d0bd/?from=1120&to=1386"
+                  },
+                  {
+                    "id": "rsprox.com:c6dc7c4057794d92ab69992469c1d5e4",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-21",
+                    "worldActivity": "normal world 312",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps; the odd wall from beside it (t1906-t1910)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c6dc7c4057794d92ab69992469c1d5e4/?from=1902&to=2219"
+                  },
+                  {
+                    "id": "rsprox.com:6b75afd3625a491e9d0738cfbd91c2c3",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps, varbit busy named (t13415-t13418, t13435-t13438, t13527-t13529, t13544-t13548, t13578-t13579)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6b75afd3625a491e9d0738cfbd91c2c3/?from=13389&to=13675"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the water controls, the lava trough and the workbench act a tick early for a player who has just walked up, and the stairs land a tick late.",
+                  "On main the player can walk off while a water control turns, the bowl fills or the furnace works; live keeps them busy. On main the bar comes out six ticks after the ore; live four (6e2a t873-t877, f1b3 t1372-t1376, c6dc t2199-t2203, 6b75 t13652-t13656).",
+                  "On main the woken elemental attacks on the tick of its line; live four ticks later (6e2a t803-t807, f1b3 t1316-t1320, c6dc t2095-t2099, 6b75 t13579-t13583).",
+                  "On main the odd wall is crossed a tick after it opens; live on the same tick. From beside its west end live steps in front of it with the message and opens it two ticks later (f1b3 t1121-t1123, c6dc t1906-t1908); main opens it at once.",
+                  "The controls and levers out of order, a stopped wheel or bellows, a second bowl of lava, an elemental left alone: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/elemental-workshop-i/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:6e2a6d8942414d80ad822608784bd7c9",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-06",
+                    "worldActivity": "normal world 624",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The shield, varbit 13718, 5,000 Crafting and 5,020 Smithing XP, the message and the scroll with the shield at zoom 400, at 78,128 (t896); the level-ups after the scroll closes (t900)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6e2a6d8942414d80ad822608784bd7c9/?from=893&to=900"
+                  },
+                  {
+                    "id": "rsprox.com:c6dc7c4057794d92ab69992469c1d5e4",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-21",
+                    "worldActivity": "normal world 312",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t2222, t2229)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c6dc7c4057794d92ab69992469c1d5e4/?from=2219&to=2229"
+                  },
+                  {
+                    "id": "rsprox.com:f1b344438d2e40c9aff4ee9d2567d0bd",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t1389, t1393)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f1b344438d2e40c9aff4ee9d2567d0bd/?from=1386&to=1393"
+                  },
+                  {
+                    "id": "rsprox.com:6b75afd3625a491e9d0738cfbd91c2c3",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t13678)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6b75afd3625a491e9d0738cfbd91c2c3/?from=13675&to=13678"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the shield comes four ticks after the hammering starts; live three. The scroll's model has no recorded zoom or place.",
+                  "The quest rating prompt live opens beside the scroll (interface 983) is not sent on main by any quest.",
+                  "The journal: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/elemental-workshop-i/README.md",
+                  "date": "2026-12-22"
+                }
               }
             ]
           }
