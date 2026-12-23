@@ -125,7 +125,6 @@ module.exports = function registerSeaSlugQuest(api) {
     ["Okay, you wait here and I'll go figure another way to get you out.", [STAGE_LIT_TORCH, STAGE_KENNITH_NEEDS_ESCAPE]],
     ["Ok, when you have I'll come out.", [STAGE_PANEL_OPENED, STAGE_NEEDS_CRANE]],
   ]);
-  const COMPLETE_ACTION_ID = "U0muMo";
   const KENT_ACTION_ID = "EkOxin";
   const KENT_FIRST_VARIANT = "at-the-shipwreck-island-talking-to-kent";
   const PAGE = "Sea Slug";
@@ -134,6 +133,10 @@ module.exports = function registerSeaSlugQuest(api) {
   const SCROLL_ITEM_ZOOM = 400;
   const SCROLL_ITEM_POSITION = [78, 128];
   const COMPLETION_JINGLE = 154; // quest complete 3
+  /** Saved: the Fishing level before the reward, while its completion scroll has not shown; 0 when none waits. */
+  const LEVEL_BEFORE_REWARD_ATTRIBUTE = "sea-slug:level-before-reward";
+  /** Ticks an open window (or a teleport or death that never ends) can keep the scroll waiting. */
+  const SCROLL_WAIT_LIMIT = 200;
   // Caroline's line whose Continue brings the reward.
   const REWARD_LINE = "Here, take these Oyster pearls as a reward. They're worth quite a bit and can be used to make lethal crossbow bolts.";
 
@@ -407,8 +410,20 @@ module.exports = function registerSeaSlugQuest(api) {
     return true;
   }
 
-  /** Players rewarded whose completion scroll waits for the end of Caroline's talk. */
-  const awaitingScroll = new WeakSet();
+  /** Whether the reward is in and its completion scroll still has to show. */
+  const scrollWaits = (player) => player.getAttribute(LEVEL_BEFORE_REWARD_ATTRIBUTE) > 0;
+  /** Player -> ticks something other than a talk has kept the scroll waiting. */
+  const ticksBlocked = new WeakMap();
+  /** Players at the welcome screen: its Play mounts the gameframe again, without a scroll opened before it. */
+  const atWelcomeScreen = new WeakSet();
+
+  function holdAtWelcomeScreen({ player }) {
+    atWelcomeScreen.add(player);
+  }
+
+  function releaseFromWelcomeScreen({ player }) {
+    atWelcomeScreen.delete(player);
+  }
 
   function rewardAfterLine(request) {
     if (request.npcId !== CAROLINE_NPC_ID || request.playing?.page !== PAGE || request.step.text !== REWARD_LINE) return;
@@ -416,45 +431,47 @@ module.exports = function registerSeaSlugQuest(api) {
     request.after = () => {
       after?.();
       if (quest.getStage(player) !== STAGE_SAVED_KENNITH) return;
+      player.setAttribute(LEVEL_BEFORE_REWARD_ATTRIBUTE, player.getSkillManager().getMaxLevel(Skill.FISHING));
       quest.complete(player, { scroll: false, announce: false });
-      awaitingScroll.add(player);
-      showScrollIfTalkLeft(player);
     };
   }
 
   /**
-   * Ours (no public recording): a talk left between the reward and her last line shows the scroll then, once
-   * nothing would close it again: a teleport's landing, a respawn, or another talk, menu or window.
+   * The message, the jingle and the scroll come at the end of the first turn that leaves Caroline's talk over: the
+   * tick her last line is continued. Ours (no public recording): a player who left the talk early, or logged out, gets
+   * them once nothing would close the scroll again (another talk, a window, a teleport's landing, a respawn), and
+   * after SCROLL_WAIT_LIMIT ticks whatever window is open. It runs from the player's own turn, not from a task, so
+   * nothing that cancels their tasks can lose it.
    */
-  function showScrollIfTalkLeft(player) {
-    api.core.TaskManager.submit(new api.core.CountdownTask(player, 1, () => {
-      if (!awaitingScroll.has(player) || player.isRegistered?.() === false) return;
-      const talking = player.getDialogueManager().isActive() || api.core.MultiChatboxPrompt?.getPending?.(player);
-      if (talking || player.busy() || player.isDyingReturn()) showScrollIfTalkLeft(player);
-      else announceReward(player);
-    }));
+  function showWaitingScroll({ player }) {
+    if (!scrollWaits(player) || atWelcomeScreen.has(player) || player.isQueuedToLeave()) return;
+    if (player.getDialogueManager().isActive() || api.core.MultiChatboxPrompt.getPending(player)) return;
+    if (player.busy() || player.isDyingReturn()) {
+      const ticks = (ticksBlocked.get(player) ?? 0) + 1;
+      ticksBlocked.set(player, ticks);
+      if (ticks < SCROLL_WAIT_LIMIT) return;
+    }
+    ticksBlocked.delete(player);
+    player.setAttribute(LEVEL_BEFORE_REWARD_ATTRIBUTE, 0);
+    quest.announceCompletion(player);
   }
 
-  /** The reward's Fishing level-up waits for the scroll, which QuestRuntime then holds it behind until it is closed. */
+  /** The reward's level-up waits for the scroll, behind which QuestRuntime then holds it until it is closed. */
   function holdLevelUp(request) {
-    if (awaitingScroll.has(request.player)) request.hold = true;
+    if (scrollWaits(request.player)) request.hold = true;
   }
 
-  function forgetScroll({ player }) {
-    awaitingScroll.delete(player);
-  }
-
-  function announceReward(player) {
-    if (awaitingScroll.delete(player)) quest.announceCompletion(player);
+  /** A login with the scroll still to show: its level-up was lost with the last session, so it is announced again. */
+  function announceLostLevelUp(player) {
+    if (!scrollWaits(player)) return;
+    const oldLevel = player.getAttribute(LEVEL_BEFORE_REWARD_ATTRIBUTE);
+    const newLevel = player.getSkillManager().getMaxLevel(Skill.FISHING);
+    if (newLevel > oldLevel) api.emitCustomEvent("skill-level-up:announce", { player, skill: Skill.FISHING, oldLevel, newLevel });
   }
 
   function handleAction(event) {
     const { player, npcId, stepId } = event;
     if (Scenes.marker(event)) return;
-    if (stepId === COMPLETE_ACTION_ID) {
-      if (npcId === CAROLINE_NPC_ID) announceReward(player);
-      return;
-    }
     if (stepId === KENT_ACTION_ID && npcId === KENT_NPC_ID) {
       if (quest.getStage(player) >= STAGE_SPOKEN_TO_KENT) return;
       quest.setStage(player, STAGE_SPOKEN_TO_KENT);
@@ -674,6 +691,7 @@ module.exports = function registerSeaSlugQuest(api) {
 
   function handleLogin({ player }) {
     refreshQuestList(player);
+    announceLostLevelUp(player);
   }
 
   quest = registerQuest(api, {
@@ -704,7 +722,10 @@ module.exports = function registerSeaSlugQuest(api) {
   api.onItemAction(DRY_STICKS_ITEM_NAME, { [RUB_TOGETHER_OPTION]: handleRubSticks });
   api.onCustomEvent("npc-dialogue:line", rewardAfterLine);
   api.onCustomEvent("skill-level-up:hold", holdLevelUp);
-  api.onPlayerLogout(forgetScroll);
+  api.persistAttribute(LEVEL_BEFORE_REWARD_ATTRIBUTE, 0);
+  api.onPlayerProcess(showWaitingScroll);
+  api.onCustomEvent("welcome-screen:shown", holdAtWelcomeScreen);
+  api.onCustomEvent("gameframe:ready", releaseFromWelcomeScreen);
   api.onNpcInteraction("Holgart", { Travel: handleHolgartTravel });
   api.onPlayerLogin(handleLogin);
   api.onPlayerLogout(Scenes.interrupted);

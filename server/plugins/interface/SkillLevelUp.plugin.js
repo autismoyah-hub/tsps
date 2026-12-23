@@ -10,6 +10,8 @@
 // { player, skill, pause }, which holds skilling until Continue. With pop-ups off, nothing stops.
 // World owners can also disable the blocking pop-up with SkillLevelUp:interruptActions.
 const HOLD_EVENT = "skill-level-up:hold";
+// { player, skill, oldLevel, newLevel }: announces a level-up that a logout cut off before it was shown.
+const ANNOUNCE_EVENT = "skill-level-up:announce";
 const GROUP = 233;
 const TEXT1 = (GROUP << 16) | 1;
 const TEXT2 = (GROUP << 16) | 2;
@@ -461,6 +463,7 @@ module.exports = {
     pluginApi = api;
     api.onPlayerLogin(trackCombatLevel);
     api.onPlayerLevelUp(showLevelUp);
+    api.onCustomEvent(ANNOUNCE_EVENT, showLevelUp);
     api.onInterfaceActionButton(CONTINUE, continueLevelUp);
     api.onCustomEvent("player:world-input", cancelPending);
     api.onCustomEvent("interface:closed", interfaceClosed);

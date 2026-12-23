@@ -94,6 +94,10 @@ the kick and both cutscenes now play as the capture does
   now follow the transcript's sections by place: Witchaven "after fixing the boat", the platform
   "at the Fishing Platform" (stage 4 the island leg, 11 the trip home), the island "Where are we?"
   then the return ([#6879](https://github.com/RSPSApp/tsps/issues/6879)).
+- **open** Ours: a player who leaves between "Thanks!" and Caroline's last line, or logs out there, gets the message,
+  jingle and scroll once no talk, window, teleport or death would close it again (a window holds it at most 200
+  ticks), or at the next login once Play is pressed; the Fishing level-up follows when the scroll is closed. No
+  public recording shows either.
 - **open** Ours: Witchaven's Holgart at stages 4-11 and the platform Holgart at stage 5 (and his
   Travel there) have no transcript or capture line; they use the after-repair talk and the island
   leg.
