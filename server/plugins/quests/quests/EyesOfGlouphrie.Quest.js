@@ -47,6 +47,11 @@
  *   (varbit 2514) are not tracked, and extracting sap from the pine tree is not.
  */
 const Saws = require("../../items/Saws");
+/**
+ * The chat animation live sends with each line, by speaker and words (one a page where a line takes two): five public
+ * rsprox.com recordings, which agree on every line they share (docs/quests/eyes-of-glouphrie-chat-heads.md).
+ */
+const CHATHEADS = require("../data/eyes-of-glouphrie-chatheads.json");
 
 module.exports = function registerEyesOfGlouphrieQuest(api) {
   const {
@@ -644,6 +649,14 @@ module.exports = function registerEyesOfGlouphrieQuest(api) {
     }
   }
 
+  /** The recorded head of a line on this quest's page only: the same words have other heads elsewhere. */
+  function setRecordedHead(request) {
+    if (request.playing?.page !== PAGE) return;
+    const { step } = request;
+    const heads = typeof step.player === "string" ? CHATHEADS.player : CHATHEADS[step.speaker];
+    request.expression = heads?.[step.player ?? step.text] ?? request.expression;
+  }
+
   /** Fill the wiki's "[player name]" blank in Brimstail's and Hazelmere's lines. */
   function handleDialogueLine(request) {
     if (!request?.player || typeof request.text !== "string") return;
@@ -1203,6 +1216,7 @@ module.exports = function registerEyesOfGlouphrieQuest(api) {
   api.onNpcDialogueVariant(selectHazelmereVariant);
   api.onNpcDialogueCondition(answerCondition);
   api.onCustomEvent("npc-dialogue:line", handleDialogueLine);
+  api.onCustomEvent("npc-dialogue:line", setRecordedHead);
   api.onCustomEvent("npc-dialogue:hook", handleHook);
   api.onCustomEvent("npc-dialogue:choice", handleChoice);
   api.onCustomEvent("npc-dialogue:action", handleAction);
