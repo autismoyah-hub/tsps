@@ -15,12 +15,20 @@ travel:
 
 Natural main route from stage 0 to completion across one saved checkpoint, with the grave/trail/altar steps and rewards paid once. Accepted for the exact reviewed plugin revision.
 
-## Capture search
+## Public recordings
 
-RSProx database and issue #600 capture list checked on 2026-11-03: no Ascent of Arceuus
-recording was found. The database has no quest start/completion message or quest dialogue;
-the `arcquest_main` (2071) hits are completed accounts (stage 14) and unrelated text, not a
-quest run. No capture audit was possible, so the quest was skipped.
+All on rsprox.com, normal worlds, each playing the whole quest:
+
+| Recording | Date | Revision | World | Quest |
+| --- | --- | --- | --- | --- |
+| [f9557f42](https://rsprox.com/recordings/f9557f420da644d390b337c3608a4ee9/?from=14370&to=14430#t14416) | 2026-11-17 | 242 | 309 | ticks 14370-16186 |
+| [3191da84](https://rsprox.com/recordings/3191da8428044e688cba2c652e1a1eee/?from=3910&to=4020#t4005) | 2026-11-20 | 242 | 439 | ticks 3910-6545 |
+| [58d96786](https://rsprox.com/recordings/58d96786c5ea4535bc5b0f6f51a45e55/?from=575&to=640#t628) | 2026-12-08 | 243 | 343 | ticks 575-2415 |
+| [c8df92f4](https://rsprox.com/recordings/c8df92f4cf4b4463ae64a527ce666da5/?from=382&to=445#t438) | 2026-12-19 | 243 | 620 | ticks 382-1937 |
+| [ec0ac4a8](https://rsprox.com/recordings/ec0ac4a8dcc448f7881f9295ec3c5f49/?from=3080&to=3150#t3139) | 2026-12-21 | 243 | 464 | ticks 3080-5030 |
+| [521d9861](https://rsprox.com/recordings/521d9861c8cf4d6b88f819b244ae9ee6/?from=275&to=340#t333) | 2026-12-21 | 243 | 438 | ticks 275-1885 |
+
+The first three are the captures the sections below name local 1002701, 1002734 and 1002943: the same ticks.
 
 ## Findings
 
@@ -131,3 +139,14 @@ and as the Wyrmscraig cliff is captured both ways, and keep their old animation 
 **Item 1 (Library doors)** is the Arceuus colour double doors 28456-28463 (the Library's ground floor
 has pairs at 1623,3807-3808, 1632-1633,3817, 1634-1635,3798 and 1642,3805-3806), which #6543 made
 turn on their own tiles as captured. **Item 6** (Karuulm elevator) is #7563.
+
+## Chat heads
+
+The six recordings show 157 lines of the quest's page, all with the same head wherever they are shown;
+`server/plugins/quests/data/ascent-of-arceuus-chatheads.json` has them by speaker and words, and one more: Kaal-Mej-San's
+"The human returns." (8286), which 9405d6837b8244138374f753124a1f84 (revision 243, world 322, normal) has at ticks 11860
+and 12110, in A Kingdom Divided. Those seven are the only recordings on rsprox.com in which any of the quest's eight
+speakers has a line. On rsprox.net the quest's name is in recordings 727 and 1512, not read yet. All of the three Tasakaal's
+use `tasa_kaal_chathead_ready` (8286) and Lord Trobin's `arceuus_lord_ready` (8202). Inferred: a recorded line has its
+head in a talk none of them shows too ("Hello again." to Mori before Councillor Andrews). Lines none of them shows keep
+the head they had. `busy`, on from the tick after a talk opens until it closes, is not sent.
