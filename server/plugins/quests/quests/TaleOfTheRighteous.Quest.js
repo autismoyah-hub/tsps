@@ -190,7 +190,7 @@ module.exports = function registerTaleOfTheRighteousQuest(api) {
   const CAVE_LANDING_TILE = { x: 1169, y: 9973, z: 0 };
   const GATE_NORTH_TILE = { x: 1171, y: 9945, z: 0 };
   const LIZARD_TILE = { x: 1171, y: 9950, z: 0 };
-  const PRISON_LANDING_TILE = { x: 1577, y: 10199, z: 0 };
+  const PRISON_LANDING_TILE = { x: 1588, y: 10199, z: 0 };
   const ARCHIVE_LANDING_TILE = { x: 1552, y: 10221, z: 0 };
 
   // Phileas' lounge: the room the shayzienquest_* furniture stands in (walls at
@@ -221,6 +221,32 @@ module.exports = function registerTaleOfTheRighteousQuest(api) {
 
   function moveTo(player, tile) {
     player.moveTo(new Location(tile.x, tile.y, tile.z ?? 0));
+  }
+
+  // Archeio's and Pagida's teleport, as public rsprox.com recordings show it (44d8e050b28d435994838b4c3f8d6dbf ticks
+  // 591-595 and 671-675; docs/quests/tale-of-the-righteous/README.md has the rest): the cast as the last line is
+  // continued, the landing on the third tick after it.
+  const { Animation, Graphic, GraphicHeight, Priority, TeleportHandler, TeleportType } = api.core;
+  const CAST_TICKS = 3;
+  const CAST_ANIMATION = 3865; // arceuus_necromancy_anim
+  const CAST_GRAPHIC = 1296; // arceuus_teleport_spotanim
+  const CAST_SOUND = 199; // tele_other_cast, beside the teleport sound everyone near hears
+  const TELEPORT_SOUND_RANGE = 10;
+  const NPC_TELEPORT = new TeleportType(
+    CAST_TICKS,
+    new Animation(CAST_ANIMATION, Priority.HIGH),
+    null,
+    Animation.DEFAULT_RESET_ANIMATION,
+    new Graphic(CAST_GRAPHIC, GraphicHeight.LOW, Priority.HIGH),
+    null,
+    null,
+    { busy: true, repeatEndAnimation: true, areaSoundRange: TELEPORT_SOUND_RANGE },
+  );
+
+  function castTeleport(player, tile) {
+    if (player.isTeleportingReturn()) return;
+    player.getPacketSender().sendSound(CAST_SOUND, 1, 0);
+    TeleportHandler.teleport(player, new Location(tile.x, tile.y, tile.z), NPC_TELEPORT, false);
   }
 
   function tileOf(value) {
@@ -393,7 +419,7 @@ module.exports = function registerTaleOfTheRighteousQuest(api) {
         return;
       case ARCHEIO_TELEPORT_ACTION_ID: // the standard Archeio dialogue teleports visitors
         event.handled = true;
-        moveTo(player, ARCHIVE_LANDING_TILE);
+        castTeleport(player, ARCHIVE_LANDING_TILE);
         return;
       default:
         return;
@@ -420,7 +446,6 @@ module.exports = function registerTaleOfTheRighteousQuest(api) {
     if (npcId === PAGIDA_NPC_ID && choice === "yesplease") {
       if (quest.getStage(player) >= STAGE_STARTED && !quest.isComplete(player)) {
         if (quest.getStage(player) < STAGE_PRISON) quest.setStage(player, STAGE_PRISON);
-        moveTo(player, PRISON_LANDING_TILE);
       }
       return;
     }
@@ -684,7 +709,16 @@ module.exports = function registerTaleOfTheRighteousQuest(api) {
 
   /** The standard Archeio dialogue's "Teleport" option is a second way in. */
   function handleArcheioTeleportOption(event) {
-    moveTo(event.player, ARCHIVE_LANDING_TILE);
+    castTeleport(event.player, ARCHIVE_LANDING_TILE);
+  }
+
+  /** Pagida casts once her last line is continued. */
+  function handlePagidaLine(event) {
+    const { player, npcId, text } = event;
+    if (npcId !== PAGIDA_NPC_ID || text !== "Very well, prepare yourself.") return;
+    event.after = () => {
+      if (quest.getStage(player) >= STAGE_STARTED && !quest.isComplete(player)) castTeleport(player, PRISON_LANDING_TILE);
+    };
   }
 
   // ==========================================================================
@@ -822,6 +856,7 @@ module.exports = function registerTaleOfTheRighteousQuest(api) {
   api.onObjectInteraction(handleObjectInteraction);
   api.onItemOnObject(handleItemOnObject);
   api.onNpcClick([ARCHEIO_NPC_ID], 3, handleArcheioTeleportOption);
+  api.onCustomEvent("npc-dialogue:line", handlePagidaLine);
   api.onNpcDeath(handleNpcDeath);
   api.onZoneEnter(PHILEAS_HOUSE_ZONE, handleHouseZoneEnter);
   api.onZoneEnter(CAVE_ZONE, handleCaveZoneEnter);
