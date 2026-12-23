@@ -30,6 +30,10 @@ module.exports = function registerPlagueCityQuest(api) {
   const { registerQuest, refreshQuestList, startTranscript } = require("../QuestRuntime");
   const { createQuestScenes } = require("../QuestScenes");
 
+  // The chat animation live sends with each line, by speaker and words: six public rsprox.com recordings
+  // (docs/quests/plague-city/README.md, "Chat heads"), which agree on every line they show.
+  const CHATHEADS = require("../data/plague-city-chatheads.json");
+
   const PAGE = "Plague City";
   const EDMOND_NPC_ID = NpcIdentifiers.EDMOND_2; // 4256, shown by edmond_top 6204 / edmond_bottom 6205
   const ALRENA_NPC_IDS = new Set([
@@ -692,6 +696,14 @@ module.exports = function registerPlagueCityQuest(api) {
     inventory.adds(ARDOUGNE_SCROLL_ITEM_ID, 1);
   }
 
+  /** Only on this quest's page: "Hello there." and the like are said elsewhere with other heads. */
+  function setRecordedHead(event) {
+    const { playing, step, definition } = event;
+    if (playing?.page !== PAGE || !step) return;
+    const lines = typeof step.player === "string" ? CHATHEADS.player : CHATHEADS[step.speaker ?? definition?.getName?.()];
+    event.expression = lines?.[step.player ?? step.npc ?? step.text] ?? event.expression;
+  }
+
   function handleDoor(event) {
     const { player, object, objectId, location } = event;
     const stage = quest.getStage(player);
@@ -1219,6 +1231,7 @@ module.exports = function registerPlagueCityQuest(api) {
   api.onCustomEvent("npc-dialogue:hook", handleStartHook);
   api.onCustomEvent("npc-dialogue:action", handleAction);
   api.onCustomEvent("npc-dialogue:line", handleLine);
+  api.onCustomEvent("npc-dialogue:line", setRecordedHead);
   api.onItemOnItem(handleItemOnItem);
   api.onItemAction("Ardougne teleport scroll", { Read: readScroll });
   api.onPlayerLogin(handleLogin);
