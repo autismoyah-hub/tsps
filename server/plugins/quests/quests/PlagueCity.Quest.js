@@ -101,6 +101,7 @@ module.exports = function registerPlagueCityQuest(api) {
 
   const START_HOOK = "quest:plague-city:start";
   const COMPLETE_ACTION_ID = "aGVmkR";
+  const REWARD_VARIANT = "after-freeing-elena-edmond";
   const PULL_GRILL_ACTION_ID = "oCU2uO";
 
   const MUD_MULTILOC_ID = 2532; // cache plaguemudpatch2, varbit 1785: plague_mud 11418 / plague_hole 11417
@@ -140,6 +141,7 @@ module.exports = function registerPlagueCityQuest(api) {
   const MANHOLE_CLIMB_ANIMATION = 827; // human_pickupfloor, tick 332
   const MUD_PILE_CLIMB_ANIMATION = 828; // human_reachforladder, tick 877
   const MILLI_CRY_ANIMATION = 12039; // gnome_cry with her "*sniff*", tick 454
+  const MEMORISE_SOUND = 1374; // the Ardougne teleport scroll read
   const LOCKED_SOUND = 2402; // the basement door without the key, tick 762
 
   const SEWER_LANDING = [2518, 9759, 0]; // tick 191
@@ -217,6 +219,8 @@ module.exports = function registerPlagueCityQuest(api) {
   const pendingDoors = new WeakMap();
   /** Players mid-dig: the stage moves three ticks after the spade. */
   const digging = new WeakSet();
+  /** Players Edmond has a last word for once their screen is clear, and the Edmond they spoke to. */
+  const lastWords = new WeakMap();
 
   const held = (player, itemId) => player.getInventory().getAmount(itemId) > 0;
   /** Wiki (Bottomless milk bucket): one filled with hangover cure serves Bravek for a single use, as for Skippy. */
@@ -326,7 +330,7 @@ module.exports = function registerPlagueCityQuest(api) {
     if (stage >= STAGE_COMPLETE) {
       return "after-freeing-elena-edmond-talking-to-edmond-again-before-using-the-ardougne-teleport-scroll";
     }
-    if (stage >= STAGE_FREED_ELENA) return "after-freeing-elena-edmond";
+    if (stage >= STAGE_FREED_ELENA) return REWARD_VARIANT;
     if (stage >= STAGE_PIPE_OPEN) return "entering-west-ardougne-talking-to-edmond-after-unlocking-west-ardougne";
     if (stage === STAGE_ROPE_TIED) {
       return "starting-the-quest-talking-to-edmond-after-tying-the-rope-to-the-grill-on-the-pipe";
@@ -572,9 +576,33 @@ module.exports = function registerPlagueCityQuest(api) {
     if (npcId === EDMOND_NPC_ID && stepId === COMPLETE_ACTION_ID) {
       if (quest.getStage(player) >= STAGE_FREED_ELENA && !quest.isComplete(player)) {
         quest.complete(player);
+        // Six public recordings: the quest scroll comes first and his last line once it is closed (sayLastWords).
+        lastWords.set(player, event.npc ?? null);
+        event.handled = true;
+        event.end = true;
+        return;
       }
     }
     boxMessage(event);
+  }
+
+  /**
+   * Six public recordings: Edmond's last line opens on the tick nothing is open any more, as the quest scroll is closed
+   * (4d03aefa t1473-1476), or, with the teleport scroll read over it, as that box goes (ff5de9ca t1520-1537, a walk click).
+   */
+  function sayLastWords({ player }) {
+    if (!lastWords.has(player)) return;
+    const sender = player.getPacketSender();
+    sender.afterInterfaceRemoval(() => {
+      if (!lastWords.has(player)) return;
+      const lost = !player.isRegistered() || player.getHitpoints() <= 0 || player.isDyingReturn() || player.isTeleportingReturn();
+      if (!lost && (player.getInterfaceId() > 0 || Scenes.chatOpen(player))) return;
+      const npc = lastWords.get(player);
+      lastWords.delete(player);
+      if (lost) return;
+      startTranscript(api, player, EDMOND_NPC_ID, PAGE, REWARD_VARIANT,
+        (steps) => steps.slice(steps.findIndex((step) => step.id === COMPLETE_ACTION_ID) + 1), npc);
+    });
   }
 
   function openPendingDoor(player) {
@@ -1158,6 +1186,7 @@ module.exports = function registerPlagueCityQuest(api) {
   /**
    * Wiki (Ardougne teleport scroll): reading it after the quest teaches the Ardougne Teleport spell and uses the
    * scroll up; any further scroll "will explode on use, converting into ashes" (no line is given for that).
+   * Six public recordings (4d03aefa t1491): an item box with the scroll, and its sound, on the click's tick.
    */
   function readScroll(event) {
     const { player, item, slot } = event;
@@ -1172,7 +1201,9 @@ module.exports = function registerPlagueCityQuest(api) {
     }
     inventory.deleteAtSlot(slot, 1);
     quest.setStage(player, STAGE_READ_SCROLL);
-    player.sendMessage("You memorise what is written on the scroll. You can now use the Ardougne Teleport Spell.");
+    player.getPacketSender().sendInterfaceRemoval();
+    sound(player, MEMORISE_SOUND);
+    itemBox(player, ARDOUGNE_SCROLL_ITEM_ID, "You memorise what is written on the scroll. You can now use the Ardougne Teleport Spell.");
     refreshQuestList(player);
     return true;
   }
@@ -1221,5 +1252,6 @@ module.exports = function registerPlagueCityQuest(api) {
   api.onCustomEvent("npc-dialogue:line", handleLine);
   api.onItemOnItem(handleItemOnItem);
   api.onItemAction("Ardougne teleport scroll", { Read: readScroll });
+  api.onCustomEvent("interface:closed", sayLastWords);
   api.onPlayerLogin(handleLogin);
 };
