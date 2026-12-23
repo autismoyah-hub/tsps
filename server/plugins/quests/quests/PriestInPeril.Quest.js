@@ -24,6 +24,7 @@ module.exports = function registerPriestInPerilQuest(api) {
     Sounds, Sound,
   } = api.core;
   const { registerQuest, startTranscript, startDialogue, refreshQuestList } = require("../QuestRuntime");
+  const { afterArrival, ignoreInputWhenDue } = require("../../objects/ArriveDelay");
 
   const PAGE = "Priest in Peril";
   const DREZEL_PAGE = "Drezel";
@@ -182,6 +183,9 @@ module.exports = function registerPriestInPerilQuest(api) {
   /** The voice's last line before the player agrees to deal with the dog. */
   const DOG_REQUEST_LINE = "Then please, deal with that dog for me.";
   const HOLY_BARRIER_LANDING = new Location(3423, 3485, 0);
+  /** The knock on the temple's large door, and a key or a hand on a lock that stays shut (knock_knock, locked). */
+  const KNOCK_SOUND_ID = 1735;
+  const LOCKED_SOUND_ID = 2402;
   /** "You use the key to unlock the cell gate." plays this (capture 2026-11-02 tick 11429). */
   const CELL_UNLOCK_SOUND_ID = 2419;
   // Rev 241 capture 2026-11-02. Drezel's blessings (water tick 11453, the player tick 13629):
@@ -201,6 +205,29 @@ module.exports = function registerPriestInPerilQuest(api) {
   const COFFIN_SPELL_TILES = [new Location(3413, 3486, 2), new Location(3413, 3487, 2)];
   const COFFIN_POUR_SOUND_ID = 1733;
   const COFFIN_POUR_SOUND_DELAY = 30;
+  /**
+   * The message steps live shows in a box: `statement` (messagebox 229) or the item it pictures (objectbox 193), with
+   * the sound that comes with it. Recordings and ticks are in docs/quests/priest-in-peril/README.md. The knock before
+   * the quest, "Doesn't seem like anyone's home." and the knock before the dog is dead are in none of them and follow
+   * the recorded knocks (inferred). Drezel's essence box pictures what he is given (essenceBox).
+   */
+  const MESSAGE_BOXES = new Map([
+    ["ch9R1D", { statement: true, sound: KNOCK_SOUND_ID }],
+    ["I8itCC", { statement: true }],
+    ["VZ0aSK", { statement: true, sound: KNOCK_SOUND_ID }],
+    ["tLDqL4", { statement: true, sound: KNOCK_SOUND_ID }],
+    ["dpW3H0", { statement: true, sound: KNOCK_SOUND_ID }],
+    ["pPDIGQ", { statement: true }], // "You hear someone moving around..."
+    ["GdAlnf", { statement: true, sound: LOCKED_SOUND_ID }], // "The gate is securely locked."
+    ["mzretB", { items: [GOLDEN_KEY_ITEM_ID], sound: LOCKED_SOUND_ID }], // the golden key on the cell gate
+    ["TtVTbz", { items: [IRON_KEY_ITEM_ID] }], // "You use the key to unlock the cell gate."
+    ["q27ghK", { statement: true }], // looking down the well
+    ["0VsEMK", { items: [MURKY_WATER_ITEM_ID] }], // "You fill the bucket from the well."
+    ["feQ9cD", { items: [BLESSED_WATER_ITEM_ID] }], // Drezel's prayer over the water
+    ["Xf1JK6", { items: [BLESSED_WATER_ITEM_ID] }], // "You pour the blessed water over the coffin..."
+    ["R9VGgf", { statement: true }], // Drezel's blessing
+    ["ab5TxS", { statement: true }],
+  ]);
   /** Drezel's cell spawn is on the temple's top floor; the mausoleum one is underground. */
   const MAUSOLEUM_MIN_Y = 9000;
 
@@ -588,6 +615,20 @@ module.exports = function registerPriestInPerilQuest(api) {
     return Number(player.getAttribute(BLESSINGS_ATTRIBUTE)) || 0;
   }
 
+  /** Shows a message step in the box live has for it (MESSAGE_BOXES). */
+  function showRecordedBox(event) {
+    if (event.kind !== "message" || event.handled) return;
+    const box = ESSENCE_MESSAGE_IDS.has(event.stepId) ? essenceBox(event.player) : MESSAGE_BOXES.get(event.stepId);
+    if (!box) return;
+    event.box = box.statement ? { statement: true } : { items: box.items };
+    if (box.sound) Sounds.sendSound(event.player, new Sound(box.sound, 1, 0, 0));
+  }
+
+  /** The recordings hand in pure essence and show it; rune essence shows itself (inferred). */
+  function essenceBox(player) {
+    return { items: [held(player, RUNE_ESSENCE_ITEM_ID) ? RUNE_ESSENCE_ITEM_ID : PURE_ESSENCE_ITEM_ID] };
+  }
+
   /** The transcript's blessing, hand-in and "Quest complete!" steps. */
   function handleAction(event) {
     const { player, npcId, stepId, kind } = event;
@@ -961,19 +1002,12 @@ module.exports = function registerPriestInPerilQuest(api) {
     return true;
   }
 
+  /** The water is poured two ticks after the last step, or at once by a player standing there. */
   function useItemOnCoffin(player, itemId) {
     const stage = quest.getStage(player);
     if (itemId === BLESSED_WATER_ITEM_ID) {
       if (stage !== STAGE_CELL_UNLOCKED) return false;
-      player.getInventory().deleteNumber(BLESSED_WATER_ITEM_ID, 1);
-      player.getInventory().adds(BUCKET_ITEM_ID, 1);
-      quest.setStage(player, STAGE_VAMPYRE_SEALED);
-      player.performAnimation(new Animation(COFFIN_POUR_SEQ_ID));
-      for (const tile of COFFIN_SPELL_TILES) {
-        player.getPacketSender().sendGlobalGraphic(Graphic.delayed(COFFIN_SPELL_GFX_ID, COFFIN_SPELL_GFX_DELAY), tile);
-      }
-      Sounds.sendSound(player, new Sound(COFFIN_POUR_SOUND_ID, 1, COFFIN_POUR_SOUND_DELAY, 0));
-      playPage(player, "talking-to-drezel-with-the-iron-key-pouring-blessed-water-on-the-coffin");
+      afterArrival(api.core, player, () => pourBlessedWater(player));
       return true;
     }
     if (stage >= STAGE_VAMPYRE_SEALED) return false;
@@ -986,6 +1020,19 @@ module.exports = function registerPriestInPerilQuest(api) {
       return true;
     }
     return false;
+  }
+
+  function pourBlessedWater(player) {
+    if (quest.getStage(player) !== STAGE_CELL_UNLOCKED || !held(player, BLESSED_WATER_ITEM_ID)) return;
+    player.getInventory().deleteNumber(BLESSED_WATER_ITEM_ID, 1);
+    player.getInventory().adds(BUCKET_ITEM_ID, 1);
+    quest.setStage(player, STAGE_VAMPYRE_SEALED);
+    player.performAnimation(new Animation(COFFIN_POUR_SEQ_ID));
+    for (const tile of COFFIN_SPELL_TILES) {
+      player.getPacketSender().sendGlobalGraphic(Graphic.delayed(COFFIN_SPELL_GFX_ID, COFFIN_SPELL_GFX_DELAY), tile);
+    }
+    Sounds.sendSound(player, new Sound(COFFIN_POUR_SOUND_ID, 1, COFFIN_POUR_SOUND_DELAY, 0));
+    playPage(player, "talking-to-drezel-with-the-iron-key-pouring-blessed-water-on-the-coffin");
   }
 
   function inspectWell(event) {
@@ -1167,10 +1214,12 @@ module.exports = function registerPriestInPerilQuest(api) {
   api.persistAttribute(MAUSOLEUM_GATE_UNLOCKED_ATTRIBUTE, false);
   api.persistAttribute(AWAITING_BLESSING_ATTRIBUTE, false);
 
+  ignoreInputWhenDue(api);
   api.registerArea(new GuardianRoomArea([GUARDIAN_ROOM]));
   api.onNpcDialogueVariant(selectVariant);
   api.onNpcDialogueCondition(answerCondition);
   api.onCustomEvent("npc-dialogue:hook", handleStartHook);
+  api.onCustomEvent("npc-dialogue:action", showRecordedBox); // before the essence is taken
   api.onCustomEvent("npc-dialogue:action", handleAction);
   api.onCustomEvent("npc-dialogue:line", fillEssenceLine);
   api.onCustomEvent("door:toggle", handleLargeDoor);
