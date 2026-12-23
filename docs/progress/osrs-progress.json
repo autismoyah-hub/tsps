@@ -21650,66 +21650,322 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:The Queen of Thieves"
+              "varp:1672",
+              "varbit:6037",
+              "npc:7926",
+              "npc:7928",
+              "npc:7929",
+              "npc:7905",
+              "npc:7906",
+              "obj:21774"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "c1c47df967b90928b9e3924abe7c9851d37a29f0",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising The Queen of Thieves core flows, refusal/failure states, and logout/recovery edge cases."
+                "Ask Tomas Lawry for the quest without Client of Kourend or 20 Thieving; decline it; ask him, Robert O'Reilly and Devan Rutter again between steps.",
+                "Come to Robert without a stew and bring it later; refuse to hand it over.",
+                "Decline Devan's task. Click the tent doorway before Conrad King is dead.",
+                "Murder Conrad King with different weapons in hand.",
+                "Walk off from the Queen of Thieves after she names herself, and talk to her again.",
+                "Picklock Councillor Hughes' chest many times, with the Thieving level noted; try it early, with a full inventory, with the letter held, and after the hand-in. Read the letter.",
+                "Ask Tomas about the Disciples of Yama as he takes the letter.",
+                "Open the quest journal at every stage; complete the quest with a full inventory."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:217b60fcdf4c450c8b336b8448cf4714",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbit 6037: 1 with \"You've started a new quest\" as Tomas says \"Excellent.\" (t345), 2 as the citizen names Robert (t393), 3 as Robert asks for a stew (t442), 4 with the stew (t468), 5 down the manhole (t506), 6 with Devan's task (t618)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/217b60fcdf4c450c8b336b8448cf4714/?from=338&to=618"
+                  },
+                  {
+                    "id": "rsprox.com:427e2a86dee6450c859eca6217a36def",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-11",
+                    "worldActivity": "normal world 601",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same without the citizen (1 to 3); then 7 four ticks into the murder (t4039), 8 at Devan's line (t4120), 9 and varbit 12145 as she names herself (t4193), 10 (t4260), 11 with the letter (t4456), 12 as Tomas takes it (t4615)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/427e2a86dee6450c859eca6217a36def/?from=3734&to=4615"
+                  },
+                  {
+                    "id": "rsprox.com:d174517363d44f45a4cc72e23763a6b9",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same as the first (t370, t419, t454, t474)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/d174517363d44f45a4cc72e23763a6b9/?from=365&to=474"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the quest starts when \"Yes.\" is chosen, a line early, and without the \"You've started a new quest\" message.",
+                  "On main a poor looking citizen moves the quest on as they are clicked; live does as they name Robert.",
+                  "A refused or declined start: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/the-queen-of-thieves/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:217b60fcdf4c450c8b336b8448cf4714",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk of the route with its menus and chat animations: 107 different lines."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/217b60fcdf4c450c8b336b8448cf4714/?from=247&to=1306"
+                  },
+                  {
+                    "id": "rsprox.com:427e2a86dee6450c859eca6217a36def",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-11",
+                    "worldActivity": "normal world 601",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same without the citizen, with Tomas asked for a reward (t4628-t4638)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/427e2a86dee6450c859eca6217a36def/?from=3655&to=4763"
+                  },
+                  {
+                    "id": "rsprox.com:186dbc795b4348d0b8364e314ba15890",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-14",
+                    "worldActivity": "normal world 466",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same as the second, from the middle of the start."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/186dbc795b4348d0b8364e314ba15890/?from=1441&to=2589"
+                  },
+                  {
+                    "id": "rsprox.com:765b4881d8e34aedad9f98dd647ead40",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-26",
+                    "worldActivity": "normal world 482",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same as the third."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/765b4881d8e34aedad9f98dd647ead40/?from=637&to=1990"
+                  },
+                  {
+                    "id": "rsprox.com:d174517363d44f45a4cc72e23763a6b9",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same as the first."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/d174517363d44f45a4cc72e23763a6b9/?from=277&to=1240"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The words and menus on main are the recorded ones. On main none of the 110 recorded lines has a recorded chat animation of its own.",
+                  "On main the citizens' chat box is headed \"Poor looking man/woman\"; live names the one spoken to.",
+                  "On main \"Why are you still here?\" ends the talk; live's continue opens Lady Shauna's usual menu (217b60fc t1306, d1745173 t1240).",
+                  "Refusals, the stew brought later, the interrupted Queen, the Disciples of Yama and every repeat talk: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/the-queen-of-thieves/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:427e2a86dee6450c859eca6217a36def",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-11",
+                    "worldActivity": "normal world 601",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The manhole and its ladder, both walked up to (t3838-t3843, t3991-t3994, t4074-t4076), the murder with bare hands (t4032-t4043), Devan at the doorway (t4119-t4124), out and in again (t4275, t4727), the chest walked up to (t4450-t4458)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/427e2a86dee6450c859eca6217a36def/?from=3837&to=4727"
+                  },
+                  {
+                    "id": "rsprox.com:217b60fcdf4c450c8b336b8448cf4714",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same scenes with the varbits named; the manhole from beside it (t502, t506); the player busy (12393) from the attempt until the chest closes (t1044-t1050)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/217b60fcdf4c450c8b336b8448cf4714/?from=501&to=1050"
+                  },
+                  {
+                    "id": "rsprox.com:186dbc795b4348d0b8364e314ba15890",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-14",
+                    "worldActivity": "normal world 466",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Conrad murdered \"Softly.\" with magic secateurs in hand: animation 386 and sound 1106 (t1861-t1866); the chest's lock failing (t2279) and then opening from beside it (t2284-t2290)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/186dbc795b4348d0b8364e314ba15890/?from=1663&to=2290"
+                  },
+                  {
+                    "id": "rsprox.com:765b4881d8e34aedad9f98dd647ead40",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-26",
+                    "worldActivity": "normal world 482",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "\"Softly.\" with bare hands (t1128-t1133); the lock failing (t1644) and then opening (t1648-t1654)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/765b4881d8e34aedad9f98dd647ead40/?from=885&to=1654"
+                  },
+                  {
+                    "id": "rsprox.com:d174517363d44f45a4cc72e23763a6b9",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The scenes of the first; the chest from beside it (t990-t997)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/d174517363d44f45a4cc72e23763a6b9/?from=503&to=997"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the manhole starts its climb a tick late for a player who walked up; the ladder's message comes a tick before its climb.",
+                  "On main the chest is tried a tick late by a player already beside it, and lets the player go as it opens, without the busy varbit; live holds them until it closes, two ticks later.",
+                  "On main the lock never fails. It fails in 2 of the 7 recorded tries, too few to give the chance.",
+                  "On main Conrad is always punched. The one recorded player with a weapon in hand used its attack and sound; the other four were unarmed.",
+                  "The doorway before Conrad is dead, the chest's refusals and reading the letter (not on main): no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/the-queen-of-thieves/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:427e2a86dee6450c859eca6217a36def",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-11",
+                    "worldActivity": "normal world 601",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "On continuing her last line: 2,000 coins, then the memoir page, 2,000 Thieving XP, jingle 152, the scroll with the letter at zoom 400, at 78,128, varbits 6038, 12143 and 12144 (t4759); \"Why are you still here?\" as the scroll closes (t4763)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/427e2a86dee6450c859eca6217a36def/?from=4758&to=4763"
+                  },
+                  {
+                    "id": "rsprox.com:217b60fcdf4c450c8b336b8448cf4714",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t1302, t1304)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/217b60fcdf4c450c8b336b8448cf4714/?from=1297&to=1304"
+                  },
+                  {
+                    "id": "rsprox.com:186dbc795b4348d0b8364e314ba15890",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-14",
+                    "worldActivity": "normal world 466",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t2582, t2589)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/186dbc795b4348d0b8364e314ba15890/?from=2576&to=2589"
+                  },
+                  {
+                    "id": "rsprox.com:765b4881d8e34aedad9f98dd647ead40",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-26",
+                    "worldActivity": "normal world 482",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t1959, t1990)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/765b4881d8e34aedad9f98dd647ead40/?from=1954&to=1990"
+                  },
+                  {
+                    "id": "rsprox.com:d174517363d44f45a4cc72e23763a6b9",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t1235, t1237)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/d174517363d44f45a4cc72e23763a6b9/?from=1230&to=1237"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The quest rating prompt live opens with the scroll (interface 983) is not sent on main by any quest.",
+                  "The journal and a reward with a full inventory: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/the-queen-of-thieves/README.md",
+                  "date": "2026-12-22"
+                }
               }
             ]
           }

@@ -2220,7 +2220,7 @@
       }
     },
     "Quests/The Queen of Thieves": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-23",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/The_Queen_of_Thieves",
         "revid": 15380705,
@@ -2228,13 +2228,13 @@
         "latestChangeDate": "2024-01-10"
       },
       "publicArchive": {
-        "query": "text:The Queen of Thieves",
-        "totalHits": 0,
-        "qualifyingHits": 0,
-        "newestQualifyingId": null,
-        "newestQualifyingDate": null,
-        "newestQualifyingRevision": null,
-        "newestQualifyingWorldActivity": null
+        "query": "varp:1672 OR varbit:6037 OR npc:7926 OR npc:7928 OR npc:7929 OR npc:7905 OR npc:7906 OR obj:21774",
+        "totalHits": 8,
+        "qualifyingHits": 6,
+        "newestQualifyingId": "907",
+        "newestQualifyingDate": "2025-11-27",
+        "newestQualifyingRevision": 235,
+        "newestQualifyingWorldActivity": "-"
       }
     },
     "Quests/Ratcatchers": {
