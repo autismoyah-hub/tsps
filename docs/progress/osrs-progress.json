@@ -26980,62 +26980,351 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:Tale of the Righteous"
+              "varp:1729",
+              "varbit:6358",
+              "npc:7596",
+              "npc:7598",
+              "npc:8000",
+              "loc:32502",
+              "loc:32507",
+              "loc:31962"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "942cc64fa81b78d708abd974decd9fd458d08c76",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Tale of the Righteous core flows, refusal/failure states, and logout/recovery edge cases."
+                "Ask Phileas Rimor for the quest without Client of Kourend, 16 Strength or 10 Mining; decline it; ask everyone again between steps.",
+                "In the abandoned prison: hit each crystal with the wrong combat style and from off its line, push the strange device north and south and against each wall, try fists and an ice spell, splash, then leave half-way and come back.",
+                "Use a rope on the crevice, click it without a rope, and answer \"No.\" to its menu.",
+                "Click the magic gate while the corrupt lizardman lives; leave or die during the fight; approach it along different columns.",
+                "Walk away from the completion scroll; complete the quest with a full inventory; open the journal at every stage.",
+                "Hear Istoria's talk to its end."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:44d8e050b28d435994838b4c3f8d6dbf",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 490",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbit 6358: 1 with \"You've started a new quest\" (t486), 3 at Pagida's offer (t651), 4 as the crystals are clean (t772), 6 (t978), 7 (t1112), 8 (t1244), 9 with the rope (t1299), 11 at the altar (t1446), 12 (t1579), 13 (t1731), 14 (t1807), 15 (t2010), 16 in the house (t2084), 17 with the reward (t2198)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/44d8e050b28d435994838b4c3f8d6dbf/?from=440&to=2200"
+                  },
+                  {
+                    "id": "rsprox.com:4489e72b748545f59b1bfe4957adf49f",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-11",
+                    "worldActivity": "normal world 459",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same: 1 (t1898), 3 (t2063), 4 (t2180), 6 (t2384), 7 (t2506), 8 (t2836), 9 (t2936), 11 (t3088), 12 (t3219), 13 (t3362), 14 (t3429), 15 (t3609), 16 (t3683), 17 (t3796)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4489e72b748545f59b1bfe4957adf49f/?from=1850&to=3800"
+                  },
+                  {
+                    "id": "rsprox.com:2cb95ba6b64e4410b2a93b7bb350556b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 333",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same from 3 on: 4 (t1081), 6 (t1393), 7 (t1617), 8 (t1860), 9 (t1930), 10 (t2066), 11 (t2118)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2cb95ba6b64e4410b2a93b7bb350556b/?from=900&to=2120"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main nine of these stages come as a talk opens or an option is chosen; live moves the quest on with the line that says so.",
+                  "On main the start has no \"You've started a new quest\" message.",
+                  "On main varbit 2 is sent for Pagida's offer, where live goes from 1 to 3, and 4 is never sent.",
+                  "On main stage 16 comes in front of the closed door of Phileas' house, at x 1538; live gives it the tick after stepping inside, x 1541 (5 of 5).",
+                  "A refused or declined start: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/tale-of-the-righteous/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:44d8e050b28d435994838b4c3f8d6dbf",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 490",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk of the route with its menus and chat animations."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/44d8e050b28d435994838b4c3f8d6dbf/?from=385&to=2205"
+                  },
+                  {
+                    "id": "rsprox.com:4489e72b748545f59b1bfe4957adf49f",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-11",
+                    "worldActivity": "normal world 459",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4489e72b748545f59b1bfe4957adf49f/?from=1850&to=3800"
+                  },
+                  {
+                    "id": "rsprox.com:2cb95ba6b64e4410b2a93b7bb350556b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 333",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same up to the altar, and Pagida asked again (t921)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2cb95ba6b64e4410b2a93b7bb350556b/?from=880&to=2120"
+                  },
+                  {
+                    "id": "rsprox.com:fbaa54ea908c4aa683981e972b6369d3",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-18",
+                    "worldActivity": "normal world 352",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "From Lord Shiro Shayzien's order to the end."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/fbaa54ea908c4aa683981e972b6369d3/?from=144&to=480"
+                  },
+                  {
+                    "id": "rsprox.com:6a25e3c85741436da4ddc61d997041b8",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-01",
+                    "worldActivity": "normal world 464",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "From the start to the altar."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6a25e3c85741436da4ddc61d997041b8/?from=12790&to=14345"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "The recorded words and menus of the transcript page are the same on main. On main none of its 164 recorded lines has a recorded chat animation of its own.",
+                  "Asked again, Pagida says \"I guess you're wanting me to teleport you to the prison again? Be aware that any items left in the prison will be lost.\" (2cb95ba6 t921); on main the whole first talk is repeated, as that line is not in the transcript.",
+                  "On main \"Need anything else citizen?\" comes before the completion scroll; live says it as the scroll is closed.",
+                  "Istoria's talk, refusals and most repeat talks: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/tale-of-the-righteous/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:44d8e050b28d435994838b4c3f8d6dbf",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 490",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Archeio's and Pagida's teleports (t591, t671), the strange device and its crystals (t681-772), the crevice (t1299-1308), the lizardman's arrival (t1366), the magic gate both ways (t1414, t1465), Duffy's team leaving (t1577-1580)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/44d8e050b28d435994838b4c3f8d6dbf/?from=586&to=1810"
+                  },
+                  {
+                    "id": "rsprox.com:4489e72b748545f59b1bfe4957adf49f",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-11",
+                    "worldActivity": "normal world 459",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same: teleports (t2004, t2078), crystals (t2089-2180), crevice (t2936, t3263), arrival (t2999), gate (t3058, t3107), the team leaving (t3217-3220)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4489e72b748545f59b1bfe4957adf49f/?from=1999&to=3435"
+                  },
+                  {
+                    "id": "rsprox.com:6a25e3c85741436da4ddc61d997041b8",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-01",
+                    "worldActivity": "normal world 464",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Teleports (t13038, t13150), crystals (t13164-13276), crevice (t14176), arrival (t14236)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6a25e3c85741436da4ddc61d997041b8/?from=13035&to=14345"
+                  },
+                  {
+                    "id": "rsprox.com:2cb95ba6b64e4410b2a93b7bb350556b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 333",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Teleports (t903, t946), crystals (t961-1081), crevice (t1930-1941), arrival (t1998), gate (t2074)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2cb95ba6b64e4410b2a93b7bb350556b/?from=898&to=2120"
+                  },
+                  {
+                    "id": "rsprox.com:3191da8428044e688cba2c652e1a1eee",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-20",
+                    "worldActivity": "normal world 439",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Teleports (t12707, t12840); then \"The device cannot be pushed there.\" many times, unsolved."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3191da8428044e688cba2c652e1a1eee/?from=12700&to=12850"
+                  },
+                  {
+                    "id": "rsprox.com:8e5d1c9d81b04461a90324630c1a9a7a",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-17",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Teleports (t13618, t13694); then the same message many times, unsolved."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8e5d1c9d81b04461a90324630c1a9a7a/?from=13610&to=13700"
+                  },
+                  {
+                    "id": "rsprox.com:d5c9e001d17c4dc9b85964168fe95575",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 629",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Duffy's team leaving (t74-77), the crevice with its rope on (t129)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/d5c9e001d17c4dc9b85964168fe95575/?from=50&to=345"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the prison has no strange device and no crystals: its skeleton can be searched at once. Live: the yellow crystal is cleaned by magic from the north, cyan by melee from the south, magenta by ranged from the south, after pushing the device along its track. The four solves take the same order, so the other rules are not shown.",
+                  "On main Phileas Rimor stands in his house twice; live shows one, who also walks about.",
+                  "On main both teleports move the player at once, without live's cast (animation 3865, spotanim 1296, sounds 199 and 200) and three ticks, and Pagida's lands on 1577,10199, live's on 1588,10199. Archeio's landing tile differs in all six recordings.",
+                  "On main the crevice needs the rope used on it; live also attaches it on a click, asks \"Do you want to enter the crevice?\" and plays the rope climbs.",
+                  "On main the magic gate moves the player at once and one way; live walks them three tiles through it, both ways.",
+                  "On main the corrupt lizardman is in the temple as soon as the player enters the cave; live brings it in with a scene as the player comes near.",
+                  "On main Duffy's team vanishes while Duffy is talking; live hides it behind a fade.",
+                  "The pushed boulder rests in the cave on later visits on live (44d8e050 t1635, 4489e72b t3271); not on main.",
+                  "The gate while the lizardman lives and a rope used on the crevice: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/tale-of-the-righteous/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:44d8e050b28d435994838b4c3f8d6dbf",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 490",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Reward and scroll on one tick (t2198): 1 Quest Point, 1,500 Mining XP, 8,000 Coins, A Memoir Page."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/44d8e050b28d435994838b4c3f8d6dbf/?from=2194&to=2206"
+                  },
+                  {
+                    "id": "rsprox.com:4489e72b748545f59b1bfe4957adf49f",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-11",
+                    "worldActivity": "normal world 459",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t3796)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4489e72b748545f59b1bfe4957adf49f/?from=3792&to=3804"
+                  },
+                  {
+                    "id": "rsprox.com:fbaa54ea908c4aa683981e972b6369d3",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-18",
+                    "worldActivity": "normal world 352",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t450)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/fbaa54ea908c4aa683981e972b6369d3/?from=446&to=484"
+                  },
+                  {
+                    "id": "rsprox.com:be1e80f43c344a03bb0a57572c8a9f60",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-01",
+                    "worldActivity": "normal world 351",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t640)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/be1e80f43c344a03bb0a57572c8a9f60/?from=636&to=650"
+                  },
+                  {
+                    "id": "rsprox.com:47cb7ca3962f4eb3be3ced2916a2cf40",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 668",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t592)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/47cb7ca3962f4eb3be3ced2916a2cf40/?from=588&to=600"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "The rewards on main are the recorded ones. On main the completion scroll shows another model and three lines live does not have.",
+                  "The quest rating prompt live opens with the scroll (interface 983) is not sent on main.",
+                  "The journal and a reward with a full inventory: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/tale-of-the-righteous/README.md",
+                  "date": "2026-12-23"
+                }
               }
             ]
           }
