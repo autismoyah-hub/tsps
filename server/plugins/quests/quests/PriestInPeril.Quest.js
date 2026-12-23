@@ -856,6 +856,19 @@ module.exports = function registerPriestInPerilQuest(api) {
     ["Mysterious Voice 2", NpcIdentifiers.MONK_OF_ZAMORAK_6],
   ]);
 
+  // The chat animation live sends with each line, by speaker and words, from ten public rsprox.com recordings
+  // (docs/quests/priest-in-peril/README.md). They agree but for two lines live changed between 2 and 8 November 2026,
+  // which have the newer head. A line repeated in a talk none of
+  // them shows gets the same head there (inferred).
+  const CHATHEADS = require("../data/priest-in-peril-chatheads.json");
+
+  /** Only on this quest's page: Drezel, the King and the player say the same words with other heads elsewhere. */
+  function animateHead(event) {
+    const { playing, step } = event;
+    if (playing?.page !== PAGE || event.expression !== undefined) return;
+    event.expression = typeof step.player === "string" ? CHATHEADS.player[step.player] : CHATHEADS[step.speaker]?.[step.text];
+  }
+
   function showVoiceHeads(event) {
     if (event.npcId !== MYSTERIOUS_VOICE_NPC_ID || event.speakerId != null) return;
     const head = VOICE_HEADS.get(event.step?.speaker);
@@ -1177,6 +1190,7 @@ module.exports = function registerPriestInPerilQuest(api) {
   api.onCustomEvent("door:toggle", handleMausoleumGate);
   api.onCustomEvent("npc-dialogue:line", agreeToKillDog);
   api.onCustomEvent("npc-dialogue:line", showVoiceHeads);
+  api.onCustomEvent("npc-dialogue:line", animateHead);
   api.onCustomEvent("ladders:climb", claimNorthTrapdoorClimb);
   api.onNpcDeath(handleGuardianDeath);
   api.onNpcDeath(handleHoodedMonkDeath);
