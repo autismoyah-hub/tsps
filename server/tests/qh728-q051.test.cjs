@@ -70,7 +70,10 @@ function playerFixture(inventory = inventoryFixture(), start = { x: 2466, y: 349
   const xp = [];
   let location = new core.Location(start.x, start.y, start.z);
   let area = null;
-  const movement = { reset: () => movement, setBlockMovement() {}, addCheckpoint() {} };
+  const movement = {
+    reset: () => movement, setBlockMovement: () => movement, addCheckpoint() {},
+    getBlockMovementGeneration: () => 0, clearHeldStep() {}, stepWhileHeld() {},
+  };
   const dialogue = { startDialogues() {}, reset() {} };
   const sender = new Proxy({}, {
     get(_target, property) {
@@ -86,6 +89,9 @@ function playerFixture(inventory = inventoryFixture(), start = { x: 2466, y: 349
     xp,
     getUsername: () => 'qh728-q051',
     isPlayer: () => true,
+    isRegistered: () => true,
+    isDyingReturn: () => false,
+    getHitpoints: () => 99,
     getAsPlayer() { return this; },
     getIndex: () => 1,
     getArea: () => area,
@@ -160,7 +166,8 @@ function registerPlugin() {
             setPositionToFace() {},
             moveTo() {},
             getCombat: () => ({ attack() {} }),
-            getMovementQueue: () => ({ addCheckpoint() {} }),
+            setScriptedMovement() {},
+            getMovementQueue: () => ({ reset() { return this; }, addCheckpoint() {} }),
             getLocation: () => new core.Location(def.x, def.y, def.z),
             isRegistered: () => true,
           };
@@ -588,7 +595,7 @@ test('Femi sneaks the released player inside and takes 1000 coins only for the p
       'treachery-revealed-sneaking-around-when-talking-to-femi-if-you-helped-her',
       'after the lumber order the gate Femi still sneaks the player in (capture t11576)');
 
-    const player = playerFixture();
+    const player = playerFixture(undefined, { x: 2458, y: 3382, z: 0 }); // beside the cart
     choice(player, FEMI, "Sorry, I'm a bit busy.");
     plugin.quest.setStage(player, 80);
     assert.equal(
