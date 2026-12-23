@@ -111,6 +111,9 @@ module.exports = function registerShadesOfMorttonQuest(api) {
   // Interface 171 is the temple HUD (clientscript 947 reads varps 343-345).
   const TEMPLE_HUD_INTERFACE = 171;
   const OVERLAY_HUD_UID = (161 << 16) | 8;
+  // The HUD is sent what changed every 4 ticks, from the tick after it opens, and waits while a box is open
+  // (rsprox.com ea2716803db74e4eaff10031ee015b01 t21-t230, 5da7a0577277491b8173df00b3aa4767 t27-t243).
+  const HUD_REFRESH_TICKS = 4;
   // Varp 340: bits 1/3 are Quest Helper's partial 207 visible flags (kept as
   // 3/12 with the LostCity-derived 0/2 used flags), bits 5/6 are its permanent
   // 208 flags, and bit 7 is the cache's made_perm_serum, set at the altar.
@@ -128,7 +131,7 @@ module.exports = function registerShadesOfMorttonQuest(api) {
 
   // TUNABLE (unverified). Sanctity is kept in tenths of a percent.
   const BUILD_ATTEMPT_TICKS = 4;
-  const BUILD_SANCTITY_TENTHS = 30; // capture 1846: +2 at once, +1 four ticks later
+  const BUILD_SANCTITY_TENTHS = 30; // capture 1846: 3% in all
   const BUILD_CRAFTING_XP = 76; // tip.it: "around 76 exp per 1% of used building supplies"
   const RESOURCES_PER_SET = 5;
   const REPAIR_IDLE_DECAY_TICKS = 100; // -1% a minute once nobody has built for a minute
@@ -375,8 +378,10 @@ module.exports = function registerShadesOfMorttonQuest(api) {
   // The wall loc each temple wall currently shows (null until first swapped from the cache's).
   const wallObjects = TEMPLE_WALLS.map(() => null);
   let wallStep = 0;
-  // Players who have the temple HUD open.
-  const hudShown = new Set();
+  // Players who have the temple HUD open, and the temple tick of its next refresh.
+  const hudShown = new Map();
+  // The HUD's varps as each client last got them; a login starts at 0 and sends none (ea27 t0).
+  const hudSent = new WeakMap();
 
   const held = (player, itemId, amount = 1) =>
     player.getInventory().getAmount(itemId) >= amount;
@@ -415,7 +420,6 @@ module.exports = function registerShadesOfMorttonQuest(api) {
     player.setAttribute(SANCTITY_TENTHS_ATTRIBUTE, Math.max(0, Math.min(1000, Math.round(tenths))));
     // "shades-of-mortton:full-sanctity" { player }: sanctity just reached 100% (rsprox 1846 t9256).
     if (before < 1000 && sanctityOf(player) === 1000) api.emitCustomEvent("shades-of-mortton:full-sanctity", { player });
-    syncTemple(player);
   }
 
   /** The player's own building resources, 0..100%. Saved, unlike sanctity. */
@@ -425,26 +429,33 @@ module.exports = function registerShadesOfMorttonQuest(api) {
 
   function setResources(player, value) {
     player.setAttribute(TEMPLE_RESOURCES_ATTRIBUTE, Math.max(0, Math.min(100, value)));
-    syncTemple(player);
   }
 
-  function syncTemple(player) {
-    const packet = player.getPacketSender();
-    packet.sendConfig(VARP_TEMPLE_REPAIRED, templeRepaired);
-    packet.sendConfig(VARP_TEMPLE_RESOURCES, resourcesOf(player));
-    packet.sendConfig(VARP_TEMPLE_SANCTITY, Math.floor(sanctityOf(player) / 10));
-  }
-
-  function syncTempleRepairOthers(actor) {
-    for (const player of world.getPlayers()) {
-      if (player && player !== actor) player.getPacketSender().sendConfig(VARP_TEMPLE_REPAIRED, templeRepaired);
+  /** Sends the HUD what changed, unless a chat box is open: then it waits for the box to close. */
+  function refreshHud(player) {
+    if (player.getPacketSender().getChatboxGroupId?.() >= 0) return;
+    hudShown.set(player, templeTicks + HUD_REFRESH_TICKS);
+    const sent = hudSent.get(player) ?? new Map();
+    hudSent.set(player, sent);
+    for (const [varp, value] of [
+      [VARP_TEMPLE_REPAIRED, templeRepaired],
+      [VARP_TEMPLE_RESOURCES, resourcesOf(player)],
+      [VARP_TEMPLE_SANCTITY, Math.floor(sanctityOf(player) / 10)],
+    ]) {
+      if ((sent.get(varp) ?? 0) === value) continue;
+      sent.set(varp, value);
+      player.getPacketSender().sendConfig(varp, value);
     }
+  }
+
+  /** A box closing sends a refresh it held back on the same tick (ea27 t226). */
+  function refreshHeldHud({ player }) {
+    if (hudShown.get(player) <= templeTicks) refreshHud(player);
   }
 
   function showHud(player) {
     if (hudShown.has(player)) return;
-    hudShown.add(player);
-    syncTemple(player);
+    hudShown.set(player, templeTicks + 1);
     player.getPacketSender().sendSubInterface(OVERLAY_HUD_UID, TEMPLE_HUD_INTERFACE, 1);
   }
 
@@ -506,17 +517,14 @@ module.exports = function registerShadesOfMorttonQuest(api) {
     const next = Math.max(0, Math.min(100, value));
     if (next === templeRepaired) return;
     templeRepaired = next;
-    for (const player of world.getPlayers()) {
-      if (player) player.getPacketSender().sendConfig(VARP_TEMPLE_REPAIRED, templeRepaired);
-    }
     refreshWalls();
     refreshAltar();
   }
 
-  /** Once a tick: HUD in the temple area, idle repair decay and sanctity decay. */
+  /** Once a tick: HUD in the temple area and its refresh, idle repair decay and sanctity decay. */
   function templeTick() {
     templeTicks++;
-    for (const player of [...hudShown]) {
+    for (const player of [...hudShown.keys()]) {
       if (!isOnline(player) || !inTempleArea(player)) hideHud(player);
     }
     for (const player of world.getPlayers()) {
@@ -531,6 +539,9 @@ module.exports = function registerShadesOfMorttonQuest(api) {
     if (templeRepaired > 0 && templeTicks - lastBuildTick >= REPAIR_IDLE_DECAY_TICKS &&
         templeTicks % REPAIR_IDLE_DECAY_TICKS === 0) {
       setTempleRepaired(templeRepaired - 1);
+    }
+    for (const [player, due] of [...hudShown]) {
+      if (due <= templeTicks) refreshHud(player);
     }
   }
 
@@ -1453,10 +1464,10 @@ module.exports = function registerShadesOfMorttonQuest(api) {
       player.sendMessage(REPAIR_MATERIALS_MESSAGE);
       return;
     }
-    if (stage < STAGE_REBUILD_TEMPLE) quest.setStage(player, STAGE_REBUILD_TEMPLE);
     showHud(player);
-    // Capture 1846: the click's first build lands at once (+1% repair, +2% sanctity).
+    // Capture 1846: the click's first build lands at once.
     repeatAction(player, BUILD_ATTEMPT_TICKS, () => {
+      if (player.getHitpoints?.() <= 0 || player.isTeleportingReturn?.()) return false;
       lastBuildTick = templeTicks;
       const boost = hammerBoost(player);
       if (boost === null) {
@@ -1472,6 +1483,8 @@ module.exports = function registerShadesOfMorttonQuest(api) {
       const level = player.getSkillManager().getCurrentLevel(Skill.CRAFTING) + boost;
       const chance = Math.max(0.25, Math.min(0.6, 0.25 + (level - REPAIR_CRAFTING_LEVEL) / 200));
       if (Math.random() >= chance) return true;
+      // The first build, not the click (ea27 t20-t23, 5da7 t26-t29).
+      if (quest.getStage(player) < STAGE_REBUILD_TEMPLE) quest.setStage(player, STAGE_REBUILD_TEMPLE);
       setResources(player, resourcesOf(player) - 1);
       setTempleRepaired(templeRepaired + 1);
       player.getSkillManager().addExperiences(Skill.CRAFTING, BUILD_CRAFTING_XP);
@@ -1480,12 +1493,7 @@ module.exports = function registerShadesOfMorttonQuest(api) {
         gain = Math.round(gain * FLAMTAER_BRACELET_SANCTITY);
         useBraceletCharge(player);
       }
-      // Capture 1846: most of the sanctity at once, the last 1% four ticks later.
-      setSanctity(player, sanctityOf(player) + gain - 10);
-      later(4, () => {
-        if (isOnline(player)) setSanctity(player, sanctityOf(player) + 10);
-        if (isOnline(player)) checkAltarUnlock(player);
-      });
+      setSanctity(player, sanctityOf(player) + gain);
       checkAltarUnlock(player);
       return true;
     }, ACTION_REPAIR);
@@ -1678,7 +1686,7 @@ module.exports = function registerShadesOfMorttonQuest(api) {
     // Wiki: sanctity is lost on logout.
     player.setAttribute(SANCTITY_TENTHS_ATTRIBUTE, 0);
     hudShown.delete(player);
-    syncTemple(player);
+    hudSent.delete(player);
     syncCuredNpcs(player);
     startTempleTask();
   }
@@ -1735,6 +1743,7 @@ module.exports = function registerShadesOfMorttonQuest(api) {
   api.onNpcDeath(handleNpcDeath);
   api.onCustomEvent("shades-of-mortton:pyre-logs", pyreLogsPlaced);
   api.onCustomEvent("shades-of-mortton:cremated", cremated);
+  api.onCustomEvent("interface:closed", refreshHeldHud);
   api.onRegionLoaded(installAltar);
   api.onPlayerLogin(handleLogin);
 };

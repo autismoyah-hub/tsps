@@ -124,6 +124,7 @@ function setup(pluginPath) {
   const sender = new Proxy({
     sendVarbit(id, value) { varbits.set(id, value); return sender; },
     sendConfig(id, value) { configs.set(id, value); return sender; },
+    getChatboxGroupId: () => -1,
     closeSubInterface() { return sender; },
     sendInterfaceRemoval() { return sender; },
     sendInterface() { return sender; },
@@ -400,10 +401,18 @@ test('Spirits of the Elid migrates old stages and recovers lost key, robes and s
   assert.equal(h.inventory.get(I.TORN_ROBE), 1, 'lost torn robes can be recovered');
 });
 
+/** The temple's own ticks until its status has been sent again: it sends what changed every 4. */
+function templeStatus(h) {
+  const temple = h.tasks.find((task) => !task.run && typeof task.execute === "function");
+  for (let i = 0; i < 5; i++) temple.execute();
+}
+
 test("Shades of Mort'ton repairs to native 100/20, sanctifies serum and completes once at 85", () => {
   const h = setup('../plugins/quests/quests/ShadesOfMortton.Quest');
   const I = h.core.ItemIdentifiers, O = h.core.ObjectIdentifiers, N = h.core.NpcIdentifiers;
   h.quest.setStage(h.player, 50);
+  h.login();
+  h.setLocation(3505, 3316);
   h.give(I.HAMMER, 1);
   h.object(O.BROKEN_WALL);
   assert.match(h.messages.at(-1), /material resource pool/);
@@ -418,7 +427,6 @@ test("Shades of Mort'ton repairs to native 100/20, sanctifies serum and complete
   const builds = () => h.xp.filter((entry) => entry.skill === h.core.Skill.CRAFTING && entry.amount === 76).length;
   try {
     h.object(O.BROKEN_WALL);
-    assert.equal(h.configs.get(343), 1, 'the first build lands at once');
     assert.equal(h.quest.getStage(h.player), 55);
     assert.equal(builds(), 1);
     h.object(O.BROKEN_WALL);
@@ -429,8 +437,9 @@ test("Shades of Mort'ton repairs to native 100/20, sanctifies serum and complete
     Math.random = random;
   }
   assert.equal(builds(), 100, 'one build attempt per interval, not one per click');
+  templeStatus(h);
   assert.equal(h.configs.get(343), 100);
-  assert.equal(h.configs.get(344), 0, 'every set went into the resource pool and was spent');
+  assert.equal(h.attrs.get('shades-of-mortton:temple-resources'), 0, 'every set went into the resource pool and was spent');
   assert.equal(h.inventory.get(I.LIMESTONE_BRICK), 0);
   assert.ok(h.configs.get(345) >= 20);
   assert.equal(h.quest.getStage(h.player), 60);
@@ -600,8 +609,10 @@ test("Shades of Mort'ton migrates old saves and publishes the native 207/208 cur
   temple.quest.setStage(temple.player, 60);
   temple.attrs.set('quest.shades_of_mortton.met_razmire', 'cured');
   temple.login();
-  assert.equal(temple.configs.get(343), 0, 'legacy quest state cannot set a world repair percentage');
-  assert.equal(temple.configs.get(345), 0, 'sanctity is lost on logout (Wiki)');
+  temple.setLocation(3505, 3316);
+  templeStatus(temple);
+  assert.equal(temple.configs.get(343), undefined, 'legacy quest state cannot set a world repair percentage');
+  assert.equal(temple.configs.get(345), undefined, 'sanctity is lost on logout (Wiki)');
   assert.ok((temple.configs.get(340) & 12) !== 0, 'old cured-NPC saves rebuild varp 340');
 
   const cured = setup('../plugins/quests/quests/ShadesOfMortton.Quest');
@@ -637,10 +648,12 @@ test("Shades of Mort'ton migrates old saves and publishes the native 207/208 cur
   assert.equal(restored & 0b1111, 0, 'login does not invent a partial 207 mask');
 });
 
-test("Shades of Mort'ton first repair gives the captured 1% repair / 2% sanctity, then a sanctity tick", () => {
+test("Shades of Mort'ton first repair gives 1% repair and 3% sanctity, shown at the status's next refresh", () => {
   const h = setup('../plugins/quests/quests/ShadesOfMortton.Quest');
   const I = h.core.ItemIdentifiers, O = h.core.ObjectIdentifiers;
   h.quest.setStage(h.player, 55);
+  h.login();
+  h.setLocation(3505, 3316);
   h.give(I.HAMMER, 1);
   h.give(I.LIMESTONE_BRICK, 1);
   h.give(I.PLANK, 1);
@@ -652,12 +665,12 @@ test("Shades of Mort'ton first repair gives the captured 1% repair / 2% sanctity
   } finally {
     Math.random = random;
   }
+  assert.equal(h.configs.get(343), undefined, 'nothing is sent as it opens');
+  h.setLocation(3506, 3316); // stepping away ends the building
+  h.runTasks();
+  templeStatus(h);
   assert.equal(h.configs.get(343), 1);
   assert.equal(h.configs.get(344), 4, 'one set is 5% resources and the build spent 1%');
-  assert.equal(h.configs.get(345), 2);
-  h.setLocation(3432, 2930); // stepping away ends the building
-  h.runTasks();
-  assert.equal(h.configs.get(343), 1);
   assert.equal(h.configs.get(345), 3);
 });
 
@@ -1094,8 +1107,8 @@ test("Shades: sanctity reaching 100% is reported once, and a build at 100% repor
     return { sanctity: a.attrs.get("shades-of-mortton:sanctity-tenths"), full, player: a.player };
   };
   const short = build(960);
-  assert.equal(short.sanctity, 980, "a build adds 3% at once and 1% four ticks later");
-  assert.deepEqual(short.full, [], "98% is not full");
+  assert.equal(short.sanctity, 990, "a build adds 3%");
+  assert.deepEqual(short.full, [], "99% is not full");
   const crossing = build(990);
   assert.equal(crossing.sanctity, 1000);
   assert.deepEqual(crossing.full, [crossing.player], "reaching 100% reports it once");
@@ -1119,15 +1132,22 @@ test("Shades repair registrations do not seed a new world from player saves", ()
   } finally {
     Math.random = random;
   }
+  a.login();
+  a.setLocation(3505, 3316);
+  templeStatus(a);
   assert.equal(a.configs.get(343), 1);
   b.quest.setStage(b.player, 60);
   b.attrs.set('shades-of-mortton:temple-repaired', 84);
   b.attrs.set('shades-of-mortton:temple-sanctity', 31);
   b.login();
-  assert.equal(b.configs.get(343), 0, 'old personal repair does not seed this world');
-  assert.equal(b.configs.get(345), 0, 'old saved sanctity is dropped: sanctity is lost on logout (Wiki)');
+  b.setLocation(3505, 3316);
+  templeStatus(b);
+  assert.equal(b.configs.get(343), undefined, 'old personal repair does not seed this world');
+  assert.equal(b.configs.get(345), undefined, 'old saved sanctity is dropped: sanctity is lost on logout (Wiki)');
   assert.equal(b.quest.getStage(b.player), 60, 'prior altar eligibility remains personal');
+  a.configs.clear();
   a.login();
+  templeStatus(a);
   assert.equal(a.configs.get(343), 1, 'the first registration retains its own repair state');
 });
 
@@ -1196,9 +1216,12 @@ test("Shades repair fans out between real world players and preserves personal s
   quest.setStage(b.player, 55);
   b.player.setAttribute('shades-of-mortton:temple-sanctity', 11);
   for (const f of [a, b]) PluginManager.emitPlayerLogin({ player:f.player, username:f.player.getUsername(), isNewAccount:false });
-  assert.equal(a.configs.get(343), 0);
-  assert.equal(b.configs.get(343), 0, 'both online players start in the same unbuilt world');
-  assert.equal(b.configs.get(345), 0, 'sanctity is lost on logout (Wiki), so an old saved value is not restored');
+  // The status is sent what changed every 4 ticks.
+  const status = () => { for (let i = 0; i < 5; i++) World.process(); };
+  status();
+  assert.equal(a.configs.get(343), undefined);
+  assert.equal(b.configs.get(343), undefined, 'both online players start in the same unbuilt world');
+  assert.equal(b.configs.get(345), undefined, 'sanctity is lost on logout (Wiki), so an old saved value is not restored');
   const inventory = a.player.getInventory();
   for (const [id, count] of [[I.HAMMER, 1], [I.LIMESTONE_BRICK, 1], [I.PLANK, 1], [I.SWAMP_PASTE, 5]]) {
     inventory.add(new core.Item(id, count), true);
@@ -1212,17 +1235,16 @@ test("Shades repair fans out between real world players and preserves personal s
   assert.equal(repair(), true, 'registered object handler receives the repair action');
   for (const id of [I.LIMESTONE_BRICK, I.PLANK, I.SWAMP_PASTE]) assert.equal(inventory.getAmount(id), 0);
   assert.equal(inventory.getAmount(I.HAMMER), 1);
+  a.player.setLocation(aside); // stepping away ends the build loop
+  status();
   assert.equal(a.configs.get(344), 4, 'the set became 5% resources, 1% of it built');
   assert.equal(a.configs.get(343), 1);
   assert.equal(b.configs.get(343), 1, 'online observer receives the shared percentage');
-  assert.equal(a.configs.get(345), 2);
-  assert.equal(b.configs.get(345), 0, 'observer sanctity is not the contributor sanctity');
+  assert.equal(a.configs.get(345), 3);
+  assert.equal(b.configs.get(345), undefined, 'observer sanctity is not the contributor sanctity');
   assert.equal(quest.getStage(b.player), 55, 'observation grants no quest progress');
-  a.player.setLocation(aside); // stepping away ends the build loop
-  for (let i = 0; i < 4; i++) World.process();
-  assert.equal(a.configs.get(345), 3, 'the actual delayed task updates only the contributor');
+  status();
   assert.equal(a.configs.get(343), 1, 'nobody is building any more');
-  assert.equal(b.configs.get(345), 0);
 
   const peerInventory = b.player.getInventory();
   for (const [id, count] of [[I.HAMMER, 1], [I.LIMESTONE_BRICK, 1], [I.PLANK, 1], [I.SWAMP_PASTE, 5]]) {
@@ -1233,47 +1255,56 @@ test("Shades repair fans out between real world players and preserves personal s
   for (const id of [I.LIMESTONE_BRICK, I.PLANK, I.SWAMP_PASTE]) assert.equal(peerInventory.getAmount(id), 0);
   assert.equal(peerInventory.getAmount(I.HAMMER), 1);
   b.player.setLocation(aside);
+  status();
   assert.equal(a.configs.get(343), 2);
   assert.equal(b.configs.get(343), 2, 'both contributions accumulate in the same world');
   assert.equal(a.configs.get(345), 3);
-  assert.equal(b.configs.get(345), 2);
+  assert.equal(b.configs.get(345), 3);
 
   assert.equal(World.getPlayers().removes(b.player), true);
   a.player.setLocation(atWall);
   assert.equal(repair(), true, 'a builds from the resources left in their pool');
   a.player.setLocation(aside);
+  status();
   assert.equal(a.configs.get(343), 3);
   assert.equal(a.configs.get(344), 3);
   assert.equal(b.configs.get(343), 2, 'offline observers do not receive fan-out');
   assert.equal(World.getPlayers().add(b.player), true);
   b.player.needsPlacement = false;
+  b.configs.clear(); // a client starts at 0
   PluginManager.emitPlayerLogin({ player:b.player, username:b.player.getUsername(), isNewAccount:false });
-  assert.equal(b.configs.get(343), 3, 'login sends the current world state');
-  assert.equal(b.configs.get(345), 0, 'logging out lost the peer\'s sanctity');
+  assert.equal(b.configs.get(343), undefined, 'the login itself sends none of the status');
+  status();
+  assert.equal(b.configs.get(343), 3, 'the status has the current world state');
+  assert.equal(b.configs.get(345), undefined, 'logging out lost the peer\'s sanctity');
   assert.equal(b.configs.get(344), 4, 'resources are kept across logout');
   assert.equal(quest.getStage(b.player), 55);
 
+  // At 99 no level-up box opens: the status waits while one does.
+  a.player.getSkillManager().setExperience(core.Skill.CRAFTING, core.SkillManager.getExperienceForLevel(99));
+  a.player.getSkillManager().setMaxLevels(core.Skill.CRAFTING, 99, false);
   // Restock a set at a time so the real inventory can hold the materials.
   a.player.getEquipment().setItem(core.Equipment.HANDS_SLOT, new core.Item(I.FLAMTAER_BRACELET));
   a.player.setLocation(atWall);
   assert.equal(repair(), true);
   for (let i = 0; i < 1000 && a.configs.get(343) < 100; i++) {
-    if (a.configs.get(344) === 0) {
+    if (a.player.getAttribute('shades-of-mortton:temple-resources') === 0) {
       for (const [id, count] of [[I.LIMESTONE_BRICK, 1], [I.PLANK, 1], [I.SWAMP_PASTE, 5]]) {
         inventory.add(new core.Item(id, count), true);
         assert.equal(inventory.getAmount(id), count);
       }
       assert.equal(repair(), true);
-      assert.equal(a.configs.get(344), 4, 'restocking adds one set and uses one build');
+      assert.equal(a.player.getAttribute('shades-of-mortton:temple-resources'), 4, 'restocking adds one set and uses one build');
     }
     World.process();
   }
   a.player.setLocation(aside);
+  status();
   assert.equal(a.configs.get(343), 100);
   assert.equal(b.configs.get(343), 100);
   assert.equal(quest.getStage(a.player), 60, 'the eligible contributor receives their own quest credit');
   assert.equal(quest.getStage(b.player), 55, 'a shared 100 percent does not grant observer quest credit');
-  assert.equal(b.configs.get(345), 0);
+  assert.equal(b.configs.get(345), undefined);
 });
 
 test('Spirits dungeon doors and cleared channels leave a route back outside', () => {
