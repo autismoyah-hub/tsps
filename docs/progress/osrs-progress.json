@@ -9667,7 +9667,7 @@
                 ],
                 "uncovered": [
                   "On main the vine and the wall start a tick early for a player who walked up, and the vine's animation comes with its line for one already beside it. On main the wall rolls every 6 ticks; live's 13 waits are 2 to 10. On main the player leaves the cave a tick after the box closes; live on the same tick.",
-                  "The vine's chance is a fitted 0.9 on main. The five recordings found the herb on 5 of 8 rolls at Herblore 31 to 65, and the Wiki quotes 4% at level 1 to 86% at 99.",
+                  "The vine's chance is a fitted 0.9 on main. The five recordings found the herb on 5 of 9 rolls at Herblore 31 to 65, and the Wiki quotes 4% at level 1 to 86% at 99.",
                   "Regrowth, searches before they are asked for, a full inventory, turning down the cave and leaving mid-search: no public recording found."
                 ],
                 "audit": {
