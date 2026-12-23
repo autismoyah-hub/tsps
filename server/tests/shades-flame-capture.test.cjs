@@ -146,10 +146,12 @@ test("a refresh due while the serum's box is open comes as it closes, and the ne
   await f.connection.dispatch([{ type: "dialogue_continue", widgetId: group << 16, childIndex: -1 }]);
   h.tick(f);
   const closed = f.tick;
-  assert.deepEqual(shownSanctity(f, at), [[closed - at, 24]], "sent as it closes");
-  f.player.setAttribute(SANCTITY, 230);
+  // 34% less the serum's 10%, and 1% less again when the minute turns while the box is open.
+  assert.ok([230, 240].includes(sanctity(f)));
+  assert.deepEqual(shownSanctity(f, at), [[closed - at, sanctity(f) / 10]], "sent as it closes");
+  f.player.setAttribute(SANCTITY, 220);
   for (let n = 0; n < 5; n++) h.tick(f);
-  assert.deepEqual(shownSanctity(f, closed + 1).map(([after, value]) => [after + 1, value]), [[4, 23]]);
+  assert.deepEqual(shownSanctity(f, closed + 1).map(([after, value]) => [after + 1, value]), [[4, 22]]);
 });
 
 /** Changes the sanctity every tick, so each refresh is seen, and returns the ticks (from the next one) it was sent on. */
