@@ -19,7 +19,7 @@
  * capture's. A logout (or a server stop) inside it leaves the player at 2438,3163 with the scene
  * unseen, so the next climb plays it again.
  */
-const { createQuestScenes } = require("../QuestScenes");
+const { createQuestScenes, holdSceneClicks } = require("../QuestScenes");
 
 const PAGE = "Observatory Quest";
 const VARIANT = "entering-the-observatory";
@@ -140,6 +140,8 @@ module.exports = function createObservatoryCutscene(api, { onSeen }) {
   const Scenes = createQuestScenes(api, { onEnd: sceneEnded, recoveryAttribute: SCENE_EXIT_ATTRIBUTE });
   /** player -> { professor, segment }, while the scene plays. */
   const playing = new Map();
+  // Its next part follows from the open line, so nothing but a continue may close one.
+  holdSceneClicks(api, (player) => playing.has(player));
 
   function steps() {
     const variant = loadTranscripts(api)?.[PAGE]?.variants?.[VARIANT];
@@ -307,18 +309,21 @@ module.exports = function createObservatoryCutscene(api, { onSeen }) {
     player.getDialogueManager().startDialogues(chain);
   }
 
-  /** Back on the real map, still faded out; the last events fade in and let go. */
+  /**
+   * Back on the real map, still faded out. The side tabs, the menus, the minimap and the camera are back on that tick
+   * (rsprox.com 6fda120d t1711; five more in the docs README); the player is held until the fade is gone.
+   */
   function exit(player, state) {
     state.exiting = true;
     Scenes.end(player, false);
     player.moveTo(new Location(...EXIT));
-    Scenes.controls(player, true, true);
+    player.getMovementQueue().setBlockMovement(true);
     Scenes.later(player, 1, () => Scenes.fade(player, false));
     Scenes.later(player, 4, () => {
       if (playing.get(player) !== state) return;
       playing.delete(player);
       Scenes.closeFade(player);
-      Scenes.controls(player, false);
+      player.getMovementQueue().setBlockMovement(false);
     });
   }
 
