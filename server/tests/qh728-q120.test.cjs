@@ -277,11 +277,12 @@ test('Dad surrenders instead of dying, then will not fight or talk', () => {
   let reset = 0;
   let hitpoints = 0;
   p.getCombat = () => ({ reset: () => { reset++; }, getTarget: () => dad });
+  Object.assign(p, { isPlayer: () => true, isRegistered: () => true, getHitpoints: () => 99 });
   const dad = {
     getId: () => K.DAD,
     getMaxHitpoints: () => 120,
     setHitpoints: value => { hitpoints = value; },
-    getCombat: () => ({ getKiller: () => p, reset: () => { reset++; }, clearDamageMap: noop }),
+    getCombat: () => ({ getKiller: () => p, getTarget: () => p, reset: () => { reset++; }, clearDamageMap: noop }),
   };
   const event = { npc: dad, preventDeath: false };
   h.beforeDeath.forEach(handler => handler(event));
