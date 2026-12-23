@@ -40,8 +40,23 @@ From the user's capture 20261110T110141-5ab63b4 (revision 242, start to finish).
   and the stage moves with the professor's next line. The mould hand-in (1013) starts at "Did you bring me the
   mould?"; the glass comes back in an item box (1023). The lens hand-in asks "Is the lens finished?" first (1038),
   and the lens and mould go at the closing message box, after a fade (1045-1047).
-- **Dungeon stairs (227-239):** the surface stairs open cws_warning_9 (interface 560), counting each showing in
-  varbit 3859; Proceed closes it and the player is below two ticks later.
+- **Dungeon stairs (227-239):** the surface stairs open cws_warning_9 (interface 560), counting each showing in varbit
+  3859; Proceed closes it and the player is below on the next tick, in all 13 recorded descents ([a9b64555
+  t4862-4863](https://rsprox.com/recordings/a9b6455537984b13a826b1e85179f995/?from=4854&to=4875#t4862), [76224f49
+  t12671-12672](https://rsprox.com/recordings/76224f498a3f477ba7cd59ff7be580f8/?from=12663&to=12684#t12671), [3feb9315
+  t17963-17964](https://rsprox.com/recordings/3feb9315596347b8b5c75fbf3080178d/?from=17955&to=17976#t17963), [36c98a27
+  t9185-9186](https://rsprox.com/recordings/36c98a27a4b94de0876a59342c1129e2/?from=9177&to=9198#t9185), [077a870d
+  t9538-9539](https://rsprox.com/recordings/077a870d54774c10ab03f6426de8bc2b/?from=9530&to=9551#t9538), [6fda120d
+  t1445-1446](https://rsprox.com/recordings/6fda120df59944eb819955286a075c63/?from=1437&to=1458#t1445), [2a59f747
+  t759-760](https://rsprox.com/recordings/2a59f747c2a14bbb8db78e853b8a30cb/?from=751&to=772#t759) and six more). The
+  stairs and the stove answer a tick later for a player who has just walked up ([76224f49
+  t12823-12825](https://rsprox.com/recordings/76224f498a3f477ba7cd59ff7be580f8/?from=12815&to=12837#t12823), [6fda120d
+  t1546-1548](https://rsprox.com/recordings/6fda120df59944eb819955286a075c63/?from=1538&to=1560#t1546), [76224f49
+  t13391-13393](https://rsprox.com/recordings/76224f498a3f477ba7cd59ff7be580f8/?from=13383&to=13405#t13391)) and at
+  once for one who stands there ([6fda120d
+  t675](https://rsprox.com/recordings/6fda120df59944eb819955286a075c63/?from=667&to=687#t675), [6fda120d
+  t1724](https://rsprox.com/recordings/6fda120df59944eb819955286a075c63/?from=1716&to=1736#t1724)). The Observatory's
+  stairs land on 2442,3159 upstairs in all six recordings that climb them.
 - **Chests (466-717):** Open: "You open the chest.", 536, loc anim 6851, sound 52, the open loc a tick later.
   Search: 6840, then two ticks later "The chest is empty." or the key's item box ("You find a kitchen key.", key
   given on its continue), or "You already have a kitchen key." / "Another one will be of no use." Close: "You close
