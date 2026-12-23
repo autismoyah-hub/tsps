@@ -20,4 +20,3 @@ From four public rsprox.com recordings on normal worlds, revision 243, which agr
   straight to the link and on from there.
 - **Inferred:** without 46 Magic the link plays without its last box and `eyeglo_quest` stays at 5; asked again after his disc, Hazelmere
   links minds in the same way (the transcript says he does; no public recording shows either).
-- What live sends on those ticks and is not sent here: the `busy` varbit (12393).
