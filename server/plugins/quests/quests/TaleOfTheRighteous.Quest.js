@@ -323,7 +323,7 @@ module.exports = function registerTaleOfTheRighteousQuest(api) {
     quest.setStage(player, STAGE_STARTED);
   }
 
-  // The chat animation live sends with each line, by speaker and words: nine public rsprox.com recordings
+  // The chat animation live sends with each line, by speaker and words: ten public rsprox.com recordings
   // (docs/quests/tale-of-the-righteous/README.md), which agree on every line they show. A line repeated in a talk
   // none of them shows gets the same head there (inferred).
   const CHATHEADS = require("../data/tale-of-the-righteous-chatheads.json");
