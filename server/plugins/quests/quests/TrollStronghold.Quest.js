@@ -97,7 +97,7 @@ function wakePickpocketGuard(request) {
 module.exports = function registerTrollStrongholdQuest(api) {
   const {
     Skill, Location, GameObject, ObjectManager, ItemIdentifiers, NpcIdentifiers, ObjectIdentifiers,
-    World, TaskManager, CountdownTask, Sound, Sounds, Area, Boundary, Animation, CacheDefinitions,
+    World, Task, TaskManager, CountdownTask, Sound, Sounds, Area, Boundary, Animation, CacheDefinitions,
   } = api.core;
   const { registerQuest, refreshQuestList, startTranscript } = require("../QuestRuntime");
   const { startDialogue } = require("../../npcs/NpcDialogues.plugin.js");
@@ -554,12 +554,84 @@ module.exports = function registerTrollStrongholdQuest(api) {
     return true;
   }
 
-  /** Wiki: once Dad has been defeated he can no longer be attacked. */
+  /** The player has taken up Dad's challenge; anyone who has beaten him has. */
+  const DAD_ACCEPTED_ATTRIBUTE = "troll-stronghold:dad-accepted";
+  const VARBIT_DAD_ACCEPTED = 3;
+  const VARBIT_DAD_BEATEN = 5;
+  const DAD_ACCEPTED_TEXT = "Tiny human brave. Dad squish!";
+  const DAD_ACCEPTED_BY_ATTACK_ACTION_ID = "troll-stronghold:accepted-by-attack";
+  /** Players who continued the line their Attack brought up, rather than closing it. */
+  const continuedDadsLine = new WeakSet();
+
+  const acceptedChallenge = (player) => player.getAttribute(DAD_ACCEPTED_ATTRIBUTE) === true || dadDefeated(player);
+
+  function syncDadFight(player) {
+    player.getPacketSender().sendVarbit(VARBIT_DAD_ACCEPTED, acceptedChallenge(player) ? 1 : 0);
+    player.getPacketSender().sendVarbit(VARBIT_DAD_BEATEN, dadDefeated(player) ? 1 : 0);
+  }
+
+  function acceptChallenge(player) {
+    player.setAttribute(DAD_ACCEPTED_ATTRIBUTE, true);
+    syncDadFight(player);
+  }
+
+  /**
+   * The first Attack takes up Dad's challenge (ddea51bf t515, eccb0e89 t479, 13e499ba t7433, 6246aaf5 t22032);
+   * the next ones just attack. Once he has been defeated he can no longer be attacked.
+   */
   function attackDad(event) {
-    const { player, npcId } = event;
-    if (npcId !== DAD_NPC_ID || !dadDefeated(player)) return;
-    player.sendMessage(DAD_REFIGHT_MESSAGE);
-    event.handled = true;
+    const { player, npc, npcId } = event;
+    if (npcId !== DAD_NPC_ID) return;
+    if (dadDefeated(player)) {
+      player.sendMessage(DAD_REFIGHT_MESSAGE);
+      event.handled = true;
+    } else if (quest.getStage(player) >= STAGE_STARTED && !acceptedChallenge(player)) {
+      event.handled = true;
+      acceptByAttack(player, npc);
+    }
+  }
+
+  /** Dad's answer, then the fight on the tick after it is gone, continued or not (6246aaf5 t22036). */
+  function acceptByAttack(player, dad) {
+    acceptChallenge(player);
+    player.getMovementQueue().reset();
+    continuedDadsLine.delete(player);
+    startTranscript(api, player, DAD_NPC_ID, PAGE, DAD_ARENA_VARIANT, acceptedLine, dad);
+    const manager = player.getDialogueManager();
+    const line = manager.getCurrent();
+    const task = new Task(1, player);
+    task.execute = () => {
+      if (line && manager.getCurrent() === line) return;
+      task.stop();
+      startDadFight(player, dad, continuedDadsLine.delete(player));
+    };
+    TaskManager.submit(task);
+  }
+
+  const acceptedLine = (steps) => steps.flatMap((step) => step.options ?? []).flatMap((option) => option.steps ?? [])
+    .filter((step) => step.text === DAD_ACCEPTED_TEXT)
+    .concat({ type: "action", id: DAD_ACCEPTED_BY_ATTACK_ACTION_ID, text: "" });
+
+  /** His roar and the arrow over him; the player fights too unless they turned to something else. */
+  function startDadFight(player, dad, playerAttacks) {
+    if (!player.isRegistered() || player.getHitpoints() <= 0 || !arena.hasMember(player) || dadDefeated(player)) return;
+    if (player.isTeleportingReturn() || !dad?.isRegistered() || dad.getHitpoints() <= 0) return;
+    const at = dad.getLocation();
+    const sender = player.getPacketSender();
+    sender.sendAreaSound(DAD_FIGHT_SOUND_ID, at.getX(), at.getY(), at.getZ(), 1, 0, DAD_FIGHT_SOUND_RANGE);
+    sender.sendEntityHint(dad);
+    pointedAtDad.add(player);
+    dad.getCombat().attack(player);
+    if (playerAttacks) player.getCombat().attack(dad);
+  }
+
+  // The four recordings' fight start: t523, t488, t7437, t22036.
+  const DAD_FIGHT_SOUND_ID = 167;
+  const DAD_FIGHT_SOUND_RANGE = 10;
+  const pointedAtDad = new WeakSet();
+
+  function clearDadArrow(player) {
+    if (pointedAtDad.delete(player)) player.getPacketSender().sendEntityHintRemoval();
   }
 
   const refusesRefight = (player, npc) => player?.isPlayer?.() && npc?.isNpc?.()
@@ -571,6 +643,8 @@ module.exports = function registerTrollStrongholdQuest(api) {
    * permission refuses whatever else would start the fight. Dad's own attacks, and the
    * scripted killing blow, are untouched.
    */
+  const arena = createArenaArea();
+
   function createArenaArea() {
     class TrollArena extends Area {
       getName() {
@@ -585,6 +659,10 @@ module.exports = function registerTrollStrongholdQuest(api) {
 
       canAttack(attacker, target) {
         return refusesRefight(attacker, target) ? false : null;
+      }
+
+      postLeave(character) {
+        if (character.isPlayer()) clearDadArrow(character.getAsPlayer());
       }
     }
     const { minX, maxX, minY, maxY, z } = TROLL_ARENA;
@@ -618,23 +696,56 @@ module.exports = function registerTrollStrongholdQuest(api) {
   }
 
   /**
-   * Dad stops the fight just before he dies (Wiki: "Stop! You win."): he keeps
-   * his life, the fight ends and the player may pass. Only the transcript's
-   * "Prepare to die!" lets the killing blow through.
+   * Dad gives in on the hit that leaves him under 20 hitpoints. The recordings meet at that number: he
+   * fights on at 20 (ddea51bf t606, eccb0e89 t596) and stops at 19 (13e499ba t7474), 17 (6246aaf5 t22137),
+   * 10 (eccb0e89 t601) and 9 (ddea51bf t611).
+   */
+  const DAD_FIGHTS_ON_AT = 20;
+  /** The world cycle each Dad gave in on: other hits landing then, or before his health is back, count for nobody. */
+  const gaveInOn = new WeakMap();
+  const hasGivenIn = (dad) => World.getProcessCycle() - (gaveInOn.get(dad) ?? -Infinity) <= 1;
+
+  function dadIsHit({ target }) {
+    if (target?.getId?.() !== DAD_NPC_ID || dadExecutions.has(target) || hasGivenIn(target)) return;
+    const hitpoints = target.getHitpoints();
+    if (hitpoints <= 0 || hitpoints >= DAD_FIGHTS_ON_AT) return;
+    const player = target.getCombat().getKiller(false);
+    if (player) surrender(target, player);
+  }
+
+  /**
+   * A hit that would kill him outright ends the same way: he keeps his life and the player may pass. Only
+   * the transcript's "Prepare to die!" lets the killing blow through.
    */
   function spareDad(event) {
     const { npc } = event;
     if (npc?.getId?.() !== DAD_NPC_ID) return;
     // The killing blow goes through once; a respawned Dad surrenders again.
     if (dadExecutions.delete(npc)) return;
+    if (hasGivenIn(npc)) {
+      event.preventDeath = true;
+      npc.setHitpoints(npc.getMaxHitpoints());
+      return;
+    }
     const player = npc.getCombat().getKiller(false);
     if (!player) return;
     event.preventDeath = true;
     npc.setHitpoints(npc.getMaxHitpoints());
+    surrender(npc, player);
+  }
+
+  function surrender(npc, player) {
+    gaveInOn.set(npc, World.getProcessCycle());
     endDadFight(npc, player);
+    clearDadArrow(player);
     // Hits still in flight this tick retaliate and pick the fight up again; end it once more after them.
-    TaskManager.submit(new CountdownTask(npc, 1, () => endDadFight(npc, player)));
+    // His health comes back then too, so the last hit's bar shows what it left him.
+    TaskManager.submit(new CountdownTask(npc, 1, () => {
+      endDadFight(npc, player);
+      if (npc.getHitpoints() > 0) npc.setHitpoints(npc.getMaxHitpoints());
+    }));
     if (quest.getStage(player) >= STAGE_STARTED && !dadDefeated(player)) quest.setStage(player, STAGE_DAD_KILLED);
+    syncDadFight(player);
     startTranscript(api, player, DAD_NPC_ID, PAGE, DAD_DEFEATED_VARIANT, undefined, npc);
   }
 
@@ -657,9 +768,7 @@ module.exports = function registerTrollStrongholdQuest(api) {
 
   /** After the dialogue has closed: closing it ends Dad's talk, which would also drop a target set now. */
   function dadAttacks(player) {
-    TaskManager.submit(new CountdownTask(player, 1, () => {
-      if (player.isRegistered()) findDad(player.getLocation())?.getCombat().attack(player);
-    }));
+    TaskManager.submit(new CountdownTask(player, 1, () => startDadFight(player, findDad(player.getLocation()), false)));
   }
 
   /** Which transcript variant each speaker plays, by quest stage. */
@@ -868,7 +977,12 @@ module.exports = function registerTrollStrongholdQuest(api) {
       }
       return;
     }
+    if (npcId === DAD_NPC_ID && stepId === DAD_ACCEPTED_BY_ATTACK_ACTION_ID) {
+      continuedDadsLine.add(player);
+      return;
+    }
     if (npcId === DAD_NPC_ID && stepId === DAD_ACCEPT_ACTION_ID) {
+      acceptChallenge(player);
       dadAttacks(player);
       return;
     }
@@ -931,8 +1045,11 @@ module.exports = function registerTrollStrongholdQuest(api) {
   api.onNpcDialogueCondition(answerCondition);
   api.onNpcInteraction("Dad", { "Talk-to": talkToDad });
   api.onNpcAttackOption(attackDad);
-  api.registerArea(createArenaArea());
+  api.registerArea(arena);
   api.onNpcBeforeDeath(spareDad);
+  api.onCustomEvent("combat:damage-applied", dadIsHit);
+  api.persistAttribute(DAD_ACCEPTED_ATTRIBUTE);
+  api.onPlayerLogin(({ player }) => syncDadFight(player));
   api.onNpcInteraction("Twig", { Pickpocket: pickpocketTwig });
   api.onNpcInteraction("Berry", { Pickpocket: pickpocketBerry });
   api.onNpcsInteraction(["Godric", "Eadgar"], { "Talk-to": talkToPrisoner });
