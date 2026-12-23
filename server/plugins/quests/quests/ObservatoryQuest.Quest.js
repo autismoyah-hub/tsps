@@ -29,6 +29,7 @@ module.exports = function registerObservatoryQuest(api) {
   const { registerQuest, refreshQuestList, startTranscript, loadTranscripts } = require("../QuestRuntime");
   const Cutscene = require("../observatory/Cutscene.ObservatoryQuest")(api, { onSeen: cutsceneSeen });
   require("../observatory/Scorpius.ObservatoryQuest")(api, { isComplete: (player) => quest.isComplete(player) });
+  require("../observatory/Chests.ObservatoryQuest")(api);
 
   const PAGE = "Observatory Quest";
 
