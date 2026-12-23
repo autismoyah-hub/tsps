@@ -22,6 +22,16 @@ Played start to finish against rsprox capture 1693: every stage value, dialogue 
 - **fixed** Climbing the rope sent no chat line. Capture 1693 has "You climb down the rope." and "You climb up the rope." as spam lines (type 105); the up message is now on the rope's `loc-teleports.json` entry and the down message is sent by the quest.
 - **fixed** Saying Yes to the blockage warning put the wiki stage direction "The player climbs over the blockage." in the chat box. The capture sends nothing.
 - **open** The optional Ned-shop rope path failed, so rope was supplied as a declared item.
+- **fixed** The foot came on the tick of the click. The player cuts with sequence 832 and has the foot and its box
+  a tick later (f63dde9689ae49f994b8686b3d13c38a t7228-7229, 554f05c8cb2a47e583ba6ae4fca47675 t1176-1177,
+  1c2f1fe142bd49ffa18ac4313701507b t5667-5668, c5626bac1a624b5ba2c357712bce254c t6170-6171,
+  657b862185944d3ca694360fa98f96e1 t961-962).
+- **fixed** The Sourhog's body and the quest's step need no credited killer: they come as he leaves the world, seven
+  ticks after sequence 8771 starts (f63dde96 t7208-7215, 657b8621 t947-954, 1c2f1fe1 t5647-5654, 554f05c8
+  t1165-1172, c5626bac t6149-6156). A player who has left the cave by then stays where they are and finds the body on
+  returning (ours; no public recording leaves).
+- **open** The body is loc 40349 in f63dde96, 554f05c8 and 1c2f1fe1, and 40348 in 657b8621 and c5626bac. What decides it is not
+  known from five deaths, so it stays 40349.
 - **fixed** Foot and Sarah wire values were corrected to match source.
 
 ## Runs
