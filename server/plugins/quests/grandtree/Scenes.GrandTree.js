@@ -193,12 +193,18 @@ module.exports = function createGrandTreeScenes(api, { onPrisonKing, onReleased,
     })(1));
   }
 
-  /** Sends an NPC to a tile a scene waits for, and returns the ticks the scene gives him. */
+  /**
+   * Sends an NPC to a tile a scene waits for, and returns the ticks the scene gives him. NPCs move before a player's
+   * packets are read, so on a continue his first step is taken here: live's is on that tick (e8be9229 ticks 1062 and
+   * 1955).
+   */
   function sendNpc(npc, tile) {
     const ticks = npc ? walkTicks(npc.getLocation(), tile) : 0;
     if (ticks) {
       npc.setScriptedMovement(true); // or his wandering takes him off again
-      npc.getMovementQueue().reset().addCheckpoint(loc(tile));
+      const queue = npc.getMovementQueue().reset();
+      queue.addCheckpoint(loc(tile));
+      if (!queue.steppedThisWorldCycle()) queue.process();
     }
     return ticks;
   }
@@ -277,7 +283,10 @@ module.exports = function createGrandTreeScenes(api, { onPrisonKing, onReleased,
       // He stops short of a player in his way; one already beside the ladder has him where he came up.
       const [guardX, guardY, guardZ] = ARREST.guardTo;
       const stopX = Math.min(guardX, playerX - 1);
-      if (stopX > from[0]) sendNpc(guard, [stopX, guardY, guardZ]);
+      if (stopX > from[0]) {
+        guard.setScriptedMovement(true);
+        guard.getMovementQueue().addCheckpoint(loc([stopX, guardY, guardZ])); // the tick after he appears
+      }
     }
     const comes = walkTicks(player.getLocation(), ARREST.guardFrom);
     event.wait = (resume) => arrest(player, (tick) => tick === comes, () => {
@@ -306,13 +315,19 @@ module.exports = function createGrandTreeScenes(api, { onPrisonKing, onReleased,
     return arrests.has(player);
   }
 
-  /** "You are escorted...": the guard goes to the ladder, the player after him, up to the cell; the King comes. */
+  /**
+   * "You are escorted...": the player goes to the ladder and up to the cell; the King comes. The guard goes to the
+   * ladder first, unless the player is right next to him: then he stands, though the wait for his walk is the same.
+   * Inferred from five recordings (docs/quests/grand-tree/README.md, "The arrest"): he stands in the four with the
+   * player a tile away and walks in the one with them four tiles away.
+   */
   function escort(event) {
     const { player } = event;
     event.handled = event.end = true;
     const guard = (leftovers.get(player) ?? []).find((npc) => npc?.getId?.() === ARREST.guard && npc.isRegistered?.());
-    const starts = sendNpc(guard, ARREST.ladder) + 1;
+    const starts = (guard ? walkTicks(guard.getLocation(), ARREST.ladder) : 0) + 1;
     const reaches = starts + walkTicks(player.getLocation(), ARREST.ladder);
+    if (guard && player.getLocation().getDistance(guard.getLocation()) > 1) sendNpc(guard, ARREST.ladder);
     arrest(player, (tick) => {
       if (tick >= starts && tick < reaches) stepTowards(player, ARREST.ladder);
       if (tick === reaches) player.setPositionToFace(loc(ARREST.ladderLoc));

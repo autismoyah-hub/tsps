@@ -36,6 +36,8 @@ before(async () => {
     for (const npc of near(f, null, 12)) {
       const words = npc.getForcedChat?.();
       if (words && f.words.at(-1)?.text !== words) f.words.push({ tick: f.tick, text: words });
+      if (npc.getId() === GUARD || npc.getId() === KING) f.npcPath.push([f.tick, npc.getId(), tile(npc)]);
+      npc.resetUpdating();
     }
     f.path.push([f.tick, at(f)]);
     const line = h.shown(f);
@@ -44,7 +46,17 @@ before(async () => {
 });
 after(h.teardown);
 
-const at = (f) => { const l = f.player.getLocation(); return [l.getX(), l.getY(), l.getZ()]; };
+const tile = (mobile) => { const l = mobile.getLocation(); return [l.getX(), l.getY(), l.getZ()]; };
+const at = (f) => tile(f.player);
+/** The tiles an NPC steps to from a tick on, with the ticks after it; [] for one who stands. */
+const steps = (f, id, from, until = Infinity) => {
+  let last = f.npcPath.findLast(([tick, npc]) => npc === id && tick < from)?.[2];
+  return f.npcPath.filter(([tick, npc, to]) => {
+    if (npc !== id || tick < from || tick > from + until || String(to) === String(last)) return false;
+    last = to;
+    return true;
+  }).map(([tick, , to]) => [tick - from, to.slice(0, 2)]);
+};
 const near = (f, id, radius) => core.World.getNpcsNear(f.player.getLocation(), radius, f.player.getPrivateArea())
   .filter((npc) => id === null || npc.getId() === id);
 const object = (id, [x, y, z]) => core.MapObjects.get(id, new core.Location(x, y, z), null);
@@ -53,7 +65,7 @@ const blocked = (f) => f.player.getMovementQueue().isMovementBlocked();
 
 function actor(t, tile, value, items = []) {
   const f = h.actor(t, { at: tile, done: [] });
-  Object.assign(f, { words: [], path: [] });
+  Object.assign(f, { words: [], path: [], npcPath: [] });
   h.quest(KEY).setStage(f.player, value);
   for (const id of items) f.player.getInventory().add(new core.Item(id, 1), false);
   t.after(() => h.ticks(f, 30)); // the trapdoor shuts again
@@ -66,6 +78,7 @@ function stand(f, tile) {
   king.getMovementQueue().reset();
   king.setScriptedMovement(false);
   king.moveTo(new core.Location(...tile));
+  king.resetUpdating(); // or he is still marked as just placed, and stands
   return king;
 }
 /** The player on `tile`, as one who walked there: NPCs only walk through those who have not moved since logging in. */
@@ -124,6 +137,13 @@ const DOWN = {
   "6f2576e1 ticks 10204-10216": [[2467, 3495, 0], [2467, 3496, 0], 5, 11, 12],
   "9fc75a7e ticks 2378-2380": [[2464, 3497, 0], [2464, 3498, 0], 0, 1, 2],
 };
+// His steps and their ticks, the first on the continue's own. In 6f2576e1 he stops short after two: not compared.
+const KING_DOWN = {
+  "e8be9229 ticks 1062-1071": [[0, [2464, 3497]], [1, [2464, 3498]]],
+  "3c2b27ed ticks 5750-5762": [[0, [2466, 3497]], [1, [2465, 3497]], [2, [2464, 3497]], [3, [2464, 3498]]],
+  "84756ca9 ticks 2593-2605": [[0, [2466, 3497]], [1, [2465, 3497]], [2, [2464, 3497]], [3, [2464, 3498]]],
+  "9fc75a7e ticks 2378-2380": [],
+};
 for (const [recording, [player, king, speaks, reaches, lands]] of Object.entries(DOWN)) {
   test(`down the trapdoor waits for the King's walk and then the player's (${recording})`, async (t) => {
     const f = await atTrapdoor(t, player, king);
@@ -135,6 +155,7 @@ for (const [recording, [player, king, speaks, reaches, lands]] of Object.entries
     assert.deepEqual(reach(f, from, FLOOR), [reaches]);
     assert.equal(arrives(f, from, BELOW), lands);
     if (reaches - speaks > 1) assert.equal(firstStep(f, from), speaks, "the first step is on the King's own line");
+    if (KING_DOWN[recording]) assert.deepEqual(steps(f, KING, from), KING_DOWN[recording], "the King's own walk");
     assert.equal(f.tick - from, lands + 6);
     assert.equal(blocked(f), false);
     h.ticks(f, 10);
@@ -163,12 +184,19 @@ const UP = {
   "9fc75a7e ticks 2489-2500": [[2463, 9896, 0], [2464, 9895, 0], 5, 10, 11],
   "e8be9229 ticks 1165-1176": [[2462, 9897, 0], [2462, 9898, 0], 4, 10, 11],
 };
+// In 3c2b27ed and 9fc75a7e one of the cave's gnome guards stands in his way, so his steps are not compared.
+const KING_UP = {
+  "84756ca9 ticks 2690-2700": [[0, [2465, 9898]], [1, [2464, 9898]]],
+  "6f2576e1 ticks 10346-10356": [[0, [2464, 9897]], [1, [2464, 9898]]],
+  "e8be9229 ticks 1165-1176": [[0, [2463, 9898]], [1, [2464, 9898]]],
+};
 for (const [recording, [player, king, speaks, climbs, lands]] of Object.entries(UP)) {
   test(`up the ladder waits the same way (${recording})`, async (t) => {
     const f = await atLadder(t, player, king);
     const from = await go(f);
     h.ticks(f, lands + 1);
     assert.deepEqual(words(f, from, "Up here."), [speaks]);
+    if (KING_UP[recording]) assert.deepEqual(steps(f, KING, from, speaks), KING_UP[recording], "the King's own walk");
     assert.deepEqual(reach(f, from, LADDER), [climbs]);
     assert.equal(arrives(f, from, ABOVE), lands);
     assert.equal(blocked(f), false);
@@ -186,6 +214,12 @@ async function atArrest(t, player, glough, items = []) {
 }
 
 // The player, Glough, "Come with me!"; then from its continue: the first step, the climb, the cell, the King's line.
+// The guard, from the continue of "Come with me!" to the climb: he stands with the player a tile away.
+const GUARD_STANDS = {
+  "3c2b27ed ticks 6642-6664": [2477, 3462], "84756ca9 ticks 3420-3444": [2478, 3463],
+  "6f2576e1 ticks 11147-11174": [2479, 3463], "9fc75a7e ticks 3313-3337": [2475, 3462],
+};
+const GUARD_WALKS = [[0, [2478, 3463]], [1, [2477, 3463]]]; // e8be9229 ticks 1955-1956
 const ARREST = {
   "3c2b27ed ticks 6642-6664": [[2478, 3462, 1], [2479, 3462, 1], 3, 4, 8, 9, 16],
   "84756ca9 ticks 3420-3444": [[2479, 3463, 1], [2480, 3463, 1], 4, 4, 9, 10, 17],
@@ -204,6 +238,9 @@ for (const [recording, [player, glough, comes, starts, climbs, lands, speaks]] o
     if (starts) assert.equal(firstStep(f, from), starts);
     assert.deepEqual(reach(f, from, LADDER), [climbs]);
     assert.equal(arrives(f, from, CELL), lands);
+    assert.deepEqual(steps(f, GUARD, from), GUARD_STANDS[recording] ? [] : GUARD_WALKS);
+    const stood = f.npcPath.findLast(([, npc]) => npc === GUARD)[2];
+    assert.deepEqual(stood.slice(0, 2), GUARD_STANDS[recording] ?? [2477, 3463]);
     assert.equal(blocked(f), false);
   });
 }

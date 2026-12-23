@@ -104,7 +104,9 @@ Five recordings on normal worlds play the whole quest: `6f2576e1aa094a54a3d02ad6
 local 1002189), `9fc75a7e293e46fba628daa8d19911e8` (242), `3c2b27edff574d7d80fbd9f9d85d1f32`,
 `e8be92291af84c4582362643002b3f38` and `84756ca9ddc540208c9cf60b7f5ebcb2` (243). In all five a scene waits for a walk by
 its distance: the longer of the two sides to its tile, plus two ticks, or nothing for someone already there. The wait is
-the same when something in the way stops the walk short (6f2576e1 tick 10205, e8be9229 tick 1169).
+the same when something in the way stops the walk short: 6f2576e1 tick 10205, and on the way up one of the cave's gnome
+guards (6081) at 2463,9898 in 3c2b27ed (tick 5856) and at 2464,9896 in 9fc75a7e (tick 2489). The King's first step is on the
+continue's own tick (e8be9229 ticks 1062 and 1165, 3c2b27ed 5750, 84756ca9 2593 and 2690, 6f2576e1 10204 and 10346).
 
 **Down** (ticks from the continue of "Not here, follow me.", the tick the chat closes): the King walks to 2464,3498; after
 his wait he says "Down here." and the trapdoor opens (loc 2445, sound 91). The player's first step to 2464,3497 is on that
@@ -126,18 +128,23 @@ e8be9229 1165-1176).
 e8be9229 lands on 2464,3498, the others on 2464,3497.
 
 **The arrest:** a guard (1433) comes up at 2477,3462 and walks to 2479,3463, or stops short of a player in his way; "Come
-with me!" after the player's distance to 2477,3462. On its continue he goes to 2477,3463, and after his wait and one tick
-more the player walks there, turns to the ladder, climbs (seq 828) and is in the cell (2464,3496,3). The King appears at
+with me!" after the player's distance to 2477,3462. On its continue the guard goes to 2477,3463 or stands (below), and after
+the wait for that walk and one tick more, the same whether he goes or not, the player walks there, turns to the ladder, climbs (seq 828) and is in the cell (2464,3496,3). The King appears at
 2467,3495 three ticks later, walks to the door (2465,3496) and speaks 7 ticks after the player's arrival, without Charlie
 being talked to.
 
-| Recording | Player's distance | "Come with me!" | Guard's distance | First step | Climb | Cell | The King speaks | Ticks |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 3c2b27ed | 1 | 3 | 1 | 4 | 8 | 9 | 16 | 6642-6664 |
-| 84756ca9 | 2 | 4 | 1 | 4 | 9 | 10 | 17 | 3420-3444 |
-| 9fc75a7e | 2 | 4 | 2 | none | 10 | 11 | 18 | 3313-3337 |
-| 6f2576e1 | 3 | 5 | 2 | 5 | 11 | 12 | 19 | 11147-11174 |
-| e8be9229 | 6 | 8 | 2 | 5 | 14 | 15 | 22 | 1944-1977 |
+| Recording | Player's distance | "Come with me!" | Guard's distance | The guard, and the player | First step | Climb | Cell | The King speaks | Ticks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 3c2b27ed | 1 | 3 | 1 | stands on 2477,3462; 1 away | 4 | 8 | 9 | 16 | 6642-6664 |
+| 84756ca9 | 2 | 4 | 1 | stands on 2478,3463; 1 away | 4 | 9 | 10 | 17 | 3420-3444 |
+| 9fc75a7e | 2 | 4 | 2 | stands on 2475,3462; 1 away | none | 10 | 11 | 18 | 3313-3337 |
+| 6f2576e1 | 3 | 5 | 2 | stands on 2479,3463; 1 away | 5 | 11 | 12 | 19 | 11147-11174 |
+| e8be9229 | 6 | 8 | 2 | walks to 2477,3463 (ticks 1955-1956); 4 away | 5 | 14 | 15 | 22 | 1944-1977 |
+
+**Inferred:** the guard stands when the player is within a tile of him at that continue and walks otherwise: the only
+difference found between the four recordings and e8be9229. He moves once more in two of them, each its own way, and ours does
+not: in 6f2576e1 to 2477,3462 once the player is two tiles away at the ladder (ticks 11164-11166), in e8be9229 back to
+2479,3463 as the player comes (1963-1965).
 
 In 9fc75a7e the player stands west of the ladder, which is in their way: the guard comes up at 2475,3462 and neither moves.
 
