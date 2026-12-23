@@ -19963,62 +19963,435 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
+              "varp:2851",
+              "npc:10506",
               "text:Getting Ahead"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "46a18a28fef6dfb93a7759920d7a210eb931d5ad",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Getting Ahead core flows, refusal/failure states, and logout/recovery edge cases."
+                "Talk to Gordon and Mary again at every step, to Mary before Gordon, and to both and the Sergeant after the quest.",
+                "Stand still under several of the Headless Beast's rocks, in a long fight, so that the chance of a stomp and the damage can be counted.",
+                "Leave the lair by Escape and by Quick-escape before the beast is dead.",
+                "Take the stuck pickaxe while owning a bronze pickaxe, in the pack and in the bank.",
+                "Use the materials for each head with one missing, and with that head already held.",
+                "Mount the head at a low Construction level with one kind of nail, with the level noted.",
+                "Decline the quest, ask for it without the requirements, complete it with a full inventory, and open the journal at every stage."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:d0223739d69a4713837459ba56e6bf40",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-18",
+                    "worldActivity": "normal world 630",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbit 697 (met Gordon) with \"When we heard, we decided to come up here and start up our own farm.\" (t8274); varbit 693: 2 at the start (t8318), 4 t8410, 6 and 8 t8454, 10 t8471, 12 t8540, 14 t8588, 16 t8727, 18 t8785, 20 t8808, 22 t8880, 24 t8897, 26 t8989, 28 t9013, 30 t9080, 32 t9123, 34 t9175."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/d0223739d69a4713837459ba56e6bf40/?from=8260&to=9175"
+                  },
+                  {
+                    "id": "rsprox.com:f51d39121ba64b6f90fee04a06afa522",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 509",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t564; t592, t661, t696, t709, t775, t847, t966, t1012, t1039, t1105, t1126, t1200, t1223, t1282, t1315, t1370)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f51d39121ba64b6f90fee04a06afa522/?from=540&to=1370"
+                  },
+                  {
+                    "id": "rsprox.com:157fad2b7c7049c39bd04be6af5c4207",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 362",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t791; t824 to t1664)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/157fad2b7c7049c39bd04be6af5c4207/?from=770&to=1664"
+                  },
+                  {
+                    "id": "1692",
+                    "visibility": "public",
+                    "revision": 226,
+                    "captureDate": "2024-10-31",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same at the start (varbit 697 t970; t980)."
+                    ]
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main varbit 697 is set with Gordon's first line, so one who walks off early is not told who he is again.",
+                  "A refused or declined start: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/getting-ahead/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:c65e44a145be470a911dd08078b46c53",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-03",
+                    "worldActivity": "normal world 501",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk on the quest's path, with its words, menus and chat animations (t4696-5499)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c65e44a145be470a911dd08078b46c53/?from=4660&to=5499"
+                  },
+                  {
+                    "id": "rsprox.com:157fad2b7c7049c39bd04be6af5c4207",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 362",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t770-1664)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/157fad2b7c7049c39bd04be6af5c4207/?from=770&to=1664"
+                  },
+                  {
+                    "id": "rsprox.com:d0223739d69a4713837459ba56e6bf40",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-18",
+                    "worldActivity": "normal world 630",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t8260-9175)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/d0223739d69a4713837459ba56e6bf40/?from=8260&to=9175"
+                  },
+                  {
+                    "id": "rsprox.com:f51d39121ba64b6f90fee04a06afa522",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 509",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t540-1370)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f51d39121ba64b6f90fee04a06afa522/?from=540&to=1370"
+                  },
+                  {
+                    "id": "rsprox.com:1e6c020a92dc439eab715f9e34f69054",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-10",
+                    "worldActivity": "normal world 482",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same from the start of the quest (t26953-27735)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/1e6c020a92dc439eab715f9e34f69054/?from=26928&to=27735"
+                  },
+                  {
+                    "id": "rsprox.com:6246aaf50a0b49e09046af97d38ae021",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-17",
+                    "worldActivity": "normal world 307",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same from the start of the quest (t20291-21208)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6246aaf50a0b49e09046af97d38ae021/?from=20266&to=21208"
+                  },
+                  {
+                    "id": "rsprox.com:3c0bb67f0e94439bb99d0a7dcef9676c",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-26",
+                    "worldActivity": "normal world 337",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same from the start of the quest (t893-1807)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3c0bb67f0e94439bb99d0a7dcef9676c/?from=868&to=1807"
+                  },
+                  {
+                    "id": "1692",
+                    "visibility": "public",
+                    "revision": 226,
+                    "captureDate": "2024-10-31",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t960-1664); only the chat animation of the player's \"...\" differs (579, t1259; 13967 in the newer ones)."
+                    ]
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the lines of this page have no recorded chat animations of their own; 120 are recorded.",
+                  "Live holds varbit busy (12393) during talks; not on main.",
+                  "Repeat talks between steps, Mary off the quest's path, the Sergeant and the talks after the quest: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/getting-ahead/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:c65e44a145be470a911dd08078b46c53",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-03",
+                    "worldActivity": "normal world 501",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The flour and the night (t4817-4837); the crawl into the lair (t4894-4900); two stomps (t4913-4920, t4941-4948); the beast's death (t4952-4953); the crawl out (t4957-4963); the clay and fur heads (t5149, t5230); six nails (t5434-5440)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c65e44a145be470a911dd08078b46c53/?from=4660&to=5499"
+                  },
+                  {
+                    "id": "rsprox.com:6246aaf50a0b49e09046af97d38ae021",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-17",
+                    "worldActivity": "normal world 307",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The flour (t20423-20444), the lair (t20516-20522); a stomp whose rock hurts the player for 16, eight ticks after it (t20531-20539), and one dodged (t20555-20563); the death (t20579); two bent nails (t21154-21155)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6246aaf50a0b49e09046af97d38ae021/?from=20266&to=21208"
+                  },
+                  {
+                    "id": "rsprox.com:3c0bb67f0e94439bb99d0a7dcef9676c",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-26",
+                    "worldActivity": "normal world 337",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Three stomps, one dodged by a step (t1141, t1177-1185, t1217); the death (t1239)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3c0bb67f0e94439bb99d0a7dcef9676c/?from=868&to=1807"
+                  },
+                  {
+                    "id": "rsprox.com:1e6c020a92dc439eab715f9e34f69054",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-10",
+                    "worldActivity": "normal world 482",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The flour (t27074-27085), the lair (t27147-27153), one stomp (t27170-27177), the death (t27194), three bent nails (t27675-27680)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/1e6c020a92dc439eab715f9e34f69054/?from=26928&to=27735"
+                  },
+                  {
+                    "id": "rsprox.com:d0223739d69a4713837459ba56e6bf40",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-18",
+                    "worldActivity": "normal world 630",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The flour (t8454-8477), the lair (t8538-8544), two stomps (t8557-8564, t8581), the death (t8587), the fur head (t8897), six nails, the last without a hammer sound (t9116-9122)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/d0223739d69a4713837459ba56e6bf40/?from=8260&to=9175"
+                  },
+                  {
+                    "id": "rsprox.com:157fad2b7c7049c39bd04be6af5c4207",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 362",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The flour (t932-950), the lair (t1016-1025), the death (t1085), three bent nails (t1603-1605)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/157fad2b7c7049c39bd04be6af5c4207/?from=770&to=1664"
+                  },
+                  {
+                    "id": "rsprox.com:f51d39121ba64b6f90fee04a06afa522",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 509",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The flour (t696-711), the lair (t773-779), the death (t846), the crawl out (t863-867)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f51d39121ba64b6f90fee04a06afa522/?from=540&to=1370"
+                  },
+                  {
+                    "id": "1692",
+                    "visibility": "public",
+                    "revision": 226,
+                    "captureDate": "2024-10-31",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The stuck pickaxe and its bare rocks for 49 ticks (t1156-1205)."
+                    ]
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the cave has a plain fade; no crawl, sound, dim overlay or floor items, and the exit and skeleton do not wait for the beast's death.",
+                  "On main the stomp has one sound and its rock, without rumble or shake, hurts after four ticks; the death is silent.",
+                  "How often the beast stomps is not known: 11 stomps in 83 recorded attacks; main has 1 in 6.",
+                  "On main the pour is silent, the night's box comes only with the morning and the player stays where they stood.",
+                  "On main the stuck pickaxe is one per player for good, silent, and leaves no bare rocks.",
+                  "On main sewing uses up the thread, a bent nail has another line and the last nail is loud.",
+                  "How often nails bend is not known: 9 bent to 48 good in the eight recordings; main has an estimate.",
+                  "Escaping the lair before the kill, a player who owns a pickaxe at the rocks, and the refusals for missing materials: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/getting-ahead/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:f51d39121ba64b6f90fee04a06afa522",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 509",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Gordon's inspection (t1346-1370) and the reward scroll (t1370)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f51d39121ba64b6f90fee04a06afa522/?from=540&to=1370"
+                  },
+                  {
+                    "id": "rsprox.com:1e6c020a92dc439eab715f9e34f69054",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-10",
+                    "worldActivity": "normal world 482",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t27711-27735)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/1e6c020a92dc439eab715f9e34f69054/?from=26928&to=27735"
+                  },
+                  {
+                    "id": "rsprox.com:6246aaf50a0b49e09046af97d38ae021",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-17",
+                    "worldActivity": "normal world 307",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t21184-21208)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6246aaf50a0b49e09046af97d38ae021/?from=20266&to=21208"
+                  },
+                  {
+                    "id": "rsprox.com:d0223739d69a4713837459ba56e6bf40",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-18",
+                    "worldActivity": "normal world 630",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t9151-9175)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/d0223739d69a4713837459ba56e6bf40/?from=8260&to=9175"
+                  },
+                  {
+                    "id": "rsprox.com:c65e44a145be470a911dd08078b46c53",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-03",
+                    "worldActivity": "normal world 501",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t5475-5499)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c65e44a145be470a911dd08078b46c53/?from=4660&to=5499"
+                  },
+                  {
+                    "id": "rsprox.com:157fad2b7c7049c39bd04be6af5c4207",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 362",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t1638-1664)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/157fad2b7c7049c39bd04be6af5c4207/?from=770&to=1664"
+                  },
+                  {
+                    "id": "rsprox.com:3c0bb67f0e94439bb99d0a7dcef9676c",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-26",
+                    "worldActivity": "normal world 337",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t1783-1807)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3c0bb67f0e94439bb99d0a7dcef9676c/?from=868&to=1807"
+                  },
+                  {
+                    "id": "1692",
+                    "visibility": "public",
+                    "revision": 226,
+                    "captureDate": "2024-10-31",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t1640-1664)."
+                    ]
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the inspection leaves the side tabs, minimap and menus open and the chat uncovered.",
+                  "On main the scroll has another jingle, model and last line.",
+                  "Run energy is full, the area's music silenced and the recent-quests varps set at the completion; not on main.",
+                  "The journal and a completion with a full inventory: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/getting-ahead/README.md",
+                  "date": "2026-12-23"
+                }
               }
             ]
           }
