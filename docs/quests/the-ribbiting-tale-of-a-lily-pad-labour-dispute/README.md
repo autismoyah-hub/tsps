@@ -27,6 +27,14 @@ stay on the Wiki transcript.
 
 ## Findings
 
+- **fixed** Cuthbert, Lord of Dread fought without his health bar or his sounds, and "Attack 6" played on after him.
+  Live shows the bar on the tick he appears, empties it at the hit, fades it four ticks after his end and clears it four
+  later; his attacks (842), hit (844) and death (843) are heard; the area's song returns on the tick he goes (rsprox.com
+  00f9e47ab3884a55b2c1fd82c66653b4 ticks 1245-1280, 5c233a3a07df4e2fa5e7d38ec2bddf4c 1187-1203,
+  ebad4536d9a847b387ba6cc5a537950c 5405-5421, 1cd8a386473d4f2b84efdddabdd26aea 8535-8555). Ours: the bar also goes
+  while the player is out of his sight, and after a relog, where no battle song starts, none is ended. The loot tracker
+  hears of him on the tick he goes (script 7191). A kill nobody is credited with (a ring of recoil, Vengeance, poison)
+  ends the fight too, a tick after he is gone and without the death sound (ours; no public recording shows one).
 - **open** The recorded wording differs from the Wiki transcript the dialogue is generated from:
   "Well," with a comma in about twenty lines ("Well, provided that doesn't happen", "Well, I had a
   chat with them"), "Cuthbert." in place of "Cuthbert?", "This is a dark day" in place of "This is
