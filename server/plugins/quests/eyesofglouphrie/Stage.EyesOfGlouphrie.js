@@ -7,6 +7,8 @@ const { createQuestScenes } = require("../QuestScenes");
 
 const SCENE_EXIT_ATTRIBUTE = "the-eyes-of-glouphrie:scene-exit";
 const INSTANCE_CHUNKS = 13;
+/** desert_treasure_invisible_npc: what live turns a player into who is not to be seen in a scene. */
+const UNSEEN = 716;
 /** One stage for each plugin api, shared by the scene files. */
 const stages = new WeakMap();
 
@@ -16,8 +18,8 @@ function stageFor(api) {
 }
 
 function createStage(api) {
-  const { ActionDialogue, CountdownTask, DialogueChainBuilder, Location, NpcDialogue, PlayerDialogue, StatementDialogue, TaskManager } = api.core;
-  /** By player: { script, cut, done, line, scene, leaving, hold }. */
+  const { ActionDialogue, CountdownTask, DialogueChainBuilder, NpcDialogue, PlayerDialogue, StatementDialogue, TaskManager } = api.core;
+  /** By player: { script, cut, done, line, at, scene, leaving, dark, hold }. */
   const runs = new Map();
   const Scenes = createQuestScenes(api, { onEnd: sceneEnded, recoveryAttribute: SCENE_EXIT_ATTRIBUTE });
 
@@ -28,30 +30,43 @@ function createStage(api) {
     player.getDialogueManager().reset();
   }
 
+  function unseen(player, on) {
+    if (on !== (player.getNpcTransformationId() === UNSEEN)) player.setNpcTransformationId(on ? UNSEEN : -1);
+  }
+
   /** The end of a run: its waits go and the player can move again. */
   function release(player, run) {
     runs.delete(player);
+    unseen(player, false);
     TaskManager.cancelTasks(run);
     const movement = player.getMovementQueue();
     movement.clearHeldStep();
     if (movement.getBlockMovementGeneration() === run.hold) movement.setBlockMovement(false);
   }
 
-  function cutShort(player, run) {
+  function cutShort(player, run, logout = false) {
     release(player, run);
+    if (!logout) {
+      closeChat(player);
+      Scenes.closeFade(player);
+      if (run.dark) {
+        Scenes.controls(player, false);
+        Scenes.restoreTabs(player);
+      }
+      player.getPacketSender().sendCameraReset();
+    }
     run.cut?.(player);
+  }
+
+  /** Alive, in the world and, outside a scene's own copy of the map, where they stood when it began. */
+  function stillThere(player, run) {
+    return player.isRegistered() !== false && player.getHitpoints() > 0 && (run.scene !== null || player.getLocation().equals(run.at));
   }
 
   /** The copy is gone. Unless the script itself left it, the player was taken out of it. */
   function sceneEnded(player, _scene, logout) {
     const run = runs.get(player);
-    if (!run || run.leaving) return;
-    if (!logout) {
-      closeChat(player);
-      Scenes.restoreTabs(player);
-      Scenes.closeFade(player);
-    }
-    cutShort(player, run);
+    if (run && !run.leaving) cutShort(player, run, logout);
   }
 
   function later(run, ticks, callback) {
@@ -76,8 +91,8 @@ function createStage(api) {
     const { player } = run;
     if (runs.get(player) !== run) return;
     run.line = null;
-    if (player.isRegistered() === false || player.getHitpoints() <= 0) {
-      cutShort(player, run);
+    if (!stillThere(player, run)) {
+      cutShort(player, run, player.isRegistered() === false);
       return;
     }
     const { value, done } = run.script.next();
@@ -93,7 +108,7 @@ function createStage(api) {
     if (runs.has(player)) return;
     player.getCombat().reset();
     const movement = player.getMovementQueue().reset().setBlockMovement(true);
-    const run = { player, script: null, done, cut, line: null, scene: null, leaving: false, hold: movement.getBlockMovementGeneration() };
+    const run = { player, script: null, done, cut, line: null, at: player.getLocation().clone(), scene: null, leaving: false, dark: false, hold: movement.getBlockMovementGeneration() };
     run.script = script(run);
     runs.set(player, run);
     advance(run);
@@ -104,7 +119,7 @@ function createStage(api) {
   }
 
   return {
-    Scenes, play, later, closeChat,
+    Scenes, play, later, closeChat, unseen,
     isPlaying: (player) => runs.has(player),
     me: (text, head) => new PlayerDialogue(0, text, head),
     say: (npcId, name, text, head) => new NpcDialogue(0, npcId, text, name, head),
@@ -117,22 +132,22 @@ function createStage(api) {
     curtain(run) {
       Scenes.controls(run.player, true, true);
       run.hold = run.player.getMovementQueue().getBlockMovementGeneration();
+      run.dark = true;
       Scenes.hideTabs(run.player);
     },
     /** A copy of the map around the player's side of it: `zone` is its middle chunk. */
     open(run, name, zone, bounds, at) {
-      const here = run.player.getLocation();
-      run.exit = [here.getX(), here.getY(), here.getZ()];
       const half = Math.floor(INSTANCE_CHUNKS / 2);
       run.scene = Scenes.open(run.player, name, bounds, {},
-        { instance: { sourceChunk: [zone[0] - half, zone[1] - half], size: INSTANCE_CHUNKS }, at, exit: run.exit });
+        { instance: { sourceChunk: [zone[0] - half, zone[1] - half], size: INSTANCE_CHUNKS }, at, exit: [run.at.getX(), run.at.getY(), run.at.getZ()] });
       return run.scene;
     },
     /** Back to where the player stood, the screen still dark. */
     leave(run) {
+      unseen(run.player, false);
       run.leaving = true;
       Scenes.end(run.player, false, { release: false });
-      run.player.moveTo(new Location(...run.exit));
+      run.player.moveTo(run.at.clone());
       run.leaving = false;
       run.scene = null;
     },
@@ -142,6 +157,7 @@ function createStage(api) {
       run.player.getPacketSender().sendCameraReset();
       Scenes.restoreTabs(run.player);
       Scenes.fade(run.player, false);
+      run.dark = false;
     },
     /** One tile a tick, from this tick on, for an actor; for the player each step is a held one. */
     walk(run, mobile, tiles) {
