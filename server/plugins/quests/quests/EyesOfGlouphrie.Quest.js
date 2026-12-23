@@ -36,7 +36,8 @@
  * - the six spies are spawned per player (ownerOnly) when the machine activates, at
  *   fixed tiles; the cute-creature models, the Brimstail-kills-his-creature case and
  *   the entrance re-spawn are not simulated.
- * - cutscene stage directions (camera, maps, flashbacks) are chatbox text only.
+ * - cutscene stage directions (camera, maps, flashbacks) are chatbox text only, but for the
+ *   battle of Atarisundri (docs/quests/eyes-of-glouphrie-battle.md).
  * - while this quest is in progress Hazelmere plays its variants; the shared Grand Tree
  *   dialogue resumes when it is not (Grand Tree registers after this quest).
  * - pre-sabotage machine clicks and the interface-less puzzle steps answer with short
@@ -47,6 +48,8 @@
  *   (varbit 2514) are not tracked, and extracting sap from the pine tree is not.
  */
 const Saws = require("../../items/Saws");
+const { createBattle } = require("../eyesofglouphrie/Battle.EyesOfGlouphrie");
+const { createStory } = require("../eyesofglouphrie/Story.EyesOfGlouphrie");
 
 module.exports = function registerEyesOfGlouphrieQuest(api) {
   const {
@@ -194,7 +197,14 @@ module.exports = function registerEyesOfGlouphrieQuest(api) {
    */
   const CONTINUE_MARKER_STEP_IDS = new Set(["nEEScV", "B-nJgN", "Lhdq1_", "ggcPD6"]);
 
+  const PROGRESS_BATTLE_TOLD = 10; // eyeglo_quest as Hazelmere begins his story
+
   let quest;
+  const { battleMap, battle } = createBattle(api);
+  const battleStory = createStory({ page: PAGE, isNarrator: (npcId) => HAZELMERE_NPC_IDS.has(npcId), scenes: [
+    { begin: "3TpRCR", play: battleMap }, // "A map appears showing armies..."
+    { begin: "_3J5PV", end: "koSQGc", play: battle }, // "A flashback begins..." to its end
+  ] });
   const spiesByPlayer = new Map();
   // Cache 2757: the side layer is populated by interface_inv_init (149).
   const EXCHANGER_INTERFACE = 111, LOCK_INTERFACE = 145, MACHINE_INTERFACE = 189, DISC_SIDE_INTERFACE = 185;
@@ -641,6 +651,15 @@ module.exports = function registerEyesOfGlouphrieQuest(api) {
       if (quest.getStage(player) >= STAGE_SPIES_DEFEATED && !quest.isComplete(player)) {
         quest.complete(player);
       }
+    }
+  }
+
+  /** Live counts the story's beginning; it is not kept, so a login shows the stage's own value again. */
+  function countStory(request) {
+    const { player } = request;
+    if (!isHazelmere(request.npcId) || request.playing?.page !== PAGE || quest.getStage(player) !== STAGE_SENT_TO_HAZELMERE) return;
+    if (request.step.text?.startsWith("Let us travel back in time")) {
+      request.before = () => player.getPacketSender().sendVarbit(VARBIT_EYEGLO_QUEST, PROGRESS_BATTLE_TOLD);
     }
   }
 
@@ -1202,7 +1221,10 @@ module.exports = function registerEyesOfGlouphrieQuest(api) {
   api.onNpcInteraction("King Narnode Shareen", { "Talk-to": talkToNarnode });
   api.onNpcDialogueVariant(selectHazelmereVariant);
   api.onNpcDialogueCondition(answerCondition);
+  api.onCustomEvent("npc-dialogue:line", countStory);
   api.onCustomEvent("npc-dialogue:line", handleDialogueLine);
+  api.onCustomEvent("npc-dialogue:line", battleStory.line);
+  api.onCustomEvent("npc-dialogue:action", battleStory.action);
   api.onCustomEvent("npc-dialogue:hook", handleHook);
   api.onCustomEvent("npc-dialogue:choice", handleChoice);
   api.onCustomEvent("npc-dialogue:action", handleAction);
