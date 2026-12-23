@@ -1,0 +1,8 @@
+{
+  "item": "Quests/Observatory Quest",
+  "note": "2026-12-23, branch fix/observatory-quest-chat-heads-rsprox-parity: The professor's, the assistant's and the player's recorded lines carry the chat animations live sends (seven rsprox.com recordings, revisions 241-243, normal worlds). rsprox.net 2597, which has the Treasure Trails talk, was not read. Verified by server/tests/observatory-quest-chat-heads.test.cjs and docs/quests/observatory-quest/README.md. All task statuses remain done.",
+  "implementedIn": [
+    "server/plugins/quests/data/observatory-quest-chatheads.json",
+    "server/tests/observatory-quest-chat-heads.test.cjs"
+  ]
+}
