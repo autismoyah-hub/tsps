@@ -15,10 +15,26 @@ travel: walk_to
 
 A fresh run on 2026-12-05 completed the quest with the captured prompts, item boxes, rewards and relog state. It compared against live captures 1692, 105565 and 106056.
 
+## Recordings
+
+Public recordings, all normal worlds, each playing the quest from start to end. The first is on rsprox.net, the others on rsprox.com.
+
+| Recording | Date | Revision | Started | Completed |
+| --- | --- | --- | --- | --- |
+| 1692 | 2024-10-31 | 226 | t980 | t1664 |
+| 3c0bb67f0e94439bb99d0a7dcef9676c | 2026-10-26 | 241 | t893 | t1807 |
+| 1e6c020a92dc439eab715f9e34f69054 | 2026-11-10 | 242 | t26953 | t27735 |
+| 6246aaf50a0b49e09046af97d38ae021 | 2026-11-17 | 242 | t20291 | t21208 |
+| c65e44a145be470a911dd08078b46c53 | 2026-12-03 | 243 | t4696 | t5499 |
+| 157fad2b7c7049c39bd04be6af5c4207 | 2026-12-16 | 243 | t824 | t1664 |
+| d0223739d69a4713837459ba56e6bf40 | 2026-12-18 | 243 | t8318 | t9175 |
+| f51d39121ba64b6f90fee04a06afa522 | 2026-12-19 | 243 | t592 | t1370 |
+
 ## Findings
 
 - **fixed** Mounted Head Space built with no "Mount the bloody head?" prompt; the captures ask first and log each nail on the spam channel.
 - **fixed** Shelves 40362 gave red dye with no menu; the captures offer red dye, yellow dye or nothing and show an item box. Workbench 40364 now asks before giving its iron nails, as captured.
+- **fixed** The way into the Headless Beast's lair and back is live's crawl (animation 2796, sound 2454, minimap off, landing two ticks in, the dim overlay 97), the exit and the skeleton change with the beast's death, and the bones, raw beef and cowhides lie on the floor (in: c65e44a1 t4894-4900, d0223739 t8538-8544, f51d3912 t773-779, 1e6c020a t27147-27153; death: c65e44a1 t4952; out: c65e44a1 t4957-4963, d0223739 t8593-8597). The cowhides are gone after the kill (Wiki). Open: Escape and Quick-escape before the kill, which no public recording shows, use the same crawl; live's screen comes back when the client reports its map loaded, ours after two ticks.
 - **fixed** Workbench, shelves and stuck-pickaxe hand-outs were chat lines; the captures show item boxes.
 - **fixed** "It really doesn't, but you let Gordon continue." was skipped (the transcript marks it an action); the captures show it as a fur head item box.
 - **fixed** Red and yellow dye ground spawns on the shelves' tile (1240,3688) do not exist in any capture; removed.
