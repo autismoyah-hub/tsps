@@ -15,6 +15,21 @@ travel: walk_to
 
 A fresh run on 2026-12-05 completed the quest with the captured prompts, item boxes, rewards and relog state. It compared against live captures 1692, 105565 and 106056.
 
+## Recordings
+
+Public recordings, all normal worlds, each playing the quest from start to end. The first is on rsprox.net, the others on rsprox.com.
+
+| Recording | Date | Revision | Started | Completed |
+| --- | --- | --- | --- | --- |
+| 1692 | 2024-10-31 | 226 | t980 | t1664 |
+| 3c0bb67f0e94439bb99d0a7dcef9676c | 2026-10-26 | 241 | t893 | t1807 |
+| 1e6c020a92dc439eab715f9e34f69054 | 2026-11-10 | 242 | t26953 | t27735 |
+| 6246aaf50a0b49e09046af97d38ae021 | 2026-11-17 | 242 | t20291 | t21208 |
+| c65e44a145be470a911dd08078b46c53 | 2026-12-03 | 243 | t4696 | t5499 |
+| 157fad2b7c7049c39bd04be6af5c4207 | 2026-12-16 | 243 | t824 | t1664 |
+| d0223739d69a4713837459ba56e6bf40 | 2026-12-18 | 243 | t8318 | t9175 |
+| f51d39121ba64b6f90fee04a06afa522 | 2026-12-19 | 243 | t592 | t1370 |
+
 ## Findings
 
 - **fixed** Mounted Head Space built with no "Mount the bloody head?" prompt; the captures ask first and log each nail on the spam channel.
@@ -22,6 +37,7 @@ A fresh run on 2026-12-05 completed the quest with the captured prompts, item bo
 - **fixed** Workbench, shelves and stuck-pickaxe hand-outs were chat lines; the captures show item boxes.
 - **fixed** "It really doesn't, but you let Gordon continue." was skipped (the transcript marks it an action); the captures show it as a fur head item box.
 - **fixed** Red and yellow dye ground spawns on the shelves' tile (1240,3688) do not exist in any capture; removed.
+- **fixed** Taking the stuck pickaxe plays its sound (2733) and leaves bare rocks (40366) for 49 ticks (1692 t1156-1205), and only a player who owns no bronze pickaxe gets one (Wiki), as often as they lose it. Open: no public recording shows what a player who owns one is told; "You already have a pickaxe." is ours.
 - **fixed** Workbench 40364 "You can't reach that!": the shed door was shut. With door 1561 (1246,3697) open, as in capture 1692, the search works.
 - **fixed** Varbit 694 now reads 1 after relog (varp 2851 = 1634, capture 1692's final value).
 - **fixed** Farmhouse door 24369 did not open until the generic reverse-ID door catalog fix.
