@@ -12258,62 +12258,286 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:Sheep Herder"
+              "varp:60",
+              "varp:61",
+              "npc:3984",
+              "npc:3990",
+              "npc:3991",
+              "npc:3992",
+              "npc:3993",
+              "npc:6179",
+              "npc:6180",
+              "npc:6181",
+              "npc:6182"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "3ee2186ca83e57a30c8f6aa101a4077f10e52d6e",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Sheep Herder core flows, refusal/failure states, and logout/recovery edge cases."
+                "Refuse the start; talk to Halgrive again with and without the feed; ask Orbon for a suit without 100 coins or without two free slots.",
+                "Prod a loose sheep without the suit, without the cattleprod, with that colour penned, with its bones carried, and with it already incinerated.",
+                "Prod a penned sheep; use the feed on a loose sheep, and on a penned one without the suit; use poison on a penned one.",
+                "Open the enclosure gate without the suit. Use the bones of a sheep that is still in the pen on the incinerator.",
+                "Lose a sheep's bones and herd that colour again. Close the feed's first box by walking off.",
+                "Teleport or log out during the jump, the feeding and the burning; two players prodding one sheep.",
+                "Open the quest journal at every stage, with some of the sheep incinerated, and after completion."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:93ca230a5cb74b7a9a70a1184af3e23b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 503",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 60: 1 with \"You've started a new quest\" and the feed's box, once Halgrive's feed line is continued (t258-t263); 2 with Orbon's suit box (t305). The start prompt (t237)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/93ca230a5cb74b7a9a70a1184af3e23b/?from=201&to=310"
+                  },
+                  {
+                    "id": "rsprox.com:5cf2495e74c0457eb4f75c17825d697f",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-26",
+                    "worldActivity": "normal world 405",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same changes at the same lines (t22381-t22398, t22455)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/5cf2495e74c0457eb4f75c17825d697f/?from=22381&to=22455"
+                  },
+                  {
+                    "id": "rsprox.com:157fad2b7c7049c39bd04be6af5c4207",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 362",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 60 to 3 and varp 61 to 0, once the last line is continued (t297)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/157fad2b7c7049c39bd04be6af5c4207/?from=292&to=297"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the quest starts, and the feed is given, as the feed line opens, a line earlier than live.",
+                  "A refused start and logging out part-way: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/sheep-herder/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:93ca230a5cb74b7a9a70a1184af3e23b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 503",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Halgrive's start and Orbon's sale, line by line with chat animations and menus. The account asks \"Are you sure it's the plague?\"."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/93ca230a5cb74b7a9a70a1184af3e23b/?from=201&to=310"
+                  },
+                  {
+                    "id": "rsprox.com:157fad2b7c7049c39bd04be6af5c4207",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 362",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Halgrive's hand-in: four lines with chat animations 555, 588, 590 and 590, each waiting for its continue."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/157fad2b7c7049c39bd04be6af5c4207/?from=280&to=297"
+                  },
+                  {
+                    "id": "rsprox.com:48ea99ae0e2f414fbb8bd6e2bcaa5f79",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-05",
+                    "worldActivity": "normal world 472",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same hand-in lines (t4773, t4780)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/48ea99ae0e2f414fbb8bd6e2bcaa5f79/?from=4765&to=4787"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main Halgrive's 3,000 coins line is covered by the scroll on the tick it is sent; live shows it and waits for its continue.",
+                  "The talks between steps, every refusal, Farmer Brumty, the mourner outfit and the talks after the quest: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/sheep-herder/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:157fad2b7c7049c39bd04be6af5c4207",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 362",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Prods, the jump (t81-t85), the gate with the suit on (t92-t97), four feedings (t103-t185) and four burnings (t203-t234)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/157fad2b7c7049c39bd04be6af5c4207/?from=21&to=234"
+                  },
+                  {
+                    "id": "rsprox.com:9bf8d5d3854e41e398e58d5cf27816d3",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 327",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, with a one-tile nudge at a blocked tile (t17-t18)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/9bf8d5d3854e41e398e58d5cf27816d3/?from=16&to=249"
+                  },
+                  {
+                    "id": "rsprox.com:7cbe4841879e43c6845039d3b05af119",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 327",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Three jumps (t164, t290, t359); two runs that turn for home early (t58, t219); three that wait for the player on the fourth tile (t48-t54, t283-t289, t345-t351); prods on a sheep with no open tile, which stays (t392-t396)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7cbe4841879e43c6845039d3b05af119/?from=30&to=399"
+                  },
+                  {
+                    "id": "rsprox.com:775b95f8ce2e465898f8ac31c15bf0ed",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-11-02",
+                    "worldActivity": "normal world 610",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Four sheep herded; two more runs that turn for home early (t6722, t6824)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/775b95f8ce2e465898f8ac31c15bf0ed/?from=6640&to=7320"
+                  },
+                  {
+                    "id": "rsprox.com:31ae2e183e8f41c5b7bbb6367b949c67",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 465",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The jump's box closed by a click on the gate (t1455); feedings and burnings."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/31ae2e183e8f41c5b7bbb6367b949c67/?from=1441&to=1588"
+                  },
+                  {
+                    "id": "rsprox.com:1f72e034c63a4907bc341e6e2d38597c",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-10",
+                    "worldActivity": "normal world 329",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same scenes with the varbits named (2231 to 2234: 1, 2, 6; busy 12393)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/1f72e034c63a4907bc341e6e2d38597c/?from=138&to=295"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the bones go into the incinerator one tick after the last step of a walk up to it; live takes two.",
+                  "On main busy (12393) goes on with the prod, the feed's box and the bones, and off when the player can move; live turns it on a tick later (with the bones after a walk) and leaves it on until the scene's last box closes.",
+                  "On main a prodded sheep never turns for home before its four tiles are done, and its run ends, or it is nudged aside, for anybody in its way; live has it wait and finish.",
+                  "On main the gate opens and the opener crosses a tick later by a forced movement; live has both on one tick, with an ordinary step.",
+                  "Prods without the suit or the cattleprod, or with the colour penned or its bones carried, poison, lost bones and the gate without the suit: no public recording found. How often a sheep turns for home, and when a penned one is back at its start, are not settled."
+                ],
+                "audit": {
+                  "ref": "docs/quests/sheep-herder/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:157fad2b7c7049c39bd04be6af5c4207",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 362",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "On continuing the 3,000 coins line: 3,100 coins, the feed taken, 1,000 Hunter XP, jingle 154 and the scroll with the feed at zoom 400, at 78,128 (t297); the level-up after the scroll closes (t300)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/157fad2b7c7049c39bd04be6af5c4207/?from=291&to=300"
+                  },
+                  {
+                    "id": "rsprox.com:9bf8d5d3854e41e398e58d5cf27816d3",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 327",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t310, t314, t317)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/9bf8d5d3854e41e398e58d5cf27816d3/?from=309&to=317"
+                  },
+                  {
+                    "id": "rsprox.com:31ae2e183e8f41c5b7bbb6367b949c67",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 465",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t1697, t1702)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/31ae2e183e8f41c5b7bbb6367b949c67/?from=1696&to=1702"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the reward is paid a line early, on continuing the 100 coins line.",
+                  "The quest rating prompt live opens with the scroll (interface 983) is not sent on main by any quest.",
+                  "The journal: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/sheep-herder/README.md",
+                  "date": "2026-12-22"
+                }
               }
             ]
           }
@@ -13183,9 +13407,9 @@
             "Main 3e9ee2d67 (11 November 2026) changes touching recorded implementation: #3796 Fix quest interactions, passage routing and Fishing Trawler recovery. #3329 Animal Magnetism: restore adjacent undead-tree attacks. #3309 Animal Magnetism: block walking through undead tree trunks. 5 merged PRs changed recorded implementation files for this entry.",
             "2026-11-24, main 74609edfe: Undead-tree Chop progression is restored and no longer swallowed after the quest (https://github.com/RSPSApp/tsps/pull/4315, https://github.com/RSPSApp/tsps/pull/5477), the twig-cut line plays only when a twig is given (https://github.com/RSPSApp/tsps/pull/5835) and undead twigs give 5 Woodcutting XP (https://github.com/RSPSApp/tsps/pull/5566). Verified by server/tests/qh728-q001.test.cjs and server/tests/small-conversions-preset-copies.test.cjs. All tasks were already done; no status change.",
             "2026-12-05, branch feat/quest-animal-magnetism: reworked against the user's whole-quest RSProx capture AnimalMagnetism (rev 243). Player-visible: the quest start prompt; every conversation with live's chatheads, chat animations, menus and stage timing; Malcolm's chicken chase as an instanced cutscene (issue https://github.com/RSPSApp/tsps/issues/3300 item 1); the research notes' switches hide and show their scribbles and translate on the recorded six (item 4); hammer, tree, container and destroy feedback; live journal pages. Units in server/plugins/quests/animalmagnetism/, dialogue corrections in osrsreboxed-db capture-sources.json. Verified by server/tests/animal-magnetism-capture.test.cjs and docs/quests/animal-magnetism/README.md. Limitations: twig chance per chop and journal pages for stages 200-240 are ours; Commune on Ava's devices is not covered. All tasks were already done; no status change.",
-          "2026-12-22, branch fix/animal-magnetism-rsprox-parity: Malcolm's chicken chase checked against six rsprox.com recordings (revision 243, normal worlds). The player comes back to the tile the chase began from instead of one fixed tile, after a logout, a death or a server stop too, and the killed cow plays its death animation (5851). Every other recorded walk, turn, animation, graphic and sound of the chase already matched. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged.",
-          "2026-12-22, branch fix/animal-magnetism-scroll-rsprox-parity: the completion scroll shows Ava's accumulator at the recorded size and place whichever device is handed out, as four rsprox.com recordings (revision 243, normal worlds) have it; one of them hands out the attractor. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged.",
-          "2026-12-22, branch fix/animal-magnetism-chat-rsprox-parity: Alice's first talk about the chickens and the player's Necrovarus line to the crone carry the chat animations rsprox.com recordings (revision 243, normal worlds; four for Alice, two for the crone) send. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged."
+            "2026-12-22, branch fix/animal-magnetism-rsprox-parity: Malcolm's chicken chase checked against six rsprox.com recordings (revision 243, normal worlds). The player comes back to the tile the chase began from instead of one fixed tile, after a logout, a death or a server stop too, and the killed cow plays its death animation (5851). Every other recorded walk, turn, animation, graphic and sound of the chase already matched. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged.",
+            "2026-12-22, branch fix/animal-magnetism-scroll-rsprox-parity: the completion scroll shows Ava's accumulator at the recorded size and place whichever device is handed out, as four rsprox.com recordings (revision 243, normal worlds) have it; one of them hands out the attractor. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged.",
+            "2026-12-22, branch fix/animal-magnetism-chat-rsprox-parity: Alice's first talk about the chickens and the player's Necrovarus line to the crone carry the chat animations rsprox.com recordings (revision 243, normal worlds; four for Alice, two for the crone) send. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged."
           ],
           "taskDetails": [
             {

@@ -1266,7 +1266,7 @@
       }
     },
     "Quests/Sheep Herder": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-23",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/Sheep_Herder",
         "revid": 15422087,
@@ -1274,13 +1274,13 @@
         "latestChangeDate": "2026-11-03"
       },
       "publicArchive": {
-        "query": "text:Sheep Herder",
-        "totalHits": 0,
-        "qualifyingHits": 0,
-        "newestQualifyingId": null,
-        "newestQualifyingDate": null,
-        "newestQualifyingRevision": null,
-        "newestQualifyingWorldActivity": null
+        "query": "varp:60 OR varp:61 OR npc:3984 OR npc:3990 OR npc:3991 OR npc:3992 OR npc:3993 OR npc:6179 OR npc:6180 OR npc:6181 OR npc:6182",
+        "totalHits": 25,
+        "qualifyingHits": 19,
+        "newestQualifyingId": "4005",
+        "newestQualifyingDate": "2026-04-03",
+        "newestQualifyingRevision": 237,
+        "newestQualifyingWorldActivity": "-"
       }
     },
     "Quests/Sheep Shearer": {
