@@ -143,17 +143,22 @@ function setup({ realWire = false, realTranscript = false } = {}) {
     getPrivateArea: () => null,
     isRegistered: () => true,
     isPlayer: () => true,
+    getIndex: () => 1,
+    getHitpoints: () => 10,
+    setPositionToFace() {},
     sendMessage(message) { messages.push(message); },
     performAnimation(animation) { animations.push(animation.getId()); },
     forceChat(text) { overheads.push(text); },
     getMovementQueue: () => movement,
     getDialogueManager: () => player.manager ?? { startDialogues(chain) { dialogues.push(chain); } },
   };
-  const movement = { reset() { return movement; }, setBlockMovement() { return movement; } };
+  const movement = { reset() { return movement; }, setBlockMovement() { return movement; }, didMovePreviousCycle: () => false };
 
   if (realWire) wire = new PacketSender(player);
   if (realTranscript) { player.manager = new DialogueManager(player);player.getDialogueManager = () => player.manager; }
   const custom = new Map();
+  movement.setClickRunOverride = () => {};
+  movement.walkToTile = (at, action) => { player.moveTo(at); action(); };
   const variantHooks = [];
   const conditionHooks = [];
   const objectFns = [];
@@ -474,6 +479,7 @@ test('registered route: stage 0 through the canonical completion wire and wine c
 
   const telescope = h.object(25591, 'View');
   assert.equal(telescope.handled, true);
+  h.ticks(3);
   assert.equal(h.messages.at(-1), 'You look through the telescope.');
   assert.equal(h.attributes.get(VIEWED), undefined, 'the view opens two ticks later');
   h.ticks(2);
@@ -675,7 +681,7 @@ test('earned gate, mould and telescope helper bits survive reconnect and preserv
   assert.equal(h.items.get(I.LENS_MOULD), 1, 'lost mould can be recovered');
   h.setFreeSlots(1); h.give(I.OBSERVATORY_LENS); h.setStage(5); h.action('vj7Nry', N.OBSERVATORY_PROFESSOR, 'message');
   assert.equal(p.getPacketSender().getVarbit(3837), 0, 'actual hand-in consumes mould');
-  h.object(O.TELESCOPE_8, 'View'); h.ticks(2);
+  h.object(O.TELESCOPE_8, 'View'); h.ticks(5);
   assert.equal(p.getPacketSender().getVarbit(3836), 1);
   h.reconnect();
   assert.equal(p.getPacketSender().getVarbit(3836), 1);
@@ -729,7 +735,7 @@ test('cache professor transforms still follow stage112 while helper bits remain 
   assert.equal(CacheDefinitions.resolveNpc(6403, s), undefined);
   assert.equal(CacheDefinitions.resolveNpc(6404, s).id, N.OBSERVATORY_PROFESSOR);
   assert.equal(s.getVarbit(3836), 0);
-  h.object(O.TELESCOPE_8, 'View'); h.ticks(2);
+  h.object(O.TELESCOPE_8, 'View'); h.ticks(5);
   assert.equal(s.getVarbit(3836), 1);
   assert.equal(CacheDefinitions.resolveNpc(6404, s).id, N.OBSERVATORY_PROFESSOR);
 });
