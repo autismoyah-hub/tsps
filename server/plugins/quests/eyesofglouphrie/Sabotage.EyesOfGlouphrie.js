@@ -63,7 +63,8 @@ function createSabotage(api, { breaks, finish, cut }) {
     stage.walk(run, saboteur, [[2412, 9820], [2412, 9821], [2411, 9822], [2411, 9823]]);
     yield 6;
     yield me("What's that? Something just moved behind you...", 571); // 1529
-    stage.closeChat(player); // 1532: over to the machine
+    stage.closeChat(player); // 1532: over to the machine, the player out of sight while the gnome is at work
+    stage.unseen(player, true);
     Scenes.place(player, BY_THE_PIT);
     host.moveTo(Scenes.tileFor(scene, [2391, 9822, 0]));
     saboteur.moveTo(Scenes.tileFor(scene, [2390, 9823, 0]));
@@ -79,7 +80,9 @@ function createSabotage(api, { breaks, finish, cut }) {
     stage.closeChat(player); // 1546
     breaks(player);
     stage.walk(run, saboteur, [[2391, 9824], [2392, 9824], [2393, 9824]]);
-    yield 6;
+    yield 5;
+    stage.unseen(player, false); // 1551
+    yield 1;
     stage.walk(run, player, [[2390, 9823], [2390, 9824], [2390, 9825]]); // 1552
     yield 1;
     stage.walk(run, host, [[2392, 9821]]);

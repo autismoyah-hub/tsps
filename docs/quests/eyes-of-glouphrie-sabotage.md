@@ -21,7 +21,7 @@ In dcbee996:
 | 1490 | A copy of the cave: Brimstail (4914) at 2410,9818, the player at 2409,9817, the hidden gnome (1426) at 2411,9815 |
 | 1493-1496 | Camera, light, and the first line |
 | 1498-1526 | The gnome walks round them in three stretches, each on a continue: to 2412,9817, 2412,9819 and 2411,9823 |
-| 1532 | Everyone is at the machine: the player 2390,9822, Brimstail 2391,9822, the gnome 2390,9823 |
+| 1532 | Everyone is at the machine: the player 2390,9822, Brimstail 2391,9822, the gnome 2390,9823. The player is not seen (npc 716) until 1551 |
 | 1538 | The gnome's animation 4579, sounds 2934 and 2937 |
 | 1546 | `eyeglo_machine_broken` (varbit 2502) goes to 1 and the gnome leaves east |
 | 1552-1559 | The player and Brimstail walk up to the machine |

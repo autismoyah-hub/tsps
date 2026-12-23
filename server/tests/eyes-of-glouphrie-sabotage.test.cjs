@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 const { before, after, test } = require("node:test");
 const h = require("./quest-capture-harness.cjs");
 
-const BRIMSTAIL = 4913, HOST = 4914, SABOTEUR = 1426;
+const BRIMSTAIL = 4913, HOST = 4914, SABOTEUR = 1426, UNSEEN = 716;
 const MACHINE_BROKEN = 2502, CUTSCENE = 542, MINIMAP = 6719;
 const NPC_HEAD = (231 << 16) | 2, PLAYER_HEAD = (217 << 16) | 2;
 const AT = [2409, 9816, 0], STORY = "I've visited Hazelmere, he told me all sorts of interesting things.";
@@ -156,9 +156,14 @@ test("the hidden gnome walks past them and to the machine, which breaks as Brims
   until(f, LINES[7][1]);
   assert.deepEqual([where(f.player), where(cast(f, HOST)), where(cast(f, SABOTEUR))], [[2390, 9822], [2391, 9822], [2390, 9825]]);
   assert.equal(varbit(f, MACHINE_BROKEN), 0);
+  assert.equal(f.player.getNpcTransformationId(), UNSEEN, "only the gnome's work is to be seen");
   await h.continueLine(f);
   assert.equal(varbit(f, MACHINE_BROKEN), 1);
   walk(f);
+  for (let i = 0; i < 4; i++) tick(f);
+  assert.equal(f.player.getNpcTransformationId(), UNSEEN);
+  tick(f);
+  assert.equal(f.player.getNpcTransformationId(), -1, "1546 to 1551");
   until(f, LINES[8][1]);
   assert.deepEqual([where(f.player), where(cast(f, HOST)), where(cast(f, SABOTEUR))], [[2390, 9825], [2391, 9825], [2393, 9824]]);
 });
@@ -197,14 +202,16 @@ for (const [name, cut] of [
   test(`${name} stops the scene: nothing is kept, the player is free and can tell the story again`, async (t) => {
     const f = actor(t);
     await begin(f);
-    await playTo(f, LINES[8][1]);
-    assert.equal(varbit(f, MACHINE_BROKEN), 1);
+    await playTo(f, LINES[7][1]);
+    await proceed(f);
+    assert.deepEqual([varbit(f, MACHINE_BROKEN), f.player.getNpcTransformationId()], [1, UNSEEN]);
     cut(f);
     for (let i = 0; i < 30; i++) tick(f);
     f.player.setHitpoints(10);
     assert.equal(h.stage(f), MET_HAZELMERE);
     assert.deepEqual([varbit(f, MACHINE_BROKEN), varbit(f, CUTSCENE), varbit(f, MINIMAP)], [0, 0, 0]);
     assert.equal(f.player.getMovementQueue().isMovementBlocked(), false);
+    assert.equal(f.player.getNpcTransformationId(), -1);
     assert.deepEqual([cast(f, HOST), cast(f, SABOTEUR)], [undefined, undefined]);
     f.messages.length = 0;
     f.player.moveTo(new h.core.Location(...AT));
