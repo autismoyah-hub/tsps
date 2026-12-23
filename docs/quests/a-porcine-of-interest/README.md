@@ -21,6 +21,13 @@ Played start to finish against rsprox capture 1693: every stage value, dialogue 
 - **fixed** The cave rope (loc 40330) climb is played by `LocTeleports` (animation, fade, move), which answers before the quest, so Spria's warning for the Sourhog dead and foot uncut never ran and the player could climb out. The quest now claims the rope only in that state. An earlier version of this fix bypassed the captured animation and fade; review caught it.
 - **fixed** Climbing the rope sent no chat line. Capture 1693 has "You climb down the rope." and "You climb up the rope." as spam lines (type 105); the up message is now on the rope's `loc-teleports.json` entry and the down message is sent by the quest.
 - **fixed** Saying Yes to the blockage warning put the wiki stage direction "The player climbs over the blockage." in the chat box. The capture sends nothing.
+- **fixed** Climbing over the blockage moved the player at once. It is a slide from the player's tile to the one
+  two tiles on, (3157,9705) to (3157,9703) or back (exact move, cycles 30 to 100, facing the way of the climb), with
+  sequence 840 delayed 30 cycles and sound 2453 delayed 40, all on one tick, and with the "Yes" (its tick or the next) when the
+  warning is shown: eleven crossings, among them f63dde9689ae49f994b8686b3d13c38a t6842 and t7191,
+  554f05c8cb2a47e583ba6ae4fca47675 t779, t1130 and t1196 (north), 657b862185944d3ca694360fa98f96e1 t562,
+  c5626bac1a624b5ba2c357712bce254c t5687, 1c2f1fe142bd49ffa18ac4313701507b t5203. How long the player is held after it
+  is the slide's own length, not a recorded value; no public recording climbs from x 3156 or after the quest.
 - **open** The optional Ned-shop rope path failed, so rope was supplied as a declared item.
 - **fixed** Foot and Sarah wire values were corrected to match source.
 

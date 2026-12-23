@@ -28,6 +28,9 @@ module.exports = function registerPorcineOfInterestQuest(api) {
   const { registerQuest, refreshQuestList, startTranscript } = require("../QuestRuntime");
   const Scenes = require("../QuestScenes").createQuestScenes(api);
 
+  const ObstacleRunner = require("../../skills/agility/ObstacleRunner.Agility");
+  ObstacleRunner.init(api);
+
   const SARAH_NPC_ID = NpcIdentifiers.SARAH; // 501, South Falador Farm
   const SPRIA_NPC_IDS = new Set([
     NpcIdentifiers.SPRIA, // 10432
@@ -136,6 +139,11 @@ module.exports = function registerPorcineOfInterestQuest(api) {
   const SPRIA_HOUSE_TILE = { x: 3095, y: 3267 };
   /** The blockage spans x3156-3157 at y9704 (loc dump). */
   const BLOCKAGE_Y = 9704;
+  /**
+   * The climb over it, from f63dde9689ae49f994b8686b3d13c38a t6842 and ten more crossings in the five public recordings.
+   * `ticks` (how long the player is held) is the slide's own length, not a recorded value.
+   */
+  const BLOCKAGE_CLIMB = Object.freeze({ cycles: [30, 100], sequence: 840, sequenceDelay: 30, sound: 2453, soundDelay: 40, ticks: 3 });
 
   const SURFACE_ZONE = { minX: 3075, maxX: 3170, minY: 3235, maxY: 3360, levels: [0] };
   const CAVE_ZONE = { minX: 3130, maxX: 3200, minY: 9650, maxY: 9740, levels: [0] };
@@ -744,7 +752,15 @@ module.exports = function registerPorcineOfInterestQuest(api) {
   }
 
   function climbBlockage(player, destination) {
-    player.moveTo(destination);
+    if (ObstacleRunner.isBusy(player)) return;
+    const tile = [destination.getX(), destination.getY()];
+    const { cycles, sequence, sequenceDelay, sound, soundDelay, ticks } = BLOCKAGE_CLIMB;
+    ObstacleRunner.run({ player }, [
+      { move: tile, dir: destination.getY() > BLOCKAGE_Y ? "north" : "south", speed: cycles, ticks: 0, anim: sequence, delay: sequenceDelay },
+      { tele: tile, preserveForceMovement: true },
+      { sound, delay: soundDelay },
+      { wait: ticks },
+    ]);
     ensureSourhog(player);
   }
 
@@ -752,7 +768,8 @@ module.exports = function registerPorcineOfInterestQuest(api) {
   function handleBlockageClimb(player) {
     const destination = blockageDestination.get(player);
     blockageDestination.delete(player);
-    if (destination) climbBlockage(player, destination);
+    // Still beside it: the crossing is two tiles long.
+    if (destination && player.getLocation().isWithinDistance(destination, 2)) climbBlockage(player, destination);
   }
 
   function handleMessageAction(player, stepId) {
