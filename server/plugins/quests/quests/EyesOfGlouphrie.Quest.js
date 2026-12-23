@@ -33,9 +33,9 @@
  *   per-row button behaviour is not established.
  * - Exchanger offers follow the recorded draw (exchangeOffer); the exact retail script is
  *   inferred from 180 recorded exchanges, not read.
- * - the six spies are spawned per player (ownerOnly) when the machine activates, at
- *   fixed tiles; the cute-creature models, the Brimstail-kills-his-creature case and
- *   the entrance re-spawn are not simulated.
+ * - the six creatures follow docs/quests/eyes-of-glouphrie-creatures.md; the
+ *   Brimstail-kills-his-creature case and the Wiki's last creature at the entrance are
+ *   not simulated.
  * - cutscene stage directions (camera, maps, flashbacks) are chatbox text only.
  * - while this quest is in progress Hazelmere plays its variants; the shared Grand Tree
  *   dialogue resumes when it is not (Grand Tree registers after this quest).
@@ -47,6 +47,7 @@
  *   (varbit 2514) are not tracked, and extracting sap from the pine tree is not.
  */
 const Saws = require("../../items/Saws");
+const { createCreatures, CUTE, EVIL, GONE } = require("../eyesofglouphrie/Creatures.EyesOfGlouphrie");
 
 module.exports = function registerEyesOfGlouphrieQuest(api) {
   const {
@@ -155,15 +156,7 @@ module.exports = function registerEyesOfGlouphrieQuest(api) {
   const OPERATE_SLOTS = [1, 2, 3];
   const OPERATE_VALUES = [16, 30, 48]; // green square; blue triangle + yellow pentagon; red square + yellow triangle + violet pentagon
 
-  /** Only one evil-creature kill per slot needs tracking. */
-  const SPY_SPAWNS = [
-    { id: NpcIdentifiers.EVIL_CREATURE, x: 2406, y: 9817, z: 0 }, // by Brimstail
-    { id: NpcIdentifiers.EVIL_CREATURE_2, x: 2465, y: 3496, z: 0 }, // by King Narnode
-    { id: NpcIdentifiers.EVIL_CREATURE_3, x: 2466, y: 3497, z: 3 }, // top of the Grand Tree
-    { id: NpcIdentifiers.EVIL_CREATURE_4, x: 2413, y: 3528, z: 0 }, // tortoise pen
-    { id: NpcIdentifiers.EVIL_CREATURE_5, x: 2459, y: 3446, z: 0 }, // Stronghold spirit tree
-    { id: NpcIdentifiers.EVIL_CREATURE_6, x: 2461, y: 3386, z: 0 }, // Stronghold entrance
-  ];
+  const creatures = createCreatures(api.core);
 
   const BITS_ATTRIBUTE = "quest.the_eyes_of_glouphrie.bits";
   const BIT_BOWL_SEEN = 1 << 0;
@@ -172,7 +165,9 @@ module.exports = function registerEyesOfGlouphrieQuest(api) {
   const BIT_EXTRA_DISCS = 1 << 3;
   const BIT_SPOKE_NARNODE = 1 << 4;
   const BIT_SPOKE_AFTER_ACTIVATION = 1 << 5;
-  const SPY_BITS = SPY_SPAWNS.map((_, index) => 1 << (6 + index));
+  /** One a creature, in the order Creatures.EyesOfGlouphrie.js lists them. */
+  const SPY_BITS = Array.from({ length: creatures.count }, (_, index) => 1 << (6 + index));
+  const VARBIT_ALL_REVEALED = 2503; // varp 844 bit 12: set with the other five creatures
 
   // Transcript variant keys used directly by game actions.
   const TRANSCRIPT_INSPECT_BROKEN = "the-anti-illusion-machine-inspecting-the-broken-machine";
@@ -195,7 +190,6 @@ module.exports = function registerEyesOfGlouphrieQuest(api) {
   const CONTINUE_MARKER_STEP_IDS = new Set(["nEEScV", "B-nJgN", "Lhdq1_", "ggcPD6"]);
 
   let quest;
-  const spiesByPlayer = new Map();
   // Cache 2757: the side layer is populated by interface_inv_init (149).
   const EXCHANGER_INTERFACE = 111, LOCK_INTERFACE = 145, MACHINE_INTERFACE = 189, DISC_SIDE_INTERFACE = 185;
   const EXCHANGE_INPUT_INVENTORY = 438, EXCHANGE_OUTPUT_INVENTORY = 439;
@@ -432,12 +426,11 @@ module.exports = function registerEyesOfGlouphrieQuest(api) {
       return "assassination-talking-to-brimstail-after-killing-all-evil-creatures";
     }
     if (stage >= STAGE_OPERATIONAL) {
-      if (hasBit(player, SPY_BITS[0])) {
-        return "assassination-talking-to-brimstail-after-killing-his-evil-creature";
-      }
-      return hasBit(player, BIT_SPOKE_AFTER_ACTIVATION)
-        ? "assassination-talking-to-brimstail-again"
-        : "assassination-talking-to-brimstail-after-activating-the-machine";
+      // This talk first, whatever became of Izzie: it is what gives the others away.
+      if (!hasBit(player, BIT_SPOKE_AFTER_ACTIVATION)) return "assassination-talking-to-brimstail-after-activating-the-machine";
+      return hasBit(player, SPY_BITS[0])
+        ? "assassination-talking-to-brimstail-after-killing-his-evil-creature"
+        : "assassination-talking-to-brimstail-again";
     }
     if (stage >= STAGE_PANEL_UNLOCKED) {
       if (needsExtraDiscs(player)) {
@@ -593,6 +586,7 @@ module.exports = function registerEyesOfGlouphrieQuest(api) {
     if (choice === "phew ive got that machine working now what do i need to do now") {
       setBit(player, BIT_SPOKE_AFTER_ACTIVATION);
       player.getPacketSender().sendVarbit(VARBIT_EYEGLO_QUEST, nativeProgress(stage, player));
+      syncCreatures(player);
     }
   }
 
@@ -611,6 +605,11 @@ module.exports = function registerEyesOfGlouphrieQuest(api) {
     const { player, stepId } = event;
     if (CONTINUE_MARKER_STEP_IDS.has(stepId)) {
       event.handled = true;
+      return;
+    }
+    if (stepId === "iK5VWi") { // the sixth creature is dead: a box, where the first five are a message
+      event.handled = true;
+      event.box = { statement: true };
       return;
     }
     if (stepId === "23cJOm") { // Hazelmere gives the violet pentagon
@@ -671,7 +670,9 @@ module.exports = function registerEyesOfGlouphrieQuest(api) {
   }
 
   function handleQuestStageChanged({ player, key, stage }) {
-    if (key === "the_eyes_of_glouphrie") syncMachineState(player, stage);
+    if (key !== "the_eyes_of_glouphrie") return;
+    syncMachineState(player, stage);
+    syncCreatures(player, stage);
   }
 
   function inCave(location) {
@@ -958,7 +959,6 @@ module.exports = function registerEyesOfGlouphrieQuest(api) {
   function activateMachine(player) {
     if (quest.getStage(player) < STAGE_PANEL_UNLOCKED) return;
     quest.setStage(player, STAGE_OPERATIONAL);
-    ensureSpies(player);
     playVariant(player, BRIMSTAIL_SPAWN_NPC_ID, TRANSCRIPT_ACTIVATION);
   }
 
@@ -1090,61 +1090,28 @@ module.exports = function registerEyesOfGlouphrieQuest(api) {
   // Spies
   // ==========================================================================
 
-  function ensureSpies(player) {
-    let entries = spiesByPlayer.get(player);
-    if (!entries) {
-      entries = [];
-      spiesByPlayer.set(player, entries);
-    }
-    SPY_SPAWNS.forEach((spot, index) => {
-      if (hasBit(player, SPY_BITS[index])) return;
-      if (entries.some((entry) => entry.index === index)) return;
-      const npc = api.spawnNpc({
-        id: spot.id,
-        x: spot.x,
-        y: spot.y,
-        z: spot.z,
-        wanderRadius: 0,
-        owner: player,
-        ownerOnly: true,
-      });
-      if (npc) entries.push({ index, npc });
-    });
+  /** Izzie turns evil with the machine, the other five with Brimstail's talk about them; a killed one is gone. */
+  function syncCreatures(player, stage = quest.getStage(player)) {
+    const spoken = hasBit(player, BIT_SPOKE_AFTER_ACTIVATION);
+    creatures.sync(player, SPY_BITS.map((bit, index) => {
+      if (stage < STAGE_OPERATIONAL) return CUTE;
+      if (stage >= STAGE_SPIES_DEFEATED || hasBit(player, bit)) return GONE;
+      return index === 0 || spoken ? EVIL : CUTE;
+    }));
+    player.getPacketSender().sendVarbit(VARBIT_ALL_REVEALED, stage >= STAGE_OPERATIONAL && spoken ? 1 : 0);
   }
 
-  function despawnSpies(player) {
-    const entries = spiesByPlayer.get(player);
-    if (!entries) return;
-    spiesByPlayer.delete(player);
-    for (const entry of entries) api.removeNpc(entry.npc);
-  }
-
-  function handleNpcDeath(event) {
-    const { npc, killer } = event;
-    let owner = null;
-    if (killer?.isPlayer?.() && spiesByPlayer.get(killer)?.some((entry) => entry.npc === npc)) {
-      owner = killer;
-    } else if (npc?.getOwner?.()?.isPlayer?.()) {
-      owner = npc.getOwner();
-    }
-    if (!owner) return;
-    const entries = spiesByPlayer.get(owner);
-    if (!entries) return;
-    const position = entries.findIndex((entry) => entry.npc === npc);
-    if (position === -1) return;
-    const [{ index }] = entries.splice(position, 1);
-    const bit = SPY_BITS[index];
-    if (hasBit(owner, bit)) return;
-    setBit(owner, bit);
-    const count = killCount(owner);
-    if (count >= SPY_SPAWNS.length) {
-      if (quest.getStage(owner) >= STAGE_OPERATIONAL && !quest.isComplete(owner)) {
-        quest.setStage(owner, STAGE_SPIES_DEFEATED);
-        playVariant(owner, BRIMSTAIL_SPAWN_NPC_ID, TRANSCRIPT_ALL_SPIES_DEAD);
-      }
+  function handleNpcDeath({ npc, killer }) {
+    if (!killer?.isPlayer?.() || !creatures.isEvilTo(killer, npc) || quest.getStage(killer) !== STAGE_OPERATIONAL) return;
+    setBit(killer, SPY_BITS[creatures.indexOf(npc)]);
+    syncCreatures(killer);
+    const count = killCount(killer);
+    if (count >= creatures.count) {
+      quest.setStage(killer, STAGE_SPIES_DEFEATED);
+      playVariant(killer, BRIMSTAIL_SPAWN_NPC_ID, TRANSCRIPT_ALL_SPIES_DEAD);
       return;
     }
-    owner.sendMessage(`I've killed ${count} spying creatures so far, maybe there are more to find...`);
+    killer.sendMessage(`I've killed ${count} spying creatures so far, maybe there are more to find...`);
   }
 
   // ==========================================================================
@@ -1154,16 +1121,13 @@ module.exports = function registerEyesOfGlouphrieQuest(api) {
   function handleLogin({ player }) {
     refreshQuestList(player);
     syncMachineState(player);
+    syncCreatures(player);
     player.getPacketSender().sendVarbit(VARBIT_BOWL_SEEN, hasBit(player, BIT_BOWL_SEEN) ? 1 : 0);
     player.getPacketSender().sendVarbit(VARBIT_MACHINE_SEEN, hasBit(player, BIT_PANEL_SEEN) ? 1 : 0);
-    if (quest.getStage(player) >= STAGE_OPERATIONAL && !quest.isComplete(player)) {
-      ensureSpies(player);
-    }
   }
 
   function handleLogout({ player }) {
     puzzleProgress.delete(player);
-    despawnSpies(player);
   }
 
   // QH 06da90's eyeglo_quest phases; cache DB completes at 60.
@@ -1220,6 +1184,8 @@ module.exports = function registerEyesOfGlouphrieQuest(api) {
   api.onCustomEvent("interface:closed", clearPanel);
   api.onItemOnItem(handleItemOnItem);
   api.onNpcDeath(handleNpcDeath);
+  api.onCanAttack(creatures.onlyWhenEvil);
+  api.onServerStartup(creatures.inheritCombat);
   api.onCustomEvent("quest:stage-changed", handleQuestStageChanged);
   api.onPlayerLogin(handleLogin);
   api.onPlayerLogout(handleLogout);
