@@ -27,6 +27,13 @@ stay on the Wiki transcript.
 
 ## Findings
 
+- **fixed** The frog hop-off kept the side tabs, the menus on npcs and ground items and the client's normal state, and
+  took the minimap away on the fade's first tick. Live changes all of it two ticks into the fade out and undoes it two
+  ticks into the closing one (rsprox.com 00f9e47ab3884a55b2c1fd82c66653b4 ticks 861 and 908,
+  5c233a3a07df4e2fa5e7d38ec2bddf4c 821 and 872, ebad4536d9a847b387ba6cc5a537950c 5029 and 5079,
+  1cd8a386473d4f2b84efdddabdd26aea 7830 and 7914). A player taken out of the scene no longer keeps its line.
+- **open** The hop-off plays in an area of its own on the real map; live copies the map into an instance with flies in it
+  and also hides scenery menus, and sets the field of view, draw distance, roof and area sound overrides (same ticks).
 - **open** The recorded wording differs from the Wiki transcript the dialogue is generated from:
   "Well," with a comma in about twenty lines ("Well, provided that doesn't happen", "Well, I had a
   chat with them"), "Cuthbert." in place of "Cuthbert?", "This is a dark day" in place of "This is

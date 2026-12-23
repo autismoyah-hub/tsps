@@ -44,6 +44,7 @@ module.exports = function registerRibbitingTaleQuest(api) {
     Skill,
   } = api.core;
   const { registerQuest, refreshQuestList, startTranscript, questStartMessage } = require("../QuestRuntime");
+  const { setCutsceneInterface } = require("../QuestScenes");
 
   const PAGE = "The Ribbiting Tale of a Lily Pad Labour Dispute";
   const START_HOOK = "quest:the-ribbiting-tale-of-a-lily-pad-labour-dispute:start";
@@ -203,6 +204,12 @@ module.exports = function registerRibbitingTaleQuest(api) {
       postScripts: [{ scriptId: 948, args: out ? [0, 255, 0, 0, 50] : [0, 0, 0, 255, 50] }],
     });
   }
+  /** The hop-off's client side: cutscene_status, no minimap, no side tabs, no npc or ground item menus. */
+  function cutscene(player, scene, on) {
+    if (Boolean(scene.cutscene) === on) return;
+    scene.cutscene = on;
+    setCutsceneInterface(player, on);
+  }
   function controls(player, active) {
     player.getMovementQueue().reset().setBlockMovement(active);
     player.setUntargetable(active);
@@ -227,8 +234,10 @@ module.exports = function registerRibbitingTaleQuest(api) {
     if (!scene) return;
     scenes.delete(player);
     TaskManager.cancelTasks(scene);
+    if (!returnPlayer) player.getDialogueManager().reset(); // taken out of it: its line goes too
     for (const actor of scene.actors.values()) api.removeNpc(actor);
     controls(player, false);
+    cutscene(player, scene, false);
     player.getPacketSender().sendCameraUnlock(false).sendCameraReset().closeSubInterface(FADE_UID);
     if (scene.area && player.getArea() === scene.area && returnPlayer) {
       scene.area.leave(player, false);
@@ -245,8 +254,14 @@ module.exports = function registerRibbitingTaleQuest(api) {
     if (scenes.has(player)) return;
     const scene = { returnTo: player.getLocation().clone(), actors: new Map(), area: null };
     scenes.set(player, scene);
-    controls(player, true); freeze(player); fade(player, true);
+    player.getMovementQueue().reset().setBlockMovement(true);
+    player.setUntargetable(true);
+    player.getPacketSender().sendVarbit(12393, 1);
+    freeze(player); fade(player, true);
+    // In the dark, two ticks in (rsprox.com 00f9e47a tick 861, 5c233a3a 821, ebad4536 5029, 1cd8a386 7830).
     later(scene, 2, () => {
+      if (!player.getLocation().equals(scene.returnTo)) return cleanScene(player, false);
+      cutscene(player, scene, true);
       scene.area = new HopOff(player); scene.area.enter(player);
       player.moveTo(new Location(1696, 2983, 0));
       player.forcePositionToFace(new Location(1694, 2983, 0)); // west, at the hoppers, with the teleport
@@ -293,6 +308,8 @@ module.exports = function registerRibbitingTaleQuest(api) {
     later(scene, 2, () => {
       const area = scene.area; scene.area = null;
       if (area) { area.leave(player, false); player.moveTo(scene.returnTo); }
+      // Two ticks into the closing dark: 00f9e47a tick 908, 5c233a3a 872, ebad4536 5079, 1cd8a386 7914.
+      cutscene(player, scene, false);
       player.getPacketSender().sendCameraUnlock(false).sendCameraReset();
     });
     later(scene, 4, () => fade(player, false));
