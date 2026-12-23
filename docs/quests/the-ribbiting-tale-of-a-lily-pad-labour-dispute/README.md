@@ -27,6 +27,13 @@ stay on the Wiki transcript.
 
 ## Findings
 
+- **fixed** The lily pad's box closed by itself after four ticks and its words came again as a chat line; the stone was
+  thrown on the walk's last step; and the minimap went dark for both the stone and the orange tree. Live keeps the box
+  up without its continue, gives it one four ticks in and waits for the player, throws on the tick after the last step,
+  and leaves the minimap alone (rsprox.com 00f9e47ab3884a55b2c1fd82c66653b4 ticks 807-825,
+  5c233a3a07df4e2fa5e7d38ec2bddf4c 747-775, ebad4536d9a847b387ba6cc5a537950c 4955-4983,
+  1cd8a386473d4f2b84efdddabdd26aea 7754-7780). A player who walks up to the tree swings two ticks after the last step
+  (1cd8a386 tick 7756); one already there swings on the click (the other three).
 - **open** The recorded wording differs from the Wiki transcript the dialogue is generated from:
   "Well," with a comma in about twenty lines ("Well, provided that doesn't happen", "Well, I had a
   chat with them"), "Cuthbert." in place of "Cuthbert?", "This is a dark day" in place of "This is
