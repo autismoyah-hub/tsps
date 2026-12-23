@@ -108,6 +108,7 @@ function makePlayer() {
     getLocation: () => location,
     moveTo(next) { location = next; },
     sendMessage: noop,
+    getMovementQueue: () => ({ didMovePreviousCycle: () => false }), // standing still: no arrive delay
     getUsername: () => 'pip-test',
   };
 }
