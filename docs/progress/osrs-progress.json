@@ -10150,66 +10150,362 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
+              "varp:192",
+              "varp:195",
               "text:Murder Mystery"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "56c290a8c6bc419c272d3aa0d4f25d9399561883",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Murder Mystery core flows, refusal/failure states, and logout/recovery edge cases."
+                "Complete the quest with Anna, Bob or Elizabeth as the murderer (varp 195 is 1, 2 or 5 after the start).",
+                "Decline the quest; click the gate, window, sacks, barrels, drain and crest before it starts.",
+                "Ask every Sinclair and servant all their questions before and after the thread is found, and again after the salesman names the buyers.",
+                "Tell the guard about an intruder, the butler, a servant and an innocent Sinclair; show him the thread alone, then two pieces of evidence.",
+                "Investigate the window again with the thread held and with it lost, and walk up to it once it is taken; click Break. Investigate the fountain, the compost heap and the beehive.",
+                "Use the dagger on the pot of flour, and flour on the pungent pot.",
+                "Close the chat on \"Please accept this reward from the family!\", then talk to the guard again.",
+                "Open the quest journal at every step and after completion."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:e044cb3f3e144241b5dc8ff3fa9357ec",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 503",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varps 192 and 195 go to 1 and 3 with \"You've started a new quest\", once \"Sure, I'll help!\" is continued (t129), and to 2 and 0 at the completion (t801)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/e044cb3f3e144241b5dc8ff3fa9357ec/?from=112&to=801"
+                  },
+                  {
+                    "id": "rsprox.com:405e745e2a6c492fba6f587a09b55965",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 305",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same with murderer 6, Frank (t150, t744)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/405e745e2a6c492fba6f587a09b55965/?from=130&to=744"
+                  },
+                  {
+                    "id": "rsprox.com:62c4b4b63ca94af5971f4b9ae140bdd4",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 352",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The start with murderer 3, Carol (t6732)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/62c4b4b63ca94af5971f4b9ae140bdd4/?from=6715&to=6732"
+                  },
+                  {
+                    "id": "rsprox.com:46db01d61e6f491cb7ebace87eabe57f",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-07",
+                    "worldActivity": "normal world 315",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same as the first (t1592, t2405)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/46db01d61e6f491cb7ebace87eabe57f/?from=1571&to=2405"
+                  },
+                  {
+                    "id": "rsprox.com:f66c144a0f3241cda358df1275ca87e3",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-08",
+                    "worldActivity": "normal world 405",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same with murderer 4, David (t1359, t2159)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f66c144a0f3241cda358df1275ca87e3/?from=1338&to=2159"
+                  },
+                  {
+                    "id": "rsprox.com:428dcf6b287543c3b26398200d78ac47",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-24",
+                    "worldActivity": "normal world 346",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same with murderer 4, David (t10056, t10789)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/428dcf6b287543c3b26398200d78ac47/?from=10037&to=10789"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the quest starts when \"Yes.\" is chosen, a line early, and without the \"You've started a new quest\" message.",
+                  "A declined start, and Anna, Bob or Elizabeth as the murderer: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/murder-mystery/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:e044cb3f3e144241b5dc8ff3fa9357ec",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 503",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The guard's briefing and the whole case against Carol, Gossip, the poison salesman and Carol's poison question, with their chat animations."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/e044cb3f3e144241b5dc8ff3fa9357ec/?from=112&to=801"
+                  },
+                  {
+                    "id": "rsprox.com:405e745e2a6c492fba6f587a09b55965",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 305",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same with Frank."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/405e745e2a6c492fba6f587a09b55965/?from=130&to=744"
+                  },
+                  {
+                    "id": "rsprox.com:46db01d61e6f491cb7ebace87eabe57f",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-07",
+                    "worldActivity": "normal world 315",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same as the first."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/46db01d61e6f491cb7ebace87eabe57f/?from=1571&to=2405"
+                  },
+                  {
+                    "id": "rsprox.com:f66c144a0f3241cda358df1275ca87e3",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-08",
+                    "worldActivity": "normal world 405",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same with David."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f66c144a0f3241cda358df1275ca87e3/?from=1338&to=2159"
+                  },
+                  {
+                    "id": "rsprox.com:428dcf6b287543c3b26398200d78ac47",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-24",
+                    "worldActivity": "normal world 346",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same as the fifth, David."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/428dcf6b287543c3b26398200d78ac47/?from=10037&to=10789"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The words and menus on main are the recorded ones, but for the guard's \"hold him here ... bring him to trial\" for a son (405e745e t727, f66c144a t2138), which main has as \"her\".",
+                  "On main every line has the default chat animation (589 for all); the recordings have others, and agree on every line.",
+                  "Accusing an intruder, a servant or an innocent Sinclair, the partial evidence menu, the thread question, the servants, and Anna, Bob and Elizabeth: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/murder-mystery/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:e044cb3f3e144241b5dc8ff3fa9357ec",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 503",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The window two ticks after the last step (t147-t149), the pot, the dagger, the flypaper, Carol's barrel, the flour, and the match (t324); the drain (t712)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/e044cb3f3e144241b5dc8ff3fa9357ec/?from=143&to=324"
+                  },
+                  {
+                    "id": "rsprox.com:405e745e2a6c492fba6f587a09b55965",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 305",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same with Frank's barrel (t175-t364); the crest (t648)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/405e745e2a6c492fba6f587a09b55965/?from=170&to=364"
+                  },
+                  {
+                    "id": "rsprox.com:62c4b4b63ca94af5971f4b9ae140bdd4",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 352",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, with Bob's and Carol's barrels."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/62c4b4b63ca94af5971f4b9ae140bdd4/?from=6769&to=6978"
+                  },
+                  {
+                    "id": "rsprox.com:46db01d61e6f491cb7ebace87eabe57f",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-07",
+                    "worldActivity": "normal world 315",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, with Bob's print destroyed (t1862) and the killer's print in the first free slot (t1872)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/46db01d61e6f491cb7ebace87eabe57f/?from=1635&to=1872"
+                  },
+                  {
+                    "id": "rsprox.com:f66c144a0f3241cda358df1275ca87e3",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-08",
+                    "worldActivity": "normal world 405",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, with Anna's and David's barrels and Anna's print destroyed (t1686); the spiders' nest (t2041)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f66c144a0f3241cda358df1275ca87e3/?from=1452&to=1695"
+                  },
+                  {
+                    "id": "rsprox.com:428dcf6b287543c3b26398200d78ac47",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-24",
+                    "worldActivity": "normal world 346",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same as the fifth, with the window clicked again without a step (t10201-t10202)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/428dcf6b287543c3b26398200d78ac47/?from=10097&to=10336"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the window's box comes a tick early for a player who has just walked up.",
+                  "On main the killer's print takes the unknown print's slot; live fills the first free slot (46db01d6 t1872).",
+                  "On main \"You sprinkle the flour on ...\" is always a game message; live sends a spam message when the silver item is used on the flour (e044cb3f t312, 405e745e t352, 428dcf6b t10301).",
+                  "The gate, Break, the window again, the fountain, the compost heap, the beehive and flour on the pungent pot: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/murder-mystery/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:e044cb3f3e144241b5dc8ff3fa9357ec",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 503",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "All the evidence goes as \"You hand over all the evidence.\" is continued (t797); 3 quest points, Crafting experience, 2,000 coins and the scroll on the next continue (t801)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/e044cb3f3e144241b5dc8ff3fa9357ec/?from=795&to=801"
+                  },
+                  {
+                    "id": "rsprox.com:405e745e2a6c492fba6f587a09b55965",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 305",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t740, t744)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/405e745e2a6c492fba6f587a09b55965/?from=737&to=744"
+                  },
+                  {
+                    "id": "rsprox.com:46db01d61e6f491cb7ebace87eabe57f",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-07",
+                    "worldActivity": "normal world 315",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t2402, t2405)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/46db01d61e6f491cb7ebace87eabe57f/?from=2398&to=2405"
+                  },
+                  {
+                    "id": "rsprox.com:f66c144a0f3241cda358df1275ca87e3",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-08",
+                    "worldActivity": "normal world 405",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t2156, t2159)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f66c144a0f3241cda358df1275ca87e3/?from=2153&to=2159"
+                  },
+                  {
+                    "id": "rsprox.com:428dcf6b287543c3b26398200d78ac47",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-24",
+                    "worldActivity": "normal world 346",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t10786, t10789)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/428dcf6b287543c3b26398200d78ac47/?from=10783&to=10789"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the guard takes the evidence with the rewards, one line late.",
+                  "The quest journal, and a chat closed before the reward: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/murder-mystery/README.md",
+                  "date": "2026-12-22"
+                }
               }
             ]
           }

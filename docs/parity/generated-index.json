@@ -1032,7 +1032,7 @@
       }
     },
     "Quests/Murder Mystery": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-23",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/Murder_Mystery",
         "revid": 15430322,
@@ -1040,8 +1040,8 @@
         "latestChangeDate": "2018-08-02"
       },
       "publicArchive": {
-        "query": "text:Murder Mystery",
-        "totalHits": 2,
+        "query": "varp:192 OR varp:195 OR text:Murder Mystery",
+        "totalHits": 3,
         "qualifyingHits": 1,
         "newestQualifyingId": "1695",
         "newestQualifyingDate": "2024-10-30",
