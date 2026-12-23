@@ -15,18 +15,49 @@ travel:
 
 Natural main route from stage 0 to completion across one saved checkpoint, with the grave/trail/altar steps and rewards paid once. Accepted for the exact reviewed plugin revision.
 
-## Capture search
+## Public recordings
 
-RSProx database and issue #600 capture list checked on 2026-11-03: no Ascent of Arceuus
-recording was found. The database has no quest start/completion message or quest dialogue;
-the `arcquest_main` (2071) hits are completed accounts (stage 14) and unrelated text, not a
-quest run. No capture audit was possible, so the quest was skipped.
+All on rsprox.com, normal worlds, each playing the whole quest:
+
+| Recording | Date | Revision | World | Quest |
+| --- | --- | --- | --- | --- |
+| [f9557f42](https://rsprox.com/recordings/f9557f420da644d390b337c3608a4ee9/?from=14370&to=14430#t14416) | 2026-11-17 | 242 | 309 | ticks 14370-16186 |
+| [3191da84](https://rsprox.com/recordings/3191da8428044e688cba2c652e1a1eee/?from=3910&to=4020#t4005) | 2026-11-20 | 242 | 439 | ticks 3910-6545 |
+| [58d96786](https://rsprox.com/recordings/58d96786c5ea4535bc5b0f6f51a45e55/?from=575&to=640#t628) | 2026-12-08 | 243 | 343 | ticks 575-2415 |
+| [c8df92f4](https://rsprox.com/recordings/c8df92f4cf4b4463ae64a527ce666da5/?from=382&to=445#t438) | 2026-12-19 | 243 | 620 | ticks 382-1937 |
+| [ec0ac4a8](https://rsprox.com/recordings/ec0ac4a8dcc448f7881f9295ec3c5f49/?from=3080&to=3150#t3139) | 2026-12-21 | 243 | 464 | ticks 3080-5009 |
+
+The first three are the captures the sections below name local 1002701, 1002734 and 1002943: the same ticks.
 
 ## Findings
 
 - **fixed** Sins of the Father's condition handler overrode Mori's requirements check; now scoped to Sins' nine condition IDs.
 - **fixed** Grave loc 34602 (4x2 parent of a 1x1 child) was unreachable until the shared MovementQueue footprint fix.
 - **open** A later post-quest walk did not find Mori; a later note says that route was on plane 0 while Mori is on plane 2.
+
+## The grave and the trail
+
+The five recordings agree on all of this but the tile where the soul jumps out. T is the tick after the player's last step (or, for a player already
+beside it, the tick the click acts).
+
+- **The grave** (34602) at stage 8: on T from beside it (58d96786 tick 1568), on T+1 after a walk (c8df92f4 tick 1334,
+  ec0ac4a8 tick 4294): varbit 7856 8 → 9, trail varbit 7859 and the message box "The grave is empty but it looks to have
+  been disturbed recently. There are some tracks leading away from it."
+- **Each stop** (34622 at 1335,3743; 34623 at 1317,3750 and 1305,3750; 34621 at 1287,3750; 34624 at 1285,3737; 34625 at
+  1281,3725): `hunting_searching_bushes` (5216) on T (ec0ac4a8 tick 4339) or T+1 after a walk (c8df92f4 tick 1356), the
+  find two ticks after it: the next trail varbit and "The plant has been disturbed recently. Something came this way."
+  ("The tree stump…" at 34621). Varbit `busy` is on from T+1 to the find.
+- **The last stop**: varbit 7856 9 → 10, "A trapped soul that was lurking in the plants jumps out and attacks you!", the
+  Trapped soul (8514) facing south under a hint arrow (varbit 14192 to 7); it strikes a tick later. Inspecting the plants
+  again meanwhile: "You can't do that while you're under attack!" (ec0ac4a8 tick 4423 and three more).
+- **Where it jumps out**, by the tile searched from: 1283,3725 → 1283,3727 (c8df92f4) and 1284,3727 (ec0ac4a8);
+  1282,3727 → 1281,3727 (58d96786) and 1283,3729 (3191da84); 1281,3727 → 1282,3729 (f9557f42). The rule is not known.
+  Ours: always 1283,3727.
+- **No public recording** inspects a stop out of order or a second time, or the grave again, or leaves during a search or
+  the fight. Ours: the first three do nothing, and a player gone, moved or dead by the end of a search finds nothing.
+- **Open, from the Wiki** (page The Ascent of Arceuus): "The Trapped Soul will crawl back into the bush if you run out of
+  sight of it. The Trapped Soul will disappear if you take too long to kill it". No public recording shows either, and
+  the Wiki gives no distance or time. Ours: the soul stays.
 
 ## Runs
 
