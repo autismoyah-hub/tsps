@@ -655,7 +655,7 @@ test("Shades of Mort'ton migrates old saves and publishes the native 207/208 cur
   assert.equal(restored & 0b1111, 0, 'login does not invent a partial 207 mask');
 });
 
-test("Shades of Mort'ton first repair gives the captured 1% repair / 2% sanctity, then a sanctity tick", () => {
+test("Shades of Mort'ton first repair gives 1% repair and 3% sanctity at once", () => {
   const h = setup('../plugins/quests/quests/ShadesOfMortton.Quest');
   const I = h.core.ItemIdentifiers, O = h.core.ObjectIdentifiers;
   openFlamtaer(h);
@@ -674,7 +674,7 @@ test("Shades of Mort'ton first repair gives the captured 1% repair / 2% sanctity
   refreshFlamtaer(h);
   assert.equal(h.configs.get(343), 1);
   assert.equal(h.configs.get(344), 4, 'one set is 5% resources and the build spent 1%');
-  assert.equal(h.configs.get(345), 2);
+  assert.equal(h.configs.get(345), 3);
   h.setLocation(3505, 3314); // stepping away ends the building
   h.runTasks();
   refreshFlamtaer(h);
@@ -1115,8 +1115,8 @@ test("Shades: sanctity reaching 100% is reported once, and a build at 100% repor
     return { sanctity: a.attrs.get("shades-of-mortton:sanctity-tenths"), full, player: a.player };
   };
   const short = build(960);
-  assert.equal(short.sanctity, 980, "a build adds 3% at once and 1% four ticks later");
-  assert.deepEqual(short.full, [], "98% is not full");
+  assert.equal(short.sanctity, 990, "a build adds 3%");
+  assert.deepEqual(short.full, [], "99% is not full");
   const crossing = build(990);
   assert.equal(crossing.sanctity, 1000);
   assert.deepEqual(crossing.full, [crossing.player], "reaching 100% reports it once");
@@ -1240,14 +1240,14 @@ test("Shades repair fans out between real world players and preserves personal s
   for (const id of [I.LIMESTONE_BRICK, I.PLANK, I.SWAMP_PASTE]) assert.equal(inventory.getAmount(id), 0);
   assert.equal(inventory.getAmount(I.HAMMER), 1);
   assert.equal(resources(a), 4, 'the set became 5% resources, 1% of it built');
-  assert.equal(sanctity(a), 2);
+  assert.equal(sanctity(a), 3);
   assert.equal(b.configs.get(345), 0, 'observer sanctity is not the contributor sanctity');
   assert.equal(quest.getStage(b.player), 55, 'observation grants no quest progress');
   a.player.setLocation(aside); // stepping away ends the build loop
   refresh();
   assert.equal(a.configs.get(344), 4);
   assert.equal(b.configs.get(343), 1, 'online observer receives the shared percentage');
-  assert.equal(a.configs.get(345), 3, 'the actual delayed task updates only the contributor');
+  assert.equal(a.configs.get(345), 3, 'only the contributor gains sanctity');
   assert.equal(a.configs.get(343), 1, 'nobody is building any more');
   assert.equal(b.configs.get(345), 0);
 
@@ -1260,12 +1260,12 @@ test("Shades repair fans out between real world players and preserves personal s
   for (const id of [I.LIMESTONE_BRICK, I.PLANK, I.SWAMP_PASTE]) assert.equal(peerInventory.getAmount(id), 0);
   assert.equal(peerInventory.getAmount(I.HAMMER), 1);
   b.player.setLocation(aside);
-  assert.equal(sanctity(b), 2);
+  assert.equal(sanctity(b), 3);
   refresh();
   assert.equal(a.configs.get(343), 2);
   assert.equal(b.configs.get(343), 2, 'both contributions accumulate in the same world');
   assert.equal(a.configs.get(345), 3);
-  assert.equal(b.configs.get(345), 3, 'and 1% more 4 ticks after the build');
+  assert.equal(b.configs.get(345), 3);
 
   assert.equal(World.getPlayers().removes(b.player), true);
   a.player.setLocation(atWall);

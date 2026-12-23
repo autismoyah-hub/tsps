@@ -131,7 +131,7 @@ module.exports = function registerShadesOfMorttonQuest(api) {
 
   // TUNABLE (unverified). Sanctity is kept in tenths of a percent.
   const BUILD_ATTEMPT_TICKS = 4;
-  const BUILD_SANCTITY_TENTHS = 30; // capture 1846: +2 at once, +1 four ticks later
+  const BUILD_SANCTITY_TENTHS = 30; // capture 1846: 3% in all
   const BUILD_CRAFTING_XP = 76; // tip.it: "around 76 exp per 1% of used building supplies"
   const RESOURCES_PER_SET = 5;
   const REPAIR_IDLE_DECAY_TICKS = 100; // -1% a minute once nobody has built for a minute
@@ -141,7 +141,7 @@ module.exports = function registerShadesOfMorttonQuest(api) {
   const OIL_COST_TENTHS_PER_DOSE = 9; // Wiki: 0.9% per dose
   const SERUM_MIN_SANCTITY_TENTHS = 200; // Wiki: 20%
   const SERUM_COST_TENTHS_PER_DOSE = 50; // Wiki: 5% per dose
-  const QUEST_MIN_SANCTITY_TENTHS = 200; // quest: 100% repair and 20 sanctity
+  const KILL_MIN_SANCTITY_TENTHS = 200; // a shade's death unlocks the altar from 20% sanctity on
   const ALTAR_BREAKS_BELOW = 50; // the restored altar crumbles again below this repair
   const ALTAR_GOES_OUT_BELOW = 90; // the flame goes out below this repair
   // rsprox.com 5da7a0577277491b8173df00b3aa4767 t236-t240, ea2716803db74e4eaff10031ee015b01 t173-t177.
@@ -604,7 +604,9 @@ module.exports = function registerShadesOfMorttonQuest(api) {
     }
     for (const player of world.getPlayers()) {
       if (!player) continue;
-      if (inTempleArea(player) && quest.getStage(player) >= STAGE_ULSQUIRE_TEMPLE) showHud(player);
+      // Walking in before a first repair shows none; the repair opens it (rsprox.com ea2716803db74e4eaff10031ee015b01
+      // t20, 5da7a0577277491b8173df00b3aa4767 t26).
+      if (inTempleArea(player) && quest.getStage(player) >= STAGE_REBUILD_TEMPLE) showHud(player);
       if (templeTicks % SANCTITY_DECAY_TICKS === 0 && sanctityOf(player) > 0) {
         setSanctity(player, sanctityOf(player) - 10);
       }
@@ -1015,7 +1017,7 @@ module.exports = function registerShadesOfMorttonQuest(api) {
     // Wiki: killing the shades around the temple gives 2% sanctity.
     if (inTempleArea(killer) && quest.getStage(killer) >= STAGE_ULSQUIRE_TEMPLE) {
       setSanctity(killer, sanctityOf(killer) + SHADE_KILL_SANCTITY_TENTHS);
-      checkAltarUnlock(killer);
+      if (sanctityOf(killer) >= KILL_MIN_SANCTITY_TENTHS) checkAltarUnlock(killer);
     }
     const stage = quest.getStage(killer);
     if (stage < STAGE_KILL_SHADES || stage >= STAGE_SHADES_TO_RAZMIRE) return;
@@ -1504,10 +1506,10 @@ module.exports = function registerShadesOfMorttonQuest(api) {
     return added;
   }
 
+  /** A build on the fully repaired temple is enough, whatever the sanctity (ea271680 t23, 5da7a057 t29: at 0%). */
   function checkAltarUnlock(player) {
     if (
       templeRepaired >= 100 &&
-      sanctityOf(player) >= QUEST_MIN_SANCTITY_TENTHS &&
       quest.getStage(player) >= STAGE_REBUILD_TEMPLE &&
       quest.getStage(player) < STAGE_CAN_LIGHT_ALTAR
     ) {
@@ -1541,10 +1543,11 @@ module.exports = function registerShadesOfMorttonQuest(api) {
       player.sendMessage(REPAIR_MATERIALS_MESSAGE);
       return;
     }
-    if (stage < STAGE_REBUILD_TEMPLE) quest.setStage(player, STAGE_REBUILD_TEMPLE);
     showHud(player);
-    // Capture 1846: the click's first build lands at once (+1% repair, +2% sanctity).
+    // Capture 1846: the click's first build lands at once.
     repeatAction(player, BUILD_ATTEMPT_TICKS, () => {
+      // Nobody builds on the way out: the Ectophial's pour only holds movement.
+      if (player.isTeleportingReturn?.() || player.getMovementQueue?.()?.isMovementBlocked?.()) return false;
       lastBuildTick = templeTicks;
       const boost = hammerBoost(player);
       if (boost === null) {
@@ -1560,6 +1563,8 @@ module.exports = function registerShadesOfMorttonQuest(api) {
       const level = player.getSkillManager().getCurrentLevel(Skill.CRAFTING) + boost;
       const chance = Math.max(0.25, Math.min(0.6, 0.25 + (level - REPAIR_CRAFTING_LEVEL) / 200));
       if (Math.random() >= chance) return true;
+      // The first build, not the click (ea271680 t20-t23, 5da7a057 t26-t29).
+      if (quest.getStage(player) < STAGE_REBUILD_TEMPLE) quest.setStage(player, STAGE_REBUILD_TEMPLE);
       setResources(player, resourcesOf(player) - 1);
       setTempleRepaired(templeRepaired + 1);
       player.getSkillManager().addExperiences(Skill.CRAFTING, BUILD_CRAFTING_XP);
@@ -1568,12 +1573,7 @@ module.exports = function registerShadesOfMorttonQuest(api) {
         gain = Math.round(gain * FLAMTAER_BRACELET_SANCTITY);
         useBraceletCharge(player);
       }
-      // Capture 1846: most of the sanctity at once, the last 1% four ticks later.
-      setSanctity(player, sanctityOf(player) + gain - 10);
-      later(4, () => {
-        if (isOnline(player)) setSanctity(player, sanctityOf(player) + 10);
-        if (isOnline(player)) checkAltarUnlock(player);
-      });
+      setSanctity(player, sanctityOf(player) + gain);
       checkAltarUnlock(player);
       return true;
     }, ACTION_REPAIR);
