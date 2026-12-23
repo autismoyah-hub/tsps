@@ -46,7 +46,9 @@ one around somewhere" (765).
 
 **Animations and sounds.** Pour 2283 + 2446; dig 830 + 1470; grill pull 3192 + 72; rope tie 3191 +
 1731; Milli's `gnome_cry` 12039 with her "*sniff*" line (454); Alrena becomes 4251 while mixing and
-4250 with the mask (125-126), back four ticks later; Bravek becomes 4253 as he gulps (672-675).
+4250 with the mask (125-126), back four ticks later; Bravek becomes 4253 as he gulps (672-675), growling
+"Grruurgh!" with the box; his next line follows its continue. The cure used on him does the same (public
+recordings: used, ff5de9ca t1253 and three more; Talk-to, 4d03aefa t1236 and b5689ba0 t1597).
 
 **The dig (188-194).** Spade on the soft mud: the animation, the fade out and the box; three ticks
 later the player is on 2518,9759 in the sewer, the fade comes back in and the box shows again.

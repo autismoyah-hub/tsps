@@ -540,6 +540,8 @@ module.exports = function registerPlagueCityQuest(api) {
       quest.setStage(player, STAGE_HAVE_WARRANT);
       transform(event.npc, BRAVEK_DRINKING_NPC_ID, 3);
     }
+    // Six public recordings: he growls as the box shows, and the next line follows its continue (skipSaidGrowl).
+    if (BRAVEK_NPC_IDS.has(npcId) && stepId === "Z2OftI") event.npc?.forceChat?.(CURE_GROWL);
     if (BRAVEK_NPC_IDS.has(npcId) && stepId === "Pn2ogc" && !held(player, WARRANT_ITEM_ID) && inventory.getFreeSlots() > 0
       && (stage === STAGE_HAVE_WARRANT || (stage === STAGE_NEED_HANGOVER_CURE && player.getAttribute(CURE_GIVEN_ATTRIBUTE)))) {
       inventory.adds(WARRANT_ITEM_ID, 1);
@@ -743,13 +745,20 @@ module.exports = function registerPlagueCityQuest(api) {
     api.emitCustomEvent("door:open", { player, object, handled: false });
   }
 
+  const CURE_GROWL = "Grruurgh!"; // Bravek overhead, with the cure's box
+  /** The transcript has Bravek's growl after the cure's box; it was said with the box. */
+  function skipSaidGrowl(event) {
+    if (BRAVEK_NPC_IDS.has(event.npcId) && event.playing?.page === PAGE && event.step?.presentation === "overhead"
+      && event.text === CURE_GROWL && event.npc) event.skip = true;
+  }
+
   function useCure(event) {
     if (!BRAVEK_NPC_IDS.has(event.npcId) || quest.getStage(event.player) !== STAGE_NEED_HANGOVER_CURE) return;
     const cure = event.itemId === HANGOVER_CURE_ITEM_ID && held(event.player, HANGOVER_CURE_ITEM_ID);
     const bucket = event.itemId === ItemIdentifiers.BOTTOMLESS_MILK_BUCKET && bottomlessCure(event.player);
     if (!cure && !bucket) return;
     event.handled = true;
-    startTranscript(api, event.player, event.npcId, PAGE, "finding-elena-talking-to-bravek-after-getting-the-hangover-cure", undefined, event.npc ?? null);
+    startTranscript(api, event.player, event.npcId, PAGE, "finding-elena-talking-to-bravek-after-getting-the-hangover-cure", undefined, event.target ?? null);
   }
 
   /** Ticks 221, 232, 257: the pull, the locked rattle and the box; the first pull at stage 8 is remembered. */
@@ -1211,6 +1220,7 @@ module.exports = function registerPlagueCityQuest(api) {
   api.onObjectInteraction("Barrel", { Search: searchBarrel });
   api.onItemOnObject(handleItemOnObject);
   api.onItemOnNpc(useCure);
+  api.onCustomEvent("npc-dialogue:line", skipSaidGrowl);
   api.onCanEquip(keepMaskOn);
   api.onCanUnequip(keepMaskOnUnequip);
   api.onBeforeNpcInteraction(elenaThroughTheWall);
