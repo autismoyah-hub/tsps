@@ -36,7 +36,7 @@ module.exports = function registerRibbitingTaleQuest(api) {
   const {
     Animation, Boundary, CountdownTask, DialogueChainBuilder, ActionDialogue,
     ChatType, GameObject, Graphic, Location, ObjectManager, PrivateArea,
-    StatementDialogue, TaskManager,
+    StatementDialogue, Task, TaskManager,
     Equipment,
     ItemIdentifiers,
     NpcIdentifiers,
@@ -44,6 +44,7 @@ module.exports = function registerRibbitingTaleQuest(api) {
     Skill,
   } = api.core;
   const { registerQuest, refreshQuestList, startTranscript, questStartMessage } = require("../QuestRuntime");
+  const { setCutsceneInterface } = require("../QuestScenes");
 
   const PAGE = "The Ribbiting Tale of a Lily Pad Labour Dispute";
   const START_HOOK = "quest:the-ribbiting-tale-of-a-lily-pad-labour-dispute:start";
@@ -168,7 +169,18 @@ module.exports = function registerRibbitingTaleQuest(api) {
   const CHEST_INTERFACE = 809;
   const CHEST_CODE_ROW = 3511;
   const NALIA_CODE = 334490; // Captured resume_p_countdialog value for the NALIA combination.
+  const BUSY_VARBIT = 12393; // busy
   const FADE_UID = (161 << 16) | 1;
+  /** Live's view of the hop-off beside cutscene_status, the same in all four public recordings. */
+  const HOP_FOV_CLAMP = 3, HOP_AREA_SOUNDS_VOLUME = 25;
+  const FOV_CLAMP_VARBIT = 4606; // fov_clamp
+  const DRAW_DISTANCE_OVERRIDE_VARBIT = 18141; // draw_distance_max_override
+  const HIDE_ROOFTOPS_OVERRIDE_VARBIT = 17775; // option_hide_rooftops_override
+  const AREA_SOUNDS_VOLUME_VARP = 5589; // option_areasounds_override
+  const AREA_SOUNDS_OVERRIDE_VARP = 5588; // areasounds_override
+  const SET_DRAW_DISTANCE_SCRIPT = 6021, APPLY_REMOVE_ROOF_SCRIPT = 7917; // settings_set_draw_distance, settings_apply_remove_roof
+  const HIGHLIGHTING_OFF_SCRIPT = 5485, HIGHLIGHTING_ON_SCRIPT = 5487; // highlighting_off, highlighting_on
+  const XP_DROPS_UID = (161 << 16) | 9, XP_DROPS_GROUP = 122; // toplevel_osrs_stretch:xp_drops, xp_drops
   const HOP_VARIANT = "democracy-at-work-watching-the-frog-hop-off";
   const TERMS_VARIANT = "peace-talks-talking-to-gary-or-sue";
   const scenes = new WeakMap();
@@ -203,6 +215,28 @@ module.exports = function registerRibbitingTaleQuest(api) {
       postScripts: [{ scriptId: 948, args: out ? [0, 255, 0, 0, 50] : [0, 0, 0, 255, 50] }],
     });
   }
+  /**
+   * The hop-off's client side: cutscene_status, no minimap, no side tabs, no npc or ground item menus, no experience
+   * drops, and the field of view, draw distance, roofs and area sounds of the scene.
+   */
+  function cutscene(player, scene, on) {
+    if (Boolean(scene.cutscene) === on) return;
+    scene.cutscene = on;
+    setCutsceneInterface(player, on);
+    const sender = player.getPacketSender();
+    sender.sendVarbit(FOV_CLAMP_VARBIT, on ? HOP_FOV_CLAMP : 0)
+      .sendConfig(AREA_SOUNDS_VOLUME_VARP, on ? HOP_AREA_SOUNDS_VOLUME : 0).sendConfig(AREA_SOUNDS_OVERRIDE_VARP, on ? 1 : 0)
+      .sendVarbit(DRAW_DISTANCE_OVERRIDE_VARBIT, on ? 1 : 0).sendVarbit(HIDE_ROOFTOPS_OVERRIDE_VARBIT, on ? 1 : 0)
+      .sendInterfaceScript(SET_DRAW_DISTANCE_SCRIPT).sendInterfaceScript(APPLY_REMOVE_ROOF_SCRIPT)
+      .sendInterfaceScript(on ? HIGHLIGHTING_OFF_SCRIPT : HIGHLIGHTING_ON_SCRIPT);
+    if (on) sender.closeSubInterface(XP_DROPS_UID);
+    else if (player.getAttribute(api.core.XPDROPS_ENABLED_ATTRIBUTE) === true) sender.sendSubInterface(XP_DROPS_UID, XP_DROPS_GROUP, 1);
+  }
+  /** The song that is on, sent again: live does at both ends of the hop-off. */
+  function repeatSong(player) {
+    const track = player.getSession?.()?.getCurrentMusicTrack?.() ?? -1;
+    if (track >= 0) player.getPacketSender().sendSong(track);
+  }
   function controls(player, active) {
     player.getMovementQueue().reset().setBlockMovement(active);
     player.setUntargetable(active);
@@ -218,7 +252,10 @@ module.exports = function registerRibbitingTaleQuest(api) {
     canAttack() { return false; }
     canTeleport() { return false; }
     postLeave(actor, logout) {
-      if (actor === this.owner && scenes.get(actor)?.area === this) cleanScene(actor, false);
+      if (actor === this.owner && scenes.get(actor)?.area === this) {
+        scenes.get(actor).area = null; // it is being left already
+        cleanScene(actor, false);
+      }
       super.postLeave(actor, logout);
     }
   }
@@ -227,13 +264,47 @@ module.exports = function registerRibbitingTaleQuest(api) {
     if (!scene) return;
     scenes.delete(player);
     TaskManager.cancelTasks(scene);
+    if (!returnPlayer) player.getDialogueManager().reset(); // taken out of it: its line goes too
     for (const actor of scene.actors.values()) api.removeNpc(actor);
-    controls(player, false);
+    // Only the scene's own hold: a death or a teleport that has taken the player over keeps its own.
+    const movement = player.getMovementQueue();
+    if (movement.getBlockMovementGeneration() === scene.hold) movement.reset().setBlockMovement(false);
+    player.setUntargetable(false);
+    player.getPacketSender().sendVarbit(BUSY_VARBIT, 0);
+    cutscene(player, scene, false);
     player.getPacketSender().sendCameraUnlock(false).sendCameraReset().closeSubInterface(FADE_UID);
-    if (scene.area && player.getArea() === scene.area && returnPlayer) {
+    // One who died in it leaves the area with the respawn.
+    if (scene.area && player.getArea() === scene.area && (returnPlayer || isAlive(player))) {
       scene.area.leave(player, false);
-      player.moveTo(scene.returnTo);
+      if (returnPlayer) player.moveTo(scene.returnTo);
     }
+  }
+  const isAlive = (player) => !player.isDyingReturn() && player.getHitpoints() > 0;
+  /**
+   * Ends the scene, on every tick from its first dark to Sue's talk, for a player who is not where it has them: moved,
+   * teleported, dead or gone. Submitted before the scene's steps, so it runs ahead of them; no key, so nothing cancels it.
+   */
+  function watchScene(player, scene) {
+    TaskManager.submit(new (class extends Task {
+      execute() {
+        if (scenes.get(player) === scene) {
+          if (player.isRegistered() && isAlive(player) && player.getLocation().equals(scene.at)) return;
+          cleanScene(player, false);
+        }
+        this.stop();
+      }
+    })(1));
+  }
+  /** Closes the talk the scene ends in, on any tick, for a player who is no longer where it began. */
+  function watchTalk(player, tile) {
+    TaskManager.submit(new (class extends Task {
+      execute() {
+        const talking = player.isRegistered() && player.getPacketSender().getChatboxGroupId() >= 0;
+        if (talking && isAlive(player) && player.getLocation().equals(tile)) return;
+        if (talking) player.getPacketSender().sendInterfaceRemoval();
+        this.stop();
+      }
+    })(1));
   }
   function playHop(player, anchor) {
     startTranscript(api, player, MARCELLUS_NPC_ID, PAGE, HOP_VARIANT, steps => {
@@ -243,17 +314,28 @@ module.exports = function registerRibbitingTaleQuest(api) {
   }
   function beginHop(player) {
     if (scenes.has(player)) return;
-    const scene = { returnTo: player.getLocation().clone(), actors: new Map(), area: null };
+    const returnTo = player.getLocation().clone();
+    const scene = { returnTo, at: returnTo, actors: new Map(), area: null };
     scenes.set(player, scene);
-    controls(player, true); freeze(player); fade(player, true);
+    const movement = player.getMovementQueue();
+    movement.reset().setBlockMovement(true);
+    scene.hold = movement.getBlockMovementGeneration();
+    player.setUntargetable(true);
+    player.getPacketSender().sendVarbit(BUSY_VARBIT, 1);
+    watchScene(player, scene);
+    freeze(player); fade(player, true);
+    // In the dark, two ticks in (rsprox.com 00f9e47a tick 861, 5c233a3a 821, ebad4536 5029, 1cd8a386 7830).
     later(scene, 2, () => {
+      cutscene(player, scene, true);
       scene.area = new HopOff(player); scene.area.enter(player);
-      player.moveTo(new Location(1696, 2983, 0));
+      scene.at = new Location(1696, 2983, 0);
+      player.moveTo(scene.at.clone());
       player.forcePositionToFace(new Location(1694, 2983, 0)); // west, at the hoppers, with the teleport
       for (const [key, id, x, y, faceX, faceY] of HOP_ACTORS) {
         const npc = api.spawnNpc({ id, x, y, z: 0, owner: player, ownerOnly: true, wanderRadius: 0 });
         if (npc) { scene.actors.set(key, npc); scene.area.enter(npc); npc.setPositionToFace(new Location(faceX, faceY, 0)); }
       }
+      repeatSong(player);
     });
     later(scene, 3, () => {
       const rates = { rate: 232, rate2: 100, heightRelative: false };
@@ -292,13 +374,18 @@ module.exports = function registerRibbitingTaleQuest(api) {
     advance(player, STAGE_TERMS); freeze(player); fade(player, true);
     later(scene, 2, () => {
       const area = scene.area; scene.area = null;
+      scene.at = scene.returnTo;
       if (area) { area.leave(player, false); player.moveTo(scene.returnTo); }
+      // Two ticks into the closing dark: 00f9e47a tick 908, 5c233a3a 872, ebad4536 5079, 1cd8a386 7914.
+      cutscene(player, scene, false);
       player.getPacketSender().sendCameraUnlock(false).sendCameraReset();
     });
-    later(scene, 4, () => fade(player, false));
+    // With the light, live sends the song again (00f9e47a tick 910, 5c233a3a 877, ebad4536 5084, 1cd8a386 7916).
+    later(scene, 4, () => { fade(player, false); repeatSong(player); });
     later(scene, 6, () => {
       cleanScene(player);
       startTranscript(api, player, NpcIdentifiers.SUE, PAGE, TERMS_VARIANT);
+      watchTalk(player, scene.returnTo);
     });
   }
 
