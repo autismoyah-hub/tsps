@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Observatory Quest",
+  "note": "2026-12-23, branch fix/observatory-quest-chests-rsprox-parity: The three key chests open a tick after the player walks up, shut by themselves 299 ticks later, and a search left early finds nothing (rsprox.com 6fda120d, 2a59f747, revision 243, normal worlds). Verified by server/tests/observatory-quest-chests.test.cjs and docs/quests/observatory-quest/README.md. All task statuses remain done.",
+  "implementedIn": [
+    "server/tests/observatory-quest-chests.test.cjs"
+  ]
+}

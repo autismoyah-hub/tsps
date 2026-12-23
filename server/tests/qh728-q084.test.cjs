@@ -149,7 +149,7 @@ function setup({ realWire = false, realTranscript = false } = {}) {
     getMovementQueue: () => movement,
     getDialogueManager: () => player.manager ?? { startDialogues(chain) { dialogues.push(chain); } },
   };
-  const movement = { reset() { return movement; }, setBlockMovement() { return movement; } };
+  const movement = { reset() { return movement; }, setBlockMovement() { return movement; }, didMovePreviousCycle: () => false };
 
   if (realWire) wire = new PacketSender(player);
   if (realTranscript) { player.manager = new DialogueManager(player);player.getDialogueManager = () => player.manager; }
@@ -169,8 +169,9 @@ function setup({ realWire = false, realTranscript = false } = {}) {
     ObjectManager: {
       deregister(object) { locs.push({ removed: object.getId() }); },
       register(object) { locs.push({ added: object.getId() }); },
+      replaceInPlace(outgoing, incoming) { locs.push({ removed: outgoing.getId() }, { added: incoming.getId() }); },
     },
-    MapObjects: { get: () => null },
+    MapObjects: { get: (id) => ({ getId: () => id }), getType: () => null },
   };
   const api = new Proxy({
     core: coreForPlugin,

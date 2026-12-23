@@ -27,8 +27,11 @@ module.exports = function registerObservatoryQuest(api) {
     TaskManager, CountdownTask, DialogueChainBuilder, ActionDialogue, StatementDialogue, ItemStatementDialogue,
   } = api.core;
   const { registerQuest, refreshQuestList, startTranscript, loadTranscripts } = require("../QuestRuntime");
+  const ArriveDelay = require("../../objects/ArriveDelay");
   const Cutscene = require("../observatory/Cutscene.ObservatoryQuest")(api, { onSeen: cutsceneSeen });
   require("../observatory/Scorpius.ObservatoryQuest")(api, { isComplete: (player) => quest.isComplete(player) });
+
+  const LocRevert = require("../../objects/LocRevert");
 
   const PAGE = "Observatory Quest";
 
@@ -39,6 +42,7 @@ module.exports = function registerObservatoryQuest(api) {
   const VARBIT_SCOPE_LOOKED = 3836; // observatory_scopelooked
   const VARBIT_MOULD_PRESENT = 3837; // observatory_mould_pres
   const VARBIT_CUTSCENE_SEEN = 3838; // observatory_cutscene_seen
+  const VARBIT_BUSY = 12393; // busy
 
   const STAGE_PLANKS = 1;
   const STAGE_BRONZE = 2;
@@ -545,32 +549,57 @@ module.exports = function registerObservatoryQuest(api) {
     player.getDialogueManager().startDialogues(chain);
   }
 
-  /** Swaps a chest loc for its other form, for everyone, as live's loc_add_change does. */
-  function swapChest(object, nextId) {
-    const location = object.getLocation();
-    ObjectManager.deregister(object, true);
-    ObjectManager.register(new GameObject(nextId, location.clone(), object.getType(), object.getFace(), object.getPrivateArea?.() ?? null), true);
+  /** Chests mid-swap, so a second click on the same tick (by anyone) queues no second swap. */
+  const swapping = new WeakSet();
+
+  /** True while this exact loc still stands where it was clicked (nobody else has swapped it). */
+  function stillStands(object) {
+    const current = api.core.MapObjects.get(object.getId(), object.getLocation(), object.getPrivateArea?.() ?? null);
+    return current != null && current.getId() === object.getId();
   }
 
-  /** Open: the message, animation and sound on arrival, the open loc a tick later (ticks 466-467). */
+  /**
+   * Open or Close: the message, the animation and the sound, the other loc a tick later, `busy` in between
+   * (rsprox.com 6fda120d t735-736). The map's closed chest is back by itself 299 ticks after that (t736, t1035).
+   */
+  function swapChest(player, object, nextId, { message, animation, locAnimation, sound }) {
+    if (swapping.has(object) || !stillStands(object)) return;
+    swapping.add(object);
+    const sender = player.getPacketSender();
+    player.sendMessage(message);
+    sender.sendVarbit(VARBIT_BUSY, 1);
+    player.performAnimation(new Animation(animation));
+    sender.sendObjectAnimation(object, new Animation(locAnimation)).sendSound(sound, 1, 0);
+    later(object, 1, () => {
+      swapping.delete(object);
+      sender.sendVarbit(VARBIT_BUSY, 0);
+      if (!stillStands(object)) return;
+      const next = new GameObject(nextId, object.getLocation().clone(), object.getType(), object.getFace(), object.getPrivateArea?.() ?? null);
+      ObjectManager.replaceInPlace(object, next);
+      LocRevert.swapped(api.core, object, next);
+    });
+  }
+
   function openChest(player, object, chest) {
-    player.sendMessage(MESSAGES.openChest);
-    player.performAnimation(new Animation(ANIM.openChest));
-    player.getPacketSender().sendObjectAnimation(object, new Animation(ANIM.chestOpens)).sendSound(SOUND.chestOpen, 1, 0);
-    later(object, 1, () => swapChest(object, chest.open));
+    swapChest(player, object, chest.open,
+      { message: MESSAGES.openChest, animation: ANIM.openChest, locAnimation: ANIM.chestOpens, sound: SOUND.chestOpen });
   }
 
   function closeChest(player, object, chest) {
-    player.sendMessage(MESSAGES.closeChest);
-    player.performAnimation(new Animation(ANIM.closeChest));
-    player.getPacketSender().sendObjectAnimation(object, new Animation(ANIM.chestCloses)).sendSound(SOUND.chestClose, 1, 0);
-    later(object, 1, () => swapChest(object, chest.closed));
+    swapChest(player, object, chest.closed,
+      { message: MESSAGES.closeChest, animation: ANIM.closeChest, locAnimation: ANIM.chestCloses, sound: SOUND.chestClose });
   }
 
-  /** Search: the look animation, then two ticks later the key's box or an empty chest (703-705). */
+  /** Search: the look, `busy` a tick later, then the key's box or an empty chest (6fda120d t741-743). */
   function searchChest(player, chest) {
+    const sender = player.getPacketSender();
+    const start = player.getLocation().clone();
     player.performAnimation(new Animation(ANIM.search));
+    later(player, 1, () => sender.sendVarbit(VARBIT_BUSY, 1));
     later(player, 2, () => {
+      sender.sendVarbit(VARBIT_BUSY, 0);
+      // Ours: walked off, moved or killed before it, the player finds nothing.
+      if (!player.getLocation().equals(start) || player.isDyingReturn?.() || player.getHitpoints?.() <= 0) return;
       const stage = quest.getStage(player);
       const holdsKey = stage >= STAGE_MOULD && stage <= STAGE_LENS && chest.choice === chestChoice(player);
       if (!holdsKey) {
@@ -592,10 +621,13 @@ module.exports = function registerObservatoryQuest(api) {
     const { player, objectId, object } = event;
     const closed = CHEST_BY_CLOSED.get(objectId);
     const open = CHEST_BY_OPEN.get(objectId);
-    if (closed && option === "open") openChest(player, object, closed);
-    else if (open && option === "search") searchChest(player, open);
-    else if (open && option === "close") closeChest(player, object, open);
+    let act;
+    if (closed && option === "open") act = () => openChest(player, object, closed);
+    else if (open && option === "search") act = () => searchChest(player, open);
+    else if (open && option === "close") act = () => closeChest(player, object, open);
     else return false;
+    // A tick later for a player who has just walked up (6fda120d t734-735, not t741).
+    ArriveDelay.afterArrival(api.core, player, act);
     event.handled = true;
     return true;
   }
@@ -938,4 +970,5 @@ module.exports = function registerObservatoryQuest(api) {
   api.onItemOnItem(handleItemOnItem);
   api.onObjectInteraction(handleObjectInteraction);
   api.onPlayerLogin(handleLogin);
+  ArriveDelay.ignoreInputWhenDue(api);
 };
