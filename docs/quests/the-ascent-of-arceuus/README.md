@@ -15,12 +15,20 @@ travel:
 
 Natural main route from stage 0 to completion across one saved checkpoint, with the grave/trail/altar steps and rewards paid once. Accepted for the exact reviewed plugin revision.
 
-## Capture search
+## Public recordings
 
-RSProx database and issue #600 capture list checked on 2026-11-03: no Ascent of Arceuus
-recording was found. The database has no quest start/completion message or quest dialogue;
-the `arcquest_main` (2071) hits are completed accounts (stage 14) and unrelated text, not a
-quest run. No capture audit was possible, so the quest was skipped.
+All on rsprox.com, normal worlds, each playing the whole quest:
+
+| Recording | Date | Revision | World | Quest |
+| --- | --- | --- | --- | --- |
+| [f9557f42](https://rsprox.com/recordings/f9557f420da644d390b337c3608a4ee9/?from=14370&to=14430#t14416) | 2026-11-17 | 242 | 309 | ticks 14370-16186 |
+| [3191da84](https://rsprox.com/recordings/3191da8428044e688cba2c652e1a1eee/?from=3910&to=4020#t4005) | 2026-11-20 | 242 | 439 | ticks 3910-6545 |
+| [58d96786](https://rsprox.com/recordings/58d96786c5ea4535bc5b0f6f51a45e55/?from=575&to=640#t628) | 2026-12-08 | 243 | 343 | ticks 575-2415 |
+| [c8df92f4](https://rsprox.com/recordings/c8df92f4cf4b4463ae64a527ce666da5/?from=382&to=445#t438) | 2026-12-19 | 243 | 620 | ticks 382-1937 |
+| [ec0ac4a8](https://rsprox.com/recordings/ec0ac4a8dcc448f7881f9295ec3c5f49/?from=3080&to=3150#t3139) | 2026-12-21 | 243 | 464 | ticks 3080-5030 |
+| [521d9861](https://rsprox.com/recordings/521d9861c8cf4d6b88f819b244ae9ee6/?from=275&to=340#t333) | 2026-12-21 | 243 | 438 | ticks 275-1885 |
+
+The first three are the captures the sections below name local 1002701, 1002734 and 1002943: the same ticks.
 
 ## Findings
 
@@ -39,6 +47,22 @@ quest run. No capture audit was possible, so the quest was skipped.
 - **Not checked:** Full-bag, ambient Mori recovery and overlay unchecked; Post-quest dialogue and lost-page recovery unverified; Later plugin edits and uncovered recovery need rechecks.
 - **PRs:** [#1093](https://github.com/RSPSApp/tsps/pull/1093).
 
+
+## The rocks and the device
+
+- **Which rock**: varbit 7865 says where the device is, set with stage 12. 1 is the rock at 1722,3881 (smashed there in
+  c8df92f4 tick 1782, ec0ac4a8 tick 4781, 58d96786 tick 2202, f9557f42 tick 16001 and 521d9861 tick 1725), 2 the one at 1713,3892 (3191da84
+  tick 6262). The first 66 recordings a search for the varbit lists, all of accounts past the quest, have 1 (24) or 2
+  (42), none 0 or 3; the rocks at 1706,3888 and 1713,3875 were empty each time. Ours: either is as likely.
+- **An empty rock**: the message box "You inspect the rocks but find nothing of interest." the tick after the last step
+  (c8df92f4 ticks 1760 and 1771, 521d9861 ticks 1701 and 1712, and eleven more).
+- **The device**: on that same tick varbit 7856 12 → 13, varbit 12147 (`trobin_arceuus_tower_vis`) 0 → 1, `glass_break`
+  (2127) and an item box with the Dark relic (21027) at zoom 400, "You inspect the rocks and find a strange device hidden
+  amongst them. You smash it."; then the player's line.
+- **Lord Trobin** awake is the map's second one (8625 at 1577,3820, shown as 8505 by varbit 12147; c8df92f4 tick 1856),
+  in place of the entranced one (8624).
+- `busy` goes on a tick after each box and off as it closes (c8df92f4 ticks 1761-1764), as around every conversation;
+  the server sends it for none.
 
 ## Tower of Magic stairs — issue #5158 item 4
 
