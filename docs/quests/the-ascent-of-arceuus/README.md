@@ -15,12 +15,19 @@ travel:
 
 Natural main route from stage 0 to completion across one saved checkpoint, with the grave/trail/altar steps and rewards paid once. Accepted for the exact reviewed plugin revision.
 
-## Capture search
+## Public recordings
 
-RSProx database and issue #600 capture list checked on 2026-11-03: no Ascent of Arceuus
-recording was found. The database has no quest start/completion message or quest dialogue;
-the `arcquest_main` (2071) hits are completed accounts (stage 14) and unrelated text, not a
-quest run. No capture audit was possible, so the quest was skipped.
+All on rsprox.com, normal worlds, each playing the whole quest:
+
+| Recording | Date | Revision | World | Quest |
+| --- | --- | --- | --- | --- |
+| [f9557f42](https://rsprox.com/recordings/f9557f420da644d390b337c3608a4ee9/?from=14370&to=14430#t14416) | 2026-11-17 | 242 | 309 | ticks 14370-16186 |
+| [3191da84](https://rsprox.com/recordings/3191da8428044e688cba2c652e1a1eee/?from=3910&to=4020#t4005) | 2026-11-20 | 242 | 439 | ticks 3910-6545 |
+| [58d96786](https://rsprox.com/recordings/58d96786c5ea4535bc5b0f6f51a45e55/?from=575&to=640#t628) | 2026-12-08 | 243 | 343 | ticks 575-2415 |
+| [c8df92f4](https://rsprox.com/recordings/c8df92f4cf4b4463ae64a527ce666da5/?from=382&to=445#t438) | 2026-12-19 | 243 | 620 | ticks 382-1937 |
+| [ec0ac4a8](https://rsprox.com/recordings/ec0ac4a8dcc448f7881f9295ec3c5f49/?from=3080&to=3150#t3139) | 2026-12-21 | 243 | 464 | ticks 3080-5009 |
+
+The first three are the captures the sections below name local 1002701, 1002734 and 1002943: the same ticks.
 
 ## Findings
 
@@ -65,8 +72,10 @@ full runs of the tower, and the rsprox.net index for Mount Karuulm (`mount_karuu
 **Tower Mage (7052) at stage 3.** The talk is the player's "I need to speak to Lord Arceuus.",
 the mage's "We're currently facing an issue…", the player's "But it's important…" and the mage's
 "A death? … You'd better go in." The quest varbit `arcquest` (7856) goes 3 → 4 as that last line
-shows, and its continue closes the chatbox: the talk has no question. (The transcript's "Are you sure
-you want to enter the Tower of Magic?" menu belongs to the door; the plugin drops it from the talk.)
+shows, and its continue closes the chatbox: the talk has no question (58d96786 tick 1006, ec0ac4a8 tick 3542,
+f9557f42 tick 14783 and 3191da84 tick 4493). A click on the door at stage 3 starts the same talk, and there its
+continue brings the door's "Are you sure you want to enter the Tower of Magic?", whose "Yes." goes in (c8df92f4 ticks
+717-740).
 
 **The door at stage 4 (from outside).** The player walks onto the doorway tile (1596,3819 or
 1596,3820) and a chatmenu opens a tick later: "Are you sure you want to enter the Tower of Magic?"
@@ -115,7 +124,10 @@ any tile, every recording lands on 1580,3820,1 facing west (1579,3820) on the re
 **Lord Trobin.** The cache gives the entranced Lord Trobin (8504, reached through multinpc 8624) no
 chathead models; his other forms 8505, 10961 and 10962 share model 36355. The only captured Trobin
 talk is on multinpc 8625 → 8505, with `if_setnpchead 8625`. Ours: the entranced Trobin's lines use
-8505's head; nobody recorded talking to him entranced.
+8505's head. Clicked at stage 5, he says nothing: the player's "Lord Arceuus?" (chatquiz1) is answered by Asteros, "I'm
+afraid my father is deep in concentration and is unable to talk." (chatneu2), whose own talk follows (c8df92f4 ticks
+865-873; the step the player takes to Asteros at tick 873 is not made here). Ours: the same at stages 6 to 12, and
+before stage 5 he keeps his usual page.
 
 **Mount Karuulm rocks (34396/34397).** Every recorded climb is upward, and every exactmove faces north
 (angle 1024) with `human_climbing_loop` and the BUSY varbit (12393) on for the climb:
