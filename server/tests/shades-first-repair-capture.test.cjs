@@ -47,6 +47,11 @@ async function repair(f) {
   await f.connection.dispatch([{ type: "object_option", id: wall(), x: WALL[0], y: WALL[1], clickType: 1 }]);
   h.tick(f);
 }
+/** Repairs, and waits for the first attempt, 3 ticks on. */
+async function build(f) {
+  await repair(f);
+  h.ticks(f, 3);
+}
 const huds = (f) => f.calls.filter((c) => c.name === "sendSubInterface" && c.args[1] === HUD).length;
 const told = (f) => f.messages.filter((m) => m.text === UNLOCKED).length;
 const opened = (f) => f.calls.find((c) => c.name === "sendSubInterface" && c.args[1] === HUD).tick;
@@ -65,7 +70,7 @@ async function buildTo(t, percent) {
     others.player.setLocation(new core.Location(...INSIDE, 0));
     others.player.setAttribute(POOL, 100);
     await repair(others);
-    for (let i = 0; i < 420 && repaired(others) < percent; i++) h.tick(others);
+    for (let i = 0; i < 110 && repaired(others) < percent; i++) h.tick(others);
   }
   others.player.setLocation(new core.Location(3506, 3308, 0));
   h.ticks(others, 6);
@@ -99,10 +104,11 @@ test("the status opens empty, is sent what changed a tick later and every 4 afte
   h.ticks(f, 10);
   const beats = [...new Set(f.status.map(([tick]) => tick - at))];
   assert.deepEqual(beats, [1, 5, 9]);
-  // Ours still builds on the click and every 4 ticks, so each refresh has one more build.
-  const [first, second] = [f.status.filter(([tick]) => tick === at + 1), f.status.filter(([tick]) => tick === at + 5)];
-  assert.deepEqual(first.map(([, varp]) => varp), [REPAIRED, RESOURCES, SHOWN_SANCTITY]);
-  assert.deepEqual(second.map(([, varp, value], i) => value - first[i][2]), [1, -1, 3]);
+  // The builds land 3 and 7 ticks after it opens, so the refreshes at 5 and 9 have one more each.
+  const [second, third] = [5, 9].map((n) => f.status.filter(([tick]) => tick === at + n));
+  assert.deepEqual(f.status.filter(([tick, varp]) => tick === at + 1 && varp === RESOURCES), [[at + 1, RESOURCES, 100]]);
+  assert.deepEqual(second.map(([, varp]) => varp), [REPAIRED, RESOURCES, SHOWN_SANCTITY]);
+  assert.deepEqual(third.map(([, varp, value], i) => value - second[i][2]), [1, -1, 3]);
   f.player.setLocation(new core.Location(3506, 3316, 0));
   h.ticks(f, 8);
   const quiet = f.status.length;
@@ -140,7 +146,7 @@ test("a first attempt that fails leaves the quest at stage 50 (t20-t23, t26-t29)
   const roll = t.mock.method(Math, "random", () => 0.99);
   const f = actor(t, 50);
   await repair(f);
-  h.ticks(f, 3);
+  h.ticks(f, 6);
   assert.deepEqual([huds(f), h.stage(f)], [1, 50]);
   for (const [y, wait] of [[3300, 3], [3308, 6]]) {
     f.player.setLocation(new core.Location(3506, y, 0));
@@ -149,7 +155,7 @@ test("a first attempt that fails leaves the quest at stage 50 (t20-t23, t26-t29)
   assert.equal(huds(f), 1, "walking back in shows none before the first build");
   roll.mock.mockImplementation(() => 0);
   f.player.setLocation(new core.Location(...INSIDE, 0));
-  await repair(f);
+  await build(f);
   assert.equal(h.stage(f) >= 55, true, "the first build moves it");
 });
 
@@ -160,7 +166,7 @@ test("a first build on the fully repaired temple unlocks the altar at 3% sanctit
   const waiting = actor(t, 55, [3506, 3308]);
   const f = actor(t, 50);
   assert.equal(f.player.getAttribute(SANCTITY) ?? 0, 0);
-  await repair(f);
+  await build(f);
   assert.equal(h.stage(f), 60);
   assert.equal(told(f), 1);
   assert.equal(f.player.getAttribute(SANCTITY), 30, "far under the 20% it used to need");
@@ -187,7 +193,7 @@ for (const [name, leave] of Object.entries(GONE)) {
     for (let i = 0; i < 700 && repaired(other) > 98; i++) h.tick(other);
     assert.equal(repaired(other), 98);
     const f = actor(t, 50);
-    await repair(f);
+    await build(f);
     assert.equal(h.stage(f), 55);
     await leave(f);
     if (name !== "logs out") h.tick(f);
