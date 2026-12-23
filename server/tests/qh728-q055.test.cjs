@@ -203,7 +203,8 @@ function player() {
     getSkillManager: () => ({ addExperiences: (skill, amount) => xp.push([skill.getIndex(), amount]),
       getCombatLevel: () => 3, getCurrentLevel: () => 99, getMaxLevel: skill => p.levels[skill.getIndex()] ?? 99 }),
     getLocation: () => p.loc, moveTo: loc => { p.loc = loc; }, getUsername: () => 'Q055', getDisplayName: () => 'Q055',
-    getMovementQueue: () => ({ setBlockMovement(blocked) { p.blocked = blocked; return this; }, reset() { return this; } }),
+    getMovementQueue: () => ({ setBlockMovement(blocked) { p.blocked = blocked; return this; }, reset() { return this; }, didMovePreviousCycle: () => false }),
+    getHitpoints: () => 99, isDyingReturn: () => false, performAnimation: noop, getPrivateArea: () => null,
     sendMessage: text => p.messages.push(text), isRegistered: () => true, isPlayerBot: () => false,
     // QuestScenes (the arrest scene): area, cutscene and side-tab hooks.
     area: null, getArea: () => p.area, setArea: area => { p.area = area; }, setLocation: loc => { p.loc = loc; },
@@ -322,11 +323,11 @@ test('Hazeel side: poison, mark, raft, crate key, hidden wall, ladder, scroll ch
   assert.equal(p.loc.getZ(), 2);
 
   p.freeSlots = 0;
-  h.itemOnObject(p, 46903, I.CHEST_KEY_3);
+  h.itemOnObject(p, 46903, I.CHEST_KEY_3); h.tick(1);
   assert.equal(p.items.get(I.HAZEEL_SCROLL) ?? 0, 0, 'a full bag leaves the scroll in the chest');
   assert.equal(h.quest.getStage(p), 6);
   p.freeSlots = 1;
-  h.itemOnObject(p, 46903, I.CHEST_KEY_3);
+  h.itemOnObject(p, 46903, I.CHEST_KEY_3); h.tick(1);
   assert.equal(p.items.get(I.HAZEEL_SCROLL), 1);
   assert.equal(h.quest.getStage(p), 7);
 
@@ -488,7 +489,7 @@ test('Ceril side: Alomone death, armour chest, Ceril hand-in, cupboard accusatio
   assert.equal(p.items.get(I.CARNILLEAN_ARMOUR) ?? 0, 0, 'a full bag leaves the armour in the chest');
   p.freeSlots = 1;
   h.object(p, O.CHEST_178, 'Search');
-  h.tick(4); // [17853-17857]: the armour and its item box four ticks after the click
+  h.tick(1); // [17856-17857]: the armour and its item box a tick after the reach
   assert.equal(p.items.get(I.CARNILLEAN_ARMOUR), 1);
   h.finish(p);
 
@@ -589,10 +590,9 @@ test('the hideout chest re-checks the bag when it gives the armour', () => {
   p.freeSlots = 1;
   h.object(p, O.CHEST_178, 'Search');
   p.freeSlots = 0;
-  h.tick(4);
+  h.tick(1);
   assert.equal(p.items.get(I.CARNILLEAN_ARMOUR) ?? 0, 0);
-  assert.ok(p.messages.at(-1).includes("don't have enough room"));
-  assert.ok(!p.manager.getCurrent(), 'no "You find some armour" box');
+  assert.ok(box(p).includes("don't have enough room"), 'the box says so');
 });
 
 test('hidden ladders only act on the verified Hazeel tile and Hazeel-side quest state', () => {
@@ -677,6 +677,7 @@ test('earned Hazeel auxiliary state replays native poison checkpoint and preserv
   const h = harness(), p = player();
   const ids = { HAZEELCULT_CLIVET_LOCATION: 14769, HAZEELCULT_ALOMONE_VIS: 14770,
     HAZEELCULT_GIVEN_ARMOUR: 14772, HAZEELCULT_JONES_CUTSCENE: 14773,
+    HAZEELCULT_FOUND_ARMOUR: 14778,
     HAZEELCULT_POISON_SUCCESS: 14775, HAZEELCULT_GIVEN_AMULET: 14776, HAZEELCULT_GIVEN_SCROLL: 14780 };
   for (const [name, id] of Object.entries(ids)) assert.equal(CacheDefinitions.getVarbitId(name.toLowerCase()), id);
   p.attrs.set('quest.hazeel_cult.stage', 4);
