@@ -6,7 +6,7 @@ const { aboard, died } = require("../../world/Landing");
 module.exports = function registerGettingAheadQuest(api) {
   const { Animation, Boundary, ChatType, ItemStatementDialogue, CountdownTask, TaskManager, TemplatedInstanceArea, StatementDialogue, DialogueChainBuilder, ActionDialogue, GameObject, ObjectManager, ItemIdentifiers, Location, NpcIdentifiers, ObjectIdentifiers, Skill, MeleeCombatMethod, Graphic, HitDamage, HitMask, PrivateArea, Equipment } = api.core;
   const { registerQuest, refreshQuestList, startTranscript } = require("../QuestRuntime");
-  const { closeSideTabs, reopenSideTabs, standsIn } = require("../QuestScenes");
+  const { cinematicState, closeSideTabs, reopenSideTabs, standsIn } = require("../QuestScenes");
   const PAGE = "Getting Ahead";
   const GORDON_PAGE = "Gordon";
   const MARY_PAGE = "Mary (Kebos Lowlands)";
@@ -1237,9 +1237,16 @@ module.exports = function registerGettingAheadQuest(api) {
         actor.setUntargetable(false);
         actor.getPacketSender().sendCameraUnlock(false).sendCameraReset().closeSubInterface(FLOATER_UID);
         reopenSideTabs(actor);
+        if (!logout) inspectionScreen(actor, false);
       }
       super.postLeave(actor, logout);
     }
+  }
+
+  /** While the inspection plays, the minimap and the menus of NPCs and ground items go with the side tabs. */
+  function inspectionScreen(player, on) {
+    player.getPacketSender().sendVarbit(MINIMAP_STATE_VARBIT, on ? MINIMAP_OFF : 0);
+    cinematicState(player, on);
   }
 
   function inspectHead(player) {
@@ -1252,8 +1259,12 @@ module.exports = function registerGettingAheadQuest(api) {
     scenes.set(player, scene);
     player.getMovementQueue().reset().setBlockMovement(true);
     player.setUntargetable(true);
+    // An empty message box lies over the chat until the reward; the tabs, the minimap and the menus go two ticks
+    // in and come back as the player leaves (the recordings on docs/quests/getting-ahead/README.md).
+    StatementDialogue.send(player, "", false);
     fade(player, true);
-    later(scene, 2, () => closeSideTabs(player)); // rev 226 1642-1659, rev 242 27713-27730: 17 ticks, two after the fade
+    // rev 226 1642-1659, rev 242 27713-27730: 17 ticks, two after the fade
+    later(scene, 2, () => { closeSideTabs(player); inspectionScreen(player, true); });
     later(scene, 3, () => {
       player.moveTo(scene.sourceTile(1239, 3681));
       scene.enter(player);
@@ -1301,6 +1312,7 @@ module.exports = function registerGettingAheadQuest(api) {
         }
         cancelAction(player);
         player.setAttribute(FINISH_PENDING_ATTRIBUTE, 0);
+        player.getPacketSender().sendInterfaceRemoval();
         quest.complete(player);
         player.getPacketSender().sendVarbit(VARBIT_COINS_RECEIVED, coinsClaimed(player) ? 1 : 0).closeSubInterface(FLOATER_UID);
       });
