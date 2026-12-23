@@ -12036,62 +12036,391 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
+              "varp:165",
+              "varbit:1787",
               "text:Plague City"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "b6c6ffcc4937dba42bc5b7e504c8644b8dfd9ea2",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Plague City core flows, refusal/failure states, and logout/recovery edge cases."
+                "Decline the quest at Edmond, then ask him again.",
+                "Open the quest journal at every step and after completion.",
+                "Try the pipe without the gas mask, take the mask off in West Ardougne, and try Elena's cell without the key.",
+                "Mix the cure from the wrong ingredients or in the wrong order, and give Bravek the unfinished milk.",
+                "Lose the mask, the picture, the book, the note, the cure, the warrant and the key, and ask for each again.",
+                "Talk to the head mourner and to Bravek before the clerk's permission.",
+                "Talk to Edmond again after the reward, and read a second Ardougne teleport scroll.",
+                "Log out in the dig, the grill scene, the pipe and the warrant scene."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:4d03aefa18874e2e89b6fca6b576a56e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-07",
+                    "worldActivity": "normal world 310",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 165 goes to 1 with \"You've started a new quest\" on Edmond's \"The only place I know of is McGrubor's Wood\" (t540), and to 29 with the reward (t1473)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4d03aefa18874e2e89b6fca6b576a56e/?from=520&to=1473"
+                  },
+                  {
+                    "id": "rsprox.com:b5689ba08ebc4fa2befc5ef3fda06876",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-06",
+                    "worldActivity": "normal world 509",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 165 goes to 1 with \"You've started a new quest\" on Edmond's \"The only place I know of is McGrubor's Wood\" (t897), and to 29 with the reward (t1834)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b5689ba08ebc4fa2befc5ef3fda06876/?from=837&to=1834"
+                  },
+                  {
+                    "id": "rsprox.com:ff5de9cad3df470bb9277e9d9d091ce1",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-28",
+                    "worldActivity": "normal world 336",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 165 goes to 1 with \"You've started a new quest\" on Edmond's \"The only place I know of is McGrubor's Wood\" (t487), and to 29 with the reward (t1520)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ff5de9cad3df470bb9277e9d9d091ce1/?from=467&to=1520"
+                  },
+                  {
+                    "id": "rsprox.com:9fc75a7e293e46fba628daa8d19911e8",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-16",
+                    "worldActivity": "normal world 516",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 165 goes to 1 with \"You've started a new quest\" on Edmond's \"The only place I know of is McGrubor's Wood\" (t5548), and to 29 with the reward (t6561)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/9fc75a7e293e46fba628daa8d19911e8/?from=5488&to=6561"
+                  },
+                  {
+                    "id": "rsprox.com:ece7460bb26a43fa997f550bff4bd456",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-07",
+                    "worldActivity": "normal world 405",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 165 goes to 1 with \"You've started a new quest\" on Edmond's \"The only place I know of is McGrubor's Wood\" (t8767), and to 29 with the reward (t9838)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ece7460bb26a43fa997f550bff4bd456/?from=8707&to=9838"
+                  },
+                  {
+                    "id": "rsprox.com:46bc97e1a44c43adb87f487620a1d30c",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-23",
+                    "worldActivity": "normal world 422",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 165 goes to 1 with \"You've started a new quest\" on Edmond's \"The only place I know of is McGrubor's Wood\" (t19641), and to 29 with the reward (t20679)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/46bc97e1a44c43adb87f487620a1d30c/?from=19581&to=20679"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the quest starts when \"Yes.\" is chosen, and without the \"You've started a new quest\" message.",
+                  "A declined start: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/plague-city/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:4d03aefa18874e2e89b6fca6b576a56e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-07",
+                    "worldActivity": "normal world 310",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk from Edmond to Bravek's warrant, with its chat animations; varp 165 goes to 20 with Jethick (t924), 22 with Martha (t986), 23 with Milli (t1016), 24 with the mourner (t1100) and 25 with Bravek's answer (t1165), each on its own line."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4d03aefa18874e2e89b6fca6b576a56e/?from=540&to=1473"
+                  },
+                  {
+                    "id": "rsprox.com:b5689ba08ebc4fa2befc5ef3fda06876",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-06",
+                    "worldActivity": "normal world 509",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk from Edmond to Bravek's warrant, with its chat animations; varp 165 goes to 20 with Jethick (t1265), 22 with Martha (t1341), 23 with Milli (t1374), 24 with the mourner (t1453) and 25 with Bravek's answer (t1522), each on its own line."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b5689ba08ebc4fa2befc5ef3fda06876/?from=897&to=1834"
+                  },
+                  {
+                    "id": "rsprox.com:ff5de9cad3df470bb9277e9d9d091ce1",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-28",
+                    "worldActivity": "normal world 336",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk from Edmond to Bravek's warrant, with its chat animations; varp 165 goes to 20 with Jethick (t893), 22 with Martha (t962), 23 with Milli (t1004), 24 with the mourner (t1101) and 25 with Bravek's answer (t1171), each on its own line."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ff5de9cad3df470bb9277e9d9d091ce1/?from=487&to=1520"
+                  },
+                  {
+                    "id": "rsprox.com:9fc75a7e293e46fba628daa8d19911e8",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-16",
+                    "worldActivity": "normal world 516",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk from Edmond to Bravek's warrant, with its chat animations; varp 165 goes to 20 with Jethick (t5905), 22 with Ted (t5973), 23 with Milli (t6014), 24 with the mourner (t6114) and 25 with Bravek's answer (t6189), each on its own line."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/9fc75a7e293e46fba628daa8d19911e8/?from=5548&to=6561"
+                  },
+                  {
+                    "id": "rsprox.com:ece7460bb26a43fa997f550bff4bd456",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-07",
+                    "worldActivity": "normal world 405",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk from Edmond to Bravek's warrant, with its chat animations; varp 165 goes to 20 with Jethick (t9150), 22 with Martha (t9233), 23 with Milli (t9265), 24 with the mourner (t9366) and 25 with Bravek's answer (t9447), each on its own line."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ece7460bb26a43fa997f550bff4bd456/?from=8767&to=9838"
+                  },
+                  {
+                    "id": "rsprox.com:46bc97e1a44c43adb87f487620a1d30c",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-23",
+                    "worldActivity": "normal world 422",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk from Edmond to Bravek's warrant, with its chat animations; varp 165 goes to 20 with Jethick (t20002), 22 with Martha (t20086), 23 with Milli (t20116), 24 with the mourner (t20264) and 25 with Bravek's answer (t20336), each on its own line."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/46bc97e1a44c43adb87f487620a1d30c/?from=19641&to=20679"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main stages 3, 20, 22, 23, 24 and 25 come as the talk begins, not on their line.",
+                  "On main every line has the default chat animation; the recordings have others, and agree on every line.",
+                  "On main Bravek's \"Grruurgh!\" comes after the cure's box instead of with it, and he does not change shape when the cure is used on him.",
+                  "Edmond's \"Elena's a healer.\" (4d03aefa t496) is \"Elena's a missionary and a healer.\" on main.",
+                  "Lost items asked for again, the head mourner, and repeated talks: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/plague-city/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:4d03aefa18874e2e89b6fca6b576a56e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-07",
+                    "worldActivity": "normal world 310",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The dig (t729), the grill (t756), the rope (t774), the grill scene to Edmond's advice (t820), the pipe (t850), the warrant (t1322) and the manhole down (t1432)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4d03aefa18874e2e89b6fca6b576a56e/?from=724&to=1437"
+                  },
+                  {
+                    "id": "rsprox.com:b5689ba08ebc4fa2befc5ef3fda06876",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-06",
+                    "worldActivity": "normal world 509",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The dig (t1077), the grill (t1100), the rope (t1113), the grill scene to Edmond's advice (t1157), the pipe (t1187), the warrant (t1690) and the manhole down (t1799)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b5689ba08ebc4fa2befc5ef3fda06876/?from=1072&to=1804"
+                  },
+                  {
+                    "id": "rsprox.com:ff5de9cad3df470bb9277e9d9d091ce1",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-28",
+                    "worldActivity": "normal world 336",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The dig (t683), the grill (t707), the rope (t709), the grill scene to Edmond's advice (t746), the pipe (t779), the warrant (t1360) and the manhole down (t1479)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ff5de9cad3df470bb9277e9d9d091ce1/?from=678&to=1484"
+                  },
+                  {
+                    "id": "rsprox.com:9fc75a7e293e46fba628daa8d19911e8",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-16",
+                    "worldActivity": "normal world 516",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The dig (t5701), the grill (t5727), the rope (t5730), the grill scene to Edmond's advice (t5768), the pipe (t5801), the warrant (t6402) and the manhole down (t6513)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/9fc75a7e293e46fba628daa8d19911e8/?from=5696&to=6518"
+                  },
+                  {
+                    "id": "rsprox.com:ece7460bb26a43fa997f550bff4bd456",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-07",
+                    "worldActivity": "normal world 405",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The dig (t8937), the grill (t8964), the rope (t8967), the grill scene to Edmond's advice (t9011), the pipe (t9045), the warrant (t9674) and the manhole down (t9784)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ece7460bb26a43fa997f550bff4bd456/?from=8932&to=9789"
+                  },
+                  {
+                    "id": "rsprox.com:46bc97e1a44c43adb87f487620a1d30c",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-23",
+                    "worldActivity": "normal world 422",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The dig (t19792), the grill (t19819), the rope (t19822), the grill scene to Edmond's advice (t19858), the pipe (t19892), the warrant (t20534) and the manhole down (t20643)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/46bc97e1a44c43adb87f487620a1d30c/?from=19787&to=20648"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the dig, the pipe and the manhole have their first box with its continue; live holds it until the player is across.",
+                  "On main the grill is pulled and the pipe climbed on the click's tick, a tick before live, and the mud pile has no arrive delay.",
+                  "On main the rope is tied from where the player stands, and the grill scene's last two lines wait for a continue.",
+                  "On main the mourners at the plague house door talk as soon as the warrant is shown, and the box comes two ticks after the answer.",
+                  "On main Elena is gone at once; live fades the screen out first (4d03aefa t1391-1394).",
+                  "The pipe without the gas mask, the locked cell and the wrong ingredients: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/plague-city/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:4d03aefa18874e2e89b6fca6b576a56e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-07",
+                    "worldActivity": "normal world 310",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The quest scroll, 1 quest point, 2,425 Mining experience and the Ardougne teleport scroll (t1473); Edmond's last line as it closes (t1476); the teleport scroll read (t1491)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4d03aefa18874e2e89b6fca6b576a56e/?from=1468&to=1492"
+                  },
+                  {
+                    "id": "rsprox.com:b5689ba08ebc4fa2befc5ef3fda06876",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-06",
+                    "worldActivity": "normal world 509",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The quest scroll, 1 quest point, 2,425 Mining experience and the Ardougne teleport scroll (t1834); Edmond's last line as it closes (t1837); the teleport scroll read (t1843)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b5689ba08ebc4fa2befc5ef3fda06876/?from=1829&to=1844"
+                  },
+                  {
+                    "id": "rsprox.com:ff5de9cad3df470bb9277e9d9d091ce1",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-28",
+                    "worldActivity": "normal world 336",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The quest scroll, 1 quest point, 2,425 Mining experience and the Ardougne teleport scroll (t1520); reading the teleport scroll closed it (t1527), and Edmond's last line came as that box went (t1537)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ff5de9cad3df470bb9277e9d9d091ce1/?from=1515&to=1542"
+                  },
+                  {
+                    "id": "rsprox.com:9fc75a7e293e46fba628daa8d19911e8",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-16",
+                    "worldActivity": "normal world 516",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The quest scroll, 1 quest point, 2,425 Mining experience and the Ardougne teleport scroll (t6561); Edmond's last line as it closes (t6569); the teleport scroll read (t6572)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/9fc75a7e293e46fba628daa8d19911e8/?from=6556&to=6573"
+                  },
+                  {
+                    "id": "rsprox.com:ece7460bb26a43fa997f550bff4bd456",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-07",
+                    "worldActivity": "normal world 405",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The quest scroll, 1 quest point, 2,425 Mining experience and the Ardougne teleport scroll (t9838); Edmond's last line as it closes (t9849); the teleport scroll read (t9851)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ece7460bb26a43fa997f550bff4bd456/?from=9833&to=9852"
+                  },
+                  {
+                    "id": "rsprox.com:46bc97e1a44c43adb87f487620a1d30c",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-23",
+                    "worldActivity": "normal world 422",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The quest scroll, 1 quest point, 2,425 Mining experience and the Ardougne teleport scroll (t20679); Edmond's last line as it closes (t20686); the teleport scroll read (t20688)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/46bc97e1a44c43adb87f487620a1d30c/?from=20674&to=20689"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main Edmond says his last line before the quest scroll opens.",
+                  "On main the teleport scroll is read into a chat message without its sound; live shows an item box with sound 1374.",
+                  "The quest journal, and a second teleport scroll: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/plague-city/README.md",
+                  "date": "2026-12-23"
+                }
               }
             ]
           }
