@@ -960,7 +960,7 @@
       }
     },
     "Quests/Jungle Potion": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-23",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/Jungle_Potion",
         "revid": 15390159,
@@ -968,13 +968,13 @@
         "latestChangeDate": null
       },
       "publicArchive": {
-        "query": "text:Jungle Potion",
-        "totalHits": 0,
-        "qualifyingHits": 0,
-        "newestQualifyingId": null,
-        "newestQualifyingDate": null,
-        "newestQualifyingRevision": null,
-        "newestQualifyingWorldActivity": null
+        "query": "varp:175 OR npc:4625 OR loc:2575 OR loc:2577 OR loc:2579 OR loc:2581 OR loc:2583 OR loc:2584 OR loc:2585",
+        "totalHits": 23,
+        "qualifyingHits": 1,
+        "newestQualifyingId": "3030",
+        "newestQualifyingDate": "2025-06-20",
+        "newestQualifyingRevision": 231,
+        "newestQualifyingWorldActivity": "-"
       }
     },
     "Quests/Learning the Ropes": {

@@ -9476,62 +9476,258 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:Jungle Potion"
+              "varp:175",
+              "npc:4625",
+              "loc:2575",
+              "loc:2577",
+              "loc:2579",
+              "loc:2581",
+              "loc:2583",
+              "loc:2584",
+              "loc:2585"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "b4730bb720da458678e7744dd474111f5c9f0f1a",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Jungle Potion core flows, refusal/failure states, and logout/recovery edge cases."
+                "Ask Trufitus to start without Druidic Ritual, and answer No.; take every other choice in his first menus.",
+                "At each stage answer \"Not yet, sorry, what's the clue again?\", and \"Of course!\" with no herb and with a grimy one.",
+                "Search the vine many times at a low and at a high Herblore level, to measure the chance.",
+                "Search each herb spot before Trufitus asks for it, with a full inventory, and while waiting for it to grow back.",
+                "Stand beside the cavern wall for a few ticks, then search it with no search running.",
+                "Teleport, walk off or log out during a vine and a wall search. Turn down the cave.",
+                "After the quest talk to Trufitus, bring him a clean herb, and walk through the village.",
+                "Open the quest journal at every stage."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:f1b344438d2e40c9aff4ee9d2567d0bd",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The start prompt and varp 175 0 to 1 with \"You've started a new quest\" as the acceptance is continued (t1742); 2 (t1832), 3, 4 (t1961), 5, 6 (t2083), 7, 8 (t2201), 9, 10 (t2406), 11, 12 (t2589)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f1b344438d2e40c9aff4ee9d2567d0bd/?from=1690&to=2592"
+                  },
+                  {
+                    "id": "rsprox.com:b5c8010aca0e4fc9aa766cdf4cd5d3af",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-13",
+                    "worldActivity": "normal world 602",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same changes at the same steps: 1 (t6645), 2 (t6723), 4 (t6857), 6 (t7012), 8 (t7155), 10 (t7361), 12 (t7505)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b5c8010aca0e4fc9aa766cdf4cd5d3af/?from=6600&to=7508"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "A refused start (no Druidic Ritual), stage 13 and logging out part-way: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/jungle-potion/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:f1b344438d2e40c9aff4ee9d2567d0bd",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "All 31 lines of the shortest route, with heads and chat animations, and the five hand-in boxes."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f1b344438d2e40c9aff4ee9d2567d0bd/?from=1695&to=2585"
+                  },
+                  {
+                    "id": "rsprox.com:eccb0e8991794333b2b680e655c7bfc1",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-11",
+                    "worldActivity": "normal world 567",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same lines and chat animations but his greeting."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/eccb0e8991794333b2b680e655c7bfc1/?from=1871&to=2700"
+                  },
+                  {
+                    "id": "rsprox.com:b5c8010aca0e4fc9aa766cdf4cd5d3af",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-13",
+                    "worldActivity": "normal world 602",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, from \"You may be able to help with this.\""
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b5c8010aca0e4fc9aa766cdf4cd5d3af/?from=6608&to=7500"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main every line has the default chat animation; live's differ line by line.",
+                  "The clue repeats, no herb, a grimy herb, the other menu choices, the refusal and the talk after the quest: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/jungle-potion/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:f1b344438d2e40c9aff4ee9d2567d0bd",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every herb spot, already beside it: the vine with one miss (t1809-t1832), palm (t1961), scorched earth (t2083), rock (t2201); the cave (t2332-t2345); the wall with two clicks mid-search (t2367-t2406); climbing out (t2480-t2484)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f1b344438d2e40c9aff4ee9d2567d0bd/?from=1809&to=2484"
+                  },
+                  {
+                    "id": "rsprox.com:eccb0e8991794333b2b680e655c7bfc1",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-11",
+                    "worldActivity": "normal world 567",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The vine with one miss (t1981-t2004), the palm, scorched earth and rock, the cave (t2515-t2528), the wall found at the first roll (t2552-t2562), climbing out on the tick of the click (t2601-t2606)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/eccb0e8991794333b2b680e655c7bfc1/?from=1980&to=2606"
+                  },
+                  {
+                    "id": "rsprox.com:04a1ebe93855449b8c2fcc6ad53851e5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-04",
+                    "worldActivity": "normal world 440",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Walked up to: the vine with two misses (t2739-t2773), palm (t2922-t2923), scorched earth (t3061-t3062), rock (t3205-t3206), the cave (t3377-t3391), the wall (t3411-t3421), climbing out (t3443-t3448). Five herbs cleaned."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/04a1ebe93855449b8c2fcc6ad53851e5/?from=2735&to=3528"
+                  },
+                  {
+                    "id": "rsprox.com:b5c8010aca0e4fc9aa766cdf4cd5d3af",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-13",
+                    "worldActivity": "normal world 602",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Walked up to: the vine (t6711-t6723), the wall with one miss (t7344-t7361), climbing out (t7377-t7383)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b5c8010aca0e4fc9aa766cdf4cd5d3af/?from=6707&to=7383"
+                  },
+                  {
+                    "id": "rsprox.com:9e5ba8058b764116bd114d8879690ee4",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-23",
+                    "worldActivity": "normal world 494",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Walked up to: the vine (t6150-t6162), the wall with three misses (t6829-t6856), climbing out (t6874-t6880)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/9e5ba8058b764116bd114d8879690ee4/?from=6146&to=6880"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the vine and the wall start a tick early for a player who walked up, and the vine's animation comes with its line for one already beside it. On main the wall rolls every 6 ticks; live's 13 waits are 2 to 10. On main the player leaves the cave a tick after the box closes; live on the same tick.",
+                  "The vine's chance is a fitted 0.9 on main. The five recordings found the herb on 5 of 8 rolls at Herblore 31 to 65, and the Wiki quotes 4% at level 1 to 86% at 99.",
+                  "Regrowth, searches before they are asked for, a full inventory, turning down the cave and leaving mid-search: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/jungle-potion/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:f1b344438d2e40c9aff4ee9d2567d0bd",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "One tick (t2589): varp 175 12, the quest point, 775 Herblore XP, the message, jingle 153, the scroll with marrentill at zoom 400 and 78,128, villagers_visible, and the ten villagers' chat varbits 0 to 1."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f1b344438d2e40c9aff4ee9d2567d0bd/?from=2585&to=2592"
+                  },
+                  {
+                    "id": "rsprox.com:eccb0e8991794333b2b680e655c7bfc1",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-11",
+                    "worldActivity": "normal world 567",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same tick (t2704)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/eccb0e8991794333b2b680e655c7bfc1/?from=2700&to=2706"
+                  },
+                  {
+                    "id": "rsprox.com:04a1ebe93855449b8c2fcc6ad53851e5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-04",
+                    "worldActivity": "normal world 440",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same tick (t3567)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/04a1ebe93855449b8c2fcc6ad53851e5/?from=3562&to=3598"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the jingle is 238, the scroll's model has no zoom or place, and the ten villagers are shown from login whatever the quest's stage.",
+                  "The quest rating prompt (interface 983) beside the scroll is not sent on main.",
+                  "The journal: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/jungle-potion/README.md",
+                  "date": "2026-12-22"
+                }
               }
             ]
           }
