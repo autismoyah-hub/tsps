@@ -17537,62 +17537,352 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
+              "varbit:14609",
+              "varp:3713",
+              "interface:804",
+              "text:You've discovered a new translation",
+              "text:You've already discovered this translation",
               "text:The Garden of Death"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "77be4ffd3b47905a22248a15fdc614cf8034f472",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising The Garden of Death core flows, refusal/failure states, and logout/recovery edge cases."
+                "Search the tent below 20 Farming, and answer No. to the start prompt.",
+                "Try each later hole before the tablet that reveals it, and the vines without secateurs.",
+                "Inspect every wood carving, and read the three dirty notes.",
+                "Search every container in the four ruins; use the compass and look at the hourglasses.",
+                "Take a tablet, a note and the journal with a full inventory; destroy each and get it again.",
+                "Log out in the ruins, during a climb and during the squeeze.",
+                "Translate every word, then read each tablet and open the quest journal."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:68af9cfd89fc42c7ba5ec91a8eedd215",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-16",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbit 14609 through every stage: 2 (t6805), 4 (t6854), 6 (t6885), 8 (t6900), 10 (t6910), 12 (t6922), 14 (t6929), 16 (t6994), 18 and 20 (t7288), 22 (t7299), 24 (t7321), 26 (t7343), 28 (t7355), 30 (t7399), 32 and 34 (t7528), 36 (t7550), 38 (t7560), 40 (t7650), 42 and 44 (t7919), 46 (t7937), 48 (t7946), 50 (t8021), 52 (t8035), 54 (t8048), 56 (t8065)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/68af9cfd89fc42c7ba5ec91a8eedd215/?from=6805&to=8141"
+                  },
+                  {
+                    "id": "rsprox.com:4dfe341f46a8418e9538f71cb8ec6564",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-08",
+                    "worldActivity": "normal world 317",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The start prompt after searching the tent (t1579-t1584) and the same stages to 56 (t2502)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4dfe341f46a8418e9538f71cb8ec6564/?from=1579&to=2516"
+                  },
+                  {
+                    "id": "rsprox.com:55232d0168164418afc73c5c05a9ec12",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The start (t468-t475) and the same stages to 56 (t1203)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/55232d0168164418afc73c5c05a9ec12/?from=468&to=1203"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "A refused start, Farming below 20 and logging out part-way: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/p2p-kourend-parity.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:4dfe341f46a8418e9538f71cb8ec6564",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-08",
+                    "worldActivity": "normal world 317",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The first tablet's note (t1630-t1635), the last tablet's (t2482-t2488), a new word and then the menu (t1653-t1660), repeated words (t1668-t1695), all four tablets' text."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4dfe341f46a8418e9538f71cb8ec6564/?from=1579&to=2516"
+                  },
+                  {
+                    "id": "rsprox.com:68af9cfd89fc42c7ba5ec91a8eedd215",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-16",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every translation found (t6949-t8021), a word that fits nothing (t7609), two repeats (t7591, t7614), the refusal to teleport from the ruins (t8127, t8141)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/68af9cfd89fc42c7ba5ec91a8eedd215/?from=6805&to=8141"
+                  },
+                  {
+                    "id": "rsprox.com:cb452112067a4e44b27e78d2fac532fe",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-12",
+                    "worldActivity": "normal world 582",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The last tablet's note (t2826-t2830) and the translations page at each tablet (t2005, t2259, t2455, t2708)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/cb452112067a4e44b27e78d2fac532fe/?from=1939&to=2859"
+                  },
+                  {
+                    "id": "rsprox.com:55232d0168164418afc73c5c05a9ec12",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "A new word and then the menu (t542-t548)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/55232d0168164418afc73c5c05a9ec12/?from=468&to=1203"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main an unusable or repeated word leads back to the Yes and No menu, a repeat does not name its word, and each box is in the chat twice; live asks for the next word at once.",
+                  "On main \"Take the note?\" opens without the item box live shows first.",
+                  "The dirty notes' text, the carvings, the compass, the hourglasses and the labelled containers: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/p2p-kourend-parity.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:68af9cfd89fc42c7ba5ec91a8eedd215",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-16",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The holes and ropes (t7024-t7026), cutting the vines (t7314-t7321), squeezing past them (t7332-t7335, t7419-t7427), the four tablets (t6900, t7343, t7550, t7937)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/68af9cfd89fc42c7ba5ec91a8eedd215/?from=6805&to=8141"
+                  },
+                  {
+                    "id": "rsprox.com:4dfe341f46a8418e9538f71cb8ec6564",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-08",
+                    "worldActivity": "normal world 317",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The tent (t1579-t1581), holes and ropes (t1602-t1605, t1739-t1744), tablet tables (t1618-t1620, t1909-t1911, t2105-t2107, t2378-t2380), the vines (t1895-t1898, t1992-t1995)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4dfe341f46a8418e9538f71cb8ec6564/?from=1579&to=2516"
+                  },
+                  {
+                    "id": "rsprox.com:55232d0168164418afc73c5c05a9ec12",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "A rope climbed from a standstill (t602-t603); the tent (t468-t470), holes (t904-t906, t1071-t1073), tablet tables (t507-t509, t748-t750), the vines from beside (t735-t738) and walked up to (t813-t818)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/55232d0168164418afc73c5c05a9ec12/?from=468&to=1203"
+                  },
+                  {
+                    "id": "rsprox.com:cb452112067a4e44b27e78d2fac532fe",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-12",
+                    "worldActivity": "normal world 582",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The vines (t2219, t2325-t2327) and the last tablet's lines at t2704."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/cb452112067a4e44b27e78d2fac532fe/?from=1939&to=2859"
+                  },
+                  {
+                    "id": "rsprox.com:25ba13c366004bdcaffc9bf3d6cdf36a",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 317",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The vines (t3916, t4026-t4028) and the last tablet's lines at t4531."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/25ba13c366004bdcaffc9bf3d6cdf36a/?from=3590&to=4556"
+                  },
+                  {
+                    "id": "rsprox.com:e17a0b043aee487494703e3784b6bfe4",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-09",
+                    "worldActivity": "normal world 494",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The vines (t4444, t4553-t4555) and the last tablet's lines at t5034."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/e17a0b043aee487494703e3784b6bfe4/?from=4112&to=5054"
+                  },
+                  {
+                    "id": "rsprox.com:615b174315fc49128a77c8a3fdc030c0",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 625",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The vines (t12630) and the last tablet's lines at t13313."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/615b174315fc49128a77c8a3fdc030c0/?from=12274&to=13339"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the tent, holes, ropes, tablet tables and the squeeze act a tick early for a player who has just walked up, and the squeeze does not hold the player for live's three ticks.",
+                  "On main the tablets open on the cache's stone instead of model 46830, and the translations page lists the fourth tablet's words with the third and the carvings' with the fourth.",
+                  "The tablets' line breaks are recorded for some sets of known words only; for others main wraps at 75 characters.",
+                  "The vines without secateurs, a full inventory and the holes before they are needed: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/p2p-kourend-parity.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:68af9cfd89fc42c7ba5ec91a8eedd215",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-16",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The quest journal opened 25 times, at every stage a player can stop at (t6826-t8077); the scroll (t8065) and the box after it (t8069)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/68af9cfd89fc42c7ba5ec91a8eedd215/?from=6805&to=8141"
+                  },
+                  {
+                    "id": "rsprox.com:4dfe341f46a8418e9538f71cb8ec6564",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-08",
+                    "worldActivity": "normal world 317",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The warning's close completing the quest and the scroll (t2502), the box after it (t2516)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4dfe341f46a8418e9538f71cb8ec6564/?from=1579&to=2516"
+                  },
+                  {
+                    "id": "rsprox.com:cb452112067a4e44b27e78d2fac532fe",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-12",
+                    "worldActivity": "normal world 582",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The scroll (t2845) and the box as it closes (t2859)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/cb452112067a4e44b27e78d2fac532fe/?from=1939&to=2859"
+                  },
+                  {
+                    "id": "rsprox.com:55232d0168164418afc73c5c05a9ec12",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The scroll (t1203)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/55232d0168164418afc73c5c05a9ec12/?from=468&to=1203"
+                  },
+                  {
+                    "id": "rsprox.com:25ba13c366004bdcaffc9bf3d6cdf36a",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 317",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The scroll (t4556)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/25ba13c366004bdcaffc9bf3d6cdf36a/?from=3590&to=4556"
+                  },
+                  {
+                    "id": "rsprox.com:e17a0b043aee487494703e3784b6bfe4",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-09",
+                    "worldActivity": "normal world 494",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The scroll (t5054)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/e17a0b043aee487494703e3784b6bfe4/?from=4112&to=5054"
+                  },
+                  {
+                    "id": "rsprox.com:615b174315fc49128a77c8a3fdc030c0",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 625",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The scroll (t13339)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/615b174315fc49128a77c8a3fdc030c0/?from=12274&to=13339"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the journal has three general sentences where live has its own text at each stage.",
+                  "On main the scroll shows no stone tablet, and the last box opens three ticks after completion, over the scroll; live opens it as the scroll closes.",
+                  "Every tablet fully translated, and the journal after it: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/p2p-kourend-parity.md",
+                  "date": "2026-12-22"
+                }
               }
             ]
           }

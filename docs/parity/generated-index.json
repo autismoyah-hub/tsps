@@ -1806,7 +1806,7 @@
       }
     },
     "Quests/The Garden of Death": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-23",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/The_Garden_of_Death",
         "revid": 15413397,
@@ -1814,8 +1814,8 @@
         "latestChangeDate": "2022-12-07"
       },
       "publicArchive": {
-        "query": "text:The Garden of Death",
-        "totalHits": 2,
+        "query": "varbit:14609 OR varp:3713 OR interface:804 OR text:You've discovered a new translation OR text:You've already discovered this translation OR text:The Garden of Death",
+        "totalHits": 4,
         "qualifyingHits": 1,
         "newestQualifyingId": "1692",
         "newestQualifyingDate": "2024-10-31",
