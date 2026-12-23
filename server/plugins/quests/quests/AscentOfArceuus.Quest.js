@@ -498,6 +498,23 @@ module.exports = function registerAscentOfArceuusQuest(api) {
     return null;
   }
 
+  // The chat animation live sends with each line, by speaker and words: five public rsprox.com recordings
+  // (docs/quests/the-ascent-of-arceuus/README.md), which agree on every line they show. The words are the dump's; live
+  // writes some with a capital ("the Council"), so the case is not compared.
+  const CHATHEADS = new Map(Object.entries(require("../data/ascent-of-arceuus-chatheads.json"))
+    .flatMap(([speaker, lines]) => Object.entries(lines).map(([words, head]) => [headKey(speaker, words), head])));
+
+  function headKey(speaker, words) {
+    return `${speaker}|${String(words).toLowerCase()}`;
+  }
+
+  /** Only for this quest's page: the player says "Hi there." with another head elsewhere. */
+  function recordedHead({ playing, step, definition }) {
+    if (playing?.page !== PAGE || !step) return undefined;
+    if (typeof step.player === "string") return CHATHEADS.get(headKey("player", step.player));
+    return CHATHEADS.get(headKey(step.speaker ?? definition?.getName?.(), step.npc ?? step.text));
+  }
+
   /** A line Lord Trobin himself speaks in his own conversation (not the player's reply). */
   function trobinSpeaks(step) {
     if (!step || typeof step.player === "string") return false;
@@ -538,6 +555,7 @@ module.exports = function registerAscentOfArceuusQuest(api) {
   function handleDialogueLine(event) {
     const { player, npcId, text } = event;
     if (!player || typeof text !== "string") return;
+    event.expression = recordedHead(event) ?? event.expression;
     if (npcId === ENTRANCED_TROBIN_NPC_ID && event.speakerId == null && trobinSpeaks(event.step)) {
       event.speakerId = TROBIN_NPC_ID;
     }
