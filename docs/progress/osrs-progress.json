@@ -18149,62 +18149,304 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:The Eyes of Glouphrie"
+              "text:The Eyes of Glouphrie",
+              "varbit:2497",
+              "varbit:2502",
+              "varbit:2504",
+              "npc:1239",
+              "npc:4914",
+              "loc:17282"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "9f58af5e43af94100858e37e375ea1008c366737",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising The Eyes of Glouphrie core flows, refusal/failure states, and logout/recovery edge cases."
+                "Talk to Brimstail below 5 Construction or 46 Magic, and give each refusing answer.",
+                "Log out or teleport in the mind link, each cutscene, the repair and the machine's start; come back and talk again.",
+                "Talk to Brimstail between the sabotage and the first look at the damage, and to Hazelmere again after his disc.",
+                "Click the broken machine without each part and tool, and with none.",
+                "Put a wrong disc in the lock and the control panel, and press each button with an empty slot.",
+                "Ask Brimstail for discs again and again with none, with a few and with many held.",
+                "Talk to King Narnode and Brimstail between the kills; leave Brimstail's own creature alive to the last.",
+                "Stay by each creature for some minutes, to show where it spawns and how far it wanders.",
+                "Read the journal at every stage."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:dcbee9961a27437eb608e8d6c704ae2d",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbit 2497: 1 as \"Of course!\" is continued (t460), 2 (t515), 5 (t613), 9 to 12 in Hazelmere's story (t900-t1286), 15 (t1316), 20 (t1572), 23 (t1612), 25 (t1648), 27 (t1709), 30 (t1901), 35 and 36 (t2286-t2330), 40 (t2360), 50 (t2644), 60 (t2729).",
+                      "Varbit 2502, the machine's option: 1 Repair from the sabotage, 0 Unlock from the repair (t1648), 2 Operate from the unlocked panel (t1901), 0 at the end."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/dcbee9961a27437eb608e8d6c704ae2d/?from=460&to=2729"
+                  },
+                  {
+                    "id": "rsprox.com:458c9b602c4a40a78af79014de361bfd",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 472",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same changes at the same steps."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/458c9b602c4a40a78af79014de361bfd/?from=757&to=3091"
+                  },
+                  {
+                    "id": "rsprox.com:7b489d53e9a2432c9959269992f2f5fb",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-18",
+                    "worldActivity": "normal world 422",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same changes at the same steps; the machine's four numbers, varbits 2510 to 2513, come at t13211 and go at t14712."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7b489d53e9a2432c9959269992f2f5fb/?from=11683&to=14712"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the machine shows Operate from the repair on, and answers it as not working until the front panel is unlocked; live shows Unlock until then.",
+                  "On main varbit 2497 stays 20 once the damage has been looked at (live 23), goes to 35 and not 30 with the unlocked panel, and never holds 2, 9 to 12 or 30.",
+                  "The start without the quest, Construction or Magic requirement, and logging out part-way: no public recording found."
+                ],
+                "notes": "The quest starts and ends at the recorded lines' talks on main; the requirements are the Wiki's."
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:0854cee583594b4780c42e46a87c517e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-02",
+                    "worldActivity": "normal world 312",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The history of the gnomes and every answer before the start (t389-t593); Brimstail finding no more discs (t2217)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/0854cee583594b4780c42e46a87c517e/?from=389&to=2230"
+                  },
+                  {
+                    "id": "rsprox.com:dcbee9961a27437eb608e8d6c704ae2d",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The start to the end by the right answers: lines, heads and chat animations."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/dcbee9961a27437eb608e8d6c704ae2d/?from=460&to=2729"
+                  },
+                  {
+                    "id": "rsprox.com:458c9b602c4a40a78af79014de361bfd",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 472",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Hazelmere's talk left three times and taken up from the mind link (t1268-t1347)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/458c9b602c4a40a78af79014de361bfd/?from=1251&to=1352"
+                  },
+                  {
+                    "id": "rsprox.com:7b489d53e9a2432c9959269992f2f5fb",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-18",
+                    "worldActivity": "normal world 422",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Brimstail's extra discs twice in a row (t13306, t13348) and his talk at the unlocked panel (t13521-t13538)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7b489d53e9a2432c9959269992f2f5fb/?from=13299&to=13538"
+                  },
+                  {
+                    "id": "rsprox.com:7f956b11db934176b73f133eb84d4960",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-08",
+                    "worldActivity": "normal world 346",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Brimstail refusing more discs (t10054, t10454, t11659); the talks from the control panel to the end."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7f956b11db934176b73f133eb84d4960/?from=9953&to=13126"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main every line has the default chat animation; the recordings show another for most of the 212 lines they cover.",
+                  "On main Hazelmere's story starts from its beginning when it was left after the mind link, and what is said over the link has another colour.",
+                  "Brimstail gives three more discs in 31 of 36 recorded talks and none in 5; what decides it cannot be told from them.",
+                  "Brimstail's refusals, his talk between the sabotage and the first look at the damage, King Narnode before the creatures are dead, and Hazelmere without 46 Magic or after his disc: no public recording found."
+                ],
+                "notes": "About ten lines are worded a little differently live, and four lines and boxes are missing from the shipped transcript; it is generated data."
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:dcbee9961a27437eb608e8d6c704ae2d",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The bowl and the machine looked at (t487-t515), the mind link (t900), the battle (t983-t1113), Argento and the council (t1135-t1286), the sabotage (t1479-t1578), the glue (t1582-t1590), the damage and the repair (t1612-t1648), the lock (t1889-t1901), the control panel (t2234-t2286), the machine's start (t2286-t2336), the six creatures (t2425-t2644) and one's return (t2663)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/dcbee9961a27437eb608e8d6c704ae2d/?from=487&to=2663"
+                  },
+                  {
+                    "id": "rsprox.com:458c9b602c4a40a78af79014de361bfd",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 472",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same scenes and steps; a creature's return (t3007)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/458c9b602c4a40a78af79014de361bfd/?from=1251&to=3007"
+                  },
+                  {
+                    "id": "rsprox.com:7b489d53e9a2432c9959269992f2f5fb",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-18",
+                    "worldActivity": "normal world 422",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same scenes and steps; the exchanger closing on Accept (t13427)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7b489d53e9a2432c9959269992f2f5fb/?from=12200&to=14587"
+                  },
+                  {
+                    "id": "rsprox.com:0854cee583594b4780c42e46a87c517e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-02",
+                    "worldActivity": "normal world 312",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same up to the working machine, the damage looked at from the levers (t2055)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/0854cee583594b4780c42e46a87c517e/?from=1135&to=2761"
+                  },
+                  {
+                    "id": "rsprox.com:7f956b11db934176b73f133eb84d4960",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-08",
+                    "worldActivity": "normal world 346",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The control panel, the machine's start (t12457-t12518) and the six creatures (t12678-t12944)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7f956b11db934176b73f133eb84d4960/?from=12410&to=12944"
+                  }
+                ],
                 "uncovered": [
-                  "Task is marked in-progress in osrs-progress.json; remaining behaviour requires implementation and Wiki/RSProx verification."
-                ]
+                  "On main the five cutscenes and the mind link are chatbox text.",
+                  "On main the machine before the sabotage answers as not working, and the wall panel counts as the look at it; live opens a box at the machine and counts that.",
+                  "On main the repair is instant and the damage is told in the chat; live takes 12 ticks and uses boxes.",
+                  "On main the lock and the control panel have the same numbers for everyone; live gives each player their own. How they are drawn cannot be told from five sets.",
+                  "On main the disc that opens the lock comes back; live keeps it.",
+                  "On main the creatures appear only for a player at that step; live has them about the Stronghold for everyone, cute until the machine works.",
+                  "How far each creature wanders and where five of them spawn cannot be read from the recordings. Eleven normal-world rsprox.net recordings (revisions 226 to 239) list creature 1239, none of them the quest's varbits; they were not read.",
+                  "A wrong disc, a missing part or tool, a teleport or logout in a scene, Brimstail killing his own creature and the last creature at the entrance: no public recording found."
+                ],
+                "notes": "The exchanger's draw is as recorded on main (docs/quests/oaknock-exchanger.md)."
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:dcbee9961a27437eb608e8d6c704ae2d",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The seed's item box (t2717); the scroll with 2 Quest Points, 12,000 Magic, 6,000 Runecraft, 2,500 Woodcutting and 250 Construction XP and A Crystal Seed, the indigo pentagon at zoom 400 and 78,128, jingle 152 (t2729)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/dcbee9961a27437eb608e8d6c704ae2d/?from=2717&to=2729"
+                  },
+                  {
+                    "id": "rsprox.com:458c9b602c4a40a78af79014de361bfd",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 472",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same box and scroll (t3080, t3091)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/458c9b602c4a40a78af79014de361bfd/?from=3080&to=3091"
+                  },
+                  {
+                    "id": "rsprox.com:7b489d53e9a2432c9959269992f2f5fb",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-18",
+                    "worldActivity": "normal world 422",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same box and scroll (t14700, t14712)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7b489d53e9a2432c9959269992f2f5fb/?from=14700&to=14712"
+                  },
+                  {
+                    "id": "rsprox.com:7f956b11db934176b73f133eb84d4960",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-08",
+                    "worldActivity": "normal world 346",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same box and scroll (t13106, t13126)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7f956b11db934176b73f133eb84d4960/?from=13106&to=13126"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the scroll shows the crystal seed and another jingle, and its lines are in another order.",
+                  "On main the seed is told in the chat and not in an item box.",
+                  "Live opens the quest rating prompt (interface 983) with the scroll and sets varbit 2514 to 28; main sends neither.",
+                  "The quest journal's text was not compared: it is not opened in the parts of the recordings read."
+                ],
+                "notes": "The rewards are as recorded on main."
               }
             ]
           }
