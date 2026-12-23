@@ -323,7 +323,20 @@ module.exports = function registerTaleOfTheRighteousQuest(api) {
     quest.setStage(player, STAGE_STARTED);
   }
 
+  // The chat animation live sends with each line, by speaker and words: nine public rsprox.com recordings
+  // (docs/quests/tale-of-the-righteous/README.md), which agree on every line they show. A line repeated in a talk
+  // none of them shows gets the same head there (inferred).
+  const CHATHEADS = require("../data/tale-of-the-righteous-chatheads.json");
+
+  /** Only for this quest's page: the player says "Hello." or "What is it?" with another head elsewhere. */
+  function recordedHead({ playing, step }) {
+    if (playing?.page !== PAGE) return undefined;
+    if (typeof step.player === "string") return CHATHEADS.player[step.player];
+    return CHATHEADS[step.speaker]?.[step.text];
+  }
+
   function handleDialogueLine(event) {
+    event.expression = recordedHead(event) ?? event.expression;
     if (caveBoulders.retrievalOnly(event.player)) return;
     const { player, npcId, text } = event;
     const stage = quest.getStage(player);

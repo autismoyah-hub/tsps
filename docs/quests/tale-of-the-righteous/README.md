@@ -84,3 +84,22 @@ ticks with `rumbling` (1678, range 6) at x+1 of the tile it leaves, and 2 ticks 
 the last step it is replaced by loc 32505 at (1200, 9953). Both actions face (x+1, y+1)
 of the boulder's origin.
 This is not a new full-quest playthrough or a claim of retail instance parity.
+
+## Public recordings: chat heads
+
+`server/plugins/quests/data/tale-of-the-righteous-chatheads.json` holds the chat animation live sends with each of the 164 lines of this
+quest's page that public rsprox.com recordings on normal worlds (revisions 242 and 243) show. They agree on every line, and every recorded
+line of the page is worded as the transcript has it. Two play the whole quest:
+[44d8e050](https://rsprox.com/recordings/44d8e050b28d435994838b4c3f8d6dbf/?from=385&to=2205) and
+[4489e72b](https://rsprox.com/recordings/4489e72b748545f59b1bfe4957adf49f/?from=1850&to=3800). Seven show parts of it:
+[6a25e3c8](https://rsprox.com/recordings/6a25e3c85741436da4ddc61d997041b8/?from=12790&to=14345),
+[3191da84](https://rsprox.com/recordings/3191da8428044e688cba2c652e1a1eee/?from=12530&to=12845),
+[8e5d1c9d](https://rsprox.com/recordings/8e5d1c9d81b04461a90324630c1a9a7a/?from=13460&to=13700),
+[d5c9e001](https://rsprox.com/recordings/d5c9e001d17c4dc9b85964168fe95575/?from=50&to=345),
+[fbaa54ea](https://rsprox.com/recordings/fbaa54ea908c4aa683981e972b6369d3/?from=144&to=480),
+[be1e80f4](https://rsprox.com/recordings/be1e80f43c344a03bb0a57572c8a9f60/?from=300&to=645) and
+[47cb7ca3](https://rsprox.com/recordings/47cb7ca3962f4eb3be3ced2916a2cf40/?from=150&to=595).
+
+A recorded line repeated in a talk none of them shows (Phileas or Lord Shiro Shayzien asked again) gets the same head there: inferred.
+No public recording shows Istoria's talk, a refusal or those talks' own lines; they keep the default head. Covered by
+`server/tests/tale-of-the-righteous-chat-heads.test.cjs`.
