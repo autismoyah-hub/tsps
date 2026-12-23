@@ -2598,7 +2598,7 @@
       }
     },
     "Quests/Troll Romance": {
-      "checkedDate": "2026-12-20",
+      "checkedDate": "2026-12-23",
       "wiki": {
         "url": "https://oldschool.runescape.wiki/w/Troll_Romance",
         "revid": 15433956,
@@ -2606,13 +2606,13 @@
         "latestChangeDate": null
       },
       "publicArchive": {
-        "query": "text:Troll Romance",
+        "query": "varp:385 OR npc:641 OR npc:642 OR npc:643 OR loc:5015 OR loc:5006 OR message:You wax the sled. You're now ready to go.",
         "totalHits": 1,
         "qualifyingHits": 1,
-        "newestQualifyingId": "1512",
-        "newestQualifyingDate": "2024-09-02",
-        "newestQualifyingRevision": 224,
-        "newestQualifyingWorldActivity": "1500 skill total"
+        "newestQualifyingId": "740",
+        "newestQualifyingDate": "2025-09-20",
+        "newestQualifyingRevision": 233,
+        "newestQualifyingWorldActivity": "-"
       }
     },
     "Quests/Troll Stronghold": {

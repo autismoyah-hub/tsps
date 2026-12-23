@@ -13241,10 +13241,10 @@
             "Main 3e9ee2d67 (11 November 2026) changes touching recorded implementation: #3796 Fix quest interactions, passage routing and Fishing Trawler recovery. #3329 Animal Magnetism: restore adjacent undead-tree attacks. #3309 Animal Magnetism: block walking through undead tree trunks. 5 merged PRs changed recorded implementation files for this entry.",
             "2026-11-24, main 74609edfe: Undead-tree Chop progression is restored and no longer swallowed after the quest (https://github.com/RSPSApp/tsps/pull/4315, https://github.com/RSPSApp/tsps/pull/5477), the twig-cut line plays only when a twig is given (https://github.com/RSPSApp/tsps/pull/5835) and undead twigs give 5 Woodcutting XP (https://github.com/RSPSApp/tsps/pull/5566). Verified by server/tests/qh728-q001.test.cjs and server/tests/small-conversions-preset-copies.test.cjs. All tasks were already done; no status change.",
             "2026-12-05, branch feat/quest-animal-magnetism: reworked against the user's whole-quest RSProx capture AnimalMagnetism (rev 243). Player-visible: the quest start prompt; every conversation with live's chatheads, chat animations, menus and stage timing; Malcolm's chicken chase as an instanced cutscene (issue https://github.com/RSPSApp/tsps/issues/3300 item 1); the research notes' switches hide and show their scribbles and translate on the recorded six (item 4); hammer, tree, container and destroy feedback; live journal pages. Units in server/plugins/quests/animalmagnetism/, dialogue corrections in osrsreboxed-db capture-sources.json. Verified by server/tests/animal-magnetism-capture.test.cjs and docs/quests/animal-magnetism/README.md. Limitations: twig chance per chop and journal pages for stages 200-240 are ours; Commune on Ava's devices is not covered. All tasks were already done; no status change.",
-          "2026-12-22, branch fix/animal-magnetism-rsprox-parity: Malcolm's chicken chase checked against six rsprox.com recordings (revision 243, normal worlds). The player comes back to the tile the chase began from instead of one fixed tile, after a logout, a death or a server stop too, and the killed cow plays its death animation (5851). Every other recorded walk, turn, animation, graphic and sound of the chase already matched. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged.",
-          "2026-12-22, branch fix/animal-magnetism-scroll-rsprox-parity: the completion scroll shows Ava's accumulator at the recorded size and place whichever device is handed out, as four rsprox.com recordings (revision 243, normal worlds) have it; one of them hands out the attractor. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged.",
-          "2026-12-22, branch fix/animal-magnetism-chat-rsprox-parity: Alice's first talk about the chickens and the player's Necrovarus line to the crone carry the chat animations rsprox.com recordings (revision 243, normal worlds; four for Alice, two for the crone) send. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged.",
-          "2026-12-22, branch fix/animal-magnetism-crone-rsprox-parity: after Ghosts Ahoy the Old crone asks whether the player is there about Necrovarus or the farmers before this quest's talks, as two rsprox.com recordings (revision 243, normal worlds) have it at stages 70 and 73; at stage 76 the menu is inferred. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged."
+            "2026-12-22, branch fix/animal-magnetism-rsprox-parity: Malcolm's chicken chase checked against six rsprox.com recordings (revision 243, normal worlds). The player comes back to the tile the chase began from instead of one fixed tile, after a logout, a death or a server stop too, and the killed cow plays its death animation (5851). Every other recorded walk, turn, animation, graphic and sound of the chase already matched. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged.",
+            "2026-12-22, branch fix/animal-magnetism-scroll-rsprox-parity: the completion scroll shows Ava's accumulator at the recorded size and place whichever device is handed out, as four rsprox.com recordings (revision 243, normal worlds) have it; one of them hands out the attractor. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged.",
+            "2026-12-22, branch fix/animal-magnetism-chat-rsprox-parity: Alice's first talk about the chickens and the player's Necrovarus line to the crone carry the chat animations rsprox.com recordings (revision 243, normal worlds; four for Alice, two for the crone) send. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged.",
+            "2026-12-22, branch fix/animal-magnetism-crone-rsprox-parity: after Ghosts Ahoy the Old crone asks whether the player is there about Necrovarus or the farmers before this quest's talks, as two rsprox.com recordings (revision 243, normal worlds) have it at stages 70 and 73; at stage 76 the menu is inferred. Verified by server/tests/animal-magnetism-capture.test.cjs. Existing task statuses unchanged."
           ],
           "taskDetails": [
             {
@@ -25817,62 +25817,293 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
-              "text:Troll Romance"
+              "varp:385",
+              "npc:641",
+              "npc:642",
+              "npc:643",
+              "loc:5015",
+              "loc:5006",
+              "message:You wax the sled. You're now ready to go."
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "6c0aedd9aeb8efbbef1a851d8c60efd17b169bdb",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Troll Romance core flows, refusal/failure states, and logout/recovery edge cases."
+                "Try to start the quest below 28 Agility, and without Troll Stronghold.",
+                "Choose the other answers with Ug, Aga, Tenzing and Arrg, and talk to each of them between steps.",
+                "Slide down the first slope until a ride ends in the rocks.",
+                "Click the slope without the sled on, and pick a flower with a full inventory.",
+                "Teleport off the mountain on the sled with a full inventory, and die there.",
+                "Fight Arrg under protection prayers; leave, die and log out during the fight, and between the last hit and his fall.",
+                "Open the quest journal at every stage."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:6a2e12566b9e46298af1fce846130f3c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 385 through every stage: 5 with \"You've started a new quest\" (t3101), 10 (t3213), 15 (t3356), 20 (t3486), 22 (t3512), 25 (t3520), 30 (t3959), 35 (t4229), 40 (t4370), 45 (t4610). The start prompt (t3098)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6a2e12566b9e46298af1fce846130f3c/?from=3060&to=4612"
+                  },
+                  {
+                    "id": "rsprox.com:0fa27169aa2042b38b4e7adc9fb0ff7b",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-08",
+                    "worldActivity": "normal world 478",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same changes: t24995, t25076, t25284, t25441, t25465, t25476, t26108, t26463, t26660, t26935."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/0fa27169aa2042b38b4e7adc9fb0ff7b/?from=24955&to=26937"
+                  },
+                  {
+                    "id": "rsprox.com:b42dff9d4d424090bf7645134461ba64",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-22",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same changes: t940, t1041, t1329, t1512, t1552, t1563, t2236, t2569, t2774, t3094."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b42dff9d4d424090bf7645134461ba64/?from=900&to=3096"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "A refused start (Troll Stronghold, Agility below 28) and logging out part-way: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/troll-romance/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:6a2e12566b9e46298af1fce846130f3c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk on the shortest route, line by line with heads and chat animations, and Dunstan after \"No.\" (t3452-t3482)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6a2e12566b9e46298af1fce846130f3c/?from=3060&to=4610"
+                  },
+                  {
+                    "id": "rsprox.com:8fa6a7185b82467daaa48024ce01b99b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 305",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same lines and animations, with \"No.\" to Dunstan again (t1497-t1533)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8fa6a7185b82467daaa48024ce01b99b/?from=1104&to=2685"
+                  },
+                  {
+                    "id": "rsprox.com:b42dff9d4d424090bf7645134461ba64",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-22",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, with Ug between Aga and Tenzing (t1082-t1111), \"Errr... I've got to go.\" to Aga (t1045) and \"Yes.\" to Dunstan (t1471)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b42dff9d4d424090bf7645134461ba64/?from=900&to=3094"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the player's two bracketed thoughts to Aga have the default talking animation; live sends -1, a still head, in all five recordings. On main \"No.\" to Dunstan and the three lines after it have the default animation; live sends 567, 567, 588 and 567.",
+                  "Aga's first menu ends \"Errr... nothing.\" on live (6a2e12566b9e46298af1fce846130f3c t3179, and the other four) and \"Errr... I've got to go.\" in the generated dialogue data.",
+                  "The other answers to Ug, Aga, Tenzing and Arrg, and every talk between steps but the one above: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/troll-romance/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:78796958eaa94c7f876c99f2734fd7cf",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 317",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The wax and the waxed sled (t5326, t5331), the cave and crevasse (t5804, t5857), both slides (t5902-t5921, t5947-t5975), the flower (t5931-t5933), both tunnels (t6030, t6072), the fight (t6386-t6509)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/78796958eaa94c7f876c99f2734fd7cf/?from=5326&to=6509"
+                  },
+                  {
+                    "id": "rsprox.com:b42dff9d4d424090bf7645134461ba64",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-22",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps: t1558-t1563, t2101, t2165, t2201-t2220, t2249-t2277, t2232-t2236, t2279, t2322, t2650-t2777."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b42dff9d4d424090bf7645134461ba64/?from=1558&to=2777"
+                  },
+                  {
+                    "id": "rsprox.com:0fa27169aa2042b38b4e7adc9fb0ff7b",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-08",
+                    "worldActivity": "normal world 478",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps: t25471-t25476, t25979, t26036, t26073-t26092, t26137-t26165, t26105-t26108, t26168, t26213, t26548-t26662."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/0fa27169aa2042b38b4e7adc9fb0ff7b/?from=25471&to=26662"
+                  },
+                  {
+                    "id": "rsprox.com:6a2e12566b9e46298af1fce846130f3c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The first slide (t3927-t3946), the flower (t3958), a games necklace off the mountain (t3966-t3969), the fight from the safespot (t4272-t4372)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6a2e12566b9e46298af1fce846130f3c/?from=3515&to=4372"
+                  },
+                  {
+                    "id": "rsprox.com:8fa6a7185b82467daaa48024ce01b99b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 305",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same: t1999-t2018, t2026-t2028, t2034-t2037, t2369-t2497."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8fa6a7185b82467daaa48024ce01b99b/?from=1565&to=2497"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main each slide starts one tick after the click acts; live starts it on that tick, at walking speed and without a turn to the slope.",
+                  "On main a teleport takes the sled off in silence; live says \"You remove the sled.\" with sound 2238. The tunnel is silent on both.",
+                  "On main Arrg's melee swing (2567), his rock's landing (860) and his death (866) make no sound, the hint arrow comes a tick late, and his cry and stage 40 come with the last hit; live has them one tick later, as he falls.",
+                  "The slide that ends in the rocks, Arrg's hits through protection prayers, dying or leaving during the fight, a full inventory at the flowers or on leaving, the slope without the sled, and the Trollweiss used on Aga: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/troll-romance/README.md",
+                  "date": "2026-12-22"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:6a2e12566b9e46298af1fce846130f3c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Stage 45, 8,000 Agility and 4,000 Strength XP, the seven gems, the message, jingle 152 and the scroll with the Trollweiss at zoom 400, at 78,128 (t4610)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6a2e12566b9e46298af1fce846130f3c/?from=4609&to=4612"
+                  },
+                  {
+                    "id": "rsprox.com:0fa27169aa2042b38b4e7adc9fb0ff7b",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-08",
+                    "worldActivity": "normal world 478",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t26935)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/0fa27169aa2042b38b4e7adc9fb0ff7b/?from=26932&to=26937"
+                  },
+                  {
+                    "id": "rsprox.com:b42dff9d4d424090bf7645134461ba64",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-22",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t3094)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b42dff9d4d424090bf7645134461ba64/?from=3091&to=3096"
+                  },
+                  {
+                    "id": "rsprox.com:78796958eaa94c7f876c99f2734fd7cf",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 317",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t6766)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/78796958eaa94c7f876c99f2734fd7cf/?from=6763&to=6768"
+                  },
+                  {
+                    "id": "rsprox.com:8fa6a7185b82467daaa48024ce01b99b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 305",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t2685)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8fa6a7185b82467daaa48024ce01b99b/?from=2682&to=2687"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the scroll's Trollweiss is sent without live's zoom or place.",
+                  "Live opens the quest rating prompt (interface 983) with the scroll; no quest on main sends it.",
+                  "The quest journal at any stage, and the reward with a full inventory: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/troll-romance/README.md",
+                  "date": "2026-12-22"
+                }
               }
             ]
           }
