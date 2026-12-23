@@ -9133,62 +9133,388 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
+              "varp:11",
+              "npc:4069",
               "text:Fishing Contest"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "d70ff98b6c7e9570519e29fb4e0a80391082a9ed",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Fishing Contest core flows, refusal/failure states, and logout/recovery edge cases."
+                "Start the quest from Austri, and try to start it below 10 Fishing, with and without a boost.",
+                "Pay Bonzo with no garlic in the pipe, by Pay, and fish by the willow until he calls time; then see what Talk-to and Pay do after the loss.",
+                "Walk off between paying and Bonzo's box about the spot, and go back to him.",
+                "Leave by the gate between paying and winning, and come back.",
+                "Watch the Sinister Stranger while another player pays Bonzo or stashes the garlic.",
+                "Click the gate and talk to Morris without a pass; talk to Big Dave, Joshua, the Stranger and Grandpa Jack; Bait at their spots.",
+                "Lose the pass and the trophy and ask for them again; use Bonzo's Pay after the win; open the journal at every stage."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:4562c610668e49d4937365bd039b972d",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 11: 1 with the pass (t532), 2 with the willow box (t722), 3 with the garlic (t750), 4 with the trophy (t932), 5 at the end (t1003). Varp 12 (fee, garlic, Stranger): 4 t708, 21 t750, 17 t932, 16 t1003."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4562c610668e49d4937365bd039b972d/?from=530&to=1005"
+                  },
+                  {
+                    "id": "rsprox.com:8fc558e67cb544009dd0cb5b1fbbb1ec",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same order (t2581, t2787, t2812, t3269, t3349; varp 12 t2767, t2812, t3269, t3349)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8fc558e67cb544009dd0cb5b1fbbb1ec/?from=2578&to=3350"
+                  },
+                  {
+                    "id": "rsprox.com:3c2b27edff574d7d80fbd9f9d85d1f32",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-28",
+                    "worldActivity": "normal world 307",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Garlic before the fee: varp 12 is 17 at t5073 and 21 at t5082, and varp 11 goes from 1 to 3 at t5118."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3c2b27edff574d7d80fbd9f9d85d1f32/?from=4660&to=5336"
+                  },
+                  {
+                    "id": "rsprox.com:680ffe9f6eb74e66b30e63dae54e657b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 352",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t3259, t3269, t3302)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/680ffe9f6eb74e66b30e63dae54e657b/?from=3047&to=3439"
+                  },
+                  {
+                    "id": "rsprox.com:ec7fa7d835634213b7c09da477f02713",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 342",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t9138, t9147, t9198)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ec7fa7d835634213b7c09da477f02713/?from=8896&to=9354"
+                  },
+                  {
+                    "id": "rsprox.com:05c507c5bc7144168c29b7d8ffd5e6f5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-07",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t13111, t13121, t13160)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/05c507c5bc7144168c29b7d8ffd5e6f5/?from=12858&to=13328"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main varp 11 turns 2 with the fee, and varbits 2051, 2052 and 2054 are never sent, so Quest Helper keeps asking for the garlic.",
+                  "On main a boost meets the start's 10 Fishing; the OSRS Wiki marks it not boostable. No public recording found of a refused start.",
+                  "Live also updates varps 6230, 6235 and 6236 with varp 11; not on main."
+                ],
+                "audit": {
+                  "ref": "docs/quests/fishing-contest/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:4562c610668e49d4937365bd039b972d",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk on the quest's path from Vestri, Morris, Bonzo and the Stranger, with menus and chat heads."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4562c610668e49d4937365bd039b972d/?from=458&to=1020"
+                  },
+                  {
+                    "id": "rsprox.com:8fc558e67cb544009dd0cb5b1fbbb1ec",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, with fourteen talks to Bonzo during his wait or the handover."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8fc558e67cb544009dd0cb5b1fbbb1ec/?from=2504&to=3365"
+                  },
+                  {
+                    "id": "rsprox.com:3c2b27edff574d7d80fbd9f9d85d1f32",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-28",
+                    "worldActivity": "normal world 307",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same by Pay, with his call that time is up (t5160)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3c2b27edff574d7d80fbd9f9d85d1f32/?from=4590&to=5369"
+                  },
+                  {
+                    "id": "rsprox.com:680ffe9f6eb74e66b30e63dae54e657b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 352",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same by Pay."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/680ffe9f6eb74e66b30e63dae54e657b/?from=2973&to=3464"
+                  },
+                  {
+                    "id": "rsprox.com:ec7fa7d835634213b7c09da477f02713",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 342",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same by Pay."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ec7fa7d835634213b7c09da477f02713/?from=8810&to=9387"
+                  },
+                  {
+                    "id": "rsprox.com:05c507c5bc7144168c29b7d8ffd5e6f5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-07",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same by Pay."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/05c507c5bc7144168c29b7d8ffd5e6f5/?from=12767&to=13357"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the chat box names both dwarves \"Vestri/Austri\" and the start message is missing.",
+                  "On main the 43 recorded lines have no recorded chat heads of their own.",
+                  "On main Morris answers at the gate without a pass with a chat line, and Bonzo does not ask a competitor who leaves; both talks are on the OSRS Wiki. No public recording found.",
+                  "Austri, Big Dave, Joshua, Grandpa Jack, the lost pass and trophy, and the talks after the win: no public recording found on rsprox.com. rsprox.net 1441, 1694, 3198, 3250 and 3251 were not read.",
+                  "Live holds varbit busy (12393) during talks; not on main."
+                ],
+                "audit": {
+                  "ref": "docs/quests/fishing-contest/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:4562c610668e49d4937365bd039b972d",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The vine (t643), the gate (t668-680), the Stranger's walk and return (t718-764), the garlic (t742-750), one carp and the handover by Talk-to (t781-937)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4562c610668e49d4937365bd039b972d/?from=640&to=940"
+                  },
+                  {
+                    "id": "rsprox.com:3c2b27edff574d7d80fbd9f9d85d1f32",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-28",
+                    "worldActivity": "normal world 307",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The vine three times, both gate leaves, three carp six ticks apart (t5141-5153), the whistle (t5159), the walk to Bonzo and the handover (t5172), and the gate on the way out (t5189-5193)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3c2b27edff574d7d80fbd9f9d85d1f32/?from=4826&to=5196"
+                  },
+                  {
+                    "id": "rsprox.com:8fc558e67cb544009dd0cb5b1fbbb1ec",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The Stranger's ten-tick walk from the willow (t2778-2788) and back (t2817-2827)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8fc558e67cb544009dd0cb5b1fbbb1ec/?from=2705&to=3290"
+                  },
+                  {
+                    "id": "rsprox.com:680ffe9f6eb74e66b30e63dae54e657b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 352",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The garlic, both walks and three carp."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/680ffe9f6eb74e66b30e63dae54e657b/?from=3200&to=3360"
+                  },
+                  {
+                    "id": "rsprox.com:ec7fa7d835634213b7c09da477f02713",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 342",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ec7fa7d835634213b7c09da477f02713/?from=9065&to=9260"
+                  },
+                  {
+                    "id": "rsprox.com:05c507c5bc7144168c29b7d8ffd5e6f5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-07",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/05c507c5bc7144168c29b7d8ffd5e6f5/?from=13035&to=13225"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Two entrants at once: on main each player has a Stranger of their own. All six recordings show one NPC index (16932), and he starts from 2637,3440 in 4562c610 and 2631,3435 in the others, so live's may be shared; no public recording found has another player in the field.",
+                  "On main Pay without the garlic has no walk and no willow box; no public recording found shows that order.",
+                  "A willow catch, a lost round, a second round and the other contestants' spots: no public recording found.",
+                  "The Stranger's varbit form (4070 or 4071) is not sent on main; the two look alike."
+                ],
+                "audit": {
+                  "ref": "docs/quests/fishing-contest/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:4562c610668e49d4937365bd039b972d",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The trophy handed over, 2,437 Fishing XP, 1 quest point, jingle 152, the scroll and the talk after it."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4562c610668e49d4937365bd039b972d/?from=1000&to=1020"
+                  },
+                  {
+                    "id": "rsprox.com:3c2b27edff574d7d80fbd9f9d85d1f32",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-11-28",
+                    "worldActivity": "normal world 307",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, closed by the chat box's button 31 ticks later."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3c2b27edff574d7d80fbd9f9d85d1f32/?from=5330&to=5369"
+                  },
+                  {
+                    "id": "rsprox.com:8fc558e67cb544009dd0cb5b1fbbb1ec",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8fc558e67cb544009dd0cb5b1fbbb1ec/?from=3345&to=3365"
+                  },
+                  {
+                    "id": "rsprox.com:680ffe9f6eb74e66b30e63dae54e657b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 352",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/680ffe9f6eb74e66b30e63dae54e657b/?from=3435&to=3464"
+                  },
+                  {
+                    "id": "rsprox.com:ec7fa7d835634213b7c09da477f02713",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 342",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ec7fa7d835634213b7c09da477f02713/?from=9350&to=9387"
+                  },
+                  {
+                    "id": "rsprox.com:05c507c5bc7144168c29b7d8ffd5e6f5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-07",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/05c507c5bc7144168c29b7d8ffd5e6f5/?from=13324&to=13357"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Live also fills the run energy, plays song 147 with the jingle, sets varp 6239 to 52 and updates varps 6230 to 6238; not on main.",
+                  "The journal: no public recording found, and the OSRS Wiki has no transcript of it."
+                ],
+                "audit": {
+                  "ref": "docs/quests/fishing-contest/README.md",
+                  "date": "2026-12-23"
+                }
               }
             ]
           }
