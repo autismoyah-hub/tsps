@@ -28,6 +28,9 @@ module.exports = function registerPorcineOfInterestQuest(api) {
   const { registerQuest, refreshQuestList, startTranscript } = require("../QuestRuntime");
   const Scenes = require("../QuestScenes").createQuestScenes(api);
 
+  const ObstacleRunner = require("../../skills/agility/ObstacleRunner.Agility");
+  ObstacleRunner.init(api);
+
   const SARAH_NPC_ID = NpcIdentifiers.SARAH; // 501, South Falador Farm
   const SPRIA_NPC_IDS = new Set([
     NpcIdentifiers.SPRIA, // 10432
@@ -128,6 +131,12 @@ module.exports = function registerPorcineOfInterestQuest(api) {
 
   const SLAYER_POINTS_REWARD = 30;
   const SLAYER_XP_REWARD = 1000;
+
+  /**
+   * The climb down, on the ticks of f63dde9689ae49f994b8686b3d13c38a t6823-6828 and four more public recordings:
+   * a slide onto the hole as the screen fades, the cave three ticks later.
+   */
+  const CLIMB_DOWN = Object.freeze({ tile: [3151, 3348], cycles: [0, 60], sequence: 844, sequenceDelay: 15, ticks: 3 });
 
   const SCIMITAR_TILE = { x: 3163, y: 9675 };
   const CAVE_LANDING_TILE = { x: 3158, y: 9713 };
@@ -855,11 +864,33 @@ module.exports = function registerPorcineOfInterestQuest(api) {
       startTranscript(api, player, SPRIA_DIALOGUE_NPC_ID, PAGE, "the-sourhog-attempting-to-re-enter-the-sourhog-cave-with-a-sourhog-foot-in-the-player-s-inventory");
       return;
     }
-    if (stage < STAGE_COMPLETE) enterCave(player);
+    if (ObstacleRunner.isBusy(player)) return;
+    const from = player.getLocation().clone();
+    const { tile, cycles, sequence, sequenceDelay, ticks } = CLIMB_DOWN;
+    let landed = false;
+    ObstacleRunner.run({ player }, [
+      { move: tile, dir: "south", speed: cycles, ticks: 0, anim: sequence, delay: sequenceDelay },
+      { tele: tile, preserveForceMovement: true },
+      { run: () => fade(player, true) },
+      { wait: ticks },
+      { run: () => { landed = true; landInCave(player); } },
+    ], { onFinish: () => { if (!landed) climbCut(player, from); } });
+  }
+
+  function landInCave(player) {
+    if (quest.getStage(player) < STAGE_COMPLETE) enterCave(player);
     player.getPacketSender().sendTypedMessage(ChatType.SPAM, "You climb down the rope.");
     player.moveTo(new Location(CAVE_LANDING_TILE.x, CAVE_LANDING_TILE.y, 0));
+    fade(player, false);
     ensureScimitar(player); ensureSourhog(player);
     restoreCorpse(player);
+  }
+
+  /** A climb cut short (a logout, a death, a teleport): the screen comes back, and nobody is left on the hole. */
+  function climbCut(player, from) {
+    Scenes.closeFade(player);
+    const at = player.getLocation();
+    if (at.getX() === CLIMB_DOWN.tile[0] && at.getY() === CLIMB_DOWN.tile[1]) player.moveTo(from);
   }
 
   function climbOut(player) {

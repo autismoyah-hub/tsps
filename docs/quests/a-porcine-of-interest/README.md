@@ -20,6 +20,13 @@ Played start to finish against rsprox capture 1693: every stage value, dialogue 
 - **fixed** The trail objects (hole 40341, cart 40346, cabbages, potatoes, carrots, dead trees) and the Sourhog cave entrance did not draw in the browser client, so the quest could not be progressed: multilocs failed to decode since cache 242. Fixed by [#4007](https://github.com/RSPSApp/tsps/pull/4007); verified here on a branch that includes it. [#4011](https://github.com/RSPSApp/tsps/issues/4011), [#4009](https://github.com/RSPSApp/tsps/issues/4009).
 - **fixed** The cave rope (loc 40330) climb is played by `LocTeleports` (animation, fade, move), which answers before the quest, so Spria's warning for the Sourhog dead and foot uncut never ran and the player could climb out. The quest now claims the rope only in that state. An earlier version of this fix bypassed the captured animation and fade; review caught it.
 - **fixed** Climbing the rope sent no chat line. Capture 1693 has "You climb down the rope." and "You climb up the rope." as spam lines (type 105); the up message is now on the rope's `loc-teleports.json` entry and the down message is sent by the quest.
+- **fixed** Climbing down the hole moved the player at once. It is a slide (exact move, cycles 0 to 60, facing south) from the player's tile
+  onto (3151,3348) with sequence 844 delayed 15 cycles and a fade to black, all on one tick; three ticks
+  later the spam line "You climb down the rope.", the move to (3158,9713) and the fade back
+  (f63dde9689ae49f994b8686b3d13c38a t6823-6826, 554f05c8cb2a47e583ba6ae4fca47675 t764-767,
+  c5626bac1a624b5ba2c357712bce254c t5665-5668, 1c2f1fe142bd49ffa18ac4313701507b t5182-5185,
+  657b862185944d3ca694360fa98f96e1 t903-906). A second click during it does nothing (554f05c8 t766).
+  No public recording climbs down after the quest: the same climb is inferred.
 - **fixed** Saying Yes to the blockage warning put the wiki stage direction "The player climbs over the blockage." in the chat box. The capture sends nothing.
 - **open** The optional Ned-shop rope path failed, so rope was supplied as a declared item.
 - **fixed** Foot and Sarah wire values were corrected to match source.
