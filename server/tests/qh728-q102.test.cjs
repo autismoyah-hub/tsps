@@ -83,6 +83,7 @@ function makePlayer(username = 'sea-slug-test') {
     getEquipment: () => ({ get: () => null }),
     getSkillManager: () => ({
       getCurrentLevel: () => firemaking,
+      getMaxLevel: () => 1,
       addExperiences: (skill, amount) => xp.push([skill, amount]),
     }),
     getUsername: () => username,
