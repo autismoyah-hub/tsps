@@ -15,12 +15,20 @@ travel:
 
 Natural main route from stage 0 to completion across one saved checkpoint, with the grave/trail/altar steps and rewards paid once. Accepted for the exact reviewed plugin revision.
 
-## Capture search
+## Public recordings
 
-RSProx database and issue #600 capture list checked on 2026-11-03: no Ascent of Arceuus
-recording was found. The database has no quest start/completion message or quest dialogue;
-the `arcquest_main` (2071) hits are completed accounts (stage 14) and unrelated text, not a
-quest run. No capture audit was possible, so the quest was skipped.
+All on rsprox.com, normal worlds, each playing the whole quest:
+
+| Recording | Date | Revision | World | Quest |
+| --- | --- | --- | --- | --- |
+| [f9557f42](https://rsprox.com/recordings/f9557f420da644d390b337c3608a4ee9/?from=14370&to=14430#t14416) | 2026-11-17 | 242 | 309 | ticks 14370-16186 |
+| [3191da84](https://rsprox.com/recordings/3191da8428044e688cba2c652e1a1eee/?from=3910&to=4020#t4005) | 2026-11-20 | 242 | 439 | ticks 3910-6545 |
+| [58d96786](https://rsprox.com/recordings/58d96786c5ea4535bc5b0f6f51a45e55/?from=575&to=640#t628) | 2026-12-08 | 243 | 343 | ticks 575-2415 |
+| [c8df92f4](https://rsprox.com/recordings/c8df92f4cf4b4463ae64a527ce666da5/?from=382&to=445#t438) | 2026-12-19 | 243 | 620 | ticks 382-1937 |
+| [ec0ac4a8](https://rsprox.com/recordings/ec0ac4a8dcc448f7881f9295ec3c5f49/?from=3080&to=3150#t3139) | 2026-12-21 | 243 | 464 | ticks 3080-5030 |
+| [521d9861](https://rsprox.com/recordings/521d9861c8cf4d6b88f819b244ae9ee6/?from=275&to=340#t333) | 2026-12-21 | 243 | 438 | ticks 275-1885 |
+
+The first three are the captures the sections below name local 1002701, 1002734 and 1002943: the same ticks.
 
 ## Findings
 
@@ -116,6 +124,19 @@ any tile, every recording lands on 1580,3820,1 facing west (1579,3820) on the re
 chathead models; his other forms 8505, 10961 and 10962 share model 36355. The only captured Trobin
 talk is on multinpc 8625 → 8505, with `if_setnpchead 8625`. Ours: the entranced Trobin's lines use
 8505's head; nobody recorded talking to him entranced.
+
+**The end.** On the tick Lord Trobin's "For now though…" is continued, in all six recordings (c8df92f4 tick 1925,
+521d9861 tick 1875):
+varbit 7856 13 → 14 and 7857 (`arcquest_reward`) 0 → 1, the page and 2,000 coins, both experience drops, jingle 153 and
+the scroll: "1 Quest Point", "2,000 Coins", "1,500 Hunter XP", "500 Runecraft XP", "A Memoir Page", with object 22778
+(`arcquest_altar_dummy`) at zoom 400, placed at 78,128. Closing the scroll brings "Now, can I help you further?"
+(c8df92f4 tick 1927, 521d9861 tick 1877, ec0ac4a8 tick 5024, 58d96786 tick 2409, f9557f42 tick 16186, 3191da84 tick 7593) and that his usual menu (c8df92f4 tick 1930, 521d9861 tick 1880). Ours: only within ten tiles of
+him. All six close it with its button or the rating prompt's; no public recording closes it another way. Our choice there:
+it closes, and he asks nothing until he is talked to.
+
+On the scroll's tick live also refills run energy to 100%, silences the music (`silence`, 147) before the jingle, re-sends
+its recent-quests and recently-completed varps (6230 to 6234, 6237, 6238) and, in five of the six (not f9557f42), opens the
+quest rating prompt (interface 983). That is shared quest code and none of it is sent. Nor is `busy`, on around his talk.
 
 **Mount Karuulm rocks (34396/34397).** Every recorded climb is upward, and every exactmove faces north
 (angle 1024) with `human_climbing_loop` and the BUSY varbit (12393) on for the climb:
