@@ -1,0 +1,9 @@
+{
+  "item": "Quests/The Dig Site",
+  "note": "2026-12-24, branch fix/the-dig-site-rsprox-parity: nothing changes hands without its item. With a full pack the quest does not start, and no lost letter, trowel or invitation, nor Doug's key, is given or shown in a box; a letter, trowel or key in the bank is not lost; a talk ends where the item it hands over is gone; and the death of the player ends the talk, so a Continue on that tick does nothing. Before, the letter of a full pack fell on the ground, a banked letter could be had again, and an item dropped during a talk still counted. No public recording shows any of these; the rules and the words \"You don't have enough inventory space for the letter.\" are ours. Verified by server/tests/dig-site-leaves.test.cjs. Existing task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/quests/digsite/State.DigSite.js",
+    "server/plugins/quests/digsite/Exams.DigSite.js",
+    "server/plugins/quests/digsite/Shafts.DigSite.js"
+  ]
+}

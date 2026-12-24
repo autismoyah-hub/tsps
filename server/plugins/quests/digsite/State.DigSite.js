@@ -134,6 +134,24 @@ function takeOne(player, itemId) {
   return true;
 }
 
+const hasRoom = (player) => player.getInventory().getFreeSlots() > 0;
+
+/** Closes a talk whose next line is no longer true: an item it hands over is gone, or one it gives has no room. */
+function endTalk(player) {
+  player.getPacketSender().sendInterfaceRemoval();
+}
+
+/** Players the quest has talked to: a Continue still reaches a talk on the tick its player dies, so the death ends it. */
+const talked = new WeakSet();
+
+function noteTalk({ player, playing }) {
+  if (playing?.page === PAGE || String(playing?.variant ?? "").startsWith("showing-digsite-certificates")) talked.add(player);
+}
+
+function endTalkOnDeath({ player }) {
+  if (talked.delete(player)) endTalk(player);
+}
+
 function dialogue(player, ...entries) {
   const builder = new shared.core.DialogueChainBuilder();
   entries.forEach((entry, index) => builder.add(entry(index)));
@@ -196,6 +214,6 @@ module.exports = {
   OPAL_ASKED_ATTRIBUTE, EXPERT_LETTER_ATTRIBUTE, WEST_ROPE_ATTRIBUTE, EAST_ROPE_ATTRIBUTE,
   BRICKS_SEARCHED_ATTRIBUTE, TABLET_TAKEN_ATTRIBUTE, BARREL_OPEN_ATTRIBUTE, STUDENT_TEDDY_ATTRIBUTE, LEARNT_ATTRIBUTES,
   STATE_VERSION,
-  init, stageOf, setStage, setFlag, syncVarbits, migrate, held, owned, banked, give, takeOne,
+  init, stageOf, setStage, setFlag, syncVarbits, migrate, held, owned, banked, give, takeOne, hasRoom, endTalk, noteTalk, endTalkOnDeath,
   dialogue, playerSays, npcSays, itemBox, later, isWorking, stays, work, onArrival,
 };
