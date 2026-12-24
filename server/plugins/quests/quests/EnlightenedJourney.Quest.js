@@ -963,6 +963,13 @@ module.exports = function registerEnlightenedJourneyQuest(api) {
     setStage(player, STAGE.LANDED);
   }
 
+  /** A death, a teleport or another move away took the player before that landing set them down: the balloon still waits. */
+  function flightUndone({ player, station }) {
+    if (station !== FLIGHT_STATION || stageOf(player) !== STAGE.LANDED) return;
+    setStage(player, STAGE.BALLOON_READY);
+    sendWorldVarbits({ player });
+  }
+
   /** Crashed past Entrana: Auguste's words at the sea or woods crash site (the transcript). */
   function flightCrashed({ player, station, site }) {
     if (station !== FLIGHT_STATION || stageOf(player) !== STAGE.BALLOON_READY) return;
@@ -1631,6 +1638,7 @@ module.exports = function registerEnlightenedJourneyQuest(api) {
   api.onObjectInteraction("Plank", { Use: usePlank });
   api.onObjectInteraction("Dirt", { Leave: leaveCrashSite });
   api.onCustomEvent("balloon-transport:flight-landed", flightLanded);
+  api.onCustomEvent("balloon-transport:flight-undone", flightUndone);
   api.onCustomEvent("balloon-transport:flight-crashed", flightCrashed);
   api.onCustomEvent("balloon-transport:passenger-arrival", passengerArrived);
   api.onCustomEvent("teleport:landed", teleportedAway);

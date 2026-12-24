@@ -123,6 +123,13 @@ the Grand Tree's waterfalls (zep_waterfall 5157) were wrong.
   with one set, "Okay." flies by it, asking "Use logs from inventory | Use logs from storage" a tick later only when
   "ask" is set and both can pay (1638-1640, 1996-1997). The storage count is told even when the inventory paid (2001).
 - Take-off and landing toggle cutscene_status, gravestone_tli_hide and cutscene_force_sidepanel with the minimap.
+- Landing: the tabs, the minimap and the quest's stage (or the route and its XP) a tick after the controls close, but the
+  player is held until the overlay closes (`busy`, varbit 12393: bcc1c3e9 ticks 2687-2695, 55eb9510 ticks 2191-2198).
+- A death, a teleport or any other move away calls the flight off on that tick, at the controls and on the way down: the
+  black screen, the held music and the hold go, the tabs come back, and an advance the player had not yet arrived for is
+  taken back (zep_quest to 90, or the route and its 2,000 XP). A logout on the way down saves the player where the flight
+  was taking them, unless a death or a teleport has them. World clicks wait while the player is held. Ours: no recording
+  shows one.
 - Every take-off runs toplevel_mainmodal_background (917) with (0, 0) just before zep_interface opens (1640, 2001,
   2995, 3045, 3355, 3519, 3696): the backdrop behind the controls is solid black, so the world doesn't show round
   them (issue 6636).

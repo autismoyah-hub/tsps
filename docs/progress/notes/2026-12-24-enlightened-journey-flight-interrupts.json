@@ -1,0 +1,11 @@
+{
+  "item": "Quests/Enlightened Journey",
+  "note": "2026-12-24, branch fix/enlightened-journey-rsprox-parity: After a flight the player is held until the landing's overlay closes, as recorded (varbit 12393, rsprox bcc1c3e9 ticks 2687-2695). A death, a teleport or another move away calls a balloon flight off on that tick, at the controls and on the way down: no black screen, held music or held player is left, and a quest stage, route or Firemaking XP given before the arrival is taken back. A logout while dying or teleporting no longer lands the player. The quest's flight and every route's use the same code. How an interrupted flight ends is our own choice. Verified by server/tests/enlightened-journey-flight-interrupts.test.cjs and server/tests/balloon-transport.test.cjs. Task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/world/balloontransport/Controls.BalloonTransport.js",
+    "server/plugins/world/Landing.js",
+    "server/plugins/quests/quests/EnlightenedJourney.Quest.js",
+    "server/tests/enlightened-journey-flight-interrupts.test.cjs",
+    "server/tests/balloon-transport.test.cjs"
+  ]
+}
