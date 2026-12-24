@@ -120,6 +120,9 @@ name a recording by its first eight characters.
   the chest or Renu's feed takes its ticks, stays where that takes them, free and with the screen back, and speaks to the
   same person to go on. Before, the scene could carry them off or speak to them there. Ours: no public recording shows it.
 - **open** In the battle live also plays the fight's area sounds for the pairs around the player.
+- **fixed** In the talks two knights share, each speaks with their own face (Arrun and Claudia at the bazaar, 7c529e18
+  t742-802; Velam and Azali at the pub, t1069-1116), and Velam with his at the judgement (t1729-1743). Before, the pair
+  shared the face of the one spoken to and Velam had a stranger's.
 
 ## Runs
 
