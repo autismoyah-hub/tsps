@@ -446,10 +446,12 @@ test('fresh stage 0 follows the registered mandatory edges to the completion wir
   assert.equal(h.quest.getStage(p), 44);
   assert.equal(h.variants[0]({ player: p, npcId: 12894, npc: { getLocation: () => new core.Location(1451, 3194, 0) } }), 'the-twilight-emissaries-talking-to-metzli');
 
-  // Fixture: the aftermath has played to the guard's departure. The registered action and final line are real.
+  // The guard's departure is the aftermath's: without its scene (a line left over from it) it moves nothing.
   h.quest.setStage(p, 46);
   h.action(p, 'rp2e-K');
-  assert.equal(h.quest.getStage(p), 48);
+  assert.equal(h.quest.getStage(p), 46);
+  // Fixture: the aftermath has played to it (twilights-promise-leaving.test.cjs plays it). The final line is real.
+  h.quest.setStage(p, 48);
   const unmetEnding = h.line(p, "Thank you, iknami. Timoiva for now, and may the sun light your way.", ITZLA);
   unmetEnding.before?.();
   assert.equal(h.quest.getStage(p), 48, 'the last line shows before the quest completes');
