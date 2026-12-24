@@ -109,6 +109,11 @@ a private copy of the map; and that a login or a teleport during the tail leaves
 - **The cell** (t657-778): three ticks in, the gate opens with sound 71 and Itzla is put at (3205, 3471), a tick later at
   (3204, 3470); the gate closes at seven with sound 70. The one shot holds until the player is back on the roof, and the area's
   song comes with the fade in (t781).
+- **The screen:** the delegation, the eavesdrop and the cell are cutscenes. The side tabs and the NPC and floor item menus go on the
+  scene's first dark tick (t137, t367, t657) and come back two ticks into the fade that ends it (t204, t419, t778). The arrest, the escort
+  and Itzla's leave only take the minimap. Leaving one early gives everything back, and
+  the talk a scene held does not come back after a teleport or a death. After Escape the scene ends in the same way, or goes on whole if
+  it had a step still to come. That is ours.
 
 ## Runs
 
