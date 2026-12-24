@@ -859,6 +859,27 @@ test("the genie's cavern is dark (Wiki, Light source): no light is no bar to goi
   assert.equal(darkAreaAt(new h.core.Location(3372, 2905, 0)), null);
 });
 
+// --- The rope down the root ---
+
+test("a player who dies on the rope down the root is let go at once, on any tick, and never reaches the cave", async (t) => {
+  for (let wait = 1; wait <= 12; wait++) {
+    const f = actor(t, { stage: 20, at: [3371, 3129, 0], items: [ROPE] });
+    await f.connection.dispatch([{ type: "inventory_use_on", slot: 0, itemId: ROPE, target: { kind: "loc", id: 6382, x: 3369, y: 3132 } }]);
+    for (let i = 0; i < 6 && !said(f).length; i++) h.tick(f);
+    assert.deepEqual(said(f), ["You tie the rope to the root and climb down into the cave."]);
+    h.ticks(f, wait);
+    if (tileOf(f)[1] > 9000) { assert.ok(wait >= 12, `landed after ${wait}`); continue; }
+    const stage = h.stage(f);
+    die(f);
+    for (let i = 0; i < DEATH_TICKS + 6; i++) {
+      assert.equal(varbit(f, 12393), 0, `busy ${i} ticks into a death after ${wait}`);
+      h.tick(f);
+      assert.ok(tileOf(f)[1] < 9000, `death after ${wait}: ${tileOf(f)}`);
+    }
+    assert.deepEqual([h.stage(f), f.player.getMovementQueue().isMovementBlocked(), f.player.getForceMovement()], [stage, false, null], `death after ${wait}`);
+  }
+});
+
 // --- The end ---
 
 test("the statuette on its plinth completes the quest: the scroll, its jingle and what is taken (3bcd4d93 t1816, 090b2699 t3997, 3b14d17c t9014, 79a10e32 t4491)", async (t) => {

@@ -857,6 +857,15 @@ module.exports = function registerSpiritsOfTheElidQuest(api) {
     }));
   }
 
+  /** A teleport or a death on the way: the player stays where that leaves them, with the screen and the camera their own again. */
+  function breakOffDescent(player, descent) {
+    const climbed = Boolean(descent.climb);
+    endRopeDescent(player, descent);
+    if (climbed) player.performAnimation(Animation.DEFAULT_RESET_ANIMATION);
+    Scenes.closeFade(player);
+    player.getPacketSender().sendCameraReset();
+  }
+
   /** Capture 1788: lasso, descent camera, climb, fade, teleport to (3349,9536), reset and theme. */
   function playRopeDescent(player, descent) {
     player.getMovementQueue().reset().setBlockMovement(true);
@@ -868,11 +877,7 @@ module.exports = function registerSpiritsOfTheElidQuest(api) {
     const stillAtRoot = () => {
       if (ropeDescents.get(player) !== descent) return false;
       if (player.getLocation().equals(descent.tile)) return true;
-      const climbed = Boolean(descent.climb);
-      endRopeDescent(player, descent);
-      if (climbed) player.performAnimation(Animation.DEFAULT_RESET_ANIMATION);
-      Scenes.closeFade(player);
-      player.getPacketSender().sendCameraReset();
+      breakOffDescent(player, descent);
       return false;
     };
     const climbAt = ROPE_CLIMB_DELAY_TICKS;
@@ -1354,8 +1359,10 @@ module.exports = function registerSpiritsOfTheElidQuest(api) {
     return true;
   }
 
-  /** The killing blow lands seven ticks before onPlayerDeath, and the arrow takes six: both the shot and the work end here. */
+  /** The killing blow lands seven ticks before onPlayerDeath; the arrow takes six and the rope's scenes are as short: all end here. */
   function handleDeathBegan({ player }) {
+    const descent = ropeDescents.get(player);
+    if (descent) breakOffDescent(player, descent);
     shotAtTarget.delete(player);
     stopChannelWork({ player });
   }
