@@ -17,6 +17,7 @@
 module.exports = function attachTimfraku(api, t) {
   const { STAGE, NPC, ITEM, KEY } = t;
   const { questStartMessage } = require("../QuestRuntime");
+  const { aboard } = require("../../world/Landing");
 
   const START_HOOK = "quest:tai-bwo-wannai-trio:start";
   const START_PROMPT = "Start the Tai Bwo Wannai Trio quest?";
@@ -147,13 +148,19 @@ module.exports = function attachTimfraku(api, t) {
     }
   }
 
-  /** Once the completion scroll is closed: "You should go and see my sons..." and the village menu (tick 8103). */
+  /**
+   * Once the completion scroll is closed: "You should go and see my sons..." and the village menu (tick 8103), for a player
+   * still standing there. One who closed it by walking off, teleporting (a tablet broken: the tile is the same until it lands) or
+   * dying has left the talk.
+   */
   function afterScroll(player, npc) {
+    const stillThere = aboard(player);
     let seen = false;
     let waited = 0;
     const poll = () => t.later(player, 1, () => {
       const open = player.getInterfaceId?.() === SCROLL_GROUP;
       seen ||= open;
+      if (!stillThere() || t.leaving(player)) return;
       if (open || (!seen && ++waited < SCROLL_WAIT)) return poll();
       t.play(player, NPC.TIMFRAKU, VARIANT.REWARD, rewardTail, npc);
     });
