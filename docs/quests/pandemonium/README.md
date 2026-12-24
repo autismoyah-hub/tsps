@@ -63,6 +63,7 @@ cargo hold (#4406), the shipyard and finale now follow that capture. Open items 
   shop, and let a dying player walk. Each lets go of the player now (ours; no public recording). The same for a player
   something moves out of the salvage set, who heard its next line; and a ship that stops at the wreck as its player dies
   or teleports away has not arrived.
+- **fixed** The completion scroll showed a sawmill coupon and our own wording and order, with another quest jingle.
 - **open** Live sends "You trim the sails, ..." on the spam channel; Sailing sends it as a game
   message. General Sailing.
 - **open** The dump has "notice boards found *in* various ports" (VOIS_P) where live says "*at*",
@@ -221,6 +222,9 @@ Stages, varbit 18314, and the line each arrives with (Quest Helper's steps agree
   (ef724086 tick 714, a1752229 tick 4151, 969d5633 tick 774, 794d75e1 tick 1863, 7923a6ab tick 3436, ece7460b tick
   13607), Sea Shanty 2 (a145a237 tick 722, 8019e241 tick 1554) or Jolly R (ebbf322b tick 3426). It goes on in the
   salvage set and stops at the push. The Wiki's list has Sea Shanty, which no recorded boarding unlocks.
+- **Completion scroll** (ef724086 tick 1860, the same in the other three read whole): item 31337 at zoom 400 and position
+  77,127, then "1 Quest Point", "Access to the Sailing skill", "Access to the Pandemonium", "A raft", "300 Sailing XP",
+  "25 Sawmill coupons". Jingle 152 ("quest complete 1") in all nine recordings.
 - **Rewards**: Jim puts the two repair kits (31964) in the raft's cargo hold with varbit 18316 when
   he says so (the hold later holds just the kits); the completion adds the 25 sawmill coupons. On live
   the spyglass the Wiki lists comes from Chartin' Charles McAtless ("Charles thrusts a spyglass into
