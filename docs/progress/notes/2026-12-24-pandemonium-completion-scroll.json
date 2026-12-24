@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Pandemonium",
+  "note": "2026-12-24, branch fix/pandemonium-rsprox-parity: the completion scroll shows the medallion at live's zoom and position, with the reward lines in live's words and order, where it showed a sawmill coupon and our own wording. Existing task statuses unchanged."
+}
