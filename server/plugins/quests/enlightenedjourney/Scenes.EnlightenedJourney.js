@@ -21,6 +21,7 @@
  *   camera climbs away, then the screen fades, and the cutscene ends three ticks later.
  */
 const { createQuestScenes, holdSceneClicks } = require("../QuestScenes");
+const { taken } = require("../../world/Landing");
 
 const SCENE_EXIT_ATTRIBUTE = "quest.enlightened_journey.scene-exit";
 const RATE = (rate) => ({ rate, rate2: rate });
@@ -84,14 +85,51 @@ const FIRST_FACE_AUGUSTE_AFTER = FIRST_PAUSE - OPEN_AFTER;
 function createScenes(api, ctx) {
   const { Animation, Graphic, Location, PlayerSession } = api.core;
   const Scenes = createQuestScenes(api, { recoveryAttribute: SCENE_EXIT_ATTRIBUTE, onEnd: sceneEnded });
-  /** player -> { name, scene, back } while one of the scenes plays. */
+  /** player -> { name, scene, back, serial } while one of the scenes plays. */
   const playing = new Map();
+  /** player -> { serial } from a scene's end until its fade in has cleared; the player is free meanwhile. */
+  const clearing = new Map();
 
   function sceneEnded(player, scene, logout) {
     const state = playing.get(player);
     if (!state || (state.scene && state.scene !== scene)) return;
     if (logout) finish(player, state);
     else if (scene.left) breakOff(player);
+  }
+
+  /** A scene takes the player: at most one, and none while a death or a teleport has them. */
+  function begin(player, name) {
+    if (playing.has(player) || taken(player)) return null;
+    stopClearing(player, false); // the new scene's own fade takes its place
+    const state = { name, scene: null, back: null, serial: player.getTeleportSerial(), stopped: false };
+    playing.set(player, state);
+    Scenes.controls(player, true);
+    watch(player, state);
+    return state;
+  }
+
+  /** Whether the scene goes on: a death or a teleport stops its steps at once, whatever way out follows. */
+  function goesOn(player, state) {
+    if (playing.get(player) !== state) return false;
+    if (taken(player) || moved(player, state)) state.stopped = true;
+    return !state.stopped;
+  }
+
+  /** Moved by something other than the scene. */
+  const moved = (player, state) => player.getTeleportSerial() !== state.serial;
+
+  /** Lets go of a player the scene has stopped for, once the teleport has landed; a death's end is `player:died`. */
+  function watch(player, state) {
+    Scenes.later(player, 1, () => {
+      if (playing.get(player) !== state) return;
+      if (!goesOn(player, state) && !taken(player)) return breakOff(player);
+      watch(player, state);
+    });
+  }
+
+  /** A step of the scene, `ticks` from now. */
+  function step(player, state, ticks, run) {
+    Scenes.later(player, ticks, () => goesOn(player, state) && run());
   }
 
   function finish(player, state) {
@@ -110,6 +148,7 @@ function createScenes(api, ctx) {
     const state = playing.get(player);
     if (!state) return;
     Scenes.cancel(player);
+    state.stopped = true;
     finish(player, state);
     if (state.scene && Scenes.get(player) === state.scene) Scenes.end(player, false);
     Scenes.closeFade(player);
@@ -136,6 +175,7 @@ function createScenes(api, ctx) {
     const exit = [at.getX(), at.getY(), at.getZ()];
     state.scene = Scenes.open(player, state.name, ENTRANA_BOUNDS, {}, { instance: ENTRANA, at: LAUNCH, exit });
     state.back = exit;
+    state.serial = player.getTeleportSerial();
     Scenes.controls(player, true, true);
     Scenes.hideTabs(player);
     Scenes.actor(state.scene, NPC.AUGUSTE_CUTSCENE, CUTSCENE_AUGUSTE, SOUTH_WEST_OF_AUGUSTE);
@@ -161,19 +201,40 @@ function createScenes(api, ctx) {
 
   /** A test's last line continued: fade out, the real map `BACK_AFTER` ticks later (`done` then), the fade in after. */
   function closeTest(player, state, fadeInAfter, done) {
+    if (!goesOn(player, state)) return;
     Scenes.fade(player, true);
-    Scenes.later(player, BACK_AFTER, () => {
-      if (playing.get(player) !== state) return;
+    step(player, state, BACK_AFTER, () => {
       done(player);
       holdMusic(player, true);
       if (state.scene) Scenes.end(player, false, { release: false });
       if (state.back) player.moveTo(new Location(...state.back));
       finish(player, state);
-      // The fade in closes its overlay three ticks on, as live does.
-      Scenes.later(player, fadeInAfter - BACK_AFTER, () => Scenes.fade(player, false));
-      // Entrana's music comes back with that (rsprox bcc1c3e9 ticks 1374, 1427).
-      Scenes.later(player, fadeInAfter - BACK_AFTER + FADE_IN_TICKS, () => holdMusic(player, false));
+      clearScreen(player, fadeInAfter - BACK_AFTER);
     });
+  }
+
+  /**
+   * The player is free again: the fade in `fadeInAfter` ticks on, and Entrana's music, where it was held, with its overlay
+   * closing (rsprox bcc1c3e9 ticks 1374, 1427). A death, a teleport or another move ends both on its tick.
+   */
+  function clearScreen(player, fadeInAfter) {
+    const state = { serial: player.getTeleportSerial() };
+    clearing.set(player, state);
+    const tick = (count) => {
+      if (clearing.get(player) !== state) return;
+      if (taken(player) || moved(player, state)) return stopClearing(player);
+      if (count === fadeInAfter) Scenes.fade(player, false);
+      // Scenes.fade closes its overlay on this tick itself.
+      if (count === fadeInAfter + FADE_IN_TICKS) return stopClearing(player, false);
+      Scenes.later(player, 1, () => tick(count + 1));
+    };
+    tick(0);
+  }
+
+  function stopClearing(player, clear = true) {
+    if (!clearing.delete(player)) return;
+    holdMusic(player, false);
+    if (clear) Scenes.closeFade(player);
   }
 
   // ------------------------------------------------------------------ the first experiment
@@ -183,13 +244,10 @@ function createScenes(api, ctx) {
     const { player } = request;
     request.pauseTicks = FIRST_PAUSE;
     request.after = () => {
-      if (playing.has(player)) return;
-      const state = { name: "first experiment", scene: null, back: null };
-      playing.set(player, state);
-      Scenes.controls(player, true);
+      const state = begin(player, "first experiment");
+      if (!state) return;
       Scenes.fade(player, true);
-      Scenes.later(player, OPEN_AFTER, () => {
-        if (playing.get(player) !== state) return;
+      step(player, state, OPEN_AFTER, () => {
         openCopy(player, state);
         Scenes.later(state.scene, 1, () => {
           setOff(player, GFX.FIRST_SET_OFF);
@@ -221,13 +279,10 @@ function createScenes(api, ctx) {
     const { player } = request;
     request.pauseTicks = SECOND_PAUSE;
     request.after = () => {
-      if (playing.has(player)) return;
-      const state = { name: "second experiment", scene: null, back: null };
-      playing.set(player, state);
-      Scenes.controls(player, true);
+      const state = begin(player, "second experiment");
+      if (!state) return;
       Scenes.fade(player, true);
-      Scenes.later(player, OPEN_AFTER, () => {
-        if (playing.get(player) !== state) return;
+      step(player, state, OPEN_AFTER, () => {
         openCopy(player, state);
         const { scene } = state;
         const peasants = PEASANTS.map(({ id, at }) => Scenes.actor(scene, id, [at[0], at[1], 0], [at[0], at[1] - 1]));
@@ -261,7 +316,7 @@ function createScenes(api, ctx) {
     const state = playing.get(player);
     if (!state || state.name !== "second experiment") return;
     request.before = () => {
-      if (playing.get(player) !== state) return;
+      if (!goesOn(player, state)) return;
       ctx.onSecondDone(player);
       player.performAnimation(new Animation(ANIM.SHRUG));
     };
@@ -274,37 +329,29 @@ function createScenes(api, ctx) {
   function basket(request) {
     const { player } = request;
     request.after = () => {
-      if (playing.has(player)) return;
-      const state = { name: "basket", scene: null, back: null };
-      playing.set(player, state);
-      Scenes.controls(player, true);
-      Scenes.later(player, 2, () => {
-        if (playing.get(player) !== state) return;
+      const state = begin(player, "basket");
+      if (!state) return;
+      step(player, state, 2, () => {
         if (!ctx.onBasketBuilt(player)) return finish(player, state);
         Scenes.fade(player, true);
       });
-      Scenes.later(player, 7, () => {
-        if (playing.get(player) !== state) return;
+      step(player, state, 7, () => {
         player.getPacketSender().sendVarbit(VARBIT_ZEP_MULTI_BASKET, 2);
         Scenes.controls(player, true, true);
         Scenes.hideTabs(player);
         player.moveTo(new Location(...BASKET_SPOT));
+        state.serial = player.getTeleportSerial();
         camera(player, [2801, 3352, 1050], [2809, 3357, 200], 90);
         Scenes.fade(player, false);
       });
-      Scenes.later(player, 10, () => {
-        if (playing.get(player) !== state) return;
+      step(player, state, 10, () => {
         testJingle(player, null);
         camera(player, [2791, 3348, 1950], [2809, 3357, 400], 5, 10);
       });
-      Scenes.later(player, 16, () => {
-        if (playing.get(player) !== state) return;
-        Scenes.fade(player, true);
-      });
-      Scenes.later(player, 19, () => {
-        if (playing.get(player) !== state) return;
+      step(player, state, 16, () => Scenes.fade(player, true));
+      step(player, state, 19, () => {
         finish(player, state);
-        Scenes.fade(player, false);
+        clearScreen(player, 0);
       });
     };
   }
@@ -314,6 +361,7 @@ function createScenes(api, ctx) {
 
   /** A logout while the basket scene plays on the real map: its stage was already saved, the controls come back. */
   function logout(player) {
+    stopClearing(player, false);
     const state = playing.get(player);
     if (state && !state.scene) finish(player, state);
   }
