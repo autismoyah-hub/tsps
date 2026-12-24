@@ -156,14 +156,6 @@ function later(player, ticks, action) {
   })());
 }
 
-/** `later`, skipped when the player has left the tile meanwhile (walked off or teleported). */
-function laterIfStill(player, ticks, action) {
-  const start = player.getLocation().clone();
-  later(player, ticks, () => {
-    if (player.getLocation().equals(start)) action();
-  });
-}
-
 /** Players at a timed step of the quest: a second click starts no second one. */
 const working = new WeakSet();
 const isWorking = (player) => working.has(player);
@@ -205,5 +197,5 @@ module.exports = {
   BRICKS_SEARCHED_ATTRIBUTE, TABLET_TAKEN_ATTRIBUTE, BARREL_OPEN_ATTRIBUTE, STUDENT_TEDDY_ATTRIBUTE, LEARNT_ATTRIBUTES,
   STATE_VERSION,
   init, stageOf, setStage, setFlag, syncVarbits, migrate, held, owned, banked, give, takeOne,
-  dialogue, playerSays, npcSays, itemBox, later, laterIfStill, isWorking, stays, work, onArrival,
+  dialogue, playerSays, npcSays, itemBox, later, isWorking, stays, work, onArrival,
 };

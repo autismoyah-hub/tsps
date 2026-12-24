@@ -56,19 +56,7 @@ const FULL_TRAY_CHAT_EXPRESSION = 576; // chatcon2, rsprox 232/03231 tick 3463
 const SIFT_XP = 0.5;
 const FULL_PACK = "You don't have enough space in your inventory to do that.";
 
-const busy = new WeakSet();
 const items = () => S.shared.core.ItemIdentifiers;
-
-/** Plays `action` after `ticks` if the player has not moved or started again meanwhile. */
-function stayAndWork(player, ticks, action, onEnd) {
-  const start = player.getLocation().clone();
-  busy.add(player);
-  S.later(player, ticks, () => {
-    busy.delete(player);
-    onEnd?.();
-    if (player.getLocation().equals(start)) action();
-  });
-}
 
 function sendBusy(player, value) {
   player.getPacketSender().sendVarbit(S.shared.core.CacheDefinitions.getVarbitId("busy"), value);
@@ -93,7 +81,7 @@ function searchTeddyBush({ player, objectId }) {
 }
 
 function pan({ player }) {
-  if (busy.has(player)) return true;
+  if (S.isWorking(player)) return true;
   const I = items();
   const inventory = player.getInventory();
   if (!Exams.canPan(player)) {
@@ -115,7 +103,7 @@ function pan({ player }) {
   const tray = inventory.forSlot(slot);
   player.performAnimation(new Animation(PANNING_TRAY_ANIMATION));
   player.getPacketSender().sendSound(PANNING_SOUND, 1, 0);
-  stayAndWork(player, 4, () => {
+  S.work(player, 4, () => {
     if (inventory.forSlot(slot) !== tray) return;
     inventory.setItem(slot, new Item(I.PANNING_TRAY_3, 1));
     inventory.refreshItems();
@@ -288,7 +276,7 @@ function workmanSays(player, variant) {
 
 function siftSpecimenTray({ player, objectId }) {
   if (objectId !== SPECIMEN_TRAY_ID) return false;
-  if (busy.has(player)) return true;
+  if (S.isWorking(player)) return true;
   if (!S.held(player, items().SPECIMEN_JAR)) {
     workmanSays(player, "standard-dialogue-trying-to-search-the-specimen-tray-without-a-specimen-jar");
     return true;
@@ -301,7 +289,7 @@ function siftSpecimenTray({ player, objectId }) {
   player.sendMessage("You sift through the earth in the tray.");
   player.performAnimation(new Animation(SIFT_ANIMATION));
   player.getPacketSender().sendSound(SIFT_SOUND, 1, 0);
-  stayAndWork(player, 4, () => {
+  S.work(player, 4, () => {
     const rewards = siftRewards();
     const reward = rewards[Math.floor(Math.random() * rewards.length)];
     player.getSkillManager().addExperiences(Skill.MINING, SIFT_XP);
@@ -378,9 +366,10 @@ function digSoil(player, dig) {
   if (dig.level === 1) player.getPacketSender().sendSound(DIG_SOUND, 1, 0);
   player.getSkillManager().addExperiences(Skill.MINING, dig.xp);
   // busy (varbit 12393) goes to 1 the tick after the click and back to 0 on the find tick, in 162 of the 166 recorded
-  // digs; it clears even if the player has moved off, so nobody is left busy.
-  S.later(player, 1, () => sendBusy(player, 1));
-  stayAndWork(player, DIG_TICKS, () => {
+  // digs; it clears even if the player has moved off, so nobody is left busy, and one who has gone by then never gets it.
+  const still = S.stays(player);
+  S.later(player, 1, () => { if (still()) sendBusy(player, 1); });
+  S.work(player, DIG_TICKS, () => {
     const rewards = dig.level === 3 ? soilRewards() : lowDigRewards(dig.level);
     let reward = rewards[Math.floor(Math.random() * rewards.length)];
     if (!reward) return void player.sendMessage("You find nothing.");
@@ -450,7 +439,7 @@ function handleItemOnObject(event) {
       : "Maybe I should try my rock pick here. Then I can clean the specimens with my brush."));
     return;
   }
-  if (!busy.has(player) && !refusedDig(player, itemId, dig)) digSoil(player, dig);
+  if (!S.isWorking(player) && !refusedDig(player, itemId, dig)) digSoil(player, dig);
 }
 
 function attach(api) {

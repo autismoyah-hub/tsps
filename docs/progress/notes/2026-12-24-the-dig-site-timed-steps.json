@@ -1,0 +1,10 @@
+{
+  "item": "Quests/The Dig Site",
+  "note": "2026-12-24, branch fix/the-dig-site-rsprox-parity: the winches and ropes, panning, the specimen tray, digging, the cupboards, the chest and the blast let go of a player who dies, teleports, logs out or steps away, on every tick: no way down, find, experience, sound, shake or box after it, and no second one from repeated clicks. Before, panning, digging, the cupboards and the chest finished for a player who had died or left, a dead player's blast went on, and a chest or winch clicked again started again. No public recording shows any of these; the rules are ours, by world/Landing.js. The bricks stay blown for a player who leaves the blast half way. Verified by server/tests/dig-site-leaves.test.cjs. Existing task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/quests/digsite/State.DigSite.js",
+    "server/plugins/quests/digsite/Finds.DigSite.js",
+    "server/plugins/quests/digsite/Chemicals.DigSite.js",
+    "server/plugins/quests/digsite/Shafts.DigSite.js"
+  ]
+}

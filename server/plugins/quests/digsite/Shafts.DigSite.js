@@ -8,7 +8,7 @@
  */
 const S = require("./State.DigSite");
 const CameraShake = require("../../interface/CameraShake.plugin");
-const { died } = require("../../world/Landing");
+const { died, onTheWay } = require("../../world/Landing");
 
 const { STAGE, PAGE } = S;
 
@@ -61,8 +61,8 @@ const BLAST_SHAKE_TICK = 7;
 const BLAST_HOLD_TICK = 9;
 const BLAST_END_TICK = 11;
 
-/** Players who lit the fuse (varp 131 -> 8) and still have the blast run waiting on dialogue Continue. */
-const pendingBlast = new WeakSet();
+/** Players who lit the fuse (varp 131 -> 8) and still have the blast run waiting on dialogue Continue, with the check that they are still at the bricks. */
+const pendingBlast = new WeakMap();
 /** Active blast runs, keyed by player for completion and logout/disconnect cleanup. */
 const activeBlasts = new Map();
 
@@ -169,7 +169,8 @@ function scheduleBlast(blast, player, ticks, action) {
     execute() {
       this.stop();
       if (activeBlasts.get(player) !== blast || !player.isRegistered()) return;
-      action();
+      if (blast.present()) action();
+      else finishBlast(player);
     }
   })());
 }
@@ -196,6 +197,8 @@ function finishBlast(player, { completed = false } = {}) {
   if (completed) {
     sender.sendSound(BLAST_EXPLOSION_SOUND, 1, 0);
     blast.resume();
+  } else if (player.getDialogueManager().getCurrent() === blast.chat) {
+    sender.sendInterfaceRemoval(); // the transcript that was waiting for the blast
   }
 }
 
@@ -207,9 +210,10 @@ function blockBlastTeleport(event) {
   if (activeBlasts.has(event?.player)) event.allow = false;
 }
 
-function handleLogout({ player }) {
+/** The player logs out or dies: at once, since a death's own event comes with the respawn. The bricks stay blown. */
+function leaveBlast({ player }) {
   pendingBlast.delete(player);
-  finishBlast(player, { completed: false });
+  finishBlast(player);
 }
 
 /** The blast: the player runs north then west along the corridor while the cavern shakes, then lands in the opened temple. */
@@ -219,7 +223,7 @@ function blowTheBricks(player, event) {
   // The runtime closes the chatbox, runs this, and carries the transcript on when it resumes.
   event.wait = (resume) => {
     const wasUntargetable = player.isUntargetable?.() === true;
-    const blast = { taskKey: {}, wasUntargetable, resume };
+    const blast = { taskKey: {}, wasUntargetable, resume, present: onTheWay(player), chat: player.getDialogueManager().getCurrent() };
     activeBlasts.set(player, blast);
     player.setUntargetable?.(true);
     player.delayFor?.(BLAST_END_TICK);
@@ -254,8 +258,17 @@ function handleAction(event) {
     event.box = { items: [items().CHEST_KEY_2] };
     return;
   }
-  if (npcId === TERRY_NPC_ID && stepId === GOLD_BARS_MESSAGE) event.box = { items: [items().GOLD_BAR] };
-  if (stepId === RUN_TO_ENTRANCE && pendingBlast.delete(player)) blowTheBricks(player, event);
+  if (npcId === TERRY_NPC_ID && stepId === GOLD_BARS_MESSAGE) {
+    // No bars for a tablet dropped during the talk.
+    if (S.stageOf(player) === STAGE.TABLET && S.held(player, items().STONE_TABLET)) event.box = { items: [items().GOLD_BAR] };
+    else event.handled = event.end = true;
+  }
+  if (stepId === RUN_TO_ENTRANCE && pendingBlast.has(player)) {
+    const atTheBricks = pendingBlast.get(player);
+    pendingBlast.delete(player);
+    if (atTheBricks()) blowTheBricks(player, event);
+    else event.handled = event.end = true;
+  }
 }
 
 /** The letter on a workman, and the talisman, letter or tablet shown to Terry. */
@@ -300,6 +313,7 @@ function refusedAtWinch(player, winch) {
 }
 
 function climbDown(player, winch) {
+  if (S.isWorking(player)) return;
   const { Animation, Skill } = S.shared.core;
   if (player.getSkillManager().getCurrentLevel(Skill.AGILITY) < AGILITY_LEVEL) {
     player.sendMessage(`You need an Agility level of ${AGILITY_LEVEL} to squeeze down the shaft.`);
@@ -310,7 +324,7 @@ function climbDown(player, winch) {
   player.sendMessage(lowering);
   player.performAnimation(new Animation(ROPE_DOWN_ANIMATION));
   player.getSkillManager().addExperiences(Skill.AGILITY, CLIMB_XP);
-  S.laterIfStill(player, 3, () => {
+  S.work(player, 3, () => {
     // A tablet lost since (dropped, or on death) is back on its plinth.
     S.setFlag(player, S.TABLET_TAKEN_ATTRIBUTE, false);
     moveTo(player, winch.landing(S.stageOf(player)));
@@ -346,9 +360,9 @@ function ropeOnWinch(player, winch) {
 function climbRope({ player, objectId }) {
   const surface = SURFACE[objectId];
   if (!surface) return false;
+  if (S.isWorking(player)) return true;
   // The animation comes with the arrival (rsprox.com f363cd11 ticks 3606 and 3694).
-  S.laterIfStill(player, 1, () => {
-    if (died(player)) return;
+  S.work(player, 1, () => {
     moveTo(player, surface);
     animateClimbUp({ player, objectId });
   });
@@ -384,7 +398,7 @@ function itemOnBricks(player, itemId) {
     player.performAnimation(new S.shared.core.Animation(LIGHT_FUSE_ANIMATION));
     player.getPacketSender().sendSound(LIGHT_FUSE_SOUND, 1, 0);
     S.setStage(player, STAGE.TABLET);
-    pendingBlast.add(player);
+    pendingBlast.set(player, S.stays(player));
     play(player, DOUG_NPC_ID, "making-a-discovery-lighting-the-mixture");
   } else if (itemId === I.TINDERBOX && stage === STAGE.SHAFTS) {
     play(player, DOUG_NPC_ID, "making-a-discovery-creating-the-explosive-using-a-tinderbox-on-the-bricks-before-pouring-the-mixture-on-them");
@@ -457,8 +471,9 @@ function attach(api) {
   api.onCustomEvent("npc-dialogue:line", letterLine);
   api.onCustomEvent("player:world-input", blockBlastInput);
   api.onCustomEvent("teleport:can-start", blockBlastTeleport);
-  api.onPlayerLogout(handleLogout);
-  api.onPlayerDisconnect(handleLogout);
+  api.onPlayerLogout(leaveBlast);
+  api.onPlayerDisconnect(leaveBlast);
+  api.onCustomEvent("player:death-began", leaveBlast);
 }
 
 module.exports = { attach, selectVariant, answerCondition };
