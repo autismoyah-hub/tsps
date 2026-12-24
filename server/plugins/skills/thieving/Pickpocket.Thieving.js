@@ -186,7 +186,7 @@ function lootLine(target, given) {
 /** The loot entry's fields its line needs, carried with the rolled item. */
 function rolled(entry, amount) {
   const item = { id: entry.id, amount };
-  for (const key of ["name", "steal", "stealName", "channel"]) if (entry[key] !== undefined) item[key] = entry[key];
+  for (const key of ["name", "steal", "stealName", "channel", "box"]) if (entry[key] !== undefined) item[key] = entry[key];
   return item;
 }
 
@@ -392,10 +392,12 @@ function checkDodgyNecklace({ player }) {
   player.sendMessage(`Your dodgy necklace has ${charges} charge${charges === 1 ? "" : "s"} left.`);
 }
 
+function showItemBox(player, itemId, text) {
+  player.getDialogueManager().startDialogues(new core.DialogueChainBuilder().add(new core.ItemStatementDialogue(0, itemId, text)));
+}
+
 function showNecklaceStatement(player, text) {
-  player.getDialogueManager().startDialogues(new core.DialogueChainBuilder().add(
-    new core.ItemStatementDialogue(0, core.ItemIdentifiers.DODGY_NECKLACE, text),
-  ));
+  showItemBox(player, core.ItemIdentifiers.DODGY_NECKLACE, text);
 }
 
 /** Confirmed Break: the necklace is looked up again, since the menu may have stayed open. */
@@ -478,7 +480,9 @@ function succeed(player, npc, target, name, npcId) {
   pluginApi.emitCustomEvent("thieving:looted", { player, npc, target: target.name, loot: given.map((item) => ({ id: item.id, amount: item.amount })) });
   for (const item of given) {
     const line = lootLine(target, item);
-    if (line) say(player, target, line, item.channel ?? target.channel);
+    // `box`: the item's line comes in its own box (the workman's animal skull, rsprox.com f363cd11 tick 1286).
+    if (line && item.box) showItemBox(player, item.id, line);
+    else if (line) say(player, target, line, item.channel ?? target.channel);
   }
   // The blood shard and the enhanced crystal teleport seed fill their collection log slots on the loot's tick (recordings
   // 234/3273 ticks 9939 and 10510, 237/1140 tick 28246, 237/1104 tick 13369). A relic may have noted the loot.
