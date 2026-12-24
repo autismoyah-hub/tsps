@@ -114,6 +114,9 @@ name a recording by its first eight characters.
   1451,3173, then turns to him, and Itzla from 1453,3177 to 1453,3174, a tile a tick (7c529e18 t2703-2707, c01f812a
   t3123-3127, f767aa45 t10212-10216, 5cf2495e t14497-14501, 1695 t2389-2392). Both stood still.
 - **open** In the battle live also plays the fight's area sounds for the pairs around the player.
+- **fixed** In the talks two knights share, each speaks with their own face (Arrun and Claudia at the bazaar, 7c529e18
+  t742-802; Velam and Azali at the pub, t1069-1116), and Velam with his at the judgement (t1729-1743). Before, the pair
+  shared the face of the one spoken to and Velam had a stranger's.
 
 ## Runs
 
