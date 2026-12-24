@@ -101,6 +101,15 @@ recorded hiding place, 17 here and two more in rsprox.net 1637, is outside it or
 which plays the same scene with the Wiki's message; that he walks through other NPCs, who cannot be in his way on live, where the tail is
 a private copy of the map; and that a login or a teleport during the tail leaves it to Alina and Noah.
 
+### The house and the cell
+
+- **The eavesdrop** (`fd0123f7` t367-419): the shot from outside the window starts a tick into the scene, the one inside the room
+  comes with "You're late.", the first again with the player's last line, and the camera goes back as the player does. The house's
+  south wall is cut away with the shot inside (t377) until the scene ends, on this player's screen only. In all five recordings the song stops 23 ticks into the scene and starts again two ticks later.
+- **The cell** (t657-778): three ticks in, the gate opens with sound 71 and Itzla is put at (3205, 3471), a tick later at
+  (3204, 3470); the gate closes at seven with sound 70. The one shot holds until the player is back on the roof, and the area's
+  song comes with the fade in (t781).
+
 ## Runs
 
 ### 2026-12-09 · agent · claude-opus-5-5
