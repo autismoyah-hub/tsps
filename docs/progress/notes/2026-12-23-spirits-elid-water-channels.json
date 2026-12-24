@@ -1,0 +1,5 @@
+{
+  "item": "Quests/Spirits of the Elid",
+  "note": "2026-12-23, branch fix/spirits-of-the-elid-rsprox-parity: the three water channels take the recorded ticks, messages, animations and sounds and give 17.5 experience each, the target's hit also gives 4 Ranged and 4/3 Hitpoints experience and spends the arrow, which counts for nothing once its player dies, and boosts count towards their levels (rsprox.com 3bcd4d93, 090b2699 and 3b14d17c, revision 243; Wiki for the boosts). Verified by server/tests/spirits-elid-capture.test.cjs. Task statuses unchanged.",
+  "implementedIn": ["server/tests/spirits-elid-capture.test.cjs"]
+}
