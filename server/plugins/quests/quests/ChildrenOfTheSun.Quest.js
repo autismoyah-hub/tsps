@@ -174,6 +174,7 @@ module.exports = function registerChildrenOfTheSunQuest(api) {
   ];
   const GUARD_MARKABLE_IDS = new Set([...GUARD_UNMARKED_IDS, ...GUARD_MARKED_IDS]);
   const CORRECT_GUARD_COUNT = 4;
+  const GUARD_MARK_RANGE = 3;
 
   // Posts 1-4 are the disguised bandits, 5-10 the real guards. The first and the fourth stand still; each of the others
   // walks the five by five tiles round its post, in every recording in docs/quests/children-of-the-sun/README.md.
@@ -752,6 +753,11 @@ module.exports = function registerChildrenOfTheSunQuest(api) {
     const id = guardNpcId(player, index);
     const previous = roster.get(index);
     if (previous && previous.getId() === id && previous.isRegistered?.() !== false && !previous.removed) return;
+    // The same guard shows another option and walks on from where he is (fd0123f7 t532-537).
+    if (previous && id !== null && previous.isRegistered?.() !== false && !previous.removed) {
+      previous.setNpcTransformationId(id);
+      return;
+    }
     if (previous) api.removeNpc(previous);
     roster.delete(index);
     if (id === null) return;
@@ -1649,6 +1655,11 @@ module.exports = function registerChildrenOfTheSunQuest(api) {
     startEavesdrop(player);
   }
 
+  /** Live marks a guard from up to three tiles off, without walking up to him (f5e4a7bb t8794). */
+  function reachGuard(event) {
+    if (GUARD_MARKABLE_IDS.has(event.npcId) && event.itemId === undefined) event.range = GUARD_MARK_RANGE;
+  }
+
   function markGuard(event) {
     const { player, npcId } = event;
     const index = GUARD_UNMARKED_IDS.indexOf(npcId);
@@ -1862,6 +1873,7 @@ module.exports = function registerChildrenOfTheSunQuest(api) {
   api.onCustomEvent("quest:stage-changed", handleStageChanged);
   api.onCustomEvent("door:toggle", handleDoorToggle);
   api.onCustomEvent("interface:closed", handleInterfaceClosed);
+  api.onNpcRoute(reachGuard);
   api.onNpcInteraction("Guard", { Mark: markGuard, Unmark: unmarkGuard });
   api.onNpcsInteraction(["Sergeant Tobyn", "Prince Itzla Arkan"], { "Talk-to": resumeAfterCell });
   api.onPlayerProcess(handlePlayerProcess);

@@ -101,6 +101,12 @@ recorded hiding place, 17 here and two more in rsprox.net 1637, is outside it or
 which plays the same scene with the Wiki's message; that he walks through other NPCs, who cannot be in his way on live, where the tail is
 a private copy of the map; and that a login or a teleport during the tail leaves it to Alina and Noah.
 
+### The marking
+
+A guard is marked from up to three tiles off, and the player does not walk up to him: from (3211, 3421) for the one at (3208, 3422) in
+`f5e4a7bb` (t8794), and at two tiles in `077a870d` (t649, t691), `7c77a94f` (t8598, t8638) and `f5e4a7bb` (t8823). The marked guard stays where he
+is and walks on from there (`fd0123f7` t532-537, `7c77a94f` t8611). Ours: that Unmark works from as far; no recording unmarks one.
+
 ### The house and the cell
 
 - **The eavesdrop** (`fd0123f7` t367-419): the shot from outside the window starts a tick into the scene, the one inside the room
