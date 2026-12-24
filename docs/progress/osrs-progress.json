@@ -23262,66 +23262,309 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
+              "varp:423",
               "text:Mountain Daughter"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "0bd6a59f38e84ca1d4367f804a622eeee73faa14",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Mountain Daughter core flows, refusal/failure states, and logout/recovery edge cases."
+                "Answer \"No.\" to Hamal's start prompt, and try the rope below 10 Agility.",
+                "Choose the other answers with Hamal, Brundt, Jokul and the Kendal, and talk to each of them, the guard and the camp dwellers between steps and after the quest.",
+                "Return to the pool after her peace is made but before the food, and the other way round.",
+                "Die, teleport and log out during the fight and during the burial; kill the Kendal with a ring of recoil.",
+                "Lose the corpse, the necklace and the guarantee and ask for each again.",
+                "Open the quest journal at every stage."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:a35486c48f65468fb04055209e28f1aa",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 523",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 423: the start prompt (t434), stage 10 with \"Great! I'll be back with her soon.\" (t461), stage 20 as the pool's last box is continued (t681), Hamal briefed with his first menu (t743), relations 10 (t795)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/a35486c48f65468fb04055209e28f1aa/?from=316&to=1456"
+                  },
+                  {
+                    "id": "rsprox.com:a9ef97797f5b42799d7db87cf93980b7",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 302",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 423: food 10 and 20, told of the peace (t348), the Kendal met (t554), stage 40 (t650), challenged (t673), stage 70 at the end (t1175)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/a9ef97797f5b42799d7db87cf93980b7/?from=14&to=1184"
+                  },
+                  {
+                    "id": "rsprox.com:53fafec2fb674c3eb73e5a90199f92af",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-06",
+                    "worldActivity": "normal world 306",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The whole quest in one recording, to varp 423 = 0xcfda7946 (t24421)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/53fafec2fb674c3eb73e5a90199f92af/?from=20596&to=24421"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the start is asked with the Wiki's three answers, without the recorded Yes/No prompt.",
+                  "On main several stages and varbits are sent a line or a whole talk away from their recorded tick; varbits 264 and 270 follow the stage instead of their recorded line.",
+                  "A declined start and a refused rope: no public recording found."
+                ]
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:3ac3fac39b014acebf189be44eec969e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-11",
+                    "worldActivity": "normal world 495",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk of the shortest route to a player who finished The Fremennik Trials, by their Fremennik name; Brundt's own lines to them (t13262, t13277); Hamal's food topic back to his menu (t13957)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3ac3fac39b014acebf189be44eec969e/?from=12530&to=15562"
+                  },
+                  {
+                    "id": "rsprox.com:a35486c48f65468fb04055209e28f1aa",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 523",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The start, the pool, Hamal's reasons, Svidi, Jokul and Brundt to an outerlander."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/a35486c48f65468fb04055209e28f1aa/?from=316&to=1456"
+                  },
+                  {
+                    "id": "rsprox.com:a9ef97797f5b42799d7db87cf93980b7",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 302",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The fruit, the peace, the pool's last task, the Kendal, Hamal convinced and Ragnar."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/a9ef97797f5b42799d7db87cf93980b7/?from=14&to=1184"
+                  },
+                  {
+                    "id": "rsprox.com:1989c111de5d4aea8fcdb52a06e1c23d",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 567",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The first half to a Fremennik."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/1989c111de5d4aea8fcdb52a06e1c23d/?from=586&to=1737"
+                  },
+                  {
+                    "id": "rsprox.com:ef167fcf0e574c6e8a2779b2f3f738b0",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 524",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The second half to a Fremennik."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ef167fcf0e574c6e8a2779b2f3f738b0/?from=0&to=1209"
+                  },
+                  {
+                    "id": "rsprox.com:560883a3b66c4da5a89b4eb8d5e39e1b",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-18",
+                    "worldActivity": "normal world 478",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The start and the pool to an outerlander."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/560883a3b66c4da5a89b4eb8d5e39e1b/?from=1494&to=2295"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main Hamal's menu does not follow what is done, and seven of the page's talks never play.",
+                  "On main every line has the default chat animation; the recordings agree on 227 lines.",
+                  "The generated dialogue data lacks a box of the pool's (a35486c48f65468fb04055209e28f1aa t638) and the words of its reminder about the peace; no public recording found of the second.",
+                  "About 200 lines of the page (other answers, talks between steps and after the quest, the camp dwellers): no public recording found."
+                ]
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:a35486c48f65468fb04055209e28f1aa",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 523",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The rope (t322-t331), the mud (t479), the tree (t539-t542), the rocks (t555-t557), the plank (t563-t574), the rockslide (t900), the Ancient Rock (t1265-t1283)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/a35486c48f65468fb04055209e28f1aa/?from=316&to=1283"
+                  },
+                  {
+                    "id": "rsprox.com:a9ef97797f5b42799d7db87cf93980b7",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 302",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The White Pearl eaten (t89-t96), the fall off the flat stones (t475-t483), the Kendal's talk and fight (t554-t713), the burial and the cairn (t1157-t1175)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/a9ef97797f5b42799d7db87cf93980b7/?from=14&to=1175"
+                  },
+                  {
+                    "id": "rsprox.com:3ac3fac39b014acebf189be44eec969e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-11",
+                    "worldActivity": "normal world 495",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The Ancient Rock (t13494-t13506), the burial and the cairn (t15543-t15562)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3ac3fac39b014acebf189be44eec969e/?from=13494&to=15562"
+                  },
+                  {
+                    "id": "rsprox.com:53fafec2fb674c3eb73e5a90199f92af",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-06",
+                    "worldActivity": "normal world 306",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The Ancient Rock."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/53fafec2fb674c3eb73e5a90199f92af/?from=21656&to=21668"
+                  },
+                  {
+                    "id": "rsprox.com:1989c111de5d4aea8fcdb52a06e1c23d",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 567",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The Ancient Rock."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/1989c111de5d4aea8fcdb52a06e1c23d/?from=1476&to=1488"
+                  },
+                  {
+                    "id": "rsprox.com:ef167fcf0e574c6e8a2779b2f3f738b0",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 524",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The burial and the cairn."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ef167fcf0e574c6e8a2779b2f3f738b0/?from=1190&to=1209"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main two Kendals stand in the cave, and the fight opens on its own when the talk ends.",
+                  "On main the crossings, the Ancient Rock, the fruit, the burial and the cairn lack recorded moves, animations, sounds or item boxes.",
+                  "Leaving any of these scenes half way, and a lost item: no public recording found."
+                ]
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:a9ef97797f5b42799d7db87cf93980b7",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 302",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The scroll two ticks after the rocks go, its item, zoom, position and lines, and jingle 166 (t1175)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/a9ef97797f5b42799d7db87cf93980b7/?from=1157&to=1184"
+                  },
+                  {
+                    "id": "rsprox.com:3ac3fac39b014acebf189be44eec969e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-11",
+                    "worldActivity": "normal world 495",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t15562)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3ac3fac39b014acebf189be44eec969e/?from=15543&to=15562"
+                  },
+                  {
+                    "id": "rsprox.com:ef167fcf0e574c6e8a2779b2f3f738b0",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 524",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t1209)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ef167fcf0e574c6e8a2779b2f3f738b0/?from=1190&to=1209"
+                  },
+                  {
+                    "id": "rsprox.com:53fafec2fb674c3eb73e5a90199f92af",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-06",
+                    "worldActivity": "normal world 306",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t24421)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/53fafec2fb674c3eb73e5a90199f92af/?from=24400&to=24421"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the scroll's zoom, position, jingle and reward lines are not the recorded ones from the recordings.",
+                  "Not sent on main at completion: the full run energy, varp 456, the area music going silent and scripts 5931 and 4871.",
+                  "The journal was not compared: no public recording found that opens it."
+                ]
               }
             ]
           }
