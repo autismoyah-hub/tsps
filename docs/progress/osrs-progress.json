@@ -29806,62 +29806,283 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
+              "varbit:9649",
+              "npc:12918",
+              "npc:12916",
               "text:Twilight's Promise"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "35bedd9d2f78219bf3c84795718caeb25ba915ef",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Twilight's Promise core flows, refusal/failure states, and logout/recovery edge cases."
+                "Talk to the twins, Metzli, Itzla, Servius and each knight again at every step, and to Itzla after the quest.",
+                "Ask the twins where each knight is.",
+                "Search Velam's chest with a full pack, a second time, and after dropping the letter; lose the crest and ask for another.",
+                "Let Azali stray on the way to the fountain, and ask her along with a pet out.",
+                "Beat Mezan with a last blow that is not the fourth in a style; leave the arena by its exit.",
+                "Stand by in the battle at the Teomat without striking, and lose it.",
+                "Finish the quest with The Heart of Darkness's requirements met and go on to its offer.",
+                "Open the journal at every stage."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:7c529e18b1744143a8164121b6fd38dc",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 515",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbit 9649: 2 at the start (t247), 4 t277, 6 t370, 8 t380, 10 t481, 12 t567, 14 t711, 16 t807, 18 t987, 20 t1216, 22 t1424, 24 t1544, 26 t1618, 28 t1624, 30 t1706, 32 t1761, 34 t1803, 36 t1872, 38 t2242, 40 t2379, 42 t2434, 44 t2551, 46 t2698, 48 t2724, 50 t2746; varbits 9829 to 9834 and 11123 with them; the first trip's varbit 9652 from 3 to 4 at the start."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7c529e18b1744143a8164121b6fd38dc/?from=235&to=2746"
+                  },
+                  {
+                    "id": "rsprox.com:c01f812a6820446b8548e7fba08ddf07",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 509",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t547, t581, t680, t691, t792, t882, t1040, t1156, t1347, t1578, t1820, t1939, t2016, t2022, t2110, t2167, t2214, t2290, 44 at t2959, 50 at t3175)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c01f812a6820446b8548e7fba08ddf07/?from=534&to=3175"
+                  },
+                  {
+                    "id": "rsprox.com:f767aa458f0b47af80738e5efb4eedd6",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 466",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, with Mezan before the pub (t7589 to t10288)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f767aa458f0b47af80738e5efb4eedd6/?from=7577&to=10288"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main stage 4 comes with Furia's directions, one line before live's.",
+                  "A refused or declined start: in no public recording read. rsprox.net 1695 was not read."
+                ],
+                "audit": {
+                  "ref": "docs/quests/twilights-promise/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:7c529e18b1744143a8164121b6fd38dc",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 515",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk on the quest's path, with its words, menus, chat animations and the ending below The Heart of Darkness's requirements."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7c529e18b1744143a8164121b6fd38dc/?from=235&to=2746"
+                  },
+                  {
+                    "id": "rsprox.com:c01f812a6820446b8548e7fba08ddf07",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 509",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c01f812a6820446b8548e7fba08ddf07/?from=534&to=3175"
+                  },
+                  {
+                    "id": "rsprox.com:f767aa458f0b47af80738e5efb4eedd6",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 466",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same up to the ending; a new ending for a player who meets The Heart of Darkness's requirements (t10251-10288)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f767aa458f0b47af80738e5efb4eedd6/?from=7577&to=10288"
+                  },
+                  {
+                    "id": "rsprox.com:5cf2495e74c0457eb4f75c17825d697f",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-26",
+                    "worldActivity": "normal world 405",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Metzli's talk at the Teomat, the aftermath and the ending below the requirements."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/5cf2495e74c0457eb4f75c17825d697f/?from=14200&to=14569"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main every line has the default chat animation, two knights in one talk share a face, and Velam is judged with a stranger's.",
+                  "f767aa45's ending and one line of Metzli's (t10066) differ from main's words, which are the older recordings' and the Wiki's.",
+                  "Repeat talks, lost items, the twins' directions and the talk after the quest: in no public recording read.",
+                  "The rsprox.net recordings that show these characters (1695, 3128, 1637, 4152) were not read."
+                ],
+                "audit": {
+                  "ref": "docs/quests/twilights-promise/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:7c529e18b1744143a8164121b6fd38dc",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 515",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The crypt gate (t423-425), the citizen's pocket (t786-787), the crate (t938-939), Azali's escort and the fountain (t1116-1204), Mezan's match (t1327-1415), Velam's chest (t1616-1620), the judgement (t1706-1767), Renu's feed (t2227-2245), the battle (t2556-2700) and the aftermath (t2700-2730)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7c529e18b1744143a8164121b6fd38dc/?from=419&to=2706"
+                  },
+                  {
+                    "id": "rsprox.com:c01f812a6820446b8548e7fba08ddf07",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 509",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (gate t730, pocket t1123, fountain t1543-1565, Mezan t1699-1809, chest t2013-2018, judgement t2110-2174, battle t2965-3120)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c01f812a6820446b8548e7fba08ddf07/?from=728&to=3155"
+                  },
+                  {
+                    "id": "rsprox.com:f767aa458f0b47af80738e5efb4eedd6",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 466",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (gate t7776, pocket t8259, Mezan t8673-8739, fountain t8996-9013, chest t9328-9337, judgement t9489-9490, battle t10104-10209)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f767aa458f0b47af80738e5efb4eedd6/?from=7773&to=10248"
+                  },
+                  {
+                    "id": "rsprox.com:5cf2495e74c0457eb4f75c17825d697f",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-26",
+                    "worldActivity": "normal world 405",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The battle (t14354-14494)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/5cf2495e74c0457eb4f75c17825d697f/?from=14347&to=14500"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the battle is a scripted exchange whose blows always hurt, and no guard can fall; live's is ordinary combat, and the first guard falls in all four recordings.",
+                  "On main Mezan waits for the player's first blow, has no boss health bar and prays in silence.",
+                  "On main the pocket, the crypt gate, Velam's chest and his execution have no sounds or animations of the player.",
+                  "On main Servius is missing beside Itzla at the Teomat, and Metzli, Nel and Mezan stand still.",
+                  "On main Azali's splash comes two ticks later than live's, and the scenes' second songs are not sent.",
+                  "A full pack or a second search at the chest, a lost battle, Azali straying: in no public recording read."
+                ],
+                "audit": {
+                  "ref": "docs/quests/twilights-promise/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:7c529e18b1744143a8164121b6fd38dc",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-10",
+                    "worldActivity": "normal world 515",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The reward: 1 quest point, 3,000 Thieving experience, jingle 154, the crest at zoom 400 and 78,128, and the four lines; the level-up after the scroll closes."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7c529e18b1744143a8164121b6fd38dc/?from=2746&to=2749"
+                  },
+                  {
+                    "id": "rsprox.com:c01f812a6820446b8548e7fba08ddf07",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 509",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c01f812a6820446b8548e7fba08ddf07/?from=3175&to=3178"
+                  },
+                  {
+                    "id": "rsprox.com:f767aa458f0b47af80738e5efb4eedd6",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 466",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f767aa458f0b47af80738e5efb4eedd6/?from=10288&to=10290"
+                  },
+                  {
+                    "id": "rsprox.com:5cf2495e74c0457eb4f75c17825d697f",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-26",
+                    "worldActivity": "normal world 405",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/5cf2495e74c0457eb4f75c17825d697f/?from=14569&to=14574"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "On main the jingle is 238 and the crest is drawn at another zoom and place.",
+                  "On main song 147, disease (varp 456), the recent-quests varps and the rating prompt are not sent; shared code.",
+                  "The journal: in no public recording read."
+                ],
+                "audit": {
+                  "ref": "docs/quests/twilights-promise/README.md",
+                  "date": "2026-12-23"
+                }
               }
             ]
           }
