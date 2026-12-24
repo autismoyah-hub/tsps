@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Creature of Fenkenstrain",
+  "note": "2026-12-24, branch fix/creature-of-fenkenstrain-rsprox-parity: Dr Fenkenstrain's tower key and the stage it comes with stay together on a full pack, a key kept in the bank or already used in its door is not handed over again, and the gardener's shed key comes as its box opens and once only (it came as the box was continued, and the box was shown again without a key). The shed key's tick is from rsprox.com recording f7b90a4870f943268c4ce094d791a998 (tick 1545), revision 243, a normal world; its place on the ground with a full pack is the Wiki's; the rest is our choice. Verified by server/tests/creature-of-fenkenstrain-keys.test.cjs. Task statuses are unchanged.",
+  "implementedIn": [
+    "server/tests/creature-of-fenkenstrain-keys.test.cjs"
+  ]
+}
