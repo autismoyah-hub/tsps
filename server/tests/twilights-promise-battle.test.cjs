@@ -172,3 +172,56 @@ test("a player who leaves takes the fighters with them, and nothing goes on figh
     assert.equal(h.stage(f), 44);
   }
 });
+
+/** The aftermath's copy on the tick it loads, with the Prince ticked as the world ticks him. */
+async function aftermath(t) {
+  const f = await battle(t);
+  ticks(f, 6);
+  for (const npc of f.cultists) hit(npc, 25);
+  const find = () => [...core.World.getNpcs(), ...core.World.getAddNPCQueue()].find((npc) => npc?.getId() === 12897 && npc.__questSceneOwner === f.player);
+  for (let i = 0; i < 12 && !find(); i++) tick(f);
+  f.prince = find();
+  const queue = core.World.getAddNPCQueue();
+  if (queue.includes(f.prince)) { queue.splice(queue.indexOf(f.prince), 1); core.World.getNpcs().add(f.prince); }
+  f.actors.push(f.prince);
+  f.npcs.push(f.prince);
+  f.at = (mobile) => { const tile = f.player.getPrivateArea().toSource(mobile.getLocation()); return [tile.getX(), tile.getY()]; };
+  return f;
+}
+
+test("in the aftermath the player and the Prince walk up to Servius, a tile a tick, whatever the player clicks", async (t) => {
+  for (const clicks of [false, true]) {
+    const f = await aftermath(t);
+    f.player.setRunning(true);
+    const player = [f.at(f.player)], prince = [f.at(f.prince)], from = f.tick, turns = [];
+    const face = f.player.setPositionToFace.bind(f.player);
+    f.player.setPositionToFace = (to, ...rest) => {
+      if (to) turns.push([f.tick - from, f.player.getPrivateArea().toSource(to)]);
+      return face(to, ...rest);
+    };
+    for (let i = 0; i < 7; i++) {
+      if (clicks) {
+        const at = f.player.getLocation();
+        await f.connection.dispatch([{ type: "move", worldX: at.getX() - 1, worldY: at.getY() - 1, modifierFlags: 0, run: true }]);
+      }
+      tick(f);
+      player.push(f.at(f.player));
+      prince.push(f.at(f.prince));
+    }
+    assert.deepEqual(player, [1447, 1447, 1447, 1448, 1449, 1450, 1451, 1451].map((x) => [x, 3173]));
+    assert.deepEqual(prince, [3177, 3177, 3177, 3176, 3175, 3174, 3174, 3174].map((y) => [1453, y]));
+    assert.deepEqual(turns.map(([at, to]) => [at, to.getX(), to.getY()]), [[7, 1456, 3171]]);
+    assert.equal(f.player.getMovementQueue().isMovementBlocked(), true);
+  }
+});
+
+test("a player who leaves as they walk up is let go, and walks no further", async (t) => {
+  const f = await aftermath(t);
+  ticks(f, 4);
+  f.player.moveTo(new core.Location(...BESIDE_METZLI));
+  ticks(f, 4);
+  const at = f.player.getLocation();
+  assert.deepEqual([at.getX(), at.getY()], BESIDE_METZLI.slice(0, 2));
+  assert.equal(f.player.getMovementQueue().isMovementBlocked(), false);
+  assert.equal(f.prince.isRegistered(), false);
+});

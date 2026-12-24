@@ -284,6 +284,9 @@ module.exports = function registerTwilightPromiseQuest(api) {
     { id: 50055, x: 1452, y: 3176, type: 4, face: 1 },
   ];
 
+  /** From 1447,3173, where the copy puts the player, to 1451,3173. */
+  const AFTERMATH_STEPS = 4;
+
   const V = {
     TWINS_START: "with-friends-like-these-talking-to-either-ennius-or-furia-tullus",
     TWINS_STARTED: "with-friends-like-these-talking-to-either-ennius-or-furia-tullus-talking-to-either-again-after-starting-the-quest",
@@ -1634,10 +1637,17 @@ module.exports = function registerTwilightPromiseQuest(api) {
       Scenes.face(player, [1448, 3173]);
       Scenes.actor(scene, SERVIUS_INJURED_ID, [1453, 3171], [1453, 3175]);
       scene.guard = Scenes.actor(scene, GUARD_ACTOR_ID, [1455, 3172], [1453, 3172]);
-      Scenes.actor(scene, ITZLA_ACTOR_ID, [1453, 3177], [1453, 3175]);
+      const prince = Scenes.actor(scene, ITZLA_ACTOR_ID, [1453, 3177], [1453, 3175]);
       for (const loc of AFTERMATH_LOCS) Scenes.loc(scene, loc);
       Scenes.later(scene, 1, () => Scenes.camera(player, [1450, 3178, 420], [1453, 3171, 20]));
-      Scenes.later(scene, 3, () => Scenes.fade(player, false));
+      Scenes.later(scene, 3, () => {
+        Scenes.fade(player, false);
+        prince?.setPositionToFace(null);
+        Scenes.walk(prince, [1453, 3174, 0]);
+      });
+      // The player walks up to Servius, a tile a tick with run on too, and turns to him (rsprox.com 7c529e18 ticks 2703-2707).
+      for (let step = 0; step < AFTERMATH_STEPS; step++) Scenes.later(scene, 3 + step, () => player.getMovementQueue().stepWhileHeld(1, 0));
+      Scenes.later(scene, 3 + AFTERMATH_STEPS, () => Scenes.face(player, [1456, 3171]));
       Scenes.later(scene, 6, () => {
         if (scene.guard) Scenes.face(scene.guard, [1452, 3174]);
         play(player, ITZLA_NPC_ID, V.AFTER_CULTISTS, after(STEP.AFTERMATH));
