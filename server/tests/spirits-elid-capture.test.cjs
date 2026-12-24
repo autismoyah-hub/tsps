@@ -1141,6 +1141,81 @@ test("a player who has lost the statuette is told so by Awusah and Shiratti (Wik
   }
 });
 
+// [what, the actor, how it starts, menu picks, the line or menu it stops at, the last pick there if a menu, stage]
+const VARROCK = [3213, 3424];
+const DEAL = "Ok I agree to the deal.";
+const MOVES = [
+  ["the start", { stage: 0 }, 4756, ["I am an adventurer in search of quests.", "Any idea how you got this curse?"], null, "Yes.", 10],
+  ["Ghaslor's ballad", { stage: 10 }, 4745, ["I am trying to find out the cause of this town's curse.", "River spirits, what are they?"], BALLAD, null, 20],
+  ["the spirits", { stage: 30 }, 4741, ["I come as an emissary from the people of Nardah.", "Is there anything they can do to get their fountain working again?"], /^them turned away from her/, null, 35],
+  ["Awusah's crevice", { stage: 35 }, 4756, [], /^Where did you throw the statuette/, null, 40],
+  ["the genie's deal", { stage: 40 }, 4738, ["I'm after a statue that was thrown down here.", "Maybe I can make a deal for it?"], null, DEAL, 50],
+  ["the genie's trade", { stage: 50, items: [SOLE], attributes: { [BITS]: ALL_BITS | (1 << 7) } }, 4738, [], /here's the statuette then/, null, 55],
+  ["the genie's second trade", { stage: 55, items: [SOLE], attributes: { [BITS]: ALL_BITS | (1 << 7) } }, 4738, [], /here's the statuette then/, null, 55],
+  ["the cupboard's second box", { stage: 20, at: [3421, 2930, 0] }, null, [], TORN_BOTTOM, null, 20],
+];
+const QUEST_ITEMS = [BALLAD, TORN_BOTTOM, STATUETTE, SOLE];
+const owned = (f) => QUEST_ITEMS.map((id) => has(f, id) + ItemOnGroundManager.ownedBy(f.player.getUsername()).filter((item) => item.getItem().getId() === id).length);
+
+/** Plays a talk up to the click that moves the quest; that click. */
+async function toTheChange(t, [, options, npcId, picks, until, last]) {
+  const f = actor(t, { at: [3439, 2911, 0], ...options });
+  watchChat(f);
+  if (npcId === null) {
+    if (locAt(CUPBOARD, 10) !== 10385) { await click(f, 10384, CUPBOARD); h.ticks(f, 4); }
+    await click(f, 10385, CUPBOARD, 2);
+    h.ticks(f, 3);
+    assert.deepEqual(shownBox(f)?.[0], TORN_TOP);
+    return { f, change: () => h.continueLine(f) };
+  }
+  const [x, y] = tileOf(f), left = [...picks];
+  await h.talk(f, h.spawn(f, npcId, [x, y + 1, 0]));
+  for (let i = 0; i < 60 && h.shown(f); i++) {
+    const line = h.shown(f);
+    if (line.who === "menu") {
+      if (!left.length) return { f, change: () => h.choose(f, last) };
+      await h.choose(f, left.shift());
+      continue;
+    }
+    if (until instanceof RegExp && until.test(line.text)) return { f, change: () => h.continueLine(f) };
+    if (until === BALLAD && /scroll|ballad/i.test(line.text) && !left.length) return { f, change: () => h.continueLine(f) };
+    await h.continueLine(f);
+  }
+  assert.fail("the talk ended first");
+}
+
+for (const move of MOVES) {
+  const [name, options, , , , , to] = move;
+  test(`a talk its player was moved away from, or died in, changes nothing: ${name}`, async (t) => {
+    const from = options.stage;
+    for (const leave of ["stay", "moved", "died"]) {
+      const { f, change } = await toTheChange(t, move);
+      const before = owned(f), bits = f.player.getAttribute(BITS) || 0;
+      assert.equal(h.stage(f), from, "not before");
+      if (leave === "moved") { f.player.moveTo(new h.core.Location(...VARROCK, 0)); h.tick(f); }
+      // Continued to its end, whichever line the change is on; after the blow the click is still sent, box or no box.
+      if (leave === "died") {
+        const sent = change().catch(() => {}); // a menu the death has closed offers nothing to choose
+        die(f); // before the turn that takes the click
+        await sent;
+        h.ticks(f, DEATH_TICKS);
+        assert.deepEqual([h.stage(f), f.player.getAttribute(BITS) || 0], [from, bits], leave);
+        assert.deepEqual([BALLAD, STATUETTE, TORN_BOTTOM].map((id) => has(f, id)), [0, 0, 0], leave);
+        continue;
+      }
+      await change();
+      for (let i = 0; i < 40 && h.shown(f) && h.shown(f).who !== "menu"; i++) await h.continueLine(f);
+      if (leave === "stay") {
+        assert.equal(h.stage(f), to);
+        assert.notDeepEqual([h.stage(f), owned(f)], [from, before], "stays: it does move on");
+        continue;
+      }
+      assert.deepEqual([h.stage(f), owned(f), f.player.getAttribute(BITS) || 0], [from, before, bits], leave);
+      assertChatClosed(f, `${name}, ${leave}`);
+    }
+  });
+}
+
 test("the talks move the quest on at the line live does, and one broken off before it does not (3bcd4d93 t1370, t1588)", async (t) => {
   const emissary = ["I come as an emissary from the people of Nardah.", "Is there anything they can do to get their fountain working again?"];
   for (const [npc, picks, from, to, line, earlier] of [

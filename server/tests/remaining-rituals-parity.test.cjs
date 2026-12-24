@@ -211,7 +211,8 @@ function setup(pluginPath) {
   };
   require('./side-tabs-stand-in.cjs')(player);
   const emit = (name, event = {}) => {
-    const payload = { player, pages: quest.key === "tai_bwo_wannai_trio" ? [{ page: quest.name }] : [], ...event };
+    // A talk's events carry the tile it began on, as NpcDialogues sends them.
+    const payload = { player, ...(name.startsWith('npc-dialogue:') ? { startedOn: location } : {}), pages: quest.key === "tai_bwo_wannai_trio" ? [{ page: quest.name }] : [], ...event };
     api.emitCustomEvent(name, payload);
     return payload;
   };

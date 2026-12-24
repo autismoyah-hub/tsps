@@ -75,6 +75,7 @@ module.exports = function registerSpiritsOfTheElidQuest(api) {
   const mining = require("../../skills/Mining.plugin.js");
   const darkness = require("../../world/Darkness.plugin.js");
   const { aboard, died } = require("../../world/Landing");
+  const { placeOf, stillThere } = require("../../world/LastClick");
 
   const Scenes = createQuestScenes(api);
   const PAGE = "Spirits of the Elid";
@@ -565,12 +566,26 @@ module.exports = function registerSpiritsOfTheElidQuest(api) {
   // ==========================================================================
 
   /**
+   * Every change a talk, a menu or a box of this quest makes asks this first: whether its player has left it, moved from the one
+   * they talk to (or, at the cupboard, from the tile they searched on), or died. The talk then ends, and changes nothing.
+   */
+  function leftTalk(event) {
+    const { player } = event;
+    if (!died(player) && stillThere(player, placeOf(event))) return false;
+    event.handled = true;
+    event.end = true;
+    player.getDialogueManager().reset();
+    player.getPacketSender().sendInterfaceRemoval();
+    return true;
+  }
+
+  /**
    * The lines on which live moves the quest on (rsprox 3bcd4d93 t1370, t1588), as they show: a talk's lines are prepared
    * ahead, so the change waits in `before`, and one broken off earlier changes nothing.
    */
   function advanceAt(event, from, to) {
     event.before = () => {
-      if (quest.getStage(event.player) === from) quest.setStage(event.player, to);
+      if (quest.getStage(event.player) === from && !leftTalk(event)) quest.setStage(event.player, to);
     };
   }
 
@@ -596,9 +611,10 @@ module.exports = function registerSpiritsOfTheElidQuest(api) {
     }
   }
 
-  function handleDialogueChoice({ player, npcId, option }) {
+  function handleDialogueChoice(event) {
+    const { player, npcId, option } = event;
     if (npcId !== GENIE_NPC_ID) return;
-    if (String(option).toLowerCase().includes("agree to the deal")) {
+    if (String(option).toLowerCase().includes("agree to the deal") && !leftTalk(event)) {
       setBit(player, BIT_DEAL_ACCEPTED);
       if (quest.getStage(player) >= STAGE_MAYOR && quest.getStage(player) < STAGE_GENIE_DEAL) {
         quest.setStage(player, STAGE_GENIE_DEAL);
@@ -608,9 +624,12 @@ module.exports = function registerSpiritsOfTheElidQuest(api) {
 
   const LOCK_STEP = "80XbSZ"; // "The ancestral key seems to fit the lock perfectly, ...", a box (rsprox.net 3023 t13)
   const SOLES_STEP = "nEkjD7"; // "You remove the soles from the shoes."
+  /** The steps that give, take or finish something: the ballad, the torn robes, the genie's two trades and the plinth. */
+  const HAND_OVER_STEPS = new Set(["4JXIDh", ...ROBE_PIECES.map((piece) => piece.stepId), "CqbO1I", "UDr1XL", "G39MGw"]);
 
   function handleDialogueAction(event) {
     const { player, npcId, stepId } = event;
+    if (HAND_OVER_STEPS.has(stepId) && leftTalk(event)) return;
     if (stepId === "4JXIDh" && npcId === GHASLOR_NPC_ID) {
       // "Ghaslor hands you a scroll."
       event.handled = true;
@@ -671,9 +690,10 @@ module.exports = function registerSpiritsOfTheElidQuest(api) {
   }
 
   /** Any level may start it: the quest's four skills are needed only where they are used (Wiki). */
-  function handleStartHook({ player, npcId, hook }) {
+  function handleStartHook(event) {
+    const { player, npcId, hook } = event;
     if (npcId !== AWUSAH_NPC_ID || hook !== START_HOOK) return;
-    if (quest.getStage(player) !== STAGE_NOT_STARTED) return;
+    if (quest.getStage(player) !== STAGE_NOT_STARTED || leftTalk(event)) return;
     quest.setStage(player, STAGE_STARTED);
     player.sendMessage(questStartMessage(player, PAGE)); // 3bcd4d93 t784
   }
