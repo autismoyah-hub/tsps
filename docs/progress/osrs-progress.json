@@ -19158,66 +19158,309 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
+              "varp:2066",
+              "varbit:7796",
+              "npc:8626",
+              "npc:11145",
+              "interface:623",
+              "interface:624",
+              "loc:34588",
               "text:The Forsaken Tower"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "841835525b70b2e60d54944c2c2bdd6391c486df",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising The Forsaken Tower core flows, refusal/failure states, and logout/recovery edge cases."
+                "Talk to Lady Lovakengj without Client of Kourend, and decline the quest; ask Unkar who he is and what the Doors are; talk to him again before the tower.",
+                "Ask Undor and Ignisia their own topics before, during and after the quest; talk to Undor again at every step; refuse him the hammer.",
+                "In the tower, light the furnace without coolant, add a wrong amount, use a wrong fluid, put a bigger disk on a smaller one, Reset the pylons, Inspect the runic altar.",
+                "Search the tinderbox cupboard, the plain cupboards and the south-west crate, and read the ancient letter.",
+                "Click Fill-jug with one jug and with none; Fill on the coolant container; lose the crank, a jug, the hammer and the memoir page.",
+                "Walk away and log out while the furnace is being lit and with the power grid open; open the journal at every stage; finish with a full inventory."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:7880cf747f0049b1a5e6c89c08dac5d5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 334",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbit 7796 goes 1 to 11: 1 at \"Ah yes, the urgent matter...\" with the start message and the pylons' and fluids' setup (t247), 2 (t265), 3 (t465), 4 with the tower's door (t670), one more per machine (t887, t1068, t1172, t1673), 9 with the hammer (t1705), 10 (t1743), 11 (t1961)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7880cf747f0049b1a5e6c89c08dac5d5/?from=200&to=1961"
+                  },
+                  {
+                    "id": "rsprox.com:cbed7c4d713e4d48982bcdebf46c57e0",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-11",
+                    "worldActivity": "normal world 317",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps in the same order (t324 to t2202)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/cbed7c4d713e4d48982bcdebf46c57e0/?from=280&to=2202"
+                  },
+                  {
+                    "id": "rsprox.com:f99671c50f71449c8822fde429a62191",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-12",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The start, the talks, the case, the hammer and the end (t315 to t3065)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f99671c50f71449c8822fde429a62191/?from=315&to=3065"
+                  },
+                  {
+                    "id": "rsprox.com:1782b288b9004348bfb07c657de11ee6",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-11",
+                    "worldActivity": "normal world 575",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t26742 to t29906)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/1782b288b9004348bfb07c657de11ee6/?from=26655&to=29906"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The start without Client of Kourend, and a declined start: no public recording found.",
+                  "The Quests list varps (6230 and on) and busy (varbit 12393) that go with the steps are not sent."
+                ],
+                "audit": {
+                  "ref": "docs/quests/the-forsaken-tower/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:7880cf747f0049b1a5e6c89c08dac5d5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 334",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The start, Undor before and after Ignisia, her first talk and its menu (t377), the hammer handed over in talk (t1724 to t1762), the reward, and the menu after \"Oh. The human is still here.\" (t1966)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7880cf747f0049b1a5e6c89c08dac5d5/?from=203&to=1966"
+                  },
+                  {
+                    "id": "rsprox.com:cbed7c4d713e4d48982bcdebf46c57e0",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-11",
+                    "worldActivity": "normal world 317",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, with the menu after the scroll (t2208)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/cbed7c4d713e4d48982bcdebf46c57e0/?from=280&to=2208"
+                  },
+                  {
+                    "id": "rsprox.com:f99671c50f71449c8822fde429a62191",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-12",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Ignisia's \"That's all thanks.\" and her answer (t436 to t438); the hammer used on Undor (t2743 to t2761)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f99671c50f71449c8822fde429a62191/?from=315&to=2764"
+                  },
+                  {
+                    "id": "rsprox.com:1782b288b9004348bfb07c657de11ee6",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-11",
+                    "worldActivity": "normal world 575",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Ignisia below 50 Firemaking (t26920 to t26955) and her answer to \"That's all thanks.\" (t26962); the hammer used on Undor (t29503)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/1782b288b9004348bfb07c657de11ee6/?from=26655&to=29913"
+                  },
+                  {
+                    "id": "rsprox.com:9405d6837b8244138374f753124a1f84",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 322",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Lady Lovakengj's greeting with the quest complete, in A Kingdom Divided: head 11145, animation 588."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/9405d6837b8244138374f753124a1f84/?from=9082&to=9087"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main Ignisia's first menu has \"What can I do to help?\" and \"I'm fine thanks.\"; live has neither, and \"That's all thanks.\".",
+                  "On main 29 of the recorded lines play the default chat animation.",
+                  "On main Lady Lovakengj's talk ends at \"Oh. The human is still here.\"; live goes on to her menu.",
+                  "On main the heads in the talks before and after the quest are the shown variants', not the spawned NPCs'.",
+                  "The talks again, the topics and the refusals: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/the-forsaken-tower/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:7880cf747f0049b1a5e6c89c08dac5d5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 334",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The sealed case and the locks panel, interface 623 (t676 to t684); the jugs, Fill-jug's question (t713), the coolant and the furnace; the crank, the generator and the power grid (t951 to t1068); the notes, the table and the refinery; the fifteen moves of the pylons; both west stairs (t1090, t1698); the hammer."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7880cf747f0049b1a5e6c89c08dac5d5/?from=669&to=1705"
+                  },
+                  {
+                    "id": "rsprox.com:cbed7c4d713e4d48982bcdebf46c57e0",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-11",
+                    "worldActivity": "normal world 317",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (panel t828, Fill-jug t861, grid t1107 to t1198, stairs t1218 and t1859)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/cbed7c4d713e4d48982bcdebf46c57e0/?from=815&to=1866"
+                  },
+                  {
+                    "id": "rsprox.com:f99671c50f71449c8822fde429a62191",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-12",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The case left at its box (t770 to t774), a jug used on the dispenser (t1056), the hammer (t2683)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f99671c50f71449c8822fde429a62191/?from=760&to=2683"
+                  },
+                  {
+                    "id": "rsprox.com:1782b288b9004348bfb07c657de11ee6",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-11",
+                    "worldActivity": "normal world 575",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The case left at its box (t27393 to t27398), Check on the empty jugs, a jug used on the dispenser (t27707 to t27729), the hammer (t29449)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/1782b288b9004348bfb07c657de11ee6/?from=27380&to=29449"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main Continue on the sealed case closes it; live opens the locks panel.",
+                  "On main Fill-jug offers the 5-gallon jug only; live asks which.",
+                  "On main the west stairs land on a tile that depends on where the player stood.",
+                  "The grid's solution is the same in every run and only its first shuffle differs; the fluids' order differs per player, the riddle's frame does not.",
+                  "Wrong answers, Reset, the runic altar, the tinderbox and letter searches, lost items and interruptions: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/the-forsaken-tower/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:7880cf747f0049b1a5e6c89c08dac5d5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 334",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The reward on one tick: the memoir page, 6,000 coins, 500 Smithing and 500 Mining XP, jingle 154 and the scroll with its item, position and lines."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7880cf747f0049b1a5e6c89c08dac5d5/?from=1961&to=1966"
+                  },
+                  {
+                    "id": "rsprox.com:cbed7c4d713e4d48982bcdebf46c57e0",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-11",
+                    "worldActivity": "normal world 317",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/cbed7c4d713e4d48982bcdebf46c57e0/?from=2202&to=2208"
+                  },
+                  {
+                    "id": "rsprox.com:f99671c50f71449c8822fde429a62191",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-12",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, with the page's place in the pack."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f99671c50f71449c8822fde429a62191/?from=3065&to=3075"
+                  },
+                  {
+                    "id": "rsprox.com:1782b288b9004348bfb07c657de11ee6",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-11",
+                    "worldActivity": "normal world 575",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/1782b288b9004348bfb07c657de11ee6/?from=29906&to=29913"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main a lost memoir page is not given back (Wiki: Transcript:Lady Vulcana Lovakengj).",
+                  "The run energy refill, the rating prompt (interface 983) and varp 456 with the reward are not compared with main here.",
+                  "The journal, a full inventory and a lost page: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/the-forsaken-tower/README.md",
+                  "date": "2026-12-23"
+                }
               }
             ]
           }
