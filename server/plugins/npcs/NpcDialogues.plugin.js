@@ -24,7 +24,7 @@
  * box is continued and waits that many ticks before carrying on. A line's `pauseTicks`
  * closes the chatbox after it and waits that many ticks before the conversation carries on (a
  * scene between two lines); an overhead line's `overheadTicks` replaces the generic 2-tick wait
- * before the next step. Line, choice, action and hook events carry `startedOn`, the tile the player stood on as the talk
+ * before the next step. Line, menu, choice, action and hook events carry `startedOn`, the tile the player stood on as the talk
  * began (world/LastClick.js). "npc-dialogue:start" plays a named variant on demand
  * and returns an optional request.cancel handle scoped to that playback's chain/chatbox.
  * Speech, choices, random alternatives and named shops run through existing systems; a shop
@@ -1157,7 +1157,7 @@ function startDialogue(api, event, steps, branches = {}, context = {}) {
     const { step, rest, record } = menu;
     context.currentMenu = menu;
     const notice = {
-      player, npc: event.npc, npcId, definition, playing: context.playing,
+      player, npc: event.npc, startedOn, npcId, definition, playing: context.playing,
       prompt: step.prompt || "Select an option", warning: null, options: step.options || [],
       leaveOut, history: context.menuHistory, via, chosen: context.lastChoice ?? null,
     };
