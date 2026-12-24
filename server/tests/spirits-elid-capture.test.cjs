@@ -6,6 +6,8 @@
 const assert = require("node:assert/strict");
 const { before, after, test } = require("node:test");
 const h = require("./quest-capture-harness.cjs");
+const { ItemOnGroundManager } = require("../dist/game/entity/impl/grounditem/ItemOnGroundManager");
+const { GroundItemSpawnDefinitionLoader } = require("../dist/game/definition/loader/impl/GroundItemSpawnDefinitionLoader");
 
 const ANCESTRAL_KEY = 6792, BALLAD = 6793, ROBE_TOP = 6786, ROBE_BOTTOM = 6787;
 const INVISWALL = 38848;
@@ -15,6 +17,7 @@ const ALL_BITS = 0b1111111;
 before(async () => {
   h.key = "spirits_of_the_elid";
   await h.setup([[3354, 9558], [3347, 9533], [3371, 9311], [3424, 2930], [3371, 3129], [3374, 2905]], { definitions: true });
+  new GroundItemSpawnDefinitionLoader().load();
 });
 after(h.teardown);
 
@@ -449,4 +452,152 @@ test("a channel takes level 37, boosts counted (Wiki)", async (t) => {
     assert.equal(varbit(f, 1450), clears ? 1 : 0, `${boosted}/${base}`);
     assert.equal(said(f).some((text) => refused.test(text)), !clears);
   }
+});
+
+// --- The shrine, the robes, the key and the shoes ---
+
+const NEEDLE = 1733, THREAD = 1734, TORN_TOP = 6788, TORN_BOTTOM = 6789, SHOES = 6790, SOLE = 6791, KNIFE = 946, STATUETTE = 6785;
+const CUPBOARD = [3420, 2930];
+const has = (f, id) => f.player.getInventory().getAmount(id);
+/** The item boxes (objectbox, 193) the player was sent: [item, words]. */
+const shownBox = (f) => {
+  const current = f.player.getDialogueManager().getCurrent?.();
+  return current?.constructor?.name === "ItemStatementDialogue" ? [current.itemId, current.getText()] : null;
+};
+const useOn = (f, a, b) => f.connection.dispatch([{ type: "inventory_use_on", slot: f.player.getInventory().getSlotForItemId(a), itemId: a,
+  target: { kind: "inventory", slot: f.player.getInventory().getSlotForItemId(b), itemId: b } }]);
+/** Continues every box, listing each. */
+async function boxes(f) {
+  const seen = [];
+  for (let i = 0; i < 6 && shownBox(f); i++) {
+    seen.push(shownBox(f));
+    await h.continueLine(f);
+  }
+  return seen;
+}
+
+test("the shrine cupboard opens, and gives the torn robes one box at a time (3bcd4d93 t878-889)", async (t) => {
+  const f = actor(t, { stage: 20, at: [3422, 2930, 0] });
+  const at = await arrive(f, [3421, 2930], () => click(f, 10384, CUPBOARD));
+  h.ticks(f, 4);
+  assert.deepEqual([animated(f, 536)[0] - at, sounded(f, 58)[0] - at], [2, 2]);
+  assert.equal(locAt(CUPBOARD, 10), 10385);
+  await click(f, 10385, CUPBOARD, 2);
+  h.ticks(f, 3);
+  assert.deepEqual(shownBox(f), [TORN_TOP, "You find a torn robe top."]);
+  assert.deepEqual([has(f, TORN_TOP), has(f, TORN_BOTTOM)], [1, 0], "the bottoms come with their own box");
+  await h.continueLine(f);
+  assert.deepEqual(shownBox(f), [TORN_BOTTOM, "You find some torn robe bottoms."]);
+  await h.continueLine(f);
+  assert.deepEqual([has(f, TORN_TOP), has(f, TORN_BOTTOM), h.stage(f)], [1, 1, 20]);
+  assert.equal(locAt(CUPBOARD, 10), 10385, "searching leaves it as it was, for the next player too");
+  await click(f, 10385, CUPBOARD, 2);
+  h.ticks(f, 3);
+  assert.equal(shownBox(f), null);
+  assert.equal(said(f).at(-1), "You search the cupboard but find nothing.");
+});
+
+test("a search gives only the pieces the player lacks (79a10e32 t3402), wherever they keep the others", async (t) => {
+  const both = [[TORN_TOP, "You find a torn robe top."], [TORN_BOTTOM, "You find some torn robe bottoms."]];
+  const open = async (f) => { await click(f, locAt(CUPBOARD, 10), CUPBOARD); h.ticks(f, 4); await click(f, 10385, CUPBOARD, 2); h.ticks(f, 3); };
+  const search = async (f) => { if (locAt(CUPBOARD, 10) === 10385) { await click(f, 10385, CUPBOARD, 2); h.ticks(f, 3); } else await open(f); return boxes(f); };
+  assert.deepEqual(await search(actor(t, { stage: 20, at: [3421, 2930, 0], items: [TORN_TOP] })), [both[1]]);
+  assert.deepEqual(await search(actor(t, { stage: 20, at: [3421, 2930, 0], items: [ROBE_BOTTOM] })), [both[0]]);
+  const worn = actor(t, { stage: 20, at: [3421, 2930, 0] });
+  wear(worn);
+  assert.deepEqual(await search(worn), []);
+  const banked = actor(t, { stage: 20, at: [3421, 2930, 0] });
+  banked.player.getBank(0).adds(ROBE_TOP, 1);
+  assert.deepEqual(await search(banked), [both[1]]);
+  assert.deepEqual(await search(actor(t, { stage: 0, at: [3421, 2930, 0] })), [], "not before the quest");
+});
+
+test("with room for one piece the other falls at the player's feet, and another search finds another (6c40d2b0 t1374-1392)", async (t) => {
+  const BUCKET = 1925;
+  const f = actor(t, { stage: 20, at: [3421, 2930, 0], items: Array(27).fill(BUCKET) });
+  if (locAt(CUPBOARD, 10) !== 10385) { await click(f, 10384, CUPBOARD); h.ticks(f, 4); }
+  const fallen = () => ItemOnGroundManager.ownedBy(f.player.getUsername()).filter((item) => item.getItem().getId() === TORN_BOTTOM && String([item.getPosition().getX(), item.getPosition().getY()]) === "3421,2930").length;
+  await click(f, 10385, CUPBOARD, 2);
+  h.ticks(f, 3);
+  assert.deepEqual((await boxes(f)).map(([item]) => item), [TORN_TOP, TORN_BOTTOM]);
+  assert.deepEqual([has(f, TORN_TOP), has(f, TORN_BOTTOM), fallen()], [1, 0, 1]);
+  await click(f, 10385, CUPBOARD, 2);
+  h.ticks(f, 3);
+  assert.deepEqual((await boxes(f)).map(([item]) => item), [TORN_BOTTOM]);
+  assert.equal(fallen(), 2);
+});
+
+test("the needle mends each robe: box, animation, sound and 4 Crafting experience, one reel for both (3bcd4d93 t900, t914)", async (t) => {
+  for (const [torn, mended, sequence] of [[TORN_TOP, ROBE_TOP, 2913], [TORN_BOTTOM, ROBE_BOTTOM, 2914]]) {
+    for (const swap of [false, true]) {
+      const f = actor(t, { stage: 20, at: [3421, 2930, 0], items: [NEEDLE, THREAD, torn] });
+      const before = xp(f, "CRAFTING");
+      await useOn(f, swap ? torn : NEEDLE, swap ? NEEDLE : torn);
+      h.tick(f);
+      assert.deepEqual(shownBox(f), [mended, "You mend the robes."]);
+      assert.deepEqual([has(f, torn), has(f, mended), has(f, THREAD)], [0, 1, 1]);
+      assert.deepEqual([animated(f, sequence).length, sounded(f, 2591).length, xp(f, "CRAFTING") - before], [1, 1, 4]);
+    }
+  }
+  const f = actor(t, { stage: 20, at: [3421, 2930, 0], items: [NEEDLE, TORN_TOP] });
+  await useOn(f, NEEDLE, TORN_TOP);
+  h.tick(f);
+  assert.deepEqual([has(f, TORN_TOP), has(f, ROBE_TOP)], [1, 0], "not without thread");
+});
+
+const groundAt = (id) => h.core.World.getItems().filter((item) => item.getItem().getId() === id && !item.isPendingRemoval?.())
+  .map((item) => [item.getPosition().getX(), item.getPosition().getY()].join());
+
+test("one key on the shrine's table and one pair of shoes by the mayor's door, whatever the stage", (t) => {
+  for (const stage of [0, 20, 40, 55, 60]) {
+    const f = actor(t, { stage, at: [3432, 2925, 0] });
+    h.PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername() });
+    h.ticks(f, 2);
+    assert.deepEqual(groundAt(ANCESTRAL_KEY), ["3432,2928"], `stage ${stage}`);
+    assert.deepEqual(groundAt(SHOES), ["3439,2913"], `stage ${stage}`);
+  }
+});
+
+test("the key is telegrabbed at any stage, never taken by hand, and is back three ticks later (3bcd4d93 t934-937) (#5275)", async (t) => {
+  const { CacheDefinitions, ItemIdentifiers, Location } = h.core;
+  const spell = CacheDefinitions.getSpellByName("Telekinetic Grab");
+  const table = () => ItemOnGroundManager.getGroundItem(null, ANCESTRAL_KEY, new Location(3432, 2928, 0), null);
+  const pass = (f) => { h.tick(f); ItemOnGroundManager.process(); };
+  for (const stage of [20, 25, 60]) {
+    const f = actor(t, { stage, at: [3429, 2928, 0], items: [ItemIdentifiers.LAW_RUNE, ItemIdentifiers.AIR_RUNE] });
+    level(f, "MAGIC", 33);
+    await f.connection.dispatch([{ type: "ground_item_action", itemId: ANCESTRAL_KEY, x: 3432, y: 2928, option: "Take" }]);
+    for (let i = 0; i < 6; i++) pass(f);
+    assert.equal(has(f, ANCESTRAL_KEY), 0);
+    f.player.moveTo(new Location(3429, 2928, 0));
+    await f.connection.dispatch([{ type: "spell_on_ground", spellWidget: spell.widgetId, spellChild: -1, spellItemId: spell.itemId, groundItemId: ANCESTRAL_KEY, x: 3432, y: 2928 }]);
+    for (let i = 0; i < 12 && !has(f, ANCESTRAL_KEY); i++) pass(f);
+    assert.equal(has(f, ANCESTRAL_KEY), 1, `stage ${stage}`);
+    assert.equal(table(), null);
+    let back = 0;
+    while (!table() && back < 10) { pass(f); back++; }
+    assert.equal(back, 3);
+    assert.equal(h.stage(f), stage);
+  }
+});
+
+test("the knife takes two soles from the shoes, in a box (3bcd4d93 t1611)", async (t) => {
+  const f = actor(t, { stage: 40, at: [3431, 2915, 0], items: [KNIFE, SHOES] });
+  await useOn(f, KNIFE, SHOES);
+  h.tick(f);
+  assert.deepEqual(shownBox(f), [SOLE, "You remove the soles from the shoes."]);
+  assert.deepEqual([has(f, SHOES), has(f, SOLE)], [0, 2]);
+});
+
+test("the ballad and the statuette are handed over in boxes (3bcd4d93 t858, t1737)", async (t) => {
+  const f = actor(t, { stage: 10, at: [3441, 2932, 0] });
+  await h.talk(f, h.spawn(f, 4745, [3442, 2932, 0]));
+  const picks = ["I am trying to find out the cause of this town's curse.", "River spirits, what are they?"];
+  for (let i = 0; i < 20 && !shownBox(f); i++) h.shown(f).who === "menu" ? await h.choose(f, picks.shift()) : await h.continueLine(f);
+  assert.deepEqual([shownBox(f), has(f, BALLAD), h.stage(f)], [[BALLAD, "Ghaslor hands you a scroll."], 1, 20]);
+
+  const g = actor(t, { stage: 50, at: [3371, 9319, 0], items: [SOLE, SOLE], attributes: { [BITS]: ALL_BITS | (1 << 7) } });
+  await h.talk(g, h.spawn(g, 4738, [3371, 9320, 0]));
+  for (let i = 0; i < 6 && !shownBox(g); i++) await h.continueLine(g);
+  assert.deepEqual([shownBox(g), has(g, SOLE), has(g, STATUETTE), h.stage(g)], [[STATUETTE, "You trade the sole for the statuette."], 1, 1, 55]);
 });
