@@ -26,7 +26,7 @@
  * hammer, saw, a regular beer; rewards: 2 Quest points, 1,000 Construction, 500 Crafting, 500 Thieving and
  * Creature Creation access). "Ours:" marks what neither source covers.
  */
-const { died } = require("../../world/Landing");
+const { onTheWay } = require("../../world/Landing");
 const Saws = require("../../items/Saws");
 const { createPuzzles } = require("../toweroflife/Puzzles.TowerOfLife");
 const { createScenes } = require("../toweroflife/Scenes.TowerOfLife");
@@ -129,6 +129,7 @@ module.exports = function registerTowerOfLifeQuest(api) {
   const CRATE_TICKS = 8;
   const PLANT_TICKS = 5;
   const BUILD_TICKS = 4;
+  const STAY_RADIUS = 2;
   /** Ours: the capture found the trousers on the seventh plant searched; the Wiki gives no rate. */
   const TROUSERS_CHANCE = 4;
   const BECKON_MESSAGE = "Try the beckon emote while wearing an item of builders' clothing!";
@@ -297,6 +298,16 @@ module.exports = function registerTowerOfLifeQuest(api) {
     }));
   }
 
+  /**
+   * For what comes some ticks after a click (a search, a build, a puzzle's last move): called at the click, it returns
+   * the check for the result, whether the player is alive and still there. Ours: a step or two away still counts.
+   */
+  function staying(player) {
+    const [x, y, z] = [player.getLocation().getX(), player.getLocation().getY(), player.getLocation().getZ()];
+    const unmoved = onTheWay(player);
+    return () => unmoved() && player.isTeleportingReturn?.() !== true && atTile(player.getLocation(), { x, y, z }, STAY_RADIUS);
+  }
+
   function atTile(location, tile, radius = 0) {
     return Boolean(location) &&
       Math.abs((location.x ?? location.getX?.()) - tile.x) <= radius &&
@@ -358,7 +369,7 @@ module.exports = function registerTowerOfLifeQuest(api) {
     statements(player, boxes);
   }
 
-  const Puzzles = createPuzzles(api, { sendVarbit, working: machineWorking });
+  const Puzzles = createPuzzles(api, { sendVarbit, staying, working: machineWorking });
 
   const hasHammer = (player) => holdsAny(player, HAMMER_ITEM_IDS);
   /** Held or wielded, Amy's saw included (items/Saws.js, the one rule for a saw). */
@@ -392,9 +403,22 @@ module.exports = function registerTowerOfLifeQuest(api) {
     // The materials go with the progress, four ticks after the swing (capture ticks 2428-2432).
     const build = { machine };
     building.set(player, build);
-    event.wait = (resume) => later(player, BUILD_TICKS, () => {
+    const here = staying(player);
+    event.wait = (resume) => holdBuild(player, build, here, resume);
+  }
+
+  /** The build's four ticks, the chat closed; the materials go and the talk carries on only for a player still there. */
+  function holdBuild(player, build, here, resume) {
+    const { machine } = build;
+    const manager = player.getDialogueManager();
+    const waiting = manager.getCurrent?.();
+    later(player, BUILD_TICKS, () => {
       if (building.get(player) !== build) return;
       building.delete(player);
+      if (!here()) {
+        if (waiting && manager.getCurrent?.() === waiting) manager.reset?.();
+        return;
+      }
       if (machineProgress(player, machine) !== MACHINE_UNFINISHED) return;
       const short = missingMaterial(player, machine);
       if (short) {
@@ -877,8 +901,10 @@ module.exports = function registerTowerOfLifeQuest(api) {
     player.sendMessage("You search the plant...");
     player.performAnimation(new Animation(ANIM.SEARCH_PLANT));
     const found = stage >= STAGE.OUTFIT && Math.floor(Math.random() * TROUSERS_CHANCE) === 0;
+    const here = staying(player);
     later(player, PLANT_TICKS, () => {
       busy.delete(player);
+      if (!here()) return;
       if (!found) {
         player.sendMessage("Nope, nothing here.");
         player.performAnimation(new Animation(ANIM.SHRUG));
@@ -988,8 +1014,10 @@ module.exports = function registerTowerOfLifeQuest(api) {
     player.getPacketSender().sendGraphic(new Graphic(RUMMAGE_GFX, 20, 20), event.object?.getLocation?.() ?? event.location);
     // Ours: the Wiki says a search can come up empty; all 35 of the capture's found something. After the quest the
     // search plays the same and finds one missing costume piece.
+    const here = staying(player);
     later(player, CRATE_TICKS, () => {
       busy.delete(player);
+      if (!here()) return;
       const itemId = afterQuest ? missingPiece(player) : crateItemId;
       if (itemId === undefined || !giveItem(player, itemId)) return;
       player.sendMessage("You found something!");
@@ -1042,7 +1070,9 @@ module.exports = function registerTowerOfLifeQuest(api) {
     if (hasFlag(player, FLAG_TRAPDOOR)) return true;
     player.performAnimation(new Animation(ANIM.PICK_UP));
     player.getPacketSender().sendSound(SOUND.TRAPDOOR_OPEN, 1, 40);
+    const here = staying(player);
     later(player, 1, () => {
+      if (!here()) return;
       setFlag(player, FLAG_TRAPDOOR);
       sendVarbit(player, VARBIT_TRAPDOOR, 1);
     });
@@ -1094,9 +1124,10 @@ module.exports = function registerTowerOfLifeQuest(api) {
     if (busy.get(player)) return;
     busy.set(player, true);
     player.performAnimation(new Animation(ANIM.PICK_UP));
+    const here = staying(player);
     later(player, 1, () => {
       busy.delete(player);
-      if (!died(player)) player.moveTo(new Location(...DUNGEON_LANDING));
+      if (here()) player.moveTo(new Location(...DUNGEON_LANDING));
     });
   }
 
@@ -1287,6 +1318,7 @@ module.exports = function registerTowerOfLifeQuest(api) {
 
   function handleLogout({ player }) {
     building.delete(player);
+    busy.delete(player);
     Scenes.logout(player);
     mindTalk.delete(player);
   }

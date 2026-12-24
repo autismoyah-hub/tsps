@@ -213,6 +213,9 @@ belong in osrsreboxed-db's dialogue corrections.
 
 ## Ours
 
+- What comes some ticks after a click (a plant's or a crate's search, a machine's build, a puzzle's last move, the trapdoor)
+  comes only to a player who is alive and within two tiles of where they clicked: otherwise nothing is given, spent or moved
+  on. A puzzle solved that way works at the next Fix.
 - The trousers turn up on one search in four (the capture's seventh; no Wiki rate).
 - After the quest, 'Black-eye' takes a worn hard hat as carried: his page names only the bank and the inventory,
   and the Wiki (Hard hat) hands out another only once it is destroyed or lost.
