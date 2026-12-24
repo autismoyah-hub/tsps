@@ -30351,66 +30351,220 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
+              "varp:992",
+              "varbit:9654",
               "text:What Lies Below"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "eedb5ae1c9401497c3aa3b2ec3db733f5b7cb242",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising What Lies Below core flows, refusal/failure states, and logout/recovery edge cases."
+                "Try to start without 35 Runecraft or Rune Mysteries.",
+                "Open the quest journal at every step and after completion.",
+                "Operate the beacon ring while King Roald still has 5 or more hitpoints, and at 2 to 4.",
+                "Leave the fight by its door, die in it, and log out in it.",
+                "Provoke Surok before speaking to Zaff, and search the history bookcase again after taking the book.",
+                "Lose the folder, the letters, the wand and the ring, and ask for each again."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:3250b9889ded4cc6aeac858add7d569b",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-07",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 992: 10 with the start (t15268), 25 and 30 with the hand-in (t15693, t15710), 40, 45 and 50 at Surok (t15829-15903), 80 with Rat (t16642), 110 with Zaff (t16940), 120 as the fight starts (t16971), 150 with the reward (t17373)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3250b9889ded4cc6aeac858add7d569b/?from=15200&to=17375"
+                  },
+                  {
+                    "id": "rsprox.com:38f9b57f0467402589c594a3266f8584",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 992: 10 (t363), the folder's five pages (t383-576), 20, 25 and 30 (t576-605), 45 and 50 (t732-770), 55 (t1380), 80 and 81 (t1796), 110 (t1822), 120 (t2132), 140 (t2262)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/38f9b57f0467402589c594a3266f8584/?from=220&to=2284"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Live passes through stage 46 between 45 and 50 (3250b988 t15903, 38f9b57f t770); main does not send it.",
+                  "A refused start for a missing requirement: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/what-lies-below/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:3250b9889ded4cc6aeac858add7d569b",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-07",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk from Rat's start to Rat's thanks, with its chat animations; Surok's \"Now I am ready to use the spell...\" after \"Go on, then!\" (t15872)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3250b9889ded4cc6aeac858add7d569b/?from=15200&to=17375"
+                  },
+                  {
+                    "id": "rsprox.com:38f9b57f0467402589c594a3266f8584",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The start, the hand-in, Surok's talks (\"Now I am ready...\" t745), Zaff's briefing and the arrest. Surok says \"Never you mind! It's a secret!\" (t717) where the others have the transcript's words."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/38f9b57f0467402589c594a3266f8584/?from=220&to=2284"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main \"Now I am ready to use the spell...\" is missing when Surok is not asked \"Is it a BIG secret?\".",
+                  "On main Rat's talk after the quest has the default chat animation (rsprox.net 3172 t1989-1994 has others).",
+                  "Lost items asked for again, and Surok throwing the player out before Zaff: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/what-lies-below/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:3250b9889ded4cc6aeac858add7d569b",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-07",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The dig (t16068-16088), the wand at the Chaos Altar (t16236-16241), the fight from \"Uh oh!\" (t16994), the summon message (t17089), the ring (t17094), Surok's attempt to teleport (t17131) and the library lighting up again (t17158-17167)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3250b9889ded4cc6aeac858add7d569b/?from=16060&to=17170"
+                  },
+                  {
+                    "id": "rsprox.com:38f9b57f0467402589c594a3266f8584",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-16",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The fight from \"Uh oh!\" (t2159), the King left on 3 hitpoints without a message (t2204), the message (t2207), the ring (t2215), the library lighting up again (t2280)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/38f9b57f0467402589c594a3266f8584/?from=2132&to=2284"
+                  },
+                  {
+                    "id": "rsprox.com:fe9462fb57a747cdbbe5fff686fa6cdc",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-21",
+                    "worldActivity": "normal world 494",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The fight from \"Uh oh!\" (t5943), the summon message with the attack (t5995) before its hit (t5997), the ring (t6001)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/fe9462fb57a747cdbbe5fff686fa6cdc/?from=5900&to=6070"
+                  },
+                  {
+                    "id": "rsprox.com:4a6117ebb0944aeb8ee1dba0a96257e7",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-02",
+                    "worldActivity": "normal world 333",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The fight from \"Uh oh!\" (t2253), the summon message with the attack (t2290) before its hit (t2292), the ring (t2296)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4a6117ebb0944aeb8ee1dba0a96257e7/?from=2236&to=2430"
+                  },
+                  {
+                    "id": "rsprox.com:e091c3bf9367492eb886d2d1355a297e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-18",
+                    "worldActivity": "normal world 334",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The fight from \"Uh oh!\" (t1709), the summon message with the attack (t1750) before its hit (t1752), hits of 0 on him from then on (t1757-1767)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/e091c3bf9367492eb886d2d1355a297e/?from=1690&to=1840"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main King Roald attacks without waiting for \"Uh oh!\" to be continued, and his shouts count from the attack.",
+                  "On main the summon message comes when a landed hit leaves him below 5 hitpoints; live sends it with the attack that leaves him on 1, before it lands.",
+                  "On main the King's last hitpoint shows in the splat and each later hit is a 1; live shows 0.",
+                  "On main Surok tries to teleport away a tick early, and the library lights up again without the message to continue.",
+                  "On main Surok is still in the library after Defender of Varrock (rsprox.net 1636 t3534 hides him).",
+                  "On main the dig, the climb and the fade before the fight go on for a player who has been moved away.",
+                  "Live fades in once the client has rebuilt the map (2 ticks in 3250b988, 6 in 38f9b57f); main waits a fixed time.",
+                  "The ring used too soon, leaving by the fight's door, a death in the fight: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/what-lies-below/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:3250b9889ded4cc6aeac858add7d569b",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-07",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The quest scroll with its four lines, 1 quest point, the ring at zoom 400 and jingle 152 (t17373)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/3250b9889ded4cc6aeac858add7d569b/?from=17370&to=17375"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the scroll shows the ring at another size.",
+                  "The quest journal: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/what-lies-below/README.md",
+                  "date": "2026-12-23"
+                }
               }
             ]
           }
