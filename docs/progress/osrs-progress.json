@@ -23694,61 +23694,396 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
+              "varp:307",
               "text:Nature Spirit"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "397daa4ee8c0b442331512dd4e6ebfdbd1b2f2d1",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
-            "wikiConflicts": [],
+            "wikiConflicts": [
+              "The quest page says the island is safe from both swamp decay and ghasts; a ghast that drifted over rots food there (f2d78b67 t10462) and another just misses (t10406). Only the decay is turned away.",
+              "Swamp decay: the Wiki says a running timer goes on when the player leaves and comes back; coming into the map zone by the southern bridge (3424-3431, 3328-3335) starts its two minutes again (f2d78b67 t11236-11437, e4757109 t1832-2033, 59a6ff70 t1812-2013, rsprox.net 1635 t26-227, 1638 t4388-4589).",
+              "Swamp decay: the Wiki says a carried blessed sickle stops the timer from starting; after a login in that zone with it the strike's line comes every 200 ticks (d3035462 t200, t400)."
+            ],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Nature Spirit core flows, refusal/failure states, and logout/recovery edge cases."
+                "Talk to Filliman without the amulet of ghostspeak, and take the other answers in every menu of his and Drezel's.",
+                "Cast the Bloom and pick nothing; lay one offering without the other, a wrong item on each stone, and log out before the ritual.",
+                "Lose the mirror, the journal, the spell, the pouch and the blessed sickle, and ask for each again.",
+                "Fill the druid pouch from a pack that holds more than three pears, stems and fungi mixed.",
+                "Die, teleport and log out during the ritual, the transformation, the sickle's blessing and the altar scene; kill a revealed ghast with a ring of recoil.",
+                "Open the quest journal at stages 15, 45, 70 without a sickle and 80."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:246a75687d774303bc4aab9b9ebc6378",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-07",
+                    "worldActivity": "normal world 310",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 307: 10 with the warning's Enter (t4021), 20 (t4176), 25 (t4226), 30 as \"It's all coming back to me now...\" is continued (t4295), 35 (t4324), 40 (t4402), 45 (t4488), 50 (t4491), 55 (t4618), 60 (t4637), 65 (t4647), 70 (t4666), 75 (t4695)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/246a75687d774303bc4aab9b9ebc6378/?from=3930&to=5040"
+                  },
+                  {
+                    "id": "rsprox.com:f2d78b6760e1404bb83717557c94b738",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-17",
+                    "worldActivity": "normal world 457",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 307: the sickle's Bloom 80 (t11245), its first produce 85 (t11252), the first pouch 90 (t11288), a ghast each 95, 100, 105 (t11380, t11551, t11638), the end 110 (t11704)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f2d78b6760e1404bb83717557c94b738/?from=10170&to=11724"
+                  },
+                  {
+                    "id": "rsprox.com:872da6770b9641a98281604eaccb5339",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-07",
+                    "worldActivity": "normal world 440",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 307: 5 with the food box (t724), 10 with the warning's Enter (t799)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/872da6770b9641a98281604eaccb5339/?from=660&to=1947"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "On main the swamp gate opens without its warning screen, and the journal goes and stage 30 comes when the journal is handed over, not as the line about it is continued.",
+                  "On main a ghast counts when it is gone, not as it starts to fall.",
+                  "A refused start: no public recording found."
                 ]
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:b63de824bdba4e69aa92d65753388aa8",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-16",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Drezel's request and reminder, all of Filliman's talks by the shortest route, the farewell after the scroll (t3856)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b63de824bdba4e69aa92d65753388aa8/?from=2940&to=3870"
+                  },
+                  {
+                    "id": "rsprox.com:e4757109cfba4f7b90d7db9c82e2833d",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-14",
+                    "worldActivity": "normal world 464",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The fungus shown from the pack (t1437-1456), \"Aha, yes, that seems right well done!\" at each stone (t1468, t1480)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/e4757109cfba4f7b90d7db9c82e2833d/?from=480&to=2140"
+                  },
+                  {
+                    "id": "rsprox.com:246a75687d774303bc4aab9b9ebc6378",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-07",
+                    "worldActivity": "normal world 310",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The fungus already on its stone (t4607-4618)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/246a75687d774303bc4aab9b9ebc6378/?from=3930&to=5040"
+                  },
+                  {
+                    "id": "rsprox.com:7be30aa0934f4aec9d0b9a04a7b9769f",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-04",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Drezel after the blessing (t7684-7705)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7be30aa0934f4aec9d0b9a04a7b9769f/?from=7030&to=8530"
+                  },
+                  {
+                    "id": "rsprox.com:bf485a952c0e4e8f80e94685235f2e6e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The whole route's talks."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/bf485a952c0e4e8f80e94685235f2e6e/?from=1380&to=2520"
+                  },
+                  {
+                    "id": "rsprox.com:59a6ff70e49b49f29d121f34b536292e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 610",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The whole route's talks."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/59a6ff70e49b49f29d121f34b536292e/?from=610&to=2090"
+                  },
+                  {
+                    "id": "rsprox.com:f2d78b6760e1404bb83717557c94b738",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-17",
+                    "worldActivity": "normal world 457",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The whole route's talks."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f2d78b6760e1404bb83717557c94b738/?from=10170&to=11724"
+                  },
+                  {
+                    "id": "rsprox.com:872da6770b9641a98281604eaccb5339",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-07",
+                    "worldActivity": "normal world 440",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The talks from the request to the transformation."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/872da6770b9641a98281604eaccb5339/?from=660&to=1947"
+                  },
+                  {
+                    "id": "rsprox.com:d30354628ae147f1862ab1a8685d2e2a",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-07",
+                    "worldActivity": "normal world 543",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The Nature Spirit's last talk and farewell (t473-532)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/d30354628ae147f1862ab1a8685d2e2a/?from=0&to=540"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "On main every line has the default chat animation; the recordings agree on 81 lines, one of which (\"Ok thanks.\") is known for one talk only.",
+                  "On main the farewell comes before the scroll is closed, and the player shows Filliman a fungus that already lies on its stone.",
+                  "The other answers of the menus, the talks without the amulet and for lost items: no public recording found."
                 ]
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:b63de824bdba4e69aa92d65753388aa8",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-16",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The swamp gate's warning (t3034-3036, t3363-3366), the ritual (t3524-3530), the pouch's last charge (t3768), a pouch used on a ghast that stands still (t3683, t3734, t3768)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b63de824bdba4e69aa92d65753388aa8/?from=2940&to=3870"
+                  },
+                  {
+                    "id": "rsprox.com:f2d78b6760e1404bb83717557c94b738",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-17",
+                    "worldActivity": "normal world 457",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The ritual, transformation and altar scenes with their stars, a ghast on the island (t10406, t10462), swamp decay's timer (t11236-11437)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f2d78b6760e1404bb83717557c94b738/?from=10170&to=11724"
+                  },
+                  {
+                    "id": "rsprox.com:246a75687d774303bc4aab9b9ebc6378",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-07",
+                    "worldActivity": "normal world 310",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Offerings laid with Filliman away (t4594-4602), Filliman beside the water (t4653), the aura in the grotto (t4962)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/246a75687d774303bc4aab9b9ebc6378/?from=3930&to=5040"
+                  },
+                  {
+                    "id": "rsprox.com:e4757109cfba4f7b90d7db9c82e2833d",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-14",
+                    "worldActivity": "normal world 464",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The Bloom at the log (t1378-1388), the sickle's Bloom, the pouch (t1734), the aura in the grotto (t1650), the sickle's line for a strike (t2033), Ulizius's cry (t1160)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/e4757109cfba4f7b90d7db9c82e2833d/?from=480&to=2140"
+                  },
+                  {
+                    "id": "rsprox.com:7be30aa0934f4aec9d0b9a04a7b9769f",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-04",
+                    "worldActivity": "normal world 409",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The transformation (t8026-8028), the blessing (t8071-8076), three ghasts (t8256, t8320, t8386)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7be30aa0934f4aec9d0b9a04a7b9769f/?from=7030&to=8530"
+                  },
+                  {
+                    "id": "rsprox.com:59a6ff70e49b49f29d121f34b536292e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 610",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Three ghasts (t1809, t1893, t1992), the aura on its due tick (t2013)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/59a6ff70e49b49f29d121f34b536292e/?from=610&to=2090"
+                  },
+                  {
+                    "id": "rsprox.com:bf485a952c0e4e8f80e94685235f2e6e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 309",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The Bloom, the pouch filled (t2241), the pouch lying in the grotto (t2138-2155)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/bf485a952c0e4e8f80e94685235f2e6e/?from=1380&to=2520"
+                  },
+                  {
+                    "id": "rsprox.com:d30354628ae147f1862ab1a8685d2e2a",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-07",
+                    "worldActivity": "normal world 543",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The pouch answering a ghast's attack (t27, t186, t342), the sickle's line (t200, t400), the altar scene (t493)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/d30354628ae147f1862ab1a8685d2e2a/?from=0&to=540"
+                  },
+                  {
+                    "id": "rsprox.com:872da6770b9641a98281604eaccb5339",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-07",
+                    "worldActivity": "normal world 440",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Two ghasts' attacks on one tick (t1536), the crossing's fall (t904, t1215)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/872da6770b9641a98281604eaccb5339/?from=660&to=1947"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "On main the gate shows no warning, Filliman always comes to one tile of the grotto, the ritual is cast once, the stars take one time however far they fly, and the offerings never lie on their stones.",
+                  "On main a ghast attacks from up to 8 tiles every 12 to 30 ticks; recorded: from up to 4, 26 ticks apart.",
+                  "On main the swamp decay's timer does not start again at the southern bridge, strikes during a talk, ends in the grotto and stops with the blessed sickle.",
+                  "Live keeps one ghast that changes type in place; ours spawns a form only its owner sees.",
+                  "The order the pouch takes its produce in (Wiki: pears, stems, fungi): no public recording found that tells."
                 ]
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:b63de824bdba4e69aa92d65753388aa8",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-16",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The end: 110, the scroll and its lines, the farewell once it is closed (t3842-3861)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b63de824bdba4e69aa92d65753388aa8/?from=2940&to=3870"
+                  },
+                  {
+                    "id": "rsprox.com:d30354628ae147f1862ab1a8685d2e2a",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-07",
+                    "worldActivity": "normal world 543",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The end (t493-532)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/d30354628ae147f1862ab1a8685d2e2a/?from=0&to=540"
+                  },
+                  {
+                    "id": "rsprox.com:f2d78b6760e1404bb83717557c94b738",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-17",
+                    "worldActivity": "normal world 457",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The end: quest points +2, the scroll with the blessed sickle at zoom 400 (t11704)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f2d78b6760e1404bb83717557c94b738/?from=10170&to=11724"
+                  },
+                  {
+                    "id": "rsprox.com:e4757109cfba4f7b90d7db9c82e2833d",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-14",
+                    "worldActivity": "normal world 464",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The end: quest points +2 (t2096)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/e4757109cfba4f7b90d7db9c82e2833d/?from=480&to=2140"
+                  },
+                  {
+                    "id": "rsprox.com:59a6ff70e49b49f29d121f34b536292e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 610",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The end: quest points +2 (t2046)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/59a6ff70e49b49f29d121f34b536292e/?from=610&to=2090"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "On main the scroll and its sound differ from the recorded ones.",
+                  "The journal's pages at stages 15, 45, 70 without a sickle and 80: no public recording found."
                 ]
               }
             ]
