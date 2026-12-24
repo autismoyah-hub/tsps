@@ -26,9 +26,8 @@ done. Rewards, a repeat talk and a relog held, as did a logout in the fade after
   save is still at 0, and leave 2 or above alone.
 - **fixed** After completion, Alina (12644) and Noah (12646) still played the quest-start
   dialogue. They now leave the square at stage 8, once the tail is done.
-- **open** The tail fails only by distance: spotted at 1 tile or closer, too far past 14.
-  There is no line of sight or look-back. Recording 1637 has no failed tail, so the
-  rules are unchanged.
+- **fixed** The tail failed only by distance. The guard now looks back at his five stops and sees
+  a player who has not hidden, as [the tail](#the-tail) says.
 - **fixed** The delegation, the bag guard and the eavesdrop were camera moves plus chat,
   with scene directions as game messages. They are now fades with the captured actors and
   shots, the eavesdrop starts without a door click, and speakers the Wiki names by
@@ -78,6 +77,29 @@ all five recordings.
 | --- | --- | --- |
 | Bandits 1 to 4 | (3208, 3422), (3222, 3430), (3244, 3429), (3237, 3427) | 1 stands facing east, 4 facing north |
 | Guards 5 to 10 | (3227, 3426), (3218, 3425), (3232, 3430), (3207, 3432), (3239, 3433), (3217, 3433) | all walk |
+
+### The tail
+
+Ticks count from the guard's first step (t206 in `fd0123f7`); the five complete tails have the same.
+
+| Stop | Tile | Arrives | Turns back | Walks on |
+| --- | --- | --- | --- | --- |
+| 1 | (3239, 3429) | 10 | 17, west | 25 |
+| 2 | (3243, 3412) | 43 | 50, north | 58 |
+| 3 | (3239, 3401) | 70 | 77, east | 85 |
+| 4 | (3243, 3389) | 105 | 112, west | 120 |
+| 5 | (3253, 3397) | 136 | 143, west | 151 |
+| Door | (3259, 3400) | 156 | stage 8 at 159 | |
+
+The player starts at (3226, 3428). `7c77a94f` fails twice: a tile from the walking guard (t8133), and in his view
+two tiles off as he looks back (t8225-8231). He turns to the player, says "Hey! What are you doing?" a tick later with "You
+failed to stay hidden from the guard." and a fade, and two ticks after that the player is at (3225, 3427) without him. The stage
+stays 6, and Alina's or Noah's talk starts the tail again.
+
+Ours, not recorded: how far he sees (10 tiles, as Carl in Sins of the Father) and that his view is the quarter he looks to (every
+recorded hiding place, 17 here and two more in rsprox.net 1637, is outside it or behind a wall); falling more than 14 tiles behind,
+which plays the same scene with the Wiki's message; that he walks through other NPCs, who cannot be in his way on live, where the tail is
+a private copy of the map; and that a login or a teleport during the tail leaves it to Alina and Noah.
 
 ## Runs
 
