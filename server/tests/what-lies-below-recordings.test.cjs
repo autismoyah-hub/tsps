@@ -3,7 +3,11 @@
 const { before, after, test } = require("node:test");
 const { h, assert, RAT, LIBRARY, SHOP, STATUE, TUNNEL, setup, enter, beside, play } = require("./what-lies-below-harness.cjs");
 
-before(setup);
+let PendingHit;
+before(async () => {
+  await setup();
+  ({ PendingHit } = require("../dist/game/content/combat/hit/PendingHit"));
+});
 after(h.teardown);
 
 const LETTER_GIVEN = 30, LETTER_BURNT = 40, SECRET = 45, BRIEFED = 50, ARREST = 110, FIGHT = 120, COMPLETE = 150;
@@ -317,6 +321,71 @@ async function ringForZaff(f) {
   await f.connection.dispatch([{ type: "inventory_action", widgetId: INVENTORY_WIDGET, option: "Operate", itemId: BEACON_RING,
     slot: f.player.getInventory().getSlotForItemId(BEACON_RING) }]);
 }
+
+const SUMMON = "Now would be a good time to summon Zaff!", HIT_DELAY = 3;
+
+/** The fight under way, the King at `hitpoints` and only the test's own hits on him. */
+async function fighting(t, hitpoints) {
+  const f = await facingTheKing(t);
+  await h.continueLine(f);
+  h.ticks(f, 2);
+  f.king.setHitpoints(hitpoints);
+  f.hints = [];
+  const send = f.player.sendMessage.bind(f.player);
+  f.player.sendMessage = (text) => { if (text === SUMMON) f.hints.push(f.tick); return send(text); };
+  return f;
+}
+
+/** A player's attack for `damage` this tick, landing HIT_DELAY ticks and an NPC's one later; returns the hit. */
+function strike(f, damage) {
+  const { CombatFactory } = h.core;
+  const hit = new PendingHit(f.player, f.king, CombatFactory.MELEE_COMBAT, { delay: HIT_DELAY, damage, rollAccuracy: false });
+  CombatFactory.addPendingHit(hit);
+  return hit;
+}
+
+/** Ticks on until such a hit has landed; the King's turn runs his hit queue, as World.process does. */
+function land(f) {
+  for (let i = 0; i < HIT_DELAY + 2; i++) {
+    h.tick(f);
+    f.king.getCombat().getHitQueue().process(h.core.World.getProcessCycle());
+  }
+}
+
+test("the summon message comes with the attack that leaves the King on 1, before it lands (38f9b57f ticks 2202-2209, 3250b988 17084-17091)", async (t) => {
+  const f = await fighting(t, 13);
+  strike(f, 10);
+  land(f);
+  assert.equal(f.king.getHitpoints(), 3);
+  assert.deepEqual(f.hints, [], "a hit that leaves him 3 brings no message");
+  const attack = f.tick;
+  strike(f, 9);
+  assert.deepEqual(f.hints, [attack]);
+  assert.equal(f.king.getHitpoints(), 3, "the hit is still on its way");
+  land(f);
+  assert.equal(f.king.getHitpoints(), 1);
+  strike(f, 9);
+  land(f);
+  assert.deepEqual(f.hints, [attack], "one message for the whole fight");
+});
+
+test("the ring works on the tick of the summon message, while the hit that brought it is on its way (71635062 ticks 2247-2248)", async (t) => {
+  const f = await fighting(t, 13);
+  const { BEACON_RING } = h.core.ItemIdentifiers;
+  strike(f, 12);
+  assert.deepEqual(f.hints, [f.tick]);
+  assert.equal(f.king.getHitpoints(), 13, "the hit is still on its way");
+  const from = f.tick, said = listen(f, from);
+  await f.connection.dispatch([{ type: "inventory_action", widgetId: INVENTORY_WIDGET, option: "Operate", itemId: BEACON_RING,
+    slot: f.player.getInventory().getSlotForItemId(BEACON_RING) }]);
+  land(f);
+  assert.equal(f.king.getHitpoints(), 13, "no blow lands during the cure");
+  const lines = await play(f, [], ({ text }) => text.startsWith("The king's mind"));
+  assert.match(lines.at(-1)?.text ?? "", /^The king's mind has been restored to him/);
+  assert.equal(Number(f.player.getAttribute("what-lies-below:failed")) || 0, 0, "the call was not too soon");
+  assert.equal(h.stage(f), FIGHT);
+  assert.ok(said.some(([, text]) => text === "Wh...!"));
+});
 
 /** Every overhead line of the fight's actors from here on, as [ticks since `from`, text]. */
 function listen(f, from) {
