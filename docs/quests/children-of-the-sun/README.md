@@ -115,6 +115,15 @@ a private copy of the map; and that a login or a teleport during the tail leaves
   the talk a scene held does not come back after a teleport or a death. After Escape the scene ends in the same way, or goes on whole if
   it had a step still to come. That is ours.
 
+### Varbits by line
+
+| Varbit | Changes with | `fd0123f7` |
+| --- | --- | --- |
+| 9646 to 1 | "Bah! Boring! What about you, stranger?" | t104 |
+| 9632 to 12 | "Alright, I'll get to it." | t507 |
+| 9632 to 18 | "Excellent! Let's get started then." | t652 |
+| 9632 to 22 | three ticks into the fade of "Itzla departs.", as he goes | t829 |
+
 ## Runs
 
 ### 2026-12-09 · agent · claude-opus-5-5
