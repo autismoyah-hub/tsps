@@ -116,6 +116,9 @@ name a recording by its first eight characters.
   1451,3173, then turns to him, and Itzla from 1453,3177 to 1453,3174, a tile a tick (7c529e18 t2703-2707, c01f812a
   t3123-3127, f767aa45 t10212-10216, 5cf2495e t14497-14501, 1695 t2389-2392). Both stood still. Ours:
   a player who dies, teleports or is moved during the battle or its aftermath stays where that takes them, and goes on by speaking to Itzla.
+- **fixed** A player who dies, teleports or is moved during the fountain, the judgement or the aftermath, or while the pocket,
+  the chest or Renu's feed takes its ticks, stays where that takes them, free and with the screen back, and speaks to the
+  same person to go on. Before, the scene could carry them off or speak to them there. Ours: no public recording shows it.
 - **open** In the battle live also plays the fight's area sounds for the pairs around the player.
 
 ## Runs

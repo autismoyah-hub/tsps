@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Twilight's Promise",
+  "note": "2026-12-24, branch fix/twilights-promise-rsprox-parity: a player who dies, teleports or is moved during one of the quest's scenes or timed errands is let go where that takes them, with nothing of the scene following. Ours; no public recording shows it. Existing task statuses are unchanged.",
+  "implementedIn": [
+    "server/tests/twilights-promise-leaving.test.cjs"
+  ]
+}
