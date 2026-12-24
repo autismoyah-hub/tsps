@@ -57,6 +57,8 @@ cargo hold (#4406), the shipyard and finale now follow that capture. Open items 
   early. None of them comes any more to a player who has left the helm or the ship, or is dying (ours; no public
   recording).
 - **fixed** Old Grog's stage came with his box, three ticks early.
+- **fixed** Stage 44 came a tick after the delivery (ef724086 tick 1702: the same tick), and a logout in between left 42 with
+  no port task, for good. Such a save has the task again at its next login (ours).
 - **fixed** Escape, the run orb, an emote, a side tab or a walk click broke off the salvage scene; they do nothing while a
   scene holds the player now (ours; no public recording).
 - **fixed** A death or a teleport in the dark still carried the player into the pub, aboard, to the shipyard or into the
