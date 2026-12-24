@@ -30179,66 +30179,298 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
+              "varp:65",
+              "npc:4179",
+              "npc:4180",
+              "npc:4181",
+              "npc:4182",
+              "npc:4183",
+              "obj:295",
+              "obj:296",
               "text:Waterfall Quest"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "eedb5ae1c9401497c3aa3b2ec3db733f5b7cb242",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
+            "docs": [
+              "docs/quests/waterfall-quest/README.md"
+            ],
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Waterfall Quest core flows, refusal/failure states, and logout/recovery edge cases."
+                "Talk to Hadley, before the quest, during it and after it. Talk to Gerald at stage 1, and again after reading the book and after the quest.",
+                "Talk to Hudon from the bank by Almera's house, before the quest, at stage 1 and later. Board the raft before the quest.",
+                "Open Golrie's gate without the key before the quest and after it; talk to Golrie with the pebble held, during the quest and after it.",
+                "Walk off while an arrival message is up on the first landing, before Hudon's or Gerald's talk.",
+                "Use the amulet on the statue before every rune is placed; use a rope on the rock from the island, going north.",
+                "Search the bookcase and Golrie's crate with a full inventory; leave the tomb's chest open until it shuts; fall with 8 hitpoints or fewer."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:e5579b81dc9c42dcace916ba2d46b71b",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-18",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 65: 1 with \"You've started a new quest\" as the player offers to look (t211), 2 as Hudon says \"I'm fine alone.\" (t241), 5 at the waterfall door (t1433), 8 at the statue (t1646).",
+                      "Varbit 9108 as Gerald names Hadley (t292), 9110 as Golrie gives the pebble away (t702)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/e5579b81dc9c42dcace916ba2d46b71b/?from=204&to=2188"
+                  },
+                  {
+                    "id": "rsprox.com:885e3d5b022c47b7b33b0f2f78374532",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 506",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 65: 2 (t2645), 5 (t3744), 8 (t3943), 10 (t3964). Varbits 9108 (t2708) and 9110 (t3344)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/885e3d5b022c47b7b33b0f2f78374532/?from=2592&to=3964"
+                  },
+                  {
+                    "id": "rsprox.com:cb02245d27f14bc1a5b372fa2eaf5110",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-19",
+                    "worldActivity": "normal world 394",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbits 9108 (t158) and 9110 (t1285)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/cb02245d27f14bc1a5b372fa2eaf5110/?from=60&to=1300"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main stage 2 comes only once \"I'm fine alone.\" is continued, and varbits 9108 and 9110 as those talks begin or the pebble is found.",
+                  "Varbit 9109 (Hadley): no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/waterfall-quest/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:e5579b81dc9c42dcace916ba2d46b71b",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-18",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Almera, Hudon, Gerald, Golrie at his gate and in his cell, with their chat animations."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/e5579b81dc9c42dcace916ba2d46b71b/?from=204&to=705"
+                  },
+                  {
+                    "id": "rsprox.com:885e3d5b022c47b7b33b0f2f78374532",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 506",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Hudon after the raft's message is continued (t2617-2620), Gerald after the barrel's (t2688-2693), Golrie."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/885e3d5b022c47b7b33b0f2f78374532/?from=2592&to=3370"
+                  },
+                  {
+                    "id": "rsprox.com:cb02245d27f14bc1a5b372fa2eaf5110",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-19",
+                    "worldActivity": "normal world 394",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Gerald after the barrel's message (t148-152) and Golrie."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/cb02245d27f14bc1a5b372fa2eaf5110/?from=148&to=1288"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the messages after a fade close by themselves after three ticks and hold the player.",
+                  "\"Hello, are you okay?\" has animation 567; e5579b81 t681 has 588.",
+                  "Hadley, Gerald at stage 1 and after the book, Hudon from across the river, Golrie with the pebble and his gate before and after the quest: Wiki transcripts only. On main they get another stage's talk, or \"I can't reach that!\".",
+                  "The varbit busy (12393) is not sent while a line waits."
+                ],
+                "audit": {
+                  "ref": "docs/quests/waterfall-quest/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:e5579b81dc9c42dcace916ba2d46b71b",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-18",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The raft, rope crossing, dead tree, barrel, the gate (open leaf 1548, t673-690), waterfall door, statue, the chalice's flood (t1663-1678), the raised room's way in (t2150-2154)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/e5579b81dc9c42dcace916ba2d46b71b/?from=222&to=2186"
+                  },
+                  {
+                    "id": "rsprox.com:885e3d5b022c47b7b33b0f2f78374532",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 506",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The gate (t3311-3313), the tomb, its chest giving a second amulet while one is worn (t3487-3492), the crate, the statue."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/885e3d5b022c47b7b33b0f2f78374532/?from=3303&to=3963"
+                  },
+                  {
+                    "id": "rsprox.com:991dc212bcc641f29cfe82234b933e6f",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-03",
+                    "worldActivity": "normal world 385",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The dead tree, waterfall door, crate key, dungeon exit and barrel."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/991dc212bcc641f29cfe82234b933e6f/?from=6342&to=6434"
+                  },
+                  {
+                    "id": "rsprox.com:96ae9772c0aa4fe697b6e4f7a5a0633c",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-07",
+                    "worldActivity": "normal world 312",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The rope crossing, dead tree, waterfall door, crate key, dungeon exit and barrel."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/96ae9772c0aa4fe697b6e4f7a5a0633c/?from=1960&to=2057"
+                  },
+                  {
+                    "id": "rsprox.com:7540d1398ade4e04aee69237b00be6fd",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The statue, the raised room's way out to 2566,9901 (t28277-28285), the dungeon exit and barrel."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7540d1398ade4e04aee69237b00be6fd/?from=28208&to=28344"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the chest is empty for a player wearing the amulet, the raised room's door moves the player out at once, to 2566,9900, and Golrie's open gate is 1991.",
+                  "After a move to another region live's second message waits for the client's map, three to eight ticks after the first; ours comes a tick after the move.",
+                  "The rope crossing back north, the statue before the runes, how long the chest stays open, full-inventory words at the bookcase and Golrie's crate, and whether the fall can kill: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/waterfall-quest/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:e5579b81dc9c42dcace916ba2d46b71b",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-18",
+                    "worldActivity": "normal world 662",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The journal at stage 8 (t1652); the scroll."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/e5579b81dc9c42dcace916ba2d46b71b/?from=1652&to=2188"
+                  },
+                  {
+                    "id": "rsprox.com:885e3d5b022c47b7b33b0f2f78374532",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 506",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The urn swapped in its slot, 2 diamonds, 2 gold bars, 40 mithril seeds, jingle 154, the scroll's lines and its urn at zoom 400, position 78,128 (t3964)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/885e3d5b022c47b7b33b0f2f78374532/?from=3955&to=3966"
+                  },
+                  {
+                    "id": "rsprox.com:991dc212bcc641f29cfe82234b933e6f",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-03",
+                    "worldActivity": "normal world 385",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t6744)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/991dc212bcc641f29cfe82234b933e6f/?from=6738&to=6744"
+                  },
+                  {
+                    "id": "rsprox.com:7540d1398ade4e04aee69237b00be6fd",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 358",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t28231)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/7540d1398ade4e04aee69237b00be6fd/?from=28225&to=28264"
+                  },
+                  {
+                    "id": "rsprox.com:262164b03a6948189f514195b39ca1a2",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 612",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t17856)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/262164b03a6948189f514195b39ca1a2/?from=17845&to=17856"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the scroll's urn is drawn at zoom 1.",
+                  "Varp 456, the recent-quests varps (6230 to 6239) and script 4871 are not sent at completion."
+                ],
+                "audit": {
+                  "ref": "docs/quests/waterfall-quest/README.md",
+                  "date": "2026-12-23"
+                }
               }
             ]
           }
