@@ -27,6 +27,9 @@ No native playthrough recorded; natural completion pending.
   (the carts, lift and winch are the finding below), and Ana at the pass. Irena's talk completes the quest with live's scroll item, place, jingle and reward lines. The speakers' chat heads are live's.
   No public recording was found of: a guard finding Ana, the driver's bribe, a talk with the
   slave after the clothes are lost, or failed feathers; those follow the Wiki and its transcript.
+  The way out of the cell follows one recording (`8292afa5` ticks 4980-5041): the bars, the window, the rock, a slip on the
+  cliff that costs 2 hitpoints, and the drop. Ours: how often a player slips, 1 in 4. Not recorded: a slip on the rock, the
+  cliff without one, and the way back down the rock.
   Ours: stage 8 comes with the slave's clothes, where live sends it a line earlier (`c4d5249a` ticks 15276 and 15284), so a
   trade left or spoilt on that line changes nothing.
   Not reproduced: the private copy of the mine live uses for the cart and the ride. Covered by
