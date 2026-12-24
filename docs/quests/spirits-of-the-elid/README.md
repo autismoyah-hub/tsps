@@ -27,6 +27,18 @@ They are named by their first eight characters below.
 
 Newest first.
 
+- **fixed (live capture, 2026-12-23)** The crevice is climbed on a carried rope, by its Climb-down or by using the rope on it:
+  "You climb down the rope." in a box, and the player lands at 3374,9305 without the rope as they continue it, on that tick or
+  the next (3bcd4d93 ticks 1654-1659, 090b2699 3826-3830, 3b14d17c 8855-8861, 79a10e32 4321-4326; five more in rsprox.net
+  3199). Walking off, a teleport, a death or a dropped rope before that leaves the player up. The climb up plays animation 828
+  and gives it back a tick later at 3375,2904 (3bcd4d93 1770-1771). Leaving any other way leaves the rope behind (Wiki). The rope
+  used to be tied for good, and both climbs moved the player at once.
+  - Without a light warning screen 570 comes first (rsprox.net 3199 ticks 10383-10386), and the genie's cavern is dark like the other dark areas: a warning, then the insects
+    (Wiki, Light source). It used to refuse the climb in words of our own.
+  - Live marks the cavern dark: `darkness_level` (278) is 1 or 2 below, by recording (3bcd4d93 1659-1771, 090b2699 3830-3954,
+    3b14d17c 8861-8971, 79a10e32 4326-4447), and 3 with overlay 96 without a light (3199 tick 10389). They, the insects' sounds
+    (1581, 1582), `busy` during both climbs and the multi-combat sign (4605) the cavern
+    has there are not sent here: no dark area sends the first three.
 - **fixed (live capture, 2026-12-23)** The shrine, the robes and the shoes.
   - The cupboard opens with animation 536 and sound 58, and a search leaves it as it is; it used to turn into an empty one for
     everybody. The robes come one box at a time (3bcd4d93 ticks 878-889, 090b2699 2938-2948, 3b14d17c 7953-7963), and only the
