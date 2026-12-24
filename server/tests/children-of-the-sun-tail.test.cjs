@@ -72,7 +72,7 @@ function follow(f, hide) {
     }
     if (first !== null) {
       const at = hide(walk.at(-1)[0], f.tick - first);
-      if (at) f.player.moveTo(new core.Location(...at, 0));
+      if (at && !f.player.getMovementQueue().isMovementBlocked()) f.player.moveTo(new core.Location(...at, 0));
     }
   }
   return { placed, first, walk, faces: f.faces.map(([at, x, y]) => [at - first, x, y]), ended: f.tick - first };
@@ -200,14 +200,39 @@ test("a player who falls behind has lost him; one who teleports away stays where
   assert.ok(away.messages.some(({ text }) => text === "You failed to stay close enough to the guard."));
 });
 
+test("he does not notice one whom a death or a teleport already has: the tail is over, and they are held for that alone", async (t) => {
+  const HOME = [3222, 3218, 0];
+  const ways = { death: (f) => { f.player.setHitpoints(0); f.player.appendDeath(); } };
+  for (const type of ["NORMAL", "TELE_TAB", "ANCIENT"]) {
+    ways[type] = (f) => core.TeleportHandler.teleport(f.player, new core.Location(...HOME), core.TeleportType[type], false);
+  }
+  for (const [way, leave] of Object.entries(ways)) {
+    const f = await begin(t);
+    for (let i = 0; i < 12; i++) tick(f);
+    const said = [], shout = f.guard.forceChat.bind(f.guard);
+    f.guard.forceChat = (text) => { said.push(text); return shout(text); };
+    const { x, y } = { x: f.guard.getLocation().getX(), y: f.guard.getLocation().getY() };
+    f.player.moveTo(new core.Location(x + 1, y - 1, 0));
+    const serial = f.player.getTeleportSerial();
+    leave(f);
+    for (let i = 0; i < 15; i++) {
+      tick(f);
+      if (f.player.isTeleportingReturn() || f.player.isDyingReturn()) assert.equal(f.player.getMovementQueue().isMovementBlocked(), true, `${way}: ${i}`);
+    }
+    assert.deepEqual([said, f.guard.isRegistered(), h.stage(f), h.shown(f)], [[], false, 6, null], way);
+    assert.equal(f.player.getTeleportSerial() - serial, 1, way);
+    assert.equal(f.player.getMovementQueue().isMovementBlocked(), false, way);
+  }
+});
+
 test("one who runs from him as he walks has fallen behind, from whatever distance they start", async (t) => {
   for (const start of [3230, 3229, 3228]) {
     const f = await begin(t);
-    for (let i = 0; i < 5; i++) tick(f);
+    for (let i = 0; i < 6; i++) tick(f); // the fade is over
     f.player.moveTo(new core.Location(start, 3428, 0));
     for (let i = 0; i < 40 && !f.player.getAttribute("quest.children_of_the_sun.tail-fail"); i++) {
       tick(f);
-      f.player.moveTo(new core.Location(f.player.getLocation().getX() - 2, 3428, 0));
+      if (!f.player.getMovementQueue().isMovementBlocked()) f.player.moveTo(new core.Location(f.player.getLocation().getX() - 2, 3428, 0));
     }
     for (let i = 0; i < 8; i++) tick(f);
     assert.equal(tile(f.player), "3225,3427", `from ${start}`);

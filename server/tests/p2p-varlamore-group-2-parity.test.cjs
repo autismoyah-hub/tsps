@@ -128,11 +128,11 @@ function harness(name) {
   };
   const h = { api, hooks, events, tasks, areas, combatResolvers, npcs, removed, objects, ground, clicks, buttons, namedNpcs, namedObjects, itemActions, quest: runtime.getRegisteredQuests().at(-1),
     emit: (name, event) => (events[name] ?? []).forEach(fn => fn(event)),
-    line(p, npcId, text) { const event = { player: p, npcId, text, pages: [{ page: h.quest.name }] }; h.emit('npc-dialogue:line', event); return event; },
+    line(p, npcId, text) { const event = { player: p, startedOn: p.getLocation(), npcId, text, pages: [{ page: h.quest.name }] }; h.emit('npc-dialogue:line', event); return event; },
     action(p, npcId, stepId) {
       // A Children of the Sun scene runs on only while the talk that opened it is up, as it is in the game.
       if (name === 'ChildrenOfTheSun' && !p.manager.isActive()) p.manager.startDialogues(new core.DialogueChainBuilder().add(new core.ActionDialogue(0, { execute: noop }, true)));
-      const event = { player: p, npcId, stepId, pages: [{ page: h.quest.name }] };
+      const event = { player: p, startedOn: p.getLocation(), npcId, stepId, pages: [{ page: h.quest.name }] };
       h.emit('npc-dialogue:action', event);
       return event;
     },

@@ -249,6 +249,7 @@ test('Children tail failure returns to Alina and restarts through the captured v
   const h = harness('ChildrenOfTheSun', 'Children of the Sun'), p = player();
   h.quest.setStage(p, 4);
   h.action(p, N.ALINA, 'r2Pt3E');
+  h.tick(5); // the opening fade: one who is moved out of it leaves the tail
   assert.equal(h.quest.getStage(p), 6);
   const guard = h.npcs.find(npc => npc.getId() === N.GUARD_185);
   assert.ok(guard, 'the primary bag guard spawns when tailing starts');
@@ -1117,6 +1118,7 @@ test('Children tail follows the collision-valid captured route to the door and o
   const h = harness('ChildrenOfTheSun', 'Children of the Sun'), p = player();
   h.quest.setStage(p, 4);
   h.action(p, N.ALINA, 'r2Pt3E');
+  h.tick(5); // the opening fade: one who is moved out of it leaves the tail
   assert.equal(h.quest.getStage(p), 6);
   const guard = () => h.npcs.find(npc => npc.getId() === N.GUARD_185 && !npc.removed);
   assert.ok(guard());
@@ -1150,6 +1152,7 @@ test('Children house door replays an automatic eavesdrop that was closed early',
   const h = harness('ChildrenOfTheSun', 'Children of the Sun'), p = player();
   h.quest.setStage(p, 4);
   h.action(p, N.ALINA, 'r2Pt3E');
+  h.tick(5); // the opening fade: one who is moved out of it leaves the tail
   const guard = () => h.npcs.find(npc => npc.getId() === N.GUARD_185 && !npc.removed);
   for (let tick = 0; tick < 700 && h.quest.getStage(p) !== 8; tick++) {
     const before = guard();
@@ -1180,6 +1183,7 @@ test('Children tail advances through native NPC movement without teleport recove
   t.after(() => h.logout(p));
   h.quest.setStage(p, 4);
   h.action(p, N.ALINA, 'r2Pt3E');
+  h.tick(5); // the opening fade: one who is moved out of it leaves the tail
   const guard = h.npcs.find(npc => npc.getId() === N.GUARD_185);
   assert.ok(guard);
   const teleports = [];
