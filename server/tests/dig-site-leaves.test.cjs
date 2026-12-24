@@ -258,6 +258,48 @@ test("the first certificate and trowel lie at the feet of a player with a full p
   assert.deepEqual(dropped, [I.TROWEL, I.CERTIFICATE_1]);
 });
 
+/* The box stays on screen when something other than the talk moves its player, and a Continue still comes for it. */
+const LEFT_BEHIND = [["moved by a teleport", (f) => f.player.moveTo(new h.core.Location(...LUMBRIDGE))],
+  ["set down elsewhere", (f) => f.player.setLocation(new h.core.Location(...LUMBRIDGE))],
+  ["moved away and back", (f) => { const back = at(f); for (const tile of [LUMBRIDGE, back]) f.player.moveTo(new h.core.Location(...tile)); }],
+  ["setting off on a teleport", teleport]];
+for (const [name, row] of Object.entries(EXCHANGES)) {
+  test(`${name}: nothing happens on a stale line`, async (t) => {
+    for (const [way, leave] of LEFT_BEHIND) for (const wait of [0, 2]) {
+      const f = await upTo(t, row), had = state(f), answer = answerTo(f, row), heard = f.said.length;
+      await leave(f);
+      h.ticks(f, wait);
+      for (let i = 0; i < 2; i++) {
+        await f.connection.dispatch([answer]);
+        h.tick(f);
+      }
+      const label = `${way}, ${wait} ticks later`;
+      assert.equal(state(f), had, label);
+      assert.deepEqual([h.shown(f), f.said.length], [null, heard], label);
+    }
+  });
+
+  test(`${name}: made once at the most for a player busy with the side tabs`, async (t) => {
+    for (const [way, act] of DOINGS) {
+      const f = await upTo(t, row), answer = answerTo(f, row);
+      kit(f);
+      await act(f);
+      h.tick(f);
+      const open = h.shown(f) != null, had = state(f);
+      await f.connection.dispatch([answer]);
+      h.tick(f);
+      if (!open) assert.equal(state(f), had, `${way}: the talk is over`);
+      else if (!row.talkOnly) assert.notEqual(state(f), had, `${way}: the talk goes on`);
+      if (row.menu) continue;
+      const once = state(f);
+      f.player.closeInterruptibleInterfaces();
+      await f.connection.dispatch([answer]);
+      h.tick(f);
+      assert.equal(state(f), once, `${way}: once`);
+    }
+  });
+}
+
 /* An item put by is not lost: dropped from its slot, banked, or left in the grave of a real death. */
 const PUT_BY = {
   dropped: async (f, id) => { await itemOption(id, 7)(f); h.tick(f); },
