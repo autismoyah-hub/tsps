@@ -281,7 +281,7 @@ module.exports = function createCommon(api, state) {
 
   /**
    * A delay holding the player still with the client's busy varbit on, as live's do (`holdFor`). It ends at once, without
-   * its `then`, for a player who dies, teleports or leaves the tile (ours: no public recording leaves halfway), and takes
+   * its `then`, for a player who dies, teleports, leaves the tile or gets another chat (ours: no public recording leaves halfway), and takes
    * back only its own lock and varbit: a death, a teleport, another scene or a window that has the player since keeps its own.
    */
   const holds = new WeakMap();
@@ -307,12 +307,17 @@ module.exports = function createCommon(api, state) {
 
   const ownsLock = (player, hold) => player.getMovementQueue().getBlockMovementGeneration() === hold.lock;
 
+  /** What the chat shows: a talk's entry or a lone box's group, -1 for nothing. */
+  const chat = (player) => player.getDialogueManager().getCurrent?.() ?? player.getPacketSender().getChatboxGroupId();
+  /** A chat opened since the hold began has the player now, and is left as it is. */
+  const inAnotherChat = (player, hold) => chat(player) !== -1 && chat(player) !== hold.chat;
+
   /** One tick of a hold; true once it is over. */
   function holdTick(player, hold) {
     if (holds.get(player) !== hold || player.isRegistered?.() === false) return true;
     // A teleport's own varbit and lock are up until it lands (landed).
     if (player.isTeleportingReturn()) return false;
-    const done = hold.stillThere() && ownsLock(player, hold);
+    const done = hold.stillThere() && ownsLock(player, hold) && !inAnotherChat(player, hold);
     if (done && ++hold.ticks < hold.length) return false;
     drop(player, hold);
     if (done) hold.then();
@@ -324,7 +329,7 @@ module.exports = function createCommon(api, state) {
     queue.reset();
     queue.setBlockMovement(true);
     player.getPacketSender().sendVarbit(BUSY_VARBIT, 1);
-    const hold = { length, then, ticks: 0, lock: queue.getBlockMovementGeneration(), stillThere: aboard(player) };
+    const hold = { length, then, ticks: 0, lock: queue.getBlockMovementGeneration(), stillThere: aboard(player), chat: chat(player) };
     holds.set(player, hold);
     behindWindow.delete(player);
     TaskManager.submit(new (class extends Task {

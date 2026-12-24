@@ -16,6 +16,12 @@ const SCENES = [
 const LONGEST = 14;
 const EMOTES = 216, YES_EMOTE = 855, INVENTORY = 149, WORN = 387, QUEST_LIST = 399;
 const button = (group, child, slot = 0) => ({ type: "widget_action", widgetId: (group << 16) | child, groupId: group, childId: child, buttonNum: 1, slot });
+/** Another chat than the scene's: a talk's line, a menu and a lone box. */
+const OTHER_CHATS = [
+  ["another talk", (f) => f.player.getDialogueManager().startDialogues(new h.core.DialogueChainBuilder().add(new h.core.StatementDialogue(0, "Another matter.")))],
+  ["a menu", (f) => h.MultiChatboxPrompt.showPrompt("test", f.player, "Another matter?", ["Yes.", () => {}, "No.", () => {}])],
+  ["a lone box", (f) => h.core.StatementDialogue.send(f.player, "Another matter.")],
+];
 /** What a player can click during a scene without a click on the world. */
 const CLICKS = [
   ["the run orb", (f) => ({ type: "varp_transmit", varpId: 173, value: f.player.isRunningReturn() ? 0 : 1 })],
@@ -157,6 +163,22 @@ for (const scene of SCENES) {
       gotNothing(f, scene);
     });
   });
+
+  for (const [kind, open] of OTHER_CHATS) {
+    test(`${name}: ${kind} opened on any tick ends it, and stays as it is`, async (t) => {
+      await each(async (wait) => {
+        const f = await begin(t, scene, wait), start = tile(f), told = said(f).length;
+        open(f);
+        const entry = f.player.getDialogueManager().getCurrent(), group = f.player.getPacketSender().getChatboxGroupId(), boxes = boxesSent(f);
+        h.ticks(f, 25);
+        if (reward) assert.equal(amount(f, reward), 0, `no ${reward}`);
+        assert.deepEqual([boxesSent(f), tile(f), said(f).length], [boxes, start, told]);
+        assert.equal(f.player.getDialogueManager().getCurrent(), entry);
+        assert.equal(f.player.getPacketSender().getChatboxGroupId(), group);
+        assert.deepEqual([busy(f), blocked(f)], [0, false]);
+      });
+    });
+  }
 
   for (const [click, packet] of CLICKS) {
     test(`${name}: ${click} on any tick changes nothing`, async (t) => {
