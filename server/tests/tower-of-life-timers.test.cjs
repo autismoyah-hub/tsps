@@ -175,3 +175,83 @@ test("the mind puzzle's overlay and camera go with a step and with Escape", asyn
     assert.deepEqual([f.view.overlay, f.view.camera, h.shown(f)], [false, false, null], click);
   }
 });
+
+// ------------------------------------------------------------------ a full pack
+
+const FULL = 28;
+const packed = (...items) => [...items, ...Array(FULL - items.length).fill(ITEM.LOGS)];
+const near = (f, id) => h.talk(f, h.spawn(f, id, [YARD[0] + 1, YARD[1], 0]));
+/** Plays the talk out; the words of its boxes. */
+async function playOut(f, picks = [], at = {}) {
+  const queue = [...picks], words = [];
+  for (let i = 0, idle = 0; i < 200 && idle < 8; i++) {
+    const box = h.shown(f);
+    if (!box) { idle++; h.tick(f); continue; }
+    idle = 0;
+    if (box.who === "menu") { await h.choose(f, queue.shift()); continue; }
+    words.push(box.text);
+    at[box.text]?.();
+    await h.continueLine(f);
+  }
+  return words;
+}
+
+test("a crate finds nothing for a full pack, also one that holds the same item", async (t) => {
+  for (const items of [packed(), packed(ITEM.PIPE)]) {
+    const f = actor(t, 8, { at: [2648, 3221, 0], items });
+    const had = count(f, ITEM.PIPE);
+    await object(f, PIPE_CRATE, PIPE_CRATE_TILE);
+    h.ticks(f, SETTLE);
+    assert.equal(count(f, ITEM.PIPE), had);
+    assert.deepEqual(said(f).filter((text) => /space|hold all|found/i.test(text)), [NO_SPACE]);
+    assert.equal(f.animations.some(({ id }) => id === YES_ANIMATION), false);
+  }
+});
+
+test("a plant's trousers wait for a full pack to have room", async (t) => {
+  t.mock.method(Math, "random", () => 0);
+  const f = actor(t, 4, { at: [2656, 3225, 0], items: packed() });
+  await object(f, PLANT, PLANT_TILE);
+  h.ticks(f, SETTLE);
+  assert.equal(count(f, ITEM.TROUSERS), 0);
+  assert.equal(h.shown(f), null);
+  assert.ok(said(f).includes(NO_SPACE));
+  assert.equal(said(f).includes(BECKON), false);
+});
+
+test("'The Guns' takes the beer for the shirt on a full pack, and gives none for a beer that is gone", async (t) => {
+  const swap = actor(t, 4, { items: packed(ITEM.BEER) });
+  await near(swap, NPC.GUNS);
+  await playOut(swap);
+  assert.deepEqual([count(swap, ITEM.SHIRT), count(swap, ITEM.BEER), said(swap).includes(NO_SPACE), said(swap).includes(BECKON)], [1, 0, false, true]);
+
+  // Two noted beers leave no slot when one is taken: nothing changes hands.
+  const noted = actor(t, 4, { items: packed(ITEM.LOGS).slice(1) });
+  noted.player.getInventory().add(new h.core.Item(ITEM.NOTED_BEER, 2), false);
+  await near(noted, NPC.GUNS);
+  await playOut(noted);
+  assert.deepEqual([count(noted, ITEM.SHIRT), count(noted, ITEM.NOTED_BEER), said(noted).includes(NO_SPACE), said(noted).includes(BECKON)], [0, 2, true, false]);
+
+  const dropped = actor(t, 4, { items: [ITEM.BEER] });
+  await near(dropped, NPC.GUNS);
+  await playOut(dropped, [], { "Well, today's your lucky day!": () => dropped.player.getInventory().deleteNumber(ITEM.BEER, 1) });
+  assert.deepEqual([count(dropped, ITEM.SHIRT), said(dropped).includes(BECKON)], [0, false]);
+});
+
+test("'Black-eye' says no more of a hat a full pack has no room for, in the quest and after it", async (t) => {
+  for (const stage of [4, 18]) {
+    const answers = ["Three", "Torn curtains", "10 clay pieces"];
+    const f = actor(t, stage, { items: packed() });
+    await near(f, NPC.BLACK_EYE);
+    const words = await playOut(f, answers);
+    assert.equal(count(f, ITEM.HARD_HAT), 0);
+    assert.ok(words.includes("Greener pastures?"), `stage ${stage}`);
+    assert.equal(words.some((text) => text.includes("blood on this helmet")), false, `stage ${stage}`);
+    assert.ok(said(f).includes(NO_SPACE));
+    assert.equal(said(f).includes(BECKON), false);
+    const roomy = actor(t, stage);
+    await near(roomy, NPC.BLACK_EYE);
+    assert.ok((await playOut(roomy, answers)).some((text) => text.includes("blood on this helmet")));
+    assert.equal(count(roomy, ITEM.HARD_HAT), 1);
+  }
+});

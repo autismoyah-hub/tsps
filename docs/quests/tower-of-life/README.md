@@ -216,6 +216,8 @@ belong in osrsreboxed-db's dialogue corrections.
 - What comes some ticks after a click (a plant's or a crate's search, a machine's build, a puzzle's last move, the trapdoor)
   comes only to a player who is alive and within two tiles of where they clicked: otherwise nothing is given, spent or moved
   on. A puzzle solved that way works at the next Fix.
+- With no room: "You don't have enough inventory space."; a crate finds nothing, 'Black-eye' ends the talk there, and 'The
+  Guns' takes the beer first, so a pack full with it has room for the shirt. With the beer gone by then, no shirt.
 - The mind puzzle's overlay and camera go when the player is moved away with its question still up.
 - The trousers turn up on one search in four (the capture's seventh; no Wiki rate).
 - After the quest, 'Black-eye' takes a worn hard hat as carried: his page names only the bank and the inventory,

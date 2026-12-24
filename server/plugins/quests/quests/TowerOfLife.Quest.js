@@ -323,8 +323,9 @@ module.exports = function registerTowerOfLifeQuest(api) {
     player.getDialogueManager().startDialogues(chain);
   }
 
+  /** One of the quest's items, none of which stacks; false, with its message, when there is no room for it. */
   function giveItem(player, itemId) {
-    if (player.getInventory().getFreeSlots() < 1 && !held(player, itemId)) {
+    if (player.getInventory().getFreeSlots() < 1) {
       player.sendMessage("You don't have enough inventory space."); // Ours: no capture with a full pack
       return false;
     }
@@ -829,20 +830,18 @@ module.exports = function registerTowerOfLifeQuest(api) {
     if (stepId === RECEIVE_HARD_HAT_ACTION_ID) {
       event.handled = true;
       if (ownsPiece(player, HARD_HAT_ITEM_ID) || giveItem(player, HARD_HAT_ITEM_ID)) setFlag(player, FLAG_HAT);
+      else event.end = true; // Ours: the talk stops, as its next lines are about a hat now held
       return;
     }
     if (stepId === RECEIVE_HARD_HAT_AFTER_ACTION_ID) {
       event.handled = true;
-      if (!held(player, HARD_HAT_ITEM_ID)) giveItem(player, HARD_HAT_ITEM_ID);
+      if (!held(player, HARD_HAT_ITEM_ID) && !giveItem(player, HARD_HAT_ITEM_ID)) event.end = true;
       return;
     }
     if (stepId === RECEIVE_SHIRT_ACTION_ID) {
       event.handled = true;
-      if (!held(player, SHIRT_ITEM_ID) && giveItem(player, SHIRT_ITEM_ID)) {
-        const beer = BEER_ITEM_IDS.find((beerId) => held(player, beerId));
-        if (beer !== undefined) player.getInventory().deleteNumber(beer, 1);
-        setFlag(player, FLAG_SHIRT);
-      }
+      if (swapBeerForShirt(player)) setFlag(player, FLAG_SHIRT);
+      else event.end = true;
       return;
     }
     if (stepId === MIND_BAR_OPEN_ACTION_ID) {
@@ -871,6 +870,16 @@ module.exports = function registerTowerOfLifeQuest(api) {
       player.getPacketSender().sendInterfaceRemoval();
       Puzzles.openPuzzle(player, opened);
     }
+  }
+
+  /** The beer goes first, so a full pack has its slot for the shirt; with the beer gone since he asked, no shirt. */
+  function swapBeerForShirt(player) {
+    const beer = BEER_ITEM_IDS.find((beerId) => held(player, beerId));
+    if (beer === undefined) return false;
+    player.getInventory().deleteNumber(beer, 1);
+    if (giveItem(player, SHIRT_ITEM_ID)) return true;
+    player.getInventory().adds(beer, 1);
+    return false;
   }
 
   /** The machine pages' messages are all message boxes in the capture (ticks 1568-1590, 1985-2003, 2207-2437). */
