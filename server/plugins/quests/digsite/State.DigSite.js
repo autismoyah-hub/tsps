@@ -51,6 +51,10 @@ const LEARNT_ATTRIBUTES = Object.freeze({
   orange: "dig-site:learnt-orange",
 });
 
+/** Set from the click that paid for a climb down or a dig until it is through (payOnce). */
+const CLIMB_PAID_ATTRIBUTE = "dig-site:climb-paid";
+const DIG_PAID_ATTRIBUTE = "dig-site:dig-paid";
+
 const STATE_VERSION = 2;
 /** The old layout's stages 2-4 passed the three exams; 7 and 8 held Terry's handouts, before any digging. */
 const LEGACY_STAGES = Object.freeze({ 2: STAGE.EXAM_2, 3: STAGE.EXAM_3, 4: STAGE.TALISMAN, 7: STAGE.TALISMAN, 8: STAGE.TALISMAN });
@@ -134,6 +138,8 @@ function takeOne(player, itemId) {
   return true;
 }
 
+const hasRoom = (player) => player.getInventory().getFreeSlots() > 0;
+
 function dialogue(player, ...entries) {
   const builder = new shared.core.DialogueChainBuilder();
   entries.forEach((entry, index) => builder.add(entry(index)));
@@ -156,40 +162,62 @@ function later(player, ticks, action) {
   })());
 }
 
-/** `later`, skipped when the player has left the tile meanwhile (walked off or teleported). */
-function laterIfStill(player, ticks, action) {
-  const start = player.getLocation().clone();
-  later(player, ticks, () => {
-    if (player.getLocation().equals(start)) action();
-  });
-}
-
 /** Players at a timed step of the quest: a second click starts no second one. */
 const working = new WeakSet();
 const isWorking = (player) => working.has(player);
 
-/** A check for later: whether the player still stands where they are now, alive and not moved away and back. */
+/** A check for later: whether the player is alive, not moved by a teleport since and not setting off on one. */
+function unmoved(player) {
+  const notMoved = onTheWay(player);
+  return () => notMoved() && !player.isTeleportingReturn();
+}
+
+/** The same for one who must also still stand where they are now. */
 function stays(player) {
-  const here = aboard(player), notMoved = onTheWay(player);
+  const here = aboard(player), notMoved = unmoved(player);
   return () => here() && notMoved();
 }
 
-/** A timed step: `action` after `ticks` for a player who stays, `onEnd` before it either way. */
-function work(player, ticks, action, onEnd) {
+/** Players held at a timed step, each with the check that they are still at it. */
+const holds = new WeakMap();
+const isHeld = (player) => holds.get(player)?.() === true;
+
+/**
+ * A timed step: `action` after `ticks` for a player who stays, `onEnd` before it either way. `hold`: a step that pays its
+ * experience on the click keeps the player at it, as live does (busy, varp 3077 bit 16, and no run energy: rsprox.com
+ * f363cd11 ticks 3564-3566 and 2660-2665); QuestScenes' holdSceneClicks and teleport:can-start ask isHeld (Shafts).
+ */
+function work(player, ticks, action, { onEnd, hold = false } = {}) {
   const still = stays(player);
   working.add(player);
+  if (hold) {
+    holds.set(player, still);
+    player.delayFor(ticks);
+  }
   later(player, ticks, () => {
     working.delete(player);
+    if (hold) {
+      holds.delete(player);
+      player.endDelay();
+    }
     onEnd?.();
     if (still()) action();
   });
+}
+
+/** A step's experience, paid on the click: not again for the next try when a death or a logout cut this one short. */
+function payOnce(player, attribute, skill, experience) {
+  if (player.getAttribute(attribute) === true) return;
+  player.setAttribute(attribute, true);
+  player.getSkillManager().addExperiences(skill, experience);
 }
 
 /** `action` at once for a player who stood at the loc, a tick later for one who walked up (objects/ArriveDelay.js). */
 function onArrival(player, action) {
   working.add(player);
   later(player, 1, () => working.delete(player));
-  afterArrival(shared.core, player, action);
+  const still = stays(player);
+  afterArrival(shared.core, player, () => { if (still()) action(); });
 }
 
 function init(api, quest) {
@@ -203,7 +231,7 @@ module.exports = {
   STAMPED_ATTRIBUTE, DELIVERED_ATTRIBUTE, VERSION_ATTRIBUTE, PANNING_PERMISSION_ATTRIBUTE,
   OPAL_ASKED_ATTRIBUTE, EXPERT_LETTER_ATTRIBUTE, WEST_ROPE_ATTRIBUTE, EAST_ROPE_ATTRIBUTE,
   BRICKS_SEARCHED_ATTRIBUTE, TABLET_TAKEN_ATTRIBUTE, BARREL_OPEN_ATTRIBUTE, STUDENT_TEDDY_ATTRIBUTE, LEARNT_ATTRIBUTES,
-  STATE_VERSION,
-  init, stageOf, setStage, setFlag, syncVarbits, migrate, held, owned, banked, give, takeOne,
-  dialogue, playerSays, npcSays, itemBox, later, laterIfStill, isWorking, stays, work, onArrival,
+  CLIMB_PAID_ATTRIBUTE, DIG_PAID_ATTRIBUTE, STATE_VERSION,
+  init, stageOf, setStage, setFlag, syncVarbits, migrate, held, owned, banked, give, takeOne, hasRoom,
+  dialogue, playerSays, npcSays, itemBox, later, isWorking, isHeld, unmoved, stays, work, payOnce, onArrival,
 };

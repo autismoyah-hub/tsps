@@ -21,6 +21,8 @@ const fs = require("fs");
 const path = require("path");
 const { actionExperience } = require("../SkillActions");
 const awardClue = require("../../treasuretrails/Award.ClueCapacity");
+const { aboard, onTheWay } = require("../../world/Landing");
+const { isThere } = require("../../world/LastClick");
 
 const THIEVING_ANIMATION = 881;
 const PICKPOCKET_COOLDOWN_MS = 1200;
@@ -617,6 +619,17 @@ function approachTask(player, npc, target) { return new (class extends core.Task
 })(); }
 
 /**
+ * `onTheSpot` (the Digsite workman, whose success takes three ticks): the attempt ends unanswered for a player who has
+ * left the tile it began on or is teleporting, and he strikes nobody (`striker`) who is no longer beside him. Live keeps
+ * the player busy for those ticks (rsprox.com f363cd11 ticks 1170-1172). Other targets resolve wherever the player is.
+ */
+function onTheSpot(player, target, striker = null) {
+  if (!target.onTheSpot) return () => true;
+  const there = striker ? () => isThere(player, { npc: striker }) : aboard(player), notMoved = onTheWay(player);
+  return () => there() && notMoved() && !player.isTeleportingReturn();
+}
+
+/**
  * Capture (a hero, 2026-10-05): a tick after the failure the NPC turns and strikes, and the
  * player blocks under the stun graphic as the 9-tick stun starts; "You've been stunned!" and the
  * damage come a tick after that.
@@ -630,11 +643,12 @@ function caughtTask(player, npc, target, now = false) { return new (class extend
     this.npc = npc;
     this.target = target;
     this.stunned = false;
+    this.within = onTheSpot(player, target, npc);
   }
 
   execute() {
     const { player, npc, target } = this;
-    if (!player.isRegistered() || player.getHitpoints() <= 0) {
+    if (!player.isRegistered() || player.getHitpoints() <= 0 || !this.within()) {
       caughtAt.delete(player);
       this.stop();
       return;
@@ -690,6 +704,7 @@ function pickpocketTask(player, npc, target, name, event) { return new (class ex
     this.target = target;
     this.name = name;
     this.event = event;
+    this.within = onTheSpot(player, target);
     // Every click cancels the player's keyed tasks, a Talk-to on the same NPC too: while this one runs, no click came.
     this.mark();
     marked.set(player, this);
@@ -717,7 +732,7 @@ function pickpocketTask(player, npc, target, name, event) { return new (class ex
 
   execute() {
     const { player, npc, target, name, event } = this;
-    if (!player.isRegistered() || !npc.isRegistered() || player.getHitpoints() <= 0) {
+    if (!player.isRegistered() || !npc.isRegistered() || player.getHitpoints() <= 0 || !this.within()) {
       this.stop();
       if (latestAttempt.get(player) === this) latestAttempt.delete(player);
       return;

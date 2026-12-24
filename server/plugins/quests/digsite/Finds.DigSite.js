@@ -56,19 +56,7 @@ const FULL_TRAY_CHAT_EXPRESSION = 576; // chatcon2, rsprox 232/03231 tick 3463
 const SIFT_XP = 0.5;
 const FULL_PACK = "You don't have enough space in your inventory to do that.";
 
-const busy = new WeakSet();
 const items = () => S.shared.core.ItemIdentifiers;
-
-/** Plays `action` after `ticks` if the player has not moved or started again meanwhile. */
-function stayAndWork(player, ticks, action, onEnd) {
-  const start = player.getLocation().clone();
-  busy.add(player);
-  S.later(player, ticks, () => {
-    busy.delete(player);
-    onEnd?.();
-    if (player.getLocation().equals(start)) action();
-  });
-}
 
 function sendBusy(player, value) {
   player.getPacketSender().sendVarbit(S.shared.core.CacheDefinitions.getVarbitId("busy"), value);
@@ -93,7 +81,7 @@ function searchTeddyBush({ player, objectId }) {
 }
 
 function pan({ player }) {
-  if (busy.has(player)) return true;
+  if (S.isWorking(player)) return true;
   const I = items();
   const inventory = player.getInventory();
   if (!Exams.canPan(player)) {
@@ -112,11 +100,10 @@ function pan({ player }) {
     return true;
   }
   const { Animation, Item, Skill } = S.shared.core;
-  const tray = inventory.forSlot(slot);
   player.performAnimation(new Animation(PANNING_TRAY_ANIMATION));
   player.getPacketSender().sendSound(PANNING_SOUND, 1, 0);
-  stayAndWork(player, 4, () => {
-    if (inventory.forSlot(slot) !== tray) return;
+  S.work(player, 4, () => {
+    if (inventory.forSlot(slot)?.getId() !== I.PANNING_TRAY) return;
     inventory.setItem(slot, new Item(I.PANNING_TRAY_3, 1));
     inventory.refreshItems();
     player.getSkillManager().addExperiences(Skill.FISHING, 2);
@@ -288,7 +275,7 @@ function workmanSays(player, variant) {
 
 function siftSpecimenTray({ player, objectId }) {
   if (objectId !== SPECIMEN_TRAY_ID) return false;
-  if (busy.has(player)) return true;
+  if (S.isWorking(player)) return true;
   if (!S.held(player, items().SPECIMEN_JAR)) {
     workmanSays(player, "standard-dialogue-trying-to-search-the-specimen-tray-without-a-specimen-jar");
     return true;
@@ -301,7 +288,9 @@ function siftSpecimenTray({ player, objectId }) {
   player.sendMessage("You sift through the earth in the tray.");
   player.performAnimation(new Animation(SIFT_ANIMATION));
   player.getPacketSender().sendSound(SIFT_SOUND, 1, 0);
-  stayAndWork(player, 4, () => {
+  S.work(player, 4, () => {
+    if (!S.held(player, items().SPECIMEN_JAR)) return;
+    if (!S.hasRoom(player)) return void player.sendMessage(FULL_PACK);
     const rewards = siftRewards();
     const reward = rewards[Math.floor(Math.random() * rewards.length)];
     player.getSkillManager().addExperiences(Skill.MINING, SIFT_XP);
@@ -370,17 +359,21 @@ function findText(itemId) {
  * plays the trowel animation and gives the XP; busy follows; 6 ticks after the click the find arrives with its
  * own line, and at a level 3 dig "You carefully clean your find with the specimen brush." Nothing: "You find nothing."
  */
-function digSoil(player, dig) {
+function digSoil(player, toolId, dig) {
   const I = items();
   const { Animation, Skill } = S.shared.core;
   player.performAnimation(new Animation(DIG_ANIMATION));
   player.sendMessage("You dig through the earth...");
   if (dig.level === 1) player.getPacketSender().sendSound(DIG_SOUND, 1, 0);
-  player.getSkillManager().addExperiences(Skill.MINING, dig.xp);
+  S.payOnce(player, S.DIG_PAID_ATTRIBUTE, Skill.MINING, dig.xp);
   // busy (varbit 12393) goes to 1 the tick after the click and back to 0 on the find tick, in 162 of the 166 recorded
-  // digs; it clears even if the player has moved off, so nobody is left busy.
-  S.later(player, 1, () => sendBusy(player, 1));
-  stayAndWork(player, DIG_TICKS, () => {
+  // digs; it clears even if the player has moved off, so nobody is left busy, and one who has gone by then never gets it.
+  const still = S.stays(player);
+  S.later(player, 1, () => { if (still()) sendBusy(player, 1); });
+  S.work(player, DIG_TICKS, () => {
+    if (!S.held(player, toolId) || lacksDigGear(player, dig)) return;
+    player.setAttribute(S.DIG_PAID_ATTRIBUTE, false);
+    if (!S.hasRoom(player)) return void player.sendMessage(FULL_PACK);
     const rewards = dig.level === 3 ? soilRewards() : lowDigRewards(dig.level);
     let reward = rewards[Math.floor(Math.random() * rewards.length)];
     if (!reward) return void player.sendMessage("You find nothing.");
@@ -395,8 +388,12 @@ function digSoil(player, dig) {
     }
     player.sendMessage(findText(reward[0]));
     if (dig.level === 3) player.sendMessage("You carefully clean your find with the specimen brush.");
-  }, () => sendBusy(player, 0));
+  }, { onEnd: () => sendBusy(player, 0), hold: true });
 }
+
+/** What a level 3 dig needs in the pack beside the trowel. */
+const lacksDigGear = (player, dig) => dig.level === 3
+  && (!S.held(player, items().SPECIMEN_JAR) || !S.held(player, items().SPECIMEN_BRUSH));
 
 /** Why the tool cannot be used on this dig; true once a line has been said. */
 function refusedDig(player, itemId, dig) {
@@ -412,7 +409,7 @@ function refusedDig(player, itemId, dig) {
   } else if (dig.level === 1 && !worn(I.LEATHER_BOOTS)) {
     workmanSays(player,
       "standard-dialogue-using-a-trowel-on-soil-in-a-level-1-site-while-wearing-leather-gloves-but-not-leather-boots");
-  } else if (dig.level === 3 && (!S.held(player, I.SPECIMEN_JAR) || !S.held(player, I.SPECIMEN_BRUSH))) {
+  } else if (lacksDigGear(player, dig)) {
     // The Wiki gives the requirement but no line: the wording is ours.
     player.sendMessage("You need a specimen jar and a specimen brush to dig here.");
   } else if (player.getInventory().getFreeSlots() === 0) {
@@ -450,7 +447,7 @@ function handleItemOnObject(event) {
       : "Maybe I should try my rock pick here. Then I can clean the specimens with my brush."));
     return;
   }
-  if (!busy.has(player) && !refusedDig(player, itemId, dig)) digSoil(player, dig);
+  if (!S.isWorking(player) && !refusedDig(player, itemId, dig)) digSoil(player, itemId, dig);
 }
 
 function attach(api) {
@@ -463,7 +460,7 @@ function attach(api) {
   api.onItemOnObject(handleItemOnObject);
   api.onCustomEvent("thieving:loot", filterWorkmanLoot);
   api.onCustomEvent("thieving:looted", markStudentTeddy);
-  api.persistAttribute(S.STUDENT_TEDDY_ATTRIBUTE, false);
+  for (const attribute of [S.STUDENT_TEDDY_ATTRIBUTE, S.DIG_PAID_ATTRIBUTE]) api.persistAttribute(attribute, false);
   ignoreInputWhenDue(api);
 }
 

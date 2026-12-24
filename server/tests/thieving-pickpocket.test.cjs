@@ -228,6 +228,9 @@ for (const t of DATA.targets) for (const e of [...(t.always ?? []), ...(t.first 
 for (const t of DATA.targets) if (t.coinPouch) NAMES.set(t.coinPouch.id, 'Coin pouch');
 ItemDefinition.forId = (id) => ({ getName: () => NAMES.get(id) ?? '' });
 
+/** Where the stand-ins are: side by side, as good as one tile. */
+const SPOT = new (require('../dist/game/model/Location').Location)(3200, 3200, 0);
+
 function container(entries = {}, full = false) {
     const amounts = new Map(Object.entries(entries).map(([id, n]) => [Number(id), n]));
     return {
@@ -284,7 +287,8 @@ function player({ level = 99, farming = 99, stunLeft = 0, worn = {}, inventory =
         getIndex: () => 1,
         isRegistered: () => true,
         getHitpoints: () => 10,
-        getLocation: () => ({}),
+        isTeleportingReturn: () => false,
+        getLocation: () => SPOT,
         getCombat: () => ({ getHitQueue: () => ({ addPendingDamage: ([hit]) => log.push(`hit ${hit.getDamage()}`) }) }),
     };
 }
@@ -293,7 +297,8 @@ function npc() {
     return {
         getTimers: () => ({ registers: () => {} }),
         isRegistered: () => true,
-        getLocation: () => ({}),
+        getLocation: () => SPOT,
+        getSize: () => 1,
         setPositionToFace: () => {},
         forceChat: (line) => log.push(`npc: ${line}`),
         performAnimation: (animation) => log.push(`npc anim ${animation.getId()}`),
