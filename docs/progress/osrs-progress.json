@@ -15967,66 +15967,405 @@
             "schemaVersion": 2,
             "targetMode": "normal",
             "searchHints": [
+              "varp:293",
+              "npc:1470",
+              "npc:1474",
+              "npc:1475",
               "text:Big Chompy Bird Hunting"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "aaa5b38c355a67fca282b74a5a9dd2535ce05e4e",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Big Chompy Bird Hunting core flows, refusal/failure states, and logout/recovery edge cases."
+                "Talk to Rantz without arrows, with fewer than six and with arrows from another player, decline the quest, and ask him for a lost bow with and without 550 coins.",
+                "Buy Bugs's chisel and knife and Fycie's feathers, then talk to both again, also after the toad is shown and after the roast.",
+                "Drop a bloated toad away from the clearing during the quest, outside the ogre area, and in the clearing after the quest.",
+                "Stand next to the bait while several chompies walk to it, so that how often and how far they back away can be counted, and leave others alone until they fly off.",
+                "Roast without one of the seasonings, use a raw chompy on a fire, and log out while Rantz shoots."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:02541b7d88214cfc913245b3e8d13750",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 340",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 293: 5 with \"Good you creature...\" (t397), 10 with the six arrows (t515), 15 with \"Dey's fussie eaters...\" (t544), 20 at the chest (t648), 25 with \"Yes, I have a 'fatsy toady'...\" (t744), 30 (t783), 35 (t1224), 40 (t1235), 45 (t1269), 50 (t1428), 55 (t1480), 60 (t1587), 65 (t1629)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/02541b7d88214cfc913245b3e8d13750/?from=359&to=1629"
+                  },
+                  {
+                    "id": "rsprox.com:f918e1293cbf419f9d0074755fabbae4",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 525",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same stages (t392 to t1139)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f918e1293cbf419f9d0074755fabbae4/?from=361&to=1139"
+                  },
+                  {
+                    "id": "rsprox.com:b165e47ccfc4476ba94c1e1085ac7747",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-18",
+                    "worldActivity": "normal world 668",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t610 to t2154)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b165e47ccfc4476ba94c1e1085ac7747/?from=580&to=2154"
+                  },
+                  {
+                    "id": "rsprox.com:60044141b7174d7f9a7f733c17f1a593",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-18",
+                    "worldActivity": "normal world 424",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t816 to t2428)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/60044141b7174d7f9a7f733c17f1a593/?from=737&to=2428"
+                  },
+                  {
+                    "id": "rsprox.com:4fe63981396c4167881a54e74f08bf79",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t4754 to t6134)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4fe63981396c4167881a54e74f08bf79/?from=4726&to=6134"
+                  },
+                  {
+                    "id": "rsprox.com:2a829bf8edd8456d8be2fd037d3ea0a7",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-12",
+                    "worldActivity": "normal world 368",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t9267 to t11229)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2a829bf8edd8456d8be2fd037d3ea0a7/?from=9226&to=11229"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "A declined start and the skill warning: no public recording found.",
+                  "Logout at each step: no public recording found.",
+                  "Live also sends the recent-quests varbits (16741 and on) at each stage; not on main."
+                ],
+                "audit": {
+                  "ref": "docs/quests/big-chompy-bird-hunting/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:02541b7d88214cfc913245b3e8d13750",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 340",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk on the quest's path, all five questions about the toads, Bugs on the toads, the talk with the bait down, with words, menus and chat animations."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/02541b7d88214cfc913245b3e8d13750/?from=359&to=1626"
+                  },
+                  {
+                    "id": "rsprox.com:b165e47ccfc4476ba94c1e1085ac7747",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-18",
+                    "worldActivity": "normal world 668",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b165e47ccfc4476ba94c1e1085ac7747/?from=580&to=2150"
+                  },
+                  {
+                    "id": "rsprox.com:60044141b7174d7f9a7f733c17f1a593",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-18",
+                    "worldActivity": "normal world 424",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, Fycie on the toads (t1112-1117) and Rantz asking for an onion."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/60044141b7174d7f9a7f733c17f1a593/?from=737&to=2425"
+                  },
+                  {
+                    "id": "rsprox.com:f918e1293cbf419f9d0074755fabbae4",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 525",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The path without the optional questions; cabbage and doogle leaves as the seasonings (t932, t948)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f918e1293cbf419f9d0074755fabbae4/?from=361&to=1136"
+                  },
+                  {
+                    "id": "rsprox.com:4fe63981396c4167881a54e74f08bf79",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4fe63981396c4167881a54e74f08bf79/?from=4726&to=6131"
+                  },
+                  {
+                    "id": "rsprox.com:2a829bf8edd8456d8be2fd037d3ea0a7",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-12",
+                    "worldActivity": "normal world 368",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The path with all five questions."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2a829bf8edd8456d8be2fd037d3ea0a7/?from=9226&to=11220"
+                  },
+                  {
+                    "id": "rsprox.com:6b502198734e43458c1b37e78a9d117d",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-17",
+                    "worldActivity": "normal world 591",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Rantz's first line after the quest (t755)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6b502198734e43458c1b37e78a9d117d/?from=754&to=757"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main every line has the default chat animation, 589; 62 lines have a recorded one.",
+                  "On main Rantz says \"dis one cost [500-549] of da gold coinses\" with the brackets, and always takes 500.",
+                  "Live holds varbit busy (12393) during talks; not on main.",
+                  "The talk without arrows, the children's shops and \"talk to Dad\" lines, the talk without a toad and the lost bow: no public recording found.",
+                  "rsprox.net 940 and 3467 name Rantz in their text and were not decoded."
+                ],
+                "audit": {
+                  "ref": "docs/quests/big-chompy-bird-hunting/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:02541b7d88214cfc913245b3e8d13750",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 340",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The chest (t647-655), Suck (t695), the inflate (t708-712), baits that burst after 99 ticks (t782-881, t977-1076), Rantz's shot (t1220-1235), a hunted bird, its death and the pluck (t1401-1439), the roast (t1583-1587)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/02541b7d88214cfc913245b3e8d13750/?from=644&to=1630"
+                  },
+                  {
+                    "id": "rsprox.com:f918e1293cbf419f9d0074755fabbae4",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 525",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Bellows used on the bubbles (t632-633), a bait answered after 49 ticks (t713-762), Rantz's shot (t762-784), the roast with other seasonings (t1102-1106)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f918e1293cbf419f9d0074755fabbae4/?from=571&to=1106"
+                  },
+                  {
+                    "id": "rsprox.com:b165e47ccfc4476ba94c1e1085ac7747",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-18",
+                    "worldActivity": "normal world 668",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "A bird that lands as its bait bursts (t1164-1264), Rantz's shot (t1263-1285), birds backing away with \"Screech!\" (t1357-1363, t1936-1945)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b165e47ccfc4476ba94c1e1085ac7747/?from=835&to=2121"
+                  },
+                  {
+                    "id": "rsprox.com:60044141b7174d7f9a7f733c17f1a593",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-18",
+                    "worldActivity": "normal world 424",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "A bait answered after 24 ticks (t1770-1794), Rantz's shot with the bait still down (t1794-1816), a bird that leaves after 106 ticks (t1900), a burst beside the player (t2098)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/60044141b7174d7f9a7f733c17f1a593/?from=1143&to=2130"
+                  },
+                  {
+                    "id": "rsprox.com:4fe63981396c4167881a54e74f08bf79",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Bellows used on the bubbles (t4970-4971, t5488-5489), four bursts beside the player (t5162, t5308, t5460, t5631), a bird still eating after 11 ticks (t5744-5770)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4fe63981396c4167881a54e74f08bf79/?from=4917&to=6092"
+                  },
+                  {
+                    "id": "rsprox.com:2a829bf8edd8456d8be2fd037d3ea0a7",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-12",
+                    "worldActivity": "normal world 368",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "A bait answered after 74 ticks (t10239-10313), a bird still eating after 11 ticks (t10313-10339), birds that leave after 106 ticks (t10419, t10698)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2a829bf8edd8456d8be2fd037d3ea0a7/?from=9551&to=11190"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main a bird that eats its bait early cuts Rantz's lines and shot short, or leaves the quest at 35 for eight ticks.",
+                  "On main the player stays on the tile of the toad they put down, the bait's tries and burst come a tick late, and the toad vanishes before the blast.",
+                  "On main bellows used on the bubbles fill at once with a line of ours.",
+                  "On main a chompy never backs away from a player and leaves after 100 ticks instead of 106.",
+                  "Dropping a toad outside the clearing or the ogre area, and on Rantz's turf after the quest: the Wiki has the messages without borders; no public recording found.",
+                  "Rantz takes any six ogre arrows on main; the Wiki says only those the player made.",
+                  "How often and how far a bird backs away: not counted.",
+                  "rsprox.net 948, 907 and 1694 show chompy hunting and were not decoded."
+                ],
+                "audit": {
+                  "ref": "docs/quests/big-chompy-bird-hunting/README.md",
+                  "date": "2026-12-23"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:02541b7d88214cfc913245b3e8d13750",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 340",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The hand-in, the scroll's six lines, the ogre bow at zoom 400 and (78, 128), jingle 154 (t1629)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/02541b7d88214cfc913245b3e8d13750/?from=1595&to=1640"
+                  },
+                  {
+                    "id": "rsprox.com:f918e1293cbf419f9d0074755fabbae4",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 525",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t1139)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f918e1293cbf419f9d0074755fabbae4/?from=1114&to=1145"
+                  },
+                  {
+                    "id": "rsprox.com:b165e47ccfc4476ba94c1e1085ac7747",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-18",
+                    "worldActivity": "normal world 668",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t2154)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b165e47ccfc4476ba94c1e1085ac7747/?from=2125&to=2160"
+                  },
+                  {
+                    "id": "rsprox.com:60044141b7174d7f9a7f733c17f1a593",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-18",
+                    "worldActivity": "normal world 424",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t2428)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/60044141b7174d7f9a7f733c17f1a593/?from=2405&to=2435"
+                  },
+                  {
+                    "id": "rsprox.com:4fe63981396c4167881a54e74f08bf79",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t6134)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/4fe63981396c4167881a54e74f08bf79/?from=6105&to=6140"
+                  },
+                  {
+                    "id": "rsprox.com:2a829bf8edd8456d8be2fd037d3ea0a7",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-12",
+                    "worldActivity": "normal world 368",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t11229)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2a829bf8edd8456d8be2fd037d3ea0a7/?from=11185&to=11235"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "On main the bow on the scroll is at zoom 1 in the default place and the jingle is 238.",
+                  "Live also refills the run energy, asks for a rating (varp 6239) and moves varp 456 to -50 and back; not on main.",
+                  "The journal at each step: no public recording found."
+                ],
+                "audit": {
+                  "ref": "docs/quests/big-chompy-bird-hunting/README.md",
+                  "date": "2026-12-23"
+                }
               }
             ]
           }
