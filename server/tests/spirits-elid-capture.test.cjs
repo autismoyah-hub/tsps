@@ -257,3 +257,196 @@ test("a door tried while its golem falls brings another (Wiki), and the first st
   h.ticks(f, 6);
   assert.equal(f.player.getAttribute(BITS) & bit, bit);
 });
+
+// --- The water channels ---
+
+const BRONZE_PICKAXE = 1265, DRAGON_PICKAXE = 11920, SHORTBOW = 841, BRONZE_ARROW = 882;
+const GOLEMS_BEATEN = 0b1110;
+const WHIRR = "You hear the whirr of machinery.";
+const heard = (f, text) => f.messages.find((m) => m.text === text)?.tick ?? null;
+const animated = (f, id) => f.animations.filter((a) => a.id === id).map((a) => a.tick);
+const sounded = (f, id) => f.sounds.filter((entry) => entry.id === id).map((entry) => entry.tick);
+const xp = (f, skill) => f.player.getSkillManager().getSkills().getExperiences()[h.core.Skill[skill].getIndex()];
+/** The tick the player reaches `tile` after a click, as Player.process counts it: it checks a walk's arrival after the tick's step, the harness before the next. */
+async function arrive(f, tile, start) {
+  await start();
+  for (let i = 0; i < 10 && String(tileOf(f)) !== String(tile); i++) h.tick(f);
+  assert.deepEqual(tileOf(f), tile);
+  return f.tick + 1;
+}
+function level(f, skill, value, boosted = value) {
+  f.player.getSkillManager().setMaxLevels(h.core.Skill[skill], value);
+  f.player.getSkillManager().setCurrentLevel(h.core.Skill[skill], boosted, false);
+}
+
+test("the southern channel: the block comes out two ticks after arriving, the water a tick on, the machinery three more (3bcd4d93 t1090-1096)", async (t) => {
+  const f = actor(t, { stage: 27, at: [3365, 9541, 0], attributes: { [BITS]: GOLEMS_BEATEN } });
+  level(f, "THIEVING", 37);
+  const before = xp(f, "THIEVING");
+  const at = await arrive(f, [3365, 9539], () => click(f, 10399, [3365, 9538]));
+  h.ticks(f, 8);
+  assert.deepEqual([
+    heard(f, "You use your Thieving skills to remove the block without triggering the spikes.") - at,
+    animated(f, 832)[0] - at, sounded(f, 2581)[0] - at,
+    heard(f, "The water flows into the hole.") - at, sounded(f, 1260)[0] - at, heard(f, WHIRR) - at,
+  ], [2, 2, 2, 3, 3, 6]);
+  assert.equal(varbit(f, 1450), 1);
+  assert.equal(xp(f, "THIEVING") - before, 17.5);
+  assert.deepEqual(tileOf(f), [3365, 9539], "the player stays in the room");
+});
+
+test("the eastern channel: the pick swings, and the rocks give way 5 to 7 ticks in (3bcd4d93 t1164-1174, 090b2699 t3496-3505, 3b14d17c t8231-8242)", async (t) => {
+  for (const [roll, ticks] of [[0, 5], [0.5, 6], [0.99, 7]]) {
+    const f = actor(t, { stage: 27, at: [3375, 9547, 0], items: [DRAGON_PICKAXE], attributes: { [BITS]: GOLEMS_BEATEN } });
+    level(f, "MINING", 61);
+    const before = xp(f, "MINING");
+    const random = t.mock.method(Math, "random", () => roll);
+    const at = await arrive(f, [3377, 9547], () => click(f, 10396, [3378, 9547]));
+    h.ticks(f, 13);
+    random.mock.restore();
+    const swings = animated(f, 7139);
+    assert.equal(swings[0] - at, 1);
+    assert.equal(heard(f, "You swing your pick at the rock.") - at, 2);
+    assert.deepEqual([
+      heard(f, "You manage to clear the channel of rocks.") - swings[0], heard(f, "The water flows into the hole.") - swings[0],
+      sounded(f, 1257)[0] - swings[0], sounded(f, 1260)[0] - swings[0], heard(f, WHIRR) - swings[0],
+    ], [ticks, ticks, ticks, ticks, ticks + 3]);
+    assert.equal(varbit(f, 1449), 1);
+    assert.equal(xp(f, "MINING") - before, 17.5);
+  }
+});
+
+test("the player is held from the spikes, or from the water, until the machinery, and clicks are dropped (busy: 3bcd4d93 t1092-1096, t1172-1174, t1257-1260)", async (t) => {
+  const BUSY = 12393;
+  const f = actor(t, { stage: 27, at: [3365, 9539, 0], attributes: { [BITS]: GOLEMS_BEATEN } });
+  level(f, "THIEVING", 37);
+  await click(f, 10399, [3365, 9538]);
+  for (let i = 0; i < 5 && !varbit(f, BUSY); i++) h.tick(f);
+  const held = f.tick;
+  await f.connection.dispatch([{ type: "move", worldX: 3365, worldY: 9541, modifierFlags: 0, run: false }]);
+  while (varbit(f, BUSY) && f.tick - held < 12) h.tick(f);
+  assert.deepEqual([f.tick - held, heard(f, WHIRR) - held, tileOf(f)], [4, 4, [3365, 9539]]);
+  await f.connection.dispatch([{ type: "move", worldX: 3365, worldY: 9541, modifierFlags: 0, run: false }]);
+  h.ticks(f, 3);
+  assert.deepEqual(tileOf(f), [3365, 9541], "free again");
+
+  const g = actor(t, { stage: 27, at: [3377, 9547, 0], items: [BRONZE_PICKAXE], attributes: { [BITS]: GOLEMS_BEATEN } });
+  level(g, "MINING", 37);
+  await click(g, 10396, [3378, 9547]);
+  while (heard(g, "The water flows into the hole.") === null && g.tick < 30) { assert.equal(varbit(g, BUSY), 0); h.tick(g); }
+  assert.equal(varbit(g, BUSY), 0);
+  h.tick(g);
+  assert.equal(varbit(g, BUSY), 1);
+  h.ticks(g, 2);
+  assert.deepEqual([varbit(g, BUSY), heard(g, WHIRR)], [0, g.tick]);
+});
+
+test("a teleport, a death or a logout lets go of a held player at once", async (t) => {
+  for (const leave of ["teleport", "death", "logout"]) {
+    for (const wait of [1, 3]) {
+      const f = actor(t, { stage: 27, at: [3365, 9539, 0], attributes: { [BITS]: GOLEMS_BEATEN } });
+      level(f, "THIEVING", 37);
+      await click(f, 10399, [3365, 9538]);
+      for (let i = 0; i < 5 && !varbit(f, 12393); i++) h.tick(f);
+      h.ticks(f, wait);
+      assert.equal(varbit(f, 12393), 1);
+      if (leave === "teleport") f.player.moveTo(new h.core.Location(3424, 2926, 0));
+      if (leave === "death") h.PM.emitPlayerDeath({ player: f.player, killer: null });
+      if (leave === "logout") h.PM.emitPlayerLogout({ player: f.player, username: f.player.getUsername() });
+      h.tick(f);
+      assert.deepEqual([varbit(f, 12393), f.player.getMovementQueue().isMovementBlocked()], [0, false], `${leave} after ${wait}`);
+    }
+  }
+});
+
+test("walking off, a teleport, a death or a logout leaves the rocks as they are", async (t) => {
+  for (const leave of ["walk", "teleport", "death", "logout", "drop"]) {
+    const f = actor(t, { stage: 27, at: [3377, 9547, 0], items: [BRONZE_PICKAXE], attributes: { [BITS]: GOLEMS_BEATEN } });
+    level(f, "MINING", 37);
+    await click(f, 10396, [3378, 9547]);
+    h.ticks(f, 3);
+    assert.ok(heard(f, "You swing your pick at the rock."));
+    if (leave === "walk") await f.connection.dispatch([{ type: "move", worldX: 3376, worldY: 9547, modifierFlags: 0, run: false }]);
+    if (leave === "teleport") f.player.moveTo(new h.core.Location(3424, 2930, 0));
+    if (leave === "death") h.PM.emitPlayerDeath({ player: f.player, killer: null });
+    if (leave === "logout") h.PM.emitPlayerLogout({ player: f.player, username: f.player.getUsername() });
+    if (leave === "drop") f.player.getInventory().deleteNumber(BRONZE_PICKAXE, 1);
+    h.ticks(f, 12);
+    assert.equal(heard(f, "The water flows into the hole."), null, leave);
+    assert.equal(f.player.getAttribute(BITS), GOLEMS_BEATEN);
+  }
+});
+
+function target() {
+  return [...h.core.World.getNpcs()].find((npc) => npc?.getId?.() === 4765);
+}
+
+async function shoot(f) {
+  await f.connection.dispatch([{ type: "npc_option", index: target().getIndex(), clickType: 2 }]);
+  for (let i = 0; i < 5 && !animated(f, 426).length; i++) h.tick(f);
+  return animated(f, 426)[0] ?? null;
+}
+
+test("the northern target: shot across the channel, down six ticks on (3bcd4d93 t1251-1260, 090b2699 t3278-3287, 3b14d17c t8535-8544)", async (t) => {
+  const f = actor(t, { stage: 27, at: [3372, 9556, 0], attributes: { [BITS]: GOLEMS_BEATEN } });
+  h.spawn(f, 4765, [3379, 9556, 0]);
+  level(f, "RANGED", 37);
+  const { Equipment, Item } = h.core;
+  f.player.getEquipment().setItem(Equipment.WEAPON_SLOT, new Item(SHORTBOW, 1));
+  f.player.getEquipment().setItem(Equipment.AMMUNITION_SLOT, new Item(BRONZE_ARROW, 10));
+  f.player.setWeapon(h.core.WeaponInterfaces.SHORTBOW);
+  const before = xp(f, "RANGED");
+  const shot = await shoot(f);
+  assert.equal(xp(f, "RANGED") - before, 4);
+  assert.equal(f.player.getEquipment().getItems()[Equipment.AMMUNITION_SLOT].getAmount(), 9);
+  assert.equal(varbit(f, 1451), 0, "not before the arrow lands");
+  await shoot(f); // another while it flies is not a second shot
+  h.ticks(f, 10);
+  assert.deepEqual([
+    heard(f, "You manage to shoot down the target.") - shot, heard(f, "The water flows into the hole.") - shot,
+    sounded(f, 1260)[0] - shot, heard(f, WHIRR) - shot,
+  ], [6, 6, 6, 9]);
+  assert.equal(varbit(f, 1451), 1);
+  assert.equal(xp(f, "RANGED") - before, 21.5);
+  assert.deepEqual(tileOf(f), [3372, 9556]);
+});
+
+test("an arrow in flight: a teleport is not held where it lands, and after a death the target can be shot again", async (t) => {
+  const { Equipment, Item, Location } = h.core;
+  for (const leave of ["teleport", "death"]) {
+    const f = actor(t, { stage: 27, at: [3372, 9556, 0], attributes: { [BITS]: GOLEMS_BEATEN } });
+    if (!target()) h.spawn(f, 4765, [3379, 9556, 0]);
+    level(f, "RANGED", 37);
+    f.player.getEquipment().setItem(Equipment.WEAPON_SLOT, new Item(SHORTBOW, 1));
+    f.player.getEquipment().setItem(Equipment.AMMUNITION_SLOT, new Item(BRONZE_ARROW, 10));
+    f.player.setWeapon(h.core.WeaponInterfaces.SHORTBOW);
+    assert.ok(await shoot(f));
+    h.ticks(f, 2);
+    if (leave === "death") h.PM.emitPlayerDeath({ player: f.player, killer: null });
+    f.player.moveTo(new Location(3424, 2926, 0));
+    for (let i = 0; i < 10; i++) {
+      h.tick(f);
+      assert.deepEqual([varbit(f, 12393), f.player.getMovementQueue().isMovementBlocked()], [0, false], `${leave}, tick ${i}`);
+    }
+    if (leave === "teleport") continue;
+    assert.equal(varbit(f, 1451), 0);
+    f.player.moveTo(new Location(3372, 9556, 0));
+    h.ticks(f, 2);
+    f.animations.length = 0;
+    assert.ok(await shoot(f));
+    h.ticks(f, 8);
+    assert.equal(varbit(f, 1451), 1);
+  }
+});
+
+test("a channel takes level 37, boosts counted (Wiki)", async (t) => {
+  const refused = /^You need a Thieving level of at least 37/;
+  for (const [base, boosted, clears] of [[36, 36, false], [34, 37, true], [40, 36, false]]) {
+    const f = actor(t, { stage: 27, at: [3365, 9539, 0], attributes: { [BITS]: GOLEMS_BEATEN } });
+    level(f, "THIEVING", base, boosted);
+    await click(f, 10399, [3365, 9538]);
+    h.ticks(f, 6);
+    assert.equal(varbit(f, 1450), clears ? 1 : 0, `${boosted}/${base}`);
+    assert.equal(said(f).some((text) => refused.test(text)), !clears);
+  }
+});
