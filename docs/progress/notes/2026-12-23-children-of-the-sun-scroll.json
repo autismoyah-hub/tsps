@@ -1,0 +1,5 @@
+{
+  "item": "Quests/Children of the Sun",
+  "note": "2026-12-23, branch fix/children-of-the-sun-rsprox-parity: the reward scroll shows live's cooked chicken at its recorded size and place, with jingle 152 instead of the shared one. Sources: the public recordings in docs/quests/children-of-the-sun/README.md. Live also sends the rating prompt's varp 456 and the recent-quests varps, which are not sent. Existing task statuses are unchanged.",
+  "implementedIn": ["server/tests/children-of-the-sun-scroll.test.cjs"]
+}
