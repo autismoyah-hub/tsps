@@ -2259,8 +2259,10 @@ module.exports = function registerEnakhrasLamentQuest(api) {
       { skillId: Skill.MAGIC.getIndex(), amount: 7000, label: "Magic" },
     ],
     rewardItemId: CAMULET,
-    rewardItemLabel: "1 Camulet",
-    otherRewards: ["A camel mask can be made at the temple pedestal"],
+    // The scroll as recorded (545344de, 4366; 7471478c, 5465).
+    rewardText: ["2 Quest Points", "7,000 Crafting XP", "7,000 Magic XP", "7,000 Mining XP", "7,000 Firemaking XP", "A Camulet"],
+    scrollItemZoom: 400,
+    scrollItemPosition: [77, 128],
     buildJournal,
     onReward: grantReward,
   });
