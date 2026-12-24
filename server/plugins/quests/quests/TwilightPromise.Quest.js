@@ -49,6 +49,7 @@ module.exports = function registerTwilightPromiseQuest(api) {
   const { createQuestScenes } = require("../QuestScenes");
   const { crossingFor } = require("../../objects/WallDoor.Doors");
   const ObstacleRunner = require("../../skills/agility/ObstacleRunner.Agility");
+  const { died } = require("../../world/Landing");
 
   const PAGE = "Twilight's Promise";
   const START_HOOK = "quest:twilight-s-promise:start";
@@ -211,6 +212,11 @@ module.exports = function registerTwilightPromiseQuest(api) {
 
   // Mezan prays against a style used four times running (Wiki); his three prayer calls.
   const MEZAN_PRAYER_STREAK = 4;
+  /** Heard as he calls on each protection (rsprox.com 7c529e18 ticks 1355 and 1382, f767aa45 tick 8715): the prayers' own sounds. */
+  const PROTECTION_SOUNDS = { melee: 2676, ranged: 2677, magic: 2675 };
+  /** He comes for the player a tick after the arena loads, and his health bar shows three ticks later (7c529e18 ticks 1329-1333). */
+  const MEZAN_ATTACK_TICKS = 1;
+  const MEZAN_HUD_TICKS = 4;
   const MEZAN_PRAYER_LINES = ["Ralos will defend me!", "Ralos' light protects me!", "Shield me, Ralos!"];
 
   // Scenes, at the capture's tiles: their playable boxes, in source coordinates.
@@ -1156,8 +1162,29 @@ module.exports = function registerTwilightPromiseQuest(api) {
         Scenes.fade(player, false);
         Scenes.controls(player, false);
       });
-      Scenes.later(scene, 4, () => Scenes.closeFade(player));
+      Scenes.later(scene, MEZAN_ATTACK_TICKS, () => scene.mezan?.getCombat().attack(player));
+      Scenes.later(scene, MEZAN_HUD_TICKS, () => {
+        Scenes.closeFade(player);
+        showMezanHud(player, scene);
+      });
     });
+  }
+
+  function showMezanHud(player, { mezan, defeated }) {
+    if (!mezan || defeated) return;
+    api.emitCustomEvent("boss-hud:show", {
+      player, npcId: MEZAN_FIGHTER_ID, current: mezan.getHitpoints(), maximum: mezan.getMaxHitpoints(),
+    });
+  }
+
+  function updateMezanHud({ target }) {
+    const player = target?.__questSceneOwner;
+    if (player && Scenes.get(player)?.mezan === target) api.emitCustomEvent("boss-hud:update", { player, current: target.getHitpoints() });
+  }
+
+  /** The bar goes at once with the fade out (7c529e18 tick 1409), or however else the player leaves. */
+  function hideMezanHud(player) {
+    api.emitCustomEvent("boss-hud:hide", { player, npcId: MEZAN_FIGHTER_ID, fade: false, afterTicks: 0 });
   }
 
   function canAttackInArena(attacker, target) {
@@ -1182,27 +1209,30 @@ module.exports = function registerTwilightPromiseQuest(api) {
     hit.updateTotalDamage();
   }
 
-  /** Each attack counts toward a streak; the fourth in a style has him pray against it next tick. */
-  function countMezanAttack({ player, target, hit }) {
-    const scene = Scenes.get(player);
+  /**
+   * Each blow counts toward a streak as it lands, a miss too but not a splash (rsprox.com c01f812a ticks 1739-1746 and 1764-1777);
+   * the fourth in a style has him pray against it on the next tick.
+   */
+  function countMezanAttack({ attacker, target, hit }) {
+    const player = attacker?.isPlayer?.() ? attacker : null;
+    const scene = player ? Scenes.get(player) : null;
     if (!scene || target !== scene.mezan || scene.defeated) return;
     const style = styleOf(hit);
-    if (!style) return;
-    if (scene.mezan.__tpProtecting === style) {
-      nullify(hit);
-      return;
-    }
+    if (!style || scene.mezan.__tpProtecting === style || (style === "magic" && !hit.isAccurate())) return;
     const streak = mezanStreaks.get(scene.mezan) ?? { style: null, count: 0 };
     streak.count = streak.style === style ? streak.count + 1 : 1;
     streak.style = style;
     mezanStreaks.set(scene.mezan, streak);
     if (streak.count < MEZAN_PRAYER_STREAK) return;
     streak.count = 0;
+    // Beaten by the fourth blow, he still calls on his god (7c529e18 tick 1408, c01f812a 1801, f767aa45 8736).
     Scenes.later(scene, 1, () => {
-      if (scene.defeated) return;
       const npc = scene.mezan;
-      PrayerHandler.activatePrayerPrayerId(npc, PrayerHandler[PROTECTIONS[style]]);
-      npc.__tpProtecting = style;
+      if (!scene.defeated) {
+        PrayerHandler.activatePrayerPrayerId(npc, PrayerHandler[PROTECTIONS[style]]);
+        npc.__tpProtecting = style;
+      }
+      player.getPacketSender().sendSoundEffect(PROTECTION_SOUNDS[style], 1, 0);
       npc.forceChat(MEZAN_PRAYER_LINES[Math.floor(Math.random() * MEZAN_PRAYER_LINES.length)]);
     });
   }
@@ -1227,10 +1257,12 @@ module.exports = function registerTwilightPromiseQuest(api) {
     Scenes.later(scene, 1, () => npc.setNpcTransformationId?.(MEZAN_DONE_ID));
     Scenes.later(scene, 2, () => {
       setRecruit(player, COLOSSEUM, 2);
+      hideMezanHud(player);
       Scenes.fade(player, true);
       Scenes.controls(player, true);
     });
     Scenes.later(scene, 4, () => {
+      if (died(player)) return; // the respawn is the death's own, and it ends the scene
       Scenes.end(player, false);
       player.moveTo(new Location(...COLOSSEUM_LOBBY_TILE));
       Scenes.controls(player, true);
@@ -1622,7 +1654,10 @@ module.exports = function registerTwilightPromiseQuest(api) {
     if (scene.name === "battle" && !logout && stage(player) === STAGE_BATTLE && !scene.handingOver) {
       player.sendMessage("You leave the battle.");
     }
-    if (scene.name === "mezan") player.__tpMezanReady = false;
+    if (scene.name === "mezan") {
+      player.__tpMezanReady = false;
+      if (!logout) hideMezanHud(player);
+    }
     // A logout inside is saved at the scene's exit (SCENE_EXITS) by QuestScenes.
   }
 
@@ -1759,7 +1794,8 @@ module.exports = function registerTwilightPromiseQuest(api) {
   api.onNpcInteraction("Renu", { Feed: talkToRenu });
   api.onItemOnNpc(feedOnRenu);
   api.onItemAction("Incriminating letter", { Read: readLetter });
-  api.onPlayerDealtDamage(countMezanAttack);
+  api.onCombatHitResolved(countMezanAttack);
+  api.onCustomEvent("combat:damage-applied", updateMezanHud);
   api.onNpcHitModify(blockMezanHit);
   api.onNpcBeforeDeath(keepMezanStanding);
   api.onNpcBeforeDeath(keepBattleAllyStanding);
