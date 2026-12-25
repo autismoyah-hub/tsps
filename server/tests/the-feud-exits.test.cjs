@@ -412,6 +412,24 @@ test("a seventh turn of the dial under any other box: the box stays, and the dia
   });
 });
 
+test("the champion dead: his words are for whoever stands there, with no other box up", async () => {
+  const words = "I have defeated your champion, now get out of town.";
+  for (const [how, leave] of [["there", null], ["a forced movement", AWAY["a forced movement"]], ...Object.entries(BOXES)]) await each(async (t) => {
+    const f = actor(t, { stage: 25, set: { talkVillager: 1, banditBoss: 1 } });
+    await h.talk(f, h.spawn(f, BOSS, [TOWN[0] + 1, TOWN[1], 0]));
+    const champion = [...h.core.World.getNpcs()].find((npc) => npc?.getId?.() === CHAMPION);
+    assert.ok(champion, "sent");
+    champion.setLocation(at(f).clone()); // he comes up by his leader, out of the reach of the words
+    await leave?.(f);
+    const other = box(f);
+    h.PM.emitNpcDeath({ npc: champion, npcId: CHAMPION, killer: f.player, player: f.player });
+    h.tick(f);
+    assert.equal(h.stage(f), 26, how);
+    assert.equal(f.said.some(({ text }) => text === words), !leave, how);
+    if (how in BOXES) assert.deepEqual(box(f), other, how);
+  });
+});
+
 /** These go on under another box: it must stay as it was opened. */
 for (const [name, act] of Object.entries(ACTS).filter(([, { boxes }]) => !boxes)) {
   test(`${name}: another box opened on any tick stays`, async () => {
