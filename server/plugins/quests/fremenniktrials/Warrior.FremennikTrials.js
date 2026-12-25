@@ -172,7 +172,11 @@ module.exports = function attachFremennikTrialsWarrior(api, ctx) {
   const REFUSED_CONTAINERS = [/^looting bag$/i, /\bpack$/i, /^clue scroll/i];
   const FLETCHING = [/\blogs$/i, /arrowtips$/i, /^arrow shaft$/i, /^headless arrow$/i, /bolt tips$/i, /\(unf\)$/i, /\(u\)$/i];
 
-  /** player -> { npc, form, still (ticks in the arena), threshold, formTicks, transforming, lineShown, passing, place (the pass: the teleport serial of where it goes on), gen }. */
+  /**
+   * player -> { npc, form, still (ticks in the arena), threshold, formTicks, transforming (Koschei is between two forms),
+   * formed (the new one is his), held (the player is, by the change or the pass), chat (that scene's), lineShown, passing,
+   * place (the pass: the teleport serial of where it goes on), gen }.
+   */
   const fights = new WeakMap();
   /** Koschei -> his player. */
   const owners = new WeakMap();
@@ -257,8 +261,8 @@ module.exports = function attachFremennikTrialsWarrior(api, ctx) {
   /** Koschei's change or the pass, on the spot: the player is busy, and no click does anything. */
   function inScene(player) {
     const state = fights.get(player);
-    if (state?.passing) return inPass(player, state);
-    return state?.transforming === true && inArena(player) && !taken(player);
+    if (state?.held !== true) return false;
+    return state.passing ? inPass(player, state) : inArena(player) && !taken(player);
   }
 
   function setHint(player, npc) {
@@ -277,7 +281,8 @@ module.exports = function attachFremennikTrialsWarrior(api, ctx) {
   function laterInFight(player, state, ticks, fn) {
     const gen = state.gen;
     ctx.later(player, ticks, () => {
-      if (fights.get(player) === state && state.gen === gen && (state.passing ? inPass(player, state) : inArena(player) && !taken(player))) fn();
+      if (fights.get(player) !== state || state.gen !== gen) return;
+      if (state.passing ? inPass(player, state) : inArena(player) && !taken(player)) fn();
     });
   }
 
@@ -285,7 +290,8 @@ module.exports = function attachFremennikTrialsWarrior(api, ctx) {
     const state = {
       npc: null, form: 0, still: 0,
       threshold: SPAWN_AFTER_MIN + Math.floor(Math.random() * (SPAWN_AFTER_MAX - SPAWN_AFTER_MIN + 1)),
-      formTicks: 0, transforming: false, lineShown: false, passing: false, place: null, longLine: false, gen: 0,
+      formTicks: 0, transforming: false, formed: false, held: false, chat: null, lineShown: false, passing: false, place: null,
+      longLine: false, gen: 0,
     };
     fights.set(player, state);
     return state;
@@ -304,9 +310,11 @@ module.exports = function attachFremennikTrialsWarrior(api, ctx) {
     state.gen++;
     removeKoschei(player, state);
     fights.delete(player);
-    if (state.transforming || state.passing) unlock(player);
-    // A pass cut short (moved, a logout) keeps its vote; the player is not left on 1 HP.
+    // A pass cut short (moved, another chat, a logout) keeps its vote; the player is not left on their knees, nor on 1 HP.
     if (state.passing && !died(player)) restore(player);
+    if (state.held || state.passing) unlock(player);
+    state.chat?.close();
+    if (state.passing) ctx.stopAnimation(player);
   }
 
   // --- The ladders -------------------------------------------------------------------------------
@@ -350,7 +358,7 @@ module.exports = function attachFremennikTrialsWarrior(api, ctx) {
   /** Ours (Wiki: leaving fails the trial, retry later): the fight resets, back below the balcony. */
   function leaveArena(player) {
     const state = fights.get(player);
-    if (state?.passing || state?.transforming) return;
+    if (state?.held) return;
     endFight(player);
     climbToHut(player);
   }
@@ -405,8 +413,9 @@ module.exports = function attachFremennikTrialsWarrior(api, ctx) {
 
   function fightTick(player, state) {
     if (state.transforming) {
-      // The line's after never ran (the chatbox closed some other way): carry on as its continue.
-      if (state.lineShown && !player.getDialogueManager().isActive()) resume(player, state);
+      if (state.held) watchChange(player, state);
+      // Broken off by another chat: once that is gone he goes on from where he was.
+      else if (!ctx.inChat(player)) state.lineShown ? resume(player, state) : change(player, state);
       return;
     }
     const skills = player.getSkillManager();
@@ -473,20 +482,55 @@ module.exports = function attachFremennikTrialsWarrior(api, ctx) {
 
   function transform(player, state) {
     const { npc } = state;
-    state.transforming = true;
-    state.lineShown = false;
+    Object.assign(state, { transforming: true, formed: false, lineShown: false });
     npc.getCombat().reset();
     npc.setUntargetable(true);
+    if (!ctx.inChat(player)) change(player, state);
+  }
+
+  /**
+   * Holds the player while he changes and says his line. Ours (no public recording): not over another chat, a level-up's
+   * pop-ups with it; he stands by until the last of them is closed.
+   */
+  function change(player, state) {
+    const { npc } = state;
+    state.held = true;
+    state.chat = ctx.sceneChat(player);
     player.setUntargetable(true);
     lock(player);
     laterInFight(player, state, TRANSFORM_TICKS, () => {
+      if (!watchChange(player, state) || state.formed) return;
+      state.formed = true;
       state.form++;
       state.formTicks = 0;
       npc.performAnimation(new Animation(SEQ_TRANSFORM));
       npc.setNpcTransformationId(FORMS[state.form - 1]);
       npc.setHitpoints(npc.getMaxHitpoints());
     });
-    laterInFight(player, state, LINE_TICKS, () => formLine(player, state));
+    laterInFight(player, state, LINE_TICKS, () => { if (watchChange(player, state)) formLine(player, state); });
+  }
+
+  /** Whether the change still has the chatbox to itself; the player is let go of when not, and the rest of it is off. */
+  function watchChange(player, state) {
+    if (!state.held) return false;
+    if (!state.chat.lost()) return true;
+    letGo(player, state);
+    state.chat.close();
+    return false;
+  }
+
+  function letGo(player, state) {
+    state.gen++;
+    state.held = false;
+    unlock(player);
+  }
+
+  /** As the scene's chat closes or changes. */
+  function watchFight(player) {
+    const state = fights.get(player);
+    if (!state?.held) return;
+    if (state.passing) watchPass(player, state);
+    else watchChange(player, state);
   }
 
   function formLine(player, state) {
@@ -498,7 +542,8 @@ module.exports = function attachFremennikTrialsWarrior(api, ctx) {
       player.getSkillManager().setCurrentLevel(Skill.PRAYER, 0, true);
     }
     state.lineShown = true;
-    ctx.play(player, FORMS[state.form - 1], variant, () => conditionSteps(variant, id).filter((step) => step.type === "line"));
+    state.chat.speak(() => ctx.play(player, FORMS[state.form - 1], variant,
+      () => conditionSteps(variant, id).filter((step) => step.type === "line")));
   }
 
   /** The form line's continue: busy off, an overhead, and he fights on the next tick. */
@@ -506,7 +551,7 @@ module.exports = function attachFremennikTrialsWarrior(api, ctx) {
     if (!state.transforming || fights.get(player) !== state) return;
     state.transforming = false;
     state.lineShown = false;
-    unlock(player);
+    if (state.held) letGo(player, state);
     const { npc } = state;
     if (!alive(npc)) return;
     npc.setUntargetable(false);
@@ -547,28 +592,47 @@ module.exports = function attachFremennikTrialsWarrior(api, ctx) {
     pass(player, state);
   }
 
+  /**
+   * The vote counts and the two are apart at once. Ours (no public recording): the player kneels once no chat is open, so
+   * the last blow's level-up and every pop-up queued behind it can be read first.
+   */
   function pass(player, state) {
     state.passing = true;
     state.place = player.getTeleportSerial();
     ctx.completeTrial(player, T.WARRIOR);
-    lock(player);
+    player.getCombat().reset();
     player.setUntargetable(true);
-    if (alive(state.npc)) state.npc.getCombat().reset();
-    // Taken away meanwhile (a teleport, a death, any other move): the vote stands, the rest of the scene is dropped at once.
-    ctx.everyTick(player, () => {
-      if (fights.get(player) !== state) return false;
-      if (inPass(player, state)) return true;
-      endFight(player);
-      return false;
-    });
-    laterInFight(player, state, PASS_KNEEL, () => player.performAnimation(new Animation(SEQ_KNEEL)));
-    laterInFight(player, state, PASS_MOVE, () => {
+    if (alive(state.npc)) {
+      state.npc.getCombat().reset();
+      state.npc.setUntargetable(true);
+    }
+    // Taken away meanwhile (a teleport, a death, any other move), or with another chat on screen once kneeling: the vote
+    // stands, the rest of the scene is dropped at once.
+    ctx.everyTick(player, () => watchPass(player, state) && (state.held || ctx.inChat(player) || kneel(player, state)));
+    if (!ctx.inChat(player)) kneel(player, state);
+  }
+
+  function kneel(player, state) {
+    state.held = true;
+    state.chat = ctx.sceneChat(player);
+    lock(player);
+    const step = (ticks, fn) => laterInFight(player, state, ticks, () => { if (watchPass(player, state)) fn(); });
+    step(PASS_KNEEL, () => player.performAnimation(new Animation(SEQ_KNEEL)));
+    step(PASS_MOVE, () => {
       say(player, V_FOURTH, STEP_OH_DEAR);
       player.moveTo(at(BALCONY));
       state.place = player.getTeleportSerial();
       removeKoschei(player, state);
     });
-    laterInFight(player, state, PASS_END, () => finishPass(player, state));
+    step(PASS_END, () => finishPass(player, state));
+    return true;
+  }
+
+  function watchPass(player, state) {
+    if (fights.get(player) !== state) return false;
+    if (inPass(player, state) && !(state.held && state.chat.lost())) return true;
+    endFight(player);
+    return false;
   }
 
   function finishPass(player, state) {
@@ -713,5 +777,6 @@ module.exports = function attachFremennikTrialsWarrior(api, ctx) {
   api.onItemDropPolicy(dropInArena);
   shutRemoteSupplies(api, inArena); // Thorvald's rule at the ladder holds below it
   holdSceneClicks(api, inScene, endFight);
+  ctx.watchScene(inScene, watchFight);
   api.onPlayerLogout(handleLogout);
 };

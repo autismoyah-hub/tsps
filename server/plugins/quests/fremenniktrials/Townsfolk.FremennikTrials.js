@@ -13,11 +13,13 @@
  * Fremennik Exiles, Dragon Slayer II ...) answers first; this is only the fallback.
  */
 const QuestRuntime = require("../QuestRuntime");
-const { createTalkGuard } = require("./Talk.FremennikTrials");
+const { createTalkGuard, followTalks } = require("./Talk.FremennikTrials");
 const { ownsAnywhere } = require("../OwnedItems.Quests");
 
 const QUEST_KEY = "fremennik_trials";
 const QUEST_PAGE = "The Fremennik Trials";
+/** The quest page and its two helpers' own, whose talks are the quest file's to guard. */
+const QUEST_PAGES = new Set([QUEST_PAGE, "Fossegrimen", "Council workman"]);
 const NOT_COUNCIL = "the-non-council-members-";
 /** The Sailor's op3 version, not his Talk-to. */
 const NOT_COUNCIL_EXTRA = "-travelling-to-miscellania-during-the-trials";
@@ -60,7 +62,7 @@ const AFTER = new Map([
 ]);
 
 const talk = createTalkGuard((page) => AFTER.has(page));
-/** What follows their last line is the ferries', which hold that click to where the talk was had themselves. */
+/** What follows their last line is the ferries', set after our handlers, which hold that click to where the talk was had themselves. */
 const FERRYMEN = new Set(["Jarvald", "Haskell", "Torfinn"]);
 const holdLine = (event) => FERRYMEN.has(event.playing?.page) ? talk.checkLine(event) : talk.holdLine(event);
 
@@ -93,25 +95,28 @@ function questRunning(player) {
 
 /**
  * From the dialogue index: NPC id -> its page among those above, and NPC id -> its "not a council
- * member" variant on the quest page.
+ * member" variant on the quest page. `talkers`: everyone with a page this quest guards.
  */
 function pagesById(index) {
   const byId = new Map();
   const notCouncil = new Map();
+  const talkers = new Set();
   for (const [id, entries] of Object.entries(index ?? {})) {
     for (const entry of entries ?? []) {
       const page = String(entry.page ?? "").replace(/^Transcript:/, "");
+      if (AFTER.has(page) || QUEST_PAGES.has(page)) talkers.add(Number(id));
       if (AFTER.has(page) && !byId.has(Number(id))) byId.set(Number(id), page);
       if (page !== QUEST_PAGE) continue;
       const variant = (entry.variants ?? []).find((name) => name.startsWith(NOT_COUNCIL) && !name.endsWith(NOT_COUNCIL_EXTRA));
       if (variant) notCouncil.set(Number(id), variant);
     }
   }
-  return { byId, notCouncil };
+  return { byId, notCouncil, talkers };
 }
 
 let pageById = null;
 let notCouncilById = null;
+let talkerIds = null;
 
 function townsfolkVariant({ npcId, player }) {
   ensurePages();
@@ -403,12 +408,13 @@ function optionSteps(steps, text) {
 
 function ensurePages() {
   if (pageById) return;
-  ({ byId: pageById, notCouncil: notCouncilById } = pagesById(require("../../../data/definitions/npc-dialogue-index.json")));
+  ({ byId: pageById, notCouncil: notCouncilById, talkers: talkerIds } = pagesById(require("../../../data/definitions/npc-dialogue-index.json")));
 }
 
 module.exports = function registerFremennikTrialsTownsfolk(pluginApi) {
   api = pluginApi;
   core = pluginApi.core;
+  followTalks(api, () => { ensurePages(); return talkerIds; });
   api.onNpcDialogueVariant(townsfolkVariant);
   api.onNpcDialogueCondition(answerCondition);
   api.onCustomEvent("npc-dialogue:action", handleAction);
@@ -418,6 +424,7 @@ module.exports = function registerFremennikTrialsTownsfolk(pluginApi) {
   api.onCustomEvent("npc-dialogue:choice", talk.endsAt);
   api.onCustomEvent("npc-dialogue:line", talk.skips);
   api.onCustomEvent("npc-dialogue:line", holdLine);
+  api.onCustomEvent("npc-dialogue:action", talk.holdLine);
   api.onCustomEvent("npc-dialogue:menu", talk.holdMenu);
   api.onCustomEvent("npc-dialogue:menu", ownPageOptions);
 };

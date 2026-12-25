@@ -35,7 +35,7 @@ function altarTalk(steps) {
 
 module.exports = function attachFremennikTrialsAltar(api, ctx) {
   const { NPC, I } = ctx;
-  const { startTranscript } = require("../QuestRuntime");
+  const { playTalk } = require("./Talk.FremennikTrials");
 
   const PAGE_FOSSEGRIMEN = "Fossegrimen";
   const STANDARD = "standard-dialogue";
@@ -78,7 +78,7 @@ module.exports = function attachFremennikTrialsAltar(api, ctx) {
   }
 
   function say(player, variant, stepId) {
-    startTranscript(api, player, NPC.FOSSEGRIMEN, PAGE_FOSSEGRIMEN, variant, (steps) => ctx.stepsById(stepId)(steps)[0]?.steps);
+    playTalk(api, player, NPC.FOSSEGRIMEN, PAGE_FOSSEGRIMEN, variant, (steps) => ctx.stepsById(stepId)(steps)[0]?.steps);
   }
 
   function offer(player, offering, fishSlot, afterMenu) {
@@ -123,7 +123,7 @@ module.exports = function attachFremennikTrialsAltar(api, ctx) {
 
   function talk(player, npc) {
     if (npc) ctx.altar.faceEachOther(player, npc);
-    startTranscript(api, player, NPC.FOSSEGRIMEN, PAGE_FOSSEGRIMEN, STANDARD, altarTalk, npc);
+    playTalk(api, player, NPC.FOSSEGRIMEN, PAGE_FOSSEGRIMEN, STANDARD, altarTalk, npc);
     return true;
   }
 
