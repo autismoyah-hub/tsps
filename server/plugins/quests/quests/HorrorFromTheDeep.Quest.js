@@ -170,6 +170,10 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
   const isQuestTalk = ({ playing, npcId }) => playing !== undefined && (playing.page === PAGE || QUEST_NPC_IDS.has(npcId));
   /** Ours: a talk ends once its player was moved out of it or has left the world. isQuestTalk says whose, so it takes any page. */
   const Talk = createTalkGuard({ pages: { has: () => true }, inScene: (player) => (player.isRegistered?.() === false ? false : null) });
+  const CASKET_VARIANT = "initial-dialogue-after-horror-from-the-deep";
+  /** What Rewards opens on in place of that talk's two greetings; its own variant in the data is only this line. */
+  const REWARDS_LINE = "Ah yes, I wanted to talk to you about the casket you found on that monster's corpse...";
+  const GREETINGS = 2;
   const MOTHER_KILLED_VARIANT = "upon-killing-the-dagannoth-mother";
   const DAGANNOTH_KILLED_VARIANT = "upon-killing-the-dagannoth-or-talking-to-jossik";
   const LADDER_BEFORE_REPAIR_VARIANT = "talking-to-larrissa-inside-the-lighthouse-attempting-to-climb-down-the-iron-ladder-before-fixing-the-lighthouse";
@@ -506,7 +510,7 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
     // Once complete, Jossik opens with the casket exchange until it has been
     // handed in; afterwards his shop talk opens the Lighthouse Store.
     if (stage >= STAGE_COMPLETE) {
-      return hasFlag(player, FLAG_BOOK_CLAIMED) ? "subsequent-dialogue" : "initial-dialogue-after-horror-from-the-deep";
+      return hasFlag(player, FLAG_BOOK_CLAIMED) ? "subsequent-dialogue" : CASKET_VARIANT;
     }
     if (npcId !== JOSSIK_DUNGEON_ID) return null;
     if (stage >= STAGE_DEFEATED_DAGANNOTH) return "upon-killing-the-dagannoth-or-talking-to-jossik";
@@ -680,8 +684,24 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
     player.getPacketSender().sendEntityHintRemoval();
   }
 
+  /** Rewards asks about the casket too, until it is handed in (rsprox.com c3e724855b63454b9477ec92b5ecc275 tick 6311). */
+  function askForRewards({ player, npc, npcId }) {
+    if (npcId !== NpcIdentifiers.JOSSIK || !quest.isComplete(player) || hasFlag(player, FLAG_BOOK_CLAIMED)) return false;
+    api.emitCustomEvent("npc-dialogue:start", { player, npc, npcId, variant: CASKET_VARIANT,
+      select: (steps) => [{ npc: REWARDS_LINE }, ...steps.slice(GREETINGS)] });
+    return true;
+  }
+
   function prayerbookStatus(request) {
     request.claimed = quest.isComplete(request.player) && hasFlag(request.player, FLAG_BOOK_CLAIMED);
+  }
+
+  /**
+   * The casket is the player's but not in the pack: in the bank, a grave, at Death's Office or with an item retrieval service.
+   * Wiki (Rusty casket): then he asks for it; one on the ground he has picked up himself.
+   */
+  function casketStored(player) {
+    return !hasItem(player, RUSTY_CASKET) && ownsAnywhere(api, player, RUSTY_CASKET, { ground: false });
   }
 
   /** Answer the bookcase prose conditions; everything else belongs to another plugin. */
@@ -690,8 +710,9 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
     const value = String(text).toLowerCase();
     if (value.includes("rusty casket")) {
       const hasCasket = hasItem(player, RUSTY_CASKET);
-      if (value.includes("does not have")) return !hasCasket;
-      if (value.includes("stored somewhere")) return false;
+      const stored = !hasCasket && casketStored(player);
+      if (value.includes("stored somewhere")) return stored;
+      if (value.includes("does not have")) return !hasCasket && !stored;
       return hasCasket;
     }
     if (value.includes("dropped it after obtaining it")) return !hasItem(player, RUSTY_CASKET);
@@ -1047,11 +1068,17 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
     if (godBook !== undefined) {
       event.handled = true;
       if (hasFlag(player, FLAG_BOOK_CLAIMED)) return;
+      if (casketStored(player)) {
+        // Ours: put away while he talked. He says what he says to one who comes without it, and gives nothing.
+        event.steps = [{ player: "I have it stored safely." }, { npc: "Well, bring it here and let's take a look at it!" }, { type: "end" }];
+        return;
+      }
       // The casket is handed over; if it was lost the dialogue says Jossik
       // already picked it up, so nothing is consumed.
       if (hasItem(player, RUSTY_CASKET)) player.getInventory().deleteNumber(RUSTY_CASKET, 1);
       if (freeSlots(player) < 1) {
         player.sendMessage("You need an open inventory space to take the book.");
+        event.end = true;
         return;
       }
       player.getInventory().adds(godBook, 1);
@@ -1531,6 +1558,7 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
   api.onCustomEvent("quest:stage-changed", handleStageChanged);
   api.onNpcDialogueVariant(selectVariant);
   api.onNpcDialogueCondition(answerCondition);
+  api.onNpcInteraction("Jossik", { Rewards: askForRewards });
   api.onNpcInteraction("Gunnjorn", { "Talk-to": talkToGunnjorn });
   api.onCustomEvent("npc-dialogue:hook", handleStartHook);
   api.onCustomEvent("npc-dialogue:action", handleAction);
