@@ -1,0 +1,7 @@
+Tannin: 0 broken, 1 not fair or not as told, 3 to look at, 0 to know
+NOT FAIR, OR NOT AS TOLD
+  DRAWN AND STRUCK     drink                3 of 520  tiles between the edge that is drawn (drink_warning) and the edge that strikes: 0 are struck and look safe, 3 look struck and are safe   [-5,-3 from his middle]
+LOOK AT IT
+  NOBODY PLAYS IT      attack                         nothing in the fight plays this clip
+  NOBODY PLAYS IT      wait                           nothing in the fight plays this clip
+  FLOOR UNDER THINGS                       13 of 282  tiles of the floor nobody can stand on   [4,12]

@@ -1,0 +1,85 @@
+{
+ "kind": "effect",
+ "name": "The seep",
+ "build": "build.py",
+ "parts": {
+  "seep": {
+   "model": "seep.bin",
+   "clip": "clips/seep/seep",
+   "ambient": 30,
+   "contrast": 0,
+   "peers": [
+    2335,
+    1447,
+    3416
+   ]
+  },
+  "seep2": {
+   "model": "seep2.bin",
+   "clip": "clips/seep2/seep2",
+   "ambient": 30,
+   "contrast": 0,
+   "peers": [
+    2335,
+    1447,
+    3416
+   ]
+  },
+  "seep3": {
+   "model": "seep3.bin",
+   "clip": "clips/seep3/seep3",
+   "ambient": 30,
+   "contrast": 0,
+   "peers": [
+    2335,
+    1447,
+    3416
+   ]
+  },
+  "seep4": {
+   "model": "seep4.bin",
+   "clip": "clips/seep4/seep4",
+   "ambient": 30,
+   "contrast": 0,
+   "peers": [
+    2335,
+    1447,
+    3416
+   ]
+  }
+ },
+ "attack": {
+  "caster": "../../../../examples/ferryman",
+  "seq": [
+   [
+    "idle",
+    0
+   ],
+   [
+    "warn",
+    60
+   ],
+   [
+    "slam",
+    180
+   ],
+   [
+    "idle",
+    258
+   ]
+  ],
+  "distance": 1,
+  "play": [
+   [
+    "seep",
+    60
+   ]
+  ],
+  "land": 180,
+  "dodge": 4,
+  "dodge_at": 90,
+  "aim": 2,
+  "aim_up": 170,
+  "dist": 1700
+ }
+}

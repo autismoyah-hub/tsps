@@ -1,0 +1,3 @@
+{"name": "Saddle tapir", "kind": "creature", "size": 1, "scale": 120, "ambient": 25, "contrast": 25,
+ "build": "build.py", "models": ["model.bin"], "skeleton_of": 11066, "peers": [11066, 4117, 12986],
+ "clips": {"idle": 9095, "walk": 9096, "attack": 9097, "death": 9098}}

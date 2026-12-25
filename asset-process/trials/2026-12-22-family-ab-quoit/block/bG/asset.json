@@ -1,0 +1,1 @@
+{"name": "Block G", "kind": "creature", "size": 2, "scale": [128, 128], "ambient": 25, "contrast": 25, "models": ["model.bin"], "peers": [13004, 16233, 3426], "clips": {}, "lineup": [13004, 16233, 13029, 15759, 14857]}

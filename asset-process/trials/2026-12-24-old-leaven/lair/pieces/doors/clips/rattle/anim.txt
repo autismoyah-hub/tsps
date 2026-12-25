@@ -1,0 +1,4 @@
+rattle: base 9000, sequence id 1, frame group 1, 24 frames (11 distinct files), lengths [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], total 48 cycles = 0.96 s = 1.60 server ticks
+definition: priority 5 loop_frames 24 max_loops 99 precedence None priority_moving None restart 2
+  g 1 rotate    L.turn             0,-6,0 | 0,-11,0 | 0,-13,0 | 0,-11,0 | 0,-6,0 | 0,-6,0 | 0,-6,0 | 0,-6,0 | 0,-6,0 | 0,-11,0 | 0,-13,0 | 0,-11,0 | 0,-6,0 | 0,-6,0 | 0,-6,0 | 0,-6,0 | 0,-6,0 | 0,-8,0 | 0,-8,0 | 0,-8,0 | 0,-6,0 | 0,-6,0 | 0,-6,0 | 0,-6,0   largest step   7.0 deg, fastest  3.5 deg/cycle
+  g 5 rotate    R.turn             0,13,0 | 0,12,0 | 0,7,0 | 0,6,0 | 0,6,0 | 0,6,0 | 0,6,0 | 0,10,0 | 0,13,0 | 0,12,0 | 0,7,0 | 0,6,0 | 0,6,0 | 0,6,0 | 0,6,0 | 0,10,0 | 0,8,0 | 0,8,0 | 0,7,0 | 0,6,0 | 0,6,0 | 0,6,0 | 0,6,0 | 0,7,0   largest step   8.4 deg, fastest  4.2 deg/cycle

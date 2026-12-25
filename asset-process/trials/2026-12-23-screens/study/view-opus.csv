@@ -1,0 +1,63 @@
+n,own,what,how,where,share,does
+1,0,-,-,-,0,nothing
+2,2,parchment contract with ornament,drawn,whole,100,reads
+3,2,dark red map of a town,drawn,whole,95,reads
+4,2,stone code panel with number dials,drawn,whole,90,presses
+5,1,open tackle box,drawn,left,35,nothing
+6,2,compass ringed by purple eyes,drawn,whole,100,reads
+7,2,coloured cell puzzle with pinned note,drawn,whole,85,presses
+8,0,-,-,-,0,nothing
+9,2,framed board with green award ribbons,drawn,whole,100,reads
+10,2,bark tablet with three round symbols,drawn,whole,100,reads
+11,1,open burning treasure chest,drawn,right,35,nothing
+12,0,-,-,-,0,nothing
+13,0,-,-,-,0,nothing
+14,2,scroll map with numbered stops,drawn,whole,100,reads
+15,2,torn old map with place names,drawn,whole,100,reads
+16,1,fish medals for each rank,sign,left,15,reads
+17,0,-,-,-,0,nothing
+18,1,barrel behind the title box,drawn,top,8,nothing
+19,0,-,-,-,0,nothing
+20,2,forest map framed in roots,drawn,whole,100,reads
+21,1,small open loot chest,drawn,left,3,nothing
+22,1,red tower clock with two hands,drawn,middle,65,watches it change
+23,0,-,-,-,0,nothing
+24,1,two columns of black orbs,sign,whole,75,watches it change
+25,1,three stacked bars with arrow pointers,layout,whole,100,watches it change
+26,2,glass power tubes and stone pedestal,drawn,whole,55,presses
+27,1,brain sign on the bar,sign,left,30,reads
+28,0,-,-,-,0,nothing
+29,1,grey sigil icons,sign,middle,15,presses
+30,2,power relay with tubes and rings,drawn,whole,75,presses
+31,2,scroll with letter cipher table,drawn,whole,100,reads
+32,0,-,-,-,0,nothing
+33,0,-,-,-,0,nothing
+34,1,stone sword mould,drawn,top,20,watches it change
+35,0,-,-,-,0,nothing
+36,1,compass with branches and red fruit,drawn,right,30,reads
+37,2,scroll with broken shield emblem,drawn,whole,100,reads
+38,1,hunting kit pack with net,drawn,left,30,nothing
+39,0,-,-,-,0,nothing
+40,2,open book of potion recipes,drawn,whole,100,reads
+41,0,-,-,-,0,nothing
+42,2,framed red map with two places,drawn,whole,100,reads
+43,2,brass machine panel with two dials,drawn,whole,70,presses
+44,0,-,-,-,0,nothing
+45,1,heart sign on the bar,sign,left,30,reads
+46,0,-,-,-,0,nothing
+47,1,two columns of black orbs,sign,bottom,60,watches it change
+48,2,poster of a hooded figure,drawn,whole,100,reads
+49,1,open white and gold sarcophagus,drawn,middle,25,nothing
+50,2,scroll map of Varlamore with buildings,drawn,whole,100,reads
+51,2,golden machine with slots and buttons,drawn,whole,75,presses
+52,1,round rune and portal signs,sign,whole,40,reads
+53,0,-,-,-,0,nothing
+54,1,shield badge for each minigame,sign,whole,20,presses
+55,2,stone pillar with turning scarab seal,drawn,whole,70,watches it change
+56,2,bark picture of sun moon plants,drawn,whole,100,reads
+57,2,scroll map of Varlamore,drawn,whole,100,reads
+58,1,ornate golden padlock,drawn,middle,10,watches it change
+59,1,coloured sword for each tier,sign,left,4,reads
+60,2,scroll map with numbered stops,drawn,whole,100,reads
+61,1,dark purple spike,drawn,bottom,2,nothing
+62,0,-,-,-,0,nothing

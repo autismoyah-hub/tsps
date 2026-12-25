@@ -1,0 +1,3 @@
+jerk: base 9000, sequence id 1, frame group 1, 24 frames (9 distinct files), lengths [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], total 72 cycles = 1.44 s = 2.40 server ticks
+definition: priority 5 loop_frames 24 max_loops 99 precedence None priority_moving None restart 2
+  g 1 rotate    rim.turn           0,0,0 | 0,0,-13 | 0,0,-18 | 0,0,-13 | 0,0,0 | 0,0,13 | 0,0,18 | 0,0,13 | 0,0,0 | 0,0,-13 | 0,0,-18 | 0,0,-13 | 0,0,0 | 0,0,13 | 0,0,18 | 0,0,13 | 0,0,0 | 0,0,-2 | 0,0,-3 | 0,0,-2 | 0,0,0 | 0,0,2 | 0,0,3 | 0,0,2   largest step  18.3 deg, fastest  6.1 deg/cycle

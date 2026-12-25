@@ -1,0 +1,81 @@
+{
+ "name": "Pelagios",
+ "where": "An open pen",
+ "idea": "A giant clam that has stood up and gone hunting. He shuts himself on you when he bites, shuts against you when he is hit, and falls open when he dies.",
+ "boss": {
+  "hitpoints": 360,
+  "level": 402,
+  "block": "defend"
+ },
+ "order": [
+  "fists",
+  "bite",
+  "fists",
+  "mouth"
+ ],
+ "rest": 2,
+ "attacks": {
+  "fists": {
+   "style": "melee",
+   "max": 16,
+   "pray": "melee",
+   "answered": 5,
+   "who": "one",
+   "tell": "",
+   "reach": 1,
+   "ticks": 3,
+   "timeline": [
+    {"tick": 0, "do": "anim", "clip": "attack"},
+    {"tick": 1, "do": "mark", "as": "fists"},
+    {"tick": 1, "do": "graphic", "graphic": "wave", "at": "fists", "delay": 7},
+    {"tick": 1, "do": "damage", "where": { "beside": 1 }}
+   ]
+  },
+  "bite": {
+   "style": "melee",
+   "max": 16,
+   "pray": "melee",
+   "answered": 5,
+   "who": "one",
+   "tell": "",
+   "reach": 1,
+   "ticks": 3,
+   "timeline": [
+    {"tick": 0, "do": "anim", "clip": "attack2"},
+    {"tick": 1, "do": "damage", "where": { "beside": 1 }}
+   ]
+  },
+  "mouth": {
+   "style": "typeless",
+   "max": 40,
+   "pray": null,
+   "who": "each",
+   "tell": "His two eyes rise and the floor opens under you: step off the lamps!",
+   "ticks": 7,
+   "timeline": [
+    {"tick": 0, "do": "mark", "as": "T"},
+    {"tick": 0, "do": "anim", "clip": "call"},
+    {"tick": 0, "do": "graphic", "graphic": "lamps", "at": "T"},
+    {"tick": 4, "do": "graphic", "graphic": "jaws", "at": "T"},
+    {"tick": 4, "do": "damage", "where": { "square": "T", "tiles": 0 }}
+   ]
+  }
+ },
+ "death": {
+  "ticks": 8
+ },
+ "respawn": 25,
+ "sounds": {
+  "attack": [
+   [20, 10529, 15, 6],
+   [32, 9203, 15, 5]
+  ],
+  "attack2": [
+   [22, 10544, 15, 6]
+  ],
+  "call": [
+   [2, 10566, 15, 6],
+   [110, 7951, 16, 7]
+  ]
+ }
+}

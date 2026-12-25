@@ -1,0 +1,91 @@
+sheet,set,seed,model,place,pick,found,sure,why,cast
+stvvmn,std-a,201,opus,1,3,0,38,The Inadequacy (ours neither first nor second),OURS Rimeglass; 14860 Shellbane gryphon; 3473 The Inadequacy; 12465 Mutated Tortoise
+stvvmn,std-a,201,fable,1,4,0,45,the mutated tortoise,OURS Rimeglass; 14860 Shellbane gryphon; 3473 The Inadequacy; 12465 Mutated Tortoise
+twwrhp,std-a,202,opus,4,4,1,50,"oversized, evenly bevelled plates with a pale inset in each; too clean and bright against the muddy brown rim, neck and small lumpy legs",12465 Mutated Tortoise; 12585 Bloodthirsty Shadow Wyrm; 10520 Avatar of Creation; OURS Rimeglass
+twwrhp,std-a,202,fable,4,3,0,45,the Avatar of Creation,12465 Mutated Tortoise; 12585 Bloodthirsty Shadow Wyrm; 10520 Avatar of Creation; OURS Rimeglass
+dkdtdz,std-a,203,opus,2,2,1,40,"big evenly bevelled plates, each with a neat lighter inset, one clean blue: mechanically regular, too simple beside plain brown skirt, neck, legs",3473 The Inadequacy; OURS Rimeglass; 13528 Balance Elemental; 12465 Mutated Tortoise
+dkdtdz,std-a,203,fable,2,4,0,45,the mutated tortoise,3473 The Inadequacy; OURS Rimeglass; 13528 Balance Elemental; 12465 Mutated Tortoise
+bhjsdf,std-a,204,opus,2,2,1,40,"big smooth dome of evenly outlined plates, each with a neat pale inset; cleaner than the plain brown legs, neck and head",3473 The Inadequacy; OURS Rimeglass; 10521 Avatar of Destruction; 12465 Mutated Tortoise
+bhjsdf,std-a,204,fable,2,2,1,50,"evenly inset, bevelled plates, a procedural inset; neck and legs in even stripes",3473 The Inadequacy; OURS Rimeglass; 10521 Avatar of Destruction; 12465 Mutated Tortoise
+szmgzj,std-b,241,opus,2,2,1,50,"plain dome of large, evenly outlined panels with smooth uniform shading on a drab brown body with stumpy legs; the finely outlined eye does not match",12465 Mutated Tortoise; OURS Rimeglass; 8612 Drake; 10521 Avatar of Destruction
+szmgzj,std-b,241,fable,2,3,0,55,the drake,12465 Mutated Tortoise; OURS Rimeglass; 8612 Drake; 10521 Avatar of Destruction
+cjkcct,std-b,242,opus,2,2,1,42,oversized near-blank plates with even inset dark seams; dotted gaps show along the edge of the skirt; hard-edged brown cap,3473 The Inadequacy; OURS Rimeglass; 14860 Shellbane gryphon; 12585 Bloodthirsty Shadow Wyrm
+cjkcct,std-b,242,fable,2,4,0,45,the wyrm,3473 The Inadequacy; OURS Rimeglass; 14860 Shellbane gryphon; 12585 Bloodthirsty Shadow Wyrm
+mgrzwq,std-b,243,opus,4,4,1,42,a smooth dome cut into large even plates with uniform grooves on an evenly banded brown rim; plain stubby legs,12465 Mutated Tortoise; 10520 Avatar of Creation; 10521 Avatar of Destruction; OURS Rimeglass
+mgrzwq,std-b,243,fable,4,1,0,55,the mutated tortoise,12465 Mutated Tortoise; 10520 Avatar of Creation; 10521 Avatar of Destruction; OURS Rimeglass
+cxsctz,atk,211,opus,1,1,1,38,"a textbook wind-up, lunge and settle: the shell tips back as one block, head pulled in, body and neck shoot forward together, held at 0.8 to 1.0; hind feet barely react",OURS Rimeglass; 12585 Bloodthirsty Shadow Wyrm; 3473 The Inadequacy; 14176 Yama
+cxsctz,atk,211,fable,1,3,0,45,"The Inadequacy; says ours has anticipation, a committed strike with the body following, a settle",OURS Rimeglass; 12585 Bloodthirsty Shadow Wyrm; 3473 The Inadequacy; 14176 Yama
+bjfqxf,std-c,261,opus,1,1,1,42,"big even plates with pale hard-edged patches that sit arbitrarily; cleaner than the plain blocky legs, neck and rim",OURS Rimeglass; 12465 Mutated Tortoise; 3473 The Inadequacy; 14860 Shellbane gryphon
+bjfqxf,std-c,261,fable,1,2,0,55,the mutated tortoise,OURS Rimeglass; 12465 Mutated Tortoise; 3473 The Inadequacy; 14860 Shellbane gryphon
+jskngr,std-c,262,opus,3,3,1,42,"even clean plates with pasted-on patches; sits like a separate cap on a plainer body; blocky legs, shard-like toes too thin",12465 Mutated Tortoise; 8612 Drake; OURS Rimeglass; 12585 Bloodthirsty Shadow Wyrm
+jskngr,std-c,262,fable,3,2,0,45,the drake,12465 Mutated Tortoise; 8612 Drake; OURS Rimeglass; 12585 Bloodthirsty Shadow Wyrm
+hdfhhj,std-c,263,opus,2,2,1,42,patches cut across the plates; the rim sits on the body like a separate cap; the hind leg a simple stump,10521 Avatar of Destruction; OURS Rimeglass; 10520 Avatar of Creation; 14860 Shellbane gryphon
+hdfhhj,std-c,263,fable,2,3,0,50,the Avatar of Creation,10521 Avatar of Destruction; OURS Rimeglass; 10520 Avatar of Creation; 14860 Shellbane gryphon
+cjshqd,std-c,264,opus,2,2,1,50,"pale patches follow neither the plate outlines nor the light; big simple shell against banded brown rim, neck and stubby legs",8612 Drake; OURS Rimeglass; 10521 Avatar of Destruction; 3473 The Inadequacy
+cjshqd,std-c,264,fable,2,1,0,55,the drake,8612 Drake; OURS Rimeglass; 10521 Avatar of Destruction; 3473 The Inadequacy
+tkmjms,std-c,265,opus,1,2,0,40,The Inadequacy (ours second),OURS Rimeglass; 3473 The Inadequacy; 10521 Avatar of Destruction; 10520 Avatar of Creation
+tkmjms,std-c,265,fable,1,2,0,45,The Inadequacy (ours second),OURS Rimeglass; 3473 The Inadequacy; 10521 Avatar of Destruction; 10520 Avatar of Creation
+fwzdxd,std-c,266,opus,3,2,0,40,The Inadequacy (ours second),10520 Avatar of Creation; 3473 The Inadequacy; OURS Rimeglass; 8612 Drake
+fwzdxd,std-c,266,fable,3,4,0,45,the drake (ours second),10520 Avatar of Creation; 3473 The Inadequacy; OURS Rimeglass; 8612 Drake
+vhsvnd,std-c,267,opus,3,3,1,42,"clean dome of oversized plates, each with a pale hard-edged patch inside an even seam; a separate brighter piece on the plain rim; neck and legs simple tubes",10521 Avatar of Destruction; 12585 Bloodthirsty Shadow Wyrm; OURS Rimeglass; 8612 Drake
+vhsvnd,std-c,267,fable,3,4,0,55,the drake,10521 Avatar of Destruction; 12585 Bloodthirsty Shadow Wyrm; OURS Rimeglass; 8612 Drake
+wxvnkm,std-c,268,opus,2,2,1,42,"patches like arbitrary facets, too glossy against the brown; small specks and gaps along the underside of the neck and the rim; legs crude and lumpy",10521 Avatar of Destruction; OURS Rimeglass; 8612 Drake; 10520 Avatar of Creation
+wxvnkm,std-c,268,fable,2,3,0,55,the drake,10521 Avatar of Destruction; OURS Rimeglass; 8612 Drake; 10520 Avatar of Creation
+nqxqxp,atk,212,opus,4,4,1,40,"shell and body tip as one rigid block about planted hind feet, drop flat, the neck shoots straight out, held through 1.0 s; hind legs and tail hardly answer",13528 Balance Elemental; 14176 Yama; 12821 Sol Heredit; OURS Rimeglass
+nqxqxp,atk,212,fable,4,1,0,50,"the elemental; ours ""rears its shell before the head strikes""",13528 Balance Elemental; 14176 Yama; 12821 Sol Heredit; OURS Rimeglass
+dhqcch,atk,213,opus,3,3,1,62,"tidy textbook: dip, the whole shell tilts back as one rigid block, a front leg held up, straight neck thrust held, even glide back; hind feet planted, tail barely reacts",12585 Bloodthirsty Shadow Wyrm; 3129 K'ril Tsutsaroth; OURS Rimeglass; 13528 Balance Elemental
+dhqcch,atk,213,fable,3,4,0,45,the elemental,12585 Bloodthirsty Shadow Wyrm; 3129 K'ril Tsutsaroth; OURS Rimeglass; 13528 Balance Elemental
+ddwrxj,atk,214,opus,1,1,1,40,"textbook wind-up and release, tips back as one block, neck shoots out; hind feet, tail and shell barely answer",OURS Rimeglass; 14176 Yama; 3473 The Inadequacy; 13528 Balance Elemental
+ddwrxj,atk,214,fable,1,4,0,45,the elemental,OURS Rimeglass; 14176 Yama; 3473 The Inadequacy; 13528 Balance Elemental
+xpgxdq,atk,215,opus,3,3,1,50,"rears back as one piece, foreleg lifted, lunges, holds, settles evenly; the shell like a rigid block, hind feet and tail barely respond",3473 The Inadequacy; 12585 Bloodthirsty Shadow Wyrm; OURS Rimeglass; 3129 K'ril Tsutsaroth
+xpgxdq,atk,215,fable,3,1,0,55,The Inadequacy,3473 The Inadequacy; 12585 Bloodthirsty Shadow Wyrm; OURS Rimeglass; 3129 K'ril Tsutsaroth
+gqpqsn,atk,216,opus,3,3,1,40,"tidy textbook; the fore legs do not catch the weight when he drops, they fold away under the shell; hind feet and shell barely react",12821 Sol Heredit; 10521 Avatar of Destruction; OURS Rimeglass; 10520 Avatar of Creation
+gqpqsn,atk,216,fable,3,1,0,40,Sol Heredit,12821 Sol Heredit; 10521 Avatar of Destruction; OURS Rimeglass; 10520 Avatar of Creation
+rqzcbs,atk,217,opus,2,2,1,40,"tidy textbook; tips and slides as one rigid block, hind feet and tail barely react",13528 Balance Elemental; OURS Rimeglass; 3129 K'ril Tsutsaroth; 14176 Yama
+rqzcbs,atk,217,fable,2,1,0,40,the elemental; ours throws its whole body into the strike,13528 Balance Elemental; OURS Rimeglass; 3129 K'ril Tsutsaroth; 14176 Yama
+jchtns,atk,218,opus,3,3,1,40,"tidy textbook; the heavy shell slides forward as one block over planted hind feet, no weight landing when the front legs come down",10520 Avatar of Creation; 14176 Yama; OURS Rimeglass; 12585 Bloodthirsty Shadow Wyrm
+jchtns,atk,218,fable,3,2,0,40,Yama,10520 Avatar of Creation; 14176 Yama; OURS Rimeglass; 12585 Bloodthirsty Shadow Wyrm
+btswpz,low,271,opus,2,2,1,40,"clean dome of near-uniform plates, even dark seams, pale patches that follow neither form nor light; drab head, neck, stubby legs","10520 Avatar of Creation; OURS Rimeglass, below half his health; 3473 The Inadequacy; 10521 Avatar of Destruction"
+btswpz,low,271,fable,2,1,0,55,the Avatar of Creation,"10520 Avatar of Creation; OURS Rimeglass, below half his health; 3473 The Inadequacy; 10521 Avatar of Destruction"
+thvhpx,low,272,opus,3,3,1,38,large clean evenly outlined plates with arbitrary angular patches,"12465 Mutated Tortoise; 12585 Bloodthirsty Shadow Wyrm; OURS Rimeglass, below half his health; 10520 Avatar of Creation"
+thvhpx,low,272,fable,3,2,0,45,the wyrm; names our shell rim as a clear break of material,"12465 Mutated Tortoise; 12585 Bloodthirsty Shadow Wyrm; OURS Rimeglass, below half his health; 10520 Avatar of Creation"
+jsjjrx,low,273,opus,1,1,1,42,"patches off-centre, following neither plate nor light; plain blocky head, neck, stump legs","OURS Rimeglass, below half his health; 14860 Shellbane gryphon; 8612 Drake; 10521 Avatar of Destruction"
+jsjjrx,low,273,fable,1,3,0,62,the drake,"OURS Rimeglass, below half his health; 14860 Shellbane gryphon; 8612 Drake; 10521 Avatar of Destruction"
+dvznkr,low,274,opus,2,3,0,50,The Inadequacy (ours second),"12465 Mutated Tortoise; OURS Rimeglass, below half his health; 3473 The Inadequacy; 10521 Avatar of Destruction"
+dvznkr,low,274,fable,2,1,0,50,the mutated tortoise (ours second),"12465 Mutated Tortoise; OURS Rimeglass, below half his health; 3473 The Inadequacy; 10521 Avatar of Destruction"
+vrxvnn,low,275,opus,4,3,0,42,the wyrm,"12465 Mutated Tortoise; 13528 Balance Elemental; 12585 Bloodthirsty Shadow Wyrm; OURS Rimeglass, below half his health"
+vrxvnn,low,275,fable,4,2,0,40,the elemental,"12465 Mutated Tortoise; 13528 Balance Elemental; 12585 Bloodthirsty Shadow Wyrm; OURS Rimeglass, below half his health"
+tdhxvr,low,276,opus,3,2,0,36,the elemental (ours second),"12585 Bloodthirsty Shadow Wyrm; 13528 Balance Elemental; OURS Rimeglass, below half his health; 8612 Drake"
+tdhxvr,low,276,fable,3,4,0,45,the drake,"12585 Bloodthirsty Shadow Wyrm; 13528 Balance Elemental; OURS Rimeglass, below half his health; 8612 Drake"
+ffqvhr,stdc,261,opus,1,1,1,38,"CONTROL, the Avatar of Creation","CONTROL (10520,); 12465 Mutated Tortoise; 3473 The Inadequacy; 14860 Shellbane gryphon"
+ffqvhr,stdc,261,fable,1,3,0,40,The Inadequacy,"CONTROL (10520,); 12465 Mutated Tortoise; 3473 The Inadequacy; 14860 Shellbane gryphon"
+fgcszz,stdc,262,opus,3,2,0,45,the drake,"12465 Mutated Tortoise; 8612 Drake; CONTROL (10520,); 12585 Bloodthirsty Shadow Wyrm"
+fgcszz,stdc,262,fable,3,3,1,40,"CONTROL, the Avatar of Creation","12465 Mutated Tortoise; 8612 Drake; CONTROL (10520,); 12585 Bloodthirsty Shadow Wyrm"
+rmbkwr,stdc,263,opus,2,2,1,50,"CONTROL, the game's own tortoise: a simple faceted dome, irregular stripes, spikes stuck on","10521 Avatar of Destruction; CONTROL (12465,); 10520 Avatar of Creation; 14860 Shellbane gryphon"
+rmbkwr,stdc,263,fable,2,2,1,50,"CONTROL, the game's own tortoise: irregular triangles, tubes","10521 Avatar of Destruction; CONTROL (12465,); 10520 Avatar of Creation; 14860 Shellbane gryphon"
+fmsfqj,stdc,264,opus,2,1,0,42,the drake,"8612 Drake; CONTROL (13528,); 10521 Avatar of Destruction; 3473 The Inadequacy"
+fmsfqj,stdc,264,fable,2,1,0,55,the drake,"8612 Drake; CONTROL (13528,); 10521 Avatar of Destruction; 3473 The Inadequacy"
+sfksvm,stdc,265,opus,1,2,0,50,The Inadequacy,"CONTROL (14860,); 3473 The Inadequacy; 10521 Avatar of Destruction; 10520 Avatar of Creation"
+sfksvm,stdc,265,fable,1,4,0,40,the Avatar of Creation,"CONTROL (14860,); 3473 The Inadequacy; 10521 Avatar of Destruction; 10520 Avatar of Creation"
+hfpgqz,stdc,266,opus,3,4,0,40,the drake,"10520 Avatar of Creation; 3473 The Inadequacy; CONTROL (10521,); 8612 Drake"
+hfpgqz,stdc,266,fable,3,4,0,50,the drake,"10520 Avatar of Creation; 3473 The Inadequacy; CONTROL (10521,); 8612 Drake"
+xcxzqs,stdc,267,opus,3,3,1,38,"CONTROL, The Inadequacy","10521 Avatar of Destruction; 12585 Bloodthirsty Shadow Wyrm; CONTROL (3473,); 8612 Drake"
+xcxzqs,stdc,267,fable,3,4,0,55,the drake,"10521 Avatar of Destruction; 12585 Bloodthirsty Shadow Wyrm; CONTROL (3473,); 8612 Drake"
+htbpdk,stdc,268,opus,2,2,1,42,"CONTROL, the game's own tortoise: tentacles with no root, uneven construction","10521 Avatar of Destruction; CONTROL (12465,); 8612 Drake; 10520 Avatar of Creation"
+htbpdk,stdc,268,fable,2,3,0,50,the drake,"10521 Avatar of Destruction; CONTROL (12465,); 8612 Drake; 10520 Avatar of Creation"
+qpvgnq,lowc,271,opus,2,1,0,42,the Avatar of Creation,"10520 Avatar of Creation; CONTROL (8612,); 3473 The Inadequacy; 10521 Avatar of Destruction"
+qpvgnq,lowc,271,fable,2,2,1,62,"CONTROL, the drake","10520 Avatar of Creation; CONTROL (8612,); 3473 The Inadequacy; 10521 Avatar of Destruction"
+cpcskn,lowc,272,opus,3,3,1,42,"CONTROL, the drake","12465 Mutated Tortoise; 12585 Bloodthirsty Shadow Wyrm; CONTROL (8612,); 10520 Avatar of Creation"
+cpcskn,lowc,272,fable,3,3,1,50,"CONTROL, the drake","12465 Mutated Tortoise; 12585 Bloodthirsty Shadow Wyrm; CONTROL (8612,); 10520 Avatar of Creation"
+zndftp,atkt,211,opus,1,1,1,38,"HER OWN ATTACK: shell, head and tail tip back as one stiff block, no push of the back feet: a hinge",CONTROL 12465; 12585 Bloodthirsty Shadow Wyrm; 3473 The Inadequacy; 14176 Yama
+zndftp,atkt,211,fable,1,1,1,55,HER OWN ATTACK: only the tentacle bundle moves; the last three moments a hold,CONTROL 12465; 12585 Bloodthirsty Shadow Wyrm; 3473 The Inadequacy; 14176 Yama
+hctpbd,atkt,213,opus,3,3,1,50,"HER OWN ATTACK: one rigid block in even steps, rear feet planted, tail just riding along",12585 Bloodthirsty Shadow Wyrm; 3129 K'ril Tsutsaroth; CONTROL 12465; 13528 Balance Elemental
+hctpbd,atkt,213,fable,3,4,0,40,the elemental,12585 Bloodthirsty Shadow Wyrm; 3129 K'ril Tsutsaroth; CONTROL 12465; 13528 Balance Elemental
+jcdcxt,atkt,214,opus,1,1,1,46,"HER OWN ATTACK: one stiff block, everything drops flat, nothing leads or lags",CONTROL 12465; 14176 Yama; 3473 The Inadequacy; 13528 Balance Elemental
+jcdcxt,atkt,214,fable,1,1,1,45,"HER OWN ATTACK: only the tentacles move, body rigid",CONTROL 12465; 14176 Yama; 3473 The Inadequacy; 13528 Balance Elemental
+dswkmq,atkt,215,opus,3,3,1,38,HER OWN ATTACK: textbook wind-up and strike without real weight shift,3473 The Inadequacy; 12585 Bloodthirsty Shadow Wyrm; CONTROL 12465; 3129 K'ril Tsutsaroth
+dswkmq,atkt,215,fable,3,2,0,45,the wyrm,3473 The Inadequacy; 12585 Bloodthirsty Shadow Wyrm; CONTROL 12465; 3129 K'ril Tsutsaroth
+zsbshz,lowc,273,opus,1,1,1,45,"CONTROL, the game's own tortoise","CONTROL (12465,); 14860 Shellbane gryphon; 8612 Drake; 10521 Avatar of Destruction"
+zsbshz,lowc,273,fable,1,3,0,55,the drake,"CONTROL (12465,); 14860 Shellbane gryphon; 8612 Drake; 10521 Avatar of Destruction"
+dsrwct,lowc,274,opus,2,3,0,46,The Inadequacy,"12465 Mutated Tortoise; CONTROL (13528,); 3473 The Inadequacy; 10521 Avatar of Destruction"
+dsrwct,lowc,274,fable,2,1,0,45,the mutated tortoise,"12465 Mutated Tortoise; CONTROL (13528,); 3473 The Inadequacy; 10521 Avatar of Destruction"

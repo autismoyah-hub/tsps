@@ -1,0 +1,73 @@
+                                            faces  pieces big    first  tones  tones9 hues   see    edge   wide   high   life   how    first_ first_ peak   
+2-22-whole-gaffer/effects/breath warning    680    57     3      0.83   5      3      2      0.83   145    22.3   0.05   150    cut    0.8    0.08   0.9    
+2-22-whole-gaffer/effects/breath burst      2.34e+0388     37     0.15   9      7      4      0.41   68.2   9.95   4.64   150    both   0.83   0.53   0.04   
+2-22-whole-gaffer/effects/breath struck     243    9      9      0.15   6      4      3      0.76   34     1.64   1.04   45     both   1      0.5    0.13   
+2-22-whole-gaffer/effects/gather projectile 190    7      7      0.5    5      4      3      0      33.1   2.46   0.56   24     cut    1      1      0      
+2-22-whole-gaffer/effects/gather impact     520    25     17     0.08   4      4      3      0.21   25.1   1.11   0.83   48     both   0.66   0.29   0.12   
+2-22-whole-gaffer/effects/gather spill      364    31     22     0.08   8      6      4      1      14     1.81   0.04   150    both   0.31   0.05   0.48   
+-12-22-whole-gaffer/effects/slam warning    98     36     18     0.12   3      3      1      0.57   72.6   3.47   0.05   90     fades  1      0.14   0.93   
+-12-22-whole-gaffer/effects/slam impact     1.49e+0356     25     0.1    7      6      4      0.73   27.5   3.31   1.33   150    both   0.77   0.38   0.04   
+2-whole-toothwalker/effects/gore warning    325    58     14     0.12   5      1      1      0.92   42.8   5.35   0.17   188    cut    0.89   0      0.94   
+2-whole-toothwalker/effects/gore impact     741    192    30     0.02   6      4      2      0.05   36.7   5.41   1.25   78     both   0.88   0      0.26   
+2-whole-toothwalker/effects/spit projectile 140    2      2      0.53   4      4      1      1      21.1   1.06   0.28   24     cut    0.84   0.88   0.12   
+2-whole-toothwalker/effects/spit impact     281    44     2      0.72   5      5      1      0.89   22.2   2      1.32   54     both   0.7    0.3    0.11   
+-whole-toothwalker/effects/stake warning    275    75     12     0.22   8      5      2      0      17.7   1.37   0.2    159    cut    0.3    0.06   0.98   
+-whole-toothwalker/effects/stake impact     392    68     21     0.27   7      5      2      0.27   33.4   1.79   0.92   78     both   0.66   0.48   0.26   
+-whole-toothwalker/effects/vault warning    946    178    2      0.9    5      1      1      0.9    32     16.5   0.34   252    cut    0.48   0      0.95   
+-whole-toothwalker/effects/vault impact     1.99e+03273    7      0.72   5      3      1      0.97   33.6   17.6   2.82   90     both   1.01   0.77   0.18   
+2-23-whole-crossing/effects/rock projectile 120    14     4      0.7    6      5      2      0      28.1   1.47   0.51   40     cut    1      1      0      
+2-23-whole-crossing/effects/rock impact     564    55     16     0.12   8      7      2      0      20.3   1.74   0.89   48     both   0.43   0.42   0.29   
+2-23-whole-crossing/effects/shed warning    489    48     18     0.09   8      5      1      0      31.1   6.77   0.09   150    cut    0.95   0.02   0.98   
+2-23-whole-crossing/effects/shed impact     1.49e+0381     37     0.05   8      5      2      0.55   17.1   6.85   0.26   60     both   0.95   0.42   0.3    
+2-23-whole-crossing/effects/slap impact     534    62     27     0.06   6      5      2      0.46   18.6   1.75   0.47   46     both   0.75   0.41   0.17   
+23-whole-crossing/effects/weight warning    2.59e+0348     3      0.48   7      4      2      0.97   52     10.5   0.28   222    cut    0.2    0.02   0.95   
+23-whole-crossing/effects/weight impact     3.75e+03313    23     0.4    9      6      2      0      38.8   10.8   0.98   60     both   0.94   0.42   0.27   
+26-12-23-unshorn/effects/bristle warning    3.46e+03807    1      0.94   5      2      2      1      18.8   16     0.35   195    both   0      0.02   0.95   
+26-12-23-unshorn/effects/bristle impact     2.18e+03210    13     0.01   3      3      2      0      34     12.8   1.92   32     both   1      0.55   0.25   
+26-12-23-unshorn/effects/bristle bolt       306    23     22     0.09   3      2      2      0      26.6   1.23   2.19   32     both   0.75   0.86   0.38   
+/2026-12-23-unshorn/effects/butt impact     478    53     12     0.11   7      4      2      0.07   24.5   1.29   0.77   38     both   0.99   0.47   0.16   
+/2026-12-23-unshorn/effects/clod projectile 133    16     6      0.47   5      4      2      0      30.3   1.3    0.46   40     cut    1      1      0      
+/2026-12-23-unshorn/effects/clod impact     474    52     15     0.12   6      5      2      0      20.1   1.31   0.89   48     both   0.55   0.46   0.29   
+s/2026-12-23-unshorn/effects/lie warning    626    165    1      0.88   4      3      2      1      77.1   8.95   0.03   222    cut    0.34   0.03   0.93   
+s/2026-12-23-unshorn/effects/lie impact     2.87e+03257    23     0.39   11     8      2      0.39   39.6   9.93   0.86   56     both   0.9    0.36   0.25   
+/2026-12-23-unshorn/effects/rush lane0      156    32     4      0.86   4      3      2      1      27.8   7      0.03   162    fades  0      0.02   0.83   
+/2026-12-23-unshorn/effects/rush lane1      156    32     4      0.86   4      3      2      1      27.8   7      0.03   162    fades  0      0.02   0.83   
+/2026-12-23-unshorn/effects/rush lane2      156    32     4      0.86   4      3      2      1      27.8   7      0.03   162    fades  0      0.02   0.83   
+/2026-12-23-unshorn/effects/rush lane3      156    32     4      0.86   4      3      2      1      27.8   7      0.03   162    fades  0      0.02   0.83   
+/2026-12-23-unshorn/effects/rush dust0      1.51e+0384     49     0.03   7      4      1      0      37     6.75   0.74   48     both   0.52   0      0.29   
+/2026-12-23-unshorn/effects/rush dust1      1.51e+0384     49     0.03   7      4      1      0      37     6.75   0.74   48     both   0.52   0      0.29   
+/2026-12-23-unshorn/effects/rush dust2      1.51e+0384     49     0.03   7      4      1      0      37     6.75   0.74   48     both   0.52   0      0.29   
+/2026-12-23-unshorn/effects/rush dust3      1.51e+0384     49     0.03   7      4      1      0      37     6.75   0.74   48     both   0.52   0      0.29   
+2026-12-23-unshorn/effects/shear fleece     1.25e+0325     1      0.92   11     7      3      0      26.3   5.04   2.32   126    both   0.78   0.95   0.17   
+6-12-23-fresh-boss/effects/erupt warning    333    83     15     0.42   8      6      3      0      19.7   1.1    0.29   156    cut    0.36   0.07   0.98   
+6-12-23-fresh-boss/effects/erupt impact     345    62     22     0.18   8      6      2      0.08   31.6   1.77   1.33   66     both   0.75   0.39   0.09   
+6-12-23-fresh-boss/effects/fling projectile 108    14     5      0.84   5      4      2      0      38.6   1.95   0.86   32     cut    1      1      0      
+6-12-23-fresh-boss/effects/fling impact     220    55     24     0.06   5      4      2      0      24.3   1.84   0.67   48     both   0.48   0.31   0.08   
+6-12-23-fresh-boss/effects/quake warning    3.83e+03686    0      0      3      2      1      0      59.4   19.3   0.09   216    cut    0.52   0      0.61   
+6-12-23-fresh-boss/effects/quake impact     3.28e+03315    38     0.02   7      5      2      0      31.2   18.7   0.51   60     both   1      0.84   0.33   
+3-rimeglass-again/rt/effects/ice frost      150    7      7      0.61   5      4      2      0      15.8   1.05   0.24   150    cut    0.37   0      0.94   
+3-rimeglass-again/rt/effects/ice frost2     150    7      7      0.69   5      4      2      0      13.2   0.98   0.18   150    cut    0.3    0      0.94   
+3-rimeglass-again/rt/effects/ice burst      830    44     18     0.09   5      4      1      0      15     2.91   2.16   54     both   0.94   0.36   0.19   
+rimeglass-again/rt/effects/light projectile 200    9      9      0.4    4      4      2      0      24.1   1.85   0.23   24     cut    1      1      0      
+rimeglass-again/rt/effects/light impact     668    34     9      0.14   4      4      2      0      10.3   0.99   0.81   44     both   0.8    0.38   0.18   
+6-12-22-boss-u-heartwood/effects lane       170    35     7      0.79   6      4      2      0.82   56     3.83   0.11   150    cut    1      0      0.96   
+6-12-22-boss-u-heartwood/effects shut       956    54     32     0.08   7      5      2      0.14   26.3   4      1.51   48     both   0.94   0.43   0.21   
+6-12-22-boss-u-heartwood/effects projectile 116    4      4      0.88   5      4      2      0      24.2   1.79   0.37   30     cut    1      1      0      
+6-12-22-boss-u-heartwood/effects impact     318    16     16     0.26   5      4      2      0.26   17     1.37   0.91   40     both   0.88   0.58   0.1    
+2026-12-22-boss-ad-knell/effects warning    552    5      5      0.55   3      2      1      0.82   61.5   6.83   0.04   90     cut    0.26   0.05   0.97   
+2026-12-22-boss-ad-knell/effects wave       464    15     1      0.91   3      3      2      0      30.5   7.83   0.68   40     both   0.3    0.2    0.65   
+6-12-22-boss-ac-windfall/effects shade      356    4      4      0.51   5      4      1      0.51   60.5   5.23   0.08   120    cut    1.69   0.62   0.97   
+6-12-22-boss-ac-windfall/effects splat      948    41     29     0.16   6      4      1      0.41   29.3   4.93   0.58   48     both   0.62   0.5    0.25   
+2026-12-22-boss-g-warden/effects mark       42     11     7      0.45   4      3      2      0.45   41     2.73   0.04   120    cut    1.06   0      0.1    
+2026-12-22-boss-g-warden/effects cell       788    49     41     0.09   9      7      2      0      18.2   2.11   1.45   54     both   0.7    0.64   0.33   
+2026-12-22-kinds/second/gather-2 projectile 288    1      1      1      5      4      2      0      21.1   1.43   0.57   30     cut    1.08   0.91   0.2    
+2026-12-22-kinds/second/gather-2 impact     520    25     17     0.08   4      4      3      0.21   25.1   1.11   0.83   48     both   0.66   0.29   0.12   
+2026-12-22-kinds/second/gather-2 spill      364    31     22     0.08   8      6      4      1      14     1.81   0.04   150    both   0.31   0.05   0.48   
+als/2026-12-22-kinds/second/seep seep       165    6      6      0.61   4      4      2      0      17.1   0.97   0.31   120    cut    0.48   0      0.93   
+als/2026-12-22-kinds/second/seep seep2      165    6      6      0.63   4      4      2      0      14.4   0.89   0.24   120    cut    0.42   0      0.9    
+als/2026-12-22-kinds/second/seep seep3      165    6      6      0.6    4      4      2      0      16.4   0.95   0.28   120    cut    0.55   0      0.93   
+als/2026-12-22-kinds/second/seep seep4      165    6      6      0.56   4      4      2      0      17     0.88   0.29   120    cut    0.48   0      0.93   
+ls/2026-12-22-kinds/coronation-2 warning    240    23     17     0.56   4      4      2      1      21.2   1.22   0.01   90     cut    1.81   0.01   0.93   
+ls/2026-12-22-kinds/coronation-2 projectile 256    10     9      0.32   5      4      1      0      17.6   1.26   0.36   24     cut    1      1      0      
+ls/2026-12-22-kinds/coronation-2 impact     1.49e+0347     6      0.79   8      5      1      0.13   8      1.09   1.1    58     both   0.86   0.35   0.24   
+ls/2026-12-22-kinds/coronation-2 hazard     426    23     18     0.22   5      4      2      0.11   19.3   1.29   0.4    240    both   0.97   0.2    0.63   

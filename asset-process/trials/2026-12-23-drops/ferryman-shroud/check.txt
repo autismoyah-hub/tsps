@@ -1,0 +1,27 @@
+
+== male, through [808, 819, 824, 390, 7045]
+note: <osrskit.model.Model object at 0x000001F199A0FF20> has textured faces; their textures are dropped
+cape    664 faces, open rims 0 units long, 463 edges with more than two faces (donor 184, 263)
+-- pass through: units of line along which two pieces cut each other, worst pose
+   cape/cape     OURS 0   Infernal c 0   Fire cape 0   Sinhaza sh 882     ours 
+   body/cape     OURS 23   Infernal c 97   Fire cape 6   Sinhaza sh 291     ours at rest 0, worst in 824
+   cape/legs     OURS 30   Infernal c 0   Fire cape 0   Sinhaza sh 224     ours at rest 0, worst in 7045
+   cape/head     OURS 60   Infernal c 60   Fire cape 0   Sinhaza sh 0     ours at rest 0, worst in 7045
+   cape/feet     OURS 0   Infernal c 0   Fire cape 0   Sinhaza sh 53     ours 
+-- open up: units by which a touching point leaves what it touched
+   cape/cape     OURS 1.5   Infernal c 0   Fire cape 0   Sinhaza sh 3.0     ours in 390 at (-6, 162, 14) labels (8, 8)
+-- longest edge growth: OURS cape 7.8   Infernal c cape 4.7   Fire cape cape 5.3   Sinhaza sh cape 6.2
+
+== female, through [808, 819, 824, 390, 7045]
+note: <osrskit.model.Model object at 0x000001F199BDCBE0> has textured faces; their textures are dropped
+cape    664 faces, open rims 0 units long, 463 edges with more than two faces (donor 175, 263)
+-- pass through: units of line along which two pieces cut each other, worst pose
+   cape/cape     OURS 0   Infernal c 0   Fire cape 0   Sinhaza sh 755     ours 
+   body/cape     OURS 137   Infernal c 139   Fire cape 82   Sinhaza sh 201     ours at rest 26, worst in 7045
+   cape/feet     OURS 0   Infernal c 0   Fire cape 0   Sinhaza sh 77     ours 
+   cape/legs     OURS 13   Infernal c 0   Fire cape 0   Sinhaza sh 52     ours at rest 0, worst in 7045
+   cape/hands    OURS 0   Infernal c 18   Fire cape 34   Sinhaza sh 0     ours 
+-- open up: units by which a touching point leaves what it touched
+-- longest edge growth: OURS cape 6.8   Infernal c cape 4.5   Fire cape cape 4.3   Sinhaza sh cape 5.4
+
+no fault found; this is not a judgement of how it looks

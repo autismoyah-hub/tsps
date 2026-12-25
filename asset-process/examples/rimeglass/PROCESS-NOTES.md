@@ -1,0 +1,21 @@
+# Process notes (as they happened)
+
+- START.md and METHOD.md point at `archaeology/` (verdicts, W1..W8). It is not in the frozen copy. Went on without it.
+- `find a,b,c npc` prints `find` rows without grouping per search; fine. Internal names (`godwars_*`, `_pet`) made it easy to pick real ones.
+- The default scratch is D:/work/_kit-scratch, outside my folder. Set OSRSKIT_SCRATCH to my own folder; worked at once.
+- `Sculpt.look` of a dense sculpt splats 2-pixel dots: at the size needed to judge a face or a hand it is a grey cloud. sculpt.md says "look at the sculpt from every side before going on" but gives no way to. Wrote `view.py` (solid z-buffer, any box) instead. This should be in the kit.
+- sculpt.md has no step for a sculpt that stands badly (A-pose, straight legs, flat wings, small head). Everything I would change first is POSE and PROPORTION, before reducing. Wrote `frame.py` (blend-weighted re-pose and per-part scale of the dense sculpt).
+- `S.drop` + `S.reduce` on an armoured figure: with the armour lifted off there is no body under it; `_tidy` closes hundreds of holes with fans and the reducer gives lumps. sculpt.md does not say that its route needs a mostly bare creature. boss.md does warn that armoured humanoids are hardest. I went to hand sections, using the sculpt as a thing to measure and trace (measure.py). No tool in the kit measures a sculpt's cross-sections; that is what I needed most.
+- `Skin.v` rounds to whole units. Drawing in sculpt space and posing afterwards needs fractions, so parts.py overrides `v`.
+- `board X --views other` writes over board.png / board-play.png; the example has board-other.png. Use `--out`. Not said.
+- motion.md gives two-bone help for legs (`plant`) but nothing for arms: any boss that reaches, slams or catches itself needs a hand at a place. Wrote `reach` (hand target + elbow direction) on top of `R.put`; it made every attack quick to write. Belongs in rig.py.
+- `R.low` says how deep a part is in the floor; laying a big curved wing flat by hand did not converge (200 units through the floor). A small random search over its angles (lay.py) did it in a minute.
+- `Skin` has no face labels, so a body cannot fade a sheet in without setting `m.d['face_skins']` by hand (build.py). `Rig.fade` then works on a creature as on an effect; creature chapters never mention it. It gave the best idea of the boss.
+- `close --zoom 3.4` crashes with a ValueError: whole numbers only. Used 3.
+- `moves 14176` (Yama) crashes: "nothing is drawn". Newer bosses' own animations are the weighted kind; `study` says "skeleton None" for Yama, Sol and Muspah. So the best peers have no attack or death to compare with by `moves`. `motion ... 14176 12141` does work when you know the id. Compared the attack with K'ril (6948) instead.
+- `reel.png` of six clips is 11,500 pixels high and unreadable when opened whole. Rendered one or two clips at a time and re-laid the strips (strip.py).
+- `check` counts a see-through or hidden sheet, a bar on a skin and a tooth in a gum alike as crossings; at 2,600 at rest the number says nothing, and three BAD lines come from it. Same for "skin opens" on a wing membrane that is meant to unfold.
+- boss.md gives no word on wings, though half of the great bosses have them: how flat, how bent, how many joints, how to keep them visible from the side, how to lay them down in the death. That cost the most thought.
+- sculpt.md lets a reader think the sculpt becomes the mesh. For this one it was worth more as a measured drawing.
+- Helped most: METHOD step 2 (nobody stands straight), the blockout board (showed at once the doll and the flat wing), "one accent, few paints", saturation warnings, gather/strike/return times, `R.put`, `R.low`, `gait`, and the board beside peers.
+- My scratch reached 1.3 GB (START says about 1 GB). Bytecode files appeared under frozen/v1/kit/osrskit/__pycache__ at 18:03 and 18:11, starting with gear.py, which I never import: another user of the frozen copy, not me. I left them. No source file there changed.

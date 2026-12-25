@@ -1,0 +1,81 @@
+n,item,name,boss,slot,tie_opus,tie_fable,look_opus,look_fable,idea_opus,idea_fable,examine
+1,13263,Abyssal bludgeon,Abyssal Sire,weapon,P,P,S,S,shaft is a bony spine,weapon is a fleshy spine,Elements of deceased Abyssal Sires have been fused together.
+2,13265,Abyssal dagger,Abyssal Sire,weapon,S,S,P,S,-,jagged toothed dark-red blade,Something sharp from the body of a defeated Abyssal Sire.
+3,22978,Dragon hunter lance,Hydra,weapon,S,S,S,S,shaft like a segmented limb,shaft clad in bone lumps,A lance that is exceptionally good at killing dragons and their ilk.
+4,22981,Ferocious gloves,Hydra,hands,S,S,P,S,-,fingertips end in claws,A pair of very very nice gloves.
+5,22975,Brimstone ring,Hydra,ring,N,S,S,S,worm biting its own tail,band like a coiled worm,A well balanced ring that aids in piercing magic defence.
+6,29889,Glacial temotli,Amoxliatl,weapon,N,S,P,S,-,hammer and tongs joined,It's clobbering time.
+7,29796,Noxious halberd,Araxxor,weapon,S,S,P,P,-,-,A venomous halberd created from the parts of an araxyte.
+8,29801,Amulet of rancour,Araxxor,neck,S,S,S,P,gem in horned dark shell,-,"A very powerful zenyte amulet, infused with araxyte venom."
+9,13239,Primordial boots,Cerberus,feet,S,S,S,S,long spikes behind the heels,spikes at heel and cuff,A pair of upgraded dragon boots.
+10,13237,Pegasian boots,Cerberus,feet,N,N,S,S,long spikes behind the heels,spikes at heel and cuff,A pair of upgraded ranger boots.
+11,11785,Armadyl crossbow,Zilyana,weapon,S,S,S,S,bow limbs like spread wings,limbs curl like wings,A weapon originally developed for Armadyl's forces.
+12,11806,Saradomin godsword,Zilyana,weapon,U,S,S,S,hooks standing off the blade,"curled guard, cross pommel","A gracious, heavy sword."
+13,12817,Elysian spirit shield,Corporeal Beast,shield,N,S,S,S,shield like a torn fin,tattered wing-shaped cloth,An ethereal shield with an elysian sigil attached to it.
+14,6737,Berserker ring,Dagannoth Kings,ring,N,N,S,S,gold barrel set on top,gold crown on the bezel,A ring reputed to bring out a berserk fury in its wearer.
+15,6724,Seercull,Dagannoth Kings,weapon,S,N,S,S,limbs bent in zigzag,thin angular zigzag frame,An ancient Fremennik bow that was once used to battle the Moon Clan.
+16,31088,Avernic treads,Doom,feet,N,S,P,S,-,"pale spikes, red cracks",A finely crafted pair of boots.
+17,31113,Eye of ayak,Doom,weapon,S,S,S,S,eye at the tip,knobbed head with glowing eyes,This staff is imbued with demonic power.
+18,31106,Confliction gauntlets,Doom,hands,N,S,P,S,-,glowing ember inset,"A finely crafted pair of gloves, infused with magic power."
+19,28313,Magus ring,Duke,ring,S,S,S,S,band becomes a water wave,ring sprouts a fin,An occult ring that grants immense magical power.
+20,28338,Soulreaper axe,Vardorvis,weapon,N,N,P,P,-,-,An axe that manipulates the very lifeforce of those who touch it.
+21,28951,Dizana's quiver,Sol Heredit,cape,S,S,P,P,-,-,A quiver awarded to those who have proved their worth in the Colosseum. Can be blessed at a Shrine of Ralos.
+22,28922,Tonalztics of ralos,Sol Heredit,weapon,N,N,S,S,ring is a spiked sun,spiked wheel around gem,A rebounding throwing weapon of devastating proportions.
+23,28933,Sunfire fanatic helm,Sol Heredit,head,S,S,S,S,helm bursts into sun rays,helm rays like sun,A helmet forged from sunfire.
+24,25867,Bow of faerdhinen (c),Hunllef,weapon,N,N,P,S,-,limbs jagged and angular,"A magical elven bow, corrupted through the addition of too many shards."
+25,11832,Bandos chestplate,Graardor,body,U,U,S,P,one huge spiked shoulder,-,A sturdy chestplate.
+26,21742,Granite hammer,Dusk and Dawn,weapon,N,S,P,P,-,-,Hammer time.
+27,30070,Dragon hunter wand,Hueycoatl,weapon,S,S,S,S,ends like claw and tail,ends as crest and claw,A wand that is uniquely attuned to draconic creatures.
+28,30073,Hueycoatl hide coif,Hueycoatl,head,P,P,S,S,hat of dragon's scaly crest,helm of crest feathers,Made from real Huey hide!
+29,30064,Tome of earth,Hueycoatl,shield,S,S,P,P,-,-,An ancient tome containing the secrets of earth magic.
+30,21295,Infernal cape,Zuk,cape,S,S,S,P,cloth is cracked lava,-,Whose idea was it to have a cape made of lava anyway?
+31,6570,Fire cape,Jad,cape,S,N,S,P,cloth is molten lava,-,A cape of fire.
+32,11283,Dragonfire shield,King Black Dragon,shield,S,N,S,P,front is a dragon's face,-,"A heavy shield with a snarling, draconic visage."
+33,11907,Trident of the seas,Kraken,weapon,N,S,P,S,-,shaft wound by tentacle,A weapon from the deep.
+34,12006,Abyssal tentacle,Kraken,weapon,P,P,S,S,whip is a tentacle,whip is a tentacle,"A weapon from the Abyss, embedded in a slimy tentacle."
+35,11826,Armadyl helmet,Kree'arra,head,S,S,S,S,helm like a bird's head,helm shaped like beak,A helmet of great craftsmanship.
+36,11791,Staff of the dead,K'ril,weapon,N,N,S,P,topped by a skull,-,A ghastly weapon with evil origins.
+37,11824,Zamorakian spear,K'ril,weapon,N,N,P,P,-,-,An evil spear.
+38,27610,Venator bow,Muspah,weapon,N,N,S,S,limbs twisted like roots,"thorned limbs, glowing string",A bow used by hunters from a forgotten empire.
+39,29000,Eclipse atlatl,Moons,weapon,P,P,S,S,twin weapons like banded tail,striped barbed stinger limb,A powerful thrown weapon forged from an eclipse.
+40,28988,Blue moon spear,Moons,weapon,N,N,S,P,head is ice crystal star,-,A magical staff of ancient origin...
+41,28997,Dual macuahuitl,Moons,weapon,N,N,S,S,paired arm-shaped hand weapons,clawed painted gauntlets,A brutal pair.
+42,26382,Torva full helm,Nex,head,N,N,P,P,-,-,An ancient warrior's full helm.
+43,26235,Zaryte vambraces,Nex,hands,S,S,S,P,shaped like cut wings,-,A pair of ancient vambraces.
+44,26374,Zaryte crossbow,Nex,weapon,S,S,S,S,bow limbs curl like horns,head of gnarled stone,A weapon born out of conflict.
+45,24417,Inquisitor's mace,Nightmare,weapon,P,N,S,P,head is a clawed hand,-,A powerful mace once wielded by the turncloak justiciar.
+46,24422,Nightmare staff,Nightmare,weapon,S,N,S,S,sack hangs from the head,bulb hangs under blade,An ancient staff corrupted by darkness.
+47,20756,Hill giant club,Obor,weapon,U,U,P,P,-,-,A brutal weapon popular among giants.
+48,30634,Twinflame staff,Royal Titans,weapon,U,U,S,S,"twisted forked head, ice-blue wrap",twisted crystal-crusted flame head,A magical staff imbued with the power of ice and fire.
+49,23528,Sarachnis cudgel,Sarachnis,weapon,P,P,S,S,head of spider-leg spikes,head is red claw cluster,Not to be confused with a Sarachnis cuddle.
+50,28792,Bone mace,Scurrius,weapon,N,N,P,S,-,blue head on bent cord,A spiky mace hardened with Scurrius' spine.
+51,31248,Belle's folly,Shellbane Gryphon,weapon,N,N,P,P,-,-,A well balanced blade adorned with gold.
+52,29594,Purging staff,Skotizo,weapon,N,N,S,S,head is a burning claw,head is flaming crown,Fire and lightning sizzle in the brazier.
+53,12002,Occult necklace,Smoke devil,neck,N,N,P,P,-,-,A smokey evil embodies this amulet.
+54,26241,Virtus mask,the four of DT2,head,S,S,S,S,horned skull as face,pointed white skull-mask hood,An ancient mage's mask.
+55,27690,Voidwaker,Wilderness three,weapon,S,S,S,P,"jagged cleaver blade, bone-like pommel",-,A truly fearsome weapon.
+56,27660,Ursine chainmace,Callisto,weapon,P,P,S,S,head is a bear paw,weapon is a clawed paw,"An ancient and peculiar chainmace, corrupted by the power of Callisto."
+57,27655,Webweaver bow,Venenatis,weapon,P,S,S,S,"spider body, legs as limbs",limbs jagged like spider legs,"A bow of a follower of Armadyl, corrupted by the power of Venenatis."
+58,27665,Accursed sceptre,Vet'ion,weapon,S,S,S,S,skull held between horns,skull held in horned ring,"A mighty sceptre from long forgotten battles, corrupted by the power of Vet'ion."
+59,22111,Dragonbone necklace,Vorkath,neck,P,P,S,S,pendant is a claw,pendant is a fang,A necklace made out of dragon bones.
+60,25574,Tome of water,Tempoross,shield,S,S,P,P,-,-,An ancient tome containing the secrets of water magic.
+61,30750,Oathplate helm,Yama,head,S,P,S,S,tailed creature clings as helm,helm is horned beast head,A helm forged from infernal metal.
+62,30759,Soulflame horn,Yama,weapon,S,P,S,S,curved flaring red horn,a severed red limb,A horn sculpted in the depths of the earth. Its violent reverbrations fan the flames of the soul.
+63,12931,Serpentine helm,Zulrah,head,P,S,S,S,helm is serpent's head,helm shaped as beast face,"Protects the wearer from poison and venom, and helps envenom monsters."
+64,12926,Toxic blowpipe,Zulrah,weapon,N,N,S,S,head is a finned fan,"ragged purple blade, crystal haft",Fires darts while coating them with venom.
+65,20997,Twisted bow,Olm,weapon,N,N,S,P,limbs of jagged bony plates,-,A mystical bow carved from the twisted remains of the Great Olm.
+66,21003,Elder maul,Olm,weapon,N,N,S,P,hammer head has beast face,-,A maul crafted from the component parts of Tekton.
+67,21015,Dinh's bulwark,Olm,weapon,N,N,S,S,eye set in warped slab,shield is rough stone slab,Is it... looking at me?
+68,21006,Kodai wand,Olm,weapon,N,N,P,S,-,blue bulb on tapering spike,A wand of an ancient Kodai mage.
+69,22325,Scythe of vitur,Verzik,weapon,P,S,S,P,blade like spider's leg,-,A powerful scythe.
+70,22324,Ghrazi rapier,Verzik,weapon,S,N,S,P,claw hilt grips red gem,-,"A razor sharp rapier, smeared with vampyric blood."
+71,22323,Sanguinesti staff,Verzik,weapon,S,S,S,P,head of hooked spider legs,-,A sacred staff imbued with the power of blood.
+72,22326,Justiciar faceguard,Verzik,head,N,S,S,S,"whole face mask, crown top","blank face mask, gold crest","A helm that once belonged to a Justiciar, a loyal zealot of Saradomin."
+73,27275,Tumeken's shadow,Wardens,weapon,S,S,S,S,orb floats above horned head,orb floats above staff head,An ancient staff created using a higher power.
+74,27226,Masori mask,Wardens,head,S,S,S,S,red eyes glow in hood,"red glowing eyes, gold crown",An ancient mask once worn by a powerful ranger.
+75,26219,Osmumten's fang,Wardens,weapon,N,S,S,S,wavy blade,wavy flame-shaped blade,A deadly sword created long ago.
+76,25985,Elidinis' ward,Wardens,shield,N,N,S,S,branching lump with gold tips,"three-pronged claw, gold tips",A ward once used by Elidinis herself.
+77,33631,Crimson kisten,Maggot King,weapon,N,N,P,P,-,-,A nasty war implement. I should be careful not to hit myself.
+78,33093,Cow slippers,Brutus,feet,P,P,S,P,boots are hooves,-,Cute cow slippers.
+79,23285,Mole slippers,Giant Mole,feet,P,P,S,S,slippers are little moles,gloves are clawed mole paws,Cute mole slippers.
+80,11990,Fedora,Crazy archaeologist,head,U,U,P,P,-,-,Makes you look fedorable.

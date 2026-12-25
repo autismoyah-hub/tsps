@@ -1,0 +1,43 @@
+{
+ "name": "Little Leaven",
+ "kind": "creature",
+ "size": 1,
+ "scale": [
+  23,
+  23,
+  23
+ ],
+ "ambient": 30,
+ "contrast": 25,
+ "build": "build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  12014,
+  8737,
+  12858
+ ],
+ "spot": "arena",
+ "clips": {
+  "idle": "../boss/clips/idle",
+  "walk": "clips/walk"
+ },
+ "item": {
+  "model": "item.bin",
+  "name": "Little Leaven",
+  "examine": "Not quite proved.",
+  "zoom": 4274,
+  "angles": [
+   120,
+   200,
+   0
+  ],
+  "offset": [
+   16,
+   -88
+  ],
+  "ambient": 40,
+  "contrast": 20
+ }
+}

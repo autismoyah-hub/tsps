@@ -1,0 +1,31 @@
+{
+ "name": "Weir otter",
+ "kind": "creature",
+ "size": 1,
+ "ambient": 20,
+ "contrast": 20,
+ "build": "build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  2125,
+  1505,
+  12169
+ ],
+ "clips": {
+  "idle": "clips/idle",
+  "walk": "clips/walk",
+  "attack": "clips/attack",
+  "block": "clips/block",
+  "death": "clips/death"
+ },
+ "lineup": [
+  12977,
+  12559,
+  14552,
+  14562,
+  12992,
+  15631
+ ]
+}

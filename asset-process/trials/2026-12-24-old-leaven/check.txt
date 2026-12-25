@@ -1,0 +1,15 @@
+WHAT A PLAYER WOULD SEE (times over what nine in ten of the game's own show; over 3 anybody sees it):
+   2.4  prove_warn: one looks INTO him at base: a hole, 3.2% of him, at cycle 237, for 51 of 240
+   1.2  rise: he JUMPS by 99% of his height as it begins, even from the nearest pose (the end of swat_warn)
+
+THE BUILD
+  a piece of 10 faces (head) hangs in the air near (x, up, back) [69, 364, -219], 15 units from anything else: join it, unless it is meant to float
+  a piece of 42 faces (lump) hangs in the air near (x, up, back) [0, 172, 0], 131 units from anything else: join it, unless it is meant to float
+  108 open edges: holes, unless they are meant sheets or pieces rooted in the skin
+  walk: each fore foot leaves the floor 1.0 of a stride after the hind foot of its side, real ones 0.22 to 0.64: leave the phases None in gait
+  attack: skin opens 27% of the body length between ['chest', 'jaw'], the peers at most 11%
+  prove_warn: skin opens 26% of the body length between ['peel', 'peel'], the peers at most 11%
+  prove: skin opens 26% of the body length between ['peel', 'peel'], the peers at most 11%
+  swat: skin opens 27% of the body length between ['chest', 'jaw'], the peers at most 11%
+
+152 more lines (every clip against the peers, feet, folds, the strike, the joins): --all

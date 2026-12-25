@@ -1,0 +1,48 @@
+{
+ "name": "Hasp, his back to the doors",
+ "kind": "creature",
+ "size": 3,
+ "scale": 128,
+ "ambient": 0,
+ "contrast": 0,
+ "build": "../build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  1362,
+  10492,
+  3474
+ ],
+ "spot": "dungeon",
+ "head": [
+  64,
+  256,
+  -30
+ ],
+ "clips": {
+  "idle": "../clips/idle_low",
+  "walk": "../clips/idle_low",
+  "attack": "../clips/fling",
+  "swat_warn": "../clips/swat_warn",
+  "swat": "../clips/swat",
+  "scoop_warn": "../clips/scoop_warn",
+  "scoop": "../clips/scoop",
+  "beat_warn": "../clips/beat_warn",
+  "beat": "../clips/beat",
+  "gap_warn": "../clips/gap_warn",
+  "gap": "../clips/gap",
+  "give": "../clips/give",
+  "pound_warn": "../clips/pound_warn",
+  "pound": "../clips/pound",
+  "fling_warn": "../clips/fling_warn",
+  "fling": "../clips/fling",
+  "drum_warn": "../clips/drum_warn",
+  "drum": "../clips/drum",
+  "rise": "../clips/rise",
+  "death": "../clips/death",
+  "block": "../clips/block_low",
+  "idle_low": "../clips/idle_low",
+  "block_low": "../clips/block_low"
+ }
+}

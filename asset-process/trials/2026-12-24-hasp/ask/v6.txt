@@ -1,0 +1,127 @@
+fvdps
+1: Penance Queen | 88 | Sandy arena with wall cave mouths and egg launchers on mounds
+2: no | 35 | Hulking brown beast clips through the gate it stands in
+3: Chronozon | 68 | Red winged demon by central stone, skeletons, lava seam in cave
+4: Ba-Ba | 65 | Maned baboon on red tiled arena, sarcophagi and rubble along walls
+5: no | 38 | Man-sized red figure in plain fenced field, scattered stock skeletons
+6: no | 55 | Bespoke pink flytraps and root-veined floor, but boss only man-sized
+
+vqmdk
+1: no | 35 | Red-wrapped white trees and pillar ring look purpose-built, too ornate
+2: no | 25 | Oversaturated pink and yellow plants, dense vine floor, tiny humanoid boss
+3: no | 45 | Plain desert canyon and gate are Jagex-like; sloth-faced brute is odd
+4: no | 40 | Glowing purple tentacled blob clashes with plain dark cave terrain
+5: no | 55 | Ordinary fenced yard, skeletons and stone houses; small red beast fits
+6: no | 45 | Red-streaked spikes and blood pool on patterned floor; generic red demon
+
+yknrl
+1: no | 40 | Jagged canyon walls and plank barricade look hand-assembled around plain ape
+2: no | 50 | Tiny red beast lost in ordinary fenced yard with stock skeletons
+3: no | 40 | Uniform rounded grey slabs and repeated red spikes look kit-built
+4: Ba-Ba | 85 | Detailed baboon on bordered red tiles, gold sarcophagi lining walls
+5: Chaos Elemental | 88 | Purple tentacled cloud on dark Wilderness ground beside ruined castle wall
+6: no | 45 | Glowing stacked grub on plain dark floor with lava rim
+
+nghtv
+1: no | 62 | Old-style low-poly red demon; irregular cave with lava, skeletons and blocking rock
+2: no | 35 | Giant's smooth body is jammed into the gate, legs cutting through
+3: Chaos Elemental | 96 | Purple cloud with tentacles on dark wilderness ground beside a ruined castle
+4: Kephri | 95 | Scarab with raised wings on dung ball, dung-spattered tiles, ornate chamber
+5: no | 27 | Stacked spiky grey body with glowing yellow bands; bare, empty floor
+6: no | 38 | Eye-stalk joined awkwardly to beetle body; evenly scattered spikes around arena
+
+bhcbk
+1: no | 66 | Tiny plain human boss amid dense, layered, bespoke oversized plants
+2: Yama | 96 | Detailed axe-wielding demon, matching pentagram floor, throne and lava surroundings
+3: no | 62 | Old blurry cliffs, crude giant at gate, area continuing behind
+4: no | 36 | Odd eye-stalk on insect body; spikes scattered evenly around symmetrical arena
+5: no | 66 | Irregular old cave; rock hides player, simple red winged model
+6: no | 35 | Stacked glowing totem body in empty, uniformly speckled arena
+
+mkrcx
+1: Bouncer | 88 | Plain old dog model; spiked fence, bones and cell block fit naturally
+2: no | 30 | Stacked horned tower with glowing yellow discs; bare, evenly pebbled floor
+3: Phantom Muspah | 85 | Legless segmented body, long arms, carapace; coherent ice cavern walls
+4: no | 57 | Distinct matching flower and vine models; plain small man as boss
+5: no | 50 | Detailed canyon and gate, but giant's body clips against the gate
+6: Angry unicorn | 74 | Simple red beast; old-style striped spikes, rounded floor patches, matching walls
+
+bdpkt
+1: Judge of Yama | 80 | Symmetrical arena, floor pads, spikes, enthroned figure beyond the red demon
+2: no | 40 | Oversized smooth ape clips the gate; surrounding canyon looks carefully built
+3: Bouncer | 86 | Small dark-red hound, bone-strewn dirt arena, fence and roofless stone cells
+4: no | 42 | Standard red winged demon; crowded props, rock blocks view of player
+5: no | 24 | Stacked horned body with glowing yellow bands on empty, evenly speckled floor
+6: Phantom Muspah | 78 | Shelled, legless body on two arms; icy cavern with blue brickwork
+
+gmlhl
+1: no | 35 | Tiny red boss lost in a yard of reused village props
+2: no | 30 | Kalphite-style pit, but the beetle's pale eye-stalk looks foreign to it
+3: no | 45 | Hunched brown giant sits naturally at a gated, lantern-lit canyon
+4: no | 40 | Rounded floor tiles and striped red spikes look unlike Jagex tiling
+5: no | 45 | Detailed snowy arena, pillars and red trees match the boss's palette
+6: no | 35 | Bare lava-edged cave, glowing stacked creature has no matching scenery
+
+wnlyc
+1: Ba-Ba | 80 | Sarcophagi lining walls, rubble piles, tiled floor fit giant baboon
+2: no | 50 | Gate wedged across canyon looks staged; cliff edges plausibly native
+3: Chaos Elemental | 85 | Tentacled purple cloud on ashen ground beside ruined castle wall
+4: no | 40 | Generic red winged demon in plain cave with scattered props
+5: no | 40 | Tiny boss in yard assembled from mismatched walls and fences
+6: no | 45 | Ordinary-sized red demon dwarfed by elaborate spiked arena and throne
+
+ltkmk
+1: no | 35 | Spiked, glowing tower-body looks assembled; arena bare, lacking purposeful landmarks
+2: no | 45 | Dense oversized flowers and repeated vines dwarf a tiny plain humanoid
+3: no | 66 | Plain old-style body, purposeful bone gate, statues, rough unfinished cliff tops
+4: Nezikchened | 85 | Simple old red demon model; cave with rock, skeletons, lava
+5: Penance Queen | 94 | Eye-stalked insect body, symmetrical mounds with equipment, small cave entrances
+6: no | 36 | Overly crisp demon and axe; repeated pentagrams on banded flat floor
+
+lzgdw
+1: no | 35 | Spiked glowing body is finer-grained than the plain ash floor
+2: Penance Queen | 92 | Egg launchers on mounds and cave mouths fit this stalk-eyed queen
+3: no | 40 | Hunched beast stands half inside the gate wall, clipping
+4: no | 60 | Tiny plain red creature amid ordinary farm fences and skeletons
+5: no | 45 | Ornate magenta plants outshine a plain man-sized boss figure
+6: no | 40 | Winged figure on an orb sits oddly in a tiled palace hall
+
+twhlt
+1: no | 70 | Densely dressed blood forest, matching pillars, precise jagged shoreline around arena
+2: Penance Queen | 96 | Eye-stalk body, wall holes, and launchers on both mounds
+3: no | 36 | Body crowds the gate; blunt simple shape, sparse surrounding cave
+4: Nezikchened | 74 | Old-style red winged demon, central boulder, lava and cave spikes
+5: Bouncer | 90 | Dark red hound in fenced arena with cells and skeletons
+6: Chaos Elemental | 95 | Purple cloud with tentacles on dark wasteland beside castle wall
+
+hxxdx
+1: no | 30 | Dense oversized flower models and snow rim unlike Jagex plant scenery
+2: Chaos Elemental | 80 | Purple tentacled cloud on dark wasteland beside ruined castle wall
+3: no | 30 | Stacked glowing segments look too clean against a plain lava cave
+4: Yama | 55 | Winged horned demon with glaive, throne behind, pentagrams on floor
+5: no | 45 | Hunched brute at palisade gate; cave walls and statues look stock
+6: no | 60 | Plain red winged beast in ordinary cave with skeletons, lava
+
+dtsnx
+1: no | 30 | Red dragon-like beast is small and plain for its cave
+2: no | 35 | Small demon dwarfed by oversized red-streaked spikes and tiles
+3: no | 45 | Hunched brown giant fits canyon gate, but body looks rough
+4: Ice Troll King | 65 | Troll build and ice-spike arena walls match the game's style
+5: no | 40 | Purple blob sits oddly between dark cave floor and castle wall
+6: Kalphite Queen | 97 | Beetle body, desert lair with tunnel holes and spiky plants
+
+tnyps
+1: Ba-Ba | 94 | Masked baboon, tiled arena, golden statues and rubble in one style
+2: Bouncer | 80 | Dark red hound in bone-strewn fenced yard with plain old buildings
+3: no | 52 | Hulking body fits old style, but stands awkwardly against the gate
+4: Chaos Elemental | 95 | Purple tentacled cloud on dark wilderness ground beside ruined stone walls
+5: no | 50 | Rich, detailed plants, but small plain man seems unrelated to them
+6: no | 32 | Repeated identical spikes on flat rounded patches, bare symmetrical layout
+
+byghm
+1: Judge of Yama | 60 | Plain repeated red-black spikes, rough floor patches, player hidden behind scenery
+2: Koschei the Deathless | 66 | Plain human fighter; dense, consistently styled overgrowth around a cramped clearing
+3: Kephri | 93 | Winged scarab on dung ball, detailed matching Egyptian hall and plinth
+4: no | 36 | Smooth, simple brown giant clips awkwardly against the cracked gate
+5: Chaos Elemental | 96 | Purple tentacled cloud on dark wilderness ground beside ruined castle wall
+6: Penance Queen | 95 | Eye-stalked crustacean, cannons on mounds, evenly spaced spawning caves

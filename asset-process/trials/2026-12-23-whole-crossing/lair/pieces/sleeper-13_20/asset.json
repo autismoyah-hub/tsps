@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Old bridge", "size": [1, 1], "shape": 22, "ambient": 25, "contrast": 25, "models": ["model.bin"], "peers": [], "solid": false, "states": {"gone": {"models": ["gone.bin"], "solid": true}}}

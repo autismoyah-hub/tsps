@@ -1,0 +1,1 @@
+{"kind": "object", "name": "What grows on the wall", "size": [2, 1], "shape": 10, "ambient": 20, "contrast": 70, "models": ["model.bin"], "peers": [], "solid": true}

@@ -1,0 +1,9 @@
+round,picture,judge,hill (tell a friend),bridge (tell a friend),remembers,why
+1 you walk up to him,A=hill,opus,7,9,bridge,the ordinary bridge you just crossed: a personal shock
+1 you walk up to him,B=hill,opus,7,9,bridge,a boulder waking up is a more familiar trick
+1 you walk up to him,A=hill,fable,6,8,bridge,a suspicious lone boulder is what I expected
+1 you walk up to him,B=hill,fable,6,8,bridge,a betrayal of something trusted
+2 you shear him,A=hill,opus,8,8,HILL,you wake him yourself by the most ordinary chore; It is wool is a joke and a shock in three words
+2 you shear him,B=hill,opus,9,8,HILL,the player causes it with an ordinary silly chore
+2 you shear him,A=hill,fable,8,6,HILL,my own ordinary chore sets it off; a punchline
+2 you shear him,B=hill,fable,8,7,HILL,you sheared the boss awake yourself

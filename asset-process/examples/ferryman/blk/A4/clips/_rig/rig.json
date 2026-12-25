@@ -1,0 +1,41 @@
+{
+ "name": "blk",
+ "base_id": 9000,
+ "groups": 3,
+ "joints": {
+  "all": {
+   "parent": null,
+   "origin": 0,
+   "pivot_labels": [
+    2
+   ],
+   "own_labels": [
+    1,
+    2
+   ],
+   "channels": {
+    "turn": {
+     "group": 1,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 2,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  }
+ },
+ "labels": {
+  "all": 1,
+  "@all": 2
+ },
+ "face_labels": {},
+ "order": {},
+ "kinds": {
+  "origin": 1,
+  "turn": 1,
+  "move": 1
+ }
+}

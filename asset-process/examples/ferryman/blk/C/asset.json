@@ -1,0 +1,1 @@
+{"name": "C swill", "kind": "creature", "size": 5, "ambient": 25, "contrast": 25, "build": "build.py", "models": ["model.bin"], "peers": [12077, 14707, 12591], "spot": "dungeon", "clips": {}}

@@ -1,0 +1,40 @@
+{
+ "name": "The butt",
+ "kind": "effect",
+ "build": "build.py",
+ "parts": {
+  "impact": {
+   "model": "impact.bin",
+   "clip": "clips/impact/impact",
+   "ambient": 35,
+   "contrast": 30,
+   "peers": [
+    3255,
+    1600,
+    1556
+   ]
+  }
+ },
+ "attack": {
+  "caster": "../../boss",
+  "seq": [
+   [
+    "butt_warn",
+    0
+   ],
+   [
+    "butt",
+    120
+   ]
+  ],
+  "distance": 1,
+  "play": [
+   [
+    "impact",
+    127
+   ]
+  ],
+  "land": 127,
+  "dist": 1500
+ }
+}

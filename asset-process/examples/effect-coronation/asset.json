@@ -1,0 +1,7 @@
+{"kind": "effect", "name": "Coronation", "build": "build.py",
+ "parts": {
+  "warning": {"model": "warning.bin", "clip": "clips/warning/warning", "ambient": 30, "contrast": 0, "peers": [2335, 1447, 3416]},
+  "projectile": {"model": "projectile.bin", "clip": "clips/projectile/projectile", "ambient": 60, "contrast": 60, "flight": true, "peers": [3254, 2489, 1580]},
+  "impact": {"model": "impact.bin", "clip": "clips/impact/impact", "ambient": 30, "contrast": 60, "peers": [3255, 1600, 1556]},
+  "hazard": {"model": "hazard.bin", "clip": "clips/hazard/hazard", "ambient": 20, "contrast": 40, "peers": [1654, 1767, 2503]}},
+ "attack": {"caster": 12821, "seq": 10885, "from": 430, "ahead": 110, "release": 50, "land": 90, "slope": 8, "aim": 4, "aim_up": 170, "dist": 1500, "play": [["warning", 0], ["impact", 90], ["hazard", 98]]}}

@@ -1,0 +1,190 @@
+The Unshorn, shorn {'tris': 1473, 'verts': 832, 'shells': 31, 'shells_1pct': 5, 'open_edges': 101, 'bad_edges': 0} inward folds 0.034 crossing faces at rest 503
+how it is made (new real creatures, tenth to ninetieth): loose 0.58 (0.00 to 0.52) <- stuck on: grow it out of the skin (hole, spike); ringed 0.08 (0.03 to 0.12); six 0.53 (0.27 to 0.41) <- a lattice: knit; hubs 0.02 (0.08 to 0.17); lower leg 6 corners, fills 0.68 of its box (slim beasts 4 to 6 corners; a diamond fills .50)
+legs, each from the front (`osrs.py legs`): 6 corners, two longest sides 0.26 of the round; 6 corners, two longest sides 0.30 of the round; real 4 to 7.5 and 0.35 to 0.51
+paint: from face to face inside one paint the lightness jumps 2.2 steps; new real ones of two and three tiles 0.4 to 2.0, the middle one 1.1. Over that: try `m = s.finish(..).even()` and look at both; no pass mark either way
+   175 crossings between head and head near (x, up, back) [32, 542, -429], both sides together
+   34 crossings between head and earL near (x, up, back) [143, 442, -430], both sides together
+   34 crossings between head and earR near (x, up, back) [143, 442, -430], both sides together
+   33 crossings between FL2 and FL2 near (x, up, back) [123, 27, -167], both sides together
+   33 crossings between HL2 and HL2 near (x, up, back) [129, 27, 196], both sides together
+   33 crossings between FR2 and FR2 near (x, up, back) [120, 27, -167], both sides together
+what gives ours away in a blind line-up (craft/blind.md), against 110 real creatures and the peers:
+  LOOK separate pieces 25, the largest 52% of the surface; 6 real in 10 are one piece, 9 in 10 have 15 or fewer; peers: Cerberus 1, Ba-Ba 2, Callisto 1, King kurask 1
+  ok   4% of the surface in patches of paint too small to be a field; real: middle 6%, nine in ten under 21%; peers: Cerberus 0.22, Ba-Ba 0.22, Callisto 0.02, King kurask 0.2
+  ok   ground shadow no; 1 real in 3 has one; peers: Cerberus False, Ba-Ba False, Callisto True, King kurask True
+
+idle: 150 cycles, 30 keys {'stretch_p99': 1.16, 'over_2x': 0, 'widest': 0.012, 'lowest': [-1.6, 1.6], 'worst': [], 'folded_over': 0, 'folded_unseen': 1}
+   real 5862: over_2x 7 widest 0.063 folded 5 lowest [1.0, 1.0]
+   real 11778: over_2x 18 widest 0.072 folded 0 lowest [-90.0, -67.5]
+   real 6503: over_2x 4 widest 0.046 folded 4 lowest [-2.0, 0.0]
+   real 7405: over_2x 0 widest 0.04 folded 14 lowest [5.0, 11.0]
+   crossing faces 174 at key 4 ; most: head and earR 34, head and earL 32, head and jaw 26, chest and neck 23
+   real worst 11
+
+walk: 84 cycles, 28 keys {'stretch_p99': 1.46, 'over_2x': 2, 'widest': 0.046, 'lowest': [-0.8, 3.1], 'worst': [{'key': 8, 'labels': ['HR0', 'HR1'], 'rest': 70.3, 'opens': 42.9}, {'key': 23, 'labels': ['HL0', 'HL1'], 'rest': 70.3, 'opens': 42.0}, {'key': 5, 'labels': ['FL0', 'FL1'], 'rest': 52.1, 'opens': 39.4}, {'key': 19, 'labels': ['FR0', 'FR1'], 'rest': 52.1, 'opens': 38.7}, {'key': 9, 'labels': ['HR0', 'HR1'], 'rest': 90.6, 'opens': 35.6}, {'key': 6, 'labels': ['FL1', 'FL2'], 'rest': 23.8, 'opens': 35.5}], 'folded_over': 7, 'folded_unseen': 4, 'folded_at': 'key 5: FL1 2, FL1/FL2 2, FLx 1', 'slip': {'travel': 4, 'planted_speed_by_foot': [6.05, 5.73, 3.91, 4.07, 6.18, None, 3.97, 4.0]}}
+   real 5862: over_2x 17 widest 0.133 folded 12 lowest [-44.0, -1.0] slip [None, None, None, 6.68, None]
+   real 11778: over_2x 38 widest 0.094 folded 0 lowest [-82.5, -41.2] slip []
+   real 6503: over_2x 16 widest 0.168 folded 5 lowest [-24.0, 5.0] slip [6.4, 7.45, 7.1, 6.29, 6.64, 6.64, 4.5]
+   real 7405: over_2x 35 widest 0.098 folded 35 lowest [-90.0, 12.0] slip [None, None, None, 5.43, 5.43, 14.69, None, None, 0.57, 14.71]
+   crossing faces 215 at key 19 ; most: head and earR 36, head and earL 30, pelvis and tail 27, chest and head 25
+   footfalls: each fore foot leaves the floor 0.42 of a stride after the hind foot of its side; 19 of 21 real ones 0.22 to 0.64, the middle one 0.42
+   real worst 113
+
+attack: 50 cycles, 20 keys {'stretch_p99': 1.42, 'over_2x': 4, 'widest': 0.062, 'lowest': [-13.3, 79.7], 'worst': [{'key': 10, 'labels': ['neck', 'head'], 'rest': 128.2, 'opens': 57.7}, {'key': 11, 'labels': ['neck', 'head'], 'rest': 156.6, 'opens': 55.4}, {'key': 10, 'labels': ['neck', 'head'], 'rest': 150.4, 'opens': 53.5}, {'key': 4, 'labels': ['neck', 'head'], 'rest': 128.2, 'opens': 49.6}, {'key': 10, 'labels': ['neck', 'head'], 'rest': 174.7, 'opens': 47.8}, {'key': 4, 'labels': ['neck', 'head'], 'rest': 150.4, 'opens': 46.6}], 'folded_over': 6, 'folded_unseen': 2, 'folded_at': 'key 4: FL1/FL2 2, FR1/FR2 2, loin 1'}
+   real 5862: over_2x 17 widest 0.133 folded 12 lowest [-44.0, -1.0] slip [None, None, None, 6.68, None]
+   real 11778: over_2x 38 widest 0.094 folded 0 lowest [-82.5, -41.2] slip []
+   real 6503: over_2x 16 widest 0.168 folded 5 lowest [-24.0, 5.0] slip [6.4, 7.45, 7.1, 6.29, 6.64, 6.64, 4.5]
+   real 7405: over_2x 35 widest 0.098 folded 35 lowest [-90.0, 12.0] slip [None, None, None, 5.43, 5.43, 14.69, None, None, 0.57, 14.71]
+   crossing faces 225 at key 8 ; most: chest and head 49, head and earL 38, neck and head 35, head and earR 34
+   strike: the furthest point moves 0.49 body heights in one key, at cycle 18 (36% of the clip); at most 0.32 a key before it. Real ones measured: 0.23 to 1.06
+   it lands 241 to 318 units over the floor (a player is 190 tall), 3.9 tiles in front of its middle; its own edge is at 2.5, the player stands on the tile beyond
+   weight: half of the body gets 0.32 body heights from its stand, 3.5% a cycle; the foot that moves most 0.69. Half of the real ones with four legs: 0.29 to 0.61, 1.6 to 3.4%, 0.17 to 1.03
+   as eight moments show it: the pose changes by 0.36 of the spread of the body from one to the next, 0 of the seven steps show nothing; 0.2 of it is the body changing SHAPE, not turning as a block. Nine in ten of 41 real ones: over 0.25, at most 1, over 0.22; half of them .30 to .60 and .27 to .45
+   under the floor: HR2 -13 at key 17, HL2 -10 at key 15
+   real worst 113
+
+butt_warn: 120 cycles, 40 keys {'stretch_p99': 1.47, 'over_2x': 2, 'widest': 0.045, 'lowest': [-2.3, 3.9], 'worst': [{'key': 8, 'labels': ['HR0', 'HR1'], 'rest': 70.3, 'opens': 41.5}, {'key': 35, 'labels': ['FR1', 'FR2'], 'rest': 23.8, 'opens': 40.9}, {'key': 37, 'labels': ['FL1', 'FL2'], 'rest': 23.8, 'opens': 39.9}, {'key': 21, 'labels': ['neck', 'head'], 'rest': 139.6, 'opens': 38.6}, {'key': 39, 'labels': ['FL0', 'FL1'], 'rest': 52.1, 'opens': 37.6}, {'key': 5, 'labels': ['HL0', 'HL1'], 'rest': 70.3, 'opens': 37.3}], 'folded_over': 14, 'folded_unseen': 2, 'folded_at': 'key 36: FL1 2, FL1/FL2 2, FR1 2'}
+   real 5862: over_2x 17 widest 0.133 folded 12 lowest [-44.0, -1.0] slip [None, None, None, 6.68, None]
+   real 11778: over_2x 38 widest 0.094 folded 0 lowest [-82.5, -41.2] slip []
+   real 6503: over_2x 16 widest 0.168 folded 5 lowest [-24.0, 5.0] slip [6.4, 7.45, 7.1, 6.29, 6.64, 6.64, 4.5]
+   real 7405: over_2x 35 widest 0.098 folded 35 lowest [-90.0, 12.0] slip [None, None, None, 5.43, 5.43, 14.69, None, None, 0.57, 14.71]
+   crossing faces 178 at key 22 ; most: neck and head 32, head and earL 30, head and earR 30, chest and neck 23
+   real worst 113
+
+butt: 60 cycles, 23 keys {'stretch_p99': 1.5, 'over_2x': 2, 'widest': 0.089, 'lowest': [-3.1, 4.7], 'worst': [{'key': 8, 'labels': ['neck', 'head'], 'rest': 141.3, 'opens': 82.9}, {'key': 8, 'labels': ['neck', 'head'], 'rest': 141.3, 'opens': 82.9}, {'key': 8, 'labels': ['neck', 'head'], 'rest': 139.6, 'opens': 82.4}, {'key': 8, 'labels': ['neck', 'head'], 'rest': 140.5, 'opens': 77.1}, {'key': 8, 'labels': ['neck', 'head'], 'rest': 140.5, 'opens': 77.1}, {'key': 8, 'labels': ['neck', 'head'], 'rest': 128.2, 'opens': 46.3}], 'folded_over': 13, 'folded_unseen': 2, 'folded_at': 'key 5: FR1 4, FL1 2, FL1/FL2 2'}
+   real 5862: over_2x 17 widest 0.133 folded 12 lowest [-44.0, -1.0] slip [None, None, None, 6.68, None]
+   real 11778: over_2x 38 widest 0.094 folded 0 lowest [-82.5, -41.2] slip []
+   real 6503: over_2x 16 widest 0.168 folded 5 lowest [-24.0, 5.0] slip [6.4, 7.45, 7.1, 6.29, 6.64, 6.64, 4.5]
+   real 7405: over_2x 35 widest 0.098 folded 35 lowest [-90.0, 12.0] slip [None, None, None, 5.43, 5.43, 14.69, None, None, 0.57, 14.71]
+   crossing faces 214 at key 6 ; most: head and earL 30, head and earR 30, pelvis and tail 27, chest and neck 23
+   real worst 113
+
+clod_warn: 90 cycles, 30 keys {'stretch_p99': 1.31, 'over_2x': 1, 'widest': 0.041, 'lowest': [0.8, 2.3], 'worst': [{'key': 4, 'labels': ['FL1', 'FL2'], 'rest': 23.8, 'opens': 37.9}, {'key': 3, 'labels': ['FL0', 'FL1'], 'rest': 52.1, 'opens': 29.6}], 'folded_over': 4, 'folded_unseen': 2, 'folded_at': 'key 3: FL1/FL2 2, FL1 1, FL2 1'}
+   real 5862: over_2x 17 widest 0.133 folded 12 lowest [-44.0, -1.0] slip [None, None, None, 6.68, None]
+   real 11778: over_2x 38 widest 0.094 folded 0 lowest [-82.5, -41.2] slip []
+   real 6503: over_2x 16 widest 0.168 folded 5 lowest [-24.0, 5.0] slip [6.4, 7.45, 7.1, 6.29, 6.64, 6.64, 4.5]
+   real 7405: over_2x 35 widest 0.098 folded 35 lowest [-90.0, 12.0] slip [None, None, None, 5.43, 5.43, 14.69, None, None, 0.57, 14.71]
+   crossing faces 170 at key 0 ; most: head and earL 34, head and earR 34, chest and neck 23, pelvis and tail 23
+   real worst 113
+
+clod: 60 cycles, 23 keys {'stretch_p99': 1.27, 'over_2x': 1, 'widest': 0.046, 'lowest': [-1.6, 1.6], 'worst': [{'key': 6, 'labels': ['FL1', 'FL2'], 'rest': 23.8, 'opens': 43.1}, {'key': 9, 'labels': ['FL0', 'FL1'], 'rest': 52.1, 'opens': 31.8}], 'folded_over': 8, 'folded_unseen': 1, 'folded_at': 'key 7: FL2 4, FL1 2, FL1/FL2 2'}
+   real 5862: over_2x 17 widest 0.133 folded 12 lowest [-44.0, -1.0] slip [None, None, None, 6.68, None]
+   real 11778: over_2x 38 widest 0.094 folded 0 lowest [-82.5, -41.2] slip []
+   real 6503: over_2x 16 widest 0.168 folded 5 lowest [-24.0, 5.0] slip [6.4, 7.45, 7.1, 6.29, 6.64, 6.64, 4.5]
+   real 7405: over_2x 35 widest 0.098 folded 35 lowest [-90.0, 12.0] slip [None, None, None, 5.43, 5.43, 14.69, None, None, 0.57, 14.71]
+   crossing faces 170 at key 16 ; most: head and earL 34, head and earR 34, chest and neck 23, pelvis and tail 23
+   real worst 113
+
+lie_warn: 210 cycles, 70 keys {'stretch_p99': 1.58, 'over_2x': 2, 'widest': 0.095, 'lowest': [-72.7, 3.9], 'worst': [{'key': 53, 'labels': ['neck', 'head'], 'rest': 139.6, 'opens': 88.7}, {'key': 53, 'labels': ['neck', 'head'], 'rest': 141.3, 'opens': 87.3}, {'key': 54, 'labels': ['neck', 'head'], 'rest': 140.5, 'opens': 85.3}, {'key': 53, 'labels': ['neck', 'head'], 'rest': 141.3, 'opens': 85.0}, {'key': 61, 'labels': ['neck', 'head'], 'rest': 140.5, 'opens': 79.4}, {'key': 54, 'labels': ['neck', 'head'], 'rest': 150.4, 'opens': 60.6}], 'folded_over': 29, 'folded_unseen': 3, 'folded_at': 'key 52: FL1 6, FR1 6, FL2 4'}
+   real 5862: over_2x 17 widest 0.133 folded 12 lowest [-44.0, -1.0] slip [None, None, None, 6.68, None]
+   real 11778: over_2x 38 widest 0.094 folded 0 lowest [-82.5, -41.2] slip []
+   real 6503: over_2x 16 widest 0.168 folded 5 lowest [-24.0, 5.0] slip [6.4, 7.45, 7.1, 6.29, 6.64, 6.64, 4.5]
+   real 7405: over_2x 35 widest 0.098 folded 35 lowest [-90.0, 12.0] slip [None, None, None, 5.43, 5.43, 14.69, None, None, 0.57, 14.71]
+   crossing faces 495 at key 59 ; most: FRx and FR2 54, head and earL 38, head and earR 32, neck and head 27
+   under the floor: FL1 -73 at key 53, FR1 -47 at key 60, chest -38 at key 52, FL0 -25 at key 53, FR0 -12 at key 58
+   real worst 113
+
+lie: 102 cycles, 37 keys {'stretch_p99': 1.8, 'over_2x': 8, 'widest': 0.121, 'lowest': [-121.1, 1.6], 'worst': [{'key': 0, 'labels': ['neck', 'head'], 'rest': 139.6, 'opens': 112.6}, {'key': 0, 'labels': ['neck', 'head'], 'rest': 141.3, 'opens': 111.4}, {'key': 0, 'labels': ['neck', 'head'], 'rest': 141.3, 'opens': 111.4}, {'key': 0, 'labels': ['neck', 'head'], 'rest': 140.5, 'opens': 102.3}, {'key': 0, 'labels': ['neck', 'head'], 'rest': 140.5, 'opens': 102.3}, {'key': 0, 'labels': ['neck', 'head'], 'rest': 150.4, 'opens': 60.8}], 'folded_over': 38, 'folded_unseen': 3, 'folded_at': 'key 18: FR1 5, pelvis 4, HL1 4'}
+   real 5862: over_2x 17 widest 0.133 folded 12 lowest [-44.0, -1.0] slip [None, None, None, 6.68, None]
+   real 11778: over_2x 38 widest 0.094 folded 0 lowest [-82.5, -41.2] slip []
+   real 6503: over_2x 16 widest 0.168 folded 5 lowest [-24.0, 5.0] slip [6.4, 7.45, 7.1, 6.29, 6.64, 6.64, 4.5]
+   real 7405: over_2x 35 widest 0.098 folded 35 lowest [-90.0, 12.0] slip [None, None, None, 5.43, 5.43, 14.69, None, None, 0.57, 14.71]
+   crossing faces 461 at key 0 ; most: FLx and FL2 48, FRx and FR2 45, neck and head 40, head and earL 34
+   under the floor: chest -121 at key 7, mid -53 at key 7, FLx -28 at key 7, FL1 -28 at key 28, FRx -28 at key 7, FR1 -27 at key 28
+   real worst 113
+
+bristle_warn: 180 cycles, 60 keys {'stretch_p99': 1.47, 'over_2x': 2, 'widest': 0.041, 'lowest': [-2.3, 3.1], 'worst': [{'key': 52, 'labels': ['FR0', 'FR1'], 'rest': 52.1, 'opens': 38.2}, {'key': 49, 'labels': ['FL0', 'FL1'], 'rest': 52.1, 'opens': 37.1}, {'key': 56, 'labels': ['HL0', 'HL1'], 'rest': 70.3, 'opens': 33.2}, {'key': 48, 'labels': ['HR0', 'HR1'], 'rest': 70.3, 'opens': 33.2}, {'key': 42, 'labels': ['FL0', 'FL1'], 'rest': 64.6, 'opens': 30.8}, {'key': 57, 'labels': ['FR0', 'FR1'], 'rest': 64.6, 'opens': 30.8}], 'folded_over': 8, 'folded_unseen': 4, 'folded_at': 'key 52: FL1 2, FR1 2, FL0/FL1 1'}
+   real 5862: over_2x 17 widest 0.133 folded 12 lowest [-44.0, -1.0] slip [None, None, None, 6.68, None]
+   real 11778: over_2x 38 widest 0.094 folded 0 lowest [-82.5, -41.2] slip []
+   real 6503: over_2x 16 widest 0.168 folded 5 lowest [-24.0, 5.0] slip [6.4, 7.45, 7.1, 6.29, 6.64, 6.64, 4.5]
+   real 7405: over_2x 35 widest 0.098 folded 35 lowest [-90.0, 12.0] slip [None, None, None, 5.43, 5.43, 14.69, None, None, 0.57, 14.71]
+   crossing faces 170 at key 0 ; most: head and earL 34, head and earR 34, chest and neck 23, pelvis and tail 23
+   real worst 113
+
+bristle: 60 cycles, 23 keys {'stretch_p99': 1.39, 'over_2x': 2, 'widest': 0.04, 'lowest': [-7.8, 2.3], 'worst': [{'key': 3, 'labels': ['FR0', 'FR1'], 'rest': 52.1, 'opens': 37.2}, {'key': 4, 'labels': ['FL0', 'FL1'], 'rest': 52.1, 'opens': 36.7}, {'key': 1, 'labels': ['HL0', 'HL1'], 'rest': 70.3, 'opens': 32.6}, {'key': 4, 'labels': ['HR0', 'HR1'], 'rest': 70.3, 'opens': 31.8}, {'key': 4, 'labels': ['FL1', 'FL2'], 'rest': 23.8, 'opens': 31.6}, {'key': 0, 'labels': ['FR1', 'FR2'], 'rest': 23.8, 'opens': 30.8}], 'folded_over': 7, 'folded_unseen': 2, 'folded_at': 'key 0: FL1 2, FR1 2, FL0/FL1 1'}
+   real 5862: over_2x 17 widest 0.133 folded 12 lowest [-44.0, -1.0] slip [None, None, None, 6.68, None]
+   real 11778: over_2x 38 widest 0.094 folded 0 lowest [-82.5, -41.2] slip []
+   real 6503: over_2x 16 widest 0.168 folded 5 lowest [-24.0, 5.0] slip [6.4, 7.45, 7.1, 6.29, 6.64, 6.64, 4.5]
+   real 7405: over_2x 35 widest 0.098 folded 35 lowest [-90.0, 12.0] slip [None, None, None, 5.43, 5.43, 14.69, None, None, 0.57, 14.71]
+   crossing faces 176 at key 16 ; most: head and earR 37, head and earL 35, chest and neck 23, pelvis and tail 23
+   real worst 113
+
+rush_warn: 150 cycles, 50 keys {'stretch_p99': 1.36, 'over_2x': 1, 'widest': 0.043, 'lowest': [-0.8, 2.3], 'worst': [{'key': 14, 'labels': ['HR0', 'HR1'], 'rest': 70.3, 'opens': 40.3}, {'key': 11, 'labels': ['HL0', 'HL1'], 'rest': 70.3, 'opens': 40.2}, {'key': 25, 'labels': ['FR0', 'FR1'], 'rest': 52.1, 'opens': 39.4}, {'key': 44, 'labels': ['FL0', 'FL1'], 'rest': 52.1, 'opens': 34.5}, {'key': 11, 'labels': ['HL0', 'HL1'], 'rest': 90.6, 'opens': 32.6}, {'key': 25, 'labels': ['FR0', 'FR1'], 'rest': 64.6, 'opens': 32.5}], 'folded_over': 8, 'folded_unseen': 2, 'folded_at': 'key 14: FL1 2, FR1 2, FL0/FL1 1'}
+   real 5862: over_2x 17 widest 0.133 folded 12 lowest [-44.0, -1.0] slip [None, None, None, 6.68, None]
+   real 11778: over_2x 38 widest 0.094 folded 0 lowest [-82.5, -41.2] slip []
+   real 6503: over_2x 16 widest 0.168 folded 5 lowest [-24.0, 5.0] slip [6.4, 7.45, 7.1, 6.29, 6.64, 6.64, 4.5]
+   real 7405: over_2x 35 widest 0.098 folded 35 lowest [-90.0, 12.0] slip [None, None, None, 5.43, 5.43, 14.69, None, None, 0.57, 14.71]
+   crossing faces 170 at key 0 ; most: head and earL 34, head and earR 34, chest and neck 23, pelvis and tail 23
+   real worst 113
+
+rush: 90 cycles, 33 keys {'stretch_p99': 1.41, 'over_2x': 2, 'widest': 0.042, 'lowest': [0.0, 46.1], 'worst': [{'key': 6, 'labels': ['FR0', 'FR1'], 'rest': 52.1, 'opens': 39.3}, {'key': 4, 'labels': ['HL0', 'HL1'], 'rest': 70.3, 'opens': 38.7}, {'key': 3, 'labels': ['HR0', 'HR1'], 'rest': 70.3, 'opens': 38.2}, {'key': 0, 'labels': ['FL0', 'FL1'], 'rest': 52.1, 'opens': 37.1}, {'key': 5, 'labels': ['neck', 'head'], 'rest': 156.6, 'opens': 33.2}, {'key': 6, 'labels': ['FR0', 'FR1'], 'rest': 64.6, 'opens': 31.8}], 'folded_over': 8, 'folded_unseen': 2, 'folded_at': 'key 6: FL1 2, FR1 2, FLx 1'}
+   real 5862: over_2x 17 widest 0.133 folded 12 lowest [-44.0, -1.0] slip [None, None, None, 6.68, None]
+   real 11778: over_2x 38 widest 0.094 folded 0 lowest [-82.5, -41.2] slip []
+   real 6503: over_2x 16 widest 0.168 folded 5 lowest [-24.0, 5.0] slip [6.4, 7.45, 7.1, 6.29, 6.64, 6.64, 4.5]
+   real 7405: over_2x 35 widest 0.098 folded 35 lowest [-90.0, 12.0] slip [None, None, None, 5.43, 5.43, 14.69, None, None, 0.57, 14.71]
+   crossing faces 180 at key 18 ; most: head and earL 37, head and earR 37, pelvis and tail 31, chest and neck 23
+   real worst 113
+
+shear: 120 cycles, 40 keys {'stretch_p99': 1.44, 'over_2x': 2, 'widest': 0.046, 'lowest': [-3.9, 2.3], 'worst': [{'key': 6, 'labels': ['HL0', 'HL1'], 'rest': 70.3, 'opens': 42.9}, {'key': 4, 'labels': ['HR0', 'HR1'], 'rest': 70.3, 'opens': 42.7}, {'key': 3, 'labels': ['FR0', 'FR1'], 'rest': 52.1, 'opens': 42.4}, {'key': 2, 'labels': ['FL0', 'FL1'], 'rest': 52.1, 'opens': 41.6}, {'key': 11, 'labels': ['neck', 'head'], 'rest': 174.7, 'opens': 37.4}, {'key': 16, 'labels': ['neck', 'head'], 'rest': 174.7, 'opens': 36.1}], 'folded_over': 13, 'folded_unseen': 2, 'folded_at': 'key 4: FL1 3, FR1 3, FL0/FL1 1'}
+   real 5862: over_2x 17 widest 0.133 folded 12 lowest [-44.0, -1.0] slip [None, None, None, 6.68, None]
+   real 11778: over_2x 38 widest 0.094 folded 0 lowest [-82.5, -41.2] slip []
+   real 6503: over_2x 16 widest 0.168 folded 5 lowest [-24.0, 5.0] slip [6.4, 7.45, 7.1, 6.29, 6.64, 6.64, 4.5]
+   real 7405: over_2x 35 widest 0.098 folded 35 lowest [-90.0, 12.0] slip [None, None, None, 5.43, 5.43, 14.69, None, None, 0.57, 14.71]
+   crossing faces 206 at key 0 ; most: head and earL 38, head and earR 38, head and jaw 24, chest and neck 23
+   real worst 113
+
+block: 48 cycles, 16 keys {'stretch_p99': 1.27, 'over_2x': 0, 'widest': 0.029, 'lowest': [-3.1, 2.3], 'worst': [], 'folded_over': 0, 'folded_unseen': 2}
+   real 5862: over_2x 17 widest 0.133 folded 12 lowest [-44.0, -1.0] slip [None, None, None, 6.68, None]
+   real 11778: over_2x 38 widest 0.094 folded 0 lowest [-82.5, -41.2] slip []
+   real 6503: over_2x 16 widest 0.168 folded 5 lowest [-24.0, 5.0] slip [6.4, 7.45, 7.1, 6.29, 6.64, 6.64, 4.5]
+   real 7405: over_2x 35 widest 0.098 folded 35 lowest [-90.0, 12.0] slip [None, None, None, 5.43, 5.43, 14.69, None, None, 0.57, 14.71]
+   crossing faces 183 at key 11 ; most: head and earR 38, head and earL 33, head and jaw 30, chest and neck 23
+   real worst 113
+
+death: 150 cycles, 32 keys {'stretch_p99': 1.42, 'over_2x': 0, 'widest': 0.067, 'lowest': [-3.9, 8.6], 'worst': [{'key': 17, 'labels': ['neck', 'head'], 'rest': 174.7, 'opens': 62.8}, {'key': 17, 'labels': ['neck', 'head'], 'rest': 150.4, 'opens': 60.6}, {'key': 17, 'labels': ['neck', 'head'], 'rest': 156.6, 'opens': 58.6}, {'key': 17, 'labels': ['neck', 'head'], 'rest': 128.2, 'opens': 47.2}, {'key': 17, 'labels': ['neck', 'head'], 'rest': 140.5, 'opens': 45.2}, {'key': 8, 'labels': ['HL0', 'HL1'], 'rest': 70.3, 'opens': 40.8}], 'folded_over': 3, 'folded_unseen': 2, 'folded_at': 'key 17: loin 1, loin/HRx 1, neck 1'}
+   real 5862: over_2x 17 widest 0.133 folded 12 lowest [-44.0, -1.0] slip [None, None, None, 6.68, None]
+   real 11778: over_2x 38 widest 0.094 folded 0 lowest [-82.5, -41.2] slip []
+   real 6503: over_2x 16 widest 0.168 folded 5 lowest [-24.0, 5.0] slip [6.4, 7.45, 7.1, 6.29, 6.64, 6.64, 4.5]
+   real 7405: over_2x 35 widest 0.098 folded 35 lowest [-90.0, 12.0] slip [None, None, None, 5.43, 5.43, 14.69, None, None, 0.57, 14.71]
+   crossing faces 268 at key 18 ; most: chest and head 47, neck and head 38, head and earL 38, head and earR 36
+   ends at 53% of standing height (its highest point, a thing on its back included); the peers: Cerberus 71%, Callisto 100%, King kurask 57%
+   real worst 113
+
+asleep: 60 cycles, 2 keys {'stretch_p99': 1.43, 'over_2x': 2, 'widest': 0.06, 'lowest': [-92.2, -92.2], 'worst': [{'key': 0, 'labels': ['FRx', 'FR0'], 'rest': 84.7, 'opens': 56.2}, {'key': 0, 'labels': ['FLx', 'FL0'], 'rest': 84.7, 'opens': 55.3}, {'key': 0, 'labels': ['HR0', 'HR1'], 'rest': 70.3, 'opens': 53.5}, {'key': 0, 'labels': ['HL0', 'HL1'], 'rest': 70.3, 'opens': 53.3}, {'key': 0, 'labels': ['FRx', 'FR0'], 'rest': 100.9, 'opens': 48.7}, {'key': 0, 'labels': ['FLx', 'FL0'], 'rest': 100.9, 'opens': 48.0}], 'folded_over': 30, 'folded_unseen': 0, 'folded_at': 'key 0: HL1 4, HL2 4, HR1 4'}
+   real 5862: over_2x 17 widest 0.133 folded 12 lowest [-44.0, -1.0] slip [None, None, None, 6.68, None]
+   real 11778: over_2x 38 widest 0.094 folded 0 lowest [-82.5, -41.2] slip []
+   real 6503: over_2x 16 widest 0.168 folded 5 lowest [-24.0, 5.0] slip [6.4, 7.45, 7.1, 6.29, 6.64, 6.64, 4.5]
+   real 7405: over_2x 35 widest 0.098 folded 35 lowest [-90.0, 12.0] slip [None, None, None, 5.43, 5.43, 14.69, None, None, 0.57, 14.71]
+   crossing faces 290 at key 0 ; most: head and earL 34, head and earR 34, pelvis and tail 23, chest and FL1 15
+   under the floor: chest -92 at key 0, HL1 -72 at key 0, HR1 -72 at key 0, FL2 -55 at key 0, HL2 -54 at key 0, HR2 -54 at key 0
+   real worst 113
+
+wake: 270 cycles, 90 keys {'stretch_p99': 1.53, 'over_2x': 2, 'widest': 0.06, 'lowest': [-96.9, 2.3], 'worst': [{'key': 1, 'labels': ['FRx', 'FR0'], 'rest': 84.7, 'opens': 56.2}, {'key': 1, 'labels': ['FLx', 'FL0'], 'rest': 84.7, 'opens': 55.3}, {'key': 11, 'labels': ['HL0', 'HL1'], 'rest': 70.3, 'opens': 55.0}, {'key': 0, 'labels': ['HR0', 'HR1'], 'rest': 70.3, 'opens': 54.4}, {'key': 1, 'labels': ['FRx', 'FR0'], 'rest': 100.9, 'opens': 48.7}, {'key': 1, 'labels': ['FLx', 'FL0'], 'rest': 100.9, 'opens': 48.0}], 'folded_over': 33, 'folded_unseen': 2, 'folded_at': 'key 4: HL1 4, HL2 4, HR1 4'}
+   real 5862: over_2x 17 widest 0.133 folded 12 lowest [-44.0, -1.0] slip [None, None, None, 6.68, None]
+   real 11778: over_2x 38 widest 0.094 folded 0 lowest [-82.5, -41.2] slip []
+   real 6503: over_2x 16 widest 0.168 folded 5 lowest [-24.0, 5.0] slip [6.4, 7.45, 7.1, 6.29, 6.64, 6.64, 4.5]
+   real 7405: over_2x 35 widest 0.098 folded 35 lowest [-90.0, 12.0] slip [None, None, None, 5.43, 5.43, 14.69, None, None, 0.57, 14.71]
+   crossing faces 282 at key 0 ; most: head and earL 34, head and earR 34, pelvis and tail 23, chest and FL1 14
+   under the floor: chest -97 at key 7, HL1 -75 at key 8, HR1 -74 at key 9, FL2 -56 at key 13, FR2 -56 at key 18, HR2 -55 at key 0
+   real worst 113
+
+joins (the client cuts from one pose to the next, it never blends): idle moves at most 35 units between its own keys
+   idle to walk: 125 to 135 units; walk back to the first idle pose: 122
+   idle to attack: 0 to 89 units; attack back to the first idle pose: 54
+   idle to butt_warn: 8 to 93 units; butt_warn back to the first idle pose: 350
+   idle to butt: 309 to 325 units; butt back to the first idle pose: 25
+   idle to clod_warn: 8 to 93 units; clod_warn back to the first idle pose: 113
+   idle to clod: 99 to 134 units; clod back to the first idle pose: 26
+   idle to lie_warn: 8 to 93 units; lie_warn back to the first idle pose: 365
+   idle to lie: 413 to 430 units; lie back to the first idle pose: 26
+   idle to bristle_warn: 8 to 93 units; bristle_warn back to the first idle pose: 213
+   idle to bristle: 204 to 248 units; bristle back to the first idle pose: 26
+   idle to rush_warn: 8 to 93 units; rush_warn back to the first idle pose: 475
+   idle to rush: 464 to 481 units; rush back to the first idle pose: 28
+   idle to shear: 310 to 335 units; shear back to the first idle pose: 34
+   idle to block: 8 to 93 units; block back to the first idle pose: 26
+   idle to death: 0 to 89 units; death back to the first idle pose: 666
+   idle to asleep: 594 to 607 units; asleep back to the first idle pose: 594
+   idle to wake: 594 to 607 units; wake back to the first idle pose: 49
+
+BAD clod: 42 hidden faces (nearly clear) stand in the open in the idle, up to 76 units from the body: judges saw such a speck on sand. In every clip that does not use it also shrink it to a point inside the body (scale .02 and a put)

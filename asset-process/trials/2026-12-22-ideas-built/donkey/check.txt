@@ -1,0 +1,100 @@
+Donkey {'tris': 786, 'verts': 418, 'shells': 9, 'shells_1pct': 5, 'open_edges': 28, 'bad_edges': 0} inward folds 0.049 crossing faces at rest 90
+how it is made (new real creatures, tenth to ninetieth): loose 0.19 (0.00 to 0.52); ringed 0.04 (0.03 to 0.12); six 0.45 (0.27 to 0.41) <- a lattice: knit; hubs 0.18 (0.08 to 0.17); lower leg 4 corners, fills 0.82 of its box (slim beasts 4 to 6 corners; a diamond fills .50)
+legs, each from the front (`osrs.py legs`): 4 corners, two longest sides 0.38 of the round; 4 corners, two longest sides 0.41 of the round; real 4 to 7.5 and 0.35 to 0.51
+paint: from face to face inside one paint the lightness jumps 1.7 steps; new real ones of two and three tiles 0.4 to 2.0, the middle one 1.1
+   36 crossings between label 30 and label 33 near (x, up, back) [9, 170, -98], both sides together
+   26 crossings between label 30 and label 30 near (x, up, back) [5, 165, -110], both sides together
+   5 crossings between label 64 and label 83 near (x, up, back) [11, 93, 63], both sides together
+   4 crossings between label 71 and label 83 near (x, up, back) [11, 95, 59], both sides together
+   4 crossings between label 81 and label 85 near (x, up, back) [2, 142, 100], both sides together
+   2 crossings between label 5 and label 37 near (x, up, back) [9, 86, -60], both sides together
+  joint   0 pivot [0]: ours (14, 17, -58)  real (14, 17, -58)  1 apart
+  joint   2 pivot [2]: ours (14, 50, -56)  real (14, 50, -56)  0 apart
+  joint   4 pivot [4]: ours (20, 81, -56)  real (20, 81, -56)  0 apart
+  joint   6 pivot [6, 7]: ours (18, 118, -56)  real (18, 118, -56)  0 apart
+  joint   9 pivot [9]: ours (-14, 17, -58)  real (-14, 17, -58)  1 apart
+  joint  11 pivot [11]: ours (-14, 50, -56)  real (-14, 50, -56)  0 apart
+  joint  13 pivot [13]: ours (-20, 81, -56)  real (-20, 81, -56)  0 apart
+  joint  15 pivot [15, 16]: ours (-18, 118, -56)  real (-18, 118, -56)  0 apart
+  joint  18 pivot [18]: ours (-19, 160, -53)  real (-19, 160, -53)  0 apart
+  joint  20 pivot [20]: ours (0, 180, -56)  real (0, 180, -56)  0 apart
+  joint  22 pivot [21, 22]: ours (6, 198, -95)  real (6, 198, -95)  0 apart
+  joint  24 pivot [24]: ours (0, 166, -121)  real (0, 166, -121)  1 apart
+  joint  26 pivot [26, 27]: ours (-6, 198, -95)  real (-6, 198, -95)  1 apart
+  joint  28 pivot [29]: ours (1, 183, -89)  real (1, 183, -89)  0 apart
+  joint  30 pivot [32]: ours (0, 150, -65)  real (0, 150, -65)  0 apart
+  joint  32 pivot [36]: ours (0, 120, -23)  real (-0, 120, -23)  1 apart
+  joint  35 pivot [50]: ours (0, 116, 3)  real (0, 116, 3)  0 apart
+  joint  37 pivot [57]: ours (0, 124, 34)  real (0, 138, 35)  13 apart
+  joint  39 pivot [58]: ours (20, 17, 82)  real (20, 17, 82)  1 apart
+  joint  41 pivot [60]: ours (18, 55, 88)  real (18, 55, 88)  0 apart
+  joint  43 pivot [62]: ours (20, 98, 64)  real (20, 98, 64)  0 apart
+  joint  45 pivot [64]: ours (22, 98, 67)  real (22, 120, 68)  21 apart
+  joint  48 pivot [65]: ours (-20, 17, 82)  real (-20, 17, 82)  1 apart
+  joint  50 pivot [67]: ours (-18, 55, 88)  real (-18, 55, 88)  0 apart
+  joint  52 pivot [69]: ours (-20, 98, 64)  real (-20, 98, 64)  0 apart
+  joint  54 pivot [71]: ours (-22, 98, 67)  real (-22, 120, 68)  21 apart
+  joint  57 pivot [72]: ours (0, 83, 124)  real (0, 83, 124)  0 apart
+  joint  59 pivot [74]: ours (0, 90, 120)  real (0, 102, 116)  13 apart
+  joint  61 pivot [76]: ours (0, 124, 115)  real (0, 133, 112)  9 apart
+  joint  63 pivot [78]: ours (0, 146, 108)  real (0, 154, 105)  8 apart
+  joint  65 pivot [80]: ours (0, 152, 86)  real (0, 152, 86)  0 apart
+  joint  67 pivot [57]: ours (0, 124, 34)  real (0, 138, 35)  13 apart
+what gives ours away in a blind line-up (craft/blind.md), against 110 real creatures and the peers:
+  ok   separate pieces 5, the largest 90% of the surface; 6 real in 10 are one piece, 9 in 10 have 15 or fewer; peers: Impaler deer 1, Alpaca 1, Unicorn 1
+  ok   2% of the surface in patches of paint too small to be a field; real: middle 6%, nine in ten under 21%; peers: Impaler deer 0.04, Alpaca 0.01, Unicorn 0.03
+  ok   ground shadow no; 1 real in 3 has one; peers: Impaler deer False, Alpaca False, Unicorn True
+
+idle: 326 cycles, 78 keys {'stretch_p99': 2.1, 'over_2x': 0, 'widest': 0.032, 'lowest': [-2.5, -1.7], 'worst': [{'key': 0, 'labels': ['label 57', 'label 64'], 'rest': 23.9, 'opens': 9.3}], 'folded_over': 20, 'folded_at': 'key 52: label 73/label 74 4, label 61/label 63 3, label 63 2'}
+   real 15759: over_2x 0 widest 0.03 folded 4 lowest [-3.9, -3.1]
+   real 12986: over_2x 3 widest 0.077 folded 6 lowest [-7.7, -6.6]
+   real 2837: over_2x 0 widest 0.033 folded 2 lowest [-1.7, -0.9]
+   crossing faces 108 at key 0 ; most: label 30 and label 33 36, label 30 and label 30 14, label 71 and label 83 8, label 23 and label 30 7
+   real worst 14
+
+walk: 64 cycles, 16 keys {'stretch_p99': 2.3, 'over_2x': 11, 'widest': 0.068, 'lowest': [-6.8, -0.8], 'worst': [{'key': 10, 'labels': ['label 57', 'label 71'], 'rest': 23.9, 'opens': 20.0}, {'key': 10, 'labels': ['label 8', 'label 36'], 'rest': 25.6, 'opens': 19.1}, {'key': 3, 'labels': ['label 57', 'label 71'], 'rest': 27.5, 'opens': 18.8}, {'key': 10, 'labels': ['label 8', 'label 36'], 'rest': 19.1, 'opens': 17.7}, {'key': 3, 'labels': ['label 57', 'label 71'], 'rest': 4.1, 'opens': 17.3}, {'key': 3, 'labels': ['label 17', 'label 36'], 'rest': 25.6, 'opens': 17.0}], 'folded_over': 21, 'folded_at': 'key 15: label 63 3, label 14 2, label 12/label 14 2', 'slip': {'travel': 4, 'planted_speed_by_foot': [3.38, 0.69, 3.38, 3.38, 3.27]}}
+   real 15759: over_2x 25 widest 0.092 folded 19 lowest [-9.4, -0.8] slip [3.4, 4.44, 2.73, 3.96, 4.1, 4.3]
+   real 12986: over_2x 11 widest 0.117 folded 10 lowest [-12.0, -2.2] slip [1.97, 1.78, 1.44, 2.38, None]
+   real 2837: over_2x 18 widest 0.096 folded 15 lowest [-2.6, -0.9] slip [3.3, 3.49, 3.49, 3.52]
+   crossing faces 108 at key 15 ; most: label 30 and label 33 22, label 61 and label 63 15, label 30 and label 30 12, label 71 and label 83 8
+   real worst 78
+
+attack: 50 cycles, 25 keys {'stretch_p99': 2.96, 'over_2x': 28, 'widest': 0.168, 'lowest': [2.5, 7.6], 'worst': [{'key': 9, 'labels': ['label 17', 'label 36'], 'rest': 19.1, 'opens': 49.5}, {'key': 6, 'labels': ['label 8', 'label 36'], 'rest': 19.1, 'opens': 39.2}, {'key': 9, 'labels': ['label 17', 'label 37'], 'rest': 15.5, 'opens': 36.7}, {'key': 9, 'labels': ['label 17', 'label 36'], 'rest': 25.6, 'opens': 34.1}, {'key': 9, 'labels': ['label 17', 'label 36'], 'rest': 33.9, 'opens': 31.8}, {'key': 9, 'labels': ['label 17', 'label 37'], 'rest': 21.4, 'opens': 31.0}], 'folded_over': 42, 'folded_at': 'key 7: label 17/label 37 3, label 73/label 74 3, label 83 2'}
+   real 15759: over_2x 25 widest 0.092 folded 19 lowest [-9.4, -0.8] slip [3.4, 4.44, 2.73, 3.96, 4.1, 4.3]
+   real 12986: over_2x 11 widest 0.117 folded 10 lowest [-12.0, -2.2] slip [1.97, 1.78, 1.44, 2.38, None]
+   real 2837: over_2x 18 widest 0.096 folded 15 lowest [-2.6, -0.9] slip [3.3, 3.49, 3.49, 3.52]
+   crossing faces 214 at key 14 ; most: label 30 and label 33 57, label 25 and label 37 19, label 25 and label 33 19, label 5 and label 25 17
+   strike: the furthest point moves 0.87 body heights in one key, at cycle 30 (60% of the clip); at most 0.35 a key before it. Real ones measured: 0.23 to 1.06
+   it lands 6 to 24 units over the floor (a player is 190 tall), 0.5 tiles in front of its middle; its own edge is at 1, the player stands on the tile beyond
+   weight: half of the body gets 0.64 body heights from its stand, 4.2% a cycle; the foot that moves most 0.91. Half of the real ones with two legs: 0.14 to 0.42, 0.6 to 2.1%, 0.01 to 0.35
+   as eight moments show it: the pose changes by 0.3 of the spread of the body from one to the next, 1 of the seven steps show nothing; 0.17 of it is the body changing SHAPE, not turning as a block. Nine in ten of 41 real ones: over 0.25, at most 1, over 0.22; half of them .30 to .60 and .27 to .45
+   real worst 78
+
+defend: 68 cycles, 17 keys {'stretch_p99': 2.24, 'over_2x': 10, 'widest': 0.082, 'lowest': [-2.5, 2.5], 'worst': [{'key': 2, 'labels': ['label 17', 'label 37'], 'rest': 21.4, 'opens': 24.0}, {'key': 6, 'labels': ['label 57', 'label 71'], 'rest': 27.5, 'opens': 23.0}, {'key': 6, 'labels': ['label 57', 'label 71'], 'rest': 4.1, 'opens': 21.8}, {'key': 6, 'labels': ['label 71', 'label 83'], 'rest': 42.0, 'opens': 20.1}, {'key': 2, 'labels': ['label 17', 'label 36'], 'rest': 19.1, 'opens': 18.8}, {'key': 2, 'labels': ['label 17', 'label 37'], 'rest': 15.5, 'opens': 18.6}], 'folded_over': 38, 'folded_at': 'key 2: label 5 4, label 3/label 5 2, label 3 2'}
+   real 15759: over_2x 25 widest 0.092 folded 19 lowest [-9.4, -0.8] slip [3.4, 4.44, 2.73, 3.96, 4.1, 4.3]
+   real 12986: over_2x 11 widest 0.117 folded 10 lowest [-12.0, -2.2] slip [1.97, 1.78, 1.44, 2.38, None]
+   real 2837: over_2x 18 widest 0.096 folded 15 lowest [-2.6, -0.9] slip [3.3, 3.49, 3.49, 3.52]
+   crossing faces 155 at key 11 ; most: label 30 and label 33 58, label 30 and label 30 18, label 14 and label 37 8, label 71 and label 83 8
+   real worst 78
+
+death: 222 cycles, 19 keys {'stretch_p99': 2.65, 'over_2x': 18, 'widest': 0.098, 'lowest': [-21.9, 39.7], 'worst': [{'key': 7, 'labels': ['label 36', 'label 50'], 'rest': 25.5, 'opens': 28.9}, {'key': 6, 'labels': ['label 17', 'label 37'], 'rest': 21.4, 'opens': 26.9}, {'key': 7, 'labels': ['label 36', 'label 50'], 'rest': 25.3, 'opens': 26.9}, {'key': 7, 'labels': ['label 36', 'label 50'], 'rest': 25.3, 'opens': 26.9}, {'key': 10, 'labels': ['label 17', 'label 37'], 'rest': 15.5, 'opens': 26.1}, {'key': 8, 'labels': ['label 36', 'label 50'], 'rest': 29.7, 'opens': 25.0}], 'folded_over': 38, 'folded_at': 'key 9: label 50 3, label 37 3, label 23 3'}
+   real 15759: over_2x 25 widest 0.092 folded 19 lowest [-9.4, -0.8] slip [3.4, 4.44, 2.73, 3.96, 4.1, 4.3]
+   real 12986: over_2x 11 widest 0.117 folded 10 lowest [-12.0, -2.2] slip [1.97, 1.78, 1.44, 2.38, None]
+   real 2837: over_2x 18 widest 0.096 folded 15 lowest [-2.6, -0.9] slip [3.3, 3.49, 3.49, 3.52]
+   crossing faces 271 at key 10 ; most: label 12 and label 25 55, label 10 and label 25 36, label 30 and label 33 33, label 14 and label 37 15
+   ends at 0% of standing height (its highest point, a thing on its back included); the peers: Impaler deer 0%, Alpaca 15%, Unicorn 21%
+   under the floor: label 23 -22 at key 8, label 1 -15 at key 6, label 10 -10 at key 6, label 3 -8 at key 6, label 25 -8 at key 3
+   real worst 78
+
+joins (the client cuts from one pose to the next, it never blends): idle moves at most 43 units between its own keys
+   idle to walk: 33 to 111 units; walk back to the first idle pose: 73
+   idle to attack: 19 to 102 units; attack back to the first idle pose: 19
+   idle to defend: 0 to 98 units; defend back to the first idle pose: 81
+   idle to death: 0 to 98 units; death back to the first idle pose: 243
+
+BAD joint 18: nothing of yours carries any of [19]: that part will not move
+BAD labels [150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171] do not exist on this skeleton: those vertices never move
+BAD idle: 20 faces fold over (worst at key 52: label 73/label 74 4, label 61/label 63 3, label 63 2), the peers at most 6
+BAD defend: 38 faces fold over (worst at key 2: label 5 4, label 3/label 5 2, label 3 2), the peers at most 19
+BAD death: 38 faces fold over (worst at key 9: label 50 3, label 37 3, label 23 3), the peers at most 19
+BAD death: parts pass through each other at key 10, 271 faces (82 at rest, the peers at most 78); most of the new ones: label 12 and label 25 +55, label 10 and label 25 +36, label 14 and label 37 +14

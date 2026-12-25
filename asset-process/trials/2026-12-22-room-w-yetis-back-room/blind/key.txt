@@ -1,0 +1,36 @@
+blockout 1 ours place=4 file=judge/wsuyhgo.png
+blockout 1 ctl-burthorpe2 place=4 file=judge/dmhvnli.png
+blockout 2 ours place=2 file=judge/orghfgl.png
+blockout 2 ctl-rellekka place=2 file=judge/nkdqyms.png
+judge wsuyhgo pick=3 sure=55 (ours=4) why: pale thick walls and washed furniture of room 3
+judge dmhvnli pick=3 sure=60 (control=4) why: pale grey walls, grey furniture of room 3
+judge orghfgl pick=3 sure=45 (ours=2) why: smooth white walls, pieces spread evenly round a table
+judge nkdqyms pick=4 sure=45 (control=2) why: furniture spread evenly like a checklist, wall pieces stuck on low
+middle 3 ours place=3 file=judge/zugorym.png
+middle 4 ours place=2 file=judge/vtxrtey.png
+middle 5 ours place=1 file=judge/kwzmudx.png
+middle 3 ctl-burthorpe2 place=3 file=judge/hualucc.png
+middle 4 ctl-burthorpe place=2 file=judge/zkaqwve.png
+middle 5 ctl-rellekka place=1 file=judge/poesosp.png
+judge zugorym pick=4 sure=55 (ours=3) why: irregular footprint of a real room
+judge hualucc pick=4 sure=60 (control=3) why: angled bay, mixed walls of a real room
+judge vtxrtey pick=4 sure=55 (ours=2) why: flat pale blocks of a real room
+judge zkaqwve pick=1 sure=50 (control=2) why: white walls of a real room
+judge kwzmudx pick=2 sure=60 (ours=1) why: pale walls and soft furniture of a real room
+judge poesosp pick=1 sure=45 (control=1) why: fence walls badly joined, furniture scattered  << CONTROL PICKED
+end 6 ours place=4 file=judge/xwigpft.png
+end 7 ours place=1 file=judge/udlkgdj.png
+end 8 ours place=1 file=judge/gesqfie.png
+end 9 ours place=1 file=judge/upktfcw.png
+end 6 ctl-burthorpe2 place=4 file=judge/xeswnft.png
+end 7 ctl-rellekka place=1 file=judge/ymoqomx.png
+end 8 ctl-burthorpe place=1 file=judge/dhzqqrl.png
+end 9 ctl-burthorpe2 place=1 file=judge/uosbzxd.png
+judge xwigpft pick=3 sure=60 (ours=4) why: pale thick walls, sparse tidy furniture of room 3
+judge xeswnft pick=3 sure=45 (control=4) why: light plaster walls of room 3
+judge udlkgdj pick=2 sure=60 (ours=1) why: flat white walls of room 2
+judge ymoqomx pick=2 sure=45 (control=1) why: smooth white walls of room 2
+judge gesqfie pick=3 sure=45 (ours=1) why: sparse grey-brown room 3
+judge dhzqqrl pick=4 sure=60 (control=1) why: walls off the grid in room 4
+judge upktfcw pick=3 sure=65 (ours=1) why: paler stone and washed furniture of room 3
+judge uosbzxd pick=3 sure=55 (control=1) why: washed-out room 3

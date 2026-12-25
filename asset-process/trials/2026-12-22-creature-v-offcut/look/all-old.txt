@@ -1,0 +1,104 @@
+Old Offcut {'tris': 864, 'verts': 456, 'shells': 12, 'shells_1pct': 3, 'open_edges': 0, 'bad_edges': 0} inward folds 0.062 crossing faces at rest 237
+how it is made (new real creatures, tenth to ninetieth): loose 0.08 (0.00 to 0.52); ringed 0.12 (0.03 to 0.12); six 0.38 (0.27 to 0.41); hubs 0.11 (0.08 to 0.17); lower leg 7.5 corners, fills 0.61 of its box (slim beasts 4 to 6 corners; a diamond fills .50)
+   55 crossings between body and jaw near (x, up, back) [23, 36, -20], both sides together
+   46 crossings between body and body near (x, up, back) [28, 77, -18], both sides together
+   36 crossings between jaw and jaw near (x, up, back) [21, 44, -39], both sides together
+   31 crossings between armL and foreL near (x, up, back) [48, 27, -4], both sides together
+   31 crossings between armR and foreR near (x, up, back) [48, 27, -4], both sides together
+   5 crossings between jaw and armL near (x, up, back) [27, 23, -3], both sides together
+what gives ours away in a blind line-up (craft/blind.md), against 110 real creatures and the peers:
+  ok   separate pieces 11, the largest 94% of the surface; 6 real in 10 are one piece, 9 in 10 have 15 or fewer; peers: Giant toad 2, Rockslug 1, Rock Crab 12
+  ok   9% of the surface in patches of paint too small to be a field; real: middle 16%, nine in ten under 28%; peers: Giant toad 0.02, Rockslug 0.02, Rock Crab 0.0
+  ok   ground shadow no; 1 real in 3 has one; peers: Giant toad False, Rockslug False, Rock Crab False
+
+idle: 120 cycles, 24 keys {'stretch_p99': 1.44, 'over_2x': 1, 'widest': 0.045, 'lowest': [1.0, 4.0], 'worst': [{'key': 14, 'labels': ['body', 'armR'], 'rest': 12.2, 'opens': 7.6}, {'key': 14, 'labels': ['body', 'armR'], 'rest': 7.1, 'opens': 7.5}, {'key': 7, 'labels': ['body', 'armL'], 'rest': 12.2, 'opens': 7.2}, {'key': 10, 'labels': ['body', 'armL'], 'rest': 7.1, 'opens': 6.4}, {'key': 14, 'labels': ['foreL', 'finL'], 'rest': 15.6, 'opens': 6.2}, {'key': 14, 'labels': ['body', 'armR'], 'rest': 25.1, 'opens': 6.1}], 'folded_over': 5}
+   real 15425: over_2x 32 widest 0.098 folded 10 lowest [-4.0, -1.0]
+   real 421: over_2x 0 widest 0.029 folded 0 lowest [0.0, 0.0]
+   real 100: over_2x 0 widest 0.008 folded 0 lowest [0.0, 0.0]
+   crossing faces 177 at key 7 ; most: body and jaw 60, armR and foreR 35, armL and foreL 33, jaw and foreL 6
+   real worst 48
+
+walk: 24 cycles, 12 keys {'stretch_p99': 1.7, 'over_2x': 4, 'widest': 0.076, 'lowest': [0.0, 6.0], 'worst': [{'key': 6, 'labels': ['armR', 'foreR'], 'rest': 17.5, 'opens': 12.8}, {'key': 0, 'labels': ['armL', 'foreL'], 'rest': 11.1, 'opens': 12.7}, {'key': 9, 'labels': ['body', 'armL'], 'rest': 7.1, 'opens': 12.7}, {'key': 6, 'labels': ['armR', 'foreR'], 'rest': 11.1, 'opens': 12.2}, {'key': 0, 'labels': ['armL', 'foreL'], 'rest': 17.5, 'opens': 12.1}, {'key': 3, 'labels': ['body', 'armR'], 'rest': 7.1, 'opens': 11.8}], 'folded_over': 7, 'slip': {'travel': 4, 'planted_speed_by_foot': [3.62, 3.62]}}
+   real 15425: over_2x 30 widest 0.087 folded 32 lowest [-9.0, 33.0] slip [1.73, 1.28, None, None]
+   real 421: over_2x 32 widest 0.39 folded 2 lowest [0.0, 0.0] slip [0.0, 0.7, 0.18, 0.0, 0.64, 0.64, 0.0, 0.18, 0.7]
+   real 100: over_2x 0 widest 0.045 folded 4 lowest [-1.0, 0.0] slip [0.62, 2.31, 2.75, 2.69, 2.78, 0.62, 0.88, 1.0]
+   crossing faces 213 at key 3 ; most: body and jaw 36, armR and foreR 36, armL and foreL 29, body and armR 28
+   real worst 99
+
+attack: 54 cycles, 18 keys {'stretch_p99': 1.72, 'over_2x': 4, 'widest': 0.101, 'lowest': [-1.0, 29.0], 'worst': [{'key': 6, 'labels': ['armL', 'foreL'], 'rest': 17.5, 'opens': 17.1}, {'key': 7, 'labels': ['armR', 'foreR'], 'rest': 17.5, 'opens': 16.6}, {'key': 4, 'labels': ['armR', 'foreR'], 'rest': 11.1, 'opens': 15.9}, {'key': 9, 'labels': ['armL', 'foreL'], 'rest': 11.1, 'opens': 14.6}, {'key': 4, 'labels': ['armR', 'foreR'], 'rest': 13.4, 'opens': 14.5}, {'key': 6, 'labels': ['armL', 'foreL'], 'rest': 13.4, 'opens': 14.5}], 'folded_over': 8}
+   real 15425: over_2x 30 widest 0.087 folded 32 lowest [-9.0, 33.0] slip [1.73, 1.28, None, None]
+   real 421: over_2x 32 widest 0.39 folded 2 lowest [0.0, 0.0] slip [0.0, 0.7, 0.18, 0.0, 0.64, 0.64, 0.0, 0.18, 0.7]
+   real 100: over_2x 0 widest 0.045 folded 4 lowest [-1.0, 0.0] slip [0.62, 2.31, 2.75, 2.69, 2.78, 0.62, 0.88, 1.0]
+   crossing faces 180 at key 12 ; most: armL and foreL 36, body and jaw 35, armR and foreR 31, body and foreL 16
+   strike: the furthest point moves 0.72 body heights in one key, at cycle 28 (52% of the clip); at most 0.45 a key before it. Real ones measured: 0.23 to 1.06
+   weight: half of the body gets 0.36 body heights from its stand, 3.0% a cycle; the foot that moves most 0.27. Half of the real ones with two legs: 0.14 to 0.42, 0.6 to 2.1%, 0.01 to 0.35
+   real worst 99
+
+defend: 30 cycles, 10 keys {'stretch_p99': 1.67, 'over_2x': 2, 'widest': 0.079, 'lowest': [0.0, 5.0], 'worst': [{'key': 4, 'labels': ['body', 'armL'], 'rest': 12.2, 'opens': 13.4}, {'key': 4, 'labels': ['body', 'armL'], 'rest': 7.1, 'opens': 13.2}, {'key': 4, 'labels': ['armR', 'foreR'], 'rest': 17.5, 'opens': 13.1}, {'key': 4, 'labels': ['body', 'armL'], 'rest': 14.0, 'opens': 12.7}, {'key': 4, 'labels': ['armR', 'foreR'], 'rest': 23.5, 'opens': 12.1}, {'key': 4, 'labels': ['body', 'armL'], 'rest': 19.2, 'opens': 11.3}], 'folded_over': 7}
+   real 15425: over_2x 30 widest 0.087 folded 32 lowest [-9.0, 33.0] slip [1.73, 1.28, None, None]
+   real 421: over_2x 32 widest 0.39 folded 2 lowest [0.0, 0.0] slip [0.0, 0.7, 0.18, 0.0, 0.64, 0.64, 0.0, 0.18, 0.7]
+   real 100: over_2x 0 widest 0.045 folded 4 lowest [-1.0, 0.0] slip [0.62, 2.31, 2.75, 2.69, 2.78, 0.62, 0.88, 1.0]
+   crossing faces 162 at key 3 ; most: body and jaw 34, armL and foreL 29, jaw and armL 28, armR and foreR 19
+   real worst 99
+
+death: 116 cycles, 36 keys {'stretch_p99': 2.45, 'over_2x': 21, 'widest': 0.157, 'lowest': [-2.0, 10.0], 'worst': [{'key': 3, 'labels': ['armL', 'foreL'], 'rest': 13.4, 'opens': 26.5}, {'key': 5, 'labels': ['armR', 'foreR'], 'rest': 13.4, 'opens': 26.5}, {'key': 7, 'labels': ['armL', 'foreL'], 'rest': 17.5, 'opens': 24.8}, {'key': 19, 'labels': ['body', 'crest'], 'rest': 14.1, 'opens': 23.5}, {'key': 21, 'labels': ['body', 'crest'], 'rest': 14.1, 'opens': 23.3}, {'key': 5, 'labels': ['armR', 'foreR'], 'rest': 17.5, 'opens': 23.3}], 'folded_over': 37}
+   real 15425: over_2x 30 widest 0.087 folded 32 lowest [-9.0, 33.0] slip [1.73, 1.28, None, None]
+   real 421: over_2x 32 widest 0.39 folded 2 lowest [0.0, 0.0] slip [0.0, 0.7, 0.18, 0.0, 0.64, 0.64, 0.0, 0.18, 0.7]
+   real 100: over_2x 0 widest 0.045 folded 4 lowest [-1.0, 0.0] slip [0.62, 2.31, 2.75, 2.69, 2.78, 0.62, 0.88, 1.0]
+   crossing faces 414 at key 15 ; most: body and finR 74, armR and foreR 47, body and jaw 38, armL and foreL 36
+   ends at 83% of standing height (its highest point, a thing on its back included); the peers: Giant toad 71%, Rockslug 105%
+   real worst 99
+
+joins (the client cuts from one pose to the next, it never blends): idle moves at most 39 units between its own keys
+   idle to walk: 31 to 43 units; walk back to the first idle pose: 37
+   idle to attack: 11 to 61 units; attack back to the first idle pose: 21
+   idle to defend: 11 to 61 units; defend back to the first idle pose: 16
+   idle to death: 14 to 62 units; death back to the first idle pose: 175
+
+BAD death: 37 faces fold over, the peers at most 32
+BAD death: parts pass through each other at key 15, 414 faces (159 at rest, the peers at most 99); most of the new ones: body and finR +73, jaw and finL +29, body and armL +27
+measure           OURS            15425 Giant toad  421 Rockslug      100 Rock Crab     
+tris              864 <           607               297               442               
+verts             456 <           308               161               291               
+inward            0.062           0.054             0.069             0.075             
+shells_1pct       3               2                 1                 11                
+largest_share     0.754           0.914             0.999             0.723             
+open_edges        0 <             7                 21                132               
+height            114.0           52.0              59.0              112.0             
+width             150.0 <         70.0              112.0             123.0             
+length            169.0           225.0             128.0             124.0             
+lowest            1.0 <           -0.0              -0.0              -0.0              
+colours           13              11                12                5                 
+colours_90        7               6                 8                 2                 
+light_p10_50_90   [24, 31, 62]    [22, 37, 64]      [18, 22, 35]      [28, 28, 39]      
+fold_flat         0.089           0.084             0.076             0.119             
+fold_soft         0.216           0.242             0.168             0.203             
+fold_mid          0.272           0.321             0.195             0.228             
+fold_hard         0.376           0.278             0.497             0.424             
+same_colour_edges 0.77            0.837             0.595             0.993             
+median_edge       13.1            8.8               13.9              7.3               
+pictures: E:\unified-scratch\night\creature-v\old\board.png E:\unified-scratch\night\creature-v\old\board-play.png
+measure           OURS            15425 Giant toad  421 Rockslug      100 Rock Crab     
+tris              864 <           607               297               442               
+verts             456 <           308               161               291               
+inward            0.062           0.054             0.069             0.075             
+shells_1pct       3               2                 1                 11                
+largest_share     0.754           0.914             0.999             0.723             
+open_edges        0 <             7                 21                132               
+height            114.0           52.0              59.0              112.0             
+width             150.0 <         70.0              112.0             123.0             
+length            169.0           225.0             128.0             124.0             
+lowest            1.0 <           -0.0              -0.0              -0.0              
+colours           13              11                12                5                 
+colours_90        7               6                 8                 2                 
+light_p10_50_90   [24, 31, 62]    [22, 37, 64]      [18, 22, 35]      [28, 28, 39]      
+fold_flat         0.089           0.084             0.076             0.119             
+fold_soft         0.216           0.242             0.168             0.203             
+fold_mid          0.272           0.321             0.195             0.228             
+fold_hard         0.376           0.278             0.497             0.424             
+same_colour_edges 0.77            0.837             0.595             0.993             
+median_edge       13.1            8.8               13.9              7.3               
+pictures: old\board-other.png old\board-other-play.png
+picture: E:\unified-scratch\night\creature-v\old\close.png
+pictures: E:\unified-scratch\night\creature-v\old\reel-idle.png E:\unified-scratch\night\creature-v\old\reel-walk.png E:\unified-scratch\night\creature-v\old\reel-attack.png E:\unified-scratch\night\creature-v\old\reel-defend.png E:\unified-scratch\night\creature-v\old\reel-death.png E:\unified-scratch\night\creature-v\old\reel.webp
+pictures: E:\unified-scratch\night\creature-v\old\walking.webp E:\unified-scratch\night\creature-v\old\walking.png

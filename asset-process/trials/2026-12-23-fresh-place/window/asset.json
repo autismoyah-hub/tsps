@@ -1,0 +1,1 @@
+{"name": "The bell mould (window)", "kind": "interface", "build": "build.py", "peers": [246, 771, 849, 963, 738], "over": {"npc": 1992, "spot": "arena"}, "show": "waist", "lineup": [246, 771, 849, 963, 738], "film": {"waiting": 3, "whole": 3, "crown_waiting": 2, "crown": 3, "waist_waiting": 2, "waist": 3, "true": 5}}

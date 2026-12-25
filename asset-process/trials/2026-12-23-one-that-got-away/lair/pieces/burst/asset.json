@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Broken floor", "size": [1, 1], "shape": 22, "ambient": 15, "contrast": 20, "models": ["none.bin"], "peers": [], "solid": false, "states": {"burst": {"models": ["model.bin"]}}}

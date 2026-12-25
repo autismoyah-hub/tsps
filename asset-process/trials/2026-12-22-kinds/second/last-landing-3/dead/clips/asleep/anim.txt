@@ -1,0 +1,16 @@
+asleep: base 9000, sequence id 1, frame group 1, 1 frames (1 distinct files), lengths [400], total 400 cycles = 8.00 s = 13.33 server ticks
+definition: priority 5 loop_frames 1 max_loops 99 precedence None priority_moving None restart 2
+  g 2 scale     d0.scale           3,3,3
+  g 3 translate d0.move            0,30,0
+  g 6 scale     d1.scale           3,3,3
+  g 7 translate d1.move            0,30,0
+  g10 scale     d2.scale           3,3,3
+  g11 translate d2.move            0,30,0
+  g14 scale     d3.scale           3,3,3
+  g15 translate d3.move            0,30,0
+  g18 scale     d4.scale           3,3,3
+  g19 translate d4.move            0,30,0
+  g22 scale     d5.scale           3,3,3
+  g23 translate d5.move            0,30,0
+  g26 scale     d6.scale           3,3,3
+  g27 translate d6.move            0,30,0

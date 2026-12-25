@@ -1,0 +1,5 @@
+{"name": "Mould burst", "kind": "effect", "build": "build.py", "lineup": [60, 645, 2644, 2139, 157, 188],
+ "parts": {
+ "crown": {"model": "crown.bin", "clip": "clips/crown/crown", "ambient": 30, "contrast": 40, "peers": [3255, 2166, 3387]},
+ "waist": {"model": "waist.bin", "clip": "clips/waist/waist", "ambient": 30, "contrast": 40, "peers": [3255, 2166, 3387]},
+ "lip": {"model": "lip.bin", "clip": "clips/lip/lip", "ambient": 30, "contrast": 40, "peers": [3255, 2166, 3387]}}}

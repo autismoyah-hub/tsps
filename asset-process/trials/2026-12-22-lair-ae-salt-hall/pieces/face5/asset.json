@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Weeping face", "size": [3, 3], "shape": 10, "ambient": 17, "contrast": 45, "models": ["model.bin"], "peers": [], "solid": true, "states": {"open": {"models": ["open.bin"]}, "rest": {"models": ["rest.bin"]}}}

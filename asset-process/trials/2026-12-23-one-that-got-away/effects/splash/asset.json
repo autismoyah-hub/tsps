@@ -1,0 +1,38 @@
+{
+"name": "It is gone",
+"kind": "effect",
+"build": "build.py",
+"parts": {
+"impact": {
+"model": "impact.bin",
+"clip": "clips/impact/impact",
+"ambient": 40,
+"contrast": 20,
+"peers": [
+1600,
+3255,
+1556
+],
+"area": true
+}
+},
+"attack": {
+"caster": "../../boss/low",
+"seq": [
+[
+"death",
+0
+]
+],
+"distance": 3,
+"play": [
+[
+"impact",
+118,
+"caster"
+]
+],
+"land": 118,
+"dist": 2200
+}
+}

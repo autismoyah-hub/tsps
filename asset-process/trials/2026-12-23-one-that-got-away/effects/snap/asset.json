@@ -1,0 +1,35 @@
+{
+"name": "The snap",
+"kind": "effect",
+"build": "build.py",
+"parts": {
+"impact": {
+"model": "impact.bin",
+"clip": "clips/impact/impact",
+"ambient": 40,
+"contrast": 20,
+"peers": [
+1466,
+2310,
+305
+]
+}
+},
+"attack": {
+"caster": "../../boss",
+"seq": [
+[
+"snap_warn",
+0
+],
+[
+"snap",
+120
+]
+],
+"distance": 3,
+"homing": true,
+"land": 128,
+"play": []
+}
+}

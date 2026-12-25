@@ -1,0 +1,1 @@
+{"name": "form e", "kind": "creature", "size": 3, "scale": 128, "ambient": 0, "contrast": 0, "build": "../make.py", "models": ["model.bin"], "peers": [4130, 4120, 642], "clips": {}}

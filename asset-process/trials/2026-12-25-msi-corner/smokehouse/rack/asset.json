@@ -1,0 +1,1 @@
+{"name": "Smoke hearth", "kind": "object", "build": "build.py", "size": [2, 1], "ambient": 20, "contrast": 15, "models": ["model.bin"], "clips": {"idle": "clips/idle"}, "peers": [44620, 9519, 595]}

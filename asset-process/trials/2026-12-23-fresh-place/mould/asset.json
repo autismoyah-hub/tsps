@@ -1,0 +1,2 @@
+{"name": "Bell mould", "kind": "object", "build": "build.py", "size": [2, 2], "ambient": 20, "contrast": 20, "models": ["model.bin"], "peers": [2031, 2097, 16469],
+ "states": {"crown": {"models": ["crown.bin"]}, "waist": {"models": ["waist.bin"]}, "bare": {"models": ["bare.bin"]}, "cracked": {"models": ["cracked.bin"]}}}

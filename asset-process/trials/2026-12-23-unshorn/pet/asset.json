@@ -1,0 +1,44 @@
+{
+ "name": "Hillock",
+ "kind": "creature",
+ "size": 1,
+ "scale": [
+  20,
+  20,
+  20
+ ],
+ "ambient": 25,
+ "contrast": 25,
+ "build": "build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  12014,
+  8737,
+  12858,
+  13683
+ ],
+ "spot": "grass",
+ "clips": {
+  "idle": "../boss/clips/idle",
+  "walk": "clips/walk"
+ },
+ "item": {
+  "model": "item.bin",
+  "name": "Hillock",
+  "examine": "It has not been shorn either.",
+  "zoom": 4132,
+  "angles": [
+   100,
+   1900,
+   0
+  ],
+  "offset": [
+   21,
+   -84
+  ],
+  "ambient": 25,
+  "contrast": 25
+ }
+}

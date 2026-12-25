@@ -1,0 +1,37 @@
+block_awake: base 9000, sequence id 1, frame group 1, 12 frames (10 distinct files), lengths [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], total 36 cycles = 0.72 s = 1.20 server ticks
+definition: priority 5 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+  g 1 rotate    jaw.turn           3,0,0 | 3,0,0 | 3,0,0 | 3,0,0 | 3,0,0 | 3,0,0 | 3,0,0 | 3,0,0 | 3,0,0 | 3,0,0 | 3,0,0 | 3,0,0   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g 4 rotate    earL.turn          0,0,2 | 0,0,2 | 0,0,2 | 0,0,2 | 0,0,2 | 0,0,2 | 0,0,2 | 0,0,2 | 0,0,2 | 0,0,2 | 0,0,2 | 0,0,2   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g 7 rotate    earR.turn          0,0,-2 | 0,0,-2 | 0,0,-2 | 0,0,-2 | 0,0,-2 | 0,0,-2 | 0,0,-2 | 0,0,-2 | 0,0,-2 | 0,0,-2 | 0,0,-2 | 0,0,-2   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g10 rotate    head.turn          -2,0,0 | -3,0,1 | -6,0,4 | -7,0,6 | -7,0,5 | -6,0,5 | -6,0,4 | -5,0,3 | -4,0,2 | -3,0,1 | -2,0,1 | -2,0,0   largest step   6.0 deg, fastest  2.0 deg/cycle
+  g13 rotate    neck.turn          -3,0,0 | -3,0,0 | -3,0,0 | -3,0,0 | -3,0,0 | -3,0,0 | -3,0,0 | -3,0,0 | -3,0,0 | -3,0,0 | -3,0,0 | -3,0,0   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g17 scale     stone.scale        3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3
+  g20 rotate    handL.turn         0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g23 rotate    foreL.turn         2,-1,2 | 2,-1,2 | 2,-1,2 | 2,-1,2 | 2,-1,2 | 2,-1,2 | 2,-1,2 | 2,-1,2 | 2,-1,2 | 2,-1,2 | 2,-1,2 | 2,-1,2   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g24 translate foreL.move         0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0
+  g26 rotate    armL.turn          2,16,5 | 3,18,6 | 4,20,7 | 5,21,8 | 5,21,8 | 4,20,8 | 4,20,7 | 4,19,7 | 3,18,6 | 3,18,6 | 2,17,6 | 2,17,5   largest step   3.5 deg, fastest  1.2 deg/cycle
+  g27 translate armL.move          0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0
+  g29 rotate    club.turn          2,24,-2 | 2,23,-2 | 1,23,-1 | 1,23,-1 | 1,23,-1 | 1,23,-1 | 1,23,-1 | 1,23,-1 | 1,23,-2 | 2,23,-2 | 2,23,-2 | 2,24,-2   largest step   2.0 deg, fastest  0.7 deg/cycle
+  g30 translate club.move          0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0
+  g32 rotate    handR.turn         0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g35 rotate    foreR.turn         -8,-2,6 | -7,-2,6 | -7,-2,5 | -6,-2,5 | -6,-2,5 | -6,-2,5 | -7,-2,5 | -7,-2,6 | -7,-2,6 | -7,-2,6 | -8,-2,6 | -8,-2,6   largest step   1.4 deg, fastest  0.5 deg/cycle
+  g36 translate foreR.move         0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0
+  g38 rotate    armR.turn          4,-15,-6 | 5,-14,-6 | 8,-12,-5 | 9,-11,-4 | 9,-12,-4 | 9,-12,-4 | 8,-12,-5 | 7,-13,-5 | 6,-14,-5 | 5,-14,-6 | 4,-15,-6 | 4,-15,-6   largest step   5.4 deg, fastest  1.8 deg/cycle
+  g39 translate armR.move          0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0
+  g41 rotate    chest.turn         -3,0,-1 | -4,-1,-1 | -7,-3,-1 | -8,-4,-1 | -8,-4,-1 | -8,-4,-1 | -7,-3,-1 | -6,-2,-1 | -5,-2,-1 | -4,-1,-1 | -3,-1,-1 | -3,0,-1   largest step   5.1 deg, fastest  1.7 deg/cycle
+  g44 rotate    belly.turn         -3,0,0 | -3,0,0 | -3,0,0 | -3,0,0 | -3,0,0 | -3,0,0 | -3,0,0 | -3,0,0 | -3,0,0 | -3,0,0 | -3,0,0 | -3,0,0   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g47 rotate    footL.turn         0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g50 rotate    shinL.turn         0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g53 rotate    thighL.turn        0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g56 rotate    footR.turn         0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g59 rotate    shinR.turn         0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g62 rotate    thighR.turn        0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g65 rotate    hips.turn          0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g66 translate hips.move          0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0
+  g67 alpha     hips.fade_z0       0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0
+  g68 alpha     hips.fade_z1       0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0
+  g69 alpha     hips.fade_z2       0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0
+  g70 alpha     hips.fade_stone    0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0
+  g73 scale     z0.scale           3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3
+  g81 scale     z1.scale           3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3
+  g89 scale     z2.scale           3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3 | 3,3,3

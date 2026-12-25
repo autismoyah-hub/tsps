@@ -1,0 +1,35 @@
+{
+ "name": "Ferryman's shroud",
+ "kind": "gear",
+ "build": "build.py",
+ "slot": "cape",
+ "donor": 21295,
+ "male": "cape-m.bin",
+ "female": "cape-f.bin",
+ "inventory": "cape-i.bin",
+ "wear": {
+  "hands": 7462,
+  "feet": 11836,
+  "head": 26382,
+  "body": 26384,
+  "legs": 26386
+ },
+ "peers": {
+  "Infernal cape": 21295,
+  "Fire cape": 6570,
+  "Sinhaza shroud": 22498,
+  "Imbued saradomin cape": 21791
+ },
+ "icon": {
+  "zoom": 2254,
+  "angles": [
+   567,
+   2031,
+   0
+  ],
+  "offset": [
+   8,
+   4
+  ]
+ }
+}

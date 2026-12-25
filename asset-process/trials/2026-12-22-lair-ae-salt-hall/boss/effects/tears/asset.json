@@ -1,0 +1,4 @@
+{"kind":"effect","name":"Flung tears","build":"build.py",
+ "parts":{"projectile":{"model":"clot.bin","clip":"clips/clot/clot","ambient":50,"contrast":50,"flight":true,"peers":[3254,2489,1580]},
+  "impact":{"model":"burst.bin","clip":"clips/burst/burst","ambient":35,"contrast":50,"peers":[3255,1600,1556]}},
+ "attack":{"caster":"../..","seq":[["tears",0],["idle",90]],"distance":4,"from":420,"ahead":340,"release":37,"land":72,"slope":10,"homing":true,"play":[["impact",72]],"aim":3,"aim_up":170,"dist":1800}}

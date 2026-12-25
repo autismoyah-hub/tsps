@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Rock", "size": [1, 1], "shape": 10, "ambient": -50, "contrast": 5, "models": ["model.bin"], "peers": [], "solid": true}

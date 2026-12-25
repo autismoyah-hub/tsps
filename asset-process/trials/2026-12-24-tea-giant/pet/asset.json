@@ -1,0 +1,43 @@
+{
+ "name": "Little Tannin",
+ "kind": "creature",
+ "size": 1,
+ "scale": [
+  28,
+  28,
+  28
+ ],
+ "ambient": 30,
+ "contrast": 24,
+ "build": "build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  12014,
+  8737,
+  12858
+ ],
+ "spot": "arena",
+ "clips": {
+  "idle": "../boss/clips/idle",
+  "walk": "clips/walk"
+ },
+ "item": {
+  "model": "item.bin",
+  "name": "Little Tannin",
+  "examine": "Somebody's cup of tea.",
+  "zoom": 5667,
+  "angles": [
+   120,
+   200,
+   0
+  ],
+  "offset": [
+   2,
+   -157
+  ],
+  "ambient": 40,
+  "contrast": 20
+ }
+}

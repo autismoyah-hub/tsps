@@ -1,0 +1,2 @@
+{"name": "Smoke stump", "kind": "object", "build": "build.py", "size": [2, 2], "ambient": 15, "contrast": 15, "models": ["model.bin"], "peers": [51540, 47543, 48202],
+ "states": {"smoking": {"models": ["smoking.bin"], "clips": {"idle": "clips/idle"}}, "done": {"models": ["done.bin"]}}}

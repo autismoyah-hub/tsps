@@ -1,0 +1,55 @@
+{
+ "name": "Snig",
+ "kind": "creature",
+ "size": 3,
+ "ambient": 20,
+ "contrast": 20,
+ "build": "build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  2098,
+  7416,
+  2096
+ ],
+ "spot": "grass",
+ "head": [
+  0,
+  326,
+  -100
+ ],
+ "clips": {
+  "idle": "clips/idle",
+  "walk": "clips/walk",
+  "attack": "clips/attack",
+  "block": "clips/block",
+  "death": "clips/death",
+  "tend": "clips/tend",
+  "rise": "clips/rise",
+  "hook_warn": "clips/hook_warn",
+  "hook": "clips/hook",
+  "sling_warn": "clips/sling_warn",
+  "sling": "clips/sling",
+  "trap_warn": "clips/trap_warn",
+  "trap": "clips/trap",
+  "change": "clips/change",
+  "idle2": "clips/idle2",
+  "walk2": "clips/walk2",
+  "hook2_warn": "clips/hook2_warn",
+  "hook2": "clips/hook2",
+  "sling2_warn": "clips/sling2_warn",
+  "sling2": "clips/sling2",
+  "net_warn": "clips/net_warn",
+  "net": "clips/net",
+  "block2": "clips/block2"
+ },
+ "lineup": [
+  13599,
+  12596,
+  14147,
+  13685,
+  8195,
+  7416
+ ]
+}

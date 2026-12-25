@@ -1,0 +1,26 @@
+{
+ "name": "Hasp",
+ "kind": "creature",
+ "size": 3,
+ "scale": 128,
+ "ambient": 0,
+ "contrast": 0,
+ "build": "../build.py",
+ "models": [
+  "../model.bin"
+ ],
+ "peers": [
+  1362,
+  10492,
+  3474
+ ],
+ "spot": "dungeon",
+ "head": [
+  64,
+  256,
+  -30
+ ],
+ "clips": {
+  "idle": "../clips/idle"
+ }
+}

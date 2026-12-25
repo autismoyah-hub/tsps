@@ -1,0 +1,57 @@
+{
+ "name": "Tannin fling-milk",
+ "kind": "effect",
+ "build": "../build.py",
+ "parts": {
+  "impact": {
+   "model": "impact.bin",
+   "clip": "clips/impact/impact",
+   "ambient": 40,
+   "contrast": 30,
+   "peers": [
+    3255,
+    1600,
+    1556
+   ]
+  },
+  "projectile": {
+   "model": "projectile.bin",
+   "clip": "clips/projectile/projectile",
+   "ambient": 40,
+   "contrast": 30,
+   "peers": [
+    3254,
+    2489,
+    1580
+   ],
+   "flight": true
+  }
+ },
+ "attack": {
+  "seq": [
+   [
+    "fling_warn",
+    0
+   ],
+   [
+    "fling",
+    120
+   ]
+  ],
+  "from": 560,
+  "ahead": 230,
+  "release": 129,
+  "land": 165,
+  "slope": 8,
+  "aim_up": 100,
+  "distance": 6,
+  "play": [
+   [
+    "impact",
+    165
+   ]
+  ],
+  "dist": 2600,
+  "caster": "../../boss/low"
+ }
+}

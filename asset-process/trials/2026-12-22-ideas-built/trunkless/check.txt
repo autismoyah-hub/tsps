@@ -1,0 +1,62 @@
+Trunkless {'tris': 746, 'verts': 456, 'shells': 25, 'shells_1pct': 9, 'open_edges': 110, 'bad_edges': 0} inward folds 0.024 crossing faces at rest 222
+how it is made (new real creatures, tenth to ninetieth): loose 0.79 (0.00 to 0.52) <- stuck on: grow it out of the skin (hole, spike); ringed 0.13 (0.03 to 0.12) <- whole rings: knit; six 0.54 (0.27 to 0.41) <- a lattice: knit; hubs 0.00 (0.08 to 0.17); lower leg 9 corners, fills 0.69 of its box (slim beasts 4 to 6 corners; a diamond fills .50)
+paint: from face to face inside one paint the lightness jumps 2.2 steps; new real ones of two and three tiles 0.4 to 2.0, the middle one 1.1. Over that: try `m = s.finish(..).even()` and look at both; no pass mark either way
+   71 crossings between footL and toesL near (x, up, back) [110, 18, -135], both sides together
+   69 crossings between footR and toesR near (x, up, back) [107, 19, -135], both sides together
+   34 crossings between footL and shinL near (x, up, back) [106, 84, 12], both sides together
+   30 crossings between footR and shinR near (x, up, back) [108, 82, 9], both sides together
+   6 crossings between toesL and toesL near (x, up, back) [158, 7, -144], both sides together
+   6 crossings between toesR and toesR near (x, up, back) [158, 7, -144], both sides together
+what gives ours away in a blind line-up (craft/blind.md), against 110 real creatures and the peers:
+  ok   separate pieces 15, the largest 29% of the surface; 6 real in 10 are one piece, 9 in 10 have 15 or fewer; peers: The Great Guardian 8
+  ok   0% of the surface in patches of paint too small to be a field; real: middle 6%, nine in ten under 21%; peers: The Great Guardian 0.14
+  ok   ground shadow no; 1 real in 3 has one; peers: The Great Guardian True
+
+idle: 200 cycles, 40 keys {'stretch_p99': 1.16, 'over_2x': 0, 'widest': 0.005, 'lowest': [-6.0, 0.0], 'worst': [], 'folded_over': 0}
+   real 11403: over_2x 7 widest 0.069 folded 27 lowest [-38.0, -38.0]
+   crossing faces 236 at key 0 ; most: footR and toesR 107, footL and toesL 71, footL and shinL 32, footR and shinR 26
+   real worst 50
+
+walk: 84 cycles, 28 keys {'stretch_p99': 1.19, 'over_2x': 0, 'widest': 0.005, 'lowest': [-13.0, 0.0], 'worst': [], 'folded_over': 0, 'slip': {'travel': 4, 'planted_speed_by_foot': [4.42, 4.5, 4.62, 4.58, 4.5, 4.5, 4.5, 4.56, 4.5, 4.5, 4.42, 4.5, 4.61, 4.58, 4.52, 4.5, 4.5, 4.58, 4.5]}}
+   real 11403: over_2x 7 widest 0.083 folded 28 lowest [-38.0, -38.0] slip [0.0, 0.0]
+   crossing faces 253 at key 0 ; most: footL and toesL 108, footR and toesR 102, footL and shinL 24, footR and shinR 19
+   footfalls: each fore foot leaves the floor 0.0 of a stride after the hind foot of its side; 19 of 21 real ones 0.22 to 0.64, the middle one 0.42
+   under the floor: footL -13 at key 17, footR -13 at key 3, toesL -11 at key 16, toesR -11 at key 2
+   real worst 54
+
+attack: 72 cycles, 20 keys {'stretch_p99': 1.17, 'over_2x': 0, 'widest': 0.006, 'lowest': [-9.0, 0.0], 'worst': [], 'folded_over': 0}
+   real 11403: over_2x 7 widest 0.083 folded 28 lowest [-38.0, -38.0] slip [0.0, 0.0]
+   crossing faces 257 at key 8 ; most: footL and toesL 108, footR and toesR 97, footL and shinL 31, footR and shinR 21
+   strike: the furthest point moves 0.31 body heights in one key, at cycle 37 (51% of the clip); at most 0.3 a key before it. Real ones measured: 0.23 to 1.06
+   it lands 0 to 22 units over the floor (a player is 190 tall), 2.8 tiles in front of its middle; its own edge is at 2.5, the player stands on the tile beyond
+   weight: half of the body gets 0.33 body heights from its stand, 2.1% a cycle; the foot that moves most 0.69. Half of the real ones with four legs: 0.29 to 0.61, 1.6 to 3.4%, 0.17 to 1.03
+   under the floor: footR -9 at key 16
+   real worst 54
+
+defend: 48 cycles, 16 keys {'stretch_p99': 1.15, 'over_2x': 0, 'widest': 0.005, 'lowest': [-7.0, 0.0], 'worst': [], 'folded_over': 0}
+   real 11403: over_2x 7 widest 0.083 folded 28 lowest [-38.0, -38.0] slip [0.0, 0.0]
+   crossing faces 263 at key 4 ; most: footR and toesR 111, footL and toesL 103, footR and shinR 25, footL and shinL 24
+   real worst 54
+
+death: 190 cycles, 54 keys {'stretch_p99': 1.11, 'over_2x': 0, 'widest': 0.004, 'lowest': [-5.0, 0.0], 'worst': [], 'folded_over': 0}
+   real 11403: over_2x 7 widest 0.083 folded 28 lowest [-38.0, -38.0] slip [0.0, 0.0]
+   crossing faces 272 at key 30 ; most: footR and toesR 118, footL and toesL 91, footL and shinL 35, footR and shinR 28
+   ends at 58% of standing height (its highest point, a thing on its back included); the peers: no death found
+   real worst 54
+
+jump: 96 cycles, 32 keys {'stretch_p99': 1.15, 'over_2x': 0, 'widest': 0.004, 'lowest': [-12.0, 297.0], 'worst': [], 'folded_over': 0}
+   real 11403: over_2x 7 widest 0.083 folded 28 lowest [-38.0, -38.0] slip [0.0, 0.0]
+   crossing faces 276 at key 9 ; most: footL and toesL 113, footR and toesR 112, footR and shinR 27, footL and shinL 24
+   under the floor: footL -12 at key 10, footR -12 at key 10, toesL -10 at key 10, toesR -10 at key 10
+   real worst 54
+
+joins (the client cuts from one pose to the next, it never blends): idle moves at most 54 units between its own keys
+   idle to walk: 133 to 153 units; walk back to the first idle pose: 137
+   idle to attack: 2 to 107 units; attack back to the first idle pose: 46
+   idle to defend: 2 to 107 units; defend back to the first idle pose: 58
+   idle to death: 53 to 175 units; death back to the first idle pose: 736
+   idle to jump: 2 to 107 units; jump back to the first idle pose: 55
+
+BAD 110 open edges: holes, unless they are meant sheets or pieces rooted in the skin
+BAD walk: each fore foot leaves the floor 0.0 of a stride after the hind foot of its side, real ones 0.22 to 0.64: leave the phases None in gait
+BAD jump: parts pass through each other at key 9, 276 faces (204 at rest, the peers at most 54); most of the new ones: footR and toesR +43, footL and toesL +42

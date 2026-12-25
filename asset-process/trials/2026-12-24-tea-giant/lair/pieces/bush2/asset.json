@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Tea bush", "size": [1, 2], "shape": 10, "ambient": 20, "contrast": 30, "models": ["model.bin"], "peers": [], "solid": true}

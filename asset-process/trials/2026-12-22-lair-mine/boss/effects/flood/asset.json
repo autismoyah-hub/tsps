@@ -1,0 +1,4 @@
+{"kind":"effect","name":"Where he weeps, salt stands up","build":"build.py",
+ "parts":{"seep":{"model":"seep.bin","clip":"clips/seep/seep","ambient":40,"contrast":0,"peers":[2335,1447,3416]},
+  "crust":{"model":"crust.bin","clip":"clips/crust/crust","ambient":30,"contrast":30,"peers":[3255,1600,1654]}},
+ "attack":{"caster":"../..","seq":[["warn",0],["slam",150],["idle",258]],"distance":3,"play":[["seep",0],["crust",150]],"dodge":4,"dodge_at":60,"aim":3,"aim_up":170,"dist":1900}}

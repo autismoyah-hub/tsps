@@ -1,0 +1,1 @@
+{"name": "Tall stranger", "kind": "creature", "size": 1, "scale": [128, 128], "ambient": 20, "contrast": 20, "build": ["build.py", "clips.py"], "models": ["model.bin"], "peers": [11322, 2245], "clips": {"idle": "clips/idle", "walk": "clips/walk", "attack": "clips/attack", "defend": "clips/defend", "death": "clips/death"}}

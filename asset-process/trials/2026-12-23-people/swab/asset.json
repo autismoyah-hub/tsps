@@ -1,0 +1,73 @@
+{
+ "name": "Swab",
+ "kind": "creature",
+ "size": 1,
+ "build": [
+  "build.py",
+  "moves.py"
+ ],
+ "models": [
+  230,
+  249,
+  28515,
+  26632,
+  177,
+  28337,
+  55108,
+  "mop.bin"
+ ],
+ "recolor": [
+  [
+   6798,
+   5650
+  ],
+  [
+   8741,
+   1444
+  ],
+  [
+   25238,
+   39318
+  ],
+  [
+   908,
+   6558
+  ],
+  [
+   7446,
+   5524
+  ]
+ ],
+ "head_models": [
+  63,
+  81
+ ],
+ "clips": {
+  "idle": "clips/idle",
+  "walk": "clips/walk",
+  "attack": "clips/attack",
+  "defend": "clips/defend",
+  "death": "clips/death"
+ },
+ "says": "You're standing on the wet bit.",
+ "lineup": [
+  15025,
+  14874,
+  15457,
+  14137,
+  13282,
+  11934,
+  15680,
+  14155,
+  12814,
+  11918,
+  13291,
+  15353,
+  15458
+ ],
+ "peers": [
+  15025,
+  13535,
+  14874
+ ]
+}

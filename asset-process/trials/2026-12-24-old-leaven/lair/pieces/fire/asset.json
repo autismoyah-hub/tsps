@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Oven fire", "size": [1, 1], "shape": 10, "ambient": 70, "contrast": 10, "models": ["model.bin"], "peers": [], "solid": false, "clips": {"idle": "clips/burn"}, "states": {"hot": {"models": ["hot.bin"], "clips": {"idle": "clips/burn"}}}}

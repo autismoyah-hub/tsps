@@ -1,0 +1,74 @@
+{
+ "name": "wheel",
+ "base_id": 9000,
+ "groups": 7,
+ "joints": {
+  "rim": {
+   "parent": "post",
+   "origin": 0,
+   "pivot_labels": [
+    4
+   ],
+   "own_labels": [
+    3,
+    4
+   ],
+   "channels": {
+    "turn": {
+     "group": 1,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 2,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "post": {
+   "parent": null,
+   "origin": 3,
+   "pivot_labels": [
+    2
+   ],
+   "own_labels": [
+    1,
+    2
+   ],
+   "channels": {
+    "turn": {
+     "group": 4,
+     "kind": "turn",
+     "labels": 4
+    },
+    "move": {
+     "group": 5,
+     "kind": "move",
+     "labels": 4
+    },
+    "fade_solid": {
+     "group": 6,
+     "kind": "alpha",
+     "labels": 1
+    }
+   }
+  }
+ },
+ "labels": {
+  "post": 1,
+  "@post": 2,
+  "rim": 3,
+  "@rim": 4
+ },
+ "face_labels": {},
+ "order": {
+  "child-first": 1
+ },
+ "kinds": {
+  "origin": 2,
+  "turn": 2,
+  "move": 2,
+  "alpha": 1
+ }
+}

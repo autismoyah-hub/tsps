@@ -1,0 +1,2 @@
+{"kind": "effect", "name": "blockouts", "build": "build.py", "parts": {
+ "a": {"model": "a.bin", "clip": "clips_a/hit", "ambient": 40, "contrast": 60, "peers": []}, "b": {"model": "b.bin", "clip": "clips_b/hit", "ambient": 40, "contrast": 60, "peers": []}, "c": {"model": "c.bin", "clip": "clips_c/hit", "ambient": 40, "contrast": 60, "peers": [3255, 1600]}}}

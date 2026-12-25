@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Rubble", "size": [1, 1], "shape": 10, "ambient": 8, "contrast": 40, "models": ["model.bin"], "peers": [], "solid": true}

@@ -1,0 +1,2778 @@
+{
+"name": "The Mother Furnace",
+"room": [
+31,
+31
+],
+"land": "land.py",
+"pieces": [
+{
+"use": "pieces/floor2_2",
+"at": [
+7,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/floor2_3",
+"at": [
+7,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/floor2_4",
+"at": [
+7,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/floor2_5",
+"at": [
+7,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/floor2_6",
+"at": [
+7,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/floor2_7",
+"at": [
+7,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/floor3_2",
+"at": [
+10,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/floor3_3",
+"at": [
+10,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/floor3_4",
+"at": [
+10,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/floor3_5",
+"at": [
+10,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/floor3_6",
+"at": [
+10,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/floor3_7",
+"at": [
+10,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/floor3_8",
+"at": [
+10,
+25
+],
+"rot": 0
+},
+{
+"use": "pieces/floor4_1",
+"at": [
+13,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/floor4_2",
+"at": [
+13,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/floor4_3",
+"at": [
+13,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/floor4_4",
+"at": [
+13,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/floor4_5",
+"at": [
+13,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/floor4_6",
+"at": [
+13,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/floor4_7",
+"at": [
+13,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/floor4_8",
+"at": [
+13,
+25
+],
+"rot": 0
+},
+{
+"use": "pieces/floor5_1",
+"at": [
+16,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/floor5_2",
+"at": [
+16,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/floor5_3",
+"at": [
+16,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/floor5_4",
+"at": [
+16,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/floor5_5",
+"at": [
+16,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/floor5_6",
+"at": [
+16,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/floor5_7",
+"at": [
+16,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/floor5_8",
+"at": [
+16,
+25
+],
+"rot": 0
+},
+{
+"use": "pieces/floor6_2",
+"at": [
+19,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/floor6_3",
+"at": [
+19,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/floor6_4",
+"at": [
+19,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/floor6_5",
+"at": [
+19,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/floor6_6",
+"at": [
+19,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/floor6_7",
+"at": [
+19,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/floor6_8",
+"at": [
+19,
+25
+],
+"rot": 0
+},
+{
+"use": "pieces/floor7_2",
+"at": [
+22,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/floor7_3",
+"at": [
+22,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/floor7_4",
+"at": [
+22,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/floor7_5",
+"at": [
+22,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/floor7_6",
+"at": [
+22,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/floor7_7",
+"at": [
+22,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/floor8_3",
+"at": [
+25,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/floor8_4",
+"at": [
+25,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/floor8_5",
+"at": [
+25,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/floor8_6",
+"at": [
+25,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/litter-1_1",
+"at": [
+7,
+8
+],
+"rot": 0
+},
+{
+"use": "pieces/litter-1_2",
+"at": [
+7,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/litter-1_3",
+"at": [
+7,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/litter-1_4",
+"at": [
+7,
+23
+],
+"rot": 0
+},
+{
+"use": "pieces/litter-2_1",
+"at": [
+12,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/litter-2_2",
+"at": [
+12,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/litter-2_4",
+"at": [
+12,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/litter-2_5",
+"at": [
+12,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/litter-3_1",
+"at": [
+17,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/litter-3_4",
+"at": [
+17,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/litter-4_1",
+"at": [
+22,
+8
+],
+"rot": 0
+},
+{
+"use": "pieces/litter-4_2",
+"at": [
+22,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/litter-4_3",
+"at": [
+22,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/litter-4_4",
+"at": [
+22,
+23
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-1_1",
+"at": [
+6,
+6
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-1_2",
+"at": [
+6,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-1_3",
+"at": [
+6,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-1_4",
+"at": [
+6,
+18
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-1_5",
+"at": [
+6,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-2_1",
+"at": [
+10,
+6
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-2_2",
+"at": [
+10,
+11
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-2_5",
+"at": [
+10,
+23
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-2_6",
+"at": [
+10,
+26
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-3_1",
+"at": [
+14,
+6
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-3_6",
+"at": [
+14,
+26
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-4_1",
+"at": [
+18,
+6
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-4_6",
+"at": [
+18,
+26
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-5_1",
+"at": [
+22,
+6
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-5_2",
+"at": [
+22,
+11
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-5_5",
+"at": [
+23,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-5_6",
+"at": [
+22,
+26
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-6_2",
+"at": [
+26,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-6_3",
+"at": [
+26,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-6_4",
+"at": [
+26,
+18
+],
+"rot": 0
+},
+{
+"use": "pieces/kerb-6_5",
+"at": [
+26,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/bridge-4_1",
+"at": [
+13,
+5
+],
+"rot": 0
+},
+{
+"use": "pieces/bridge-4_2",
+"at": [
+13,
+8
+],
+"rot": 0
+},
+{
+"use": "pieces/bridge-5_1",
+"at": [
+16,
+5
+],
+"rot": 0
+},
+{
+"use": "pieces/bridge-5_2",
+"at": [
+16,
+8
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-1_3",
+"at": [
+4,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-2_1",
+"at": [
+7,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-2_2",
+"at": [
+8,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-2_2-1",
+"at": [
+6,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-3_1",
+"at": [
+10,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-3_1-1",
+"at": [
+10,
+5
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-3_2",
+"at": [
+10,
+8
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-4_1",
+"at": [
+14,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-5_1",
+"at": [
+17,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-6_1",
+"at": [
+19,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-6_1-1",
+"at": [
+19,
+5
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-7_1",
+"at": [
+22,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-7_2",
+"at": [
+23,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-8_2",
+"at": [
+25,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-8_2-1",
+"at": [
+25,
+8
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-8_3",
+"at": [
+25,
+11
+],
+"rot": 0
+},
+{
+"use": "pieces/rack-1_2",
+"at": [
+4,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/rack-1_3",
+"at": [
+4,
+11
+],
+"rot": 0
+},
+{
+"use": "pieces/rack-2_1",
+"at": [
+7,
+5
+],
+"rot": 0
+},
+{
+"use": "pieces/rack-2_2",
+"at": [
+7,
+6
+],
+"rot": 0
+},
+{
+"use": "pieces/rack-3_1",
+"at": [
+11,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/rack-7_1",
+"at": [
+22,
+5
+],
+"rot": 0
+},
+{
+"use": "pieces/rack-7_2",
+"at": [
+21,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/rack-8_2",
+"at": [
+26,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/rack-8_3",
+"at": [
+24,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/heap-0_4",
+"at": [
+1,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/heap-0_6",
+"at": [
+1,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/heap-1_4",
+"at": [
+4,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/heap-1_6",
+"at": [
+4,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/heap-3_1",
+"at": [
+9,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/heap-6_1",
+"at": [
+20,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/heap-7_1",
+"at": [
+23,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/heap-9_4",
+"at": [
+28,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/heap-9_5",
+"at": [
+28,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/heap-9_6",
+"at": [
+28,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/arm-1_3",
+"at": [
+5,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/arm-1_4",
+"at": [
+4,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/arm-1_5",
+"at": [
+4,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/arm-1_6",
+"at": [
+4,
+20
+],
+"rot": 0
+},
+{
+"use": "pieces/arm-1_7",
+"at": [
+4,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/arm-2_8",
+"at": [
+7,
+25
+],
+"rot": 0
+},
+{
+"use": "pieces/arm-3_9",
+"at": [
+10,
+28
+],
+"rot": 0
+},
+{
+"use": "pieces/arm-7_8",
+"at": [
+22,
+25
+],
+"rot": 0
+},
+{
+"use": "pieces/arm-7_9",
+"at": [
+22,
+28
+],
+"rot": 0
+},
+{
+"use": "pieces/arm-8_3",
+"at": [
+25,
+9
+],
+"rot": 0
+},
+{
+"use": "pieces/arm-8_4",
+"at": [
+25,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/arm-8_6",
+"at": [
+25,
+20
+],
+"rot": 0
+},
+{
+"use": "pieces/arm-8_7",
+"at": [
+25,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/arm-8_8",
+"at": [
+25,
+25
+],
+"rot": 0
+},
+{
+"use": "pieces/arm-9_4",
+"at": [
+28,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/arm-9_5",
+"at": [
+28,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/arm-9_6",
+"at": [
+28,
+20
+],
+"rot": 0
+},
+{
+"use": "pieces/arm-9_7",
+"at": [
+28,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/furnace-2_7",
+"at": [
+10,
+30
+],
+"rot": 0
+},
+{
+"use": "pieces/furnace-3_6",
+"at": [
+14,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/furnace-3_7",
+"at": [
+14,
+30
+],
+"rot": 0
+},
+{
+"use": "pieces/furnace-3_8",
+"at": [
+14,
+34
+],
+"rot": 0
+},
+{
+"use": "pieces/furnace-4_6",
+"at": [
+18,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/furnace-4_7",
+"at": [
+18,
+30
+],
+"rot": 0
+},
+{
+"use": "pieces/furnace-4_8",
+"at": [
+18,
+34
+],
+"rot": 0
+},
+{
+"use": "pieces/mouth",
+"at": [
+14,
+25
+],
+"rot": 0
+},
+{
+"use": "pieces/lava0",
+"at": [
+19,
+26
+],
+"rot": 0
+},
+{
+"use": "pieces/lava1",
+"at": [
+26,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/lava2",
+"at": [
+25,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/lava3",
+"at": [
+19,
+6
+],
+"rot": 0
+},
+{
+"use": "pieces/lava4",
+"at": [
+11,
+5
+],
+"rot": 0
+},
+{
+"use": "pieces/lava5",
+"at": [
+5,
+11
+],
+"rot": 0
+},
+{
+"use": "pieces/lava6",
+"at": [
+5,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/lava7",
+"at": [
+11,
+25
+],
+"rot": 0
+},
+{
+"use": "pieces/fire",
+"at": [
+15,
+25
+],
+"rot": 0
+},
+{
+"use": "pieces/bellows_e",
+"at": [
+19,
+30
+],
+"rot": 0
+},
+{
+"use": "pieces/bellows_w",
+"at": [
+9,
+30
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble--1_1",
+"at": [
+-2,
+6
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble--1_2",
+"at": [
+-2,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble--1_3",
+"at": [
+-2,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble--1_4",
+"at": [
+-2,
+18
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble--1_5",
+"at": [
+-2,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble--1_6",
+"at": [
+-2,
+26
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-0_0",
+"at": [
+2,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-0_1",
+"at": [
+2,
+6
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-0_2",
+"at": [
+2,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-0_3",
+"at": [
+2,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-0_4",
+"at": [
+2,
+18
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-0_5",
+"at": [
+2,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-0_6",
+"at": [
+2,
+26
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-0_7",
+"at": [
+2,
+30
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-1_-1",
+"at": [
+6,
+-2
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-1_0",
+"at": [
+6,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-1_1",
+"at": [
+5,
+6
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-1_2",
+"at": [
+6,
+11
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-1_3",
+"at": [
+6,
+15
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-1_4",
+"at": [
+6,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-1_5",
+"at": [
+6,
+23
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-1_6",
+"at": [
+6,
+26
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-1_7",
+"at": [
+6,
+30
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-1_8",
+"at": [
+6,
+34
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-2_-1",
+"at": [
+10,
+-2
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-2_0",
+"at": [
+10,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-2_1",
+"at": [
+11,
+6
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-2_2",
+"at": [
+11,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-2_5",
+"at": [
+11,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-2_6",
+"at": [
+10,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-2_7",
+"at": [
+10,
+31
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-2_8",
+"at": [
+10,
+34
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-3_-1",
+"at": [
+14,
+-2
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-3_0",
+"at": [
+14,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-3_1",
+"at": [
+14,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-3_6",
+"at": [
+15,
+26
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-3_7",
+"at": [
+14,
+31
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-3_8",
+"at": [
+14,
+35
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-4_-1",
+"at": [
+18,
+-2
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-4_0",
+"at": [
+18,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-4_1",
+"at": [
+18,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-4_6",
+"at": [
+17,
+26
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-4_7",
+"at": [
+18,
+31
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-4_8",
+"at": [
+18,
+35
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-5_-1",
+"at": [
+22,
+-2
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-5_0",
+"at": [
+22,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-5_1",
+"at": [
+23,
+6
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-5_2",
+"at": [
+23,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-5_5",
+"at": [
+21,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-5_6",
+"at": [
+22,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-5_7",
+"at": [
+22,
+30
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-5_8",
+"at": [
+22,
+34
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-6_-1",
+"at": [
+26,
+-2
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-6_0",
+"at": [
+26,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-6_1",
+"at": [
+26,
+6
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-6_2",
+"at": [
+26,
+11
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-6_3",
+"at": [
+26,
+15
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-6_4",
+"at": [
+27,
+18
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-6_5",
+"at": [
+26,
+23
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-6_6",
+"at": [
+26,
+26
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-6_7",
+"at": [
+26,
+30
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-6_8",
+"at": [
+26,
+34
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-7_0",
+"at": [
+30,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-7_1",
+"at": [
+30,
+6
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-7_2",
+"at": [
+30,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-7_3",
+"at": [
+30,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-7_4",
+"at": [
+30,
+18
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-7_5",
+"at": [
+30,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-7_6",
+"at": [
+30,
+26
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-7_7",
+"at": [
+30,
+30
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-8_1",
+"at": [
+34,
+6
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-8_2",
+"at": [
+34,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-8_3",
+"at": [
+34,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-8_4",
+"at": [
+34,
+18
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-8_5",
+"at": [
+34,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/rubble-8_6",
+"at": [
+34,
+26
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--1_1",
+"at": [
+-3,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--1_2",
+"at": [
+-3,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--1_3",
+"at": [
+-3,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--1_4",
+"at": [
+-3,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--1_5",
+"at": [
+-3,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--1_6",
+"at": [
+-3,
+32
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--2_1",
+"at": [
+-8,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--2_2",
+"at": [
+-8,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--2_3",
+"at": [
+-8,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--2_4",
+"at": [
+-8,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--2_5",
+"at": [
+-8,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--2_6",
+"at": [
+-8,
+32
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--3_2",
+"at": [
+-13,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--3_3",
+"at": [
+-13,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-0_3",
+"at": [
+2,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-0_5",
+"at": [
+2,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-0_6",
+"at": [
+2,
+32
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-0_7",
+"at": [
+2,
+37
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-1_-1",
+"at": [
+7,
+-3
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-1_0",
+"at": [
+7,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-1_5",
+"at": [
+7,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-1_6",
+"at": [
+7,
+32
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-1_7",
+"at": [
+7,
+37
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-2_-1",
+"at": [
+12,
+-3
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-2_0",
+"at": [
+12,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-2_6",
+"at": [
+12,
+32
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-2_7",
+"at": [
+12,
+37
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-2_8",
+"at": [
+12,
+42
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-3_6",
+"at": [
+17,
+32
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-3_7",
+"at": [
+17,
+37
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-3_8",
+"at": [
+17,
+42
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-4_-1",
+"at": [
+22,
+-3
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-4_6",
+"at": [
+22,
+32
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-4_7",
+"at": [
+22,
+37
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-5_5",
+"at": [
+27,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-5_6",
+"at": [
+27,
+32
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-5_7",
+"at": [
+27,
+37
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-6_2",
+"at": [
+32,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-6_3",
+"at": [
+32,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-6_4",
+"at": [
+32,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-6_5",
+"at": [
+32,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-6_6",
+"at": [
+32,
+32
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-6_7",
+"at": [
+32,
+37
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-7_1",
+"at": [
+37,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-7_2",
+"at": [
+37,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-7_3",
+"at": [
+37,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-7_4",
+"at": [
+37,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-7_6",
+"at": [
+37,
+32
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-8_2",
+"at": [
+42,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-8_3",
+"at": [
+42,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/house--1_0",
+"at": [
+-3,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/house-0_0",
+"at": [
+2,
+3
+],
+"rot": 0
+},
+{
+"use": "pieces/house-0_1",
+"at": [
+2,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/house-1_0",
+"at": [
+7,
+3
+],
+"rot": 0
+},
+{
+"use": "pieces/house-1_1",
+"at": [
+8,
+8
+],
+"rot": 0
+},
+{
+"use": "pieces/house-2_-1",
+"at": [
+12,
+-2
+],
+"rot": 0
+},
+{
+"use": "pieces/house-2_0",
+"at": [
+12,
+3
+],
+"rot": 0
+},
+{
+"use": "pieces/house-4_-1",
+"at": [
+23,
+-3
+],
+"rot": 0
+},
+{
+"use": "pieces/house-4_0",
+"at": [
+22,
+3
+],
+"rot": 0
+},
+{
+"use": "pieces/house-4_1",
+"at": [
+23,
+8
+],
+"rot": 0
+},
+{
+"use": "pieces/house-5_0",
+"at": [
+27,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/house-5_1",
+"at": [
+27,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/house-6_0",
+"at": [
+32,
+2
+],
+"rot": 0
+},
+{
+"use": 1318,
+"at": [
+11,
+32
+],
+"rot": 3
+},
+{
+"use": 1319,
+"at": [
+14,
+38
+],
+"rot": 3
+},
+{
+"use": 1319,
+"at": [
+21,
+35
+],
+"rot": 2
+},
+{
+"use": 1319,
+"at": [
+28,
+31
+],
+"rot": 3
+},
+{
+"use": 1319,
+"at": [
+25,
+31
+],
+"rot": 1
+},
+{
+"use": 1319,
+"at": [
+32,
+20
+],
+"rot": 2
+},
+{
+"use": 1319,
+"at": [
+33,
+23
+],
+"rot": 0
+},
+{
+"use": 1318,
+"at": [
+35,
+27
+],
+"rot": 3
+},
+{
+"use": 1319,
+"at": [
+34,
+16
+],
+"rot": 1
+},
+{
+"use": 1318,
+"at": [
+35,
+11
+],
+"rot": 1
+},
+{
+"use": 1319,
+"at": [
+31,
+10
+],
+"rot": 0
+},
+{
+"use": 1319,
+"at": [
+31,
+2
+],
+"rot": 1
+},
+{
+"use": 1319,
+"at": [
+30,
+-2
+],
+"rot": 0
+},
+{
+"use": 1319,
+"at": [
+34,
+2
+],
+"rot": 1
+},
+{
+"use": 1318,
+"at": [
+20,
+-6
+],
+"rot": 2
+},
+{
+"use": 1318,
+"at": [
+3,
+-9
+],
+"rot": 0
+},
+{
+"use": 1319,
+"at": [
+10,
+-7
+],
+"rot": 1
+},
+{
+"use": 1319,
+"at": [
+-4,
+1
+],
+"rot": 0
+},
+{
+"use": 1319,
+"at": [
+2,
+-2
+],
+"rot": 1
+},
+{
+"use": 1318,
+"at": [
+0,
+-6
+],
+"rot": 0
+},
+{
+"use": 1319,
+"at": [
+-6,
+6
+],
+"rot": 1
+},
+{
+"use": 1319,
+"at": [
+-8,
+9
+],
+"rot": 0
+},
+{
+"use": 1318,
+"at": [
+-5,
+13
+],
+"rot": 3
+},
+{
+"use": 1319,
+"at": [
+-8,
+15
+],
+"rot": 3
+},
+{
+"use": 1319,
+"at": [
+-5,
+19
+],
+"rot": 0
+},
+{
+"use": 1319,
+"at": [
+-8,
+23
+],
+"rot": 2
+},
+{
+"use": 1318,
+"at": [
+-6,
+29
+],
+"rot": 3
+},
+{
+"use": 1319,
+"at": [
+1,
+35
+],
+"rot": 2
+},
+{
+"use": 1319,
+"at": [
+3,
+30
+],
+"rot": 3
+},
+{
+"use": 1318,
+"at": [
+7,
+33
+],
+"rot": 1
+},
+{
+"use": 1291,
+"at": [
+-1,
+19
+],
+"rot": 0
+},
+{
+"use": 1291,
+"at": [
+17,
+34
+],
+"rot": 1
+},
+{
+"use": 1291,
+"at": [
+2,
+25
+],
+"rot": 0
+},
+{
+"use": 1291,
+"at": [
+0,
+23
+],
+"rot": 3
+},
+{
+"use": 1291,
+"at": [
+11,
+29
+],
+"rot": 0
+},
+{
+"use": 1291,
+"at": [
+0,
+25
+],
+"rot": 1
+},
+{
+"use": 1291,
+"at": [
+8,
+32
+],
+"rot": 3
+},
+{
+"use": 1291,
+"at": [
+-2,
+7
+],
+"rot": 2
+},
+{
+"use": 1291,
+"at": [
+16,
+30
+],
+"rot": 0
+},
+{
+"use": 1291,
+"at": [
+0,
+21
+],
+"rot": 2
+},
+{
+"use": 1291,
+"at": [
+1,
+29
+],
+"rot": 0
+},
+{
+"use": 1291,
+"at": [
+10,
+32
+],
+"rot": 2
+},
+{
+"use": 1291,
+"at": [
+16,
+35
+],
+"rot": 1
+},
+{
+"use": 1291,
+"at": [
+25,
+27
+],
+"rot": 3
+},
+{
+"use": 1291,
+"at": [
+5,
+29
+],
+"rot": 0
+},
+{
+"use": 1291,
+"at": [
+11,
+-3
+],
+"rot": 1
+},
+{
+"use": 1291,
+"at": [
+-5,
+17
+],
+"rot": 2
+}
+],
+"floor_tiles": 9.45,
+"look_at": [
+15.5,
+15.5
+],
+"actors": [
+{
+"use": "../boss",
+"at": [
+13,
+13
+],
+"angle": 0
+}
+],
+"players": [
+{
+"at": [
+15,
+8
+],
+"angle": 1024
+}
+]
+}

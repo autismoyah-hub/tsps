@@ -1,0 +1,41 @@
+{
+"name": "Old Leaven (baked)",
+"kind": "creature",
+"size": 4,
+"scale": 84,
+"ambient": 30,
+"contrast": 25,
+"models": [
+"model.bin"
+],
+"peers": [
+13685,
+12812,
+14860
+],
+"spot": "arena",
+"clips": {
+"idle": "../clips/idle",
+"walk": "../clips/walk",
+"attack": "../clips/attack",
+"lob_warn": "../clips/lob_warn",
+"lob": "../clips/lob",
+"knead_warn": "../clips/knead_warn",
+"knead": "../clips/knead",
+"prove_warn": "../clips/prove_warn",
+"prove": "../clips/prove",
+"steam_warn": "../clips/steam_warn",
+"steam": "../clips/steam",
+"half": "../clips/half",
+"block": "../clips/block",
+"death": "../clips/death",
+"rise": "../clips/rise",
+"swat_warn": "../clips/swat_warn",
+"swat": "../clips/swat"
+},
+"head": [
+0,
+420,
+-120
+]
+}

@@ -1,0 +1,64 @@
+graspingsun: base 9000, 150 groups {'origin': 44, 'turn': 44, 'move': 44, 'alpha': 18}, 44 joints, 88 named vertex labels, 0 face labels, 1077 bytes; joint order {'child-first': 42}
+  tongue         parent jaw          origin g0 pivot [8]  turn=g1(2), move=g2(2)
+  jaw            parent hub          origin g3 pivot [6]  turn=g4(4), move=g5(4)
+  rA1            parent rA0          origin g6 pivot [12]  turn=g7(2), move=g8(2)
+  rA0            parent hub          origin g9 pivot [10]  turn=g10(4), move=g11(4)
+  rB1            parent rB0          origin g12 pivot [16]  turn=g13(2), move=g14(2)
+  rB0            parent hub          origin g15 pivot [14]  turn=g16(4), move=g17(4)
+  rC1            parent rC0          origin g18 pivot [20]  turn=g19(2), move=g20(2)
+  rC0            parent hub          origin g21 pivot [18]  turn=g22(4), move=g23(4)
+  hub            parent body         origin g24 pivot [4]  turn=g25(18), move=g26(18)
+  claw0          parent hand0        origin g27 pivot [32]  turn=g28(2), move=g29(2)
+  hand0          parent fore0        origin g30 pivot [30]  turn=g31(4), move=g32(4)
+  fore0          parent arm0         origin g33 pivot [28]  turn=g34(6), move=g35(6)
+  arm0           parent ring         origin g36 pivot [26]  turn=g37(8), move=g38(8)
+  claw1          parent hand1        origin g39 pivot [40]  turn=g40(2), move=g41(2)
+  hand1          parent fore1        origin g42 pivot [38]  turn=g43(4), move=g44(4)
+  fore1          parent arm1         origin g45 pivot [36]  turn=g46(6), move=g47(6)
+  arm1           parent ring         origin g48 pivot [34]  turn=g49(8), move=g50(8)
+  claw2          parent hand2        origin g51 pivot [48]  turn=g52(2), move=g53(2)
+  hand2          parent fore2        origin g54 pivot [46]  turn=g55(4), move=g56(4)
+  fore2          parent arm2         origin g57 pivot [44]  turn=g58(6), move=g59(6)
+  arm2           parent ring         origin g60 pivot [42]  turn=g61(8), move=g62(8)
+  claw3          parent hand3        origin g63 pivot [56]  turn=g64(2), move=g65(2)
+  hand3          parent fore3        origin g66 pivot [54]  turn=g67(4), move=g68(4)
+  fore3          parent arm3         origin g69 pivot [52]  turn=g70(6), move=g71(6)
+  arm3           parent ring         origin g72 pivot [50]  turn=g73(8), move=g74(8)
+  claw4          parent hand4        origin g75 pivot [64]  turn=g76(2), move=g77(2)
+  hand4          parent fore4        origin g78 pivot [62]  turn=g79(4), move=g80(4)
+  fore4          parent arm4         origin g81 pivot [60]  turn=g82(6), move=g83(6)
+  arm4           parent ring         origin g84 pivot [58]  turn=g85(8), move=g86(8)
+  claw5          parent hand5        origin g87 pivot [72]  turn=g88(2), move=g89(2)
+  hand5          parent fore5        origin g90 pivot [70]  turn=g91(4), move=g92(4)
+  fore5          parent arm5         origin g93 pivot [68]  turn=g94(6), move=g95(6)
+  arm5           parent ring         origin g96 pivot [66]  turn=g97(8), move=g98(8)
+  claw6          parent hand6        origin g99 pivot [80]  turn=g100(2), move=g101(2)
+  hand6          parent fore6        origin g102 pivot [78]  turn=g103(4), move=g104(4)
+  fore6          parent arm6         origin g105 pivot [76]  turn=g106(6), move=g107(6)
+  arm6           parent ring         origin g108 pivot [74]  turn=g109(8), move=g110(8)
+  claw7          parent hand7        origin g111 pivot [88]  turn=g112(2), move=g113(2)
+  hand7          parent fore7        origin g114 pivot [86]  turn=g115(4), move=g116(4)
+  fore7          parent arm7         origin g117 pivot [84]  turn=g118(6), move=g119(6)
+  arm7           parent ring         origin g120 pivot [82]  turn=g121(8), move=g122(8)
+  ring           parent body         origin g123 pivot [22]  turn=g124(66), move=g125(66)
+  body           parent None         origin g126 pivot [2]  turn=g127(86), move=g128(86), fade_eye=g129(1), fade_sun0=g130(1), fade_sun1=g131(1), fade_sun2=g132(1), fade_sun3=g133(1), fade_sun4=g134(1), fade_sun5=g135(1), fade_sun6=g136(1), fade_sun7=g137(1)
+  shade          parent None         origin g138 pivot [24]  turn=g139(2), move=g140(2), fade_eye=g141(1), fade_sun0=g142(1), fade_sun1=g143(1), fade_sun2=g144(1), fade_sun3=g145(1), fade_sun4=g146(1), fade_sun5=g147(1), fade_sun6=g148(1), fade_sun7=g149(1)
+wrote clips\_rig\base_9000.dat and rig.json
+idle: base 9000, sequence id 1, frame group 1, 20 frames (20 distinct files), lengths [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], total 100 cycles = 2.00 s = 3.33 server ticks
+definition: priority 5 loop_frames 20 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\idle
+walk: base 9000, sequence id 1, frame group 1, 22 frames (22 distinct files), lengths [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], total 44 cycles = 0.88 s = 1.47 server ticks
+definition: priority 5 loop_frames 22 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\walk
+attack: base 9000, sequence id 1, frame group 1, 21 frames (21 distinct files), lengths [3, 3, 3, 4, 4, 5, 5, 2, 2, 3, 3, 3, 4, 4, 5, 5, 5, 5, 5, 5, 6], total 84 cycles = 1.68 s = 2.80 server ticks
+definition: priority 6 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\attack
+warn: base 9000, sequence id 1, frame group 1, 32 frames (32 distinct files), lengths [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 2, 2], total 120 cycles = 2.40 s = 4.00 server ticks
+definition: priority 7 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\warn
+slam: base 9000, sequence id 1, frame group 1, 21 frames (21 distinct files), lengths [3, 3, 4, 5, 6, 7, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 4], total 89 cycles = 1.78 s = 2.97 server ticks
+definition: priority 7 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\slam
+death: base 9000, sequence id 1, frame group 1, 44 frames (44 distinct files), lengths [3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 60], total 208 cycles = 4.16 s = 6.93 server ticks
+definition: priority 10 loop_frames 1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\death

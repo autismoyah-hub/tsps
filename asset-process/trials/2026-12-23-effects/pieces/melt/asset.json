@@ -1,0 +1,29 @@
+{
+ "name": "The melt comes up",
+ "kind": "effect",
+ "build": "build.py",
+ "parts": {
+  "warning": {
+   "model": "warning.bin",
+   "clip": "clips/warning/warning",
+   "ambient": 40,
+   "contrast": 60,
+   "peers": [
+    3996,
+    3274,
+    2510
+   ]
+  },
+  "impact": {
+   "model": "impact.bin",
+   "clip": "clips/impact/impact",
+   "ambient": 40,
+   "contrast": 60,
+   "peers": [
+    3255,
+    3251,
+    2923
+   ]
+  }
+ }
+}

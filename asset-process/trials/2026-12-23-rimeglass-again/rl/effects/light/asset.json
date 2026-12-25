@@ -1,0 +1,68 @@
+{
+ "kind": "effect",
+ "name": "Rimeglass: the light",
+ "build": "build.py",
+ "parts": {
+  "projectile": {
+   "model": "ray.bin",
+   "clip": "clips/ray/ray",
+   "ambient": 40,
+   "contrast": 40,
+   "peers": [
+    1380,
+    2241,
+    1465
+   ],
+   "flight": true
+  },
+  "impact": {
+   "model": "flare.bin",
+   "clip": "clips/flare/flare",
+   "ambient": 40,
+   "contrast": 40,
+   "peers": [
+    3255,
+    1600,
+    1556
+   ]
+  }
+ },
+ "attack": {
+  "caster": "../..",
+  "seq": [
+   [
+    "idle",
+    0
+   ],
+   [
+    "light_warning",
+    60
+   ],
+   [
+    "light",
+    180
+   ],
+   [
+    "idle",
+    246
+   ]
+  ],
+  "distance": 5,
+  "play": [
+   [
+    "impact",
+    212
+   ]
+  ],
+  "release": 186,
+  "land": 212,
+  "from": 470,
+  "to": 90,
+  "slope": 10,
+  "ahead": 60,
+  "homing": true,
+  "aim": 3,
+  "aim_up": 170,
+  "dist": 1700
+ }
+}

@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Cut salt", "size": [1, 2], "shape": 10, "ambient": 42, "contrast": 40, "models": ["model.bin"], "peers": [], "solid": true}

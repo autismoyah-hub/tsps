@@ -1,0 +1,127 @@
+yjxqn
+1: Doom of Mokhaiotl | 55 | Segmented spiked body with glowing yellow rings fits plain gravel cavern
+2: no | 40 | Fuzzy purple blob lacks clear form; open ground, no arena
+3: no | 35 | Rounded floor pads and oversized red-tipped spikes look unlike Jagex's style
+4: Obor | 75 | Pale club-wielding giant, sleeping "Z", cage, bones, plain cave furniture
+5: Yama | 60 | Detailed winged demon, throne behind, floor sigils, lava-edged arena
+6: no | 45 | Human-sized boss dwarfed by very saturated, dense magenta plant scenery
+
+skvcm
+1: Ba-Ba | 75 | Mummy-lined tomb walls and tiled floor fit the baboon's detailed room
+2: Kalphite Queen | 75 | Tunnel-holed sandy hive walls and mounds match the beetle body
+3: no | 50 | Dense magenta blooms and vine floor are unusually ornate; boss is tiny
+4: no | 30 | Plain empty pebble floor with a generic spiked totem body
+5: no | 60 | Irregular lived-in yard: fences, cages, bones, houses beyond the boss
+6: Obor | 60 | Sleeping "Z" marks, bloodied hammer and furniture suggest authored quest detail
+
+rdjxb
+1: no | 55 | Layered troll model, sleeping Z's, bloodstains and furniture fit naturally together
+2: no | 42 | Repeated giant spikes and rounded floor patches, spikes crowd the boss
+3: no | 30 | Stacked glowing totem body, large empty arena with uniform pebble scatter
+4: Chaos Elemental | 95 | Purple tentacled cloud on dark wilderness slope beside ruined castle wall
+5: Kephri | 88 | Winged scarab on dung ball, richly detailed tiled hall, dung patches
+6: no | 48 | Tiny dark red beast, but fences, ruins and village look natural
+
+nnrsr
+1: no | 40 | Sleeping troll-like brute with club, chairs, table and cage in cave
+2: no | 55 | Irregular old-style cave, lava stream, skeletons; small red winged creature
+3: no | 35 | Over-detailed magenta plants and vine floor around a tiny humanoid
+4: Phantom Muspah | 70 | Hunched long-armed body with green glow in walled snow arena
+5: no | 35 | Flat rectangular floor of rounded tiles, repeated red-veined spikes
+6: Kalphite Queen | 93 | Beetle queen in sandy hive with tunnel holes and mounds
+
+qkvvd
+1: no | 68 | Low-poly cave, crude furniture, blocky troll, old-style floating sleep letters
+2: Penance Queen | 96 | Eyestalk queen, cave holes, egg cannons mounted on both rock mounds
+3: no | 74 | Detailed surroundings, consistent vampyric statues, ruined pillars and blood-wrapped trees
+4: no | 45 | Oversaturated flowers, repeated vine tiles, tiny plain boss lost among them
+5: Chaos Elemental | 96 | Purple tentacled cloud on dark Wilderness ground beside castle wall
+6: Judge of Yama | 58 | Red horned demon; matching striped spikes, but plain rounded floor slabs
+
+pfjsx
+1: no | 40 | Tiny red beast lost in oversized fenced yard, generic skeleton clutter
+2: Penance Queen | 75 | Burrow holes in walls, launcher mounds on both sides, eye-stalk body
+3: no | 45 | Plain red winged demon, cave dressed only with stock skeletons
+4: Xarpus | 75 | Poison splats on tiles, raised central dais, richly detailed surrounding rooms
+5: no | 50 | Sleep "Zz" above hammer giant; chairs, table, blood and bones around
+6: no | 35 | Stacked horned totem with yellow glow in bare, empty ash arena
+
+ldqjk
+1: no | 30 | Oversaturated pink flytraps and pale void edge; boss is man-sized
+2: no | 55 | Sleeping troll-like brute with "Z", bones, broken chairs fit Jagex clutter
+3: no | 30 | Eye-stalk beetle looks unfamiliar inside a Kalphite-style desert lair
+4: Lesser demon | 55 | Plain brown volcano cave, lava seam, skeletons; boss small and ordinary
+5: Yama | 80 | Detailed horned demon with glaive, pentagram floor, throne, lava rim
+6: no | 30 | Flat rounded floor panels and repeated red-streaked spikes look improvised
+
+xgksr
+1: Judge of Yama | 66 | Red-cracked spikes, rounded floor slabs and distant throne form one design
+2: no | 45 | Sleeping brute with floating Z; furniture and bones sparsely strewn, bare floor
+3: Penance Queen | 97 | Eye on stalk, yellow claws, wall holes, launchers on rock mounds
+4: Phantom Muspah | 90 | Armoured head, two huge arms, plain ice floor ringed by spikes
+5: Bouncer | 80 | Small red hound in fenced arena, skeletons, tiered stone stands, village behind
+6: Nezikchened | 55 | Ordinary red winged demon; lava, stalagmites and central boulder fit loosely
+
+wsmjd
+1: no | 30 | Tidy square arena, repeated identical red-streaked spikes, floating in void
+2: no | 60 | Small plain creature in ordinary fenced yard, blends with surrounding village
+3: no | 65 | Sleeping "Z" marks, worn cave with modest furniture and scattered bones
+4: no | 35 | Glowing yellow stacked-shell body is sharper than the plain cave
+5: Venenatis | 55 | Low-detail purple spider on irregular Wilderness-like ground with old walls
+6: no | 30 | Glowing green chest and boxy, symmetric ice arena with uniform spikes
+
+jcfjl
+1: no | 42 | Eyestalk and jointed legs well shaped; paired rocks look deliberately arranged
+2: Yama | 88 | Detailed wings, horns and axe; matching throne, pentagrams and lava
+3: Nezikchened | 73 | Old simple demon model; irregular cave, scattered bones, lava, standing stone
+4: Twig | 80 | Sleeping Z, stone club, old furniture, cage bars, plain cave walls
+5: Agrith-Naar | 82 | Old demon model; striped spikes, red-edged walls, distant throne, odd paving
+6: no | 30 | Glowing stacked body looks assembled; floor wide, empty and evenly speckled
+
+tkfmm
+1: no | 60 | dense layered vines and flowers, coherent edges, plain small human boss
+2: no | 45 | detailed palace with balcony, but bulb creature sits oddly on carpet
+3: no | 55 | sleeping troll with Z's, gnawed bones, crude furniture, simple cave walls
+4: no | 32 | purple cloud body with tendrils looks unrelated to the bleak ground
+5: no | 35 | small red hound among scattered skeletons, wood heap looks arbitrarily placed
+6: no | 45 | old-style red winged demon, but rocks, lava and skulls look hand-scattered
+
+pzrsl
+1: no | 40 | Bare uniform floor, no arena features; creature's glow unlike surroundings
+2: Vardorvis | 88 | Snow arena, broken pillars, blood-red strangler trees ringing it
+3: Venenatis | 48 | Purple legged blob on blended ash ground, ruined wall, dead trees
+4: no | 42 | Man-sized red figure lost in ordinary fenced village yard
+5: no | 55 | Red winged beast fits lava cave; central statue and stalagmites placed
+6: no | 62 | Sleeping giant with Z marks, hammer, benches, bloodstains and bones
+
+qmzzs
+1: Penance Queen | 96 | eye on stalk, teal shell, walled arena with cave mouths, launchers on rocks
+2: Nezikchened | 78 | red winged demon by standing boulder; old-style cave, lava, crude stalagmites
+3: no | 48 | plain old troll shape and Zs, but props look loosely scattered
+4: Ba-Ba | 97 | huge baboon, tiled court, golden statues, consistent detailed rubble and doorway
+5: Chaos Elemental | 96 | purple tentacled cloud on dark wilderness ground beside ruined castle wall
+6: no | 35 | stacked glowing horned body, empty uniform floor, no purposeful arena features
+
+dwszp
+1: no | 35 | Red-wrapped trees and blue-edged snow arena look newly made, too ornate
+2: no | 40 | Small plain red demon dwarfed by oversized red-striped spikes
+3: no | 35 | Tiny red beast in an ordinary fenced field, no arena
+4: no | 60 | Sleeping pale ogre with "Z" marks, hammer, sparse chairs and bones
+5: Hespori | 95 | Pink and yellow flower buds ringing a vine-covered dark green floor
+6: no | 30 | Purple fluffy blob with tentacles on bare dark ground
+
+nvcym
+1: no | 35 | Stacked horned body with glowing bands; plain, evenly speckled empty floor
+2: no | 64 | Plain small red hound; irregular, lived-in village, fences, bones, muddy ground
+3: no | 60 | Small plain human figure; dense, elaborate custom vines and flowers
+4: no | 76 | Sleeping "Z" animation, simple troll shape, rough cave walls, crude furniture
+5: Ba-Ba | 96 | Masked baboon, tiled red floor, golden statues, detailed ruined walls
+6: no | 35 | Smooth eye-stalk body, dark disc beneath, evenly scattered repeated spikes
+
+jvspx
+1: no | 38 | Stacked glowing body unlike anything around it; arena bare and empty
+2: Chaos Elemental | 95 | Purple tentacled cloud on dark wilderness slope beside grey castle wall
+3: no | 60 | Tiny plain human figure amid dense, consistently styled giant flowers
+4: no | 58 | Old simple red demon; worn gorge with natural, uneven scenery
+5: Yama | 77 | Clean detailed horned demon, matching pentagrams, lava and throne behind
+6: no | 62 | Sleeping Z's, stone hammer, broken furniture and bones in plain cave

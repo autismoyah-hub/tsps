@@ -1,0 +1,1 @@
+{"name": "Blown", "kind": "effect", "build": "build.py", "parts": {"burst": {"model": "burst.bin", "clip": "clips/burst/burst", "ambient": 30, "contrast": 60, "peers": [3206, 2378, 2976]}}}

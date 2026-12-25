@@ -1,0 +1,34 @@
+{
+ "name": "Heartwood mace",
+ "kind": "gear",
+ "build": "build.py",
+ "slot": "weapon",
+ "donor": 24417,
+ "male": "weapon-m.bin",
+ "female": "weapon-f.bin",
+ "inventory": "weapon-i.bin",
+ "wear": {
+  "hands": 7462,
+  "feet": 11836,
+  "head": 26382,
+  "body": 26384,
+  "legs": 26386
+ },
+ "peers": {
+  "Inquisitor's mace": 24417,
+  "Bone mace": 28792,
+  "Barronite mace": 25641
+ },
+ "icon": {
+  "zoom": 1700,
+  "angles": [
+   512,
+   1792,
+   0
+  ],
+  "offset": [
+   5,
+   5
+  ]
+ }
+}

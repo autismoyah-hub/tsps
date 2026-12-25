@@ -1,0 +1,25 @@
+{
+ "name": "Snig",
+ "kind": "creature",
+ "size": 3,
+ "ambient": 20,
+ "contrast": 20,
+ "build": "../build.py",
+ "models": [
+  "../model.bin"
+ ],
+ "peers": [
+  2098,
+  7416,
+  2096
+ ],
+ "spot": "grass",
+ "head": [
+  0,
+  326,
+  -100
+ ],
+ "clips": {
+  "idle": "../clips/tend"
+ }
+}

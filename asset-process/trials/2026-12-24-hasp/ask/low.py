@@ -1,0 +1,3 @@
+"""his second form, back to the doors, in the lair -> ask/pic/low1.png"""
+import json; from pathlib import Path; from PIL import Image; from osrskit import kinds, believed
+f=Path(believed.scene('lair@wake')); e=json.load(open(f/'ensemble.json')); print(e['actors']); e['actors'][0]['use']=str(Path('boss/low').resolve()); e['actors'][0]['clip']='idle'; g=Path('look/var/low1-lair'); g.mkdir(parents=True,exist_ok=True); json.dump(e,open(g/'ensemble.json','w')); a=kinds.fight(str(g)); w,h=a[0].size; c=Image.new('RGB',(w,2*h+4)); c.paste(a[0],(0,0)); c.paste(a[1],(0,h+4)); c.save('ask/pic/low1.png')

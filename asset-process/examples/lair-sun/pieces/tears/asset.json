@@ -1,0 +1,1 @@
+{"kind": "object", "name": "She weeps in her sleep", "size": [1, 1], "shape": 10, "ambient": 60, "contrast": 0, "models": ["model.bin"], "peers": [], "solid": true, "clips": {"idle": "clips/idle"}}

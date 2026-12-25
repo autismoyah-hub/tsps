@@ -1,0 +1,29 @@
+{
+ "name": "The Weeping Seam",
+ "kind": "creature",
+ "size": 5,
+ "scale": [
+  128,
+  128
+ ],
+ "ambient": 28,
+ "contrast": 28,
+ "build": "build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  14176,
+  10680,
+  11778
+ ],
+ "clips": {
+  "idle": "clips/idle",
+  "walk": "clips/walk",
+  "attack": "clips/attack",
+  "tears": "clips/tears",
+  "warn": "clips/warn",
+  "slam": "clips/slam",
+  "death": "clips/death"
+ }
+}

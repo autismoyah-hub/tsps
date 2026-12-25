@@ -1,0 +1,43 @@
+{
+ "name": "Sniglet",
+ "kind": "creature",
+ "size": 1,
+ "scale": [
+  34,
+  34,
+  34
+ ],
+ "ambient": 20,
+ "contrast": 20,
+ "build": "build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  12014,
+  8737,
+  12858
+ ],
+ "spot": "grass",
+ "clips": {
+  "idle": "../boss/clips/idle",
+  "walk": "clips/walk"
+ },
+ "item": {
+  "model": "item.bin",
+  "name": "Sniglet",
+  "examine": "He has not caught anything yet.",
+  "ambient": 20,
+  "contrast": 10,
+  "zoom": 941,
+  "offset": [
+   -4,
+   -16
+  ],
+  "angles": [
+   120,
+   200,
+   0
+  ]
+ }
+}

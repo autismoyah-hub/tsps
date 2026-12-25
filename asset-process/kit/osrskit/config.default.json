@@ -1,0 +1,13 @@
+{
+ "about": "Where this machine keeps what is not in Git. First existing candidate wins. Override per machine in config.local.json (same keys) or by OSRSKIT_<KEY> environment variables. ~ and %VARS% are expanded.",
+ "cache239": ["C:/osrs/cache239"],
+ "cache242": [],
+ "ui_states": [],
+ "client": ["@kit/bin/stage.exe"],
+ "items": ["@kit/bin/items.exe"],
+ "server_items": [],
+ "blender": ["C:/Program Files/Blender Foundation/Blender 5.2/blender.exe"],
+ "ffmpeg": [],
+ "python": [],
+ "scratch": ["~/osrskit-scratch"]
+}

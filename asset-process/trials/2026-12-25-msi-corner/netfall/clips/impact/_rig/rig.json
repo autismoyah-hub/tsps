@@ -1,0 +1,80 @@
+{
+ "name": "impact",
+ "base_id": 9000,
+ "groups": 8,
+ "joints": {
+  "net": {
+   "parent": "floor",
+   "origin": 0,
+   "pivot_labels": [
+    4
+   ],
+   "own_labels": [
+    3,
+    4
+   ],
+   "channels": {
+    "turn": {
+     "group": 1,
+     "kind": "turn",
+     "labels": 2
+    },
+    "scale": {
+     "group": 2,
+     "kind": "scale",
+     "labels": 2
+    },
+    "move": {
+     "group": 3,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "floor": {
+   "parent": null,
+   "origin": 4,
+   "pivot_labels": [
+    2
+   ],
+   "own_labels": [
+    1,
+    2
+   ],
+   "channels": {
+    "turn": {
+     "group": 5,
+     "kind": "turn",
+     "labels": 4
+    },
+    "move": {
+     "group": 6,
+     "kind": "move",
+     "labels": 4
+    },
+    "fade_net": {
+     "group": 7,
+     "kind": "alpha",
+     "labels": 1
+    }
+   }
+  }
+ },
+ "labels": {
+  "floor": 1,
+  "@floor": 2,
+  "net": 3,
+  "@net": 4
+ },
+ "face_labels": {},
+ "order": {
+  "child-first": 1
+ },
+ "kinds": {
+  "origin": 2,
+  "turn": 2,
+  "scale": 1,
+  "move": 2,
+  "alpha": 1
+ }
+}

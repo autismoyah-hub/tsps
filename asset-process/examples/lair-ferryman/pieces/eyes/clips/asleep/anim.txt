@@ -1,0 +1,6 @@
+asleep: base 9000, sequence id 1, frame group 1, 7 frames (5 distinct files), lengths [640, 8, 8, 8, 20, 16, 100], total 800 cycles = 16.00 s = 26.67 server ticks
+definition: priority 5 loop_frames 7 max_loops 99 precedence None priority_moving None restart 2
+  g 1 rotate    upe.turn           0,0,0 | 0,0,0 | -5,0,1 | -2,0,1 | -7,0,2 | -1,0,0 | 0,0,0   largest step   8.9 deg, fastest  0.9 deg/cycle
+  g 4 rotate    loe.turn           0,0,0 | 0,0,0 | 3,0,-1 | 1,0,0 | 5,0,-1 | 1,0,0 | 0,0,0   largest step   5.8 deg, fastest  0.7 deg/cycle
+  g 7 rotate    upw.turn           0,0,0 | 0,0,0 | -5,0,-1 | -2,0,-1 | -7,0,-2 | -1,0,0 | 0,0,0   largest step   8.9 deg, fastest  0.9 deg/cycle
+  g10 rotate    low.turn           0,0,0 | 0,0,0 | 3,0,1 | 1,0,0 | 5,0,1 | 1,0,0 | 0,0,0   largest step   5.8 deg, fastest  0.7 deg/cycle

@@ -1,0 +1,1 @@
+{"kind":"object","name":"block b","size":[2,2],"ambient":10,"contrast":10,"build":"../blocks.py","models":["model.bin"],"peers":[9332,1778,58649]}

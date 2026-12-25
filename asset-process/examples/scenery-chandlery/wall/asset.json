@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Chandlery wall", "size": [1, 1], "shape": 0, "ambient": 25, "contrast": 15, "merge_normals": true, "build": "build.py", "models": ["wall.bin"], "states": {"brace": {"models": ["brace.bin"]}, "brace2": {"models": ["brace2.bin"]}, "window": {"models": ["window.bin"]}}, "peers": [1902, 5634, 11516]}

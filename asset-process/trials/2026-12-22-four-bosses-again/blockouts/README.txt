@@ -1,0 +1,1 @@
+Best blockouts of the two not finished. cA2 the quill cage, cC the held breath, wB2 the cell of fingers, wA2 the padlock. Made by canary.py and r2.py (run them in this folder with the kit and this folder on PYTHONPATH). Picture: ../PIC-canary-warden.png

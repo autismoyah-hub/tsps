@@ -1,0 +1,16 @@
+c: base 9000, 44 groups {'origin': 11, 'turn': 11, 'move': 11, 'scale': 10, 'alpha': 1}, 11 joints, 22 named vertex labels, 0 face labels, 207 bytes; joint order {'child-first': 10}
+  t0             parent root         origin g0 pivot [4]  turn=g1(2), move=g2(2), scale=g3(2)
+  t1             parent root         origin g4 pivot [6]  turn=g5(2), move=g6(2), scale=g7(2)
+  t2             parent root         origin g8 pivot [8]  turn=g9(2), move=g10(2), scale=g11(2)
+  t3             parent root         origin g12 pivot [10]  turn=g13(2), move=g14(2), scale=g15(2)
+  t4             parent root         origin g16 pivot [12]  turn=g17(2), move=g18(2), scale=g19(2)
+  t5             parent root         origin g20 pivot [14]  turn=g21(2), move=g22(2), scale=g23(2)
+  t6             parent root         origin g24 pivot [16]  turn=g25(2), move=g26(2), scale=g27(2)
+  t7             parent root         origin g28 pivot [18]  turn=g29(2), move=g30(2), scale=g31(2)
+  t8             parent root         origin g32 pivot [20]  turn=g33(2), move=g34(2), scale=g35(2)
+  t9             parent root         origin g36 pivot [22]  turn=g37(2), move=g38(2), scale=g39(2)
+  root           parent None         origin g40 pivot [2]  turn=g41(22), move=g42(22), fade_all=g43(1)
+wrote clips_c\_rig\base_9000.dat and rig.json
+hit: base 9000, sequence id 1, frame group 1, 28 frames (28 distinct files), lengths [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], total 56 cycles = 1.12 s = 1.87 server ticks
+definition: priority 5 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips_c\hit

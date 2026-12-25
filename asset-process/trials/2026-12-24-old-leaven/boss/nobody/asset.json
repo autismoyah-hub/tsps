@@ -1,0 +1,1 @@
+{"name": "Proving trough", "kind": "creature", "size": 4, "ambient": 25, "contrast": 25, "models": ["model.bin"], "peers": [14860], "clips": {"idle": "../clips/idle"}}

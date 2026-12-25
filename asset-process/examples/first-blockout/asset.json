@@ -1,0 +1,3 @@
+{"name": "First blockout", "kind": "creature", "size": 1, "ambient": 20, "contrast": 20,
+ "build": "build.py", "models": ["model.bin"],
+ "peers": [4117, 12986, 12980], "clips": {}}

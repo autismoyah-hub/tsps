@@ -1,0 +1,40 @@
+{
+"name": "Old Dabb",
+"kind": "creature",
+"size": 1,
+"build": [
+"build.py",
+"moves.py"
+],
+"models": [
+"model.bin"
+],
+"recolor": [
+[
+6798,
+8408
+]
+],
+"head_models": [
+63,
+82
+],
+"clips": {
+"idle": "clips/idle",
+"walk": "clips/walk",
+"small": "clips/small",
+"mid": "clips/mid",
+"wide": "clips/wide",
+"point": "clips/point",
+"jump": "clips/jump",
+"hold": "clips/hold",
+"gone": "clips/gone"
+},
+"peers": [
+10612,
+4065,
+14892
+],
+"fights": false,
+"says": "Did I ever tell you about the one that got away?"
+}

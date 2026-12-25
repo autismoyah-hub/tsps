@@ -1,0 +1,1 @@
+{"name": "Everybody's jar", "kind": "object", "build": "build.py", "size": [1, 1], "ambient": 15, "contrast": 15, "models": ["model.bin"], "peers": [43903, 54481, 46343]}

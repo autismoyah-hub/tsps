@@ -1,0 +1,38 @@
+{
+"name": "The One That Got Away",
+"kind": "creature",
+"size": 5,
+"scale": [
+148,
+148
+],
+"ambient": 25,
+"contrast": 22,
+"build": "build.py",
+"models": [
+"model.bin"
+],
+"peers": [
+15497,
+2042,
+13657
+],
+"clips": {
+"idle": "clips/idle",
+"walk": "clips/walk",
+"attack": "clips/attack",
+"snap_warn": "clips/snap_warn",
+"snap": "clips/snap",
+"spit_warn": "clips/spit_warn",
+"spit": "clips/spit",
+"fall_warn": "clips/fall_warn",
+"fall": "clips/fall",
+"swell_warn": "clips/swell_warn",
+"swell": "clips/swell",
+"block": "clips/block",
+"half": "clips/half",
+"wake": "clips/wake",
+"death": "clips/death"
+},
+"meant": {"*": "inside", "death": "lost drawn"}
+}

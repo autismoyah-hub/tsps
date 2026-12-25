@@ -1,0 +1,110 @@
+{
+ "name": "projectile",
+ "base_id": 9000,
+ "groups": 12,
+ "joints": {
+  "lead": {
+   "parent": "floor",
+   "origin": 0,
+   "pivot_labels": [
+    4
+   ],
+   "own_labels": [
+    3,
+    4
+   ],
+   "channels": {
+    "turn": {
+     "group": 1,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 2,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "spray": {
+   "parent": "floor",
+   "origin": 3,
+   "pivot_labels": [
+    6
+   ],
+   "own_labels": [
+    5,
+    6
+   ],
+   "channels": {
+    "turn": {
+     "group": 4,
+     "kind": "turn",
+     "labels": 2
+    },
+    "scale": {
+     "group": 5,
+     "kind": "scale",
+     "labels": 2
+    },
+    "move": {
+     "group": 6,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "floor": {
+   "parent": null,
+   "origin": 7,
+   "pivot_labels": [
+    2
+   ],
+   "own_labels": [
+    1,
+    2
+   ],
+   "channels": {
+    "turn": {
+     "group": 8,
+     "kind": "turn",
+     "labels": 6
+    },
+    "move": {
+     "group": 9,
+     "kind": "move",
+     "labels": 6
+    },
+    "fade_solid": {
+     "group": 10,
+     "kind": "alpha",
+     "labels": 1
+    },
+    "fade_spray": {
+     "group": 11,
+     "kind": "alpha",
+     "labels": 1
+    }
+   }
+  }
+ },
+ "labels": {
+  "floor": 1,
+  "@floor": 2,
+  "lead": 3,
+  "@lead": 4,
+  "spray": 5,
+  "@spray": 6
+ },
+ "face_labels": {},
+ "order": {
+  "child-first": 2
+ },
+ "kinds": {
+  "origin": 3,
+  "turn": 3,
+  "move": 3,
+  "scale": 1,
+  "alpha": 2
+ }
+}

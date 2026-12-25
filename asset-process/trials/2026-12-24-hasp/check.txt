@@ -1,0 +1,43 @@
+THE FIRST FORM (boss), all clips on its body; those of the second are wrong there and are never played on it
+WHAT A PLAYER WOULD SEE (times over what nine in ten of the game's own show; over 3 anybody sees it):
+  28.9  give: in the ground: chest, head, handL: 32% of him is not there, 163 units deep (head, handL, foreL gone altogether), at cycle 42, for 78 of 180
+  23.4  pound: in the ground: foreL, handL, footL: 26% of him is not there, 151 units deep (foreL, handL, footL, shinL gone altogether), at cycle 9, for 81 of 90
+  22.6  fling_warn: in the ground: shinL, footL, armL: 25% of him is not there, 170 units deep (shinL, footL, armL, foreL gone altogether), at cycle 48, for 120 of 120
+  19.2  fling: in the ground: shinL, handR, footL: 21% of him is not there, 173 units deep (shinL, handR, footL gone altogether), at cycle 48, for 60 of 60
+  17.3  pound_warn: in the ground: shinL, footL, footR: 19% of him is not there, 154 units deep (shinL, footL, footR gone altogether), at cycle 18, for 75 of 210
+  15.3  idle_low: in the ground: shinL, footL, footR: 17% of him is not there, 151 units deep (shinL, footL, footR gone altogether), at cycle 57, for 120 of 120
+  14.7  drum_warn: in the ground: shinL, footL, footR: 16% of him is not there, 151 units deep (shinL, footL, footR gone altogether), at cycle 171, for 180 of 180
+  14.7  drum: in the ground: shinL, footL, footR: 16% of him is not there, 150 units deep (shinL, footL, footR gone altogether), at cycle 42, for 60 of 60
+  14.4  block_low: in the ground: shinL, footL, footR: 16% of him is not there, 150 units deep (shinL, footL, footR gone altogether), at cycle 0, for 36 of 36
+   8.5  death: he JUMPS by 94% of his height as it begins, even from the nearest pose (the idle)
+   8.5  block_low: he JUMPS by 94% of his height as it begins, even from the nearest pose (the idle)
+   5.8  death: in the ground: shinL, thighL, thighR: 25% of him is not there, 202 units deep (shinL, thighL, thighR, shinR gone altogether), at cycle 144, for 300 of 300
+        and 16 smaller ones: osrs.py health boss
+Hasp {'tris': 906, 'verts': 532, 'shells': 19, 'shells_1pct': 7, 'open_edges': 118, 'bad_edges': 0} inward folds 0.029 crossing faces at rest 302
+stands 304 high (1.6 players), 425 long; half of the real bosses of 3 tiles that are longer than high stand 220 to 330
+how it is made (new real creatures, tenth to ninetieth): loose 0.69 (0.00 to 0.52) <- stuck on: grow it out of the skin (hole, spike); ringed 0.04 (0.03 to 0.12); six 0.62 (0.27 to 0.41) <- a lattice: knit; hubs 0.00 (0.08 to 0.17); lower leg 8 corners, fills 0.70 of its box (slim beasts 4 to 6 corners; a diamond fills .50)
+legs, each from the front (`osrs.py legs`): 11 corners, two longest sides 0.24 of the round; 10 corners, two longest sides 0.42 of the round; real 4 to 7.5 and 0.35 to 0.51 <- a pipe: s.leg
+paint: from face to face inside one paint the lightness jumps 1.2 steps; new real ones of two and three tiles 0.4 to 2.0, the middle one 1.1
+   81 crossings between handR and handR near (x, up, back) [46, 86, -111], both sides together
+
+THE SECOND FORM (boss/low), the same the other way round
+WHAT A PLAYER WOULD SEE (times over what nine in ten of the game's own show; over 3 anybody sees it):
+   2.3  attack: he JUMPS by 25% of his height as it begins, even from the nearest pose (the idle)
+   1.1  give: one looks INTO him at thighL, shinL, thighR: a hole, 1.7% of him, at cycle 21, for 30 of 180
+Hasp, his back to the doors {'tris': 906, 'verts': 532, 'shells': 19, 'shells_1pct': 13, 'open_edges': 118, 'bad_edges': 0} inward folds 0.017 crossing faces at rest 258
+stands 354 high (1.9 players), 413 long; half of the real bosses of 3 tiles that are longer than high stand 220 to 330
+how it is made (new real creatures, tenth to ninetieth): loose 0.69 (0.00 to 0.52) <- stuck on: grow it out of the skin (hole, spike); ringed 0.12 (0.03 to 0.12); six 0.62 (0.27 to 0.41) <- a lattice: knit; hubs 0.00 (0.08 to 0.17); lower leg 12 corners, fills 0.75 of its box (slim beasts 4 to 6 corners; a diamond fills .50)
+legs, each from the front (`osrs.py legs`): 9 corners, two longest sides 0.31 of the round; 10 corners, two longest sides 0.32 of the round; real 4 to 7.5 and 0.35 to 0.51
+paint: from face to face inside one paint the lightness jumps 1.2 steps; new real ones of two and three tiles 0.4 to 2.0, the middle one 1.1
+   78 crossings between handL and handL near (x, up, back) [146, 119, -38], both sides together
+   78 crossings between handR and handR near (x, up, back) [146, 119, -38], both sides together
+   30 crossings between chest and armL near (x, up, back) [117, 314, 6], both sides together
+   30 crossings between chest and armR near (x, up, back) [117, 314, 6], both sides together
+   16 crossings between shinL and footL near (x, up, back) [62, 29, -7], both sides together
+   16 crossings between shinR and footR near (x, up, back) [62, 29, -7], both sides together
+what gives ours away in a blind line-up (craft/blind.md), against 110 real creatures and the peers:
+  ok   separate pieces 15, the largest 42% of the surface; 6 real in 10 are one piece, 9 in 10 have 15 or fewer; peers: Slagilith 21, Headless Beast (hard) 6, The Everlasting 1
+  ok   0% of the surface in patches of paint too small to be a field; real: middle 6%, nine in ten under 21%; peers: Slagilith 0.02, Headless Beast (hard) 0.05, The Everlasting 0.07
+  ok   ground shadow no; 1 real in 3 has one; peers: Slagilith True, Headless Beast (hard) True, The Everlasting True
+
+idle: 120 cycles, 40 keys {'stretch_p99': 1.33, 'over_2x': 3, 'widest': 0.051, 'lowest': [-11.0, -7.0], 'worst': [{'key': 29, 'labels': ['chest', 'head'], 'rest': 11.7, 'opens': 23.7}, {'key': 28, 'labels': ['chest', 'head'], 'rest': 13.9, 'opens': 18.5}, {'key': 29, 'labels': ['thighR', 'shinR'], 'rest': 73.1, 'opens': 17.5}, {'key': 29, 'labels': ['thighR', 'shinR'], 'rest': 82.4, 'opens': 17.2}

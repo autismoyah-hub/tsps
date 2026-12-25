@@ -1,0 +1,35 @@
+{
+ "name": "Tannin's mug",
+ "kind": "gear",
+ "build": "build.py",
+ "slot": "weapon",
+ "donor": 1381,
+ "male": "weapon-m.bin",
+ "female": "weapon-f.bin",
+ "inventory": "weapon-i.bin",
+ "peers": {
+  "The emote's own mug": 4032,
+  "Staff of fire": 1387,
+  "Skull sceptre": 9013
+ },
+ "anims": {
+  "stand": 808,
+  "walk": 819,
+  "run": 824,
+  "attack": 422,
+  "block": 424,
+  "drink": 7131
+ },
+ "icon": {
+  "zoom": 2141,
+  "angles": [
+   200,
+   1900,
+   0
+  ],
+  "offset": [
+   -6,
+   0
+  ]
+ }
+}

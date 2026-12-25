@@ -1,0 +1,39 @@
+{
+ "name": "Skylight",
+ "kind": "creature",
+ "size": 1,
+ "scale": [
+  23,
+  23
+ ],
+ "ambient": 25,
+ "contrast": 25,
+ "build": "build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  15429,
+  12014,
+  12858
+ ],
+ "clips": {
+  "idle": "clips/idle",
+  "walk": "clips/walk"
+ },
+ "item": {
+  "model": "item.bin",
+  "name": "Skylight",
+  "examine": "Nobody is home, but they left it on.",
+  "zoom": 3780,
+  "angles": [
+   120,
+   1830,
+   0
+  ],
+  "offset": [
+   3,
+   -33
+  ]
+ }
+}

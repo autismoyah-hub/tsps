@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Lamp", "size": [2, 1], "shape": 10, "ambient": 44, "contrast": 20, "models": ["model.bin"], "peers": [], "solid": true, "states": {"dark": {"models": ["dark.bin"]}}}

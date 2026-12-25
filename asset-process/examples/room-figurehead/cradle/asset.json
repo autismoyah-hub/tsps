@@ -1,0 +1,1 @@
+{"kind":"object","name":"Sea cradle","size":[3,3],"ambient":20,"contrast":15,"build":"build.py","models":["model.bin"],"states":{"bare":{"models":["bare.bin"]}},"clips":{"idle":"clips/idle"},"peers":[59905,9332]}

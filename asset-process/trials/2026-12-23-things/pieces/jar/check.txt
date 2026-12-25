@@ -1,0 +1,3 @@
+Everybody's jar: 366 faces, x -55..62  up -0..149  back -60..62 over all poses; 0.78 players high; crossing faces 120 (peers [2, 0, 0])
+   4 parts that count, the largest 85%, three 98% of the surface; peers: 1 100% 100%; 2 98% 100%; 1 100% 100%
+no fault found; this is not a judgement of how it looks

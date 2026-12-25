@@ -1,0 +1,57 @@
+{
+ "name": "Gaolkey",
+ "kind": "gear",
+ "build": [
+  "build.py",
+  "moves.py"
+ ],
+ "slot": "weapon",
+ "donor": 28338,
+ "male": "weapon-m.bin",
+ "female": "weapon-f.bin",
+ "inventory": "weapon-i.bin",
+ "wear": {
+  "hands": 7462,
+  "feet": 11836,
+  "head": 26382,
+  "body": 26384,
+  "legs": 26386
+ },
+ "peers": {
+  "Soulreaper axe": 28338,
+  "Scythe of vitur": 22325,
+  "Elder maul": 21003,
+  "Bandos godsword": 11804
+ },
+ "anims": {
+  "stand": "clips/stand",
+  "walk": "clips/walk",
+  "run": "clips/run",
+  "attack": "clips/attack",
+  "block": 424,
+  "special": "clips/special"
+ },
+ "icon": {
+  "zoom": 2955,
+  "angles": [
+   512,
+   1792,
+   0
+  ],
+  "offset": [
+   -6,
+   11
+  ]
+ },
+ "peer_anims": {
+  "Soulreaper axe": {
+   "special": 10173
+  },
+  "Elder maul": {
+   "special": 11124
+  },
+  "Bandos godsword": {
+   "special": 7642
+  }
+ }
+}

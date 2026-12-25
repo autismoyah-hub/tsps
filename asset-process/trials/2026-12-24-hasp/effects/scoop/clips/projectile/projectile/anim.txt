@@ -1,0 +1,4 @@
+projectile: base 9000, sequence id 1, frame group 1, 15 frames (15 distinct files), lengths [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], total 30 cycles = 0.60 s = 1.00 server ticks
+definition: priority 5 loop_frames 15 max_loops 99 precedence None priority_moving None restart 2
+  g 1 rotate    clot.turn          0,0,0 | -17,0,-9 | -34,0,-17 | -51,0,-26 | -68,0,-34 | -85,0,-43 | -102,0,-51 | -119,0,-60 | 119,0,-68 | 102,0,-77 | 85,0,-85 | 68,0,-94 | 51,0,-102 | 34,0,-111 | 17,0,-119   largest step 167.6 deg, fastest 83.8 deg/cycle
+  g 4 rotate    tail.turn          0,0,0 | 0,0,-17 | 0,0,-34 | 0,0,-51 | 0,0,-68 | 0,0,-85 | 0,0,-102 | 0,0,-119 | 0,0,119 | 0,0,102 | 0,0,85 | 0,0,68 | 0,0,51 | 0,0,34 | 0,0,17   largest step  25.3 deg, fastest 12.7 deg/cycle

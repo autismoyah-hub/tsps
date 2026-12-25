@@ -1,0 +1,14 @@
+{
+ "name": "Stonebough",
+ "kind": "gear",
+ "build": "build.py",
+ "style": "ranged",
+ "pieces": {
+  "head": {"donor": 26382, "male": "head-m.bin", "female": "head-f.bin", "inventory": "head-i.bin"},
+  "body": {"donor": 27229, "male": "body-m.bin", "female": "body-f.bin", "inventory": "body-i.bin"},
+  "legs": {"donor": 27232, "male": "legs-m.bin", "female": "legs-f.bin", "inventory": "legs-i.bin"}
+ },
+ "wear": {"hands": 7462, "feet": 11836},
+ "peers": {"Masori": [27235, 27238, 27241], "Eclipse moon": [29010, 29004, 29007], "Hueycoatl": [30073, 30076, 30079]},
+ "lineup": {"Hueycoatl": [30073, 30076, 30079], "Eclipse moon": [29010, 29004, 29007], "Blue moon": [29019, 29013, 29016], "Sunfire": [28933, 28936, 28939], "Oathplate": [30750, 30753, 30756], "Blood moon": [29028, 29022, 29025]}
+}

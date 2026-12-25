@@ -1,0 +1,60 @@
+Marsh dragonfly {'tris': 562, 'verts': 350, 'shells': 24, 'shells_1pct': 14, 'open_edges': 84, 'bad_edges': 0} inward folds 0.049 crossing faces at rest 116
+how it is made (new real creatures, tenth to ninetieth): loose 0.57 (0.00 to 0.52) <- stuck on: grow it out of the skin (hole, spike); ringed 0.05 (0.03 to 0.12); six 0.61 (0.27 to 0.41) <- a lattice: knit; hubs 0.00 (0.08 to 0.17); lower leg 5.5 corners, fills 0.51 of its box (slim beasts 4 to 6 corners; a diamond fills .50)
+paint: from face to face inside one paint the lightness jumps 0.4 steps; new real ones of two and three tiles 0.4 to 2.0, the middle one 1.1
+   24 crossings between head and head near (x, up, back) [8, 130, -60], both sides together
+   12 crossings between body and l1L near (x, up, back) [12, 111, -25], both sides together
+   12 crossings between body and l1R near (x, up, back) [12, 111, -25], both sides together
+   10 crossings between body and l2L near (x, up, back) [11, 110, -1], both sides together
+   10 crossings between body and l2R near (x, up, back) [11, 110, -1], both sides together
+   10 crossings between ab4 and ab4 near (x, up, back) [3, 132, 154], both sides together
+what gives ours away in a blind line-up (craft/blind.md), against 110 real creatures and the peers:
+  LOOK separate pieces 22, the largest 55% of the surface; 6 real in 10 are one piece, 9 in 10 have 15 or fewer; peers: Dire bat 1, Albatross 1, Giant wasp 1
+  ok   4% of the surface in patches of paint too small to be a field; real: middle 6%, nine in ten under 21%; peers: Dire bat 0.02, Albatross 0.0, Giant wasp 0.02
+  ok   ground shadow no; 1 real in 3 has one; peers: Dire bat False, Albatross False, Giant wasp False
+
+idle: 144 cycles, 72 keys {'stretch_p99': 1.59, 'over_2x': 0, 'widest': 0.015, 'lowest': [42.0, 76.0], 'worst': [], 'folded_over': 5, 'folded_at': 'key 48: l0L 3, l0R 1, l2R 1'}
+   real 15757: over_2x 12 widest 0.099 folded 40 lowest [84.9, 135.6]
+   real 15224: over_2x 0 widest 0.047 folded 9 lowest [147.0, 188.4]
+   real 15438: over_2x 0 widest 0.026 folded 4 lowest [103.2, 112.0]
+   crossing faces 81 at key 41 ; most: body and head 13, body and l1L 12, body and l1R 12, body and l2L 10
+   real worst 46
+
+walk: 48 cycles, 24 keys {'stretch_p99': 1.61, 'over_2x': 0, 'widest': 0.013, 'lowest': [65.0, 76.0], 'worst': [], 'folded_over': 3, 'folded_at': 'key 8: head 1, whL 1, whR 1', 'slip': {'travel': 4, 'planted_speed_by_foot': [0.0, 0.0, 0.0, 0.0]}}
+   real 15757: over_2x 12 widest 0.099 folded 40 lowest [84.9, 135.6] slip [7.66, None]
+   real 15224: over_2x 0 widest 0.047 folded 9 lowest [147.0, 188.4] slip [0.0, 0.0]
+   real 15438: over_2x 0 widest 0.026 folded 4 lowest [103.2, 112.0] slip []
+   crossing faces 61 at key 13 ; most: body and l1L 12, body and l1R 12, body and l2L 10, body and l2R 10
+   real worst 46
+
+attack: 56 cycles, 28 keys {'stretch_p99': 2.09, 'over_2x': 0, 'widest': 0.014, 'lowest': [-8.0, 82.0], 'worst': [], 'folded_over': 13, 'folded_at': 'key 19: l0R 3, l2R 3, wfR 2'}
+   real 15757: over_2x 12 widest 0.099 folded 40 lowest [84.9, 135.6] slip [7.66, None]
+   real 15224: over_2x 0 widest 0.047 folded 9 lowest [147.0, 188.4] slip [0.0, 0.0]
+   real 15438: over_2x 0 widest 0.026 folded 4 lowest [103.2, 112.0] slip []
+   crossing faces 109 at key 19 ; most: body and l1L 14, body and l1R 14, head and l0R 14, body and l2R 12
+   strike: the furthest point moves 2.02 body heights in one key, at cycle 24 (43% of the clip); at most 1.11 a key before it. Real ones measured: 0.23 to 1.06
+   it lands 51 to 60 units over the floor (a player is 190 tall), 0.6 tiles in front of its middle; its own edge is at 1, the player stands on the tile beyond
+   weight: half of the body gets 1.06 body heights from its stand, 7.1% a cycle; the foot that moves most 1.47. Half of the real ones with two legs: 0.14 to 0.42, 0.6 to 2.1%, 0.01 to 0.35
+   real worst 46
+
+defend: 42 cycles, 21 keys {'stretch_p99': 1.73, 'over_2x': 0, 'widest': 0.012, 'lowest': [35.0, 77.0], 'worst': [], 'folded_over': 13, 'folded_at': 'key 4: l2R 3, ab4 2, l1L 2'}
+   real 15757: over_2x 12 widest 0.099 folded 40 lowest [84.9, 135.6] slip [7.66, None]
+   real 15224: over_2x 0 widest 0.047 folded 9 lowest [147.0, 188.4] slip [0.0, 0.0]
+   real 15438: over_2x 0 widest 0.026 folded 4 lowest [103.2, 112.0] slip []
+   crossing faces 79 at key 3 ; most: body and l1L 14, body and l1R 14, body and l0L 12, body and l2L 10
+   real worst 46
+
+death: 112 cycles, 37 keys {'stretch_p99': 2.14, 'over_2x': 0, 'widest': 0.019, 'lowest': [1.0, 94.0], 'worst': [], 'folded_over': 13, 'folded_at': 'key 12: l2R 4, l2L 3, l0L 2'}
+   real 15757: over_2x 12 widest 0.099 folded 40 lowest [84.9, 135.6] slip [7.66, None]
+   real 15224: over_2x 0 widest 0.047 folded 9 lowest [147.0, 188.4] slip [0.0, 0.0]
+   real 15438: over_2x 0 widest 0.026 folded 4 lowest [103.2, 112.0] slip []
+   crossing faces 75 at key 15 ; most: body and l1L 14, body and l1R 14, body and l0R 12, body and l0L 10
+   ends at 130% of standing height (its highest point, a thing on its back included); the peers: Dire bat 36%, Albatross 40%, Giant wasp 58%
+   real worst 46
+
+joins (the client cuts from one pose to the next, it never blends): idle moves at most 110 units between its own keys
+   idle to walk: 27 to 141 units; walk back to the first idle pose: 85
+   idle to attack: 3 to 136 units; attack back to the first idle pose: 59
+   idle to defend: 3 to 136 units; defend back to the first idle pose: 3
+   idle to death: 14 to 128 units; death back to the first idle pose: 325
+
+BAD 84 open edges: holes, unless they are meant sheets or pieces rooted in the skin

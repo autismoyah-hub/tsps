@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Fire", "size": [1, 1], "shape": 10, "ambient": 110, "contrast": 0, "models": ["model.bin"], "peers": [], "solid": false, "clips": {"idle": "clips/burn"}}

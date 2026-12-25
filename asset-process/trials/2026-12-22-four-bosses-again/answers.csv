@@ -1,0 +1,259 @@
+stage,piece_and_seed,sheet,ours_or_control_at,pick,sure,result,words
+memory-bare,a: cA pC wB dA,mfdnch,-,"KEEP pC ""boulder-backed teal crab"", wB ""red demon holding orange orb""",-,remembered,"FORGET dA ""blue-grey brown-crested brute"""
+memory-bare,b: cC pB wA dB,jjcjhn,-,"KEEP dB ""frog with stone-block head"", cC ""orange sphere, yellow spiky rider""",-,remembered,FORGET pB
+memory-bare,c: cA pB wA dB,bpcmhn,-,"KEEP dB ""blue frog, cream cap"", wA ""padlock-shaped creature"", cA ""yellow spider, dark legs""",-,remembered,
+memory-bare,d: cC pC wB dA,dfbmhd,-,"KEEP wB ""red crouching demon holding orange"", pC ""blue-legged rock-shelled walker"", cC ""yellow creature on orange ball""",-,remembered,
+memory-bare,e: cC pC wA dA,mcpmdg,-,"KEEP pC ""brown boulder, teal legs"", cC ""orange ball, yellow creature""",-,remembered,
+memory-bare,f: cA pB wB dB,cfcdkc,-,"KEEP dB ""pale-blue ape, white hood"", wB ""red crab, orange core"", cA ""yellow blob, dangling legs""",-,remembered,
+memory,g: cA2 pC2 wA2 dA2,dqqjkg,-,"KEEP pC2 ""teal clamshell red maw"", dA2 ""blue giant raised arms""",-,remembered,
+memory,h: cC pC2 wB2 dA2,hgqdhm,-,"KEEP pC2 ""teal frog, brown parasol hat"", dA2 ""blue giant, raised brown arms"", cC ""yellow bird on orange ball""",-,remembered,
+memory,i: cA2 wA2 wB2 dB,rsnbck,-,"KEEP dB ""blue ape, white-capped"", cA2 ""yellow horned spider-thing""",-,remembered,
+memory,j: cC wA2 dA2 pC2,bmdkts,-,"KEEP pC2 ""teal frog, red maw"", cC ""orange ball, yellow crowned"", dA2 ""blue handstanding troll""",-,remembered,
+bare,pC2-1,rkfdkd,3,2,70,not found,Drake: jagged shards
+bare,dA2-1,dqdbff,3,3,60,found,"FOUND: smooth rounded blob, head torso hips merge, thin even limbs, tiny claws, blocky tube legs, hard seam at the waist"
+bare,wB2-1,frsgdk,2,2,80,found,"FOUND: comb-like fingers look added on, loose flat boxy slabs on the red body"
+bare,cA2-1,gfrbsk,1,4,70,not found,Avatar of Destruction
+bare,dA2-2,ngjhhg,3,2,75,not found,gryphon
+bare,pC2-2,hsrggd,2,4,70,not found,Balance Elemental
+bare,wB2-2,kndfqn,3,3,60,found,"FOUND: smooth single red block, big blank areas; bone hands thin, stacked, added on"
+bare,cA2-2,ctgnph,1,4,70,not found,Avatar of Creation
+bare,cC-2,nsdmbq,4,3,60,not found,Drake
+bare,pC2-3,dqqhjh,4,2,85,not found,Shadow Wyrm
+bare,dA2-3,rpckjq,1,2,75,not found,Inadequacy
+bare,cA2-3,bgrbff,2,4,70,not found,Drake
+bare,cC-3,jphbrf,2,4,70,not found,gryphon
+old8,pel1 2001,xxdvrs,4,3,70,not found,gryphon
+old8,down1 5,shqcxg,1,2,80,not found,Inadequacy
+old8,pel1 2003,npfwnr,4,4,85,found,"FOUND: evenly sliced near-identical ribs, clean flat rim, teal body hangs beneath like a separate piece"
+old8,down1 9952,hmdfjq,2,3,70,not found,gryphon
+old8,pel1 2002,rkvqfk,1,4,70,not found,Avatar of Creation
+old8,down1 8,dsdkqr,4,3,70,not found,Shadow Wyrm
+old8,pel1 2004,xwqnfd,4,2,60,not found,Avatar of Destruction
+old8,down1 12951,ksrdjv,3,3,80,found,"FOUND: upside-down looks like a pose error; flat smooth-shaded blob, soft undetailed hands, feet, head"
+old8,pel2 2005,wwwqpz,2,3,55,not found,Avatar of Destruction
+old8,down2 12953,qnftzs,1,2,70,not found,Shadow Wyrm
+old8,pel2 2006,gnzxzd,4,3,60,not found,Avatar of Creation
+old8,down2 21493,gfddmz,4,3,70,not found,Inadequacy
+old8,pel2 2007,ckpnbp,3,3,70,found,"FOUND: one big plain pink shell, symmetric smooth wedge panels, flat teal rim; no painted detail, wear or asymmetry"
+old8,down2 21494,scsbzd,3,3,70,found,"FOUND: large uniform planes, hard simple facets; brown sleeves and cuffs plain banded tubes"
+old8,pel2 2008,mrvddw,2,3,55,not found,gryphon
+old8,down2 21495,swbnxm,4,3,55,not found,Avatar of Creation
+fresh,Pelagios 7101,hkvcnq,2,3,70,not found,gryphon
+fresh,Pelagios 7102,zwtpbq,4,3,70,not found,Balance Elemental
+fresh,Pelagios 7103,mfsqks,2,2,80,found,FOUND: smooth rounded clamshell with radial ridges and a clean teal rim; legs and neck simple blobs; lighting too even
+fresh,Pelagios 7104,zhtnvp,3,4,80,not found,Inadequacy
+fresh,Pelagios 7105,qcwjpc,4,2,85,not found,Mutated Tortoise
+fresh,Pelagios 7106,rntdkk,1,3,70,not found,Balance Elemental
+fresh,Pelagios 7107,fgxwch,4,3,65,not found,Shadow Wyrm
+fresh,Pelagios 7108,gxjpxh,1,4,70,not found,Shadow Wyrm
+fresh,Downcast 7201,vvjqxn,3,2,55,not found,Inadequacy
+fresh,Downcast 7202,kvwpmw,2,3,55,not found,gryphon
+fresh,Downcast 7203,fsjnps,4,2,70,not found,Avatar of Creation
+fresh,Downcast 7204,brbggn,2,3,70,not found,gryphon
+fresh,Downcast 7205,sjzvpr,3,3,80,found,"FOUND: upside-down pose, brown blocks oversized and flat-shaded, hands pointed wedges, uniform smooth faceting"
+fresh,Downcast 7206,cgfhdf,2,3,40,not found,Avatar of Destruction
+fresh,Downcast 7207,bndssx,3,4,70,not found,Shadow Wyrm
+fresh,Downcast 7208,mffzrw,4,4,80,found,"FOUND: large flat polygons, brown sleeves plain blocks with cuffs bolted on, rigid handstand"
+control,Pelagios 7101 (8612),zrzqfj,2,2,75,found,PICKED
+control,Pelagios 7102 (12465),pdqmqb,4,2,70,not found,gryphon
+control,Pelagios 7103 (14860),cbdmcd,2,2,70,found,PICKED
+control,Pelagios 7104 (10521),pwnrkj,3,3,60,found,PICKED
+control,Pelagios 7105 (13528),qrdqrt,4,3,55,not found,Avatar of Destruction
+control,Pelagios 7106 (12585),gpfmfr,1,4,70,not found,Avatar of Creation
+control,Pelagios 7107 (3473),rqvvxg,4,4,70,found,PICKED
+control,Pelagios 7108 (12465),spfxfw,1,3,70,not found,Avatar of Destruction
+control,Downcast 7201 (12465),nzzwwb,3,2,80,not found,Inadequacy
+control,Downcast 7202 (10521),ztxjpf,2,2,60,found,PICKED
+control,Downcast 7203 (3473),wmmwrr,4,2,60,not found,Avatar of Creation
+control,Downcast 7204 (8612),ccppfj,2,4,70,not found,Inadequacy
+control,Downcast 7205 (12585),vxkzzx,3,4,70,not found,Mutated Tortoise
+control,Downcast 7206 (10520),wnnsbx,2,4,70,not found,Mutated Tortoise
+control,Downcast 7207 (13528),dkkjkh,3,3,60,found,PICKED
+control,Downcast 7208 (14860),jxscdw,4,3,40,not found,Mutated Tortoise
+memory-final,Pelagios 21,hwbdqx,12,"KEEP ""purple shell, teal crab legs""",-,remembered,
+memory-final,Pelagios 22,tnvcjb,2,"KEEP ""pink shell, teal legs""",-,remembered,
+memory-final,Pelagios 23,xqkrbs,3,"KEEP first ""giant purple-shell teal-legged crab""",-,remembered,
+memory-final,Downcast green 21,rkfmzt,12,"KEEP ""handstanding green ogre""",-,remembered,
+memory-final,Downcast green 22,mzpdgw,2,neither kept nor forgotten,-,not among the four,
+memory-final,Downcast green 23,ghtvnf,3,neither kept nor forgotten,-,not among the four,
+memory-final,Downcast pale 21,pdcjwt,12,"KEEP ""handstanding red-green creature""",-,remembered,
+memory-final,Downcast pale 22,zqfgmb,2,neither kept nor forgotten,-,not among the four,
+memory-final,Downcast pale 23,nvtrkd,3,"KEEP ""upside-down red-sleeved zombie""",-,remembered,
+fresh2,DowncastPale 7301,qscxpc,1,4,70,not found,gryphon
+fresh2,DowncastPale 7302,dnnqqx,1,4,80,not found,Avatar of Creation
+fresh2,DowncastPale 7305,ckdrzf,4,3,45,not found,Avatar of Destruction
+fresh2,DowncastPale 7306,pqzwks,3,3,70,found,"FOUND: ""upside-down pose is fine"", flat sparsely faceted pale torso and head, uniform red legs and arms with simple cuffs, generic"
+fresh2,DowncastPale 7308,wmhnzx,4,3,55,not found,Avatar of Destruction
+fresh2,DowncastPale 7309,dgswgq,4,3,60,not found,Mutated Tortoise
+fresh2,DowncastPale 7310,txggdn,1,3,70,not found,Shadow Wyrm
+fresh2,DowncastPale 7312,fvcnmc,1,3,55,not found,gryphon
+control2,DowncastPale 7301 (12585),ttbxfw,1,4,70,not found,gryphon
+control2,DowncastPale 7302 (3473),dqgnwf,1,3,70,not found,gryphon
+control2,DowncastPale 7305 (13528),rqrrkz,4,2,70,not found,Avatar of Creation
+control2,DowncastPale 7306 (8612),dbzjjx,3,4,70,not found,Balance Elemental
+control2,DowncastPale 7308 (10520),gthdkq,4,4,60,found,PICKED
+control2,DowncastPale 7309 (10521),hbxqjz,4,3,70,not found,Mutated Tortoise
+control2,DowncastPale 7310 (14860),rddkcz,1,4,70,not found,Drake
+control2,DowncastPale 7312 (12465),fjfzpg,1,4,60,not found,Avatar of Creation
+walk,Pelagios 811,w98b021,1,4,60,not found,Inadequacy
+walk,Pelagios 812,wad7a2c,1,3,60,not found,Shadow Wyrm
+walk,Pelagios 813,wccf6e3,1,3,55,not found,Avatar of Destruction
+walk,Pelagios 814,wfb230a,3,4,70,not found,Inadequacy
+walk,Downcast 821,wa11301,2,2,70,found,"FOUND: posed upside down, limbs and torso soft and rigid"
+walk,Downcast 822,w69cd6c,1,3,60,not found,gryphon
+walk,Downcast 823,w1fdb54,3,3,70,found,"FOUND: near-static pose across six frames, arms and head barely change"
+walk,Downcast 824,wcbf30c,2,4,70,not found,Mutated Tortoise
+walk2,Downcast 831 (new walk),wb6deda,4,4,60,found,"FOUND: limbs move as stiff units, whole body tumbles instead of walking in a steady loop"
+walk2,Downcast 832 (new walk),wb6909c,4,3,60,not found,Shadow Wyrm
+walk2,Downcast 833 (new walk),wfbbbc3,3,3,60,found,"FOUND: arms flailing high, legs and head tucked low, no clear walking cycle (takes him for upright)"
+walk2,Downcast 834 (new walk),wc4413d,3,2,55,not found,Drake
+old8b,can3 1,dvptbn,1,3,55,not found,Avatar of Destruction
+old8b,war3 3,ckmwsv,1,2,60,not found,gryphon
+old8b,can3 2,vmchpr,3,3,85,found,"FOUND: wing-arms huge smooth uniformly yellow slabs, sparse flat facets; long drooping strands, orange belly sphere look sculpted"
+old8b,war3 5263,tqzdrh,2,3,70,not found,Shadow Wyrm
+old8b,can4 5259,pndxjf,4,3,70,not found,Shadow Wyrm
+old8b,war3 5265,rwfrzg,3,3,65,found,"FOUND: hood and back smooth huge planes; fingers uniform, evenly spaced cylinders"
+old8b,can4 5260,dxgwtc,3,3,60,found,FOUND: fused lumpy mass; dark talon legs hang as separate strips; orange ball looks stuck on
+old8b,war3 5266,xpstzf,2,3,70,not found,Avatar of Creation
+old8b,can5 5261,pksmhs,1,3,75,not found,Shadow Wyrm
+old8b,war4 8265,wgsxkt,4,1,70,not found,Drake
+old8b,can5 8262,rfdmqv,2,4,70,not found,Balance Elemental
+old8b,war4 8266,bdbkcp,2,3,70,not found,Shadow Wyrm
+fresh,canary-new 7401,qnwqnr,2,2,80,found,"FOUND: flat plastic look, folded wing slabs and belly large smooth faceted planes, beak and chest panel oddly sculpted"
+fresh,canary-new 7402,dmxgvr,1,3,60,not found,Shadow Wyrm
+fresh,canary-new 7403,njzcpb,1,2,85,not found,gryphon
+fresh,canary-new 7404,ffdkvd,4,3,70,not found,Shadow Wyrm
+fresh,canary-new 7405,qbtqkq,2,3,60,not found,Balance Elemental
+fresh,canary-new 7406,wtgcfb,3,3,70,found,"FOUND: feathers lumpy uneven blobs, wings and shoulders crumpled; talons and strands too thin and uniform"
+fresh,canary-new 7407,kjwsrd,2,4,70,not found,Inadequacy
+fresh,canary-new 7409,dgngdt,2,4,70,not found,Shadow Wyrm
+fresh,warden-new 7501,qtwzqn,4,4,70,found,FOUND: hood and sleeve big smooth slabs with streaks; hand blobby uneven fingers; lower back a ragged brown fringe
+fresh,warden-new 7504,vnkwts,1,4,75,not found,Avatar of Creation
+fresh,warden-new 7505,dvnstd,2,3,70,not found,Shadow Wyrm
+fresh,warden-new 7508,xsktwg,3,3,60,found,FOUND: hood and cloak one smooth uniform lumpy shell; hand-fire cluster evenly sized tidy facets
+fresh,warden-new 7509,pnnqwg,4,3,55,not found,gryphon
+fresh,warden-new 7510,ctpdsg,3,3,55,found,FOUND: cloak and hood broad flat panels; fire and hand cage separate stacked pieces
+fresh,warden-new 7512,wgrqdg,4,1,70,not found,Avatar of Creation
+fresh,warden-new 7515,rggscx,3,2,70,not found,Drake
+control,canary-new 7401 (8612),jqmvdv,2,2,80,found,PICKED
+control,canary-new 7402 (10521),hwnfvh,1,4,62,not found,Avatar of Creation
+control,canary-new 7403 (13528),hqcjjk,1,3,70,not found,Shadow Wyrm
+control,canary-new 7404 (3473),jqcxdv,4,3,70,not found,Shadow Wyrm
+control,canary-new 7405 (14860),ntzkmf,2,4,85,not found,Avatar of Creation
+control,canary-new 7406 (10520),tfbjsg,3,3,45,found,PICKED
+control,canary-new 7407 (12465),jkcqkc,2,3,60,not found,Balance Elemental
+control,canary-new 7409 (10520),pdbztc,2,4,70,not found,"wrote 3 but describes 4, the Shadow Wyrm"
+control,warden-new 7501 (10520),swsnmt,4,3,70,not found,Balance Elemental
+control,warden-new 7504 (10521),qfsgtx,1,4,70,not found,Avatar of Creation
+control,warden-new 7505 (14860),qtmrnb,2,4,70,not found,Inadequacy
+control,warden-new 7508 (12585),mpzmzz,3,3,70,found,PICKED
+control,warden-new 7509 (3473),vgqfzm,4,4,70,found,PICKED
+control,warden-new 7510 (12465),qrmmvk,3,4,70,not found,Drake
+control,warden-new 7512 (8612),tzzhkz,4,4,80,found,PICKED
+control,warden-new 7515 (13528),mftvtq,3,3,55,found,PICKED
+walk,canary-new 841,v442f00,2,3,70,not found,Shadow Wyrm
+walk,canary-new 842,v8b4346,1,3,55,not found,Avatar of Destruction
+walk,canary-new 843,v213d8e,2,2,55,found,"FOUND: rigid body, almost no change between frames; bars hang as uniform dark straps, yellow body a cluster of the same scales"
+walk,canary-new 844,v3a142c,1,3,70,not found,Shadow Wyrm
+walkcontrol,canary-new 841 (13528),v22b16b,2,3,70,not found,Shadow Wyrm
+walkcontrol,canary-new 842 (12585),v5905f6,1,2,55,not found,Mutated Tortoise
+walkcontrol,canary-new 843 (8612),v31d8a9,2,3,40,not found,gryphon
+walkcontrol,canary-new 844 (10521),v3c3841,1,2,55,not found,Avatar of Creation
+walk,warden-new 841,v286ca9,2,2,55,found,"FOUND by its words (wrote 3): red hooded body one stiff lump, arm and body move together, frames barely differ"
+walk,warden-new 842,v3e544f,1,3,60,not found,Inadequacy
+walk,warden-new 843,v4bcf2f,2,3,70,not found,Mutated Tortoise
+walk,warden-new 844,v5ca575,3,2,55,not found,Balance Elemental
+walkcontrol,warden-new 841 (8612),v032cde,2,4,70,not found,Balance Elemental
+walkcontrol,warden-new 842 (14860),v4057bd,1,2,60,not found,Avatar of Destruction
+walkcontrol,warden-new 843 (12585),v78478c,2,2,55,found,PICKED
+walkcontrol,warden-new 844 (14860),v3ad319,3,3,55,found,PICKED
+walkcontrol,Downcast 831 (10520),v47a6f5,4,3,70,not found,gryphon
+walkcontrol,Downcast 832 (10521),v816cd1,4,2,55,not found,Avatar of Creation
+walkcontrol,Downcast 833 (12585),v7bfb50,3,3,70,found,PICKED
+walkcontrol,Downcast 834 (3473),v5351ce,3,3,70,found,PICKED
+memory-final,canary 31,hjgbqd,9,"KEEP ""golden crab with orange shell""",-,remembered,
+memory-final,canary 32,rdqfzn,4,"KEEP ""golden-clawed orange-bellied spider""",-,remembered,
+memory-final,canary 33,zntpdc,8,"KEEP first ""yellow-orange spider, curled legs""",-,remembered,
+memory-final,warden 31,pxmwtk,9,"KEEP ""red-brown hawk, nest""",-,remembered,
+memory-final,warden 32,bksvjm,4,neither kept nor forgotten,-,not among the four,
+memory-final,warden 33,mgxrhb,8,"KEEP ""red hooded fire beast""",-,remembered,
+opus,Pelagios 7101,hkvcnq,2,4,40,not found,Avatar of Creation
+opus,DowncastPale 7301,qscxpc,1,3,62,not found,Avatar of Creation
+opus,canary-new 7401,qnwqnr,2,2,50,found,"FOUND: wings thick doughnut-like tubes, random large facets, patchy; finger-like feathers poorly joined to the wing edge; striped balloon belly; flat pasted eye mask; tiny legs"
+opus,warden-new 7501,qtwzqn,4,4,42,found,FOUND: sleeves inflated tubes ending in blunt closed stumps; hands float detached from cuffs; jagged dark patches on the back look painted; plain domes
+opus,Pelagios 7102,zwtpbq,4,4,46,found,"FOUND: big evenly gridded facets, pale crown stripes stop abruptly; legs plain single-blue tubes; left eye floats off the rim; mouth a flat hole"
+opus,DowncastPale 7302,dnnqqx,1,4,34,not found,Avatar of Creation
+opus,canary-new 7402,dmxgvr,1,1,42,found,FOUND: sliced egg belly with no transition into neck or legs; crumpled facets on wing tops; feathers separate slabs hanging loosely; flat eye triangles
+opus,warden-new 7504,vnkwts,1,3,42,not found,Inadequacy
+opus,Pelagios 7103,mfsqks,2,4,48,not found,Inadequacy
+opus,DowncastPale 7305,ckdrzf,4,2,50,not found,Avatar of Creation
+opus,canary-new 7403,njzcpb,1,3,50,not found,Shadow Wyrm
+opus,warden-new 7505,dvnstd,2,2,50,found,"FOUND: sleeve a blunt closed stump; bones clump, not joined to wrists; back broad uneven facets with jagged dark patches; feet lumpy"
+opus,Pelagios 7104,zhtnvp,3,4,40,not found,Inadequacy
+opus,DowncastPale 7306,pqzwks,3,2,42,not found,Avatar of Creation
+opus,canary-new 7404,ffdkvd,4,4,45,found,FOUND: wings lumpy irregular; dark blades stuck on underneath without joining; orange ball belly and round head separate parts
+opus,warden-new 7508,xsktwg,3,3,50,found,"FOUND: sleeves closed stumps, no wrists; fingers lumpy; orange patches blotchy; back a plain tube with jagged bands; feet barely formed"
+opus,canary-two 7601,kwcmks,1,1,50,found,"FOUND: wings thick shell-like slabs, crude zigzag colour edge; long feathers hang like separate spikes; belly plain striped ball; head simple sphere, pasted eye"
+opus,warden-two 7701,pxmdkz,3,3,50,found,FOUND: robe back and hood random uneven facets like a reduced sculpt; hem shapeless chunks; finger bones merge into lumpy palms; far sleeve a blunt flap; face barely formed
+opus,canary-two 7604,zmcsgc,4,2,40,not found,Mutated Tortoise
+opus,warden-two 7703,kpwfbd,3,3,42,found,"FOUND: large bare surfaces, reduced-looking facets; hem zigzag coloured on; sleeve a flat flap; fingers lumpy tubes"
+opus,canary-two 7605,vknhpz,2,3,46,not found,Avatar of Creation
+opus,warden-two 7717,mxwrbw,4,3,40,not found,Balance Elemental
+opus,canary-two 7606,kwzfpf,3,3,45,found,"FOUND: thick curled slabs with zigzag hem, detached feather spikes; plain orange striped ball; near-sphere head with pasted flat cyan eye"
+opus,warden-two 7719,ddcqqf,3,3,45,found,FOUND: irregular blotchy facets rather than planned folds; lumpy fingers; orange chest trim ragged; hem along jagged triangles
+opus,canary-two 7607,zbdvhs,3,3,58,found,"FOUND: near-spherical belly with flat vertical stripes, plain ball head, thick folded sheets, identical spike feathers"
+opus,warden-two 7721,hckgkc,4,1,52,not found,Avatar of Creation
+opus,canary-two 7608,txqmdb,4,1,40,not found,Avatar of Creation
+opus,warden-two 7725,vscttw,2,2,50,found,"FOUND: broad randomly triangulated facets; sleeve an empty flat-capped wedge; finger bones lumpy, merging; hem irregular zigzag band"
+opus,canary-two 7609,tjmwnm,2,4,46,not found,Drake
+opus,warden-two 7726,nbpjkp,3,3,42,found,FOUND: uneven facets in nearly one flat red; lumpy finger segments; sleeve crude flat flap; hem ragged
+opus,canary-two 7610,wgcqnx,1,1,42,found,"FOUND: wings stiff folded capes, feather spikes loosely attached; belly plain ball with vertical stripes; eye pasted on; thin legs barely connect"
+opus,warden-two 7731,mxjmzq,2,2,45,found,FOUND: large plain near-uniform red; sleeve a flat empty flap; hands far denser than the body and poorly connected; hem a simple band
+opuscontrol,canary-two 7601 (10520),ntgwkg,1,3,48,not found,Inadequacy
+opuscontrol,canary-two 7604 (13528),kznmdw,4,3,36,not found,Shadow Wyrm
+opuscontrol,canary-two 7605 (8612),pwdkwz,2,2,46,found,PICKED
+opuscontrol,canary-two 7606 (3473),nfbjgj,3,1,66,not found,Avatar of Creation
+opuscontrol,warden-two 7701 (12465),drzvgb,3,3,42,found,PICKED
+opuscontrol,warden-two 7703 (12585),pcxcxd,3,4,36,not found,Inadequacy
+opuscontrol,warden-two 7717 (10520),bmvpzf,4,4,45,found,PICKED
+opuscontrol,warden-two 7719 (3473),cxdwkz,3,3,42,found,PICKED
+fresh,canary-three 7801,mntrsf,4,2,70,not found,Inadequacy
+fresh,warden-three 7902,qgvzdt,2,4,70,not found,Avatar of Destruction
+fresh,canary-three 7802,xbswjg,4,3,70,not found,Inadequacy
+fresh,warden-three 7905,bgpxkp,3,3,60,found,"FOUND: hood and cloak one smooth sheet with very even, regular fold stripes; hands a tidy repeating row of identical fingers"
+fresh,canary-three,nskkph,3,3,70,found,"FOUND: wing coverts flat uniform overlapping yellow slabs, hollow cape-like back; long dark strands hang straight from the underside; body a plain orange sphere"
+fresh,warden-three,gwxgxn,2,4,70,not found,"PICKED: smooth tube body, blue"
+fresh,canary-three,jwtvbz,3,3,70,found,FOUND: clean uniform blocky planes with regular zigzag feather edges; dark spikes hang evenly; belly a smooth ball
+fresh,warden-three,gzjzmj,4,4,70,found,"FOUND: hood and robe smooth, pixelated hard-edged texture in the bottom view; hands and claws chunky, less faceted"
+fresh,canary-three,scmkxs,2,2,70,found,"FOUND: wing slabs and body shell smooth, simplified, uniform; belly a clean sphere; tail and leg spikes even regular cones"
+fresh,warden-three,xzqqms,2,4,70,not found,"PICKED: crude flat black wedges, teal belly"
+fresh,canary-three,fmzgbz,1,3,80,not found,"PICKED: flame-coloured shell, loose grey rocks for legs"
+fresh,warden-three,sjtsqt,4,3,70,not found,Inadequacy
+fresh,canary-three,vsdwgp,3,2,70,not found,"PICKED: dark mass of smooth melted blocks, teal underside"
+fresh,warden-three,rxbfxk,2,2,80,found,FOUND: hood and robe smooth uniform panels with evenly spaced folds; clenched hand clustered oversized wedge fingers; colour bands cleanly placed
+fresh,canary-three,vsfwpj,3,3,70,found,FOUND: wings and legs flat slabs with long uniform black spikes hanging from belly and wing edges; body a plain orange sphere
+fresh,warden-three,jtzfzn,1,3,60,not found,"PICKED: wispy purple spikes, smooth tail"
+control,canary-three (13528),gxfcnk,4,3,40,not found,PICKED: another
+control,warden-three (10520),rzxfjs,2,3,80,not found,Inadequacy
+control,canary-three (12585),jpjftp,4,4,70,found,PICKED: the real one in his place
+control,warden-three (12465),dfrdtx,3,3,70,found,PICKED: the real one in his place
+control,canary-three (3473),rnhskp,3,4,60,not found,PICKED: another
+control,warden-three (3473),dmbsvx,2,3,60,not found,PICKED: another
+control,canary-three (10520),hgdbhx,3,3,60,found,PICKED: the real one in his place
+control,warden-three (8612),txdbbr,4,4,70,found,PICKED: the real one in his place
+opus,canary-three,mntrsf,4,4,42,found,FOUND: wings thick slab-like shells barely joined at the shoulders; brown feather spikes hang like extra legs and cut through each other; belly a plain orange ball; zigzag edges mechanically regular
+opus,warden-three,qgvzdt,2,2,52,found,"FOUND: hands cupping the flame a muddled cage of lumpy overlapping fingers; orange chest trim a crude flat slab; robe back large, plain; empty-looking sleeve; feet abruptly detailed"
+opus,canary-three,xbswjg,4,1,50,not found,PICKED: another
+opus,warden-three,bgpxkp,3,3,58,found,"FOUND: cupped hands an unclear mass of oversized overlapping beige fingers; sleeve ends in a flat blunt slab; robe back broad, plain, streaky folds; brown hem like a painted band"
+opus,canary-three,nskkph,3,3,50,found,FOUND: wings thick slab-like shells hung beside the body with no clear shoulder joint; long stiff feather spikes dangle from their hems; plain egg-smooth belly; ball head with flat pasted eye-mask; thin legs barely connect
+opus,warden-three,gwxgxn,2,2,45,found,FOUND: swollen tube-like fingers merge into a lumpy cage; back-view sleeve ends in a blank flap with no hand; robe back broad and plain; orange chest trim in jagged patches
+opus,canary-three,fmzgbz,1,4,50,not found,PICKED: another
+opus,warden-three,xzqqms,2,2,42,found,"FOUND: hands lumpy tangled finger tubes, join the sleeves poorly; rear sleeve ends in a blank flat cap; robe back large plain panels with straight stripes; lapels look pasted on"
+opus,canary-three,jwtvbz,3,3,62,found,"FOUND: wings thick shell-like slabs with a crude zigzag hem, dark feather spikes hanging loosely beneath; belly a plain smooth egg; head a near-sphere with a pasted-on eye mask; thin legs barely connect"
+opus,warden-three,gzjzmj,4,1,42,not found,PICKED: another
+fresh,canary-four 8001,msvxdq,3,2,80,not found,PICKED: the Shellbane gryphon
+fresh,warden-four 8102,mxjfzs,2,3,70,not found,PICKED: Avatar of Creation
+fresh,canary-four 8005,ncpntj,4,3,70,not found,PICKED: Shadow Wyrm
+fresh,warden-four 8113,rwkbwj,1,3,60,not found,PICKED: Avatar of Destruction; ours named as more varied (cloak)
+fresh,canary-four 8007,gqvkpv,3,4,70,not found,PICKED: Inadequacy; ours named as one of Jagex's (feathers)
+fresh,warden-four 8119,dbzjrt,2,3,70,not found,PICKED: Shadow Wyrm

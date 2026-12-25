@@ -1,0 +1,64 @@
+Grey crane {'tris': 602, 'verts': 375, 'shells': 24, 'shells_1pct': 14, 'open_edges': 88, 'bad_edges': 0} inward folds 0.04 crossing faces at rest 447
+how it is made (new real creatures, tenth to ninetieth): loose 0.57 (0.00 to 0.52) <- stuck on: grow it out of the skin (hole, spike); ringed 0.06 (0.03 to 0.12); six 0.29 (0.27 to 0.41); hubs 0.08 (0.08 to 0.17)
+legs, each from the front (`osrs.py legs`): 5 corners, two longest sides 0.48 of the round; real 4 to 7.5 and 0.35 to 0.51
+paint: from face to face inside one paint the lightness jumps 1.7 steps; new real ones of two and three tiles 0.4 to 2.0, the middle one 1.1
+   60 crossings between body and tR near (x, up, back) [12, 111, 31], both sides together
+   59 crossings between body and wL near (x, up, back) [15, 120, -3], both sides together
+   59 crossings between body and wR near (x, up, back) [15, 120, -3], both sides together
+   56 crossings between body and tL near (x, up, back) [12, 111, 31], both sides together
+   49 crossings between tL and tL near (x, up, back) [12, 108, 44], both sides together
+   34 crossings between tR and tR near (x, up, back) [12, 108, 43], both sides together
+what gives ours away in a blind line-up (craft/blind.md), against 110 real creatures and the peers:
+  LOOK separate pieces 21, the largest 51% of the surface; 6 real in 10 are one piece, 9 in 10 have 15 or fewer; peers: Albatross 1, Terrorbird 1, Seagull 1
+  ok   4% of the surface in patches of paint too small to be a field; real: middle 6%, nine in ten under 21%; peers: Albatross 0.0, Terrorbird 0.02, Seagull 0.01
+  ok   ground shadow no; 1 real in 3 has one; peers: Albatross False, Terrorbird False, Seagull False
+
+idle: 200 cycles, 50 keys {'stretch_p99': 1.41, 'over_2x': 0, 'widest': 0.026, 'lowest': [0.0, 3.0], 'worst': [], 'folded_over': 6, 'folded_at': 'key 12: bill 6'}
+   real 15224: over_2x 0 widest 0.047 folded 9 lowest [147.0, 188.4]
+   real 2064: over_2x 0 widest 0.058 folded 2 lowest [0.0, 0.0]
+   real 1338: over_2x 23 widest 0.087 folded 15 lowest [0.0, 0.0]
+   crossing faces 311 at key 14 ; most: body and tR 60, body and wL 59, body and wR 59, body and tL 56
+   real worst 21
+
+walk: 44 cycles, 22 keys {'stretch_p99': 1.82, 'over_2x': 2, 'widest': 0.061, 'lowest': [0.0, 3.0], 'worst': [{'key': 10, 'labels': ['body', 'R0'], 'rest': 7.9, 'opens': 12.3}, {'key': 21, 'labels': ['body', 'L0'], 'rest': 7.9, 'opens': 12.3}, {'key': 21, 'labels': ['body', 'L0'], 'rest': 15.7, 'opens': 10.3}, {'key': 10, 'labels': ['body', 'R0'], 'rest': 15.7, 'opens': 10.3}, {'key': 21, 'labels': ['body', 'L0'], 'rest': 14.4, 'opens': 9.2}, {'key': 10, 'labels': ['body', 'R0'], 'rest': 14.4, 'opens': 9.2}], 'folded_over': 8, 'folded_at': 'key 10: head 6, bill 1, body/L0 1', 'slip': {'travel': 4, 'planted_speed_by_foot': [4.15, 1.33, 4.15]}}
+   real 15224: over_2x 0 widest 0.047 folded 9 lowest [147.0, 188.4] slip [0.0, 0.0]
+   real 2064: over_2x 0 widest 0.057 folded 9 lowest [-8.0, 0.0] slip [4.33, 4.0, 4.5]
+   real 1338: over_2x 18 widest 0.067 folded 23 lowest [-6.0, 0.0] slip [0.5]
+   crossing faces 333 at key 0 ; most: body and tL 61, body and wL 59, body and tR 59, body and wR 57
+   real worst 21
+
+attack: 48 cycles, 17 keys {'stretch_p99': 2.18, 'over_2x': 0, 'widest': 0.06, 'lowest': [0.0, 3.0], 'worst': [{'key': 7, 'labels': ['body', 'n1'], 'rest': 16.3, 'opens': 12.0}, {'key': 7, 'labels': ['body', 'n1'], 'rest': 16.2, 'opens': 11.6}, {'key': 7, 'labels': ['body', 'n1'], 'rest': 16.2, 'opens': 11.0}, {'key': 7, 'labels': ['body', 'n1'], 'rest': 13.9, 'opens': 8.6}, {'key': 6, 'labels': ['body', 'n1'], 'rest': 13.9, 'opens': 8.4}, {'key': 6, 'labels': ['body', 'n1'], 'rest': 8.8, 'opens': 6.9}], 'folded_over': 13, 'folded_at': 'key 6: head 6, body/n1 2, bill 2'}
+   real 15224: over_2x 0 widest 0.047 folded 9 lowest [147.0, 188.4] slip [0.0, 0.0]
+   real 2064: over_2x 0 widest 0.057 folded 9 lowest [-8.0, 0.0] slip [4.33, 4.0, 4.5]
+   real 1338: over_2x 18 widest 0.067 folded 23 lowest [-6.0, 0.0] slip [0.5]
+   crossing faces 304 at key 0 ; most: body and tR 60, body and wL 59, body and wR 59, body and tL 56
+   strike: the furthest point moves 0.66 body heights in one key, at cycle 24 (50% of the clip); at most 0.19 a key before it. Real ones measured: 0.23 to 1.06
+   it lands 69 to 79 units over the floor (a player is 190 tall), 1.1 tiles in front of its middle; its own edge is at 0.5, the player stands on the tile beyond
+   weight: half of the body gets 0.28 body heights from its stand, 1.8% a cycle; the foot that moves most 0.1. Half of the real ones with two legs: 0.14 to 0.42, 0.6 to 2.1%, 0.01 to 0.35
+   as eight moments show it: the pose changes by 0.36 of the spread of the body from one to the next, 1 of the seven steps show nothing; 0.33 of it is the body changing SHAPE, not turning as a block. Nine in ten of 41 real ones: over 0.25, at most 1, over 0.22; half of them .30 to .60 and .27 to .45
+   real worst 21
+
+defend: 40 cycles, 20 keys {'stretch_p99': 2.15, 'over_2x': 0, 'widest': 0.03, 'lowest': [0.0, 3.0], 'worst': [{'key': 2, 'labels': ['body', 'n1'], 'rest': 16.2, 'opens': 6.1}], 'folded_over': 13, 'folded_at': 'key 3: head 4, bill 2, wR 2'}
+   real 15224: over_2x 0 widest 0.047 folded 9 lowest [147.0, 188.4] slip [0.0, 0.0]
+   real 2064: over_2x 0 widest 0.057 folded 9 lowest [-8.0, 0.0] slip [4.33, 4.0, 4.5]
+   real 1338: over_2x 18 widest 0.067 folded 23 lowest [-6.0, 0.0] slip [0.5]
+   crossing faces 310 at key 0 ; most: body and tR 60, body and wL 59, body and wR 59, body and tL 56
+   real worst 21
+
+death: 126 cycles, 35 keys {'stretch_p99': 2.45, 'over_2x': 2, 'widest': 0.054, 'lowest': [-24.0, 6.0], 'worst': [{'key': 11, 'labels': ['body', 'R0'], 'rest': 13.9, 'opens': 10.9}, {'key': 11, 'labels': ['body', 'R0'], 'rest': 7.9, 'opens': 7.7}, {'key': 12, 'labels': ['L1', 'L2'], 'rest': 6.3, 'opens': 7.6}, {'key': 9, 'labels': ['body', 'L0'], 'rest': 13.9, 'opens': 7.1}, {'key': 11, 'labels': ['body', 'n1'], 'rest': 16.3, 'opens': 6.9}, {'key': 10, 'labels': ['body', 'R0'], 'rest': 9.0, 'opens': 6.4}], 'folded_over': 35, 'folded_at': 'key 15: head 10, L1 4, R1 4'}
+   real 15224: over_2x 0 widest 0.047 folded 9 lowest [147.0, 188.4] slip [0.0, 0.0]
+   real 2064: over_2x 0 widest 0.057 folded 9 lowest [-8.0, 0.0] slip [4.33, 4.0, 4.5]
+   real 1338: over_2x 18 widest 0.067 folded 23 lowest [-6.0, 0.0] slip [0.5]
+   crossing faces 308 at key 0 ; most: body and tR 60, body and wL 59, body and wR 59, body and tL 56
+   ends at 46% of standing height (its highest point, a thing on its back included); the peers: Albatross 40%, Terrorbird 0%, Seagull 48%
+   under the floor: L1 -24 at key 15, L0 -15 at key 15
+   real worst 21
+
+joins (the client cuts from one pose to the next, it never blends): idle moves at most 36 units between its own keys
+   idle to walk: 47 to 51 units; walk back to the first idle pose: 50
+   idle to attack: 5 to 36 units; attack back to the first idle pose: 12
+   idle to defend: 0 to 36 units; defend back to the first idle pose: 6
+   idle to death: 5 to 36 units; death back to the first idle pose: 169
+
+BAD 88 open edges: holes, unless they are meant sheets or pieces rooted in the skin
+BAD death: 35 faces fold over (worst at key 15: head 10, L1 4, R1 4), the peers at most 23

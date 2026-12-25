@@ -1,0 +1,4 @@
+{"kind": "effect", "name": "Windfall", "build": "build.py",
+ "parts": {"shade": {"model": "shade.bin", "clip": "clips/shade/shade", "ambient": 30, "contrast": 0, "area": true},
+           "splat": {"model": "splat.bin", "clip": "clips/splat/splat", "ambient": 40, "contrast": 40, "area": true}},
+ "attack": {"caster": "..", "seq": [["warn", 0], ["slam", 120]], "distance": 2, "play": [["shade", 0, "caster"], ["splat", 120, "caster"]], "dodge": 3, "dodge_at": 70, "dist": 1800}}

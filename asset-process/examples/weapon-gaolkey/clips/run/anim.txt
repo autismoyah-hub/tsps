@@ -1,0 +1,28 @@
+run: base 0, sequence id 1, frame group 1, 8 frames (8 distinct files), lengths [5, 4, 4, 4, 5, 4, 4, 4], total 34 cycles = 0.68 s = 1.13 server ticks
+definition: priority 5 loop_frames 8 max_loops 99 precedence None priority_moving None restart 2
+  g21 translate shoulderL.move     0,-2,-1 | 0,-1,-1 | 0,0,0 | -1,-1,-2 | -1,-2,-1 | -1,-1,-1 | 0,0,0 | 0,-2,-2
+  g29 translate shoulderR.move     0,-2,-1 | 0,-1,-2 | 0,0,0 | -1,-2,-1 | -1,-2,-1 | -1,-1,-1 | 0,0,0 | 0,-1,-2
+  g129 rotate    heldL.turn         0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g131 translate heldL.move         0,0,-2 | 0,0,0 | -1,-2,-2 | -1,-3,0 | 0,0,0 | -1,-2,0 | -1,-2,-2 | 0,-1,-2
+  g134 rotate    handL.turn         0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g137 rotate    elbowL.turn        -50,6,11 | -45,4,4 | -40,2,-1 | -30,0,-3 | -29,0,-6 | -40,-1,-5 | -45,2,0 | -50,6,7   largest step  15.7 deg, fastest  3.5 deg/cycle
+  g140 rotate    shoulderL.turn     -18,0,3 | -4,0,0 | 13,0,0 | 21,-1,2 | 34,-7,10 | 21,-1,2 | 14,0,0 | -4,0,0   largest step  25.3 deg, fastest  6.3 deg/cycle
+  g156 rotate    heldR.turn         28,126,3 | 34,122,10 | 38,119,16 | 31,124,8 | 29,125,7 | 35,121,13 | 37,119,15 | 29,125,5   largest step  14.9 deg, fastest  3.7 deg/cycle
+  g158 translate heldR.move         0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0
+  g160 rotate    handR.turn         -38,75,-10 | -37,67,-15 | -36,63,-17 | -37,67,-15 | -37,67,-15 | -36,63,-17 | -36,63,-17 | -38,71,-13   largest step   8.1 deg, fastest  2.0 deg/cycle
+  g163 rotate    elbowR.turn        -12,2,22 | -12,2,22 | -12,2,22 | -12,2,22 | -12,2,22 | -12,2,22 | -12,2,22 | -12,2,22   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g166 rotate    shoulderR.turn     7,31,-24 | 9,37,-26 | 8,40,-25 | 9,44,-24 | 9,48,-21 | 9,44,-24 | 9,40,-26 | 9,36,-26   largest step   8.8 deg, fastest  1.9 deg/cycle
+  g169 rotate    ankleL.turn        20,-6,6 | 15,-5,3 | 10,-5,2 | 1,-3,4 | 0,2,5 | 5,-3,-1 | -5,-1,-3 | 5,2,-3   largest step  25.3 deg, fastest  6.3 deg/cycle
+  g172 rotate    kneeL.turn         10,0,0 | 45,0,0 | 63,102,-103 | 55,-1,-2 | 6,0,0 | 8,0,0 | 9,0,1 | 9,0,0   largest step  69.0 deg, fastest 17.3 deg/cycle
+  g175 rotate    hipL.turn          25,-2,0 | 2,0,0 | -16,1,0 | -35,2,0 | -25,2,0 | -7,0,0 | 0,-3,0 | 17,2,0   largest step  32.5 deg, fastest  6.7 deg/cycle
+  g178 rotate    ankleR.turn        0,5,-2 | 5,3,-1 | -5,3,-1 | 5,3,-2 | 20,6,-6 | 15,-5,3 | 10,-5,2 | 1,-3,4   largest step  21.9 deg, fastest  5.5 deg/cycle
+  g181 rotate    kneeR.turn         6,0,-1 | 8,0,-1 | 9,0,-1 | 9,0,0 | 10,0,0 | 45,0,0 | 63,102,-103 | 55,-1,-2   largest step  69.0 deg, fastest 17.2 deg/cycle
+  g184 rotate    hipR.turn          -25,4,1 | -7,3,0 | 0,3,0 | 17,2,0 | 25,2,0 | 2,0,0 | -16,1,0 | -35,2,0   largest step  32.5 deg, fastest  6.7 deg/cycle
+  g186 rotate    cape4.turn         10,1,-2 | 12,0,-1 | 0,0,0 | 15,-1,2 | 10,-1,2 | 12,0,1 | 0,0,0 | 15,1,-2   largest step  21.3 deg, fastest  5.3 deg/cycle
+  g189 rotate    cape3.turn         8,1,-2 | 8,0,-1 | 8,0,0 | 4,0,0 | 8,-1,2 | 8,0,1 | 8,0,0 | 4,0,0   largest step   6.4 deg, fastest  1.6 deg/cycle
+  g192 rotate    cape2.turn         6,0,-1 | 2,0,0 | 0,0,0 | 2,0,0 | 6,0,1 | 2,0,0 | 0,0,0 | 2,0,0   largest step   5.8 deg, fastest  1.4 deg/cycle
+  g195 rotate    cape.turn          9,1,-2 | 8,0,-1 | 7,0,0 | 8,0,1 | 9,-1,2 | 8,0,1 | 7,0,0 | 8,0,-1   largest step   2.3 deg, fastest  0.6 deg/cycle
+  g202 rotate    head.turn          -3,0,1 | -3,2,1 | -3,4,1 | -3,6,2 | -3,8,2 | -3,6,2 | -3,4,1 | -3,2,1   largest step   3.1 deg, fastest  0.8 deg/cycle
+  g206 rotate    torso.turn         11,3,-2 | 7,-1,-2 | 3,-5,-3 | 7,-9,-3 | 11,-13,-4 | 7,-9,-3 | 3,-5,-3 | 7,-1,-2   largest step   8.3 deg, fastest  2.1 deg/cycle
+  g209 rotate    root.turn          5,0,0 | 5,0,0 | 5,0,0 | 5,0,0 | 5,0,0 | 5,0,0 | 5,0,0 | 5,0,0   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g210 translate root.move          0,-4,-15 | 0,3,-14 | 0,2,-14 | 0,1,-14 | 0,-4,-15 | 0,3,-14 | 0,2,-14 | 0,1,-14

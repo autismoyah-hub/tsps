@@ -1,0 +1,3 @@
+idle: base 9000, sequence id 1, frame group 1, 24 frames (12 distinct files), lengths [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], total 96 cycles = 1.92 s = 3.20 server ticks
+definition: priority 5 loop_frames 24 max_loops 99 precedence None priority_moving None restart 2
+  g 5 alpha     root.fade_high     27,0,0 | 26,0,0 | 25,0,0 | 23,0,0 | 20,0,0 | 17,0,0 | 13,0,0 | 10,0,0 | 7,0,0 | 4,0,0 | 2,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 2,0,0 | 4,0,0 | 7,0,0 | 10,0,0 | 13,0,0 | 17,0,0 | 20,0,0 | 23,0,0 | 25,0,0 | 26,0,0

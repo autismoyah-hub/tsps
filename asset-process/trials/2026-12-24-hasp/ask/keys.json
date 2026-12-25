@@ -1,0 +1,866 @@
+{
+"jftbq": {
+"kind": "ladder",
+"model": "opus",
+"places": [
+"s1",
+"agrith",
+"thermy",
+"k-tolna",
+"k-inadequacy",
+"k-headless"
+]
+},
+"bbzwb": {
+"kind": "ladder",
+"model": "opus",
+"places": [
+"k-shaikahan",
+"k-confusion",
+"chaosele",
+"s1",
+"deranged",
+"k-slagilith"
+]
+},
+"pkksm": {
+"kind": "ladder",
+"model": "fable",
+"places": [
+"penance",
+"s1",
+"k-slagilith",
+"k-reaper",
+"bouncer",
+"k-untouchable"
+]
+},
+"mmxtv": {
+"kind": "ladder",
+"model": "fable",
+"places": [
+"chronozon",
+"penance",
+"k-untouchable",
+"k-reaper",
+"k-everlasting",
+"s1"
+]
+},
+"pwpds": {
+"kind": "ladder",
+"model": "opus",
+"places": [
+"bouncer",
+"s2",
+"thermy",
+"k-shaikahan",
+"k-inadequacy",
+"k-tolna"
+]
+},
+"yxxqz": {
+"kind": "ladder",
+"model": "opus",
+"places": [
+"k-confusion",
+"deranged",
+"chaosele",
+"k-tolna",
+"s2",
+"k-everlasting"
+]
+},
+"xpslw": {
+"kind": "ladder",
+"model": "fable",
+"places": [
+"s2",
+"k-headless",
+"k-untouchable",
+"chronozon",
+"k-shaikahan",
+"k-confusion"
+]
+},
+"tpxwj": {
+"kind": "ladder",
+"model": "fable",
+"places": [
+"penance",
+"s2",
+"chaosele",
+"agrith",
+"k-everlasting",
+"thermy"
+]
+},
+"kzhwx": {
+"kind": "ladder",
+"model": "opus",
+"places": [
+"k-slagilith",
+"k-shaikahan",
+"bouncer",
+"k-inadequacy",
+"k-reaper",
+"s3"
+]
+},
+"blklf": {
+"kind": "ladder",
+"model": "opus",
+"places": [
+"k-headless",
+"chronozon",
+"chaosele",
+"thermy",
+"k-untouchable",
+"s3"
+]
+},
+"zmsnt": {
+"kind": "ladder",
+"model": "fable",
+"places": [
+"s3",
+"k-everlasting",
+"k-confusion",
+"k-inadequacy",
+"k-slagilith",
+"agrith"
+]
+},
+"lvjyr": {
+"kind": "ladder",
+"model": "fable",
+"places": [
+"k-tolna",
+"s3",
+"penance",
+"deranged",
+"k-headless",
+"k-reaper"
+]
+},
+"wkzvs": {
+"kind": "ladder",
+"model": "opus",
+"places": [
+"k-untouchable",
+"penance",
+"k-headless",
+"k-confusion",
+"chronozon",
+"hasp"
+]
+},
+"gjcmd": {
+"kind": "ladder",
+"model": "opus",
+"places": [
+"k-shaikahan",
+"agrith",
+"k-reaper",
+"hasp",
+"k-tolna",
+"chaosele"
+]
+},
+"xjxsh": {
+"kind": "ladder",
+"model": "fable",
+"places": [
+"k-inadequacy",
+"thermy",
+"hasp",
+"deranged",
+"k-slagilith",
+"k-everlasting"
+]
+},
+"tfqmv": {
+"kind": "ladder",
+"model": "fable",
+"places": [
+"k-confusion",
+"hasp",
+"k-shaikahan",
+"k-slagilith",
+"k-inadequacy",
+"bouncer"
+]
+},
+"ycxhr": {
+"kind": "ladder2",
+"model": "opus",
+"places": [
+"chronozon",
+"d1",
+"k-everlasting",
+"k-shaikahan",
+"k-reaper",
+"k-untouchable"
+]
+},
+"snqrv": {
+"kind": "ladder2",
+"model": "opus",
+"places": [
+"penance",
+"bouncer",
+"chaosele",
+"d1",
+"k-tolna",
+"thermy"
+]
+},
+"vwhsr": {
+"kind": "ladder2",
+"model": "fable",
+"places": [
+"k-inadequacy",
+"k-confusion",
+"d1",
+"k-slagilith",
+"k-headless",
+"agrith"
+]
+},
+"tltvv": {
+"kind": "ladder2",
+"model": "fable",
+"places": [
+"thermy",
+"d1",
+"penance",
+"k-everlasting",
+"k-tolna",
+"deranged"
+]
+},
+"nhylt": {
+"kind": "ladder2",
+"model": "opus",
+"places": [
+"k-shaikahan",
+"d2",
+"deranged",
+"k-inadequacy",
+"k-headless",
+"k-slagilith"
+]
+},
+"ydnbj": {
+"kind": "ladder2",
+"model": "opus",
+"places": [
+"d2",
+"k-reaper",
+"k-untouchable",
+"chaosele",
+"agrith",
+"k-inadequacy"
+]
+},
+"lkjcr": {
+"kind": "ladder2",
+"model": "fable",
+"places": [
+"k-shaikahan",
+"penance",
+"k-confusion",
+"d2",
+"chronozon",
+"k-everlasting"
+]
+},
+"bcbpl": {
+"kind": "ladder2",
+"model": "fable",
+"places": [
+"chaosele",
+"k-confusion",
+"k-untouchable",
+"k-tolna",
+"d2",
+"bouncer"
+]
+},
+"kgcbp": {
+"kind": "ladder2",
+"model": "opus",
+"places": [
+"agrith",
+"k-slagilith",
+"k-headless",
+"thermy",
+"d3",
+"chaosele"
+]
+},
+"lqygt": {
+"kind": "ladder2",
+"model": "opus",
+"places": [
+"bouncer",
+"k-untouchable",
+"k-shaikahan",
+"k-tolna",
+"k-reaper",
+"d3"
+]
+},
+"gnlly": {
+"kind": "ladder2",
+"model": "fable",
+"places": [
+"d3",
+"k-confusion",
+"k-everlasting",
+"k-untouchable",
+"chronozon",
+"k-inadequacy"
+]
+},
+"fszkv": {
+"kind": "ladder2",
+"model": "fable",
+"places": [
+"penance",
+"k-slagilith",
+"k-headless",
+"deranged",
+"d3",
+"k-reaper"
+]
+},
+"ptkqw": {
+"kind": "skin",
+"model": "opus",
+"places": [
+"chronozon",
+"chaosele",
+"thermy",
+"v1",
+"yama",
+"bouncer"
+]
+},
+"dgyys": {
+"kind": "skin",
+"model": "opus",
+"places": [
+"agrith",
+"v1",
+"chaosele",
+"vardorvis",
+"deranged",
+"penance"
+]
+},
+"jwzjh": {
+"kind": "skin",
+"model": "fable",
+"places": [
+"v1",
+"penance",
+"thermy",
+"chronozon",
+"agrith",
+"muspah"
+]
+},
+"nmyxb": {
+"kind": "skin",
+"model": "fable",
+"places": [
+"bouncer",
+"v1",
+"chronozon",
+"thermy",
+"baba",
+"deranged"
+]
+},
+"hclbp": {
+"kind": "skin",
+"model": "opus",
+"places": [
+"v2",
+"agrith",
+"bouncer",
+"kephri",
+"penance",
+"deranged"
+]
+},
+"hyjfk": {
+"kind": "skin",
+"model": "opus",
+"places": [
+"chaosele",
+"chronozon",
+"kephri",
+"v2",
+"agrith",
+"deranged"
+]
+},
+"rdjnv": {
+"kind": "skin",
+"model": "fable",
+"places": [
+"thermy",
+"penance",
+"yama",
+"chaosele",
+"v2",
+"bouncer"
+]
+},
+"mhdzg": {
+"kind": "skin",
+"model": "fable",
+"places": [
+"penance",
+"chaosele",
+"baba",
+"v2",
+"agrith",
+"deranged"
+]
+},
+"pnblt": {
+"kind": "stance",
+"model": "opus",
+"places": [
+"agrith",
+"thermy",
+"bouncer",
+"yama",
+"chronozon",
+"w1"
+]
+},
+"rndpr": {
+"kind": "stance",
+"model": "opus",
+"places": [
+"muspah",
+"w1",
+"chaosele",
+"deranged",
+"chronozon",
+"penance"
+]
+},
+"zptjv": {
+"kind": "stance",
+"model": "fable",
+"places": [
+"baba",
+"chaosele",
+"thermy",
+"w1",
+"agrith",
+"bouncer"
+]
+},
+"fylmj": {
+"kind": "stance",
+"model": "fable",
+"places": [
+"vardorvis",
+"bouncer",
+"penance",
+"w1",
+"agrith",
+"deranged"
+]
+},
+"bznwy": {
+"kind": "stance",
+"model": "opus",
+"places": [
+"kephri",
+"chronozon",
+"penance",
+"w2",
+"thermy",
+"chaosele"
+]
+},
+"ryqfs": {
+"kind": "stance",
+"model": "opus",
+"places": [
+"agrith",
+"bouncer",
+"w2",
+"chaosele",
+"yama",
+"deranged"
+]
+},
+"rdjls": {
+"kind": "stance",
+"model": "fable",
+"places": [
+"chronozon",
+"thermy",
+"muspah",
+"penance",
+"w2",
+"deranged"
+]
+},
+"jlvsn": {
+"kind": "stance",
+"model": "fable",
+"places": [
+"chaosele",
+"baba",
+"penance",
+"deranged",
+"w2",
+"thermy"
+]
+},
+"gwzvb": {
+"kind": "ladder2",
+"model": "opus",
+"places": [
+"baba",
+"k-reaper",
+"k-untouchable",
+"k-headless",
+"k-slagilith",
+"d1"
+]
+},
+"fdwlw": {
+"kind": "ladder2",
+"model": "opus",
+"places": [
+"d1",
+"k-confusion",
+"k-everlasting",
+"kephri",
+"k-shaikahan",
+"k-inadequacy"
+]
+},
+"fjndf": {
+"kind": "ladder2",
+"model": "fable",
+"places": [
+"penance",
+"chaosele",
+"thermy",
+"k-tolna",
+"muspah",
+"d1"
+]
+},
+"qxyvk": {
+"kind": "ladder2",
+"model": "fable",
+"places": [
+"k-reaper",
+"k-tolna",
+"yama",
+"d1",
+"k-headless",
+"chaosele"
+]
+},
+"prflv": {
+"kind": "ladder2",
+"model": "opus",
+"places": [
+"penance",
+"k-untouchable",
+"vardorvis",
+"k-everlasting",
+"thermy",
+"d2"
+]
+},
+"prxbc": {
+"kind": "ladder2",
+"model": "opus",
+"places": [
+"k-slagilith",
+"k-inadequacy",
+"k-confusion",
+"d2",
+"k-shaikahan",
+"yama"
+]
+},
+"tfgkl": {
+"kind": "ladder2",
+"model": "fable",
+"places": [
+"k-everlasting",
+"k-slagilith",
+"penance",
+"k-confusion",
+"d2",
+"kephri"
+]
+},
+"xyrtv": {
+"kind": "ladder2",
+"model": "fable",
+"places": [
+"k-tolna",
+"k-inadequacy",
+"k-headless",
+"vardorvis",
+"k-untouchable",
+"d2"
+]
+},
+"bxtdc": {
+"kind": "ladder2",
+"model": "opus",
+"places": [
+"chaosele",
+"d3",
+"baba",
+"k-inadequacy",
+"k-reaper",
+"k-shaikahan"
+]
+},
+"fqmst": {
+"kind": "ladder2",
+"model": "opus",
+"places": [
+"thermy",
+"k-everlasting",
+"k-untouchable",
+"d3",
+"muspah",
+"k-slagilith"
+]
+},
+"lptzv": {
+"kind": "ladder2",
+"model": "fable",
+"places": [
+"k-reaper",
+"chaosele",
+"yama",
+"k-tolna",
+"d3",
+"penance"
+]
+},
+"ggpcj": {
+"kind": "ladder2",
+"model": "fable",
+"places": [
+"chaosele",
+"k-shaikahan",
+"kephri",
+"d3",
+"thermy",
+"k-headless"
+]
+},
+"kjypt": {
+"kind": "low",
+"model": "opus",
+"places": [
+"low1",
+"agrith",
+"vardorvis",
+"chaosele",
+"bouncer",
+"penance"
+]
+},
+"qzwrh": {
+"kind": "low",
+"model": "opus",
+"places": [
+"low1",
+"chronozon",
+"baba",
+"thermy",
+"deranged",
+"penance"
+]
+},
+"qrhwj": {
+"kind": "low",
+"model": "opus",
+"places": [
+"bouncer",
+"deranged",
+"low1",
+"chaosele",
+"kephri",
+"agrith"
+]
+},
+"sxjps": {
+"kind": "low",
+"model": "opus",
+"places": [
+"low1",
+"deranged",
+"chronozon",
+"thermy",
+"agrith",
+"muspah"
+]
+},
+"rcbnw": {
+"kind": "low",
+"model": "fable",
+"places": [
+"bouncer",
+"low1",
+"thermy",
+"chronozon",
+"penance",
+"yama"
+]
+},
+"pfrzz": {
+"kind": "low",
+"model": "fable",
+"places": [
+"bouncer",
+"muspah",
+"agrith",
+"chaosele",
+"deranged",
+"low1"
+]
+},
+"cgfyy": {
+"kind": "low",
+"model": "fable",
+"places": [
+"thermy",
+"low1",
+"baba",
+"chaosele",
+"penance",
+"chronozon"
+]
+},
+"tvrjk": {
+"kind": "low",
+"model": "fable",
+"places": [
+"low1",
+"yama",
+"thermy",
+"bouncer",
+"chronozon",
+"penance"
+]
+},
+"xzncc": {
+"kind": "low2",
+"model": "opus",
+"places": [
+"kephri",
+"agrith",
+"bouncer",
+"deranged",
+"low1",
+"chaosele"
+]
+},
+"fgsdr": {
+"kind": "low2",
+"model": "opus",
+"places": [
+"vardorvis",
+"low1",
+"chronozon",
+"penance",
+"thermy",
+"agrith"
+]
+},
+"kygtb": {
+"kind": "low2",
+"model": "opus",
+"places": [
+"thermy",
+"low1",
+"chronozon",
+"deranged",
+"baba",
+"penance"
+]
+},
+"gyymn": {
+"kind": "low2",
+"model": "opus",
+"places": [
+"chaosele",
+"bouncer",
+"yama",
+"low1",
+"chronozon",
+"thermy"
+]
+},
+"wwtjh": {
+"kind": "low2",
+"model": "fable",
+"places": [
+"agrith",
+"low1",
+"bouncer",
+"muspah",
+"chaosele",
+"penance"
+]
+},
+"dhvnz": {
+"kind": "low2",
+"model": "fable",
+"places": [
+"thermy",
+"low1",
+"baba",
+"deranged",
+"penance",
+"chronozon"
+]
+},
+"psrwm": {
+"kind": "low2",
+"model": "fable",
+"places": [
+"deranged",
+"low1",
+"chaosele",
+"vardorvis",
+"agrith",
+"bouncer"
+]
+},
+"hnxjv": {
+"kind": "low2",
+"model": "fable",
+"places": [
+"deranged",
+"bouncer",
+"low1",
+"penance",
+"muspah",
+"agrith"
+]
+}
+}

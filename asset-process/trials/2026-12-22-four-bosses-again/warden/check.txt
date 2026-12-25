@@ -1,0 +1,103 @@
+The Sand Warden {'tris': 2188, 'verts': 1386, 'shells': 72, 'shells_1pct': 20, 'open_edges': 546, 'bad_edges': 0} inward folds 0.049 crossing faces at rest 1030
+how it is made (new real creatures, tenth to ninetieth): loose 0.74 (0.00 to 0.52) <- stuck on: grow it out of the skin (hole, spike); ringed 0.06 (0.03 to 0.12); six 0.44 (0.27 to 0.41) <- a lattice: knit; hubs 0.02 (0.08 to 0.17); lower leg 4 corners, fills 0.25 of its box (slim beasts 4 to 6 corners; a diamond fills .50)
+paint: from face to face inside one paint the lightness jumps 1.4 steps; new real ones of two and three tiles 0.4 to 2.0, the middle one 1.1
+   130 crossings between pelvis and pelvis near (x, up, back) [58, 307, 111], both sides together
+   115 crossings between handL and handL near (x, up, back) [141, 251, -227], both sides together
+   87 crossings between chest and head near (x, up, back) [51, 562, -100], both sides together
+   76 crossings between flame and flame near (x, up, back) [25, 350, -271], both sides together
+   64 crossings between pelvis and waist near (x, up, back) [78, 328, 37], both sides together
+   47 crossings between handL and f2L near (x, up, back) [81, 276, -236], both sides together
+what gives ours away in a blind line-up (craft/blind.md), against 110 real creatures and the peers:
+  LOOK separate pieces 43, the largest 40% of the surface; 6 real in 10 are one piece, 9 in 10 have 15 or fewer; peers: Avatar of Destruction 3, Avatar of Creation 1, The Inadequacy 1
+  ok   17% of the surface in patches of paint too small to be a field; real: middle 6%, nine in ten under 21%; peers: Avatar of Destruction 0.04, Avatar of Creation 0.07, The Inadequacy 0.14
+  ok   ground shadow no; 1 real in 3 has one; peers: Avatar of Destruction False, Avatar of Creation False, The Inadequacy False
+
+idle: 120 cycles, 30 keys {'stretch_p99': 1.39, 'over_2x': 0, 'widest': 0.033, 'lowest': [-3.0, 1.0], 'worst': [{'key': 17, 'labels': ['flame', 'flame'], 'rest': 57.1, 'opens': 23.5}, {'key': 17, 'labels': ['flame', 'flame'], 'rest': 54.8, 'opens': 23.5}, {'key': 17, 'labels': ['flame', 'flame'], 'rest': 54.0, 'opens': 23.1}, {'key': 17, 'labels': ['flame', 'flame'], 'rest': 58.6, 'opens': 22.9}, {'key': 17, 'labels': ['flame', 'flame'], 'rest': 56.6, 'opens': 22.8}, {'key': 17, 'labels': ['flame', 'flame'], 'rest': 58.4, 'opens': 22.6}], 'folded_over': 12, 'folded_at': 'key 20: g1R 3, f1R/g1R 3, f0L/g0L 2'}
+   real 10521: over_2x 29 widest 0.103 folded 74 lowest [-17.0, -6.0]
+   real 10520: over_2x 2 widest 0.051 folded 8 lowest [-4.0, 2.0]
+   real 3473: over_2x 119 widest 0.123 folded 93 lowest [-2.0, 0.0]
+   crossing faces 1127 at key 21 ; most: chest and head 108, g1R and g2R 74, pelvis and pelvis 69, pelvis and waist 67
+   real worst 357
+
+walk: 72 cycles, 24 keys {'stretch_p99': 1.73, 'over_2x': 14, 'widest': 0.162, 'lowest': [-26.0, 2.0], 'worst': [{'key': 19, 'labels': ['thighL', 'skirtR'], 'rest': 109.2, 'opens': 115.5}, {'key': 20, 'labels': ['thighL', 'thighR'], 'rest': 56.0, 'opens': 109.3}, {'key': 20, 'labels': ['thighL', 'thighR'], 'rest': 63.6, 'opens': 103.7}, {'key': 20, 'labels': ['thighL', 'thighR'], 'rest': 61.7, 'opens': 103.6}, {'key': 19, 'labels': ['thighL', 'skirtL'], 'rest': 91.1, 'opens': 93.3}, {'key': 7, 'labels': ['pelvis', 'thighR'], 'rest': 108.9, 'opens': 89.3}], 'folded_over': 9, 'folded_at': 'key 18: pelvis 2, waist/shR 2, thighL 1', 'slip': {'travel': 4, 'planted_speed_by_foot': [3.17, 3.17]}}
+   real 10521: over_2x 89 widest 0.139 folded 92 lowest [-19.0, 5.0] slip [None, 3.38, 4.9, 4.31, 5.46, 3.38]
+   real 10520: over_2x 17 widest 0.082 folded 15 lowest [-31.0, 5.0] slip [18.42, 9.54, 12.5, 10.58, 17.83, 12.17, 0.17, 10.62, 10.92, 9.96, None, None]
+   real 3473: over_2x 119 widest 0.123 folded 93 lowest [-2.0, 0.0] slip []
+   crossing faces 925 at key 23 ; most: chest and head 90, footR and skirtR 78, pelvis and pelvis 69, pelvis and waist 60
+   under the floor: footL -26 at key 16, footR -26 at key 4
+   real worst 357
+
+attack: 68 cycles, 22 keys {'stretch_p99': 2.7, 'over_2x': 198, 'widest': 0.19, 'lowest': [-3.0, 9.0], 'worst': [{'key': 9, 'labels': ['chest', 'armL'], 'rest': 23.8, 'opens': 135.3}, {'key': 9, 'labels': ['chest', 'armL'], 'rest': 25.2, 'opens': 131.2}, {'key': 13, 'labels': ['chest', 'armL'], 'rest': 45.5, 'opens': 129.7}, {'key': 12, 'labels': ['chest', 'armR'], 'rest': 45.5, 'opens': 129.6}, {'key': 9, 'labels': ['chest', 'armL'], 'rest': 18.7, 'opens': 128.8}, {'key': 9, 'labels': ['chest', 'armL'], 'rest': 19.5, 'opens': 126.0}], 'folded_over': 35, 'folded_at': 'key 11: waist/chest 7, thighR 3, g0L 3'}
+   real 10521: over_2x 89 widest 0.139 folded 92 lowest [-19.0, 5.0] slip [None, 3.38, 4.9, 4.31, 5.46, 3.38]
+   real 10520: over_2x 17 widest 0.082 folded 15 lowest [-31.0, 5.0] slip [18.42, 9.54, 12.5, 10.58, 17.83, 12.17, 0.17, 10.62, 10.92, 9.96, None, None]
+   real 3473: over_2x 119 widest 0.123 folded 93 lowest [-2.0, 0.0] slip []
+   crossing faces 1296 at key 12 ; most: head and handL 106, handL and f2L 98, pelvis and waist 82, chest and head 78
+   strike: the furthest point moves 0.84 body heights in one key, at cycle 33 (49% of the clip); at most 0.28 a key before it. Real ones measured: 0.23 to 1.06
+   it lands 267 to 584 units over the floor (a player is 190 tall), 4.8 tiles in front of its middle; its own edge is at 2.5, the player stands on the tile beyond
+   weight: half of the body gets 0.25 body heights from its stand, 2.1% a cycle; the foot that moves most 0.16. Half of the real ones with two legs: 0.14 to 0.42, 0.6 to 2.1%, 0.01 to 0.35
+   real worst 357
+
+lockup_warn: 120 cycles, 30 keys {'stretch_p99': 2.25, 'over_2x': 37, 'widest': 0.149, 'lowest': [-3.0, 5.0], 'worst': [{'key': 29, 'labels': ['chest', 'armR'], 'rest': 15.0, 'opens': 106.5}, {'key': 29, 'labels': ['chest', 'armL'], 'rest': 23.8, 'opens': 105.3}, {'key': 29, 'labels': ['chest', 'armR'], 'rest': 14.4, 'opens': 105.1}, {'key': 29, 'labels': ['chest', 'armR'], 'rest': 16.5, 'opens': 104.1}, {'key': 29, 'labels': ['chest', 'armL'], 'rest': 18.7, 'opens': 104.1}, {'key': 29, 'labels': ['chest', 'armR'], 'rest': 15.2, 'opens': 102.3}], 'folded_over': 25, 'folded_at': 'key 29: foreL/handL 3, foreR/handR 3, armL/foreL 2'}
+   real 10521: over_2x 89 widest 0.139 folded 92 lowest [-19.0, 5.0] slip [None, 3.38, 4.9, 4.31, 5.46, 3.38]
+   real 10520: over_2x 17 widest 0.082 folded 15 lowest [-31.0, 5.0] slip [18.42, 9.54, 12.5, 10.58, 17.83, 12.17, 0.17, 10.62, 10.92, 9.96, None, None]
+   real 3473: over_2x 119 widest 0.123 folded 93 lowest [-2.0, 0.0] slip []
+   crossing faces 799 at key 29 ; most: chest and head 83, pelvis and pelvis 77, handL and f2L 73, pelvis and waist 60
+   real worst 357
+
+lockup_hit: 30 cycles, 11 keys {'stretch_p99': 2.66, 'over_2x': 77, 'widest': 0.2, 'lowest': [-15.0, 0.0], 'worst': [{'key': 1, 'labels': ['chest', 'armR'], 'rest': 14.4, 'opens': 142.7}, {'key': 1, 'labels': ['chest', 'armL'], 'rest': 18.7, 'opens': 139.3}, {'key': 6, 'labels': ['thighL', 'thighR'], 'rest': 56.0, 'opens': 139.3}, {'key': 1, 'labels': ['chest', 'armR'], 'rest': 15.2, 'opens': 138.9}, {'key': 1, 'labels': ['chest', 'armL'], 'rest': 19.5, 'opens': 135.5}, {'key': 1, 'labels': ['chest', 'armR'], 'rest': 15.0, 'opens': 134.9}], 'folded_over': 55, 'folded_at': 'key 8: handL 5, pelvis 4, foreL/handL 4'}
+   real 10521: over_2x 89 widest 0.139 folded 92 lowest [-19.0, 5.0] slip [None, 3.38, 4.9, 4.31, 5.46, 3.38]
+   real 10520: over_2x 17 widest 0.082 folded 15 lowest [-31.0, 5.0] slip [18.42, 9.54, 12.5, 10.58, 17.83, 12.17, 0.17, 10.62, 10.92, 9.96, None, None]
+   real 3473: over_2x 119 widest 0.123 folded 93 lowest [-2.0, 0.0] slip []
+   crossing faces 1452 at key 10 ; most: pelvis and waist 98, chest and head 94, g1R and g2R 75, pelvis and pelvis 68
+   strike: the furthest point moves 0.59 body heights in one key, at cycle 4 (13% of the clip); at most 0.54 a key before it. Real ones measured: 0.23 to 1.06
+   it lands 92 to 240 units over the floor (a player is 190 tall), 4.0 tiles in front of its middle; its own edge is at 2.5, the player stands on the tile beyond
+   weight: half of the body gets 0.51 body heights from its stand, 1.9% a cycle; the foot that moves most 0.19. Half of the real ones with two legs: 0.14 to 0.42, 0.6 to 2.1%, 0.01 to 0.35
+   under the floor: g1L -15 at key 6, footR -15 at key 1, footL -10 at key 1
+   real worst 357
+
+lockup_recover: 70 cycles, 17 keys {'stretch_p99': 2.53, 'over_2x': 70, 'widest': 0.191, 'lowest': [-3.0, 0.0], 'worst': [{'key': 0, 'labels': ['thighL', 'thighR'], 'rest': 56.0, 'opens': 136.7}, {'key': 0, 'labels': ['thighL', 'thighR'], 'rest': 63.6, 'opens': 130.2}, {'key': 0, 'labels': ['thighL', 'thighR'], 'rest': 61.7, 'opens': 130.1}, {'key': 0, 'labels': ['chest', 'armR'], 'rest': 14.4, 'opens': 125.3}, {'key': 0, 'labels': ['chest', 'armR'], 'rest': 38.2, 'opens': 121.9}, {'key': 0, 'labels': ['chest', 'armR'], 'rest': 15.2, 'opens': 121.6}], 'folded_over': 54, 'folded_at': 'key 0: handL 5, pelvis 4, foreL/handL 4'}
+   real 10521: over_2x 89 widest 0.139 folded 92 lowest [-19.0, 5.0] slip [None, 3.38, 4.9, 4.31, 5.46, 3.38]
+   real 10520: over_2x 17 widest 0.082 folded 15 lowest [-31.0, 5.0] slip [18.42, 9.54, 12.5, 10.58, 17.83, 12.17, 0.17, 10.62, 10.92, 9.96, None, None]
+   real 3473: over_2x 119 widest 0.123 folded 93 lowest [-2.0, 0.0] slip []
+   crossing faces 1349 at key 0 ; most: pelvis and waist 98, chest and head 94, g1R and g2R 75, pelvis and pelvis 68
+   real worst 357
+
+defend: 48 cycles, 14 keys {'stretch_p99': 1.47, 'over_2x': 6, 'widest': 0.088, 'lowest': [-3.0, 1.0], 'worst': [{'key': 2, 'labels': ['chest', 'armR'], 'rest': 38.2, 'opens': 63.0}, {'key': 2, 'labels': ['waist', 'chest'], 'rest': 70.7, 'opens': 57.2}, {'key': 2, 'labels': ['pelvis', 'thighR'], 'rest': 108.9, 'opens': 55.6}, {'key': 2, 'labels': ['chest', 'armR'], 'rest': 66.4, 'opens': 52.5}, {'key': 2, 'labels': ['waist', 'chest'], 'rest': 69.0, 'opens': 51.3}, {'key': 2, 'labels': ['pelvis', 'thighR'], 'rest': 108.6, 'opens': 49.4}], 'folded_over': 19, 'folded_at': 'key 4: chest/armL 3, g1R 3, f1R/g1R 3'}
+   real 10521: over_2x 89 widest 0.139 folded 92 lowest [-19.0, 5.0] slip [None, 3.38, 4.9, 4.31, 5.46, 3.38]
+   real 10520: over_2x 17 widest 0.082 folded 15 lowest [-31.0, 5.0] slip [18.42, 9.54, 12.5, 10.58, 17.83, 12.17, 0.17, 10.62, 10.92, 9.96, None, None]
+   real 3473: over_2x 119 widest 0.123 folded 93 lowest [-2.0, 0.0] slip []
+   crossing faces 1559 at key 2 ; most: chest and head 128, g1R and g2R 81, pelvis and waist 76, flame and g3L 64
+   real worst 357
+
+death: 196 cycles, 48 keys {'stretch_p99': 2.17, 'over_2x': 115, 'widest': 0.171, 'lowest': [-4.0, 2.0], 'worst': [{'key': 30, 'labels': ['pelvis', 'thighL'], 'rest': 110.5, 'opens': 122.0}, {'key': 32, 'labels': ['pelvis', 'thighR'], 'rest': 108.9, 'opens': 117.4}, {'key': 30, 'labels': ['pelvis', 'thighL'], 'rest': 117.4, 'opens': 117.4}, {'key': 30, 'labels': ['pelvis', 'thighL'], 'rest': 107.1, 'opens': 117.0}, {'key': 30, 'labels': ['thighL', 'skirtL'], 'rest': 91.1, 'opens': 115.1}, {'key': 30, 'labels': ['pelvis', 'thighL'], 'rest': 131.0, 'opens': 111.5}], 'folded_over': 30, 'folded_at': 'key 28: flame 7, pelvis 6, thighR 5'}
+   real 10521: over_2x 89 widest 0.139 folded 92 lowest [-19.0, 5.0] slip [None, 3.38, 4.9, 4.31, 5.46, 3.38]
+   real 10520: over_2x 17 widest 0.082 folded 15 lowest [-31.0, 5.0] slip [18.42, 9.54, 12.5, 10.58, 17.83, 12.17, 0.17, 10.62, 10.92, 9.96, None, None]
+   real 3473: over_2x 119 widest 0.123 folded 93 lowest [-2.0, 0.0] slip []
+   crossing faces 1084 at key 34 ; most: handL and f2L 148, chest and head 120, pelvis and waist 106, pelvis and pelvis 86
+   ends at 65% of standing height (its highest point, a thing on its back included); the peers: Avatar of Destruction 0%, Avatar of Creation 0%, The Inadequacy 0%
+   real worst 357
+
+lockup_full: 220 cycles, 58 keys {'stretch_p99': 2.77, 'over_2x': 83, 'widest': 0.2, 'lowest': [-15.0, 5.0], 'worst': [{'key': 31, 'labels': ['chest', 'armR'], 'rest': 14.4, 'opens': 142.7}, {'key': 31, 'labels': ['chest', 'armL'], 'rest': 18.7, 'opens': 139.3}, {'key': 36, 'labels': ['thighL', 'thighR'], 'rest': 56.0, 'opens': 139.3}, {'key': 31, 'labels': ['chest', 'armR'], 'rest': 15.2, 'opens': 138.9}, {'key': 31, 'labels': ['chest', 'armL'], 'rest': 19.5, 'opens': 135.5}, {'key': 31, 'labels': ['chest', 'armR'], 'rest': 15.0, 'opens': 134.9}], 'folded_over': 55, 'folded_at': 'key 38: handL 5, pelvis 4, foreL/handL 4'}
+   real 10521: over_2x 89 widest 0.139 folded 92 lowest [-19.0, 5.0] slip [None, 3.38, 4.9, 4.31, 5.46, 3.38]
+   real 10520: over_2x 17 widest 0.082 folded 15 lowest [-31.0, 5.0] slip [18.42, 9.54, 12.5, 10.58, 17.83, 12.17, 0.17, 10.62, 10.92, 9.96, None, None]
+   real 3473: over_2x 119 widest 0.123 folded 93 lowest [-2.0, 0.0] slip []
+   crossing faces 1349 at key 41 ; most: pelvis and waist 98, chest and head 94, g1R and g2R 75, pelvis and pelvis 68
+   under the floor: g1L -15 at key 36, footR -15 at key 31, footL -10 at key 31
+   real worst 357
+
+joins (the client cuts from one pose to the next, it never blends): idle moves at most 56 units between its own keys
+   idle to walk: 86 to 107 units; walk back to the first idle pose: 103
+   idle to attack: 17 to 94 units; attack back to the first idle pose: 50
+   idle to lockup_warn: 19 to 103 units; lockup_warn back to the first idle pose: 451
+   idle to lockup_hit: 421 to 503 units; lockup_hit back to the first idle pose: 565
+   idle to lockup_recover: 545 to 583 units; lockup_recover back to the first idle pose: 22
+   idle to defend: 17 to 94 units; defend back to the first idle pose: 20
+   idle to death: 16 to 93 units; death back to the first idle pose: 522
+   idle to lockup_full: 19 to 103 units; lockup_full back to the first idle pose: 22
+
+BAD 546 open edges: holes, unless they are meant sheets or pieces rooted in the skin
+BAD attack: parts pass through each other at key 12, 1296 faces (722 at rest, the peers at most 357); most of the new ones: head and handL +106, chest and armL +53, handL and f2L +51
+BAD lockup_hit: parts pass through each other at key 10, 1452 faces (722 at rest, the peers at most 357); most of the new ones: g1R and g2R +53, g0L and g0R +51, chest and armR +49
+BAD lockup_recover: parts pass through each other at key 0, 1349 faces (722 at rest, the peers at most 357); most of the new ones: g1R and g2R +53, chest and armR +48, g0L and g0R +47
+BAD defend: parts pass through each other at key 2, 1559 faces (722 at rest, the peers at most 357); most of the new ones: g1R and g2R +59, g1L and g2L +47, chest and head +41
+BAD lockup_full: parts pass through each other at key 41, 1349 faces (722 at rest, the peers at most 357); most of the new ones: g1R and g2R +53, chest and armR +48, g0L and g0R +47

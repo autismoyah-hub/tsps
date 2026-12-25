@@ -1,0 +1,83 @@
+{
+ "name": "Stagshell",
+ "kind": "gear",
+ "build": "build.py",
+ "pieces": {
+  "head": {
+   "donor": 26382,
+   "male": "head-m.bin",
+   "female": "head-f.bin",
+   "inventory": "head-i.bin",
+   "icon": {
+    "zoom": 1060,
+    "angles": [
+     34,
+     2047,
+     0
+    ],
+    "offset": [
+     4,
+     -5
+    ]
+   }
+  },
+  "body": {
+   "donor": 22327,
+   "male": "body-m.bin",
+   "female": "body-f.bin",
+   "inventory": "body-i.bin",
+   "icon": {
+    "zoom": 1474,
+    "angles": [
+     432,
+     0,
+     0
+    ],
+    "offset": [
+     5,
+     2
+    ]
+   }
+  },
+  "legs": {
+   "donor": 22328,
+   "male": "legs-m.bin",
+   "female": "legs-f.bin",
+   "inventory": "legs-i.bin",
+   "icon": {
+    "zoom": 1455,
+    "angles": [
+     279,
+     1862,
+     0
+    ],
+    "offset": [
+     7,
+     32
+    ]
+   }
+  }
+ },
+ "wear": {
+  "hands": 7462,
+  "feet": 11836
+ },
+ "peers": {
+  "Torva": [
+   26382,
+   26384,
+   26386
+  ],
+  "Justiciar": [
+   22326,
+   22327,
+   22328
+  ],
+  "Oathplate": [
+   30750,
+   30753,
+   30756
+  ]
+ },
+ "lineup": {"Statius": [22625, 22628, 22631], "Dragonstone": [24034, 24037, 24040], "Elite black": [29560, 29562, 29564], "Blood moon": [29028, 29022, 29025], "Corrupted": [20838, 20840, 20842], "Ardougne knight": [23785, 23787, 23789], "Eclipse moon": [29010, 29004, 29007]}
+}

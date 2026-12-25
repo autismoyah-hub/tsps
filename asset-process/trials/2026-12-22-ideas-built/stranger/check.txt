@@ -1,0 +1,55 @@
+Tall stranger {'tris': 837, 'verts': 515, 'shells': 27, 'shells_1pct': 12, 'open_edges': 127, 'bad_edges': 2} inward folds 0.046 crossing faces at rest 446
+how it is made (new real creatures, tenth to ninetieth): loose 0.78 (0.00 to 0.52) <- stuck on: grow it out of the skin (hole, spike); ringed 0.04 (0.03 to 0.12); six 0.58 (0.27 to 0.41) <- a lattice: knit; hubs 0.01 (0.08 to 0.17); lower leg 4 corners, fills 1.00 of its box (slim beasts 4 to 6 corners; a diamond fills .50)
+paint: from face to face inside one paint the lightness jumps 1.1 steps; new real ones of two and three tiles 0.4 to 2.0, the middle one 1.1
+   82 crossings between chest and chest near (x, up, back) [16, 241, -4], both sides together
+   41 crossings between handL and handL near (x, up, back) [54, 174, -17], both sides together
+   41 crossings between handR and handR near (x, up, back) [54, 174, -17], both sides together
+   35 crossings between chest and armL near (x, up, back) [25, 240, 0], both sides together
+   34 crossings between chest and armR near (x, up, back) [26, 239, -1], both sides together
+   23 crossings between head and head near (x, up, back) [5, 273, -18], both sides together
+what gives ours away in a blind line-up (craft/blind.md), against 110 real creatures and the peers:
+  LOOK separate pieces 23, the largest 40% of the surface; 6 real in 10 are one piece, 9 in 10 have 15 or fewer; peers: Goblin 3, Goblin 4
+  ok   2% of the surface in patches of paint too small to be a field; real: middle 6%, nine in ten under 21%; peers: Goblin 0.04, Goblin 0.03
+  ok   ground shadow no; 1 real in 3 has one; peers: Goblin False, Goblin False
+
+idle: 150 cycles, 50 keys {'stretch_p99': 2.26, 'over_2x': 12, 'widest': 0.096, 'lowest': [0.0, 2.0], 'worst': [{'key': 16, 'labels': ['chest', 'armR'], 'rest': 23.0, 'opens': 29.3}, {'key': 16, 'labels': ['chest', 'armR'], 'rest': 22.8, 'opens': 28.9}, {'key': 16, 'labels': ['chest', 'armR'], 'rest': 22.2, 'opens': 28.9}, {'key': 38, 'labels': ['chest', 'armL'], 'rest': 23.0, 'opens': 28.5}, {'key': 38, 'labels': ['chest', 'armL'], 'rest': 22.6, 'opens': 27.7}, {'key': 38, 'labels': ['chest', 'armL'], 'rest': 22.2, 'opens': 27.3}], 'folded_over': 10, 'folded_at': 'key 17: handR 5, handL 4, earL 1'}
+   real 11322: over_2x 42 widest 0.089 folded 52 lowest [-3.0, -3.0]
+   real 2245: over_2x 42 widest 0.099 folded 40 lowest [-3.0, -3.0]
+   crossing faces 248 at key 14 ; most: chest and armR 35, chest and armL 31, chest and chest 17, foreL and handL 16
+   real worst 62
+
+walk: 48 cycles, 24 keys {'stretch_p99': 2.33, 'over_2x': 0, 'widest': 0.064, 'lowest': [0.0, 2.0], 'worst': [{'key': 9, 'labels': ['chest', 'armR'], 'rest': 23.0, 'opens': 19.4}, {'key': 9, 'labels': ['chest', 'armR'], 'rest': 22.8, 'opens': 19.0}, {'key': 6, 'labels': ['chest', 'armR'], 'rest': 22.8, 'opens': 18.9}, {'key': 19, 'labels': ['chest', 'armL'], 'rest': 22.2, 'opens': 18.5}, {'key': 3, 'labels': ['chest', 'armR'], 'rest': 22.2, 'opens': 18.5}, {'key': 20, 'labels': ['chest', 'armL'], 'rest': 23.0, 'opens': 18.1}], 'folded_over': 18, 'folded_at': 'key 1: handR 11, handL 7', 'slip': {'travel': 4, 'planted_speed_by_foot': [4.5, 4.5]}}
+   real 11322: over_2x 56 widest 0.147 folded 56 lowest [-6.0, -1.0] slip [3.7, 3.8]
+   real 2245: over_2x 50 widest 0.142 folded 52 lowest [-18.0, -1.0] slip [3.81, 3.61, 3.69, 4.0]
+   crossing faces 271 at key 3 ; most: chest and armL 38, chest and armR 38, chest and chest 25, stR and cbR 16
+   real worst 175
+
+attack: 62 cycles, 19 keys {'stretch_p99': 3.0, 'over_2x': 18, 'widest': 0.199, 'lowest': [0.0, 7.0], 'worst': [{'key': 10, 'labels': ['cfL', 'cfR'], 'rest': 25.3, 'opens': 60.6}, {'key': 12, 'labels': ['chest', 'armR'], 'rest': 23.0, 'opens': 49.4}, {'key': 10, 'labels': ['cfL', 'cbL'], 'rest': 29.1, 'opens': 48.3}, {'key': 12, 'labels': ['chest', 'armR'], 'rest': 22.2, 'opens': 48.2}, {'key': 12, 'labels': ['chest', 'armR'], 'rest': 22.8, 'opens': 48.0}, {'key': 7, 'labels': ['chest', 'armR'], 'rest': 22.8, 'opens': 46.1}], 'folded_over': 21, 'folded_at': 'key 5: handL 11, handR 6, head 2'}
+   real 11322: over_2x 56 widest 0.147 folded 56 lowest [-6.0, -1.0] slip [3.7, 3.8]
+   real 2245: over_2x 50 widest 0.142 folded 52 lowest [-18.0, -1.0] slip [3.81, 3.61, 3.69, 4.0]
+   crossing faces 299 at key 10 ; most: chest and armR 47, chest and armL 37, chest and chest 22, armL and foreL 19
+   strike: the furthest point moves 0.62 body heights in one key, at cycle 31 (50% of the clip); at most 0.37 a key before it. Real ones measured: 0.23 to 1.06
+   it lands 136 to 163 units over the floor (a player is 190 tall), 0.9 tiles in front of its middle; its own edge is at 0.5, the player stands on the tile beyond
+   weight: half of the body gets 0.21 body heights from its stand, 1.9% a cycle; the foot that moves most 0.82. Half of the real ones with two legs: 0.14 to 0.42, 0.6 to 2.1%, 0.01 to 0.35
+   real worst 175
+
+defend: 48 cycles, 16 keys {'stretch_p99': 2.65, 'over_2x': 12, 'widest': 0.175, 'lowest': [0.0, 9.0], 'worst': [{'key': 3, 'labels': ['chest', 'armR'], 'rest': 22.8, 'opens': 53.3}, {'key': 3, 'labels': ['chest', 'armR'], 'rest': 23.0, 'opens': 53.0}, {'key': 3, 'labels': ['chest', 'armR'], 'rest': 22.2, 'opens': 52.6}, {'key': 6, 'labels': ['chest', 'armL'], 'rest': 23.0, 'opens': 46.0}, {'key': 6, 'labels': ['chest', 'armL'], 'rest': 22.6, 'opens': 45.2}, {'key': 4, 'labels': ['chest', 'armR'], 'rest': 22.8, 'opens': 45.0}], 'folded_over': 16, 'folded_at': 'key 4: handR 8, handL 5, head 3'}
+   real 11322: over_2x 56 widest 0.147 folded 56 lowest [-6.0, -1.0] slip [3.7, 3.8]
+   real 2245: over_2x 50 widest 0.142 folded 52 lowest [-18.0, -1.0] slip [3.81, 3.61, 3.69, 4.0]
+   crossing faces 294 at key 6 ; most: chest and armL 46, chest and armR 41, chest and chest 26, head and head 18
+   real worst 175
+
+death: 172 cycles, 56 keys {'stretch_p99': 2.65, 'over_2x': 12, 'widest': 0.182, 'lowest': [0.0, 8.0], 'worst': [{'key': 5, 'labels': ['chest', 'armL'], 'rest': 23.0, 'opens': 55.5}, {'key': 5, 'labels': ['chest', 'armL'], 'rest': 22.6, 'opens': 53.7}, {'key': 5, 'labels': ['chest', 'armL'], 'rest': 22.2, 'opens': 52.9}, {'key': 8, 'labels': ['chest', 'armR'], 'rest': 23.0, 'opens': 51.4}, {'key': 8, 'labels': ['chest', 'armR'], 'rest': 22.8, 'opens': 50.4}, {'key': 8, 'labels': ['chest', 'armR'], 'rest': 22.2, 'opens': 49.3}], 'folded_over': 26, 'folded_at': 'key 11: handR 11, handL 8, earR 4'}
+   real 11322: over_2x 56 widest 0.147 folded 56 lowest [-6.0, -1.0] slip [3.7, 3.8]
+   real 2245: over_2x 50 widest 0.142 folded 52 lowest [-18.0, -1.0] slip [3.81, 3.61, 3.69, 4.0]
+   crossing faces 298 at key 31 ; most: chest and armL 45, chest and armR 44, chest and neck 24, chest and chest 21
+   ends at 26% of standing height (its highest point, a thing on its back included); the peers: Goblin 0%, Goblin 31%
+   real worst 175
+
+joins (the client cuts from one pose to the next, it never blends): idle moves at most 49 units between its own keys
+   idle to walk: 53 to 89 units; walk back to the first idle pose: 59
+   idle to attack: 14 to 81 units; attack back to the first idle pose: 24
+   idle to defend: 12 to 78 units; defend back to the first idle pose: 13
+   idle to death: 14 to 73 units; death back to the first idle pose: 376
+
+BAD 127 open edges: holes, unless they are meant sheets or pieces rooted in the skin

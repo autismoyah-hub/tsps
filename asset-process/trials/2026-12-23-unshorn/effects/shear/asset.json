@@ -1,0 +1,38 @@
+{
+ "name": "The fleece comes off",
+ "kind": "effect",
+ "build": "build.py",
+ "parts": {
+  "fleece": {
+   "model": "fleece.bin",
+   "clip": "clips/fleece/fleece",
+   "ambient": 25,
+   "contrast": 25,
+   "peers": [
+    3255,
+    1600,
+    1556
+   ],
+   "area": true
+  }
+ },
+ "attack": {
+  "caster": "../../boss/low",
+  "seq": [
+   [
+    "shear",
+    0
+   ]
+  ],
+  "distance": 3,
+  "play": [
+   [
+    "fleece",
+    0,
+    "caster"
+   ]
+  ],
+  "land": 60,
+  "dist": 1900
+ }
+}

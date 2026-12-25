@@ -1,0 +1,84 @@
+{
+ "kind": "effect",
+ "name": "The Heartwood: the split and the amber shot",
+ "build": "build.py",
+ "parts": {
+  "lane": {
+   "model": "lane.bin",
+   "clip": "clips/lane/lane",
+   "ambient": 40,
+   "contrast": 0,
+   "peers": [
+    2127,
+    1447,
+    1556
+   ],
+   "area": true
+  },
+  "shut": {
+   "model": "shut.bin",
+   "clip": "clips/shut/shut",
+   "ambient": 40,
+   "contrast": 40,
+   "peers": [
+    1600,
+    1556,
+    2490
+   ],
+   "area": true
+  },
+  "projectile": {
+   "model": "projectile.bin",
+   "clip": "clips/projectile/projectile",
+   "ambient": 60,
+   "contrast": 40,
+   "peers": [
+    2126,
+    1591,
+    1445
+   ],
+   "flight": true
+  },
+  "impact": {
+   "model": "impact.bin",
+   "clip": "clips/impact/impact",
+   "ambient": 40,
+   "contrast": 40,
+   "peers": [
+    1600,
+    3255,
+    1447
+   ]
+  }
+ },
+ "attack": {
+  "caster": "..",
+  "seq": [
+   [
+    "spit",
+    0
+   ],
+   [
+    "idle",
+    78
+   ]
+  ],
+  "distance": 5,
+  "release": 47,
+  "land": 77,
+  "from": 200,
+  "to": 90,
+  "ahead": 290,
+  "slope": 8,
+  "play": [
+   [
+    "impact",
+    77
+   ]
+  ],
+  "dodge": 0,
+  "aim": 3,
+  "aim_up": 150,
+  "dist": 1500
+ }
+}

@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Great teapot", "size": [3, 3], "shape": 10, "ambient": 30, "contrast": 30, "models": ["model.bin"], "peers": [], "solid": true, "random_start": false, "clips": {"idle": "clips/still"}, "states": {"pouring": {"clips": {"idle": "clips/pour"}}}}

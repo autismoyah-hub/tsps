@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Chalk", "size": [1, 1], "shape": 10, "ambient": 25, "contrast": 25, "models": ["model.bin"], "peers": [], "solid": true, "states": {"gone": {"models": ["gone.bin"], "solid": false}}}

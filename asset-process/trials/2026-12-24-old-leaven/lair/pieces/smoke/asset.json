@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Smoke", "size": [1, 1], "shape": 10, "ambient": 50, "contrast": 10, "models": ["model.bin"], "peers": [], "solid": false, "random_start": false, "clips": {"idle": "clips/drift"}, "states": {"black": {"models": ["black.bin"], "clips": {"idle": "clips/belch"}}}}

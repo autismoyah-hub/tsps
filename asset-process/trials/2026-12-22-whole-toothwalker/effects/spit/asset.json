@@ -1,0 +1,4 @@
+{"name": "Brine", "kind": "effect", "build": "build.py", "parts": {
+ "projectile": {"model": "projectile.bin", "clip": "clips/projectile/projectile", "ambient": 40, "contrast": 40, "flight": true, "peers": [2436, 2766, 3254]},
+ "impact": {"model": "impact.bin", "clip": "clips/impact/impact", "ambient": 40, "contrast": 30, "peers": [2946, 3035, 2495]}},
+ "attack": {"caster": "../../boss", "seq": [["spit_warn", 0], ["spit", 90]], "from": 610, "ahead": 160, "distance": 5, "flight": 30, "homing": true, "release": 95, "land": 123, "to": 80, "play": [["impact", 123]], "dist": 1600}}

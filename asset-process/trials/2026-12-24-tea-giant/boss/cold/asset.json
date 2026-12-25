@@ -1,0 +1,48 @@
+{
+ "name": "Tannin gone cold",
+ "kind": "creature",
+ "size": 3,
+ "ambient": 26,
+ "contrast": 24,
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  7416,
+  891,
+  14176
+ ],
+ "lineup": [
+  7416,
+  8195,
+  12812,
+  10654,
+  14520,
+  2215,
+  10521,
+  14176
+ ],
+ "spot": "arena",
+ "head": [
+  0,
+  530,
+  -54
+ ],
+ "feet": [
+  [
+   132,
+   5,
+   -28
+  ],
+  [
+   -132,
+   5,
+   -28
+  ]
+ ],
+ "clips": {
+  "wait": "../clips/wait",
+  "walk": "../clips/walk",
+  "idle": "../clips/wait"
+ }
+}

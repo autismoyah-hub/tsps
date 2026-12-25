@@ -1,0 +1,77 @@
+{
+ "name": "doors",
+ "base_id": 9000,
+ "groups": 8,
+ "joints": {
+  "left": {
+   "parent": null,
+   "origin": 0,
+   "pivot_labels": [
+    2
+   ],
+   "own_labels": [
+    1,
+    2
+   ],
+   "channels": {
+    "turn": {
+     "group": 1,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 2,
+     "kind": "move",
+     "labels": 2
+    },
+    "fade_solid": {
+     "group": 3,
+     "kind": "alpha",
+     "labels": 1
+    }
+   }
+  },
+  "right": {
+   "parent": null,
+   "origin": 4,
+   "pivot_labels": [
+    4
+   ],
+   "own_labels": [
+    3,
+    4
+   ],
+   "channels": {
+    "turn": {
+     "group": 5,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 6,
+     "kind": "move",
+     "labels": 2
+    },
+    "fade_solid": {
+     "group": 7,
+     "kind": "alpha",
+     "labels": 1
+    }
+   }
+  }
+ },
+ "labels": {
+  "left": 1,
+  "@left": 2,
+  "right": 3,
+  "@right": 4
+ },
+ "face_labels": {},
+ "order": {},
+ "kinds": {
+  "origin": 2,
+  "turn": 2,
+  "move": 2,
+  "alpha": 2
+ }
+}

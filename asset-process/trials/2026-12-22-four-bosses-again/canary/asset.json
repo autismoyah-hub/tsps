@@ -1,0 +1,57 @@
+{
+ "name": "The Last Canary",
+ "kind": "creature",
+ "size": 5,
+ "scale": [
+  128,
+  128
+ ],
+ "ambient": 25,
+ "contrast": 25,
+ "build": "build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  14860,
+  8612,
+  10520
+ ],
+ "clips": {
+  "idle": "clips/idle",
+  "walk": "clips/walk",
+  "attack": "clips/attack",
+  "attack2": "clips/attack2",
+  "song_warning": "clips/song_warning",
+  "song": "clips/song",
+  "defend": "clips/defend",
+  "death": "clips/death"
+ },
+ "head": [
+  0,
+  640,
+  -110
+ ],
+ "lineup": [
+  14860,
+  10521,
+  10520,
+  8612,
+  12585,
+  3473,
+  12465,
+  13528
+ ],
+ "feet": [
+  [
+   86,
+   0,
+   24
+  ],
+  [
+   -86,
+   0,
+   24
+  ]
+ ]
+}

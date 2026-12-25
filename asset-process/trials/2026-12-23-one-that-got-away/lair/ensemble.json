@@ -1,0 +1,1208 @@
+{
+"name": "The Last Cast",
+"room": [
+31,
+31
+],
+"land": "land.py",
+"pieces": [
+{
+"use": "pieces/wallN1",
+"at": [
+7,
+23
+],
+"rot": 0
+},
+{
+"use": "pieces/wallN2",
+"at": [
+11,
+23
+],
+"rot": 0
+},
+{
+"use": "pieces/wallN3",
+"at": [
+15,
+23
+],
+"rot": 0
+},
+{
+"use": "pieces/wallN4",
+"at": [
+20,
+23
+],
+"rot": 0
+},
+{
+"use": "pieces/wallE1",
+"at": [
+24,
+8
+],
+"rot": 0
+},
+{
+"use": "pieces/wallE2",
+"at": [
+24,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/wallE3",
+"at": [
+24,
+18
+],
+"rot": 0
+},
+{
+"use": "pieces/wallW1",
+"at": [
+6,
+8
+],
+"rot": 0
+},
+{
+"use": "pieces/wallW2",
+"at": [
+6,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/wallW3",
+"at": [
+6,
+18
+],
+"rot": 0
+},
+{
+"use": "pieces/wallS1",
+"at": [
+7,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/wallS2",
+"at": [
+12,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/wallS3",
+"at": [
+17,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/wallS4",
+"at": [
+20,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/sillN",
+"at": [
+15,
+24
+],
+"rot": 0
+},
+{
+"use": "pieces/sillS",
+"at": [
+14,
+6
+],
+"rot": 0
+},
+{
+"use": "pieces/sillE",
+"at": [
+25,
+15
+],
+"rot": 0
+},
+{
+"use": "pieces/sillW",
+"at": [
+5,
+15
+],
+"rot": 0
+},
+{
+"use": "pieces/pier",
+"at": [
+17,
+1
+],
+"rot": 0
+},
+{
+"use": "pieces/hearth",
+"at": [
+14,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/fire",
+"at": [
+15,
+21
+],
+"rot": 0
+},
+{
+"use": "pieces/table",
+"at": [
+14,
+15
+],
+"rot": 0
+},
+{
+"use": "pieces/wreck",
+"at": [
+14,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/hole",
+"at": [
+15,
+15
+],
+"rot": 0
+},
+{
+"use": "pieces/burst",
+"at": [
+16,
+15
+],
+"rot": 0
+},
+{
+"use": "pieces/stand",
+"at": [
+15,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/churn",
+"at": [
+15,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/stand2",
+"at": [
+15,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/tornN",
+"at": [
+15,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/tornS",
+"at": [
+15,
+8
+],
+"rot": 0
+},
+{
+"use": "pieces/tornE",
+"at": [
+23,
+15
+],
+"rot": 0
+},
+{
+"use": "pieces/tornW",
+"at": [
+7,
+15
+],
+"rot": 0
+},
+{
+"use": "pieces/mend00",
+"at": [
+9,
+9
+],
+"rot": 0
+},
+{
+"use": "pieces/mend01",
+"at": [
+9,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/mend02",
+"at": [
+9,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/mend03",
+"at": [
+9,
+21
+],
+"rot": 0
+},
+{
+"use": "pieces/mend10",
+"at": [
+13,
+9
+],
+"rot": 0
+},
+{
+"use": "pieces/mend11",
+"at": [
+13,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/mend12",
+"at": [
+13,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/mend20",
+"at": [
+17,
+9
+],
+"rot": 0
+},
+{
+"use": "pieces/mend21",
+"at": [
+17,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/mend22",
+"at": [
+17,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/mend23",
+"at": [
+17,
+21
+],
+"rot": 0
+},
+{
+"use": "pieces/mend32",
+"at": [
+21,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/frame0",
+"at": [
+15,
+20
+],
+"rot": 0
+},
+{
+"use": "pieces/frame1",
+"at": [
+15,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/frame2",
+"at": [
+9,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/frame3",
+"at": [
+21,
+16
+],
+"rot": 0
+},
+{
+"use": 1012,
+"at": [
+7,
+20
+],
+"rot": 0
+},
+{
+"use": 1011,
+"at": [
+7,
+19
+],
+"rot": 0
+},
+{
+"use": 1011,
+"at": [
+7,
+18
+],
+"rot": 0
+},
+{
+"use": 1010,
+"at": [
+7,
+17
+],
+"rot": 0
+},
+{
+"use": 885,
+"at": [
+9,
+20
+],
+"rot": 0
+},
+{
+"use": 885,
+"at": [
+9,
+19
+],
+"rot": 0
+},
+{
+"use": 885,
+"at": [
+9,
+18
+],
+"rot": 0
+},
+{
+"use": 885,
+"at": [
+9,
+17
+],
+"rot": 0
+},
+{
+"use": 362,
+"at": [
+7,
+22
+],
+"rot": 0
+},
+{
+"use": 364,
+"at": [
+8,
+22
+],
+"rot": 1
+},
+{
+"use": 9521,
+"at": [
+7,
+15
+],
+"rot": 0
+},
+{
+"use": 362,
+"at": [
+7,
+14
+],
+"rot": 2
+},
+{
+"use": 362,
+"at": [
+7,
+10
+],
+"rot": 1
+},
+{
+"use": 365,
+"at": [
+7,
+8
+],
+"rot": 0
+},
+{
+"use": 365,
+"at": [
+8,
+8
+],
+"rot": 1
+},
+{
+"use": 1102,
+"at": [
+10,
+19
+],
+"rot": 0
+},
+{
+"use": 1102,
+"at": [
+10,
+17
+],
+"rot": 1
+},
+{
+"use": 602,
+"at": [
+22,
+20
+],
+"rot": 0
+},
+{
+"use": 1102,
+"at": [
+22,
+21
+],
+"rot": 2
+},
+{
+"use": 1102,
+"at": [
+21,
+20
+],
+"rot": 1
+},
+{
+"use": 602,
+"at": [
+22,
+10
+],
+"rot": 0
+},
+{
+"use": 1102,
+"at": [
+22,
+9
+],
+"rot": 0
+},
+{
+"use": 1102,
+"at": [
+23,
+10
+],
+"rot": 3
+},
+{
+"use": 1102,
+"at": [
+21,
+10
+],
+"rot": 1
+},
+{
+"use": 354,
+"at": [
+23,
+15
+],
+"rot": 0
+},
+{
+"use": 354,
+"at": [
+23,
+16
+],
+"rot": 1
+},
+{
+"use": 355,
+"at": [
+23,
+14
+],
+"rot": 2
+},
+{
+"use": 9520,
+"at": [
+12,
+8
+],
+"rot": 0
+},
+{
+"use": 9520,
+"at": [
+13,
+8
+],
+"rot": 1
+},
+{
+"use": 9522,
+"at": [
+20,
+8
+],
+"rot": 0
+},
+{
+"use": 9521,
+"at": [
+18,
+22
+],
+"rot": 0
+},
+{
+"use": 362,
+"at": [
+19,
+22
+],
+"rot": 2
+},
+{
+"use": 365,
+"at": [
+12,
+22
+],
+"rot": 0
+},
+{
+"use": 365,
+"at": [
+13,
+22
+],
+"rot": 3
+},
+{
+"use": 364,
+"at": [
+23,
+22
+],
+"rot": 0
+},
+{
+"use": 355,
+"at": [
+22,
+8
+],
+"rot": 1
+},
+{
+"use": 354,
+"at": [
+23,
+8
+],
+"rot": 0
+},
+{
+"use": 365,
+"at": [
+23,
+12
+],
+"rot": 2
+},
+{
+"use": 1102,
+"at": [
+15,
+8
+],
+"rot": 0
+},
+{
+"use": "pieces/crest0",
+"at": [
+2,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/crest2",
+"at": [
+4,
+24
+],
+"rot": 0
+},
+{
+"use": "pieces/crest1",
+"at": [
+27,
+20
+],
+"rot": 0
+},
+{
+"use": "pieces/crest0",
+"at": [
+28,
+11
+],
+"rot": 0
+},
+{
+"use": "pieces/crest1",
+"at": [
+11,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/crest2",
+"at": [
+20,
+3
+],
+"rot": 0
+},
+{
+"use": "pieces/crest0",
+"at": [
+9,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/crest0",
+"at": [
+22,
+28
+],
+"rot": 0
+},
+{
+"use": "pieces/crest1",
+"at": [
+-3,
+20
+],
+"rot": 0
+},
+{
+"use": "pieces/crest2",
+"at": [
+33,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/crest1",
+"at": [
+16,
+-4
+],
+"rot": 0
+},
+{
+"use": "pieces/crest2",
+"at": [
+-4,
+8
+],
+"rot": 0
+},
+{
+"use": "pieces/crest0",
+"at": [
+31,
+26
+],
+"rot": 0
+},
+{
+"use": "pieces/crest1",
+"at": [
+3,
+31
+],
+"rot": 0
+},
+{
+"use": "pieces/crest1",
+"at": [
+29,
+1
+],
+"rot": 0
+},
+{
+"use": "pieces/crest2",
+"at": [
+17,
+32
+],
+"rot": 0
+},
+{
+"use": 22338,
+"at": [
+2,
+18
+],
+"rot": 0
+},
+{
+"use": 22339,
+"at": [
+4,
+17
+],
+"rot": 1
+},
+{
+"use": 22338,
+"at": [
+27,
+24
+],
+"rot": 2
+},
+{
+"use": 22339,
+"at": [
+29,
+23
+],
+"rot": 0
+},
+{
+"use": 22338,
+"at": [
+26,
+3
+],
+"rot": 1
+},
+{
+"use": 22339,
+"at": [
+8,
+29
+],
+"rot": 3
+},
+{
+"use": 22338,
+"at": [
+13,
+30
+],
+"rot": 1
+},
+{
+"use": 22339,
+"at": [
+3,
+5
+],
+"rot": 0
+},
+{
+"use": 33195,
+"at": [
+29,
+14
+],
+"rot": 1
+},
+{
+"use": 60461,
+"at": [
+12,
+3
+],
+"rot": 0
+},
+{
+"use": 60454,
+"at": [
+26,
+17
+],
+"rot": 0
+},
+{
+"use": 60452,
+"at": [
+3,
+11
+],
+"rot": 1
+},
+{
+"use": 60454,
+"at": [
+20,
+26
+],
+"rot": 2
+},
+{
+"use": 30843,
+"at": [
+6,
+3
+],
+"rot": 1
+}
+],
+"when": {
+"arm": [
+[
+0,
+"pieces/table",
+"arm"
+]
+],
+"full": [
+[
+0,
+"pieces/table",
+"full"
+]
+],
+"wake": [
+[
+0,
+"pieces/table",
+"over"
+],
+[
+60,
+"pieces/table",
+"gone"
+],
+[
+60,
+"pieces/wreck",
+"wreck"
+],
+[
+90,
+"pieces/burst",
+"burst"
+],
+[
+90,
+"pieces/stand",
+"stand"
+],
+[
+90,
+"pieces/churn",
+"churn"
+]
+],
+"half": [
+[
+0,
+"pieces/burst",
+null
+],
+[
+0,
+"pieces/stand",
+null
+],
+[
+0,
+"pieces/stand2",
+"stand2"
+],
+[
+0,
+"pieces/hole",
+"hole"
+],
+[
+0,
+"pieces/wallN1",
+"falling"
+],
+[
+0,
+"pieces/wallN2",
+"falling"
+],
+[
+0,
+"pieces/wallN3",
+"falling"
+],
+[
+0,
+"pieces/wallN4",
+"falling"
+],
+[
+0,
+"pieces/wallE1",
+"falling"
+],
+[
+0,
+"pieces/wallE2",
+"falling"
+],
+[
+0,
+"pieces/wallE3",
+"falling"
+],
+[
+0,
+"pieces/wallW1",
+"falling"
+],
+[
+0,
+"pieces/wallW2",
+"falling"
+],
+[
+0,
+"pieces/wallW3",
+"falling"
+],
+[
+0,
+"pieces/wallS1",
+"falling"
+],
+[
+0,
+"pieces/wallS2",
+"falling"
+],
+[
+0,
+"pieces/wallS3",
+"falling"
+],
+[
+0,
+"pieces/wallS4",
+"falling"
+],
+[
+330,
+"pieces/wallN1",
+"adrift"
+],
+[
+330,
+"pieces/wallN2",
+"adrift"
+],
+[
+330,
+"pieces/wallN3",
+"adrift"
+],
+[
+330,
+"pieces/wallN4",
+"adrift"
+],
+[
+330,
+"pieces/wallE1",
+"adrift"
+],
+[
+330,
+"pieces/wallE2",
+"adrift"
+],
+[
+330,
+"pieces/wallE3",
+"adrift"
+],
+[
+330,
+"pieces/wallW1",
+"adrift"
+],
+[
+330,
+"pieces/wallW2",
+"adrift"
+],
+[
+330,
+"pieces/wallW3",
+"adrift"
+],
+[
+330,
+"pieces/wallS1",
+"adrift"
+],
+[
+330,
+"pieces/wallS2",
+"adrift"
+],
+[
+330,
+"pieces/wallS3",
+"adrift"
+],
+[
+330,
+"pieces/wallS4",
+"adrift"
+],
+[
+0,
+"pieces/pier",
+"leaving"
+],
+[
+330,
+"pieces/tornN",
+"torn"
+],
+[
+330,
+"pieces/tornE",
+"torn"
+],
+[
+330,
+"pieces/tornS",
+"torn"
+],
+[
+330,
+"pieces/tornW",
+"torn"
+]
+],
+"death": [
+[
+120,
+"pieces/wreck",
+null
+],
+[
+120,
+"pieces/churn",
+null
+]
+]
+},
+"floor_tiles": 8,
+"look_at": [
+15.5,
+15.5
+],
+"actors": [],
+"players": [
+{
+"at": [
+18,
+9
+],
+"angle": 1024
+}
+]
+}

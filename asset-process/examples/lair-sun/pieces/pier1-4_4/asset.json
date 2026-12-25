@@ -1,0 +1,1 @@
+{"kind": "object", "name": "A phase of the moon", "size": [1, 2], "shape": 10, "ambient": 4, "contrast": 70, "models": ["model.bin"], "peers": [], "solid": true}

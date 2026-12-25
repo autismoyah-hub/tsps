@@ -1,0 +1,90 @@
+{
+ "name": "The full breath",
+ "parts": {
+  "warning": {
+   "model": "warning.bin",
+   "clip": "clips/warning/warning",
+   "ambient": 40,
+   "contrast": 0,
+   "area": true,
+   "peers": [
+    2335,
+    1447,
+    3416
+   ]
+  },
+  "burst": {
+   "model": "burst.bin",
+   "clip": "clips/burst/burst",
+   "ambient": 50,
+   "contrast": 30,
+   "peers": [
+    3255,
+    1600,
+    2490
+   ],
+   "area": true
+  },
+  "struck": {
+   "model": "struck.bin",
+   "clip": "clips/struck/struck",
+   "ambient": 50,
+   "contrast": 30,
+   "peers": [
+    3255,
+    1600,
+    2490
+   ]
+  }
+ },
+ "attack": {
+  "caster": "../../boss",
+  "seq": [
+   [
+    "breath_warn",
+    0
+   ],
+   [
+    "breath",
+    150
+   ],
+   [
+    "reblow",
+    180
+   ]
+  ],
+  "distance": 8,
+  "play": [
+   [
+    "warning",
+    0,
+    "caster"
+   ],
+   [
+    "burst",
+    153,
+    "caster"
+   ]
+  ],
+  "dodge": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "dodge_at": 24,
+  "aim": 4,
+  "aim_up": 150,
+  "dist": 2600
+ },
+ "kind": "effect",
+ "build": "build.py"
+}

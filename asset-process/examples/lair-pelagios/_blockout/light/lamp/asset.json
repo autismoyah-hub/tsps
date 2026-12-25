@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Lantern", "size": [5, 5], "shape": 10, "ambient": 40, "contrast": 15, "models": ["model.bin"], "peers": [], "solid": true}

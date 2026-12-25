@@ -1,0 +1,1 @@
+{"name":"The board (boss bar of the One That Got Away)","kind":"interface","build":"build.py","peers":[{"bar":["Cerberus",412,600]},834,437,308,746],"over":{"asset":"../boss","clip":"idle","key":1,"spot":"arena"},"show":"over"}

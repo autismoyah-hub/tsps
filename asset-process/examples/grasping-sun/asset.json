@@ -1,0 +1,3 @@
+{"name": "The Grasping Sun", "kind": "creature", "size": 5, "scale": [128, 128], "ambient": 35, "contrast": 70, "build": "build.py", "models": ["model.bin"], "peers": [11778, 14707, 8387],
+ "clips": {"idle": "clips/idle", "walk": "clips/walk", "attack": "clips/attack", "warn": "clips/warn", "slam": "clips/slam", "death": "clips/death"},
+ "lineup": [3473, 5775, 12077, 10520, 12585, 4881, 15504]}

@@ -1,0 +1,1540 @@
+{
+"name": "Where the Seam weeps",
+"room": [
+21,
+21
+],
+"land": "land.py",
+"pieces": [
+{
+"use": "pieces/floor-0_2",
+"at": [
+1,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-0_3",
+"at": [
+1,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-0_4",
+"at": [
+1,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-1_1",
+"at": [
+4,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-1_2",
+"at": [
+4,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-1_3",
+"at": [
+4,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-1_4",
+"at": [
+4,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-1_5",
+"at": [
+4,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-2_0",
+"at": [
+7,
+1
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-2_1",
+"at": [
+7,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-2_2",
+"at": [
+7,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-2_3",
+"at": [
+7,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-2_4",
+"at": [
+7,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-2_5",
+"at": [
+7,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-2_6",
+"at": [
+7,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-3_0",
+"at": [
+10,
+1
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-3_1",
+"at": [
+10,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-3_2",
+"at": [
+10,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-3_3",
+"at": [
+10,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-3_4",
+"at": [
+10,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-3_5",
+"at": [
+10,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-3_6",
+"at": [
+10,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-4_0",
+"at": [
+13,
+1
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-4_1",
+"at": [
+13,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-4_2",
+"at": [
+13,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-4_3",
+"at": [
+13,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-4_4",
+"at": [
+13,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-4_5",
+"at": [
+13,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-4_6",
+"at": [
+13,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-5_1",
+"at": [
+16,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-5_2",
+"at": [
+16,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-5_3",
+"at": [
+16,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-5_4",
+"at": [
+16,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-5_5",
+"at": [
+16,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-6_2",
+"at": [
+19,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-6_3",
+"at": [
+19,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/floor-6_4",
+"at": [
+19,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-0_1",
+"at": [
+1,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-0_2",
+"at": [
+1,
+8
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-0_3",
+"at": [
+1,
+11
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-0_4",
+"at": [
+1,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-0_5",
+"at": [
+1,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-1_0",
+"at": [
+4,
+1
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-1_1",
+"at": [
+4,
+5
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-1_5",
+"at": [
+4,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-1_6",
+"at": [
+4,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-2_0",
+"at": [
+7,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-2_6",
+"at": [
+7,
+20
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-3_0",
+"at": [
+10,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-3_6",
+"at": [
+10,
+20
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-4_0",
+"at": [
+13,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-4_6",
+"at": [
+13,
+20
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-5_0",
+"at": [
+16,
+1
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-5_1",
+"at": [
+16,
+5
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-5_5",
+"at": [
+16,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-5_6",
+"at": [
+16,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-6_1",
+"at": [
+19,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-6_2",
+"at": [
+19,
+8
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-6_3",
+"at": [
+19,
+11
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-6_4",
+"at": [
+19,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/lip-6_5",
+"at": [
+19,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/brine--1_-1",
+"at": [
+-3,
+-3
+],
+"rot": 0
+},
+{
+"use": "pieces/brine--1_0",
+"at": [
+-3,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/brine--1_1",
+"at": [
+-3,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/brine--1_2",
+"at": [
+-3,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/brine--1_3",
+"at": [
+-3,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/brine--1_4",
+"at": [
+-3,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-0_-1",
+"at": [
+2,
+-3
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-0_0",
+"at": [
+2,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-0_1",
+"at": [
+2,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-0_2",
+"at": [
+2,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-0_3",
+"at": [
+2,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-0_4",
+"at": [
+2,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-1_-1",
+"at": [
+7,
+-3
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-1_0",
+"at": [
+7,
+3
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-1_3",
+"at": [
+7,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-1_4",
+"at": [
+7,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-1_5",
+"at": [
+7,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-2_-1",
+"at": [
+12,
+-3
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-2_0",
+"at": [
+12,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-2_3",
+"at": [
+12,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-2_4",
+"at": [
+12,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-2_5",
+"at": [
+12,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-3_-1",
+"at": [
+17,
+-3
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-3_0",
+"at": [
+17,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-3_1",
+"at": [
+17,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-3_2",
+"at": [
+17,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-3_3",
+"at": [
+17,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-3_4",
+"at": [
+17,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-4_-1",
+"at": [
+22,
+-3
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-4_0",
+"at": [
+22,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-4_1",
+"at": [
+22,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-4_2",
+"at": [
+22,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-4_3",
+"at": [
+22,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-4_4",
+"at": [
+22,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-5_1",
+"at": [
+27,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/brine-5_2",
+"at": [
+27,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--2_0",
+"at": [
+-8,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--2_1",
+"at": [
+-8,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--2_2",
+"at": [
+-8,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--2_3",
+"at": [
+-8,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--1_-1",
+"at": [
+-3,
+-2
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--1_0",
+"at": [
+-3,
+3
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--1_3",
+"at": [
+-3,
+18
+],
+"rot": 0
+},
+{
+"use": "pieces/rock--1_4",
+"at": [
+-3,
+23
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-0_-1",
+"at": [
+2,
+-2
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-0_4",
+"at": [
+2,
+23
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-0_5",
+"at": [
+2,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-1_-2",
+"at": [
+7,
+-8
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-1_5",
+"at": [
+7,
+28
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-2_-2",
+"at": [
+12,
+-8
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-2_5",
+"at": [
+12,
+28
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-3_-2",
+"at": [
+17,
+-8
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-3_-1",
+"at": [
+17,
+-2
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-3_5",
+"at": [
+17,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-4_-1",
+"at": [
+22,
+-2
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-4_0",
+"at": [
+22,
+3
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-4_4",
+"at": [
+22,
+23
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-5_0",
+"at": [
+27,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-5_1",
+"at": [
+27,
+8
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-5_2",
+"at": [
+27,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/rock-5_3",
+"at": [
+27,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/way-1_-2",
+"at": [
+7,
+-7
+],
+"rot": 0
+},
+{
+"use": "pieces/way-1_-1",
+"at": [
+7,
+-2
+],
+"rot": 0
+},
+{
+"use": "pieces/way-1_0",
+"at": [
+8,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/way-2_-4",
+"at": [
+12,
+-18
+],
+"rot": 0
+},
+{
+"use": "pieces/way-2_-3",
+"at": [
+12,
+-13
+],
+"rot": 0
+},
+{
+"use": "pieces/way-2_-2",
+"at": [
+12,
+-7
+],
+"rot": 0
+},
+{
+"use": "pieces/way-2_-1",
+"at": [
+12,
+-2
+],
+"rot": 0
+},
+{
+"use": "pieces/way-2_0",
+"at": [
+12,
+3
+],
+"rot": 0
+},
+{
+"use": "pieces/gate-0_-3",
+"at": [
+3,
+-15
+],
+"rot": 0
+},
+{
+"use": "pieces/gate-0_-2",
+"at": [
+3,
+-9
+],
+"rot": 0
+},
+{
+"use": "pieces/gate-0_-1",
+"at": [
+3,
+-3
+],
+"rot": 0
+},
+{
+"use": "pieces/gate-1_-3",
+"at": [
+9,
+-15
+],
+"rot": 0
+},
+{
+"use": "pieces/gate-1_-2",
+"at": [
+9,
+-9
+],
+"rot": 0
+},
+{
+"use": "pieces/gate-1_-1",
+"at": [
+9,
+-3
+],
+"rot": 0
+},
+{
+"use": "pieces/gate-2_-3",
+"at": [
+15,
+-15
+],
+"rot": 0
+},
+{
+"use": "pieces/gate-2_-2",
+"at": [
+15,
+-9
+],
+"rot": 0
+},
+{
+"use": "pieces/gate-2_-1",
+"at": [
+15,
+-3
+],
+"rot": 0
+},
+{
+"use": "pieces/gate-3_-3",
+"at": [
+21,
+-15
+],
+"rot": 0
+},
+{
+"use": "pieces/gate-3_-2",
+"at": [
+21,
+-9
+],
+"rot": 0
+},
+{
+"use": "pieces/gate-3_-1",
+"at": [
+21,
+-3
+],
+"rot": 0
+},
+{
+"use": "pieces/beyond--2_0",
+"at": [
+-11,
+3
+],
+"rot": 0
+},
+{
+"use": "pieces/beyond--2_1",
+"at": [
+-11,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/beyond--2_2",
+"at": [
+-11,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/beyond--2_3",
+"at": [
+-11,
+24
+],
+"rot": 0
+},
+{
+"use": "pieces/beyond--1_-1",
+"at": [
+-4,
+-4
+],
+"rot": 0
+},
+{
+"use": "pieces/beyond--1_3",
+"at": [
+-4,
+24
+],
+"rot": 0
+},
+{
+"use": "pieces/beyond-0_-2",
+"at": [
+3,
+-11
+],
+"rot": 0
+},
+{
+"use": "pieces/beyond-0_-1",
+"at": [
+3,
+-4
+],
+"rot": 0
+},
+{
+"use": "pieces/beyond-0_4",
+"at": [
+3,
+31
+],
+"rot": 0
+},
+{
+"use": "pieces/beyond-1_-2",
+"at": [
+10,
+-11
+],
+"rot": 0
+},
+{
+"use": "pieces/beyond-1_4",
+"at": [
+10,
+31
+],
+"rot": 0
+},
+{
+"use": "pieces/beyond-2_-2",
+"at": [
+17,
+-11
+],
+"rot": 0
+},
+{
+"use": "pieces/beyond-2_4",
+"at": [
+17,
+31
+],
+"rot": 0
+},
+{
+"use": "pieces/beyond-3_-1",
+"at": [
+24,
+-4
+],
+"rot": 0
+},
+{
+"use": "pieces/beyond-3_0",
+"at": [
+24,
+3
+],
+"rot": 0
+},
+{
+"use": "pieces/beyond-3_3",
+"at": [
+24,
+24
+],
+"rot": 0
+},
+{
+"use": "pieces/beyond-4_0",
+"at": [
+31,
+3
+],
+"rot": 0
+},
+{
+"use": "pieces/beyond-4_1",
+"at": [
+31,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/beyond-4_2",
+"at": [
+31,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/lamp",
+"at": [
+17,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/lamp",
+"at": [
+19,
+2
+],
+"rot": 1
+},
+{
+"use": "pieces/lamp",
+"at": [
+2,
+1
+],
+"rot": 2
+},
+{
+"use": "pieces/lamp",
+"at": [
+1,
+17
+],
+"rot": 3
+},
+{
+"use": "pieces/glow",
+"at": [
+15,
+15
+],
+"rot": 0
+},
+{
+"use": "pieces/glow",
+"at": [
+15,
+5
+],
+"rot": 1
+},
+{
+"use": "pieces/glow",
+"at": [
+5,
+5
+],
+"rot": 2
+},
+{
+"use": "pieces/glow",
+"at": [
+5,
+15
+],
+"rot": 3
+},
+{
+"use": "pieces/face0",
+"at": [
+14,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/weep0",
+"at": [
+14,
+21
+],
+"rot": 0
+},
+{
+"use": "pieces/face1",
+"at": [
+22,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/weep1",
+"at": [
+21,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/face2",
+"at": [
+22,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/weep2",
+"at": [
+21,
+5
+],
+"rot": 0
+},
+{
+"use": "pieces/face3",
+"at": [
+14,
+-4
+],
+"rot": 0
+},
+{
+"use": "pieces/weep3",
+"at": [
+16,
+-1
+],
+"rot": 0
+},
+{
+"use": "pieces/face4",
+"at": [
+4,
+-4
+],
+"rot": 0
+},
+{
+"use": "pieces/weep4",
+"at": [
+5,
+-1
+],
+"rot": 0
+},
+{
+"use": "pieces/face5",
+"at": [
+-4,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/weep5",
+"at": [
+-1,
+5
+],
+"rot": 0
+},
+{
+"use": "pieces/face6",
+"at": [
+-4,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/weep6",
+"at": [
+-1,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/face7",
+"at": [
+4,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/weep7",
+"at": [
+6,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/pithead",
+"at": [
+8,
+23
+],
+"rot": 0
+}
+],
+"spawn": {
+"scar": {
+"use": "pieces/scar",
+"at": [
+7,
+5
+],
+"rot": 0
+},
+"remains": {
+"use": "pieces/remains",
+"at": [
+7,
+8
+],
+"rot": 0
+}
+},
+"floor_tiles": 8.9,
+"look_at": [
+10.5,
+10.5
+],
+"actors": [
+{
+"use": "boss",
+"at": [
+8,
+8
+],
+"angle": 0
+}
+],
+"players": [
+{
+"at": [
+10,
+4
+],
+"angle": 1024
+}
+]
+}

@@ -1,0 +1,13 @@
+gwzvb opus d1
+fdwlw opus d1
+fjndf fable d1
+qxyvk fable d1
+prflv opus d2
+prxbc opus d2
+tfgkl fable d2
+xyrtv fable d2
+bxtdc opus d3
+fqmst opus d3
+lptzv fable d3
+ggpcj fable d3
+{'k-confusion': 3, 'k-reaper': 4, 'thermy': 4, 'k-everlasting': 4, 'k-headless': 4, 'bouncer': 0, 'k-inadequacy': 4, 'penance': 4, 'k-slagilith': 4, 'k-tolna': 4, 'chronozon': 0, 'k-untouchable': 4, 'deranged': 0, 'k-shaikahan': 4, 'chaosele': 5, 'agrith': 0, 'vardorvis': 2, 'muspah': 2, 'baba': 2, 'kephri': 3, 'yama': 3}

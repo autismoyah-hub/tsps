@@ -1,0 +1,77 @@
+test,round,sheet,model,what,piece,its place,picked,sure,found
+attack strips,A,cfjckc,opus,ours,spit,4,4,40,1
+attack strips,A,hxgthm,fable,ours,spit,3,1,40,0
+attack strips,A,lcmqkl,opus,ours,stake,4,2,35,0
+attack strips,A,pvnddt,fable,ours,stake,2,3,40,0
+attack strips,A,qzcdtn,opus,ours,gore,2,4,35,0
+attack strips,A,mkgcdz,fable,ours,gore,1,4,40,0
+attack strips,A,bbfznb,opus,ours,vault,1,1,45,1
+attack strips,A,vgftzr,fable,ours,vault,4,3,40,0
+attack strips,A,sljljp,opus,real,in ours place,4,3,35,0
+attack strips,A,vkzjwk,fable,real,in ours place,3,3,50,1
+attack strips,A,rnhhwk,opus,real,in ours place,4,3,35,0
+attack strips,A,vjkvms,fable,real,in ours place,2,3,40,0
+attack strips,B,vspbth,opus,ours,spit,4,2,35,0
+attack strips,B,rsqjfc,fable,ours,spit,2,2,42,1
+attack strips,B,hldljf,opus,ours,stake,4,4,40,1
+attack strips,B,rqtwpk,fable,ours,stake,4,2,40,0
+attack strips,B,fgqgkr,opus,ours,gore,2,2,40,1
+attack strips,B,bpqrnc,fable,ours,gore,3,3,40,1
+attack strips,B,spgdlm,opus,ours,vault,2,2,40,1
+attack strips,B,wqnlfp,fable,ours,vault,1,2,42,0
+attack strips,B,vcjwgb,opus,real,in ours place,4,4,35,1
+attack strips,B,qxhnkx,fable,real,in ours place,2,3,35,0
+attack strips,B,lllrxq,opus,real,in ours place,4,4,35,1
+standing line-up,teal smooth,s1,opus,ours,boss,3,3,45,1
+standing line-up,teal smooth,s2,fable,ours,boss,2,2,45,1
+standing line-up,teal smooth,s3,opus,ours,boss,4,2,35,0
+standing line-up,teal smooth,s4,fable,ours,boss,3,4,55,0
+standing line-up,"knobs, barnacles, dusk",s5,opus,ours,boss,1,2,40,0
+standing line-up,"knobs, barnacles, dusk",s6,fable,ours,boss,4,1,45,0
+standing line-up,"knobs, barnacles, dusk",s7,opus,ours,boss,3,3,35,1
+standing line-up,"knobs, barnacles, dusk",s8,fable,ours,boss,3,3,55,1
+standing line-up,"belly line, no smoothing",s9,opus,ours,boss,4,4,40,1
+standing line-up,"belly line, no smoothing",s10,fable,ours,boss,3,3,55,1
+standing line-up,"belly line, no smoothing",s11,opus,ours,boss,4,4,40,1
+standing line-up,"belly line, no smoothing",s12,fable,ours,boss,1,1,55,1
+standing line-up,"FINAL clean fields, slate",s13,opus,ours,boss,2,2,35,1
+standing line-up,"FINAL clean fields, slate",s14,fable,ours,boss,3,4,45,0
+standing line-up,"FINAL clean fields, slate",s15,opus,ours,boss,2,4,55,0
+standing line-up,"FINAL clean fields, slate",s16,fable,ours,boss,4,2,40,0
+standing line-up,"FINAL clean fields, slate",s17,fable,ours,boss,1,1,55,1
+standing line-up,"FINAL clean fields, slate",s18,opus,ours,boss,1,2,55,0
+standing line-up,"FINAL clean fields, slate",c13,opus,real,in ours place,2,3,45,0
+standing line-up,"FINAL clean fields, slate",c14,fable,real,in ours place,3,2,55,0
+standing line-up,"FINAL clean fields, slate",c15,opus,real,in ours place,2,4,55,0
+place,"flat green, even rim",sggbsn,opus,ours,headland,4,4,50,1
+place,"flat green, even rim",xksvcr,fable,ours,headland,1,1,55,1
+place,"flat green, even rim",zbcrjp,opus,ours,headland,3,3,45,1
+place,"flat green, even rim",gnbthm,fable,ours,headland,3,3,40,1
+place,"flat green, even rim",bmnggx,opus,real,in ours place,4,4,55,1
+place,"flat green, even rim",smvwvf,fable,real,in ours place,1,1,40,1
+place,"FINAL hills, mottled, clusters, stack",gtvkxb,opus,ours,headland,4,3,50,0
+place,"FINAL hills, mottled, clusters, stack",mjcffs,fable,ours,headland,1,2,45,0
+place,"FINAL hills, mottled, clusters, stack",hhsjqp,opus,ours,headland,3,3,45,1
+place,"FINAL hills, mottled, clusters, stack",mspjfn,fable,ours,headland,3,4,45,0
+place,"FINAL hills, mottled, clusters, stack",zrsvrq,opus,real,in ours place,4,4,40,1
+place,"FINAL hills, mottled, clusters, stack",mnwtxb,fable,real,in ours place,1,1,45,1
+effect,first,zjtnrd,opus,ours,stake hit,1,2,35,0
+effect,first,vmwzhg,opus,real,stake hit,1,1,40,1
+effect,first,mzsprv,fable,ours,stake hit,2,4,55,0
+effect,first,mqgfcn,opus,ours,stake warning,1,1,45,1
+effect,first,xmrjkj,opus,real,stake warning,1,4,40,0
+effect,first,qsnpxh,fable,ours,stake warning,3,3,45,1
+effect,first,vcqxpb,opus,ours,spit flight,1,1,55,1
+effect,first,hfqwzs,opus,real,spit flight,1,2,35,0
+effect,first,mdsrrc,fable,ours,spit flight,4,4,55,1
+effect,first,xbpjjc,opus,ours,spit hit,1,2,50,0
+effect,first,mwrzqb,opus,real,spit hit,1,3,35,0
+effect,first,fqvxdk,fable,ours,spit hit,1,1,45,1
+effect,"FINAL one-tile warning, small gob",wkbzmx,opus,ours,stake warning,4,1,40,0
+effect,"FINAL one-tile warning, small gob",stmhjv,opus,real,stake warning,4,1,40,0
+effect,"FINAL one-tile warning, small gob",btmvnn,fable,ours,stake warning,2,4,45,0
+effect,"FINAL one-tile warning, small gob",nmptwc,opus,ours,spit flight,4,4,55,1
+effect,"FINAL one-tile warning, small gob",vbgrwx,opus,real,spit flight,4,4,45,1
+effect,"FINAL one-tile warning, small gob",vgrvvr,fable,ours,spit flight,2,1,40,0
+memory,blockouts,mem1-5,opus 3 fable 2,ours,toothwalker,,,,"5 of 5 (handtail 3, coil 1)"
+memory,finished,jw,opus,ours,boss,,,,1 of 1 (4th of 4)

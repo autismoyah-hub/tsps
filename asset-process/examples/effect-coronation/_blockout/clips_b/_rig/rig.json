@@ -1,0 +1,115 @@
+{
+ "name": "b",
+ "base_id": 9000,
+ "groups": 13,
+ "joints": {
+  "crown": {
+   "parent": "root",
+   "origin": 0,
+   "pivot_labels": [
+    4
+   ],
+   "own_labels": [
+    3,
+    4
+   ],
+   "channels": {
+    "turn": {
+     "group": 1,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 2,
+     "kind": "move",
+     "labels": 2
+    },
+    "scale": {
+     "group": 3,
+     "kind": "scale",
+     "labels": 2
+    }
+   }
+  },
+  "flash": {
+   "parent": "root",
+   "origin": 4,
+   "pivot_labels": [
+    6
+   ],
+   "own_labels": [
+    5,
+    6
+   ],
+   "channels": {
+    "turn": {
+     "group": 5,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 6,
+     "kind": "move",
+     "labels": 2
+    },
+    "scale": {
+     "group": 7,
+     "kind": "scale",
+     "labels": 2
+    }
+   }
+  },
+  "root": {
+   "parent": null,
+   "origin": 8,
+   "pivot_labels": [
+    2
+   ],
+   "own_labels": [
+    1,
+    2
+   ],
+   "channels": {
+    "turn": {
+     "group": 9,
+     "kind": "turn",
+     "labels": 6
+    },
+    "move": {
+     "group": 10,
+     "kind": "move",
+     "labels": 6
+    },
+    "fade_all": {
+     "group": 11,
+     "kind": "alpha",
+     "labels": 1
+    },
+    "fade_flash": {
+     "group": 12,
+     "kind": "alpha",
+     "labels": 1
+    }
+   }
+  }
+ },
+ "labels": {
+  "root": 1,
+  "@root": 2,
+  "crown": 3,
+  "@crown": 4,
+  "flash": 5,
+  "@flash": 6
+ },
+ "face_labels": {},
+ "order": {
+  "child-first": 2
+ },
+ "kinds": {
+  "origin": 3,
+  "turn": 3,
+  "move": 3,
+  "scale": 2,
+  "alpha": 2
+ }
+}

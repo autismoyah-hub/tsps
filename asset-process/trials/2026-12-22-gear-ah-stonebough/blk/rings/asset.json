@@ -1,0 +1,44 @@
+{
+ "name": "blk-rings",
+ "kind": "gear",
+ "build": "build.py",
+ "pieces": {
+  "head": {
+   "donor": 26382,
+   "male": "head-m.bin",
+   "female": "head-m.bin"
+  },
+  "body": {
+   "donor": 27229,
+   "male": "body-m.bin",
+   "female": "body-m.bin"
+  },
+  "legs": {
+   "donor": 27232,
+   "male": "legs-m.bin",
+   "female": "legs-m.bin"
+  }
+ },
+ "wear": {
+  "hands": 7462,
+  "feet": 11836
+ },
+ "peers": {
+  "Masori": [
+   27235,
+   27238,
+   27241
+  ],
+  "Crystal": [
+   23971,
+   23975,
+   23979
+  ],
+  "Eclipse": [
+   29010,
+   29004,
+   29007
+  ]
+ },
+ "style": "ranged"
+}

@@ -1,0 +1,83 @@
+Pelagios {'tris': 1761, 'verts': 899, 'shells': 17, 'shells_1pct': 9, 'open_edges': 78, 'bad_edges': 10} inward folds 0.081 crossing faces at rest 285
+how it is made (new real creatures, tenth to ninetieth): loose 0.36 (0.00 to 0.52); ringed 0.04 (0.03 to 0.12); six 0.56 (0.27 to 0.41) <- a lattice: knit; hubs 0.09 (0.08 to 0.17); lower leg 7.5 corners, fills 0.66 of its box (slim beasts 4 to 6 corners; a diamond fills .50)
+paint: from face to face inside one paint the lightness jumps 2.0 steps; new real ones of two and three tiles 0.4 to 2.0, the middle one 1.1
+   39 crossings between chest and FL0 near (x, up, back) [208, 262, -76], both sides together
+   31 crossings between HR2 and HR2 near (x, up, back) [187, 14, 104], both sides together
+   26 crossings between stalkL and lampL near (x, up, back) [118, 411, -155], both sides together
+   26 crossings between stalkR and lampR near (x, up, back) [120, 411, -155], both sides together
+   25 crossings between HL2 and HL2 near (x, up, back) [183, 14, 102], both sides together
+   20 crossings between chest and HL0 near (x, up, back) [154, 230, 113], both sides together
+what gives ours away in a blind line-up (craft/blind.md), against 110 real creatures and the peers:
+  ok   separate pieces 4, the largest 55% of the surface; 6 real in 10 are one piece, 9 in 10 have 15 or fewer; peers: Mutated Tortoise 1, Drake 1, Shellbane gryphon 1
+  ok   8% of the surface in patches of paint too small to be a field; real: middle 6%, nine in ten under 21%; peers: Mutated Tortoise 0.04, Drake 0.11, Shellbane gryphon 0.07
+  ok   ground shadow no; 1 real in 3 has one; peers: Mutated Tortoise False, Drake True, Shellbane gryphon False
+
+idle: 120 cycles, 24 keys {'stretch_p99': 1.18, 'over_2x': 0, 'widest': 0.046, 'lowest': [-6.0, 4.0], 'worst': [{'key': 15, 'labels': ['chest', 'stalkR'], 'rest': 44.6, 'opens': 34.0}], 'folded_over': 12, 'folded_at': 'key 15: HL1 2, HR1 2, chest/stalkL 1'}
+   real 12465: over_2x 0 widest 0.027 folded 6 lowest [-5.6, -2.2]
+   real 8612: over_2x 28 widest 0.095 folded 19 lowest [-2.2, 0.0]
+   real 14860: over_2x 28 widest 0.052 folded 89 lowest [-3.9, -3.9]
+   crossing faces 232 at key 16 ; most: chest and FL0 38, stalkL and lampL 26, stalkR and lampR 26, chest and HL0 21
+   real worst 83
+
+walk: 64 cycles, 16 keys {'stretch_p99': 1.75, 'over_2x': 17, 'widest': 0.079, 'lowest': [-3.0, 4.0], 'worst': [{'key': 9, 'labels': ['chest', 'FR0'], 'rest': 27.5, 'opens': 59.1}, {'key': 9, 'labels': ['chest', 'FR0'], 'rest': 59.0, 'opens': 56.3}, {'key': 3, 'labels': ['FL0', 'FL1'], 'rest': 32.9, 'opens': 46.1}, {'key': 11, 'labels': ['FR0', 'FR1'], 'rest': 32.9, 'opens': 46.1}, {'key': 10, 'labels': ['chest', 'HL0'], 'rest': 66.8, 'opens': 41.7}, {'key': 11, 'labels': ['FR0', 'FR1'], 'rest': 7.9, 'opens': 40.6}], 'folded_over': 23, 'folded_at': 'key 3: FL0 3, HR1 3, FL2 3', 'slip': {'travel': 4, 'planted_speed_by_foot': [3.0, 3.0]}}
+   real 12465: over_2x 0 widest 0.035 folded 7 lowest [-15.8, -1.1] slip [3.26, 5.93, 4.81, 6.1, 3.8, 5.68]
+   real 8612: over_2x 41 widest 0.145 folded 33 lowest [-3.4, 0.0] slip [4.05, 3.62, 3.88, 2.84, 1.41, 4.19, 3.66, 3.55, 3.4]
+   real 14860: over_2x 36 widest 0.06 folded 104 lowest [-9.2, -1.3] slip [0.25, 2.24, 0.0]
+   crossing faces 279 at key 9 ; most: chest and FR0 46, chest and FL0 38, chest and chest 29, stalkL and lampL 26
+   real worst 96
+
+attack: 72 cycles, 23 keys {'stretch_p99': 2.75, 'over_2x': 49, 'widest': 0.145, 'lowest': [-8.0, 9.0], 'worst': [{'key': 10, 'labels': ['chest', 'HL0'], 'rest': 64.4, 'opens': 107.7}, {'key': 10, 'labels': ['chest', 'HL0'], 'rest': 18.1, 'opens': 103.5}, {'key': 10, 'labels': ['chest', 'HL0'], 'rest': 18.2, 'opens': 101.5}, {'key': 13, 'labels': ['chest', 'stalkR'], 'rest': 44.6, 'opens': 95.3}, {'key': 12, 'labels': ['chest', 'FL0'], 'rest': 52.4, 'opens': 88.9}, {'key': 7, 'labels': ['chest', 'HL0'], 'rest': 2.2, 'opens': 85.0}], 'folded_over': 30, 'folded_at': 'key 3: stalkL 4, chest 3, HR1 3'}
+   real 12465: over_2x 0 widest 0.035 folded 7 lowest [-15.8, -1.1] slip [3.26, 5.93, 4.81, 6.1, 3.8, 5.68]
+   real 8612: over_2x 41 widest 0.145 folded 33 lowest [-3.4, 0.0] slip [4.05, 3.62, 3.88, 2.84, 1.41, 4.19, 3.66, 3.55, 3.4]
+   real 14860: over_2x 36 widest 0.06 folded 104 lowest [-9.2, -1.3] slip [0.25, 2.24, 0.0]
+   crossing faces 554 at key 3 ; most: chest and upper 78, chest and HL0 50, chest and FL0 45, chest and lampL 39
+   strike: the furthest point moves 0.85 body heights in one key, at cycle 35 (49% of the clip); at most 0.39 a key before it. Real ones measured: 0.23 to 1.06
+   it lands 89 to 334 units over the floor (a player is 190 tall), 2.7 tiles in front of its middle; its own edge is at 2.5, the player stands on the tile beyond
+   weight: half of the body gets 0.31 body heights from its stand, 2.2% a cycle; the foot that moves most 0.09. Half of the real ones with two legs: 0.14 to 0.42, 0.6 to 2.1%, 0.01 to 0.35
+   real worst 96
+
+attack2: 74 cycles, 23 keys {'stretch_p99': 2.58, 'over_2x': 42, 'widest': 0.13, 'lowest': [-4.0, 3.0], 'worst': [{'key': 12, 'labels': ['chest', 'stalkR'], 'rest': 44.6, 'opens': 96.5}, {'key': 15, 'labels': ['chest', 'HR0'], 'rest': 103.0, 'opens': 89.2}, {'key': 15, 'labels': ['chest', 'HR0'], 'rest': 114.3, 'opens': 88.2}, {'key': 15, 'labels': ['chest', 'HR0'], 'rest': 61.7, 'opens': 83.3}, {'key': 6, 'labels': ['chest', 'HL0'], 'rest': 66.8, 'opens': 80.5}, {'key': 15, 'labels': ['chest', 'HR0'], 'rest': 67.1, 'opens': 78.5}], 'folded_over': 32, 'folded_at': 'key 15: FL0 5, stalkL 4, HL1 3'}
+   real 12465: over_2x 0 widest 0.035 folded 7 lowest [-15.8, -1.1] slip [3.26, 5.93, 4.81, 6.1, 3.8, 5.68]
+   real 8612: over_2x 41 widest 0.145 folded 33 lowest [-3.4, 0.0] slip [4.05, 3.62, 3.88, 2.84, 1.41, 4.19, 3.66, 3.55, 3.4]
+   real 14860: over_2x 36 widest 0.06 folded 104 lowest [-9.2, -1.3] slip [0.25, 2.24, 0.0]
+   crossing faces 590 at key 13 ; most: chest and upper 209, chest and FL0 43, chest and lampL 42, chest and lampR 40
+   strike: the furthest point moves 0.71 body heights in one key, at cycle 31 (42% of the clip); at most 0.25 a key before it. Real ones measured: 0.23 to 1.06
+   it lands 144 to 381 units over the floor (a player is 190 tall), 2.7 tiles in front of its middle; its own edge is at 2.5, the player stands on the tile beyond
+   weight: half of the body gets 0.18 body heights from its stand, 2.0% a cycle; the foot that moves most 0.09. Half of the real ones with two legs: 0.14 to 0.42, 0.6 to 2.1%, 0.01 to 0.35
+   real worst 96
+
+call: 120 cycles, 30 keys {'stretch_p99': 1.54, 'over_2x': 2, 'widest': 0.078, 'lowest': [-6.0, 6.0], 'worst': [{'key': 18, 'labels': ['chest', 'stalkR'], 'rest': 68.4, 'opens': 58.1}, {'key': 21, 'labels': ['chest', 'stalkL'], 'rest': 63.2, 'opens': 57.0}, {'key': 14, 'labels': ['chest', 'stalkL'], 'rest': 28.8, 'opens': 54.8}, {'key': 20, 'labels': ['chest', 'stalkR'], 'rest': 37.1, 'opens': 54.6}, {'key': 15, 'labels': ['chest', 'stalkL'], 'rest': 66.2, 'opens': 54.3}, {'key': 19, 'labels': ['chest', 'stalkR'], 'rest': 59.4, 'opens': 53.0}], 'folded_over': 11, 'folded_at': 'key 10: FR2 3, HL1 2, HR1 2'}
+   real 12465: over_2x 0 widest 0.035 folded 7 lowest [-15.8, -1.1] slip [3.26, 5.93, 4.81, 6.1, 3.8, 5.68]
+   real 8612: over_2x 41 widest 0.145 folded 33 lowest [-3.4, 0.0] slip [4.05, 3.62, 3.88, 2.84, 1.41, 4.19, 3.66, 3.55, 3.4]
+   real 14860: over_2x 36 widest 0.06 folded 104 lowest [-9.2, -1.3] slip [0.25, 2.24, 0.0]
+   crossing faces 215 at key 4 ; most: chest and FL0 39, chest and HL0 38, stalkL and lampL 26, stalkR and lampR 26
+   real worst 96
+
+defend: 52 cycles, 18 keys {'stretch_p99': 1.52, 'over_2x': 11, 'widest': 0.148, 'lowest': [-7.0, 3.0], 'worst': [{'key': 6, 'labels': ['chest', 'stalkR'], 'rest': 44.6, 'opens': 110.5}, {'key': 5, 'labels': ['chest', 'stalkL'], 'rest': 37.0, 'opens': 88.2}, {'key': 5, 'labels': ['chest', 'stalkR'], 'rest': 43.7, 'opens': 83.8}, {'key': 4, 'labels': ['chest', 'stalkL'], 'rest': 45.0, 'opens': 81.1}, {'key': 4, 'labels': ['chest', 'stalkL'], 'rest': 28.8, 'opens': 66.6}, {'key': 4, 'labels': ['chest', 'stalkR'], 'rest': 37.1, 'opens': 50.7}], 'folded_over': 23, 'folded_at': 'key 5: stalkL 4, stalkR 3, HL1 2'}
+   real 12465: over_2x 0 widest 0.035 folded 7 lowest [-15.8, -1.1] slip [3.26, 5.93, 4.81, 6.1, 3.8, 5.68]
+   real 8612: over_2x 41 widest 0.145 folded 33 lowest [-3.4, 0.0] slip [4.05, 3.62, 3.88, 2.84, 1.41, 4.19, 3.66, 3.55, 3.4]
+   real 14860: over_2x 36 widest 0.06 folded 104 lowest [-9.2, -1.3] slip [0.25, 2.24, 0.0]
+   crossing faces 443 at key 5 ; most: chest and upper 67, chest and lampL 55, chest and lampR 43, stalkL and lampL 42
+   real worst 96
+
+death: 216 cycles, 51 keys {'stretch_p99': 2.1, 'over_2x': 23, 'widest': 0.149, 'lowest': [-9.0, 6.0], 'worst': [{'key': 13, 'labels': ['chest', 'stalkR'], 'rest': 44.6, 'opens': 110.7}, {'key': 16, 'labels': ['chest', 'HL0'], 'rest': 18.2, 'opens': 89.7}, {'key': 16, 'labels': ['chest', 'HL0'], 'rest': 2.2, 'opens': 89.3}, {'key': 14, 'labels': ['chest', 'stalkL'], 'rest': 37.0, 'opens': 89.0}, {'key': 16, 'labels': ['chest', 'HL0'], 'rest': 5.2, 'opens': 87.6}, {'key': 16, 'labels': ['chest', 'HL0'], 'rest': 18.1, 'opens': 84.7}], 'folded_over': 33, 'folded_at': 'key 12: FL0 5, stalkL 4, FR0 4'}
+   real 12465: over_2x 0 widest 0.035 folded 7 lowest [-15.8, -1.1] slip [3.26, 5.93, 4.81, 6.1, 3.8, 5.68]
+   real 8612: over_2x 41 widest 0.145 folded 33 lowest [-3.4, 0.0] slip [4.05, 3.62, 3.88, 2.84, 1.41, 4.19, 3.66, 3.55, 3.4]
+   real 14860: over_2x 36 widest 0.06 folded 104 lowest [-9.2, -1.3] slip [0.25, 2.24, 0.0]
+   crossing faces 538 at key 14 ; most: chest and upper 61, chest and FL0 60, chest and lampL 55, chest and FR0 51
+   ends at 91% of standing height (its highest point, a thing on its back included); the peers: Mutated Tortoise 61%, Drake 137%, Shellbane gryphon 42%
+   under the floor: FL2 -9 at key 11
+   real worst 96
+
+joins (the client cuts from one pose to the next, it never blends): idle moves at most 122 units between its own keys
+   idle to walk: 89 to 162 units; walk back to the first idle pose: 77
+   idle to attack: 16 to 103 units; attack back to the first idle pose: 29
+   idle to attack2: 16 to 103 units; attack2 back to the first idle pose: 60
+   idle to call: 19 to 130 units; call back to the first idle pose: 68
+   idle to defend: 19 to 130 units; defend back to the first idle pose: 42
+   idle to death: 43 to 130 units; death back to the first idle pose: 389
+
+BAD attack: parts pass through each other at key 3, 554 faces (205 at rest, the peers at most 96); most of the new ones: chest and upper +67, chest and lampL +39, chest and lampR +34
+BAD attack2: parts pass through each other at key 13, 590 faces (205 at rest, the peers at most 96); most of the new ones: chest and upper +198, chest and lampL +42, chest and lampR +40
+BAD defend: parts pass through each other at key 5, 443 faces (205 at rest, the peers at most 96); most of the new ones: chest and upper +56, chest and lampL +55, chest and lampR +43
+BAD death: parts pass through each other at key 14, 538 faces (205 at rest, the peers at most 96); most of the new ones: chest and lampL +55, chest and upper +50, chest and lampR +43

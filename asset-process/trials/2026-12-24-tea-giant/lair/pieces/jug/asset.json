@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Milk jug", "size": [2, 2], "shape": 10, "ambient": 30, "contrast": 30, "models": ["model.bin"], "peers": [], "solid": true, "random_start": false, "clips": {"idle": "clips/still"}, "states": {"pouring": {"clips": {"idle": "clips/tip"}}, "calling": {"clips": {"idle": "clips/call"}}}}

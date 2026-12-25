@@ -1,0 +1,43 @@
+{
+ "name": "Staple",
+ "kind": "creature",
+ "size": 1,
+ "scale": [
+  38,
+  38,
+  38
+ ],
+ "ambient": 0,
+ "contrast": 0,
+ "build": "build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  12014,
+  8737,
+  12858
+ ],
+ "spot": "dungeon",
+ "clips": {
+  "idle": "clips/pet_idle",
+  "walk": "clips/pet_walk"
+ },
+ "item": {
+  "model": "item.bin",
+  "name": "Staple",
+  "examine": "He is holding it shut.",
+  "zoom": 2066,
+  "angles": [
+   120,
+   200,
+   0
+  ],
+  "offset": [
+   1,
+   -54
+  ],
+  "ambient": 20,
+  "contrast": 10
+ }
+}

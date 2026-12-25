@@ -1,0 +1,39 @@
+round,sheet,code,judge,test,ours_or_control_at,picked,sureness,picked_it,reason
+1,c1,kv3,opus,still ours,3,3,60,1,"Number 3 is the odd one: see-through dark plane underneath; head, mouth plate and limb stubs look like separate blocks; flat green/orange patches sit on top of the brown faces; unclear clump at thumbnail"
+1,c2,pm8,opus,still ours,2,2,55,1,"loose see-through dark faces under the body; pasted-on circular detail on head; orange plates, stubs, green patches blocky"
+1,c3,tz5,fable,still ours,1,4,55,0,"picked a real one: flat purple-brown, blobby legs"
+1,c4,hn2,fable,still ours,2,4,55,0,"picked a real one: flat mauve-brown, soft rounded blob"
+2,d5,uv2,opus,still ours,2,4,55,0,"picked a real one: disc wings, denser shading"
+2,d6,dm2,fable,still ours,1,2,55,0,"picked a real one: one blue hue, noisy faceting"
+2,d7,wy7,opus,still ours,4,4,55,1,messy: small faces on the log head beside coarse slabs on the body; branch stubs at random angles without joining; moss and orange patches dabbed on
+2,d8,mr1,fable,still ours,3,4,55,0,"picked a real one: uniform small triangles, stick limbs"
+2,d9,cq7,opus,still ours,3,4,55,0,picked a real one: flat brown-purple blob
+2,d10,ew9,fable,still ours,1,4,40,0,picked a real one: noisy triangle facets
+2,k5,lk5,opus,still control 13029,2,4,55,0,"disc wings, loose tail feathers"
+2,k6,ab3,fable,still control 13029,1,4,55,0,"layered plates, stuck-on blades"
+2,k7,np6,opus,still control 13029,4,4,62,1,"mottled green-grey, leaf flaps (this one was the control lizard)"
+2,k8,gj8,fable,still control 13029,3,4,55,0,small uneven triangles on fin and crest
+2,k9,fx4,opus,still control 13029,3,2,55,0,"one flat grey, lumpy rump"
+2,k10,rs0,fable,still control 13029,1,2,55,0,"toeless paddle limbs, spines stuck on"
+2,m1,hd6,opus,attack ours,2,4,45,0,bear lifts as one stiff block (not ours)
+2,m2,qt1,fable,attack ours,1,4,45,0,alpaca lunge holds frozen (not ours)
+2,m3,zc8,opus,attack ours,2,2,45,1,"whole body tumbles and spins about its centre, no foot planted"
+2,n1,bv9,opus,attack control 13029,2,2,45,1,"curls into a ball and spins, no wind-up (real Grimy Lizard)"
+2,n2,kd4,fable,attack control 13029,1,4,50,0,lunge pose held (not the control)
+2,n3,pw7,opus,attack control 13029,2,2,45,1,rolls around itself as one rigid piece (real Grimy Lizard)
+3,e5,ta2,opus,still ours (final paint),2,3,45,0,"flat blue, thin stuck-on spines"
+3,e6,vb6,opus,still ours (final paint),1,2,55,0,"plain blue, ribbon spines"
+3,e7,yc3,opus,still ours (final paint),4,3,50,0,"flat blue-grey, tube antlers; second guess ours (abrupt moss, stubs added on)"
+3,e8,zd8,opus,still ours (final paint),3,2,50,0,flat grey deer
+3,e9,ue1,opus,still ours (final paint),3,4,40,0,flat purple-brown hippo-like
+3,e10,fh5,opus,still ours (final paint),1,2,55,0,"hard shading, long spines"
+3,e5,ta2,fable,still ours (final paint),2,3,60,0,single teal hue
+3,e6,vb6,fable,still ours (final paint),1,2,50,0,"single hue, generic spikes"
+3,e7,yc3,fable,still ours (final paint),4,3,55,0,smooth slate deer
+3,e8,zd8,fable,still ours (final paint),3,2,60,0,flat grey
+3,e9,ue1,fable,still ours (final paint),3,4,50,0,near-uniform dark brown
+3,e10,fh5,fable,still ours (final paint),1,2,60,0,noisy triangles
+3,f1,ge2,opus,"still ours, other company",3,1,40,0,jaguar spots look procedural
+3,f2,hj7,fable,"still ours, other company",2,4,55,0,flat purple-brown hippo
+3,f3,io4,opus,"still ours, other company",1,4,45,0,flat dark purple hippo
+3,f4,jk9,fable,"still ours, other company",2,3,50,0,smooth blob hippo

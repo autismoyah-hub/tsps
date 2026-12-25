@@ -1,0 +1,218 @@
+{
+ "name": "wheel",
+ "base_id": 9000,
+ "groups": 24,
+ "joints": {
+  "rod0": {
+   "parent": "wheel",
+   "origin": 0,
+   "pivot_labels": [
+    6
+   ],
+   "own_labels": [
+    5,
+    6
+   ],
+   "channels": {
+    "turn": {
+     "group": 1,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 2,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "rod1": {
+   "parent": "wheel",
+   "origin": 3,
+   "pivot_labels": [
+    8
+   ],
+   "own_labels": [
+    7,
+    8
+   ],
+   "channels": {
+    "turn": {
+     "group": 4,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 5,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "rod2": {
+   "parent": "wheel",
+   "origin": 6,
+   "pivot_labels": [
+    10
+   ],
+   "own_labels": [
+    9,
+    10
+   ],
+   "channels": {
+    "turn": {
+     "group": 7,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 8,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "rod3": {
+   "parent": "wheel",
+   "origin": 9,
+   "pivot_labels": [
+    12
+   ],
+   "own_labels": [
+    11,
+    12
+   ],
+   "channels": {
+    "turn": {
+     "group": 10,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 11,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "rod4": {
+   "parent": "wheel",
+   "origin": 12,
+   "pivot_labels": [
+    14
+   ],
+   "own_labels": [
+    13,
+    14
+   ],
+   "channels": {
+    "turn": {
+     "group": 13,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 14,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "rod5": {
+   "parent": "wheel",
+   "origin": 15,
+   "pivot_labels": [
+    16
+   ],
+   "own_labels": [
+    15,
+    16
+   ],
+   "channels": {
+    "turn": {
+     "group": 16,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 17,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "wheel": {
+   "parent": "stand",
+   "origin": 18,
+   "pivot_labels": [
+    4
+   ],
+   "own_labels": [
+    3,
+    4
+   ],
+   "channels": {
+    "turn": {
+     "group": 19,
+     "kind": "turn",
+     "labels": 14
+    },
+    "move": {
+     "group": 20,
+     "kind": "move",
+     "labels": 14
+    }
+   }
+  },
+  "stand": {
+   "parent": null,
+   "origin": 21,
+   "pivot_labels": [
+    2
+   ],
+   "own_labels": [
+    1,
+    2
+   ],
+   "channels": {
+    "turn": {
+     "group": 22,
+     "kind": "turn",
+     "labels": 16
+    },
+    "move": {
+     "group": 23,
+     "kind": "move",
+     "labels": 16
+    }
+   }
+  }
+ },
+ "labels": {
+  "stand": 1,
+  "@stand": 2,
+  "wheel": 3,
+  "@wheel": 4,
+  "rod0": 5,
+  "@rod0": 6,
+  "rod1": 7,
+  "@rod1": 8,
+  "rod2": 9,
+  "@rod2": 10,
+  "rod3": 11,
+  "@rod3": 12,
+  "rod4": 13,
+  "@rod4": 14,
+  "rod5": 15,
+  "@rod5": 16
+ },
+ "face_labels": {},
+ "order": {
+  "child-first": 7
+ },
+ "kinds": {
+  "origin": 8,
+  "turn": 8,
+  "move": 8
+ }
+}

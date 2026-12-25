@@ -1,0 +1,57 @@
+Quoit pup {'tris': 980, 'verts': 505, 'shells': 6, 'shells_1pct': 2, 'open_edges': 14, 'bad_edges': 0} inward folds 0.097 crossing faces at rest 159
+how it is made (new real creatures, tenth to ninetieth): loose 0.09 (0.00 to 0.52); ringed 0.13 (0.03 to 0.12) <- whole rings: knit; six 0.43 (0.27 to 0.41) <- a lattice: knit; hubs 0.10 (0.08 to 0.17); lower leg 7.5 corners, fills 0.68 of its box (slim beasts 4 to 6 corners; a diamond fills .50)
+   61 crossings between head and jaw near (x, up, back) [8, 40, -59], both sides together
+   14 crossings between chest and FL0 near (x, up, back) [15, 40, -22], both sides together
+   14 crossings between chest and FR0 near (x, up, back) [15, 40, -22], both sides together
+   14 crossings between head and head near (x, up, back) [11, 53, -66], both sides together
+   10 crossings between pelvis and HL0 near (x, up, back) [17, 41, 39], both sides together
+   10 crossings between pelvis and HR0 near (x, up, back) [17, 41, 39], both sides together
+what gives ours away in a blind line-up (craft/blind.md), against 110 real creatures and the peers:
+  ok   separate pieces 4, the largest 95% of the surface; 6 real in 10 are one piece, 9 in 10 have 15 or fewer; peers: Moss Lizard 1, Fennec fox 1, Jaguar cub 1
+  ok   11% of the surface in patches of paint too small to be a field; real: middle 16%, nine in ten under 28%; peers: Moss Lizard 0.04, Fennec fox 0.03, Jaguar cub 0.2
+  ok   ground shadow no; 1 real in 3 has one; peers: Moss Lizard False, Fennec fox False, Jaguar cub False
+
+idle: 72 cycles, 18 keys {'stretch_p99': 1.58, 'over_2x': 2, 'widest': 0.051, 'lowest': [0.8, 0.8], 'worst': [{'key': 14, 'labels': ['chest', 'head'], 'rest': 6.2, 'opens': 7.6}, {'key': 8, 'labels': ['chest', 'head'], 'rest': 11.0, 'opens': 7.5}, {'key': 5, 'labels': ['chest', 'head'], 'rest': 11.0, 'opens': 7.5}, {'key': 5, 'labels': ['chest', 'head'], 'rest': 11.7, 'opens': 7.2}, {'key': 5, 'labels': ['chest', 'head'], 'rest': 9.8, 'opens': 7.2}, {'key': 8, 'labels': ['chest', 'head'], 'rest': 6.2, 'opens': 7.0}], 'folded_over': 11}
+   real 13028: over_2x 0 widest 0.026 folded 2 lowest [0.0, 0.0]
+   real 12980: over_2x 11 widest 0.112 folded 4 lowest [0.0, 0.0]
+   real 12977: over_2x 7 widest 0.084 folded 27 lowest [-1.9, -0.9]
+   crossing faces 155 at key 12 ; most: head and jaw 52, head and FR0 16, chest and FL0 15, chest and FR0 14
+   real worst 26
+
+walk: 22 cycles, 11 keys {'stretch_p99': 1.92, 'over_2x': 6, 'widest': 0.104, 'lowest': [0.0, 2.4], 'worst': [{'key': 0, 'labels': ['chest', 'FL0'], 'rest': 16.8, 'opens': 15.5}, {'key': 6, 'labels': ['chest', 'FR0'], 'rest': 16.8, 'opens': 15.0}, {'key': 1, 'labels': ['pelvis', 'HR0'], 'rest': 15.3, 'opens': 11.9}, {'key': 6, 'labels': ['pelvis', 'HL0'], 'rest': 15.3, 'opens': 11.9}, {'key': 6, 'labels': ['pelvis', 'HL0'], 'rest': 8.1, 'opens': 11.8}, {'key': 1, 'labels': ['pelvis', 'HR0'], 'rest': 8.1, 'opens': 11.8}], 'folded_over': 37, 'slip': {'travel': 4, 'planted_speed_by_foot': [4.11, 3.76, 3.55, 3.91]}}
+   real 13028: over_2x 1 widest 0.036 folded 8 lowest [0.0, 0.0] slip [0.08, 0.45]
+   real 12980: over_2x 11 widest 0.111 folded 14 lowest [-1.0, 0.0] slip [0.66, 1.54]
+   real 12977: over_2x 15 widest 0.081 folded 26 lowest [-3.3, 0.0] slip [1.29, 1.17, 1.2, 0.68, 0.96, 0.96]
+   crossing faces 367 at key 7 ; most: head and jaw 62, HL0 and HL2 39, FR0 and FR2 36, HL1 and HL2 29
+   footfalls: each fore foot leaves the floor 0.42 of a stride after the hind foot of its side; 19 of 21 real ones 0.22 to 0.64, the middle one 0.42
+   real worst 31
+
+attack: 48 cycles, 13 keys {'stretch_p99': 1.75, 'over_2x': 4, 'widest': 0.063, 'lowest': [0.0, 2.4], 'worst': [{'key': 11, 'labels': ['chest', 'FL0'], 'rest': 16.8, 'opens': 9.4}, {'key': 9, 'labels': ['head', 'earR'], 'rest': 16.3, 'opens': 8.7}, {'key': 9, 'labels': ['head', 'earL'], 'rest': 16.3, 'opens': 8.7}, {'key': 6, 'labels': ['pelvis', 'HL0'], 'rest': 8.1, 'opens': 8.2}, {'key': 6, 'labels': ['FL0', 'FL1'], 'rest': 10.8, 'opens': 8.1}, {'key': 6, 'labels': ['FR0', 'FR1'], 'rest': 10.8, 'opens': 8.1}], 'folded_over': 31}
+   real 13028: over_2x 1 widest 0.036 folded 8 lowest [0.0, 0.0] slip [0.08, 0.45]
+   real 12980: over_2x 11 widest 0.111 folded 14 lowest [-1.0, 0.0] slip [0.66, 1.54]
+   real 12977: over_2x 15 widest 0.081 folded 26 lowest [-3.3, 0.0] slip [1.29, 1.17, 1.2, 0.68, 0.96, 0.96]
+   crossing faces 261 at key 7 ; most: head and jaw 43, tail4 and FR0 40, chest and tail4 31, chest and tail3 21
+   strike: the furthest point moves 0.84 body heights in one key, at cycle 20 (42% of the clip); at most 0.27 a key before it. Real ones measured: 0.23 to 1.06
+   weight: half of the body gets 0.3 body heights from its stand, 2.4% a cycle; the foot that moves most 0.33. Half of the real ones with four legs: 0.29 to 0.61, 1.6 to 3.4%, 0.17 to 1.03
+   real worst 31
+
+death: 120 cycles, 30 keys {'stretch_p99': 2.14, 'over_2x': 15, 'widest': 0.088, 'lowest': [-8.1, 1.6], 'worst': [{'key': 2, 'labels': ['chest', 'head'], 'rest': 6.7, 'opens': 13.1}, {'key': 16, 'labels': ['chest', 'FL0'], 'rest': 6.7, 'opens': 12.5}, {'key': 18, 'labels': ['chest', 'FL0'], 'rest': 10.0, 'opens': 11.7}, {'key': 17, 'labels': ['pelvis', 'HL0'], 'rest': 5.7, 'opens': 11.5}, {'key': 2, 'labels': ['chest', 'head'], 'rest': 8.2, 'opens': 11.3}, {'key': 2, 'labels': ['chest', 'head'], 'rest': 8.2, 'opens': 11.3}], 'folded_over': 44}
+   real 13028: over_2x 1 widest 0.036 folded 8 lowest [0.0, 0.0] slip [0.08, 0.45]
+   real 12980: over_2x 11 widest 0.111 folded 14 lowest [-1.0, 0.0] slip [0.66, 1.54]
+   real 12977: over_2x 15 widest 0.081 folded 26 lowest [-3.3, 0.0] slip [1.29, 1.17, 1.2, 0.68, 0.96, 0.96]
+   crossing faces 408 at key 29 ; most: head and jaw 54, head and FL2 45, HL0 and HL2 41, chest and FL0 35
+   ends at 70% of standing height (its highest point, a thing on its back included); the peers: Moss Lizard 223%, Fennec fox 0%, Jaguar cub 48%
+   under the floor: tail4 -8 at key 18
+   real worst 31
+
+joins (the client cuts from one pose to the next, it never blends): idle moves at most 33 units between its own keys
+   idle to walk: 28 to 57 units; walk back to the first idle pose: 31
+   idle to attack: 0 to 38 units; attack back to the first idle pose: 14
+   idle to death: 10 to 25 units; death back to the first idle pose: 122
+
+BAD walk: 37 faces fold over, the peers at most 26
+BAD walk: parts pass through each other at key 7, 367 faces (139 at rest, the peers at most 31); most of the new ones: HL0 and HL2 +39, FR0 and FR2 +36, HL1 and HL2 +29
+BAD attack: 31 faces fold over, the peers at most 26
+BAD attack: parts pass through each other at key 7, 261 faces (139 at rest, the peers at most 31); most of the new ones: tail4 and FR0 +40, chest and tail4 +31, chest and tail3 +21
+BAD death: 44 faces fold over, the peers at most 26
+BAD death: parts pass through each other at key 29, 408 faces (139 at rest, the peers at most 31); most of the new ones: head and FL2 +45, HL0 and HL2 +41, HR0 and HR2 +27

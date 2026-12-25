@@ -1,0 +1,11 @@
+Gravel: 0 broken, 0 not fair or not as told, 6 to look at, 2 to know
+LOOK AT IT
+  NOBODY PLAYS IT      attack                         nothing in the fight plays this clip
+  NOBODY PLAYS IT      idle_awake                     nothing in the fight plays this clip
+  NOBODY PLAYS IT      lie                            nothing in the fight plays this clip
+  NOBODY PLAYS IT      swing                          nothing in the fight plays this clip
+  NOBODY PLAYS IT      walk_awake                     nothing in the fight plays this clip
+  FLOOR UNDER THINGS                        1 of 187  tiles of the floor nobody can stand on   [12,10]
+to know
+  TREADS ON THINGS                           9 of 81  places where he would stand in something solid   [10,8]
+  FAR SIDE, WALKING    pound                 1 of 81  from so many of his places whoever is on the farthest tile of the floor as he begins (a second visitor, or one who runs round him) is right and hurt: running 0.8 s 0%, running 1.3 s 0%, walking 0.8 s 0%, walking 1.3 s 1%. Up to 5 steps, 7 ticks   [he at 8,13, you at 6,15]

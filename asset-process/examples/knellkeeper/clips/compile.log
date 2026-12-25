@@ -1,0 +1,45 @@
+knellkeeper: base 9000, 77 groups {'origin': 25, 'turn': 25, 'move': 25, 'alpha': 2}, 25 joints, 50 named vertex labels, 0 face labels, 576 bytes; joint order {'child-first': 24}
+  bell           parent chest        origin g0 pivot [8]  turn=g1(2), move=g2(2)
+  jaw            parent head         origin g3 pivot [14]  turn=g4(2), move=g5(2)
+  earL           parent head         origin g6 pivot [20]  turn=g7(2), move=g8(2)
+  earR           parent head         origin g9 pivot [36]  turn=g10(2), move=g11(2)
+  head           parent neck         origin g12 pivot [12]  turn=g13(8), move=g14(8)
+  neck           parent chest        origin g15 pivot [10]  turn=g16(10), move=g17(10)
+  shL            parent chest        origin g18 pivot [22]  turn=g19(2), move=g20(2)
+  handL          parent foreL        origin g21 pivot [28]  turn=g22(2), move=g23(2)
+  foreL          parent armL         origin g24 pivot [26]  turn=g25(4), move=g26(4)
+  armL           parent chest        origin g27 pivot [24]  turn=g28(6), move=g29(6)
+  shR            parent chest        origin g30 pivot [38]  turn=g31(2), move=g32(2)
+  handR          parent foreR        origin g33 pivot [44]  turn=g34(2), move=g35(2)
+  foreR          parent armR         origin g36 pivot [42]  turn=g37(4), move=g38(4)
+  armR           parent chest        origin g39 pivot [40]  turn=g40(6), move=g41(6)
+  chest          parent waist        origin g42 pivot [6]  turn=g43(30), move=g44(30)
+  waist          parent pelvis       origin g45 pivot [4]  turn=g46(32), move=g47(32)
+  tail2          parent tail1        origin g48 pivot [18]  turn=g49(2), move=g50(2)
+  tail1          parent pelvis       origin g51 pivot [16]  turn=g52(4), move=g53(4)
+  footL          parent shinL        origin g54 pivot [34]  turn=g55(2), move=g56(2)
+  shinL          parent thighL       origin g57 pivot [32]  turn=g58(4), move=g59(4)
+  thighL         parent pelvis       origin g60 pivot [30]  turn=g61(6), move=g62(6)
+  footR          parent shinR        origin g63 pivot [50]  turn=g64(2), move=g65(2)
+  shinR          parent thighR       origin g66 pivot [48]  turn=g67(4), move=g68(4)
+  thighR         parent pelvis       origin g69 pivot [46]  turn=g70(6), move=g71(6)
+  pelvis         parent None         origin g72 pivot [2]  turn=g73(50), move=g74(50), fade_body=g75(1), fade_knell=g76(1)
+wrote clips\_rig\base_9000.dat and rig.json
+idle: base 9000, sequence id 1, frame group 1, 24 frames (24 distinct files), lengths [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], total 96 cycles = 1.92 s = 3.20 server ticks
+definition: priority 5 loop_frames 24 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\idle
+walk: base 9000, sequence id 1, frame group 1, 19 frames (19 distinct files), lengths [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2], total 56 cycles = 1.12 s = 1.87 server ticks
+definition: priority 5 loop_frames 19 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\walk
+attack: base 9000, sequence id 1, frame group 1, 21 frames (21 distinct files), lengths [3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3], total 67 cycles = 1.34 s = 2.23 server ticks
+definition: priority 6 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\attack
+special: base 9000, sequence id 1, frame group 1, 41 frames (41 distinct files), lengths [3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4], total 120 cycles = 2.40 s = 4.00 server ticks
+definition: priority 6 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\special
+defend: base 9000, sequence id 1, frame group 1, 12 frames (12 distinct files), lengths [3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5], total 48 cycles = 0.96 s = 1.60 server ticks
+definition: priority 5 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\defend
+death: base 9000, sequence id 1, frame group 1, 37 frames (37 distinct files), lengths [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 4], total 158 cycles = 3.16 s = 5.27 server ticks
+definition: priority 10 loop_frames -1 max_loops 99 precedence 1 priority_moving None restart 2
+wrote clips\death

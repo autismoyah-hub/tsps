@@ -1,0 +1,29 @@
+{
+ "spit": {
+  "kind": "drake",
+  "k": 0.55,
+  "flex": 1.6
+ },
+ "stake": {
+  "kind": "swat",
+  "k": 0.9,
+  "flex": 1.7,
+  "drive": 0.22,
+  "steps": 1
+ },
+ "gore": {
+  "kind": "swipe",
+  "k": 1.0,
+  "flex": 2.0,
+  "steps": 1
+ },
+ "attack": {
+  "kind": "pounce",
+  "k": 1.0,
+  "flex": 1.8,
+  "steps": 1
+ },
+ "vault": {
+  "tower": 1
+ }
+}

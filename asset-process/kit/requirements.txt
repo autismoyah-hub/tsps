@@ -1,0 +1,5 @@
+numpy>=2
+scipy>=1.14
+pillow>=11
+trimesh>=4          # only for the sculpt route (craft/sculpt.md)
+imageio-ffmpeg>=0.6 # .mp4 films (encounter film)

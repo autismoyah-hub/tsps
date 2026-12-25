@@ -1,0 +1,195 @@
+{
+ "name": "The Downcast",
+ "where": "An open pen",
+ "idea": "He was thrown down the shaft head first and has walked on his hands ever since. He kicks you from above. Once a round he lands on his feet, does not know how to stand, and cartwheels back.",
+ "boss": {
+  "hitpoints": 360,
+  "level": 398,
+  "block": "defend"
+ },
+ "order": [
+  "heels",
+  "whirl",
+  "heels",
+  "fall"
+ ],
+ "rest": 2,
+ "attacks": {
+  "heels": {
+   "style": "melee",
+   "max": 16,
+   "pray": "melee",
+   "answered": 5,
+   "who": "one",
+   "tell": "",
+   "reach": 1,
+   "ticks": 3,
+   "timeline": [
+    {
+     "tick": 0,
+     "do": "anim",
+     "clip": "attack"
+    },
+    {
+     "tick": 1,
+     "do": "damage",
+     "where": {
+      "beside": 1
+     }
+    }
+   ]
+  },
+  "whirl": {
+   "style": "melee",
+   "max": 14,
+   "pray": "melee",
+   "answered": 5,
+   "who": "each",
+   "tell": "",
+   "reach": 1,
+   "ticks": 4,
+   "timeline": [
+    {
+     "tick": 0,
+     "do": "anim",
+     "clip": "whirl"
+    },
+    {
+     "tick": 1,
+     "do": "damage",
+     "where": {
+      "beside": 1
+     }
+    }
+   ]
+  },
+  "fall": {
+   "style": "typeless",
+   "max": 45,
+   "pray": null,
+   "who": "each",
+   "tell": "He throws himself up to come down on his feet: out from before him!",
+   "ticks": 9,
+   "timeline": [
+    {
+     "tick": 0,
+     "do": "anim",
+     "clip": "warn"
+    },
+    {
+     "tick": 0,
+     "do": "graphic",
+     "graphic": "warning",
+     "at": "boss"
+    },
+    {
+     "tick": 5,
+     "do": "anim",
+     "clip": "slam"
+    },
+    {
+     "tick": 5,
+     "do": "graphic",
+     "graphic": "impact",
+     "at": "boss"
+    },
+    {
+     "tick": 5,
+     "do": "damage",
+     "where": {
+      "outline": [
+       [
+        -2.5,
+        -1.5
+       ],
+       [
+        2.5,
+        -1.5
+       ],
+       [
+        2.5,
+        2.5
+       ],
+       [
+        -2.5,
+        2.5
+       ]
+      ],
+      "of": "boss"
+     }
+    },
+    {
+     "tick": 5,
+     "do": "damage",
+     "where": {
+      "outline": [
+       [
+        -3.3,
+        -2.4
+       ],
+       [
+        -2.4,
+        -3.4
+       ],
+       [
+        2.4,
+        -3.4
+       ],
+       [
+        3.3,
+        -2.4
+       ],
+       [
+        3.3,
+        -1.7
+       ],
+       [
+        -3.3,
+        -1.7
+       ]
+      ],
+      "of": "boss"
+     }
+    }
+   ]
+  }
+ },
+ "death": {
+  "ticks": 7
+ },
+ "respawn": 25,
+ "sounds": {
+  "attack": [
+   [
+    27,
+    3894,
+    15,
+    6
+   ]
+  ],
+  "whirl": [
+   [
+    18,
+    10772,
+    15,
+    6
+   ]
+  ],
+  "warn": [
+   [
+    4,
+    11268,
+    15,
+    6
+   ]
+  ],
+  "slam": [
+   [
+    1,
+    3905,
+    18,
+    8
+   ]
+  ]
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "name": "Eelskin",
+ "kind": "gear",
+ "build": "build.py",
+ "pieces": {
+  "head": {
+   "donor": 1169,
+   "male": "head-m.bin",
+   "female": "head-f.bin",
+   "inventory": "head-i.bin",
+   "icon": {
+    "zoom": 799,
+    "angles": [
+     128,
+     1728,
+     0
+    ],
+    "offset": [
+     -2,
+     -5
+    ]
+   }
+  },
+  "body": {
+   "donor": 6322,
+   "male": "body-m.bin",
+   "female": "body-f.bin",
+   "inventory": "body-i.bin",
+   "icon": {
+    "zoom": 1209,
+    "angles": [
+     312,
+     128,
+     0
+    ],
+    "offset": [
+     7,
+     33
+    ]
+   }
+  },
+  "legs": {
+   "donor": 6324,
+   "male": "legs-m.bin",
+   "female": "legs-f.bin",
+   "inventory": "legs-i.bin",
+   "icon": {
+    "zoom": 1438,
+    "angles": [
+     372,
+     56,
+     0
+    ],
+    "offset": [
+     8,
+     21
+    ]
+   }
+  }
+ },
+ "wear": {
+  "hands": 1059,
+  "feet": 1061
+ },
+ "peers": {
+  "Snakeskin": [
+   6326,
+   6322,
+   6324
+  ],
+  "Green d'hide": [
+   1169,
+   1135,
+   1099
+  ],
+  "Karil's": [
+   4732,
+   4736,
+   4738
+  ]
+ }
+}

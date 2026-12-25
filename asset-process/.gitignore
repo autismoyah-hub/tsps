@@ -1,12 +1,3 @@
 __pycache__/
-/config.toml
-/render/*
-!/render/README.md
-/review/
-/verdicts/
-/builds/
-/measure/
-/client/bin/
-/examples/barrel/*.bin
-/studies/*/data/merged/
-/studies/tools-hd-era/inventory.json
+*.pyc
+kit/osrskit/config.local.json

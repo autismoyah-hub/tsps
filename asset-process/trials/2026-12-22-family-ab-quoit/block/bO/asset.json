@@ -1,0 +1,1 @@
+{"name": "Block O", "kind": "creature", "size": 3, "scale": [192, 192], "ambient": 25, "contrast": 25, "models": ["model.bin"], "peers": [4005, 15625, 13812], "clips": {}}

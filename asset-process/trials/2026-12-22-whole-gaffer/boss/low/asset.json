@@ -1,0 +1,49 @@
+{
+ "name": "The Gaffer",
+ "kind": "creature",
+ "size": 4,
+ "ambient": 34,
+ "contrast": 55,
+ "models": [
+  "../model_low.bin"
+ ],
+ "peers": [
+  14176,
+  7540
+ ],
+ "spot": "arena",
+ "clips": {
+  "idle": "../clips/idle",
+  "walk": "../clips/walk",
+  "gather_warn": "../clips/gather_warn",
+  "gather": "../clips/gather",
+  "slam_warn": "../clips/slam_warn",
+  "slam": "../clips/slam",
+  "slam_up": "../clips/slam_up",
+  "breath_warn": "../clips/breath_warn",
+  "breath": "../clips/breath",
+  "reblow": "../clips/reblow",
+  "block": "../clips/block",
+  "death": "../clips/death",
+  "attack": "../clips/gather"
+ },
+ "head": [
+  0,
+  800,
+  -190
+ ],
+ "lineup_from": 49000,
+ "lineup": [
+  12821,
+  14779,
+  12591,
+  13668,
+  12166,
+  15502,
+  14860,
+  13599,
+  14031,
+  12465
+ ],
+ "meant": {"breath_warn": "inside", "breath": "inside"}
+}

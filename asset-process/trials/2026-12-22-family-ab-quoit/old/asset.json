@@ -1,0 +1,1 @@
+{"name": "Old Quoit", "kind": "creature", "size": 3, "scale": [144, 144], "ambient": 30, "contrast": 25, "build": "build.py", "models": ["model.bin"], "peers": [4005, 15625, 13812], "clips": {"idle": "clips/idle", "walk": "clips/walk", "attack": "clips/attack", "death": "clips/death"}, "lineup": [15625, 14859, 12288, 16003, 13681]}

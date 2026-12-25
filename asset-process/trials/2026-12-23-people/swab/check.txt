@@ -1,0 +1,65 @@
+Swab {'tris': 794, 'verts': 470, 'shells': 24, 'shells_1pct': 22, 'open_edges': 113, 'bad_edges': 5} inward folds 0.015 crossing faces at rest 554
+how it is made (new real creatures, tenth to ninetieth): loose 0.76 (0.00 to 0.52) <- stuck on: grow it out of the skin (hole, spike); ringed 0.11 (0.03 to 0.12); six 0.35 (0.27 to 0.41); hubs 0.05 (0.08 to 0.17); lower leg 4 corners, fills 0.99 of its box (slim beasts 4 to 6 corners; a diamond fills .50)
+legs, each from the front (`osrs.py legs`): 4 corners, two longest sides 0.44 of the round; real 4 to 7.5 and 0.35 to 0.51
+paint: from face to face inside one paint the lightness jumps 0.3 steps; new real ones of two and three tiles 0.4 to 2.0, the middle one 1.1
+   260 crossings between label 161 and label 161 near (x, up, back) [31, 108, -117], both sides together
+   190 crossings between label 50 and label 161 near (x, up, back) [31, 107, -106], both sides together
+   26 crossings between label 27 and label 50 near (x, up, back) [30, 95, 6], both sides together
+   20 crossings between label 8 and label 25 near (x, up, back) [20, 144, 0], both sides together
+   20 crossings between label 8 and label 21 near (x, up, back) [20, 144, 0], both sides together
+   12 crossings between label 50 and label 50 near (x, up, back) [30, 104, -78], both sides together
+what gives ours away in a blind line-up (craft/blind.md), against 110 real creatures and the peers:
+  LOOK separate pieces 19, the largest 28% of the surface; 6 real in 10 are one piece, 9 in 10 have 15 or fewer; peers: Black Eye Bethel 10, Mercenary axeman 11, Pirate 10
+  ok   0% of the surface in patches of paint too small to be a field; real: middle 6%, nine in ten under 21%; peers: Black Eye Bethel 0.03, Mercenary axeman 0.03, Pirate 0.02
+  ok   ground shadow no; 1 real in 3 has one; peers: Black Eye Bethel False, Mercenary axeman False, Pirate False
+
+idle: 288 cycles, 43 keys {'stretch_p99': 2.45, 'over_2x': 2, 'widest': 0.047, 'lowest': [-6.0, -6.0], 'worst': [{'key': 15, 'labels': ['label 22', 'label 23'], 'rest': 7.3, 'opens': 9.6}, {'key': 5, 'labels': ['label 22', 'label 23'], 'rest': 6.1, 'opens': 7.4}], 'folded_over': 5, 'folded_unseen': 27, 'folded_at': 'key 12: label 17/label 19 2, label 22/label 23 2, label 23 1'}
+   real 15025: over_2x 0 widest 0.031 folded 0 lowest [-7.0, -7.0]
+   real 13535: over_2x 7 widest 0.068 folded 5 lowest [-8.0, -8.0]
+   real 14874: over_2x 0 widest 0.022 folded 0 lowest [-8.0, -8.0]
+   crossing faces 476 at key 12 ; most: label 50 and label 161 310, label 27 and label 50 35, label 28 and label 50 22, label 8 and label 25 16
+   real worst 224
+
+walk: 48 cycles, 8 keys {'stretch_p99': 2.05, 'over_2x': 2, 'widest': 0.047, 'lowest': [-11.0, -6.0], 'worst': [{'key': 2, 'labels': ['label 22', 'label 23'], 'rest': 7.3, 'opens': 9.5}, {'key': 0, 'labels': ['label 22', 'label 23'], 'rest': 6.1, 'opens': 6.4}], 'folded_over': 5, 'folded_unseen': 20, 'folded_at': 'key 4: label 22/label 23 2, label 23 2, label 41/label 42 1', 'slip': {'travel': 4, 'planted_speed_by_foot': [1.17, 1.35]}}
+   real 15025: over_2x 0 widest 0.046 folded 5 lowest [-9.0, -6.0] slip [0.91]
+   real 13535: over_2x 16 widest 0.152 folded 20 lowest [-9.0, -6.0] slip [0.45, 1.15]
+   real 14874: over_2x 0 widest 0.04 folded 2 lowest [-10.0, -6.0] slip [0.81]
+   crossing faces 502 at key 3 ; most: label 50 and label 161 359, label 27 and label 50 40, label 28 and label 50 29, label 8 and label 25 14
+   under the floor: label 45 -11 at key 3, label 46 -11 at key 7
+   real worst 177
+
+attack: 76 cycles, 19 keys {'stretch_p99': 2.31, 'over_2x': 4, 'widest': 0.067, 'lowest': [-10.0, -5.0], 'worst': [{'key': 12, 'labels': ['label 41', 'label 42'], 'rest': 6.7, 'opens': 13.6}, {'key': 12, 'labels': ['label 39', 'label 44'], 'rest': 32.0, 'opens': 12.1}, {'key': 6, 'labels': ['label 22', 'label 23'], 'rest': 7.3, 'opens': 9.8}, {'key': 5, 'labels': ['label 22', 'label 23'], 'rest': 6.1, 'opens': 9.0}, {'key': 6, 'labels': ['label 22', 'label 23'], 'rest': 6.1, 'opens': 8.6}, {'key': 8, 'labels': ['label 29', 'label 41'], 'rest': 14.1, 'opens': 8.1}], 'folded_over': 15, 'folded_unseen': 26, 'folded_at': 'key 6: label 35/label 37 4, label 22/label 23 3, label 23 2'}
+   real 15025: over_2x 0 widest 0.046 folded 5 lowest [-9.0, -6.0] slip [0.91]
+   real 13535: over_2x 16 widest 0.152 folded 20 lowest [-9.0, -6.0] slip [0.45, 1.15]
+   real 14874: over_2x 0 widest 0.04 folded 2 lowest [-10.0, -6.0] slip [0.81]
+   crossing faces 518 at key 13 ; most: label 50 and label 161 270, label 27 and label 50 28, label 44 and label 50 18, label 28 and label 44 14
+   strike: the furthest point moves 1.21 body heights in one key, at cycle 40 (53% of the clip); at most 0.75 a key before it. Real ones measured: 0.23 to 1.06
+   it lands 6 to 18 units over the floor (a player is 190 tall), 1.5 tiles in front of its middle; its own edge is at 0.5, the player stands on the tile beyond
+   weight: half of the body gets 0.36 body heights from its stand, 2.2% a cycle; the foot that moves most 0.24. Half of the real ones with two legs: 0.14 to 0.42, 0.6 to 2.1%, 0.01 to 0.35
+   as eight moments show it: the pose changes by 0.79 of the spread of the body from one to the next, 0 of the seven steps show nothing; 0.45 of it is the body changing SHAPE, not turning as a block. Nine in ten of 41 real ones: over 0.25, at most 1, over 0.22; half of them .30 to .60 and .27 to .45
+   under the floor: label 46 -10 at key 7, label 45 -9 at key 17
+   real worst 177
+
+defend: 103 cycles, 10 keys {'stretch_p99': 1.73, 'over_2x': 0, 'widest': 0.018, 'lowest': [-6.0, -6.0], 'worst': [], 'folded_over': 0, 'folded_unseen': 7}
+   real 15025: over_2x 0 widest 0.046 folded 5 lowest [-9.0, -6.0] slip [0.91]
+   real 13535: over_2x 16 widest 0.152 folded 20 lowest [-9.0, -6.0] slip [0.45, 1.15]
+   real 14874: over_2x 0 widest 0.04 folded 2 lowest [-10.0, -6.0] slip [0.81]
+   crossing faces 380 at key 8 ; most: label 50 and label 161 283, label 27 and label 50 30, label 8 and label 25 13, label 8 and label 21 9
+   real worst 177
+
+death: 197 cycles, 10 keys {'stretch_p99': 2.12, 'over_2x': 2, 'widest': 0.059, 'lowest': [-20.0, -5.0], 'worst': [{'key': 9, 'labels': ['label 39', 'label 43'], 'rest': 32.0, 'opens': 11.9}, {'key': 9, 'labels': ['label 40', 'label 41'], 'rest': 6.7, 'opens': 11.4}, {'key': 9, 'labels': ['label 39', 'label 44'], 'rest': 32.0, 'opens': 11.3}, {'key': 9, 'labels': ['label 29', 'label 41'], 'rest': 14.1, 'opens': 10.1}, {'key': 9, 'labels': ['label 29', 'label 41'], 'rest': 14.1, 'opens': 10.1}, {'key': 9, 'labels': ['label 41', 'label 42'], 'rest': 6.7, 'opens': 9.5}], 'folded_over': 11, 'folded_unseen': 12, 'folded_at': 'key 9: label 31/label 34 3, label 37 2, label 35/label 37 2'}
+   real 15025: over_2x 0 widest 0.046 folded 5 lowest [-9.0, -6.0] slip [0.91]
+   real 13535: over_2x 16 widest 0.152 folded 20 lowest [-9.0, -6.0] slip [0.45, 1.15]
+   real 14874: over_2x 0 widest 0.04 folded 2 lowest [-10.0, -6.0] slip [0.81]
+   crossing faces 448 at key 9 ; most: label 50 and label 161 296, label 27 and label 50 24, label 8 and label 25 15, label 19 and label 27 15
+   ends at 36% of standing height (its highest point, a thing on its back included); the peers: Black Eye Bethel 35%, Mercenary axeman 39%, Pirate 39%
+   under the floor: label 45 -20 at key 8, label 28 -16 at key 9, label 46 -15 at key 9
+   real worst 177
+
+joins (the client cuts from one pose to the next, it never blends): idle moves at most 42 units between its own keys
+   idle to walk: 97 to 116 units; walk back to the first idle pose: 108
+   idle to attack: 5 to 63 units; attack back to the first idle pose: 92
+   idle to defend: 143 to 152 units; defend back to the first idle pose: 168
+   idle to death: 166 to 174 units; death back to the first idle pose: 177
+
+no fault found; this is not a judgement of how it looks

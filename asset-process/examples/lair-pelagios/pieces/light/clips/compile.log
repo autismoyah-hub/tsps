@@ -1,0 +1,7 @@
+light: base 9000, 8 groups {'origin': 2, 'turn': 2, 'move': 2, 'alpha': 2}, 2 joints, 8 named vertex labels, 0 face labels, 43 bytes; joint order {'child-first': 1}
+  beam           parent still        origin g0 pivot [8]  turn=g1(2), move=g2(2)
+  still          parent None         origin g3 pivot [6]  turn=g4(8), move=g5(8), fade_solid=g6(1), fade_beam=g7(1)
+wrote pieces\light\clips\_rig\base_9000.dat and rig.json
+idle: base 9000, sequence id 1, frame group 1, 60 frames (60 distinct files), lengths [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], total 240 cycles = 4.80 s = 8.00 server ticks
+definition: priority 5 loop_frames 60 max_loops 99 precedence None priority_moving None restart 2
+wrote pieces\light\clips\idle

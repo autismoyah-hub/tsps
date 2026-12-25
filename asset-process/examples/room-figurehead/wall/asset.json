@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Shed wall", "size": [1, 1], "shape": 0, "ambient": 25, "contrast": 15, "merge_normals": true, "build": "build.py", "models": ["wall.bin"], "states": {"knee": {"models": ["knee.bin"]}, "porthole": {"models": ["porthole.bin"]}, "coil": {"models": ["coil.bin"]}}, "peers": [1902, 23848]}

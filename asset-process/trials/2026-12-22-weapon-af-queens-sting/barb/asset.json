@@ -1,0 +1,4 @@
+{"kind": "effect", "name": "Queen's barb", "build": "build.py",
+ "parts": {"impact": {"model": "barb.bin", "clip": "clips/barb", "ambient": 45, "contrast": 60, "peers": [1283, 2833, 1364]}},
+ "shot": {"weapon": "..", "seq": "special", "release": 32, "flight": 0, "distance": 1, "up": 100, "ahead": 90, "target": 415, "hit_up": 0,
+          "real": {"weapon": 13265, "seq": 3300, "stand": 3296, "impact": [1283, 0], "up": 100, "ahead": 32}}}

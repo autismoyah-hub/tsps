@@ -1,0 +1,50 @@
+{
+"name": "What it had swallowed",
+"kind": "effect",
+"build": "build.py",
+"parts": {
+"projectile": {
+"model": "projectile.bin",
+"clip": "clips/projectile/projectile",
+"ambient": 40,
+"contrast": 20,
+"peers": [
+1123,
+1520,
+335
+]
+},
+"impact": {
+"model": "impact.bin",
+"clip": "clips/impact/impact",
+"ambient": 40,
+"contrast": 20,
+"peers": [
+1466,
+2310,
+305
+]
+}
+},
+"attack": {
+"caster": "../../boss",
+"seq": [
+[
+"spit_warn",
+0
+],
+[
+"spit",
+120
+]
+],
+"distance": 5,
+"release": 127,
+"flight": 24,
+"up": 249,
+"ahead": 347,
+"to_up": 100,
+"slope": 6,
+"homing": true
+}
+}

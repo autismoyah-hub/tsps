@@ -1,0 +1,4 @@
+{"name": "Rimeglass", "kind": "creature", "size": 5, "scale": [128, 128], "ambient": 25, "contrast": 25, "build": "build.py", "models": ["model.bin"], "peers": [14176, 7286, 3129],
+ "feet": [[120, 0, 22], [-120, 0, 22]],
+ "clips": {"idle": "clips/idle", "walk": "clips/walk", "attack": "clips/attack", "warn": "clips/warn", "slam": "clips/slam", "death": "clips/death"},
+ "lineup": [10520, 10521, 3962, 8994, 12596, 14147]}

@@ -1,0 +1,26 @@
+
+== male, through [808, 819, 824]
+weapon  268 faces, open rims 0 units long, 0 edges with more than two faces (donor 26, 1)
+-- one stroke from hand to tip? against 44 real weapons of 2022 and later (craft/gear.md, Weapons):
+   ok   above       1   real 1 to 2, the middle one 1; Bone shortbow 1, Webweaver bow 1, Dark bow 1
+   ok   step      2.1   real 0.8 to 5.5, the middle one 2.1; Bone shortbow 0.8, Webweaver bow 8.5, Dark bow 0.5
+   ok   joints      1   real 0 to 4, the middle one 2; Bone shortbow 2, Webweaver bow 0, Dark bow 2
+   ok   faces     268   real 125 to 468, the middle one 218; Bone shortbow 130, Webweaver bow 376, Dark bow 420
+   ok   turns       3   real 2 to 7, the middle one 3; Bone shortbow 7, Webweaver bow 5, Dark bow 11
+   ok   mud       0.0   real 0 to 0.25, the middle one 0; Bone shortbow 0.0, Webweaver bow 0.08, Dark bow 0.16
+   under the fist: cut away (cut away on 31 of the 44)
+-- pass through: units of line along which two pieces cut each other, worst pose
+   hands/weapon  OURS 46   Bone short 29   Webweaver  54   Dark bow 45     ours at rest 37, worst in 808
+   legs/weapon   OURS 24   Bone short 0   Webweaver  0   Dark bow 38     ours at rest 0, worst in 808
+-- open up: units by which a touching point leaves what it touched
+-- longest edge growth: OURS weapon 2.6   Bone short weapon 2.9   Webweaver  weapon 3.0   Dark bow weapon 3.3
+
+== female, through [808, 819, 824]
+weapon  268 faces, open rims 0 units long, 0 edges with more than two faces (donor 26, 1)
+-- pass through: units of line along which two pieces cut each other, worst pose
+   legs/weapon   OURS 38   Bone short 23   Webweaver  6   Dark bow 28     ours at rest 0, worst in 824
+   hands/weapon  OURS 29   Bone short 14   Webweaver  33   Dark bow 6     ours at rest 17, worst in 824
+-- open up: units by which a touching point leaves what it touched
+-- longest edge growth: OURS weapon 3.1   Bone short weapon 2.7   Webweaver  weapon 3.8   Dark bow weapon 2.9
+
+no fault found; this is not a judgement of how it looks

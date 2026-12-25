@@ -1,0 +1,52 @@
+{
+ "name": "bloom",
+ "kind": "gear",
+ "build": "build.py",
+ "pieces": {
+  "head": {
+   "donor": 21018,
+   "male": "head-m.bin",
+   "female": "head-f.bin",
+   "inventory": "head-i.bin"
+  },
+  "body": {
+   "donor": 6916,
+   "male": "body-m.bin",
+   "female": "body-f.bin",
+   "inventory": "body-i.bin"
+  },
+  "legs": {
+   "donor": 6924,
+   "male": "legs-m.bin",
+   "female": "legs-f.bin",
+   "inventory": "legs-i.bin"
+  }
+ },
+ "wear": {
+  "hands": 7462,
+  "feet": 6920
+ },
+ "style": "magic",
+ "peers": {
+  "Ancestral": [
+   21018,
+   21021,
+   21024
+  ],
+  "Virtus": [
+   26241,
+   26243,
+   26245
+  ],
+  "Infinity": [
+   6918,
+   6916,
+   6924
+  ],
+  "Ahrim": [
+   4708,
+   4712,
+   4714
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+Cliff Filcher {'tris': 1804, 'verts': 934, 'shells': 13, 'shells_1pct': 3, 'open_edges': 32, 'bad_edges': 0} inward folds 0.067 crossing faces at rest 143
+how it is made (new real creatures, tenth to ninetieth): loose 0.10 (0.00 to 0.52); ringed 0.06 (0.03 to 0.12); six 0.52 (0.27 to 0.41) <- a lattice: knit; hubs 0.06 (0.08 to 0.17); lower leg 6 corners, fills 0.56 of its box (slim beasts 4 to 6 corners; a diamond fills .50)
+   35 crossings between head and head near (x, up, back) [8, 182, -147], both sides together
+   15 crossings between thand and thand near (x, up, back) [41, 276, 94], both sides together
+   14 crossings between tarsL and tarsL near (x, up, back) [39, 6, 39], both sides together
+   14 crossings between tarsR and tarsR near (x, up, back) [39, 6, 39], both sides together
+   14 crossings between thand and crown near (x, up, back) [30, 308, 68], both sides together
+   11 crossings between head and jaw near (x, up, back) [4, 173, -107], both sides together
+
+idle: 120 cycles, 30 keys {'stretch_p99': 1.65, 'over_2x': 0, 'widest': 0.014, 'lowest': [0.0, 2.0], 'worst': [], 'folded_over': 8}
+   real 14857: over_2x 28 widest 0.062 folded 82 lowest [-3.0, -3.0]
+   real 15765: over_2x 34 widest 0.104 folded 69 lowest [-13.3, -13.3]
+   real 417: over_2x 0 widest 0.121 folded 9 lowest [-7.0, -4.0]
+   crossing faces 75 at key 17 ; most: grip and crown 31, head and jaw 9, pelvis and thighL 8, pelvis and thighR 8
+   real worst 5
+
+walk: 28 cycles, 14 keys {'stretch_p99': 1.91, 'over_2x': 0, 'widest': 0.028, 'lowest': [0.0, 3.0], 'worst': [], 'folded_over': 19, 'slip': {'travel': 4, 'planted_speed_by_foot': [4.62, 4.35, 4.6, 4.35]}}
+   real 14857: over_2x 29 widest 0.071 folded 88 lowest [-5.0, -0.5] slip [0.0, 2.66, 2.79, 3.25]
+   real 15765: over_2x 38 widest 0.068 folded 66 lowest [-45.3, -12.5] slip [2.1, 2.38]
+   real 417: over_2x 11 widest 0.189 folded 25 lowest [-25.0, -10.0] slip [0.0, 1.6, 1.8, None, 1.9, None, None, None, 3.32, None, None]
+   crossing faces 97 at key 11 ; most: thand and crown 22, head and jaw 13, pelvis and thighL 10, thighL and shinL 9
+   real worst 29
+
+attack: 74 cycles, 20 keys {'stretch_p99': 2.16, 'over_2x': 7, 'widest': 0.075, 'lowest': [0.0, 5.0], 'worst': [{'key': 9, 'labels': ['pelvis', 'thighL'], 'rest': 13.6, 'opens': 27.2}, {'key': 9, 'labels': ['pelvis', 'thighL'], 'rest': 11.8, 'opens': 17.2}, {'key': 9, 'labels': ['pelvis', 'thighL'], 'rest': 16.3, 'opens': 16.9}, {'key': 9, 'labels': ['chest', 'armR'], 'rest': 17.4, 'opens': 15.5}, {'key': 9, 'labels': ['chest', 'armL'], 'rest': 17.4, 'opens': 14.5}, {'key': 9, 'labels': ['pelvis', 'tail0'], 'rest': 12.9, 'opens': 13.3}], 'folded_over': 39}
+   real 14857: over_2x 29 widest 0.071 folded 88 lowest [-5.0, -0.5] slip [0.0, 2.66, 2.79, 3.25]
+   real 15765: over_2x 38 widest 0.068 folded 66 lowest [-45.3, -12.5] slip [2.1, 2.38]
+   real 417: over_2x 11 widest 0.189 folded 25 lowest [-25.0, -10.0] slip [0.0, 1.6, 1.8, None, 1.9, None, None, None, 3.32, None, None]
+   crossing faces 99 at key 3 ; most: thand and crown 24, head and jaw 15, armL and foreL 9, chest and armL 8
+   strike: the furthest point moves 0.84 body heights in one key, at cycle 31 (42% of the clip); at most 0.13 a key before it. Real ones measured: 0.23 to 1.06
+   real worst 29
+
+filch: 97 cycles, 28 keys {'stretch_p99': 2.34, 'over_2x': 10, 'widest': 0.067, 'lowest': [1.0, 4.0], 'worst': [{'key': 10, 'labels': ['pelvis', 'thighR'], 'rest': 13.6, 'opens': 24.2}, {'key': 11, 'labels': ['neck2', 'head'], 'rest': 3.6, 'opens': 18.1}, {'key': 10, 'labels': ['pelvis', 'thighR'], 'rest': 16.3, 'opens': 15.5}, {'key': 10, 'labels': ['pelvis', 'thighR'], 'rest': 11.8, 'opens': 15.4}, {'key': 11, 'labels': ['neck2', 'head'], 'rest': 5.0, 'opens': 14.2}, {'key': 11, 'labels': ['neck2', 'head'], 'rest': 11.6, 'opens': 14.2}], 'folded_over': 41}
+   real 14857: over_2x 29 widest 0.071 folded 88 lowest [-5.0, -0.5] slip [0.0, 2.66, 2.79, 3.25]
+   real 15765: over_2x 38 widest 0.068 folded 66 lowest [-45.3, -12.5] slip [2.1, 2.38]
+   real 417: over_2x 11 widest 0.189 folded 25 lowest [-25.0, -10.0] slip [0.0, 1.6, 1.8, None, 1.9, None, None, None, 3.32, None, None]
+   crossing faces 104 at key 12 ; most: head and jaw 13, loin and thighL 12, pelvis and thighR 12, pelvis and thighL 9
+   real worst 29
+
+death: 156 cycles, 49 keys {'stretch_p99': 2.63, 'over_2x': 19, 'widest': 0.104, 'lowest': [-8.0, 4.0], 'worst': [{'key': 26, 'labels': ['pelvis', 'thighR'], 'rest': 13.6, 'opens': 37.3}, {'key': 28, 'labels': ['pelvis', 'thighR'], 'rest': 16.3, 'opens': 27.7}, {'key': 28, 'labels': ['pelvis', 'thighR'], 'rest': 11.8, 'opens': 25.1}, {'key': 28, 'labels': ['pelvis', 'thighR'], 'rest': 7.7, 'opens': 24.9}, {'key': 28, 'labels': ['pelvis', 'thighR'], 'rest': 18.4, 'opens': 22.3}, {'key': 4, 'labels': ['chest', 'armR'], 'rest': 17.4, 'opens': 21.4}], 'folded_over': 64}
+   real 14857: over_2x 29 widest 0.071 folded 88 lowest [-5.0, -0.5] slip [0.0, 2.66, 2.79, 3.25]
+   real 15765: over_2x 38 widest 0.068 folded 66 lowest [-45.3, -12.5] slip [2.1, 2.38]
+   real 417: over_2x 11 widest 0.189 folded 25 lowest [-25.0, -10.0] slip [0.0, 1.6, 1.8, None, 1.9, None, None, None, 3.32, None, None]
+   crossing faces 218 at key 21 ; most: thighR and tarsR 55, shinR and tarsR 43, thighR and shinR 34, pelvis and thighR 14
+   ends at 42% of standing height; the peers: Gryphon 47%, Venator 29%, Basilisk 109%
+   real worst 29
+
+joins (the client cuts from one pose to the next, it never blends): idle moves at most 36 units between its own keys
+   idle to walk: 34 to 59 units; walk back to the first idle pose: 66
+   idle to attack: 9 to 50 units; attack back to the first idle pose: 9
+   idle to filch: 9 to 50 units; filch back to the first idle pose: 14
+   idle to death: 9 to 50 units; death back to the first idle pose: 468
+
+BAD idle: parts pass through each other at key 17, 75 faces (57 at rest, the peers at most 5); most of the new ones: grip and crown +31
+BAD walk: parts pass through each other at key 11, 97 faces (57 at rest, the peers at most 29); most of the new ones: thighL and shinL +9, thand and crown +8, grip and crown +7
+BAD attack: parts pass through each other at key 3, 99 faces (57 at rest, the peers at most 29); most of the new ones: thand and crown +10, armL and foreL +9, armR and foreR +8
+BAD filch: parts pass through each other at key 12, 104 faces (57 at rest, the peers at most 29); most of the new ones: loin and thighL +10, armR and foreR +9, armL and foreL +8
+BAD death: parts pass through each other at key 21, 218 faces (57 at rest, the peers at most 29); most of the new ones: thighR and tarsR +55, shinR and tarsR +43, thighR and shinR +34

@@ -1,0 +1,22 @@
+WHAT A PLAYER WOULD SEE (times over what nine in ten of the game's own show; over 3 anybody sees it):
+   2.5  rise: the left fore foot stands on AIR, 20 units over the ground, from cycle 0, for 150 of 390: the leg is too short for where he stands
+   2.5  wait: the left fore foot stands on AIR, 20 units over the ground, from cycle 0, for 180 of 180: the leg is too short for where he stands
+   1.6  idle: one looks INTO him at splash: a hole, 0.8% of him, at cycle 32, for 68 of 120
+   1.4  wait: he JUMPS by 15% of his height as it begins, even from the nearest pose (the idle)
+   1.2  death: pelvis and chest; pelvis and waist come through each other: 20% of him, at cycle 220
+   1.2  dregs_warn: one looks INTO him at splash: a hole, 1.6% of him, at cycle 135, for 111 of 180
+
+THE BUILD
+  a piece of 8 faces (splash) hangs in the air near (x, up, back) [0, 619, -105], 11 units from anything else: join it, unless it is meant to float
+  a piece of 8 faces (splash) hangs in the air near (x, up, back) [66, 623, 7], 11 units from anything else: join it, unless it is meant to float
+  a piece of 8 faces (splash) hangs in the air near (x, up, back) [-66, 621, 7], 11 units from anything else: join it, unless it is meant to float
+  369 open edges: holes, unless they are meant sheets or pieces rooted in the skin
+  block: parts pass through each other at key 11, 449 faces (411 at rest, the peers at most 36); most of the new ones: pelvis and handL +58, pelvis and foreL2 +3, armR2 and foreR +3
+  death: skin opens 35% of the body length between ['pelvis', 'waist'], the peers at most 10%
+  death: 68 faces fold over at a joint, large enough to be seen (worst at key 37: pelvis 14, waist 14, foreL2/handL 8), the peers at most 20
+  death: parts pass through each other at key 42, 1405 faces (411 at rest, the peers at most 36); most of the new ones: pelvis and waist +102, pelvis and chest +92, footR and mug +86
+  idle: the lowest point runs from 4.0 to 7.0 above the floor
+  idle: parts pass through each other at key 25, 504 faces (411 at rest, the peers at most 53); most of the new ones: pelvis and handL +64, handR and mug +37, chest and chest +10
+  walk: parts pass through each other at key 8, 588 faces (411 at rest, the peers at most 36); most of the new ones: handR and mug +118, pelvis and shinR +22, shinL and footL +10
+
+148 more lines (every clip against the peers, feet, folds, the strike, the joins): --all

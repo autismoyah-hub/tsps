@@ -1,0 +1,2 @@
+{"kind": "object", "name": "Dipping wheel", "size": [2, 2], "ambient": 20, "contrast": 15, "build": "build.py", "models": ["model.bin"],
+ "peers": [9332, 1778, 58649], "clips": {"idle": "clips/idle"}}

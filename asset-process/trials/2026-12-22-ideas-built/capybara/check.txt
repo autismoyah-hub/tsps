@@ -1,0 +1,68 @@
+Giant capybara {'tris': 788, 'verts': 452, 'shells': 23, 'shells_1pct': 2, 'open_edges': 38, 'bad_edges': 0} inward folds 0.06 crossing faces at rest 91
+how it is made (new real creatures, tenth to ninetieth): loose 0.20 (0.00 to 0.52); ringed 0.06 (0.03 to 0.12); six 0.35 (0.27 to 0.41); hubs 0.07 (0.08 to 0.17); lower leg 5 corners, fills 0.57 of its box (slim beasts 4 to 6 corners; a diamond fills .50)
+legs, each from the front (`osrs.py legs`): 6 corners, two longest sides 0.48 of the round; 6.5 corners, two longest sides 0.36 of the round; real 4 to 7.5 and 0.35 to 0.51
+paint: from face to face inside one paint the lightness jumps 1.2 steps; new real ones of two and three tiles 0.4 to 2.0, the middle one 1.1
+   12 crossings between head and head near (x, up, back) [13, 131, -131], both sides together
+   11 crossings between head and earL near (x, up, back) [15, 139, -91], both sides together
+   11 crossings between head and earR near (x, up, back) [15, 139, -91], both sides together
+   10 crossings between head and jaw near (x, up, back) [9, 81, -99], both sides together
+   9 crossings between FL2 and FL2 near (x, up, back) [25, 1, -68], both sides together
+   9 crossings between HL2 and HL2 near (x, up, back) [25, 1, 55], both sides together
+what gives ours away in a blind line-up (craft/blind.md), against 110 real creatures and the peers:
+  ok   separate pieces 4, the largest 92% of the surface; 6 real in 10 are one piece, 9 in 10 have 15 or fewer; peers: Pygmy hippo 1, Alpaca 1, Grizzly bear 1
+  ok   4% of the surface in patches of paint too small to be a field; real: middle 6%, nine in ten under 21%; peers: Pygmy hippo 0.01, Alpaca 0.01, Grizzly bear 0.04
+  ok   ground shadow no; 1 real in 3 has one; peers: Pygmy hippo False, Alpaca False, Grizzly bear True
+
+idle: 180 cycles, 36 keys {'stretch_p99': 1.41, 'over_2x': 0, 'widest': 0.035, 'lowest': [-1.0, 1.0], 'worst': [{'key': 14, 'labels': ['chest', 'head'], 'rest': 32.6, 'opens': 9.8}, {'key': 12, 'labels': ['chest', 'head'], 'rest': 26.2, 'opens': 9.5}, {'key': 32, 'labels': ['chest', 'head'], 'rest': 14.4, 'opens': 8.9}], 'folded_over': 26, 'folded_at': 'key 31: head 8, HR1/HR2 3, chest/head 2'}
+   real 14550: over_2x 8 widest 0.062 folded 3 lowest [-0.7, 0.0]
+   real 12986: over_2x 3 widest 0.077 folded 6 lowest [-7.7, -6.6]
+   real 2838: over_2x 8 widest 0.059 folded 13 lowest [-1.0, 0.0]
+   crossing faces 67 at key 15 ; most: head and jaw 16, head and earL 14, head and earR 12, chest and FL0 5
+   real worst 59
+
+walk: 34 cycles, 17 keys {'stretch_p99': 2.22, 'over_2x': 12, 'widest': 0.06, 'lowest': [-2.0, 1.0], 'worst': [{'key': 6, 'labels': ['chest', 'FL0'], 'rest': 13.6, 'opens': 16.6}, {'key': 14, 'labels': ['chest', 'FR0'], 'rest': 13.6, 'opens': 16.5}, {'key': 0, 'labels': ['pelvis', 'HL0'], 'rest': 19.4, 'opens': 14.9}, {'key': 0, 'labels': ['pelvis', 'HL0'], 'rest': 21.3, 'opens': 14.9}, {'key': 14, 'labels': ['chest', 'FR0'], 'rest': 19.7, 'opens': 14.0}, {'key': 6, 'labels': ['chest', 'FL0'], 'rest': 19.7, 'opens': 13.7}], 'folded_over': 40, 'folded_at': 'key 3: FL1 4, head 3, HL1 3', 'slip': {'travel': 4, 'planted_speed_by_foot': [4.06, 4.0, 3.88, 4.0, 4.12, 4.0, 3.5, 3.5]}}
+   real 14550: over_2x 56 widest 0.121 folded 18 lowest [-10.3, 5.9] slip [2.53, 2.73, None, None, 3.75]
+   real 12986: over_2x 11 widest 0.117 folded 10 lowest [-12.0, -2.2] slip [1.97, 1.78, 1.44, 2.38, None]
+   real 2838: over_2x 39 widest 0.169 folded 16 lowest [-9.0, 0.0] slip [3.83, 3.44, 3.3, 3.5, 3.6, 2.91, 2.92, 3.6]
+   crossing faces 123 at key 5 ; most: HR1 and HR2 23, HR0 and HR1 16, head and jaw 12, head and earL 11
+   footfalls: each fore foot leaves the floor 0.42 of a stride after the hind foot of its side; 19 of 21 real ones 0.22 to 0.64, the middle one 0.42
+   real worst 78
+
+attack: 60 cycles, 28 keys {'stretch_p99': 2.85, 'over_2x': 43, 'widest': 0.132, 'lowest': [-17.0, 2.0], 'worst': [{'key': 24, 'labels': ['chest', 'head'], 'rest': 29.4, 'opens': 36.5}, {'key': 24, 'labels': ['chest', 'head'], 'rest': 28.6, 'opens': 36.5}, {'key': 15, 'labels': ['chest', 'head'], 'rest': 21.0, 'opens': 34.5}, {'key': 21, 'labels': ['chest', 'head'], 'rest': 32.0, 'opens': 33.8}, {'key': 20, 'labels': ['chest', 'head'], 'rest': 29.4, 'opens': 33.1}, {'key': 23, 'labels': ['chest', 'head'], 'rest': 32.0, 'opens': 32.6}], 'folded_over': 49, 'folded_at': 'key 8: head 6, earR 4, FR1 4'}
+   real 14550: over_2x 56 widest 0.121 folded 18 lowest [-10.3, 5.9] slip [2.53, 2.73, None, None, 3.75]
+   real 12986: over_2x 11 widest 0.117 folded 10 lowest [-12.0, -2.2] slip [1.97, 1.78, 1.44, 2.38, None]
+   real 2838: over_2x 39 widest 0.169 folded 16 lowest [-9.0, 0.0] slip [3.83, 3.44, 3.3, 3.5, 3.6, 2.91, 2.92, 3.6]
+   crossing faces 205 at key 4 ; most: HL0 and HL2 45, HL1 and HL2 25, HL0 and HL1 24, HR0 and HR1 15
+   strike: the furthest point moves 0.8 body heights in one key, at cycle 38 (63% of the clip); at most 0.61 a key before it. Real ones measured: 0.23 to 1.06
+   it lands 203 to 209 units over the floor (a player is 190 tall), 0.5 tiles in front of its middle; its own edge is at 1, the player stands on the tile beyond
+   weight: half of the body gets 0.89 body heights from its stand, 4.8% a cycle; the foot that moves most 0.98. Half of the real ones with four legs: 0.29 to 0.61, 1.6 to 3.4%, 0.17 to 1.03
+   as eight moments show it: the pose changes by 0.46 of the spread of the body from one to the next, 0 of the seven steps show nothing; 0.23 of it is the body changing SHAPE, not turning as a block. Nine in ten of 41 real ones: over 0.25, at most 1, over 0.22; half of them .30 to .60 and .27 to .45
+   under the floor: HR1 -17 at key 22, HL1 -13 at key 1, HR0 -11 at key 20
+   real worst 78
+
+defend: 40 cycles, 20 keys {'stretch_p99': 2.1, 'over_2x': 0, 'widest': 0.11, 'lowest': [-2.0, 2.0], 'worst': [{'key': 3, 'labels': ['chest', 'head'], 'rest': 32.0, 'opens': 30.3}, {'key': 4, 'labels': ['chest', 'head'], 'rest': 37.8, 'opens': 24.0}, {'key': 3, 'labels': ['chest', 'head'], 'rest': 28.6, 'opens': 23.1}, {'key': 3, 'labels': ['chest', 'head'], 'rest': 29.4, 'opens': 21.5}, {'key': 3, 'labels': ['chest', 'head'], 'rest': 29.4, 'opens': 21.5}, {'key': 3, 'labels': ['chest', 'head'], 'rest': 51.3, 'opens': 21.5}], 'folded_over': 27, 'folded_at': 'key 10: head 6, FR1 4, FL1/FL2 3'}
+   real 14550: over_2x 56 widest 0.121 folded 18 lowest [-10.3, 5.9] slip [2.53, 2.73, None, None, 3.75]
+   real 12986: over_2x 11 widest 0.117 folded 10 lowest [-12.0, -2.2] slip [1.97, 1.78, 1.44, 2.38, None]
+   real 2838: over_2x 39 widest 0.169 folded 16 lowest [-9.0, 0.0] slip [3.83, 3.44, 3.3, 3.5, 3.6, 2.91, 2.92, 3.6]
+   crossing faces 82 at key 3 ; most: head and jaw 16, HL1 and HL2 16, HR1 and HR2 13, head and earR 10
+   real worst 78
+
+death: 140 cycles, 34 keys {'stretch_p99': 3.2, 'over_2x': 33, 'widest': 0.098, 'lowest': [-1.0, 6.0], 'worst': [{'key': 1, 'labels': ['chest', 'FL0'], 'rest': 13.6, 'opens': 27.3}, {'key': 1, 'labels': ['chest', 'FR0'], 'rest': 13.6, 'opens': 26.4}, {'key': 2, 'labels': ['chest', 'FL0'], 'rest': 19.7, 'opens': 24.0}, {'key': 2, 'labels': ['chest', 'FR0'], 'rest': 19.7, 'opens': 22.6}, {'key': 5, 'labels': ['chest', 'head'], 'rest': 29.4, 'opens': 20.8}, {'key': 5, 'labels': ['chest', 'head'], 'rest': 28.6, 'opens': 19.9}], 'folded_over': 44, 'folded_at': 'key 9: head 5, FL1 5, FR1/FR2 5'}
+   real 14550: over_2x 56 widest 0.121 folded 18 lowest [-10.3, 5.9] slip [2.53, 2.73, None, None, 3.75]
+   real 12986: over_2x 11 widest 0.117 folded 10 lowest [-12.0, -2.2] slip [1.97, 1.78, 1.44, 2.38, None]
+   real 2838: over_2x 39 widest 0.169 folded 16 lowest [-9.0, 0.0] slip [3.83, 3.44, 3.3, 3.5, 3.6, 2.91, 2.92, 3.6]
+   crossing faces 204 at key 5 ; most: HR1 and HR2 30, HL1 and HL2 28, HR0 and HR2 18, HL0 and HL2 16
+   ends at 60% of standing height (its highest point, a thing on its back included); the peers: Pygmy hippo 85%, Alpaca 15%, Grizzly bear 91%
+   real worst 78
+
+joins (the client cuts from one pose to the next, it never blends): idle moves at most 19 units between its own keys
+   idle to walk: 43 to 45 units; walk back to the first idle pose: 43
+   idle to attack: 0 to 28 units; attack back to the first idle pose: 42
+   idle to defend: 2 to 31 units; defend back to the first idle pose: 4
+   idle to death: 0 to 28 units; death back to the first idle pose: 193
+
+BAD idle: 26 faces fold over (worst at key 31: head 8, HR1/HR2 3, chest/head 2), the peers at most 13
+BAD walk: 40 faces fold over (worst at key 3: FL1 4, head 3, HL1 3), the peers at most 18. Mend it at the knee, not by lifting the feet less: walks calmed for this line were picked out at once
+BAD defend: 27 faces fold over (worst at key 10: head 6, FR1 4, FL1/FL2 3), the peers at most 18
+BAD death: 44 faces fold over (worst at key 9: head 5, FL1 5, FR1/FR2 5), the peers at most 18
+BAD death: parts pass through each other at key 5, 204 faces (44 at rest, the peers at most 78); most of the new ones: HR1 and HR2 +30, HL1 and HL2 +28, HR0 and HR2 +18

@@ -1,0 +1,178 @@
+{
+ "vsydn": {
+  "kind": "rather",
+  "model": "opus",
+  "places": [
+   "our-gravel",
+   "bouncer"
+  ]
+ },
+ "wycqh": {
+  "kind": "rather",
+  "model": "opus",
+  "places": [
+   "deranged",
+   "our-gravel"
+  ]
+ },
+ "srhhk": {
+  "kind": "rather",
+  "model": "fable",
+  "places": [
+   "our-gravel",
+   "agrith"
+  ]
+ },
+ "cfgvx": {
+  "kind": "rather",
+  "model": "fable",
+  "places": [
+   "thermy",
+   "our-gravel"
+  ]
+ },
+ "dqfmj": {
+  "kind": "rather",
+  "model": "opus",
+  "places": [
+   "our-gravel",
+   "chronozon"
+  ]
+ },
+ "krdlj": {
+  "kind": "rather",
+  "model": "opus",
+  "places": [
+   "dad",
+   "our-gravel"
+  ]
+ },
+ "qlncj": {
+  "kind": "rather",
+  "model": "fable",
+  "places": [
+   "our-gravel",
+   "chaosele"
+  ]
+ },
+ "brcqt": {
+  "kind": "rather",
+  "model": "fable",
+  "places": [
+   "penance",
+   "our-gravel"
+  ]
+ },
+ "dgwbv": {
+  "kind": "told",
+  "model": "opus",
+  "places": [
+   "dad",
+   "our-gravel",
+   "chronozon",
+   "chaosele",
+   "deranged",
+   "penance",
+   "bouncer",
+   "agrith"
+  ]
+ },
+ "clwyg": {
+  "kind": "told",
+  "model": "opus",
+  "places": [
+   "penance",
+   "deranged",
+   "chaosele",
+   "dad",
+   "our-gravel",
+   "bouncer",
+   "chronozon",
+   "thermy"
+  ]
+ },
+ "vxxdp": {
+  "kind": "told",
+  "model": "opus",
+  "places": [
+   "chronozon",
+   "agrith",
+   "thermy",
+   "our-gravel",
+   "chaosele",
+   "dad",
+   "deranged",
+   "bouncer"
+  ]
+ },
+ "brfjk": {
+  "kind": "told",
+  "model": "opus",
+  "places": [
+   "dad",
+   "chronozon",
+   "chaosele",
+   "bouncer",
+   "our-gravel",
+   "penance",
+   "agrith",
+   "deranged"
+  ]
+ },
+ "tpkxd": {
+  "kind": "told",
+  "model": "fable",
+  "places": [
+   "penance",
+   "chronozon",
+   "agrith",
+   "chaosele",
+   "thermy",
+   "our-gravel",
+   "dad",
+   "bouncer"
+  ]
+ },
+ "bchlh": {
+  "kind": "told",
+  "model": "fable",
+  "places": [
+   "our-gravel",
+   "chronozon",
+   "dad",
+   "agrith",
+   "thermy",
+   "bouncer",
+   "chaosele",
+   "penance"
+  ]
+ },
+ "gtwlg": {
+  "kind": "told",
+  "model": "fable",
+  "places": [
+   "chaosele",
+   "dad",
+   "chronozon",
+   "our-gravel",
+   "deranged",
+   "thermy",
+   "penance",
+   "bouncer"
+  ]
+ },
+ "lyytp": {
+  "kind": "told",
+  "model": "fable",
+  "places": [
+   "penance",
+   "our-gravel",
+   "thermy",
+   "deranged",
+   "agrith",
+   "dad",
+   "chronozon",
+   "bouncer"
+  ]
+ }
+}

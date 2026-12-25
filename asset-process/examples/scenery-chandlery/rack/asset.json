@@ -1,0 +1,1 @@
+{"kind":"object","name":"Drying horse","size":[2,1],"ambient": 20, "contrast": 15,"build":"build.py","models":["full.bin"],"states":{"picked":{"models":["picked.bin"]}},"peers":[2507,58651,1016]}

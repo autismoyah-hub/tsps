@@ -1,0 +1,26 @@
+
+== male, through [808, 819, 824]
+weapon  296 faces, open rims 0 units long, 2 edges with more than two faces (donor 0, 0)
+-- one stroke from hand to tip? against 44 real weapons of 2022 and later (craft/gear.md, Weapons):
+   ok   above       1   real 1 to 2, the middle one 1; Inquisitor's mac 1, Bone mace 1, Barronite mace 1
+   ok   step      0.7   real 0.8 to 5.5, the middle one 2.1; Inquisitor's mac 0.9, Bone mace 1.8, Barronite mace 5.2
+   ok   joints      2   real 0 to 4, the middle one 2; Inquisitor's mac 0, Bone mace 2, Barronite mace 2
+   ok   faces     294   real 125 to 468, the middle one 218; Inquisitor's mac 576, Bone mace 124, Barronite mace 176
+   ok   turns       3   real 2 to 7, the middle one 3; Inquisitor's mac 3, Bone mace 5, Barronite mace 3
+   ok   mud       0.0   real 0 to 0.25, the middle one 0; Inquisitor's mac 0.0, Bone mace 0.0, Barronite mace 0.0
+   under the fist: cut away (cut away on 31 of the 44)
+-- pass through: units of line along which two pieces cut each other, worst pose
+   legs/weapon   OURS 0   Inquisitor 0   Bone mace 46   Barronite  0     ours 
+   hands/weapon  OURS 35   Inquisitor 32   Bone mace 41   Barronite  28     ours at rest 19, worst in 819
+-- open up: units by which a touching point leaves what it touched
+-- longest edge growth: OURS weapon 2.7   Inquisitor weapon 3.2   Bone mace weapon 2.6   Barronite  weapon 3.2
+
+== female, through [808, 819, 824]
+weapon  296 faces, open rims 0 units long, 2 edges with more than two faces (donor 0, 0)
+-- pass through: units of line along which two pieces cut each other, worst pose
+   legs/weapon   OURS 20   Inquisitor 22   Bone mace 50   Barronite  16     ours at rest 0, worst in 824
+   hands/weapon  OURS 18   Inquisitor 25   Bone mace 17   Barronite  10     ours at rest 14, worst in 824
+-- open up: units by which a touching point leaves what it touched
+-- longest edge growth: OURS weapon 2.7   Inquisitor weapon 2.9   Bone mace weapon 3.1   Barronite  weapon 2.7
+
+no fault found; this is not a judgement of how it looks

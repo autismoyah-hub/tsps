@@ -1,0 +1,61 @@
+Giant woodlouse {'tris': 1056, 'verts': 642, 'shells': 47, 'shells_1pct': 17, 'open_edges': 92, 'bad_edges': 2} inward folds 0.083 crossing faces at rest 627
+how it is made (new real creatures, tenth to ninetieth): loose 0.70 (0.00 to 0.52) <- stuck on: grow it out of the skin (hole, spike); ringed 0.08 (0.03 to 0.12); six 0.44 (0.27 to 0.41) <- a lattice: knit; hubs 0.08 (0.08 to 0.17); lower leg 3 corners, fills 0.47 of its box (slim beasts 4 to 6 corners; a diamond fills .50)
+legs, each from the front (`osrs.py legs`): 3 corners, two longest sides 0.47 of the round; 3 corners, two longest sides 0.54 of the round; real 4 to 7.5 and 0.35 to 0.51
+paint: from face to face inside one paint the lightness jumps 1.6 steps; new real ones of two and three tiles 0.4 to 2.0, the middle one 1.1
+   60 crossings between t2 and t2 near (x, up, back) [9, 13, 79], both sides together
+   54 crossings between head and head near (x, up, back) [12, 14, -69], both sides together
+   31 crossings between l4L and l4L near (x, up, back) [51, 9, 60], both sides together
+   30 crossings between l3L and l3L near (x, up, back) [63, 3, 34], both sides together
+   27 crossings between l3R and l3R near (x, up, back) [63, 3, 34], both sides together
+   26 crossings between l4R and l4R near (x, up, back) [52, 7, 61], both sides together
+what gives ours away in a blind line-up (craft/blind.md), against 110 real creatures and the peers:
+  LOOK separate pieces 25, the largest 68% of the surface; 6 real in 10 are one piece, 9 in 10 have 15 or fewer; peers: Small scarab 1, Giant ant 1
+  ok   6% of the surface in patches of paint too small to be a field; real: middle 6%, nine in ten under 21%; peers: Small scarab 0.07, Giant ant 0.01
+  ok   ground shadow no; 1 real in 3 has one; peers: Small scarab False, Giant ant False
+
+idle: 180 cycles, 36 keys {'stretch_p99': 1.33, 'over_2x': 0, 'widest': 0.01, 'lowest': [-1.0, 1.0], 'worst': [], 'folded_over': 2, 'folded_at': 'key 2: amR 2'}
+   real 14126: over_2x 4 widest 0.084 folded 16 lowest [-1.0, 0.0]
+   real 15437: over_2x 0 widest 0.023 folded 5 lowest [0.0, 0.0]
+   crossing faces 271 at key 0 ; most: t2 and t2 21, anL and amL 20, head and anL 19, s5 and l4L 19
+   real worst 41
+
+walk: 18 cycles, 9 keys {'stretch_p99': 1.41, 'over_2x': 0, 'widest': 0.013, 'lowest': [-2.0, 1.0], 'worst': [], 'folded_over': 4, 'folded_at': 'key 0: l2R 2, l3L 1, l1R 1', 'slip': {'travel': 4, 'planted_speed_by_foot': [0.0, None, None, None, 0.54, None, 0.0, None, None, None, None, None]}}
+   real 14126: over_2x 29 widest 0.181 folded 18 lowest [-3.0, 1.0] slip [3.36, 2.14, 2.86, 3.57]
+   real 15437: over_2x 0 widest 0.035 folded 28 lowest [-5.0, -1.0] slip [2.0, 1.0, 0.77, 0.52, 1.03, 1.97]
+   crossing faces 327 at key 6 ; most: s5 and l4R 37, s5 and l4L 22, s4 and l4L 20, t2 and t2 20
+   real worst 22
+
+attack: 54 cycles, 18 keys {'stretch_p99': 2.81, 'over_2x': 19, 'widest': 0.073, 'lowest': [-65.0, 5.0], 'worst': [{'key': 7, 'labels': ['s2', 's1'], 'rest': 6.2, 'opens': 16.5}, {'key': 7, 'labels': ['s2', 's1'], 'rest': 4.4, 'opens': 15.7}, {'key': 7, 'labels': ['s3', 's2'], 'rest': 7.8, 'opens': 15.3}, {'key': 7, 'labels': ['s2', 's1'], 'rest': 3.7, 'opens': 14.9}, {'key': 7, 'labels': ['s2', 's1'], 'rest': 8.1, 'opens': 14.0}, {'key': 7, 'labels': ['s3', 's2'], 'rest': 12.3, 'opens': 12.8}], 'folded_over': 34, 'folded_at': 'key 9: head 11, amL 4, t2 3'}
+   real 14126: over_2x 29 widest 0.181 folded 18 lowest [-3.0, 1.0] slip [3.36, 2.14, 2.86, 3.57]
+   real 15437: over_2x 0 widest 0.035 folded 28 lowest [-5.0, -1.0] slip [2.0, 1.0, 0.77, 0.52, 1.03, 1.97]
+   crossing faces 489 at key 7 ; most: s5 and l4R 37, s4 and l4R 32, s3 and l4R 30, s1 and head 27
+   strike: the furthest point moves 3.68 body heights in one key, at cycle 24 (44% of the clip); at most 2.39 a key before it. Real ones measured: 0.23 to 1.06
+   it lands -47 to 1 units over the floor (a player is 190 tall), 1.2 tiles in front of its middle; its own edge is at 0.5, the player stands on the tile beyond
+   weight: half of the body gets 1.0 body heights from its stand, 8.2% a cycle; the foot that moves most 2.41. Half of the real ones with many legs: 0.15 to 0.37, 0.8 to 1.9%, 0.12 to 0.67
+   as eight moments show it: the pose changes by 0.37 of the spread of the body from one to the next, 0 of the seven steps show nothing; 0.16 of it is the body changing SHAPE, not turning as a block. Nine in ten of 41 real ones: over 0.25, at most 1, over 0.22; half of them .30 to .60 and .27 to .45
+   under the floor: amR -65 at key 3, head -32 at key 9, l0R -30 at key 3, t2 -29 at key 7, anR -19 at key 3, amL -16 at key 3
+   real worst 22
+
+defend: 44 cycles, 9 keys {'stretch_p99': 1.83, 'over_2x': 0, 'widest': 0.017, 'lowest': [-34.0, 0.0], 'worst': [], 'folded_over': 9, 'folded_at': 'key 2: l0R 3, s1/head 2, amL 1'}
+   real 14126: over_2x 29 widest 0.181 folded 18 lowest [-3.0, 1.0] slip [3.36, 2.14, 2.86, 3.57]
+   real 15437: over_2x 0 widest 0.035 folded 28 lowest [-5.0, -1.0] slip [2.0, 1.0, 0.77, 0.52, 1.03, 1.97]
+   crossing faces 318 at key 3 ; most: s5 and l4R 24, s1 and l0R 21, s5 and l4L 21, t2 and t2 21
+   under the floor: t2 -34 at key 3, l4L -25 at key 2, head -22 at key 3, l0L -20 at key 3, t1 -17 at key 3, l3L -17 at key 2
+   real worst 22
+
+death: 130 cycles, 25 keys {'stretch_p99': 2.15, 'over_2x': 0, 'widest': 0.023, 'lowest': [0.0, 6.0], 'worst': [], 'folded_over': 19, 'folded_at': 'key 4: head 4, l1R 3, s1/head 2'}
+   real 14126: over_2x 29 widest 0.181 folded 18 lowest [-3.0, 1.0] slip [3.36, 2.14, 2.86, 3.57]
+   real 15437: over_2x 0 widest 0.035 folded 28 lowest [-5.0, -1.0] slip [2.0, 1.0, 0.77, 0.52, 1.03, 1.97]
+   crossing faces 294 at key 7 ; most: s4 and l4L 31, s5 and l4L 27, s3 and l3L 26, t2 and t2 20
+   ends at 164% of standing height (its highest point, a thing on its back included); the peers: Small scarab 0%, Giant ant 0%
+   real worst 22
+
+joins (the client cuts from one pose to the next, it never blends): idle moves at most 12 units between its own keys
+   idle to walk: 19 to 29 units; walk back to the first idle pose: 20
+   idle to attack: 8 to 29 units; attack back to the first idle pose: 21
+   idle to defend: 10 to 27 units; defend back to the first idle pose: 21
+   idle to death: 4 to 31 units; death back to the first idle pose: 179
+
+BAD t2: 13 of 36 faces show their INSIDE (dark, hollow): a limb twisted where it leaves its hole, or a ring that stands edge-on to the way the limb runs. First ring straight out of the hole, then turn
+BAD 92 open edges: holes, unless they are meant sheets or pieces rooted in the skin
+BAD death: parts pass through each other at key 7, 294 faces (277 at rest, the peers at most 22); most of the new ones: s4 and l4L +31, s3 and l3L +26, s5 and l4L +8

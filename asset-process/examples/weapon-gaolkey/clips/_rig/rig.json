@@ -1,0 +1,331 @@
+{
+ "name": "gaolkey",
+ "base_id": 0,
+ "joints": {
+  "root": {
+   "parent": null,
+   "origin": 208,
+   "pivot_labels": [
+    29,
+    86
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 209,
+     "kind": "turn"
+    },
+    "move": {
+     "group": 210,
+     "kind": "move"
+    }
+   }
+  },
+  "torso": {
+   "parent": "root",
+   "origin": 204,
+   "pivot_labels": [
+    29
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 206,
+     "kind": "turn"
+    }
+   }
+  },
+  "head": {
+   "parent": "torso",
+   "origin": 200,
+   "pivot_labels": [
+    3,
+    2
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 202,
+     "kind": "turn"
+    }
+   }
+  },
+  "shoulderR": {
+   "parent": "torso",
+   "origin": 164,
+   "pivot_labels": [
+    21
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 166,
+     "kind": "turn"
+    },
+    "move": {
+     "group": 29,
+     "kind": "move"
+    }
+   }
+  },
+  "elbowR": {
+   "parent": "shoulderR",
+   "origin": 161,
+   "pivot_labels": [
+    17
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 163,
+     "kind": "turn"
+    }
+   }
+  },
+  "handR": {
+   "parent": "elbowR",
+   "origin": 159,
+   "pivot_labels": [
+    207,
+    27,
+    203
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 160,
+     "kind": "turn"
+    }
+   }
+  },
+  "heldR": {
+   "parent": "handR",
+   "origin": 155,
+   "pivot_labels": [
+    27
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 156,
+     "kind": "turn"
+    },
+    "move": {
+     "group": 158,
+     "kind": "move"
+    }
+   }
+  },
+  "shoulderL": {
+   "parent": "torso",
+   "origin": 138,
+   "pivot_labels": [
+    25
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 140,
+     "kind": "turn"
+    },
+    "move": {
+     "group": 21,
+     "kind": "move"
+    }
+   }
+  },
+  "elbowL": {
+   "parent": "shoulderL",
+   "origin": 135,
+   "pivot_labels": [
+    23
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 137,
+     "kind": "turn"
+    }
+   }
+  },
+  "handL": {
+   "parent": "elbowL",
+   "origin": 133,
+   "pivot_labels": [
+    198,
+    204,
+    28
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 134,
+     "kind": "turn"
+    }
+   }
+  },
+  "heldL": {
+   "parent": "handL",
+   "origin": 128,
+   "pivot_labels": [
+    28
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 129,
+     "kind": "turn"
+    },
+    "move": {
+     "group": 131,
+     "kind": "move"
+    }
+   }
+  },
+  "hipR": {
+   "parent": "root",
+   "origin": 182,
+   "pivot_labels": [
+    42,
+    39
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 184,
+     "kind": "turn"
+    }
+   }
+  },
+  "kneeR": {
+   "parent": "hipR",
+   "origin": 179,
+   "pivot_labels": [
+    34,
+    31
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 181,
+     "kind": "turn"
+    }
+   }
+  },
+  "ankleR": {
+   "parent": "kneeR",
+   "origin": 176,
+   "pivot_labels": [
+    48
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 178,
+     "kind": "turn"
+    }
+   }
+  },
+  "hipL": {
+   "parent": "root",
+   "origin": 173,
+   "pivot_labels": [
+    40,
+    39
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 175,
+     "kind": "turn"
+    }
+   }
+  },
+  "kneeL": {
+   "parent": "hipL",
+   "origin": 170,
+   "pivot_labels": [
+    35,
+    37
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 172,
+     "kind": "turn"
+    }
+   }
+  },
+  "ankleL": {
+   "parent": "kneeL",
+   "origin": 167,
+   "pivot_labels": [
+    47
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 169,
+     "kind": "turn"
+    }
+   }
+  },
+  "cape": {
+   "parent": "torso",
+   "origin": 193,
+   "pivot_labels": [
+    10
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 195,
+     "kind": "turn"
+    }
+   }
+  },
+  "cape2": {
+   "parent": "cape",
+   "origin": 190,
+   "pivot_labels": [
+    9
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 192,
+     "kind": "turn"
+    }
+   }
+  },
+  "cape3": {
+   "parent": "cape2",
+   "origin": 187,
+   "pivot_labels": [
+    14
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 189,
+     "kind": "turn"
+    }
+   }
+  },
+  "cape4": {
+   "parent": "cape3",
+   "origin": 185,
+   "pivot_labels": [
+    13
+   ],
+   "own_labels": [],
+   "channels": {
+    "turn": {
+     "group": 186,
+     "kind": "turn"
+    }
+   }
+  }
+ },
+ "labels": {}
+}

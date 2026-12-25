@@ -1,0 +1,11 @@
+The picture shows four small pets of a game, numbered 1 to 4, each from four sides and once beside a player. Three of these four were made by Jagex for Old School RuneScape, one was not. All are drawn by the same game client in the same place and light.
+
+Which one was not made by Jagex, how sure are you, and what gives it away?
+
+Judge how it is designed, cut and painted. Never answer from recognising a piece or its name, or from not recognising it. Look at the picture as often as you like; read nothing else. If you cut out or enlarge a part, save it only in your own scratch folder under a name that begins with the picture's code.
+
+Answer in exactly this form and nothing else:
+PICK: <1, 2, 3 or 4>
+SURE: <0 to 100; 25 is a pure guess>
+WHY: <one or two sentences: what gives it away, naming the places>
+SECOND: <the number you would pick next>

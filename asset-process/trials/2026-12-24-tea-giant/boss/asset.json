@@ -1,0 +1,62 @@
+{
+ "name": "Tannin",
+ "kind": "creature",
+ "size": 3,
+ "ambient": 26,
+ "contrast": 24,
+ "build": "build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  7416,
+  891,
+  14176
+ ],
+ "lineup": [
+  7416,
+  8195,
+  12812,
+  10654,
+  14520,
+  2215,
+  10521,
+  14176
+ ],
+ "spot": "arena",
+ "head": [
+  0,
+  530,
+  -54
+ ],
+ "feet": [
+  [
+   132,
+   5,
+   -28
+  ],
+  [
+   -132,
+   5,
+   -28
+  ]
+ ],
+ "clips": {
+  "attack": "clips/attack",
+  "block": "clips/block",
+  "death": "clips/death",
+  "dregs": "clips/dregs",
+  "dregs_warn": "clips/dregs_warn",
+  "drink": "clips/drink",
+  "drink_warn": "clips/drink_warn",
+  "fling": "clips/fling",
+  "fling_warn": "clips/fling_warn",
+  "half": "clips/half",
+  "idle": "clips/idle",
+  "rise": "clips/rise",
+  "slap": "clips/slap",
+  "slap_warn": "clips/slap_warn",
+  "wait": "clips/wait",
+  "walk": "clips/walk"
+ }
+}

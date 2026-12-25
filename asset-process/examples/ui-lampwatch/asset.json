@@ -1,0 +1,6 @@
+{"name": "The Lamp Watch", "kind": "interface", "build": "build.py", "show": "answer3", "draw": ["idle", "early", "call3", "answer1", "answer3", "answer5", "low"],
+ "peers": [{"bar": ["Cerberus", 412, 600]}, 413, 437, 746, 481],
+ "over": {"asset": "../pelagios", "clip": "call", "key": 3, "spot": "arena"},
+ "film": [["wait", 2], ["call1", 1], ["call1b", 1], ["call2", 1], ["call2b", 1], ["call3", 1], ["call3b", 1], ["call4", 1], ["call4b", 1], ["call5", 1], ["call5b", 1], ["answer1", 2], ["answer1b", 1],
+          ["answer2", 2], ["answer2b", 1], ["answer3", 2], ["answer3b", 1], ["answer4", 2], ["answer4b", 1], ["answer5", 2], ["answer5b", 1], ["rest", 2]],
+ "film_over": {"clips": [["idle", 0], ["call", 60], ["call", 210], ["attack2", 360], ["attack", 435], ["attack2", 540], ["attack", 615], ["attack2", 720], ["idle", 810]]}}

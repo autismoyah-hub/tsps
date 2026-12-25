@@ -1,0 +1,81 @@
+{
+ "name": "The Last Canary",
+ "where": "An open pen",
+ "idea": "The mine's canary, grown. He holds his wings round himself, and his long flight feathers are the bars of his cage. When he sings it flies open.",
+ "boss": {
+  "hitpoints": 360,
+  "level": 391,
+  "block": "defend"
+ },
+ "order": [
+  "peck",
+  "cage",
+  "peck",
+  "song"
+ ],
+ "rest": 2,
+ "attacks": {
+  "peck": {
+   "style": "melee",
+   "max": 16,
+   "pray": "melee",
+   "answered": 5,
+   "who": "one",
+   "tell": "",
+   "reach": 1,
+   "ticks": 3,
+   "timeline": [
+    {"tick": 0, "do": "anim", "clip": "attack"},
+    {"tick": 1, "do": "damage", "where": { "beside": 1 }}
+   ]
+  },
+  "cage": {
+   "style": "melee",
+   "max": 16,
+   "pray": "melee",
+   "answered": 5,
+   "who": "one",
+   "tell": "",
+   "reach": 1,
+   "ticks": 3,
+   "timeline": [
+    {"tick": 0, "do": "anim", "clip": "attack2"},
+    {"tick": 1, "do": "damage", "where": { "beside": 1 }}
+   ]
+  },
+  "song": {
+   "style": "magic",
+   "max": 42,
+   "pray": "magic",
+   "answered": 0,
+   "who": "each",
+   "tell": "His throat fills and lights up: Protect from Magic before he sings!",
+   "right": "You do not hear him.",
+   "ticks": 8,
+   "timeline": [
+    {"tick": 0, "do": "anim", "clip": "song_warning"},
+    {"tick": 4, "do": "anim", "clip": "song"},
+    {"tick": 4, "do": "damage", "where": "target"}
+   ]
+  }
+ },
+ "death": {
+  "ticks": 7
+ },
+ "respawn": 25,
+ "sounds": {
+  "attack": [
+   [20, 10767, 15, 6]
+  ],
+  "attack2": [
+   [16, 10789, 15, 6]
+  ],
+  "song_warning": [
+   [2, 11267, 15, 6],
+   [62, 11268, 15, 6]
+  ],
+  "song": [
+   [1, 9567, 18, 8]
+  ]
+ }
+}

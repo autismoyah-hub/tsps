@@ -1,0 +1,123 @@
+The Gaffer {'tris': 2952, 'verts': 1624, 'shells': 36, 'shells_1pct': 6, 'open_edges': 196, 'bad_edges': 0} inward folds 0.049 crossing faces at rest 783
+how it is made (new real creatures, tenth to ninetieth): loose 0.53 (0.00 to 0.52) <- stuck on: grow it out of the skin (hole, spike); ringed 0.04 (0.03 to 0.12); six 0.49 (0.27 to 0.41) <- a lattice: knit; hubs 0.06 (0.08 to 0.17); lower leg 14.5 corners, fills 0.70 of its box (slim beasts 4 to 6 corners; a diamond fills .50)
+paint: from face to face inside one paint the lightness jumps 2.3 steps; new real ones of two and three tiles 0.4 to 2.0, the middle one 1.1. Over that: try `m = s.finish(..).even()` and look at both; no pass mark either way
+   81 crossings between handR and handR near (x, up, back) [307, 47, -166], both sides together
+   72 crossings between handL and handL near (x, up, back) [315, 45, -168], both sides together
+   71 crossings between head and glass near (x, up, back) [33, 620, -154], both sides together
+   62 crossings between pipe2 and head near (x, up, back) [25, 611, -146], both sides together
+   57 crossings between chest and chest near (x, up, back) [71, 504, 50], both sides together
+   50 crossings between board and board near (x, up, back) [66, 504, 285], both sides together
+what gives ours away in a blind line-up (craft/blind.md), against 110 real creatures and the peers:
+  LOOK separate pieces 22, the largest 58% of the surface; 6 real in 10 are one piece, 9 in 10 have 15 or fewer; peers: Yama 2, Tekton 20
+  ok   28% of the surface in patches of paint too small to be a field; real: middle 16%, nine in ten under 28%; peers: Yama 0.27, Tekton 0.62
+  ok   ground shadow no; 1 real in 3 has one; peers: Yama False, Tekton True
+
+idle: 96 cycles, 24 keys {'stretch_p99': 1.43, 'over_2x': 2, 'widest': 0.05, 'lowest': [-6.0, 0.0], 'worst': [{'key': 11, 'labels': ['flame', 'tongue3'], 'rest': 99.4, 'opens': 49.4}, {'key': 23, 'labels': ['flame', 'tongue2'], 'rest': 68.1, 'opens': 48.7}, {'key': 23, 'labels': ['flame', 'tongue2'], 'rest': 29.2, 'opens': 41.1}, {'key': 11, 'labels': ['flame', 'tongue3'], 'rest': 87.3, 'opens': 40.5}, {'key': 23, 'labels': ['flame', 'tongue2'], 'rest': 72.4, 'opens': 39.0}, {'key': 23, 'labels': ['flame', 'tongue2'], 'rest': 64.6, 'opens': 38.8}], 'folded_over': 3, 'folded_at': 'key 17: flame 2, armR/foreR 1'}
+   real 14176: over_2x 2 widest 0.033 folded 32 lowest [0.0, 0.0]
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0]
+   crossing faces 426 at key 0 ; most: head and glass 71, pipe2 and head 60, foreR and legR 34, chest and pipe1 30
+   real worst 234
+
+walk: 84 cycles, 21 keys {'stretch_p99': 1.73, 'over_2x': 13, 'widest': 0.055, 'lowest': [-6.0, 2.0], 'worst': [{'key': 15, 'labels': ['foreR', 'handR'], 'rest': 22.7, 'opens': 54.5}, {'key': 16, 'labels': ['foreR', 'handR'], 'rest': 17.5, 'opens': 48.8}, {'key': 5, 'labels': ['foreL', 'handL'], 'rest': 21.0, 'opens': 46.3}, {'key': 16, 'labels': ['foreR', 'handR'], 'rest': 16.6, 'opens': 44.7}, {'key': 16, 'labels': ['foreR', 'handR'], 'rest': 27.7, 'opens': 41.9}, {'key': 5, 'labels': ['foreL', 'handL'], 'rest': 15.8, 'opens': 40.5}], 'folded_over': 19, 'folded_at': 'key 9: flame 6, foreR 5, chest/shouL 4', 'slip': {'travel': 4, 'planted_speed_by_foot': [3.25, 3.62, 4.12, 3.5, 3.38, None, 3.71, 3.0, 3.62, 3.12]}}
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   crossing faces 515 at key 6 ; most: head and glass 74, pipe2 and head 69, shouR and legR 32, chest and pipe1 30
+   footfalls: each fore foot leaves the floor 0.48 of a stride after the hind foot of its side; 19 of 21 real ones 0.22 to 0.64, the middle one 0.42
+   real worst 234
+
+gather_warn: 60 cycles, 20 keys {'stretch_p99': 2.01, 'over_2x': 39, 'widest': 0.142, 'lowest': [-4.0, 0.0], 'worst': [{'key': 18, 'labels': ['flame', 'tongue1'], 'rest': 135.6, 'opens': 141.8}, {'key': 18, 'labels': ['flame', 'tongue1'], 'rest': 128.1, 'opens': 140.6}, {'key': 10, 'labels': ['tongue1', 'tongue1'], 'rest': 136.1, 'opens': 124.2}, {'key': 18, 'labels': ['flame', 'tongue1'], 'rest': 102.0, 'opens': 113.9}, {'key': 10, 'labels': ['tongue1', 'tongue1'], 'rest': 157.1, 'opens': 109.5}, {'key': 14, 'labels': ['flame', 'tongue3'], 'rest': 99.4, 'opens': 109.2}], 'folded_over': 13, 'folded_at': 'key 16: chest/shouR 4, foreR 3, foreR/handR 2'}
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   crossing faces 428 at key 14 ; most: head and glass 80, pipe2 and head 54, chest and pipe1 36, head and head 34
+   real worst 234
+
+gather: 42 cycles, 14 keys {'stretch_p99': 1.64, 'over_2x': 5, 'widest': 0.073, 'lowest': [-3.0, 0.0], 'worst': [{'key': 0, 'labels': ['tongue1', 'tongue1'], 'rest': 157.1, 'opens': 72.5}, {'key': 0, 'labels': ['tongue1', 'tongue1'], 'rest': 136.1, 'opens': 69.3}, {'key': 0, 'labels': ['flame', 'tongue2'], 'rest': 68.1, 'opens': 65.0}, {'key': 0, 'labels': ['flame', 'tongue1'], 'rest': 135.6, 'opens': 60.8}, {'key': 0, 'labels': ['flame', 'tongue1'], 'rest': 128.1, 'opens': 58.7}, {'key': 3, 'labels': ['flame', 'tongue3'], 'rest': 87.3, 'opens': 57.6}], 'folded_over': 14, 'folded_at': 'key 2: pipe1 4, pipe2 4, pipe1/pipe2 2'}
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   crossing faces 431 at key 11 ; most: head and glass 71, pipe2 and head 70, foreR and legR 34, chest and pipe1 30
+   real worst 234
+
+slam_warn: 90 cycles, 30 keys {'stretch_p99': 2.16, 'over_2x': 65, 'widest': 0.141, 'lowest': [-3.0, 3.0], 'worst': [{'key': 26, 'labels': ['flame', 'tongue1'], 'rest': 128.1, 'opens': 141.1}, {'key': 18, 'labels': ['flame', 'tongue1'], 'rest': 135.6, 'opens': 141.0}, {'key': 26, 'labels': ['flame', 'tongue1'], 'rest': 102.0, 'opens': 116.0}, {'key': 10, 'labels': ['tongue1', 'tongue1'], 'rest': 136.1, 'opens': 114.2}, {'key': 24, 'labels': ['flame', 'tongue3'], 'rest': 99.4, 'opens': 112.5}, {'key': 18, 'labels': ['flame', 'tongue1'], 'rest': 100.7, 'opens': 108.5}], 'folded_over': 23, 'folded_at': 'key 25: armL 4, pipe1 4, pipe2 3'}
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   crossing faces 428 at key 8 ; most: head and glass 74, armR and foreR 58, pipe2 and head 54, chest and pipe1 30
+   strike: the furthest point moves 0.17 body heights in one key, at cycle 18 (20% of the clip); at most 0.08 a key before it. Real ones measured: 0.23 to 1.06
+   it lands 418 to 486 units over the floor (a player is 190 tall), 1.6 tiles in front of its middle; its own edge is at 2, the player stands on the tile beyond
+   weight: half of the body gets 0.24 body heights from its stand, 0.4% a cycle; the foot that moves most 0.85. Half of the real ones with four legs: 0.29 to 0.61, 1.6 to 3.4%, 0.17 to 1.03
+   real worst 234
+
+slam: 30 cycles, 10 keys {'stretch_p99': 2.07, 'over_2x': 43, 'widest': 0.103, 'lowest': [-3.0, 0.0], 'worst': [{'key': 0, 'labels': ['belly', 'shouR'], 'rest': 54.3, 'opens': 102.3}, {'key': 0, 'labels': ['belly', 'shouR'], 'rest': 59.2, 'opens': 98.3}, {'key': 0, 'labels': ['belly', 'shouR'], 'rest': 63.9, 'opens': 95.3}, {'key': 0, 'labels': ['belly', 'shouR'], 'rest': 62.1, 'opens': 95.2}, {'key': 0, 'labels': ['belly', 'shouR'], 'rest': 88.7, 'opens': 94.9}, {'key': 0, 'labels': ['belly', 'shouL'], 'rest': 85.3, 'opens': 94.7}], 'folded_over': 24, 'folded_at': 'key 2: flame 6, pipe2 4, foreL 2'}
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   crossing faces 411 at key 1 ; most: pipe2 and head 70, head and glass 70, chest and pipe1 30, hips and chest 29
+   strike: the furthest point moves 0.62 body heights in one key, at cycle 3 (10% of the clip); at most 0.62 a key before it. Real ones measured: 0.23 to 1.06
+   it lands 13 to 63 units over the floor (a player is 190 tall), 2.8 tiles in front of its middle; its own edge is at 2, the player stands on the tile beyond
+   weight: half of the body gets 0.41 body heights from its stand, 1.6% a cycle; the foot that moves most 0.87. Half of the real ones with four legs: 0.29 to 0.61, 1.6 to 3.4%, 0.17 to 1.03
+   real worst 234
+
+slam_up: 42 cycles, 14 keys {'stretch_p99': 1.5, 'over_2x': 5, 'widest': 0.044, 'lowest': [-5.0, 1.0], 'worst': [{'key': 0, 'labels': ['shouR', 'armR'], 'rest': 62.0, 'opens': 43.9}, {'key': 1, 'labels': ['foreR', 'handR'], 'rest': 49.5, 'opens': 37.5}, {'key': 0, 'labels': ['foreR', 'handR'], 'rest': 27.7, 'opens': 36.7}, {'key': 0, 'labels': ['shouL', 'armL'], 'rest': 63.3, 'opens': 36.7}, {'key': 0, 'labels': ['foreR', 'handR'], 'rest': 20.0, 'opens': 35.9}, {'key': 0, 'labels': ['foreR', 'handR'], 'rest': 28.4, 'opens': 35.3}], 'folded_over': 18, 'folded_at': 'key 0: shouR 3, foreL 2, foreL/handL 2'}
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   crossing faces 426 at key 13 ; most: head and glass 71, pipe2 and head 60, foreR and legR 34, chest and pipe1 30
+   strike: the furthest point moves 0.09 body heights in one key, at cycle 24 (57% of the clip); at most 0.07 a key before it. Real ones measured: 0.23 to 1.06
+   it lands 152 to 349 units over the floor (a player is 190 tall), 0.6 tiles in front of its middle; its own edge is at 2, the player stands on the tile beyond
+   weight: half of the body gets 0.16 body heights from its stand, 0.4% a cycle; the foot that moves most 0.18. Half of the real ones with four legs: 0.29 to 0.61, 1.6 to 3.4%, 0.17 to 1.03
+   real worst 234
+
+breath_warn: 150 cycles, 50 keys {'stretch_p99': 2.47, 'over_2x': 118, 'widest': 0.147, 'lowest': [-4.0, 2.0], 'worst': [{'key': 34, 'labels': ['flame', 'tongue1'], 'rest': 135.6, 'opens': 146.7}, {'key': 18, 'labels': ['flame', 'tongue1'], 'rest': 128.1, 'opens': 146.3}, {'key': 26, 'labels': ['flame', 'tongue1'], 'rest': 102.0, 'opens': 132.0}, {'key': 31, 'labels': ['flame', 'tongue2'], 'rest': 68.1, 'opens': 126.1}, {'key': 31, 'labels': ['flame', 'tongue2'], 'rest': 25.8, 'opens': 118.8}, {'key': 18, 'labels': ['flame', 'tongue1'], 'rest': 111.2, 'opens': 118.7}], 'folded_over': 8, 'folded_at': 'key 35: foreL 4, flame 2, flame/tongue2 2'}
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   crossing faces 426 at key 0 ; most: head and glass 71, pipe2 and head 60, foreR and legR 34, chest and pipe1 30
+   real worst 234
+
+breath: 30 cycles, 10 keys {'stretch_p99': 2.95, 'over_2x': 98, 'widest': 0.13, 'lowest': [-3.0, 3.0], 'worst': [{'key': 1, 'labels': ['glass', 'glass'], 'rest': 66.5, 'opens': 129.8}, {'key': 1, 'labels': ['glass', 'glass'], 'rest': 62.5, 'opens': 123.7}, {'key': 1, 'labels': ['glass', 'glass'], 'rest': 61.2, 'opens': 118.8}, {'key': 1, 'labels': ['glass', 'glass'], 'rest': 60.2, 'opens': 117.3}, {'key': 1, 'labels': ['glass', 'glass'], 'rest': 58.2, 'opens': 114.6}, {'key': 1, 'labels': ['glass', 'glass'], 'rest': 58.1, 'opens': 112.1}], 'folded_over': 9, 'folded_at': 'key 5: flame 5, foreL 1, hipL/legL 1'}
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   crossing faces 403 at key 3 ; most: pipe2 and head 64, shouR and legR 37, chest and pipe1 36, hips and chest 29
+   real worst 234
+
+reblow: 90 cycles, 30 keys {'stretch_p99': 1.55, 'over_2x': 1, 'widest': 0.073, 'lowest': [-4.0, 3.0], 'worst': [{'key': 24, 'labels': ['flame', 'tongue3'], 'rest': 99.4, 'opens': 72.7}, {'key': 24, 'labels': ['flame', 'tongue3'], 'rest': 87.3, 'opens': 65.3}, {'key': 25, 'labels': ['flame', 'tongue1'], 'rest': 128.1, 'opens': 59.8}, {'key': 25, 'labels': ['flame', 'tongue1'], 'rest': 135.6, 'opens': 59.8}, {'key': 24, 'labels': ['tongue1', 'tongue1'], 'rest': 157.1, 'opens': 49.6}, {'key': 24, 'labels': ['flame', 'tongue3'], 'rest': 75.7, 'opens': 48.7}], 'folded_over': 54, 'folded_at': 'key 18: flame 49, foreL 1, shouR 1'}
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   crossing faces 446 at key 25 ; most: head and glass 81, pipe2 and head 61, foreR and legR 34, chest and pipe1 30
+   real worst 234
+
+block: 48 cycles, 16 keys {'stretch_p99': 1.25, 'over_2x': 0, 'widest': 0.025, 'lowest': [-6.0, 0.0], 'worst': [], 'folded_over': 30, 'folded_at': 'key 3: flame 13, pipe2 4, chest/shouR 3'}
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   crossing faces 451 at key 4 ; most: head and glass 67, pipe2 and head 61, foreR and legR 30, chest and pipe1 30
+   real worst 234
+
+death: 210 cycles, 70 keys {'stretch_p99': 2.77, 'over_2x': 168, 'widest': 0.243, 'lowest': [-69.0, 3.0], 'worst': [{'key': 10, 'labels': ['flame', 'tongue1'], 'rest': 135.6, 'opens': 242.5}, {'key': 10, 'labels': ['flame', 'tongue1'], 'rest': 128.1, 'opens': 234.5}, {'key': 10, 'labels': ['tongue1', 'tongue1'], 'rest': 136.1, 'opens': 218.1}, {'key': 10, 'labels': ['tongue1', 'tongue1'], 'rest': 157.1, 'opens': 200.6}, {'key': 10, 'labels': ['flame', 'tongue1'], 'rest': 100.7, 'opens': 190.7}, {'key': 10, 'labels': ['flame', 'tongue1'], 'rest': 102.0, 'opens': 186.9}], 'folded_over': 65, 'folded_at': 'key 44: flame 36, shouR 4, pipe1 4'}
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   crossing faces 426 at key 0 ; most: head and glass 71, pipe2 and head 60, foreR and legR 34, chest and pipe1 30
+   ends at 67% of standing height (its highest point, a thing on its back included); the peers: Tekton 24%
+   under the floor: glass -69 at key 26, handL -16 at key 25
+   real worst 234
+
+attack: 42 cycles, 14 keys {'stretch_p99': 1.64, 'over_2x': 5, 'widest': 0.073, 'lowest': [-3.0, 0.0], 'worst': [{'key': 0, 'labels': ['tongue1', 'tongue1'], 'rest': 157.1, 'opens': 72.5}, {'key': 0, 'labels': ['tongue1', 'tongue1'], 'rest': 136.1, 'opens': 69.3}, {'key': 0, 'labels': ['flame', 'tongue2'], 'rest': 68.1, 'opens': 65.0}, {'key': 0, 'labels': ['flame', 'tongue1'], 'rest': 135.6, 'opens': 60.8}, {'key': 0, 'labels': ['flame', 'tongue1'], 'rest': 128.1, 'opens': 58.7}, {'key': 3, 'labels': ['flame', 'tongue3'], 'rest': 87.3, 'opens': 57.6}], 'folded_over': 14, 'folded_at': 'key 2: pipe1 4, pipe2 4, pipe1/pipe2 2'}
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   crossing faces 431 at key 11 ; most: head and glass 71, pipe2 and head 70, foreR and legR 34, chest and pipe1 30
+   strike: the furthest point moves 0.56 body heights in one key, at cycle 3 (7% of the clip); at most 0.56 a key before it. Real ones measured: 0.23 to 1.06
+   it lands 430 to 712 units over the floor (a player is 190 tall), 4.8 tiles in front of its middle; its own edge is at 2, the player stands on the tile beyond
+   weight: half of the body gets 0.2 body heights from its stand, 0.9% a cycle; the foot that moves most 0.06. Half of the real ones with four legs: 0.29 to 0.61, 1.6 to 3.4%, 0.17 to 1.03
+   real worst 234
+
+joins (the client cuts from one pose to the next, it never blends): idle moves at most 128 units between its own keys
+   idle to walk: 117 to 124 units; walk back to the first idle pose: 107
+   idle to gather_warn: 0 to 153 units; gather_warn back to the first idle pose: 561
+   idle to gather: 309 to 416 units; gather back to the first idle pose: 8
+   idle to slam_warn: 0 to 153 units; slam_warn back to the first idle pose: 986
+   idle to slam: 981 to 990 units; slam back to the first idle pose: 302
+   idle to slam_up: 271 to 352 units; slam_up back to the first idle pose: 9
+   idle to breath_warn: 0 to 153 units; breath_warn back to the first idle pose: 354
+   idle to breath: 351 to 360 units; breath back to the first idle pose: 208
+   idle to reblow: 411 to 493 units; reblow back to the first idle pose: 9
+   idle to block: 0 to 153 units; block back to the first idle pose: 16
+   idle to death: 0 to 153 units; death back to the first idle pose: 1093
+   idle to attack: 309 to 416 units; attack back to the first idle pose: 8
+
+BAD a piece of 8 faces (glass) hangs in the air near (x, up, back) [-117, 760, -241], 23 units from anything else: join it, unless it is meant to float
+BAD 196 open edges: holes, unless they are meant sheets or pieces rooted in the skin

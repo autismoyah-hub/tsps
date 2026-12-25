@@ -1,0 +1,42 @@
+{
+ "name": "Rimeglass pane",
+ "kind": "gear",
+ "build": "build.py",
+ "slot": "shield",
+ "donor": 11283,
+ "male": "shield-m.bin",
+ "female": "shield-f.bin",
+ "inventory": "shield-i.bin",
+ "wear_offset": [
+  0,
+  6
+ ],
+ "examine": "Somebody used to look out of this.",
+ "wear": {
+  "hands": 7462,
+  "feet": 11836,
+  "head": 26382,
+  "body": 26384,
+  "legs": 26386,
+  "weapon": 4151
+ },
+ "peers": {
+  "Dragonfire shield": 11283,
+  "Rune kiteshield": 1201,
+  "Elysian": 12817
+ },
+ "ambient": 30,
+ "contrast": 20,
+ "icon": {
+  "zoom": 1668,
+  "angles": [
+   540,
+   1147,
+   0
+  ],
+  "offset": [
+   2,
+   9
+  ]
+ }
+}

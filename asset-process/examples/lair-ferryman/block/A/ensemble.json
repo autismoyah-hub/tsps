@@ -1,0 +1,514 @@
+{
+"name": "A the greater ray",
+"room": [
+27,
+27
+],
+"land": "land.py",
+"pieces": [
+{
+"use": "pieces/back-1_2",
+"at": [
+6,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/back-1_3",
+"at": [
+6,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/back-1_4",
+"at": [
+6,
+18
+],
+"rot": 0
+},
+{
+"use": "pieces/back-2_2",
+"at": [
+10,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/back-2_3",
+"at": [
+10,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/back-2_4",
+"at": [
+10,
+18
+],
+"rot": 0
+},
+{
+"use": "pieces/back-3_-2",
+"at": [
+14,
+-6
+],
+"rot": 0
+},
+{
+"use": "pieces/back-3_-1",
+"at": [
+14,
+-2
+],
+"rot": 0
+},
+{
+"use": "pieces/back-3_0",
+"at": [
+14,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/back-3_2",
+"at": [
+14,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/back-3_3",
+"at": [
+14,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/back-4_2",
+"at": [
+18,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/back-4_4",
+"at": [
+18,
+18
+],
+"rot": 0
+},
+{
+"use": "pieces/back-5_3",
+"at": [
+22,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/back-5_4",
+"at": [
+22,
+18
+],
+"rot": 0
+},
+{
+"use": "pieces/eyes",
+"at": [
+11,
+19
+],
+"rot": 0
+},
+{
+"use": "pieces/water",
+"at": [
+13,
+13
+],
+"rot": 0
+},
+{
+"use": "pieces/hood--1_2",
+"at": [
+-3,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/hood--1_3",
+"at": [
+-3,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/hood-0_1",
+"at": [
+2,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/hood-0_3",
+"at": [
+2,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/hood-0_4",
+"at": [
+2,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/hood-1_0",
+"at": [
+7,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/hood-1_1",
+"at": [
+7,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/hood-1_4",
+"at": [
+7,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/hood-1_5",
+"at": [
+7,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/hood-2_5",
+"at": [
+12,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/hood-3_0",
+"at": [
+17,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/hood-3_4",
+"at": [
+17,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/hood-3_5",
+"at": [
+17,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/hood-4_0",
+"at": [
+22,
+2
+],
+"rot": 0
+},
+{
+"use": "pieces/hood-4_1",
+"at": [
+22,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/hood-4_4",
+"at": [
+22,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/hood-4_5",
+"at": [
+22,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/hood-5_1",
+"at": [
+27,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/hood-5_2",
+"at": [
+27,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/hood-5_3",
+"at": [
+27,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/hood-5_4",
+"at": [
+27,
+22
+],
+"rot": 0
+},
+{
+"use": "pieces/wall--1_0",
+"at": [
+-3,
+3
+],
+"rot": 0
+},
+{
+"use": "pieces/wall--1_1",
+"at": [
+-3,
+9
+],
+"rot": 0
+},
+{
+"use": "pieces/wall--1_2",
+"at": [
+-3,
+15
+],
+"rot": 0
+},
+{
+"use": "pieces/wall--1_3",
+"at": [
+-3,
+21
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-0_-1",
+"at": [
+3,
+-3
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-0_0",
+"at": [
+3,
+3
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-0_4",
+"at": [
+3,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-1_-1",
+"at": [
+9,
+-3
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-1_4",
+"at": [
+9,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-1_5",
+"at": [
+9,
+33
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-2_-1",
+"at": [
+15,
+-3
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-2_4",
+"at": [
+15,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-2_5",
+"at": [
+15,
+33
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-3_-1",
+"at": [
+21,
+-3
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-3_0",
+"at": [
+21,
+3
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-3_4",
+"at": [
+21,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-4_0",
+"at": [
+27,
+3
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-4_1",
+"at": [
+27,
+9
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-4_3",
+"at": [
+27,
+21
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-4_4",
+"at": [
+27,
+27
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-5_1",
+"at": [
+33,
+9
+],
+"rot": 0
+},
+{
+"use": "pieces/wall-5_2",
+"at": [
+33,
+15
+],
+"rot": 0
+}
+],
+"floor_tiles": 9.5,
+"look_at": [
+13.5,
+13.5
+],
+"actors": [
+{
+"use": "../../ferryman",
+"at": [
+11,
+11
+],
+"angle": 0
+}
+],
+"players": [
+{
+"at": [
+13,
+8
+],
+"angle": 1024
+}
+]
+}

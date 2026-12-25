@@ -1,0 +1,14 @@
+The picture shows four ideas for a boss in Old School RuneScape, A to D. Each is one sentence (what the players find out) and a rough grey model: no paint, no face yet. Judge the IDEA and the SHAPE, not the finish.
+
+1. Which will you still be able to describe in a week? Put all four in order.
+2. For each, 0 to 10: would you tell a friend who plays the game about the moment they find out?
+3. For each, 0 to 10: does it feel like this game (10), or like fan art, a one-line joke (0)?
+4. For each: if you know a boss or creature in Old School RuneScape that already is this, name it. Else "none".
+5. Which ONE would you build, and what is the danger in it?
+
+Read nothing else. Answer in exactly this form:
+WEEK: <e.g. B A D C>
+FRIEND: A <n> B <n> C <n> D <n>
+GAME: A <n> B <n> C <n> D <n>
+ALREADY: A <..> B <..> C <..> D <..>
+BUILD: <letter>, <one sentence: the danger>

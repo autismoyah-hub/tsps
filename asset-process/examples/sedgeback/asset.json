@@ -1,0 +1,33 @@
+{
+ "name": "Sedgeback",
+ "kind": "creature",
+ "size": 2,
+ "ambient": 15,
+ "contrast": 15,
+ "build": "build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  2907,
+  5816,
+  1060
+ ],
+ "clips": {
+  "idle": "clips/idle",
+  "walk": "clips/walk",
+  "attack": "clips/attack",
+  "death": "clips/death"
+ },
+ "lineup": [
+  11067,
+  13006,
+  13004,
+  2946,
+  15759,
+  9181,
+  2908,
+  16233,
+  13133
+ ]
+}

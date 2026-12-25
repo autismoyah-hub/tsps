@@ -1,0 +1,27 @@
+3 s  exit 0  waited:0  find lizard
+3 s  exit 0  waited:0  table lizard/auto
+6 s  exit 0  waited:0  build lizard/auto
+28 s  exit 0  waited:0  check lizard/auto
+3 s  exit 0  waited:0  legs lizard/auto
+17 s  exit 0  waited:0  study 13029,15413 scratch/t/s.png
+3 s  exit 0  waited:0  mesh lizard/auto,13029 scratch/t/m.png
+19 s  exit 0  waited:0  moves 13029 scratch/t/mv.png
+62 s  exit 0  waited:0  board lizard/auto
+20 s  exit 0  waited:0  close lizard/auto
+0 s  exit 0  waited:0  close lizard/auto --zoom 9
+25 s  exit 0  waited:0  motion lizard/auto attack 13029 11045
+24 s  exit 0  waited:0  motion lizard/auto attack 13029 11045 --big
+55 s  exit 0  waited:0  reel lizard/auto --big
+97 s  exit 0  waited:0  reel lizard/auto
+66 s  exit 0  waited:0  walk lizard/auto
+33 s  exit 0  waited:0  skeleton 13029 scratch/t/sk.png
+54 s  exit 0  waited:0  lineup lizard/auto scratch/t/l1 --seed 1
+company (your lineup): 15413 Iguana, 14550 Pygmy hippo, 15425 Giant toad, 14545 Ocelot, 12976 Jaguar, 13800 Cave crawler, 15759 Impaler deer, 14857 Gryphon. On a dark see-through disc: none of them
+64 s  exit 0  waited:0  lineup lizard/auto scratch/t/l2 --seed 1 --swap 15425
+38 s  exit 0  waited:0  lineup lizard/auto scratch/t/l3 --attack --seed 1
+53 s  exit 0  waited:0  lineup lizard/auto scratch/t/l4 --bare
+1 s  exit 0  waited:0  group lizard/auto*2,13029 scratch/t/g.png --at moor
+no place "moor". Open ground: arena, grass, dark, dungeon, snow, sand. With things standing about: quay, cellar, beach. Or X,Y,PLANE of the map (look at it first: scenery real X,Y,PLANE)
+6 s  exit 0  waited:0  group lizard/auto*2,13029 scratch/t/g.png --at grass --zoom 3
+373 s  exit 0  waited:0  all lizard/auto
+1 s  exit 0  waited:0  export lizard/auto scratch/t/exp

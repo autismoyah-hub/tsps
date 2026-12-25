@@ -1,0 +1,1 @@
+{"name": "Loam trough", "kind": "object", "build": "build.py", "size": [2, 1], "ambient": 20, "contrast": 20, "models": ["model.bin"], "peers": [362, 354, 884]}

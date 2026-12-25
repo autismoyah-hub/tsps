@@ -1,0 +1,1 @@
+{"name": "Bell beam", "kind": "object", "build": "build.py", "size": [2, 1], "ambient": 20, "contrast": 20, "models": ["model.bin"], "peers": [2031, 362, 354]}

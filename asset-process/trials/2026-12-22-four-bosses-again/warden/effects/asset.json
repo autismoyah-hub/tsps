@@ -1,0 +1,4 @@
+{"kind": "effect", "name": "The two hands", "build": "build.py",
+ "parts": {"mark": {"model": "mark.bin", "clip": "clips/mark/mark", "scale": [179, 128], "ambient": 40, "contrast": 0, "peers": [2335, 1447, 3416]},
+           "cell": {"model": "cell.bin", "clip": "clips/cell/cell", "ambient": 40, "contrast": 40, "peers": [3255, 1600, 1556]}},
+ "attack": {"caster": "..", "seq": "lockup_full", "distance": 2, "play": [["mark", 0], ["cell", 124]], "dodge_at": 74, "dodge": 2, "aim": 3, "aim_up": 190, "dist": 1600}}

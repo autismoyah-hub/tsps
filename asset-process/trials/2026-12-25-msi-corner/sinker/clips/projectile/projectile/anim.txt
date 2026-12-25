@@ -1,0 +1,4 @@
+projectile: base 9000, sequence id 1, frame group 1, 15 frames (15 distinct files), lengths [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], total 30 cycles = 0.60 s = 1.00 server ticks
+definition: priority 5 loop_frames 15 max_loops 99 precedence None priority_moving None restart 2
+  g 1 rotate    lead.turn          0,0,0 | -17,-4,0 | -34,-9,0 | -51,-13,0 | -68,-17,0 | -85,-21,0 | -102,-26,0 | -119,-30,0 | 119,-34,0 | 102,-38,0 | 85,-43,0 | 68,-47,0 | 51,-51,0 | 34,-55,0 | 17,-60,0   largest step  87.1 deg, fastest 43.5 deg/cycle
+  g 5 scale     spray.scale        128,142,128 | 143,126,128 | 137,113,128 | 119,120,128 | 113,138,128 | 128,142,128 | 143,126,128 | 137,113,128 | 119,120,128 | 113,138,128 | 128,142,128 | 143,126,128 | 137,113,128 | 119,120,128 | 113,138,128

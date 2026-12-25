@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Bow", "size": [5, 8], "shape": 10, "ambient": 15, "contrast": 15, "models": ["model.bin"], "peers": [], "solid": true}

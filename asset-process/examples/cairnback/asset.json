@@ -1,0 +1,2 @@
+{"name": "Cairnback", "kind": "creature", "size": 3, "ambient": 30, "contrast": 25, "build": "build.py", "models": ["model.bin"], "peers": [15625, 9032, 410], "clips": {"idle": "clips/idle", "walk": "clips/walk", "attack": "clips/attack", "death": "clips/death"}, "feet": [[59, 0, -56], [59, 0, -30], [-59, 0, -56], [-59, 0, -30], [53, 0, 114], [53, 0, 140], [-53, 0, 114], [-53, 0, 140]],
+ "lineup": [15625, 6604, 13812, 12490, 10492, 4005, 4708]}

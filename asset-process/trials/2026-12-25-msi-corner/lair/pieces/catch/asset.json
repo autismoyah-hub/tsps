@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Snig's catch", "size": [1, 1], "shape": 10, "ambient": 20, "contrast": 20, "models": ["model.bin"], "peers": [], "solid": true, "states": {"taken": {"models": ["taken.bin"]}}}

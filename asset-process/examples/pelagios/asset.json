@@ -1,0 +1,4 @@
+{"name": "Pelagios", "kind": "creature", "size": 5, "scale": [128, 128], "ambient": 25, "contrast": 25, "build": "build.py", "models": ["model.bin"], "peers": [6503, 5862, 13668],
+ "feet": [[195, 0, -212], [-195, 0, -212], [195, 0, 105], [-195, 0, 105]],
+ "clips": {"idle": "clips/idle", "walk": "clips/walk", "attack": "clips/attack", "attack2": "clips/attack2", "call": "clips/call", "death": "clips/death"},
+ "lineup": [5775, 10400, 11246, 12077, 12454, 7409, 7750]}

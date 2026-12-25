@@ -1,0 +1,1 @@
+{"name": "still", "id": 1, "frame_group": 1, "rig": "_rig/rig.json", "lengths": [60], "keys": [{"t": 0, "pose": {"left.turn": [0.0, 0.0, 0.0], "left.move": [0, 0, 0], "right.turn": [0.0, 0.0, 0.0], "right.move": [0, 0, 0]}, "ease": "hold"}], "loop": false, "sequence": {"priority": 5}}

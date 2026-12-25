@@ -1,0 +1,4 @@
+{"kind": "effect", "name": "Gaolkey cell", "build": "build.py",
+ "parts": {"impact": {"model": "cell.bin", "clip": "clips/cell", "ambient": 40, "contrast": 60, "peers": [369, 179, 2759]}},
+ "shot": {"weapon": "..", "seq": "special", "release": 36, "flight": 0, "distance": 1, "up": 100, "ahead": 90, "target": 415, "hit_up": 0,
+          "real": {"weapon": 11808, "seq": 7638, "stand": 7053, "impact": [369, 0], "up": 100, "ahead": 32}}}

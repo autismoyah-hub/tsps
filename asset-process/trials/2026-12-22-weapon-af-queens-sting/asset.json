@@ -1,0 +1,54 @@
+{
+ "name": "Queen's sting",
+ "kind": "gear",
+ "build": [
+  "build.py",
+  "moves.py"
+ ],
+ "slot": "weapon",
+ "donor": 26219,
+ "male": "weapon-m.bin",
+ "female": "weapon-f.bin",
+ "inventory": "weapon-i.bin",
+ "wear": {
+  "hands": 7462,
+  "feet": 11836
+ },
+ "peers": {
+  "Osmumten's fang": 26219,
+  "Inquisitor's mace": 24417,
+  "Abyssal dagger": 13265
+ },
+ "anims": {
+  "stand": "clips/stand",
+  "walk": "clips/walk",
+  "run": "clips/run",
+  "attack": "clips/attack",
+  "block": 424,
+  "special": "clips/special"
+ },
+ "icon": {
+  "zoom": 1851,
+  "angles": [
+   512,
+   0,
+   0
+  ],
+  "offset": [
+   3,
+   5
+  ]
+ },
+ "peer_anims": {
+  "Osmumten's fang": {
+   "special": 11222
+  },
+  "Abyssal dagger": {
+   "attack": 3297,
+   "special": 3300
+  },
+  "Inquisitor's mace": {
+   "attack": 4503
+  }
+ }
+}

@@ -1,0 +1,523 @@
+{
+ "name": "Osric's bell yard",
+ "where": "A walled yard with a furnace",
+ "idea": "A new bell is knocked out of its coat of clay. The longer you let the crack run, the more comes off at one blow; let it run too far and it goes into the bell.",
+ "place": {
+  "arrive": [
+   4,
+   -3
+  ]
+ },
+ "thing": {
+  "name": "Bell mould",
+  "verb": "Work-at",
+  "at": [
+   4,
+   3
+  ],
+  "size": [
+   2,
+   2
+  ],
+  "looks": {
+   "whole": 63400,
+   "crown": 63403,
+   "waist": 63404,
+   "bare": 63405,
+   "cracked": 63406
+  }
+ },
+ "clips": {
+  "strike": {
+   "seq": 898,
+   "cycles": 118
+  },
+  "ring": {
+   "seq": 50210,
+   "cycles": 132
+  }
+ },
+ "graphics": {
+  "burst_crown": {
+   "id": 50200
+  },
+  "burst_waist": {
+   "id": 50201
+  },
+  "burst_lip": {
+   "id": 50202
+  }
+ },
+ "window": {
+  "group": 30980,
+  "say": "say",
+  "items": {
+   "reward": 50200
+  },
+  "at": [
+   -121,
+   0
+  ]
+ },
+ "person": {
+  "npc": 50200,
+  "name": "Bellfounder Osric",
+  "at": [
+   3,
+   3
+  ],
+  "face": [
+   3,
+   0
+  ],
+  "says": {
+   "start": [
+    [
+     "neutral",
+     "She has been cooling nine days, and she's ready to come out. Strike where the clay has cracked, never where it's sound."
+    ],
+    [
+     "neutral",
+     "A crack runs down. Strike as low as it has run, and all above comes off with it. Let it run too far and it goes into the bell."
+    ]
+   ],
+   "flat": [
+    [
+     "sad",
+     "It went into the bell. Flat. Back in the pot she goes."
+    ]
+   ],
+   "earned": [
+    [
+     "happy",
+     "Now that is a bellfounder. Here, take the little one; I cast her from what was left over."
+    ]
+   ],
+   "true_1": [
+    [
+     "happy",
+     "One blow! I've known two men who could do that, and I taught both. Counts for three. {n} of {after}."
+    ]
+   ],
+   "true_2": [
+    [
+     "happy",
+     "Two blows. Clean as a thrush. {n} of {after}."
+    ]
+   ],
+   "true_3": [
+    [
+     "neutral",
+     "Three blows, and she's out. Next time let it run a little. {n} of {after}."
+    ]
+   ],
+   "true_1_had": [
+    [
+     "happy",
+     "One blow! You have my hand, and soon you will have my trade."
+    ]
+   ],
+   "true_2_had": [
+    [
+     "happy",
+     "Two blows. Clean as a thrush."
+    ]
+   ],
+   "true_3_had": [
+    [
+     "neutral",
+     "Three blows, and she's out. Let it run a little."
+    ]
+   ]
+  }
+ },
+ "begins": "crown_sound_0",
+ "stages": {
+  "crown_sound_0": {
+   "look": "whole",
+   "window": "waiting",
+   "acts": {
+    "listen": {
+     "says": "The clay is still sound."
+    },
+    "strike_crown": "wrong",
+    "strike_crown:2": {
+     "says": "Sound."
+    },
+    "strike_waist": "wrong",
+    "strike_waist:2": {
+     "says": "Sound."
+    },
+    "strike_lip": "wrong",
+    "strike_lip:2": {
+     "says": "Sound."
+    }
+   },
+   "lasts": [
+    2,
+    5
+   ],
+   "then": "crown_ran_crown_0",
+   "wait": "The clay is still sound.",
+   "held": true
+  },
+  "crown_ran_crown_0": {
+   "look": "whole",
+   "window": "run_0_1",
+   "acts": {
+    "listen": {
+     "says": "Something has given at the crown."
+    },
+    "strike_crown": {
+     "clip": "strike",
+     "ticks": 3,
+     "at": 1,
+     "graphic": "burst_crown",
+     "goes": "waist_sound_1"
+    },
+    "strike_crown:2": {
+     "says": "It has cracked here."
+    },
+    "strike_waist": "wrong",
+    "strike_waist:2": {
+     "says": "Sound."
+    },
+    "strike_lip": "wrong",
+    "strike_lip:2": {
+     "says": "Sound."
+    }
+   },
+   "lasts": [
+    2,
+    4
+   ],
+   "then": "crown_ran_waist_0"
+  },
+  "crown_ran_waist_0": {
+   "look": "whole",
+   "window": "run_0_2",
+   "acts": {
+    "listen": {
+     "says": "The crack has come to the waist and is running."
+    },
+    "strike_crown": {
+     "clip": "strike",
+     "ticks": 3,
+     "at": 1,
+     "graphic": "burst_crown",
+     "goes": "waist_sound_1"
+    },
+    "strike_crown:2": {
+     "says": "It has cracked here."
+    },
+    "strike_waist": {
+     "clip": "strike",
+     "ticks": 3,
+     "at": 1,
+     "graphic": "burst_waist",
+     "goes": "lip_sound_1"
+    },
+    "strike_waist:2": {
+     "says": "It has cracked here."
+    },
+    "strike_lip": "wrong",
+    "strike_lip:2": {
+     "says": "Sound."
+    }
+   },
+   "lasts": [
+    2,
+    4
+   ],
+   "then": "crown_ran_lip_0"
+  },
+  "crown_ran_lip_0": {
+   "look": "whole",
+   "window": "run_0_3",
+   "acts": {
+    "listen": {
+     "says": "It has come to the lip. The next thing it finds is the bell."
+    },
+    "strike_crown": {
+     "clip": "strike",
+     "ticks": 3,
+     "at": 1,
+     "graphic": "burst_crown",
+     "goes": "waist_sound_1"
+    },
+    "strike_crown:2": {
+     "says": "It has cracked here."
+    },
+    "strike_waist": {
+     "clip": "strike",
+     "ticks": 3,
+     "at": 1,
+     "graphic": "burst_waist",
+     "goes": "lip_sound_1"
+    },
+    "strike_waist:2": {
+     "says": "It has cracked here."
+    },
+    "strike_lip": {
+     "clip": "strike",
+     "ticks": 3,
+     "at": 1,
+     "graphic": "burst_lip",
+     "goes": "true_1"
+    },
+    "strike_lip:2": {
+     "says": "It has cracked here."
+    }
+   },
+   "lasts": [
+    1,
+    5
+   ],
+   "then": "flat"
+  },
+  "waist_sound_1": {
+   "look": "crown",
+   "window": "crown_waiting",
+   "acts": {
+    "listen": {
+     "says": "The clay is still sound."
+    },
+    "strike_waist": "wrong",
+    "strike_waist:2": {
+     "says": "Sound."
+    },
+    "strike_lip": "wrong",
+    "strike_lip:2": {
+     "says": "Sound."
+    }
+   },
+   "lasts": [
+    2,
+    5
+   ],
+   "then": "waist_ran_waist_1",
+   "wait": "The clay is still sound."
+  },
+  "waist_ran_waist_1": {
+   "look": "crown",
+   "window": "run_1_2",
+   "acts": {
+    "listen": {
+     "says": "The crack has come to the waist and is running."
+    },
+    "strike_waist": {
+     "clip": "strike",
+     "ticks": 3,
+     "at": 1,
+     "graphic": "burst_waist",
+     "goes": "lip_sound_2"
+    },
+    "strike_waist:2": {
+     "says": "It has cracked here."
+    },
+    "strike_lip": "wrong",
+    "strike_lip:2": {
+     "says": "Sound."
+    }
+   },
+   "lasts": [
+    2,
+    4
+   ],
+   "then": "waist_ran_lip_1"
+  },
+  "waist_ran_lip_1": {
+   "look": "crown",
+   "window": "run_1_3",
+   "acts": {
+    "listen": {
+     "says": "It has come to the lip. The next thing it finds is the bell."
+    },
+    "strike_waist": {
+     "clip": "strike",
+     "ticks": 3,
+     "at": 1,
+     "graphic": "burst_waist",
+     "goes": "lip_sound_2"
+    },
+    "strike_waist:2": {
+     "says": "It has cracked here."
+    },
+    "strike_lip": {
+     "clip": "strike",
+     "ticks": 3,
+     "at": 1,
+     "graphic": "burst_lip",
+     "goes": "true_2"
+    },
+    "strike_lip:2": {
+     "says": "It has cracked here."
+    }
+   },
+   "lasts": [
+    1,
+    5
+   ],
+   "then": "flat"
+  },
+  "lip_sound_2": {
+   "look": "waist",
+   "window": "waist_waiting",
+   "acts": {
+    "listen": {
+     "says": "The clay is still sound."
+    },
+    "strike_lip": "wrong",
+    "strike_lip:2": {
+     "says": "Sound."
+    }
+   },
+   "lasts": [
+    2,
+    5
+   ],
+   "then": "lip_ran_lip_2",
+   "wait": "The clay is still sound."
+  },
+  "lip_ran_lip_2": {
+   "look": "waist",
+   "window": "run_2_3",
+   "acts": {
+    "listen": {
+     "says": "It has come to the lip. The next thing it finds is the bell."
+    },
+    "strike_lip": {
+     "clip": "strike",
+     "ticks": 3,
+     "at": 1,
+     "graphic": "burst_lip",
+     "goes": "true_3"
+    },
+    "strike_lip:2": {
+     "says": "It has cracked here."
+    }
+   },
+   "lasts": [
+    4,
+    7
+   ],
+   "then": "flat"
+  },
+  "lip_sound_1": {
+   "look": "waist",
+   "window": "waist_waiting",
+   "acts": {
+    "listen": {
+     "says": "The clay is still sound."
+    },
+    "strike_lip": "wrong",
+    "strike_lip:2": {
+     "says": "Sound."
+    }
+   },
+   "lasts": [
+    2,
+    5
+   ],
+   "then": "lip_ran_lip_1",
+   "wait": "The clay is still sound."
+  },
+  "lip_ran_lip_1": {
+   "look": "waist",
+   "window": "run_2_3",
+   "acts": {
+    "listen": {
+     "says": "It has come to the lip. The next thing it finds is the bell."
+    },
+    "strike_lip": {
+     "clip": "strike",
+     "ticks": 3,
+     "at": 1,
+     "graphic": "burst_lip",
+     "goes": "true_2"
+    },
+    "strike_lip:2": {
+     "says": "It has cracked here."
+    }
+   },
+   "lasts": [
+    4,
+    7
+   ],
+   "then": "flat"
+  },
+  "true_1": {
+   "look": "bare",
+   "window": "true",
+   "counts": 3,
+   "speaks": "true_1",
+   "lasts": 10,
+   "then": "crown_sound_0"
+  },
+  "true_2": {
+   "look": "bare",
+   "window": "true",
+   "counts": 2,
+   "speaks": "true_2",
+   "lasts": 10,
+   "then": "crown_sound_0"
+  },
+  "true_3": {
+   "look": "bare",
+   "window": "true",
+   "counts": 1,
+   "speaks": "true_3",
+   "lasts": 10,
+   "then": "crown_sound_0"
+  },
+  "flat": {
+   "look": "cracked",
+   "window": "cracked",
+   "speaks": "flat",
+   "lasts": 10,
+   "then": "crown_sound_0"
+  }
+ },
+ "reward": {
+  "after": 20,
+  "item": 50200,
+  "name": "Founder's handbell",
+  "speaks": "earned",
+  "part": "bells",
+  "text": "{n} / {after}",
+  "verb": "Ring",
+  "clip": "ring"
+ },
+ "acts": {
+  "wrong": {
+   "clip": "strike",
+   "ticks": 3,
+   "at": 1,
+   "wrong": true,
+   "says": "You strike sound clay. The bell feels it."
+  }
+ },
+ "chances": {
+  "n": 3,
+  "goes": "flat",
+  "part": "sound.fill",
+  "places": [
+   [
+    0,
+    0
+   ],
+   [
+    -21,
+    0
+   ],
+   [
+    -42,
+    0
+   ],
+   [
+    -62,
+    0
+   ]
+  ]
+ }
+}

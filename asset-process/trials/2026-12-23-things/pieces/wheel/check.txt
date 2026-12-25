@@ -1,0 +1,4 @@
+Dipping wheel, ninth: 910 faces, x -79..78  up 0..205  back -81..105 over all poses; 1.08 players high; crossing faces 608 (peers [127, 14, 92])
+   13 parts that count, the largest 29%, three 68% of the surface; peers: 7 59% 88%; 5 36% 85%; 11 25% 62%
+   idle: 480 cycles, 80 keys; widest opening 2%; crossing faces 222 at key 45; last key to first 7 units, largest step inside 11
+no fault found; this is not a judgement of how it looks

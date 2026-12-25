@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Lamps for the dead", "size": [1, 1], "shape": 10, "ambient": 50, "contrast": 20, "models": ["model.bin"], "peers": [], "solid": true, "random_start": false, "clips": {"idle": "clips/idle"}, "states": {"low": {"clips": {"idle": "clips/low"}}, "away": {"clips": {"idle": "clips/away"}}}}

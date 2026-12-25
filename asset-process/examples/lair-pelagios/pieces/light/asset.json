@@ -1,0 +1,1 @@
+{"kind": "object", "name": "The drowned light", "size": [5, 4], "shape": 10, "ambient": 25, "contrast": 15, "models": ["model.bin"], "peers": [], "solid": true, "clips": {"idle": "clips/idle"}}

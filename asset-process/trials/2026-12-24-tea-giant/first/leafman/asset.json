@@ -1,0 +1,23 @@
+{
+ "name": "Tannin",
+ "kind": "creature",
+ "size": 3,
+ "ambient": 26,
+ "contrast": 24,
+ "build": "build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  7416,
+  891,
+  14176
+ ],
+ "spot": "grass",
+ "head": [
+  0,
+  530,
+  -110
+ ],
+ "clips": {}
+}

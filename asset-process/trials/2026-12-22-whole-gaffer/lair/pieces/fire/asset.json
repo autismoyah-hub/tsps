@@ -1,0 +1,1 @@
+{"kind": "object", "name": "The fire that has his face", "size": [1, 1], "shape": 10, "ambient": 50, "contrast": 0, "models": ["model.bin"], "peers": [], "solid": true, "random_start": false, "clips": {"idle": "clips/burn"}, "states": {"roar": {"clips": {"idle": "clips/roar"}}, "dying": {"clips": {"idle": "clips/dying"}}, "out": {"clips": {"idle": "clips/out"}}}}

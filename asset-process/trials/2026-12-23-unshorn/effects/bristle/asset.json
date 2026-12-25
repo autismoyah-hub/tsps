@@ -1,0 +1,74 @@
+{
+ "name": "His wool stands on end",
+ "kind": "effect",
+ "build": "build.py",
+ "parts": {
+  "warning": {
+   "model": "warning.bin",
+   "clip": "clips/warning/warning",
+   "ambient": 35,
+   "contrast": 0,
+   "peers": [
+    2335,
+    1447,
+    3416
+   ],
+   "area": true
+  },
+  "impact": {
+   "model": "impact.bin",
+   "clip": "clips/impact/impact",
+   "ambient": 35,
+   "contrast": 30,
+   "peers": [
+    3255,
+    1600,
+    1556
+   ],
+   "area": true
+  },
+  "bolt": {
+   "model": "bolt.bin",
+   "clip": "clips/bolt/bolt",
+   "ambient": 35,
+   "contrast": 30,
+   "peers": [
+    3255,
+    1600,
+    1556
+   ]
+  }
+ },
+ "attack": {
+  "caster": "../../boss",
+  "seq": [
+   [
+    "bristle_warn",
+    0
+   ],
+   [
+    "bristle",
+    180
+   ]
+  ],
+  "distance": 4,
+  "play": [
+   [
+    "warning",
+    0,
+    "caster"
+   ],
+   [
+    "impact",
+    187,
+    "caster"
+   ],
+   [
+    "bolt",
+    188
+   ]
+  ],
+  "land": 187,
+  "dist": 2200
+ }
+}

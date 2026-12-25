@@ -1,0 +1,2 @@
+{"name": "Loose road", "kind": "effect", "build": "build.py", "parts": {"warning": {"model": "warning.bin", "clip": "clips/warning/warning", "ambient": 35, "contrast": 0, "area": true, "peers": [2335, 1447, 3416]}, "impact": {"model": "impact.bin", "clip": "clips/impact/impact", "ambient": 35, "contrast": 30, "area": true, "peers": [3255, 1600, 1556]}},
+ "attack": {"caster": "../../boss", "seq": [["shed_warn", 0], ["shed", 150]], "distance": 5, "play": [["warning", 0], ["impact", 149]], "land": 150, "dodge": [[1, 0]], "dodge_at": 66, "dist": 1800}}

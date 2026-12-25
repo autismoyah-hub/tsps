@@ -1,0 +1,4 @@
+BAD 156 open edges: holes, unless they are meant sheets or pieces rooted in the skin
+BAD rock: 42 hidden faces (nearly clear) stand in the open in the idle, up to 75 units from the body: judges saw such a speck on sand. In every clip that does not use it 
+BAD death: 47 faces fold over (worst at key 13: HR1/HR2 7, FL2 6, HL1/HL2 6), the peers at most 31
+BAD death: parts pass through each other at key 18, 611 faces (566 at rest, the peers at most 0); most of the new ones: pelvis and HR0 +43, pelvis and HL0 +40, chest and 

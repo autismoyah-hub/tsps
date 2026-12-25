@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Imposing Doors", "size": [6, 1], "shape": 10, "ambient": 30, "contrast": 0, "models": ["model.bin"], "peers": [], "solid": true, "clips": {"idle": "clips/still"}, "states": {"shake": {"clips": {"idle": "clips/shake"}}, "press": {"clips": {"idle": "clips/press"}}, "gape": {"clips": {"idle": "clips/gape"}}, "burst": {"clips": {"idle": "clips/burst"}}}}

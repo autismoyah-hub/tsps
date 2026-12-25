@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Chalk drawing", "size": [1, 1], "shape": 22, "ambient": 20, "contrast": 15, "build": "build.py", "models": ["t00.bin"], "states": {"t10": {"models": ["t10.bin"]}, "t01": {"models": ["t01.bin"]}, "t11": {"models": ["t11.bin"]}}, "peers": [57192]}

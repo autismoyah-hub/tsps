@@ -1,0 +1,3 @@
+The first head: 1206 faces, x -66..94  up -0..197  back -71..77 over all poses; 1.04 players high; crossing faces 314 (peers [0, 0, 0])
+   7 parts that count, the largest 47%, three 88% of the surface; peers: 2 98% 100%; 4 33% 86%; 6 32% 65%
+no fault found; this is not a judgement of how it looks

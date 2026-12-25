@@ -1,0 +1,212 @@
+{
+ "name": "The chandlery",
+ "kind": "workshop",
+ "room": [
+  9,
+  7
+ ],
+ "floor": {
+  "rgb": "4a3a28",
+  "overlay": 4,
+  "outside": "3f5a1c"
+ },
+ "walls": {
+  "use": "wall",
+  "sides": "wnes",
+  "doors": [
+   [ 4, 0, 3
+   ]
+  ],
+  "door": 1535,
+  "swap": [
+   { "use": "wall", "state": "window", "at": [  3,  6,  1 ]},
+   { "use": "wall", "state": "window", "at": [  0,  3,  0 ]},
+   { "use": "wall", "state": "window", "at": [  8,  3,  2 ]},
+   { "use": "wall", "state": "window", "at": [  2,  0,  3 ]},
+   { "use": "wall", "state": "window", "at": [  6,  0,  3 ]},
+   { "use": "wall", "state": "brace", "at": [  0,  1,  0 ]},
+   { "use": "wall", "state": "brace", "at": [  2,  6,  1 ]},
+   { "use": "wall", "state": "brace", "at": [  7,  6,  1 ]},
+   { "use": "wall", "state": "brace", "at": [  8,  5,  2 ]},
+   { "use": "wall", "state": "brace", "at": [  1,  0,  3 ]},
+   { "use": "wall", "state": "brace2", "at": [  0,  5,  0 ]},
+   { "use": "wall", "state": "brace2", "at": [  5,  6,  1 ]},
+   { "use": "wall", "state": "brace2", "at": [  8,  1,  2 ]},
+   { "use": "wall", "state": "brace2", "at": [  7,  0,  3 ]}
+  ]
+ },
+ "pieces": [
+  {
+   "use": "wheel",
+   "at": [ 4, 3
+   ]
+  },
+  {
+   "use": "rack",
+   "at": [ 0, 1
+   ],
+   "rot": 1
+  },
+  {
+   "use": "rack",
+   "at": [ 0, 4
+   ],
+   "rot": 1
+  },
+  {
+   "use": "rack",
+   "at": [ 1, 6
+   ]
+  },
+  {
+   "use": "rack",
+   "state": "picked",
+   "at": [ 8, 1
+   ],
+   "rot": 3
+  },
+  {
+   "use": "bench",
+   "at": [ 5, 6
+   ]
+  },
+  {
+   "use": 362,
+   "at": [ 8, 6
+   ]
+  },
+  {
+   "use": 362,
+   "at": [ 7, 6
+   ]
+  },
+  {
+   "use": 365,
+   "at": [ 8, 5
+   ]
+  },
+  {
+   "use": 355,
+   "at": [ 0, 0
+   ]
+  },
+  {
+   "use": 354,
+   "at": [ 1, 0
+   ]
+  },
+  {
+   "use": 1102,
+   "at": [ 6, 5
+   ]
+  },
+  {
+   "use": 202,
+   "at": [ 4, 6
+   ]
+  },
+  {
+   "use": "pegs",
+   "at": [ 5, 6
+   ],
+   "shape": 5,
+   "rot": 1
+  },
+  {
+   "use": "pegs",
+   "at": [ 6, 6
+   ],
+   "shape": 5,
+   "rot": 1
+  },
+  {
+   "use": "pegs",
+   "at": [ 8, 4
+   ],
+   "shape": 5,
+   "rot": 2
+  },
+  {
+   "use": "pegs",
+   "at": [ 0, 0
+   ],
+   "shape": 5,
+   "rot": 0
+  },
+  {
+   "use": "spill",
+   "at": [ 4, 2
+   ],
+   "rot": 0
+  },
+  {
+   "use": "spill",
+   "at": [ 1, 5
+   ],
+   "rot": 2
+  },
+  {
+   "use": 355,
+   "at": [ 0, 6
+   ]
+  },
+  {
+   "use": 365,
+   "at": [ 6, 0
+   ]
+  },
+  {
+   "use": 1276,
+   "at": [ -5, 7
+   ]
+  },
+  {
+   "use": 1276,
+   "at": [ 12, 8
+   ]
+  },
+  {
+   "use": 1276,
+   "at": [ 4, 10
+   ]
+  },
+  {
+   "use": 1276,
+   "at": [ -4, 1
+   ]
+  },
+  {
+   "use": 1276,
+   "at": [ 13, -1
+   ]
+  },
+  {
+   "use": 1124,
+   "at": [ -2, -2
+   ]
+  },
+  {
+   "use": 1124,
+   "at": [ 10, 4
+   ]
+  },
+  {
+   "use": 1124,
+   "at": [ 8, -3
+   ]
+  }
+ ],
+ "players": [
+  {
+   "at": [ 6, 2
+   ],
+   "angle": 1280
+  }
+ ],
+ "real": [
+  2799,
+  3439,
+  0
+ ],
+ "real_name": "Candle maker,\nCatherby"
+}

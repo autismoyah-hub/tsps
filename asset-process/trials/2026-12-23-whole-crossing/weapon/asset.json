@@ -1,0 +1,41 @@
+{
+ "name": "The Keystone",
+ "kind": "gear",
+ "build": "build.py",
+ "slot": "shield",
+ "donor": 11283,
+ "male": "shield-m.bin",
+ "female": "shield-f.bin",
+ "inventory": "shield-i.bin",
+ "wear_offset": [
+  0,
+  6
+ ],
+ "wear": {
+  "hands": 7462,
+  "feet": 11836,
+  "head": 26382,
+  "body": 26384,
+  "legs": 26386,
+  "weapon": 4151
+ },
+ "peers": {
+  "Dragonfire shield": 11283,
+  "Rune kiteshield": 1201,
+  "Elysian": 12817
+ },
+ "ambient": 38,
+ "contrast": 20,
+ "icon": {
+  "zoom": 2163,
+  "angles": [
+   540,
+   123,
+   0
+  ],
+  "offset": [
+   4,
+   0
+  ]
+ }
+}

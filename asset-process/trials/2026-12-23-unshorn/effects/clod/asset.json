@@ -1,0 +1,58 @@
+{
+ "name": "Clod of the field",
+ "kind": "effect",
+ "build": "build.py",
+ "parts": {
+  "projectile": {
+   "model": "projectile.bin",
+   "clip": "clips/projectile/projectile",
+   "ambient": 35,
+   "contrast": 30,
+   "peers": [
+    2436,
+    2766,
+    3254
+   ],
+   "flight": true
+  },
+  "impact": {
+   "model": "impact.bin",
+   "clip": "clips/impact/impact",
+   "ambient": 35,
+   "contrast": 30,
+   "peers": [
+    3255,
+    1600,
+    1556
+   ]
+  }
+ },
+ "attack": {
+  "caster": "../../boss",
+  "seq": [
+   [
+    "clod_warn",
+    0
+   ],
+   [
+    "clod",
+    90
+   ]
+  ],
+  "from": 60,
+  "ahead": 220,
+  "distance": 5,
+  "flight": 24,
+  "homing": true,
+  "release": 97,
+  "land": 121,
+  "to": 80,
+  "play": [
+   [
+    "impact",
+    121
+   ]
+  ],
+  "dist": 1700
+ }
+}

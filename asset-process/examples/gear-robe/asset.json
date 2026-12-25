@@ -1,0 +1,65 @@
+{
+ "name": "Ringer's habit",
+ "kind": "gear",
+ "build": "build.py",
+ "pieces": {
+  "body": {
+   "donor": 6916,
+   "male": "body-m.bin",
+   "female": "body-f.bin",
+   "inventory": "body-i.bin",
+   "icon": {
+    "zoom": 1297,
+    "angles": [
+     468,
+     2044,
+     0
+    ],
+    "offset": [
+     4,
+     11
+    ]
+   }
+  },
+  "legs": {
+   "donor": 26245,
+   "male": "legs-m.bin",
+   "female": "legs-f.bin",
+   "inventory": "legs-i.bin",
+   "icon": {
+    "zoom": 1990,
+    "angles": [
+     435,
+     0,
+     0
+    ],
+    "offset": [
+     6,
+     0
+    ]
+   }
+  }
+ },
+ "style": "magic",
+ "wear": {
+  "hands": 6922,
+  "feet": 6920
+ },
+ "peers": {
+  "Infinity": [
+   6918,
+   6916,
+   6924
+  ],
+  "Virtus": [
+   26241,
+   26243,
+   26245
+  ],
+  "Dagon'hai": [
+   24288,
+   24291,
+   24294
+  ]
+ }
+}

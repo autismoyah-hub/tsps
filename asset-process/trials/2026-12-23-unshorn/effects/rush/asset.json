@@ -1,0 +1,131 @@
+{
+ "name": "The lane",
+ "kind": "effect",
+ "build": "build.py",
+ "parts": {
+  "lane0": {
+   "model": "lane0.bin",
+   "clip": "clips/lane0/lane0",
+   "ambient": 35,
+   "contrast": 0,
+   "peers": [
+    2335,
+    1447,
+    3416
+   ],
+   "area": true
+  },
+  "lane1": {
+   "model": "lane1.bin",
+   "clip": "clips/lane1/lane1",
+   "ambient": 35,
+   "contrast": 0,
+   "peers": [
+    2335,
+    1447,
+    3416
+   ],
+   "area": true
+  },
+  "lane2": {
+   "model": "lane2.bin",
+   "clip": "clips/lane2/lane2",
+   "ambient": 35,
+   "contrast": 0,
+   "peers": [
+    2335,
+    1447,
+    3416
+   ],
+   "area": true
+  },
+  "lane3": {
+   "model": "lane3.bin",
+   "clip": "clips/lane3/lane3",
+   "ambient": 35,
+   "contrast": 0,
+   "peers": [
+    2335,
+    1447,
+    3416
+   ],
+   "area": true
+  },
+  "dust0": {
+   "model": "dust0.bin",
+   "clip": "clips/dust0/dust0",
+   "ambient": 35,
+   "contrast": 30,
+   "peers": [
+    3255,
+    1600,
+    1556
+   ],
+   "area": true
+  },
+  "dust1": {
+   "model": "dust1.bin",
+   "clip": "clips/dust1/dust1",
+   "ambient": 35,
+   "contrast": 30,
+   "peers": [
+    3255,
+    1600,
+    1556
+   ],
+   "area": true
+  },
+  "dust2": {
+   "model": "dust2.bin",
+   "clip": "clips/dust2/dust2",
+   "ambient": 35,
+   "contrast": 30,
+   "peers": [
+    3255,
+    1600,
+    1556
+   ],
+   "area": true
+  },
+  "dust3": {
+   "model": "dust3.bin",
+   "clip": "clips/dust3/dust3",
+   "ambient": 35,
+   "contrast": 30,
+   "peers": [
+    3255,
+    1600,
+    1556
+   ],
+   "area": true
+  }
+ },
+ "attack": {
+  "caster": "../../boss/low",
+  "seq": [
+   [
+    "rush_warn",
+    0
+   ],
+   [
+    "rush",
+    150
+   ]
+  ],
+  "distance": 2,
+  "play": [
+   [
+    "lane0",
+    0,
+    "caster"
+   ],
+   [
+    "dust0",
+    154,
+    "caster"
+   ]
+  ],
+  "land": 157,
+  "dist": 2200
+ }
+}

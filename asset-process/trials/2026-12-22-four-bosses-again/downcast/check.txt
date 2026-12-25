@@ -1,0 +1,92 @@
+The Downcast {'tris': 1858, 'verts': 1031, 'shells': 40, 'shells_1pct': 10, 'open_edges': 290, 'bad_edges': 21} inward folds 0.025 crossing faces at rest 675
+how it is made (new real creatures, tenth to ninetieth): loose 0.37 (0.00 to 0.52); ringed 0.06 (0.03 to 0.12); six 0.41 (0.27 to 0.41); hubs 0.07 (0.08 to 0.17); lower leg 10 corners, fills 0.66 of its box (slim beasts 4 to 6 corners; a diamond fills .50)
+paint: from face to face inside one paint the lightness jumps 1.5 steps; new real ones of two and three tiles 0.4 to 2.0, the middle one 1.1
+   146 crossings between head and head near (x, up, back) [41, 95, -161], both sides together
+   104 crossings between head and jaw near (x, up, back) [35, 180, -178], both sides together
+   67 crossings between footL and footL near (x, up, back) [166, 791, -11], both sides together
+   67 crossings between footR and footR near (x, up, back) [163, 790, -11], both sides together
+   54 crossings between chest and head near (x, up, back) [46, 192, -89], both sides together
+   40 crossings between head and hair near (x, up, back) [45, 50, -93], both sides together
+what gives ours away in a blind line-up (craft/blind.md), against 110 real creatures and the peers:
+  ok   separate pieces 9, the largest 75% of the surface; 6 real in 10 are one piece, 9 in 10 have 15 or fewer; peers: Avatar of Creation 1, Avatar of Destruction 3, The Inadequacy 1
+  ok   5% of the surface in patches of paint too small to be a field; real: middle 6%, nine in ten under 21%; peers: Avatar of Creation 0.07, Avatar of Destruction 0.04, The Inadequacy 0.14
+  ok   ground shadow no; 1 real in 3 has one; peers: Avatar of Creation False, Avatar of Destruction False, The Inadequacy False
+
+idle: 120 cycles, 24 keys {'stretch_p99': 1.31, 'over_2x': 1, 'widest': 0.039, 'lowest': [-3.0, 5.0], 'worst': [{'key': 15, 'labels': ['thighL', 'shinL'], 'rest': 45.3, 'opens': 32.1}, {'key': 14, 'labels': ['thighL', 'shinL'], 'rest': 4.0, 'opens': 27.1}], 'folded_over': 13, 'folded_at': 'key 5: handL 3, thighL/shinL 3, handR 3'}
+   real 10520: over_2x 2 widest 0.051 folded 8 lowest [-4.0, 2.0]
+   real 10521: over_2x 29 widest 0.103 folded 74 lowest [-17.0, -6.0]
+   real 3473: over_2x 119 widest 0.123 folded 93 lowest [-2.0, 0.0]
+   crossing faces 339 at key 10 ; most: head and jaw 103, chest and head 58, head and head 54, head and hair 34
+   real worst 357
+
+walk: 60 cycles, 20 keys {'stretch_p99': 1.92, 'over_2x': 11, 'widest': 0.074, 'lowest': [-11.0, 7.0], 'worst': [{'key': 3, 'labels': ['chest', 'armR'], 'rest': 40.3, 'opens': 61.0}, {'key': 13, 'labels': ['chest', 'armL'], 'rest': 40.3, 'opens': 58.9}, {'key': 11, 'labels': ['thighL', 'shinL'], 'rest': 45.3, 'opens': 44.9}, {'key': 1, 'labels': ['thighR', 'shinR'], 'rest': 45.3, 'opens': 44.9}, {'key': 11, 'labels': ['thighL', 'shinL'], 'rest': 4.0, 'opens': 41.3}, {'key': 1, 'labels': ['thighR', 'shinR'], 'rest': 4.0, 'opens': 40.4}], 'folded_over': 23, 'folded_at': 'key 3: armR 5, thighL/shinL 3, thighR/shinR 3', 'slip': {'travel': 4, 'planted_speed_by_foot': [3.83, 4.0]}}
+   real 10520: over_2x 17 widest 0.082 folded 15 lowest [-31.0, 5.0] slip [18.42, 9.54, 12.5, 10.58, 17.83, 12.17, 0.17, 10.62, 10.92, 9.96, None, None]
+   real 10521: over_2x 89 widest 0.139 folded 92 lowest [-19.0, 5.0] slip [None, 3.38, 4.9, 4.31, 5.46, 3.38]
+   real 3473: over_2x 119 widest 0.123 folded 93 lowest [-2.0, 0.0] slip []
+   crossing faces 383 at key 11 ; most: head and jaw 113, head and hair 58, chest and head 52, head and head 45
+   under the floor: hair -11 at key 11, handL -9 at key 13
+   real worst 357
+
+attack: 68 cycles, 22 keys {'stretch_p99': 2.74, 'over_2x': 53, 'widest': 0.075, 'lowest': [-23.0, 11.0], 'worst': [{'key': 14, 'labels': ['chest', 'armR'], 'rest': 32.9, 'opens': 61.7}, {'key': 12, 'labels': ['chest', 'armL'], 'rest': 32.9, 'opens': 59.7}, {'key': 3, 'labels': ['thighR', 'shinR'], 'rest': 4.0, 'opens': 59.1}, {'key': 12, 'labels': ['chest', 'armL'], 'rest': 78.9, 'opens': 57.8}, {'key': 3, 'labels': ['thighR', 'shinR'], 'rest': 45.3, 'opens': 57.1}, {'key': 12, 'labels': ['chest', 'armL'], 'rest': 71.5, 'opens': 56.4}], 'folded_over': 39, 'folded_at': 'key 14: handR 6, belly 5, armL 4'}
+   real 10520: over_2x 17 widest 0.082 folded 15 lowest [-31.0, 5.0] slip [18.42, 9.54, 12.5, 10.58, 17.83, 12.17, 0.17, 10.62, 10.92, 9.96, None, None]
+   real 10521: over_2x 89 widest 0.139 folded 92 lowest [-19.0, 5.0] slip [None, 3.38, 4.9, 4.31, 5.46, 3.38]
+   real 3473: over_2x 119 widest 0.123 folded 93 lowest [-2.0, 0.0] slip []
+   crossing faces 431 at key 12 ; most: head and hair 51, chest and head 49, belly and jaw 42, head and head 36
+   strike: the furthest point moves 0.96 body heights in one key, at cycle 31 (46% of the clip); at most 0.44 a key before it. Real ones measured: 0.23 to 1.06
+   it lands 73 to 132 units over the floor (a player is 190 tall), 2.7 tiles in front of its middle; its own edge is at 2.5, the player stands on the tile beyond
+   weight: half of the body gets 0.12 body heights from its stand, 1.5% a cycle; the foot that moves most 0.07. Half of the real ones with two legs: 0.14 to 0.42, 0.6 to 2.1%, 0.01 to 0.35
+   under the floor: head -23 at key 12, hair -19 at key 12
+   real worst 357
+
+whirl: 90 cycles, 27 keys {'stretch_p99': 1.9, 'over_2x': 17, 'widest': 0.097, 'lowest': [-6.0, 5.0], 'worst': [{'key': 14, 'labels': ['chest', 'armR'], 'rest': 40.3, 'opens': 80.0}, {'key': 12, 'labels': ['chest', 'armL'], 'rest': 40.3, 'opens': 75.8}, {'key': 14, 'labels': ['chest', 'armR'], 'rest': 32.9, 'opens': 54.2}, {'key': 18, 'labels': ['foreR', 'handR'], 'rest': 20.6, 'opens': 51.2}, {'key': 8, 'labels': ['foreL', 'handL'], 'rest': 20.6, 'opens': 49.1}, {'key': 19, 'labels': ['chest', 'armR'], 'rest': 72.6, 'opens': 48.9}], 'folded_over': 20, 'folded_at': 'key 18: armL 4, foreL/handL 4, chest/armL 2'}
+   real 10520: over_2x 17 widest 0.082 folded 15 lowest [-31.0, 5.0] slip [18.42, 9.54, 12.5, 10.58, 17.83, 12.17, 0.17, 10.62, 10.92, 9.96, None, None]
+   real 10521: over_2x 89 widest 0.139 folded 92 lowest [-19.0, 5.0] slip [None, 3.38, 4.9, 4.31, 5.46, 3.38]
+   real 3473: over_2x 119 widest 0.123 folded 93 lowest [-2.0, 0.0] slip []
+   crossing faces 333 at key 0 ; most: head and jaw 104, chest and head 54, head and head 43, head and hair 40
+   real worst 357
+
+warn: 150 cycles, 43 keys {'stretch_p99': 2.24, 'over_2x': 30, 'widest': 0.118, 'lowest': [-16.0, 297.0], 'worst': [{'key': 40, 'labels': ['chest', 'armR'], 'rest': 32.9, 'opens': 96.8}, {'key': 37, 'labels': ['chest', 'armL'], 'rest': 32.9, 'opens': 94.2}, {'key': 34, 'labels': ['chest', 'armR'], 'rest': 40.3, 'opens': 87.3}, {'key': 34, 'labels': ['chest', 'armL'], 'rest': 40.3, 'opens': 85.7}, {'key': 36, 'labels': ['chest', 'armR'], 'rest': 78.9, 'opens': 76.8}, {'key': 37, 'labels': ['chest', 'armL'], 'rest': 78.9, 'opens': 75.0}], 'folded_over': 42, 'folded_at': 'key 34: armL 5, armR 5, hair 3'}
+   real 10520: over_2x 17 widest 0.082 folded 15 lowest [-31.0, 5.0] slip [18.42, 9.54, 12.5, 10.58, 17.83, 12.17, 0.17, 10.62, 10.92, 9.96, None, None]
+   real 10521: over_2x 89 widest 0.139 folded 92 lowest [-19.0, 5.0] slip [None, 3.38, 4.9, 4.31, 5.46, 3.38]
+   real 3473: over_2x 119 widest 0.123 folded 93 lowest [-2.0, 0.0] slip []
+   crossing faces 497 at key 18 ; most: chest and head 73, head and head 53, chest and jaw 43, head and hair 39
+   under the floor: hair -16 at key 9
+   real worst 357
+
+slam: 100 cycles, 37 keys {'stretch_p99': 2.57, 'over_2x': 61, 'widest': 0.144, 'lowest': [-12.0, 16.0], 'worst': [{'key': 26, 'labels': ['chest', 'armR'], 'rest': 32.9, 'opens': 118.4}, {'key': 1, 'labels': ['chest', 'armL'], 'rest': 32.9, 'opens': 103.5}, {'key': 23, 'labels': ['shL', 'armL'], 'rest': 41.2, 'opens': 92.4}, {'key': 25, 'labels': ['belly', 'hips'], 'rest': 21.7, 'opens': 90.7}, {'key': 25, 'labels': ['belly', 'hips'], 'rest': 23.0, 'opens': 90.6}, {'key': 6, 'labels': ['hips', 'thighL'], 'rest': 68.2, 'opens': 89.7}], 'folded_over': 40, 'folded_at': 'key 1: armL 5, armR 5, belly 4'}
+   real 10520: over_2x 17 widest 0.082 folded 15 lowest [-31.0, 5.0] slip [18.42, 9.54, 12.5, 10.58, 17.83, 12.17, 0.17, 10.62, 10.92, 9.96, None, None]
+   real 10521: over_2x 89 widest 0.139 folded 92 lowest [-19.0, 5.0] slip [None, 3.38, 4.9, 4.31, 5.46, 3.38]
+   real 3473: over_2x 119 widest 0.123 folded 93 lowest [-2.0, 0.0] slip []
+   crossing faces 665 at key 26 ; most: head and handL 108, chest and head 56, thighR and shinR 44, head and head 43
+   strike: the furthest point moves 0.53 body heights in one key, at cycle 2 (2% of the clip); at most 0.53 a key before it. Real ones measured: 0.23 to 1.06
+   it lands 56 to 109 units over the floor (a player is 190 tall), 0.9 tiles in front of its middle; its own edge is at 2.5, the player stands on the tile beyond
+   weight: half of the body gets 0.71 body heights from its stand, 1.9% a cycle; the foot that moves most 0.99. Half of the real ones with two legs: 0.14 to 0.42, 0.6 to 2.1%, 0.01 to 0.35
+   under the floor: footL -12 at key 18, footR -10 at key 1
+   real worst 357
+
+defend: 48 cycles, 12 keys {'stretch_p99': 1.54, 'over_2x': 2, 'widest': 0.046, 'lowest': [-2.0, 3.0], 'worst': [{'key': 2, 'labels': ['thighL', 'shinL'], 'rest': 45.3, 'opens': 38.1}, {'key': 2, 'labels': ['thighL', 'shinL'], 'rest': 4.0, 'opens': 34.9}, {'key': 2, 'labels': ['chest', 'armR'], 'rest': 32.9, 'opens': 28.7}, {'key': 2, 'labels': ['hips', 'thighL'], 'rest': 50.3, 'opens': 28.4}, {'key': 2, 'labels': ['thighR', 'shinR'], 'rest': 45.3, 'opens': 26.1}, {'key': 2, 'labels': ['hips', 'thighR'], 'rest': 67.8, 'opens': 25.9}], 'folded_over': 19, 'folded_at': 'key 4: armR 4, thighL/shinL 3, belly 2'}
+   real 10520: over_2x 17 widest 0.082 folded 15 lowest [-31.0, 5.0] slip [18.42, 9.54, 12.5, 10.58, 17.83, 12.17, 0.17, 10.62, 10.92, 9.96, None, None]
+   real 10521: over_2x 89 widest 0.139 folded 92 lowest [-19.0, 5.0] slip [None, 3.38, 4.9, 4.31, 5.46, 3.38]
+   real 3473: over_2x 119 widest 0.123 folded 93 lowest [-2.0, 0.0] slip []
+   crossing faces 323 at key 0 ; most: head and jaw 104, chest and head 54, head and head 43, head and hair 40
+   real worst 357
+
+death: 205 cycles, 52 keys {'stretch_p99': 2.18, 'over_2x': 27, 'widest': 0.087, 'lowest': [-12.0, 24.0], 'worst': [{'key': 17, 'labels': ['chest', 'armL'], 'rest': 32.9, 'opens': 71.4}, {'key': 17, 'labels': ['chest', 'armL'], 'rest': 40.3, 'opens': 67.4}, {'key': 8, 'labels': ['chest', 'armR'], 'rest': 32.9, 'opens': 56.3}, {'key': 26, 'labels': ['thighR', 'shinR'], 'rest': 4.0, 'opens': 50.6}, {'key': 26, 'labels': ['thighR', 'shinR'], 'rest': 45.3, 'opens': 50.3}, {'key': 8, 'labels': ['armR', 'foreR'], 'rest': 11.7, 'opens': 50.1}], 'folded_over': 31, 'folded_at': 'key 14: hips 4, armL 4, thighL/shinL 4'}
+   real 10520: over_2x 17 widest 0.082 folded 15 lowest [-31.0, 5.0] slip [18.42, 9.54, 12.5, 10.58, 17.83, 12.17, 0.17, 10.62, 10.92, 9.96, None, None]
+   real 10521: over_2x 89 widest 0.139 folded 92 lowest [-19.0, 5.0] slip [None, 3.38, 4.9, 4.31, 5.46, 3.38]
+   real 3473: over_2x 119 widest 0.123 folded 93 lowest [-2.0, 0.0] slip []
+   crossing faces 335 at key 15 ; most: chest and head 53, head and head 51, chest and jaw 50, head and hair 32
+   ends at 32% of standing height (its highest point, a thing on its back included); the peers: Avatar of Creation 0%, Avatar of Destruction 0%, The Inadequacy 0%
+   under the floor: hair -12 at key 8
+   real worst 357
+
+joins (the client cuts from one pose to the next, it never blends): idle moves at most 40 units between its own keys
+   idle to walk: 228 to 326 units; walk back to the first idle pose: 292
+   idle to attack: 0 to 136 units; attack back to the first idle pose: 162
+   idle to whirl: 31 to 82 units; whirl back to the first idle pose: 68
+   idle to warn: 48 to 97 units; warn back to the first idle pose: 878
+   idle to slam: 874 to 894 units; slam back to the first idle pose: 50
+   idle to defend: 35 to 86 units; defend back to the first idle pose: 59
+   idle to death: 35 to 86 units; death back to the first idle pose: 849
+
+BAD 290 open edges: holes, unless they are meant sheets or pieces rooted in the skin

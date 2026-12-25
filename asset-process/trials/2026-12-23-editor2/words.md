@@ -1,0 +1,20 @@
+| File | Words before | Words after |
+| --- | --- | --- |
+| START.md | 924 | 940 |
+| METHOD.md | 1449 | 1449 |
+| craft/blind.md | 3236 | 3267 |
+| craft/boss.md | 2362 | 2349 |
+| craft/creature.md | 4901 | 4894 |
+| craft/effect.md | 2562 | 2539 |
+| craft/encounter.md | 1329 | 1306 |
+| craft/figure.md | 879 | 876 |
+| craft/gear.md | 2879 | 2867 |
+| craft/ideas.md | 2127 | 2088 |
+| craft/interface.md | 2209 | 2197 |
+| craft/motion.md | 3758 | 4012 |
+| craft/object.md | 2046 | 2035 |
+| craft/player-motion.md | 1966 | 1966 |
+| craft/room.md | 4548 | 4523 |
+| craft/sculpt.md | 1371 | 1371 |
+| craft/server.md | 4195 | 4074 |
+| **all** | **42741** | **42753** |

@@ -1,0 +1,13 @@
+The picture you were given shows four game creatures, numbered 1 to 4 from top to bottom. Each has two strips of the same eight moments, from left to right in time (numbered 1 to 8): above from the side, below as a player sees it. All four do the same kind of thing: they do the big thing they do now and then: a slam, a cast, a roar, a breath, with its wind-up and its way back (pure waiting has been cut out). Three of these four were animated by Jagex for Old School RuneScape, one was not. All are drawn by the same game client in the same light.
+
+Whose MOVEMENT is not by Jagex, how sure are you, and what gives it away?
+
+Judge how it moves: what leads and what follows, where the weight goes, what the feet, back, head and tail do, how the time is spread over the eight moments, whether it has force and character. How the model is cut or painted is not the question, and what kind of creature it is says nothing. Never answer from recognising a creature or its name. Look at the picture once or as often as you like; apart from this text and the one picture open no file, use no other tool, search nothing.
+
+Answer in exactly this form and nothing else:
+PICK: <1, 2, 3 or 4>
+SURE: <0 to 100; 25 is a pure guess>
+WHY: <one or two sentences: what in the movement gives it away, naming the moments and the part>
+SECOND: <the number you would pick next> 
+
+If you cut out or enlarge a part, save it only in your own scratch folder under a name that begins with the picture's code.

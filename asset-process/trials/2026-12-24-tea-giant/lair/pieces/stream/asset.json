@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Tea", "size": [1, 1], "shape": 10, "ambient": 40, "contrast": 20, "models": ["model.bin"], "peers": [], "solid": false, "random_start": false, "clips": {}, "states": {"on": {"models": ["on.bin"], "clips": {"idle": "clips/run"}}}}

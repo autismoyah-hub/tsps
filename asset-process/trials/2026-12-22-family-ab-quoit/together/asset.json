@@ -1,0 +1,1 @@
+{"name": "Quoit: young, grown, old", "kind": "creature", "size": 3, "scale": [128, 128], "ambient": 30, "contrast": 25, "build": "build.py", "models": ["model.bin"], "peers": [13812], "clips": {}}

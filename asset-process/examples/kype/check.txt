@@ -1,0 +1,80 @@
+Kype {'tris': 1146, 'verts': 628, 'shells': 26, 'shells_1pct': 4, 'open_edges': 86, 'bad_edges': 0} inward folds 0.057 crossing faces at rest 269
+how it is made (new real creatures, tenth to ninetieth): loose 0.15 (0.00 to 0.52); ringed 0.02 (0.03 to 0.12); six 0.47 (0.27 to 0.41) <- a lattice: knit; hubs 0.08 (0.08 to 0.17); lower leg 8 corners, fills 0.61 of its box (slim beasts 4 to 6 corners; a diamond fills .50)
+   62 crossings between head and head near (x, up, back) [15, 128, -133], both sides together
+   39 crossings between jaw and jaw near (x, up, back) [18, 107, -125], both sides together
+   35 crossings between head and jaw near (x, up, back) [14, 122, -88], both sides together
+   30 crossings between handL and handL near (x, up, back) [117, 15, -78], both sides together
+   30 crossings between handR and handR near (x, up, back) [117, 15, -78], both sides together
+   27 crossings between tail3 and tail3 near (x, up, back) [1, 27, 225], both sides together
+what gives ours away in a blind line-up (craft/blind.md), against 110 real creatures and the peers:
+  ok   separate pieces 8, the largest 79% of the surface; 6 real in 10 are one piece, 9 in 10 have 15 or fewer; peers: Elder aquanite 6, Insatiable Bloodveld 2, Kurask 3
+  ok   20% of the surface in patches of paint too small to be a field; real: middle 16%, nine in ten under 28%; peers: Elder aquanite 0.2, Insatiable Bloodveld 0.23, Kurask 0.02
+  ok   ground shadow no; 1 real in 3 has one; peers: Elder aquanite True, Insatiable Bloodveld True, Kurask False
+
+idle: 128 cycles, 32 keys {'stretch_p99': 1.56, 'over_2x': 4, 'widest': 0.049, 'lowest': [-3.0, 4.0], 'worst': [{'key': 14, 'labels': ['neck', 'gillR'], 'rest': 13.3, 'opens': 23.3}, {'key': 14, 'labels': ['neck', 'gillR'], 'rest': 18.1, 'opens': 21.7}, {'key': 25, 'labels': ['neck', 'gillR'], 'rest': 33.0, 'opens': 19.6}, {'key': 4, 'labels': ['neck', 'gillL'], 'rest': 13.3, 'opens': 19.1}, {'key': 14, 'labels': ['neck', 'gillL'], 'rest': 33.0, 'opens': 18.8}, {'key': 25, 'labels': ['neck', 'gillL'], 'rest': 18.1, 'opens': 18.2}], 'folded_over': 9}
+   real 15502: over_2x 40 widest 0.096 folded 59 lowest [-1.3, 0.0]
+   real 7397: over_2x 5 widest 0.072 folded 3 lowest [-15.0, -1.0]
+   real 410: over_2x 0 widest 0.046 folded 0 lowest [-4.3, 0.0]
+   crossing faces 91 at key 13 ; most: head and jaw 30, neck and jaw 10, loin and dorsal 9, chest and gillL 6
+   real worst 216
+
+walk: 48 cycles, 16 keys {'stretch_p99': 2.21, 'over_2x': 2, 'widest': 0.051, 'lowest': [-8.0, 8.0], 'worst': [{'key': 11, 'labels': ['shldR', 'armR'], 'rest': 40.9, 'opens': 24.3}, {'key': 11, 'labels': ['shldR', 'armR'], 'rest': 34.5, 'opens': 23.9}, {'key': 11, 'labels': ['shldR', 'armR'], 'rest': 38.7, 'opens': 21.8}, {'key': 12, 'labels': ['shldR', 'armR'], 'rest': 44.6, 'opens': 21.1}, {'key': 13, 'labels': ['neck', 'gillR'], 'rest': 13.3, 'opens': 21.0}, {'key': 12, 'labels': ['shldL', 'armL'], 'rest': 40.9, 'opens': 20.7}], 'folded_over': 30, 'slip': {'travel': 4, 'planted_speed_by_foot': [None, None, 4.67, 4.17, 3.75, 4.0, 3.73, 4.25]}}
+   real 15502: over_2x 110 widest 0.181 folded 49 lowest [-30.5, 0.0] slip [None, 2.73, 5.31, None, 6.25, 5.53, 5.58, 5.15, None, None, None, 3.32, 5.31]
+   real 7397: over_2x 2 widest 0.071 folded 8 lowest [-28.0, -11.0] slip [None, None, None, 1.56, 1.0, None, None, None, 1.55, 2.81, 2.93, 2.92, 3.6, 5.6, 1.4, 3.67]
+   real 410: over_2x 7 widest 0.103 folded 4 lowest [-7.2, 7.2] slip [None, None, 4.05, 4.34, 4.05, 4.34, None, None, None]
+   crossing faces 132 at key 11 ; most: armR and foreR 27, head and jaw 25, armL and foreL 20, neck and jaw 11
+   real worst 232
+
+attack: 71 cycles, 19 keys {'stretch_p99': 2.32, 'over_2x': 7, 'widest': 0.057, 'lowest': [-8.0, 38.0], 'worst': [{'key': 8, 'labels': ['neck', 'gillR'], 'rest': 13.3, 'opens': 27.1}, {'key': 8, 'labels': ['neck', 'gillL'], 'rest': 13.3, 'opens': 25.7}, {'key': 8, 'labels': ['neck', 'gillR'], 'rest': 33.0, 'opens': 23.1}, {'key': 8, 'labels': ['neck', 'gillL'], 'rest': 33.0, 'opens': 20.5}, {'key': 7, 'labels': ['neck', 'gillR'], 'rest': 18.1, 'opens': 20.2}, {'key': 10, 'labels': ['neck', 'head'], 'rest': 3.0, 'opens': 20.1}], 'folded_over': 26}
+   real 15502: over_2x 110 widest 0.181 folded 49 lowest [-30.5, 0.0] slip [None, 2.73, 5.31, None, 6.25, 5.53, 5.58, 5.15, None, None, None, 3.32, 5.31]
+   real 7397: over_2x 2 widest 0.071 folded 8 lowest [-28.0, -11.0] slip [None, None, None, 1.56, 1.0, None, None, None, 1.55, 2.81, 2.93, 2.92, 3.6, 5.6, 1.4, 3.67]
+   real 410: over_2x 7 widest 0.103 folded 4 lowest [-7.2, 7.2] slip [None, None, 4.05, 4.34, 4.05, 4.34, None, None, None]
+   crossing faces 158 at key 3 ; most: head and jaw 81, chest and gillL 11, loin and dorsal 10, neck and jaw 9
+   strike: the furthest point moves 0.64 body heights in one key, at cycle 31 (44% of the clip); at most 0.4 a key before it. Real ones measured: 0.23 to 1.06
+   weight: half of the body gets 0.48 body heights from its stand, 2.6% a cycle; the foot that moves most 0.69. Half of the real ones with two legs: 0.14 to 0.42, 0.6 to 2.1%, 0.01 to 0.35
+   real worst 232
+
+block: 48 cycles, 12 keys {'stretch_p99': 2.24, 'over_2x': 11, 'widest': 0.076, 'lowest': [-6.0, 2.0], 'worst': [{'key': 3, 'labels': ['neck', 'gillL'], 'rest': 13.3, 'opens': 35.9}, {'key': 2, 'labels': ['neck', 'gillL'], 'rest': 33.0, 'opens': 34.1}, {'key': 2, 'labels': ['neck', 'gillR'], 'rest': 32.6, 'opens': 29.5}, {'key': 2, 'labels': ['neck', 'gillL'], 'rest': 18.1, 'opens': 26.6}, {'key': 2, 'labels': ['neck', 'gillR'], 'rest': 12.5, 'opens': 24.2}, {'key': 2, 'labels': ['neck', 'head'], 'rest': 6.0, 'opens': 23.1}], 'folded_over': 26}
+   real 15502: over_2x 110 widest 0.181 folded 49 lowest [-30.5, 0.0] slip [None, 2.73, 5.31, None, 6.25, 5.53, 5.58, 5.15, None, None, None, 3.32, 5.31]
+   real 7397: over_2x 2 widest 0.071 folded 8 lowest [-28.0, -11.0] slip [None, None, None, 1.56, 1.0, None, None, None, 1.55, 2.81, 2.93, 2.92, 3.6, 5.6, 1.4, 3.67]
+   real 410: over_2x 7 widest 0.103 folded 4 lowest [-7.2, 7.2] slip [None, None, 4.05, 4.34, 4.05, 4.34, None, None, None]
+   crossing faces 107 at key 2 ; most: head and jaw 21, gillR and shldR 12, neck and jaw 12, armR and foreR 9
+   real worst 232
+
+death: 156 cycles, 34 keys {'stretch_p99': 2.96, 'over_2x': 21, 'widest': 0.119, 'lowest': [-11.0, 14.0], 'worst': [{'key': 24, 'labels': ['neck', 'head'], 'rest': 6.0, 'opens': 56.4}, {'key': 23, 'labels': ['neck', 'head'], 'rest': 5.9, 'opens': 49.7}, {'key': 25, 'labels': ['neck', 'gillR'], 'rest': 13.3, 'opens': 49.1}, {'key': 24, 'labels': ['neck', 'head'], 'rest': 3.0, 'opens': 48.0}, {'key': 28, 'labels': ['neck', 'gillL'], 'rest': 12.5, 'opens': 47.0}, {'key': 24, 'labels': ['neck', 'head'], 'rest': 4.1, 'opens': 47.0}], 'folded_over': 54}
+   real 15502: over_2x 110 widest 0.181 folded 49 lowest [-30.5, 0.0] slip [None, 2.73, 5.31, None, 6.25, 5.53, 5.58, 5.15, None, None, None, 3.32, 5.31]
+   real 7397: over_2x 2 widest 0.071 folded 8 lowest [-28.0, -11.0] slip [None, None, None, 1.56, 1.0, None, None, None, 1.55, 2.81, 2.93, 2.92, 3.6, 5.6, 1.4, 3.67]
+   real 410: over_2x 7 widest 0.103 folded 4 lowest [-7.2, 7.2] slip [None, None, 4.05, 4.34, 4.05, 4.34, None, None, None]
+   crossing faces 285 at key 28 ; most: chest and head 35, armL and foreL 30, shldL and foreL 25, head and jaw 23
+   ends at 60% of standing height (its highest point, a thing on its back included); the peers: Elder aquanite 66%, Insatiable Bloodveld 99%, Kurask 74%
+   under the floor: handL -11 at key 22
+   real worst 232
+
+joins (the client cuts from one pose to the next, it never blends): idle moves at most 85 units between its own keys
+   idle to walk: 39 to 116 units; walk back to the first idle pose: 75
+   idle to attack: 9 to 66 units; attack back to the first idle pose: 20
+   idle to block: 9 to 66 units; block back to the first idle pose: 19
+   idle to death: 0 to 81 units; death back to the first idle pose: 275
+
+BAD 86 open edges: holes, unless they are meant sheets or pieces rooted in the skin
+BAD death: 54 faces fold over, the peers at most 49
+measure           OURS            15502 Elder aqua  7397 Insatiable   410 Kurask        
+tris              1146            2044              1100              500               
+verts             628             978               565               259               
+inward            0.057           0.047             0.07              0.096             
+shells_1pct       4 <             2                 2                 1                 
+largest_share     0.751 <         0.973             0.973             0.98              
+open_edges        86 <            11                16                12                
+height            328.0           361.2             210.0             200.9             
+width             320.0 <         257.7             226.0             167.7             
+length            473.0 <         409.1             347.0             276.1             
+lowest            -0.0            -0.0              -2.0              -0.0              
+colours           24              15                25                11                
+colours_90        13 <            9                 10                5                 
+light_p10_50_90   [23, 39, 63]    [22, 33, 51]      [47, 61, 68]      [8, 10, 12]       
+fold_flat         0.095           0.145             0.083             0.118             
+fold_soft         0.289           0.28              0.319             0.189             
+fold_mid          0.264           0.225             0.35              0.36              
+fold_hard         0.24            0.275             0.174             0.292             
+same_colour_edges 0.683           0.752             0.608             0.837             
+median_edge       24.4            14.5              21.1              26.1              

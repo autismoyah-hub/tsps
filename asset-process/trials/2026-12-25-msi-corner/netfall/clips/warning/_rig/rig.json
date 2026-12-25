@@ -1,0 +1,115 @@
+{
+ "name": "warning",
+ "base_id": 9000,
+ "groups": 13,
+ "joints": {
+  "mesh": {
+   "parent": "floor",
+   "origin": 0,
+   "pivot_labels": [
+    4
+   ],
+   "own_labels": [
+    3,
+    4
+   ],
+   "channels": {
+    "turn": {
+     "group": 1,
+     "kind": "turn",
+     "labels": 2
+    },
+    "scale": {
+     "group": 2,
+     "kind": "scale",
+     "labels": 2
+    },
+    "move": {
+     "group": 3,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "edge": {
+   "parent": "floor",
+   "origin": 4,
+   "pivot_labels": [
+    6
+   ],
+   "own_labels": [
+    5,
+    6
+   ],
+   "channels": {
+    "turn": {
+     "group": 5,
+     "kind": "turn",
+     "labels": 2
+    },
+    "scale": {
+     "group": 6,
+     "kind": "scale",
+     "labels": 2
+    },
+    "move": {
+     "group": 7,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "floor": {
+   "parent": null,
+   "origin": 8,
+   "pivot_labels": [
+    2
+   ],
+   "own_labels": [
+    1,
+    2
+   ],
+   "channels": {
+    "turn": {
+     "group": 9,
+     "kind": "turn",
+     "labels": 6
+    },
+    "move": {
+     "group": 10,
+     "kind": "move",
+     "labels": 6
+    },
+    "fade_mesh": {
+     "group": 11,
+     "kind": "alpha",
+     "labels": 1
+    },
+    "fade_edge": {
+     "group": 12,
+     "kind": "alpha",
+     "labels": 1
+    }
+   }
+  }
+ },
+ "labels": {
+  "floor": 1,
+  "@floor": 2,
+  "mesh": 3,
+  "@mesh": 4,
+  "edge": 5,
+  "@edge": 6
+ },
+ "face_labels": {},
+ "order": {
+  "child-first": 2
+ },
+ "kinds": {
+  "origin": 3,
+  "turn": 3,
+  "scale": 2,
+  "move": 3,
+  "alpha": 2
+ }
+}

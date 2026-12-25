@@ -1,0 +1,11 @@
+The picture shows four places of a game's world, numbered 1 to 4: fields and pastures in the open country, each from two cameras, empty. Three of these four stand in Old School RuneScape's own world as Jagex built them; one was made or changed by somebody else. All are drawn by the same game client.
+
+Which one is not Jagex's own, how sure are you, and what gives it away?
+
+Judge how it is laid out, built and painted. Never answer from knowing where a place is, or from not knowing it. Look at the picture as often as you like; read nothing else. If you cut out or enlarge a part, save it only in your own scratch folder under a name that begins with the picture's code.
+
+Answer in exactly this form and nothing else:
+PICK: <1, 2, 3 or 4>
+SURE: <0 to 100; 25 is a pure guess>
+WHY: <one or two sentences: what gives it away, naming the places>
+SECOND: <the number you would pick next>

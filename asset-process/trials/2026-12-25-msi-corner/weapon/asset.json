@@ -1,0 +1,42 @@
+{
+ "name": "Eel gleave",
+ "kind": "gear",
+ "build": "build.py",
+ "slot": "weapon",
+ "donor": 1249,
+ "male": "weapon-m.bin",
+ "female": "weapon-f.bin",
+ "inventory": "weapon-i.bin",
+ "wear": {
+  "hands": 7462,
+  "feet": 1061,
+  "head": 1169,
+  "body": 6322,
+  "legs": 6324
+ },
+ "peers": {
+  "Dragon spear": 1249,
+  "Zamorakian spear": 11824,
+  "Dragon halberd": 3204,
+  "Crystal halberd": 23987
+ },
+ "anims": {
+  "stand": 813,
+  "walk": 1205,
+  "run": 2563,
+  "attack": 381,
+  "block": 383
+ },
+ "icon": {
+  "zoom": 3579,
+  "angles": [
+   1960,
+   112,
+   144
+  ],
+  "offset": [
+   22,
+   0
+  ]
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "name": "The Sand Warden",
+ "where": "An open pen",
+ "idea": "A gaoler in a red robe whose closed fingers are the bars, with the prisoner burning between them. He opens his hands and it is out; he turns them over and they are shut on you.",
+ "boss": {
+  "hitpoints": 360,
+  "level": 405,
+  "block": "defend"
+ },
+ "order": [
+  "fire",
+  "fire",
+  "lockup"
+ ],
+ "rest": 2,
+ "attacks": {
+  "fire": {
+   "style": "melee",
+   "max": 16,
+   "pray": "melee",
+   "answered": 5,
+   "who": "one",
+   "tell": "",
+   "reach": 2,
+   "ticks": 3,
+   "timeline": [
+    {
+     "tick": 0,
+     "do": "anim",
+     "clip": "attack"
+    },
+    {
+     "tick": 1,
+     "do": "damage",
+     "where": {
+      "beside": 2
+     }
+    }
+   ]
+  },
+  "lockup": {
+   "style": "typeless",
+   "max": 45,
+   "pray": null,
+   "who": "one",
+   "before": 4,
+   "tell": "His hands come apart on either side of you: two steps, out from between them!",
+   "ticks": 10,
+   "timeline": [
+    {
+     "tick": 0,
+     "do": "mark",
+     "as": "T",
+     "ahead": 4
+    },
+    {
+     "tick": 1,
+     "do": "anim",
+     "clip": "lockup_warn"
+    },
+    {
+     "tick": 1,
+     "do": "graphic",
+     "graphic": "mark",
+     "at": "T"
+    },
+    {
+     "tick": 6,
+     "do": "anim",
+     "clip": "lockup_hit"
+    },
+    {
+     "tick": 6,
+     "do": "graphic",
+     "graphic": "cell",
+     "at": "T",
+     "delay": 4
+    },
+    {
+     "tick": 6,
+     "do": "damage",
+     "where": {
+      "outline": [
+       [
+        -1.6,
+        -1.2
+       ],
+       [
+        1.6,
+        -1.2
+       ],
+       [
+        1.6,
+        1.2
+       ],
+       [
+        -1.6,
+        1.2
+       ]
+      ],
+      "of": "T"
+     }
+    },
+    {
+     "tick": 7,
+     "do": "anim",
+     "clip": "lockup_recover"
+    }
+   ]
+  }
+ },
+ "death": {
+  "ticks": 7
+ },
+ "respawn": 25,
+ "sounds": {
+  "attack": [
+   [
+    22,
+    10157,
+    15,
+    6
+   ]
+  ],
+  "lockup_warn": [
+   [
+    2,
+    10145,
+    15,
+    6
+   ]
+  ],
+  "lockup_hit": [
+   [
+    2,
+    10151,
+    16,
+    7
+   ]
+  ]
+ }
+}

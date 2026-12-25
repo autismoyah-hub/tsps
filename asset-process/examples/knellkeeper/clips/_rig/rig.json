@@ -1,0 +1,654 @@
+{
+ "name": "knellkeeper",
+ "base_id": 9000,
+ "groups": 77,
+ "joints": {
+  "bell": {
+   "parent": "chest",
+   "origin": 0,
+   "pivot_labels": [
+    8
+   ],
+   "own_labels": [
+    7,
+    8
+   ],
+   "channels": {
+    "turn": {
+     "group": 1,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 2,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "jaw": {
+   "parent": "head",
+   "origin": 3,
+   "pivot_labels": [
+    14
+   ],
+   "own_labels": [
+    13,
+    14
+   ],
+   "channels": {
+    "turn": {
+     "group": 4,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 5,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "earL": {
+   "parent": "head",
+   "origin": 6,
+   "pivot_labels": [
+    20
+   ],
+   "own_labels": [
+    19,
+    20
+   ],
+   "channels": {
+    "turn": {
+     "group": 7,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 8,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "earR": {
+   "parent": "head",
+   "origin": 9,
+   "pivot_labels": [
+    36
+   ],
+   "own_labels": [
+    35,
+    36
+   ],
+   "channels": {
+    "turn": {
+     "group": 10,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 11,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "head": {
+   "parent": "neck",
+   "origin": 12,
+   "pivot_labels": [
+    12
+   ],
+   "own_labels": [
+    11,
+    12
+   ],
+   "channels": {
+    "turn": {
+     "group": 13,
+     "kind": "turn",
+     "labels": 8
+    },
+    "move": {
+     "group": 14,
+     "kind": "move",
+     "labels": 8
+    }
+   }
+  },
+  "neck": {
+   "parent": "chest",
+   "origin": 15,
+   "pivot_labels": [
+    10
+   ],
+   "own_labels": [
+    9,
+    10
+   ],
+   "channels": {
+    "turn": {
+     "group": 16,
+     "kind": "turn",
+     "labels": 10
+    },
+    "move": {
+     "group": 17,
+     "kind": "move",
+     "labels": 10
+    }
+   }
+  },
+  "shL": {
+   "parent": "chest",
+   "origin": 18,
+   "pivot_labels": [
+    22
+   ],
+   "own_labels": [
+    21,
+    22
+   ],
+   "channels": {
+    "turn": {
+     "group": 19,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 20,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "handL": {
+   "parent": "foreL",
+   "origin": 21,
+   "pivot_labels": [
+    28
+   ],
+   "own_labels": [
+    27,
+    28
+   ],
+   "channels": {
+    "turn": {
+     "group": 22,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 23,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "foreL": {
+   "parent": "armL",
+   "origin": 24,
+   "pivot_labels": [
+    26
+   ],
+   "own_labels": [
+    25,
+    26
+   ],
+   "channels": {
+    "turn": {
+     "group": 25,
+     "kind": "turn",
+     "labels": 4
+    },
+    "move": {
+     "group": 26,
+     "kind": "move",
+     "labels": 4
+    }
+   }
+  },
+  "armL": {
+   "parent": "chest",
+   "origin": 27,
+   "pivot_labels": [
+    24
+   ],
+   "own_labels": [
+    23,
+    24
+   ],
+   "channels": {
+    "turn": {
+     "group": 28,
+     "kind": "turn",
+     "labels": 6
+    },
+    "move": {
+     "group": 29,
+     "kind": "move",
+     "labels": 6
+    }
+   }
+  },
+  "shR": {
+   "parent": "chest",
+   "origin": 30,
+   "pivot_labels": [
+    38
+   ],
+   "own_labels": [
+    37,
+    38
+   ],
+   "channels": {
+    "turn": {
+     "group": 31,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 32,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "handR": {
+   "parent": "foreR",
+   "origin": 33,
+   "pivot_labels": [
+    44
+   ],
+   "own_labels": [
+    43,
+    44
+   ],
+   "channels": {
+    "turn": {
+     "group": 34,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 35,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "foreR": {
+   "parent": "armR",
+   "origin": 36,
+   "pivot_labels": [
+    42
+   ],
+   "own_labels": [
+    41,
+    42
+   ],
+   "channels": {
+    "turn": {
+     "group": 37,
+     "kind": "turn",
+     "labels": 4
+    },
+    "move": {
+     "group": 38,
+     "kind": "move",
+     "labels": 4
+    }
+   }
+  },
+  "armR": {
+   "parent": "chest",
+   "origin": 39,
+   "pivot_labels": [
+    40
+   ],
+   "own_labels": [
+    39,
+    40
+   ],
+   "channels": {
+    "turn": {
+     "group": 40,
+     "kind": "turn",
+     "labels": 6
+    },
+    "move": {
+     "group": 41,
+     "kind": "move",
+     "labels": 6
+    }
+   }
+  },
+  "chest": {
+   "parent": "waist",
+   "origin": 42,
+   "pivot_labels": [
+    6
+   ],
+   "own_labels": [
+    5,
+    6
+   ],
+   "channels": {
+    "turn": {
+     "group": 43,
+     "kind": "turn",
+     "labels": 30
+    },
+    "move": {
+     "group": 44,
+     "kind": "move",
+     "labels": 30
+    }
+   }
+  },
+  "waist": {
+   "parent": "pelvis",
+   "origin": 45,
+   "pivot_labels": [
+    4
+   ],
+   "own_labels": [
+    3,
+    4
+   ],
+   "channels": {
+    "turn": {
+     "group": 46,
+     "kind": "turn",
+     "labels": 32
+    },
+    "move": {
+     "group": 47,
+     "kind": "move",
+     "labels": 32
+    }
+   }
+  },
+  "tail2": {
+   "parent": "tail1",
+   "origin": 48,
+   "pivot_labels": [
+    18
+   ],
+   "own_labels": [
+    17,
+    18
+   ],
+   "channels": {
+    "turn": {
+     "group": 49,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 50,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "tail1": {
+   "parent": "pelvis",
+   "origin": 51,
+   "pivot_labels": [
+    16
+   ],
+   "own_labels": [
+    15,
+    16
+   ],
+   "channels": {
+    "turn": {
+     "group": 52,
+     "kind": "turn",
+     "labels": 4
+    },
+    "move": {
+     "group": 53,
+     "kind": "move",
+     "labels": 4
+    }
+   }
+  },
+  "footL": {
+   "parent": "shinL",
+   "origin": 54,
+   "pivot_labels": [
+    34
+   ],
+   "own_labels": [
+    33,
+    34
+   ],
+   "channels": {
+    "turn": {
+     "group": 55,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 56,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "shinL": {
+   "parent": "thighL",
+   "origin": 57,
+   "pivot_labels": [
+    32
+   ],
+   "own_labels": [
+    31,
+    32
+   ],
+   "channels": {
+    "turn": {
+     "group": 58,
+     "kind": "turn",
+     "labels": 4
+    },
+    "move": {
+     "group": 59,
+     "kind": "move",
+     "labels": 4
+    }
+   }
+  },
+  "thighL": {
+   "parent": "pelvis",
+   "origin": 60,
+   "pivot_labels": [
+    30
+   ],
+   "own_labels": [
+    29,
+    30
+   ],
+   "channels": {
+    "turn": {
+     "group": 61,
+     "kind": "turn",
+     "labels": 6
+    },
+    "move": {
+     "group": 62,
+     "kind": "move",
+     "labels": 6
+    }
+   }
+  },
+  "footR": {
+   "parent": "shinR",
+   "origin": 63,
+   "pivot_labels": [
+    50
+   ],
+   "own_labels": [
+    49,
+    50
+   ],
+   "channels": {
+    "turn": {
+     "group": 64,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 65,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "shinR": {
+   "parent": "thighR",
+   "origin": 66,
+   "pivot_labels": [
+    48
+   ],
+   "own_labels": [
+    47,
+    48
+   ],
+   "channels": {
+    "turn": {
+     "group": 67,
+     "kind": "turn",
+     "labels": 4
+    },
+    "move": {
+     "group": 68,
+     "kind": "move",
+     "labels": 4
+    }
+   }
+  },
+  "thighR": {
+   "parent": "pelvis",
+   "origin": 69,
+   "pivot_labels": [
+    46
+   ],
+   "own_labels": [
+    45,
+    46
+   ],
+   "channels": {
+    "turn": {
+     "group": 70,
+     "kind": "turn",
+     "labels": 6
+    },
+    "move": {
+     "group": 71,
+     "kind": "move",
+     "labels": 6
+    }
+   }
+  },
+  "pelvis": {
+   "parent": null,
+   "origin": 72,
+   "pivot_labels": [
+    2
+   ],
+   "own_labels": [
+    1,
+    2
+   ],
+   "channels": {
+    "turn": {
+     "group": 73,
+     "kind": "turn",
+     "labels": 50
+    },
+    "move": {
+     "group": 74,
+     "kind": "move",
+     "labels": 50
+    },
+    "fade_body": {
+     "group": 75,
+     "kind": "alpha",
+     "labels": 1
+    },
+    "fade_knell": {
+     "group": 76,
+     "kind": "alpha",
+     "labels": 1
+    }
+   }
+  }
+ },
+ "labels": {
+  "pelvis": 1,
+  "@pelvis": 2,
+  "waist": 3,
+  "@waist": 4,
+  "chest": 5,
+  "@chest": 6,
+  "bell": 7,
+  "@bell": 8,
+  "neck": 9,
+  "@neck": 10,
+  "head": 11,
+  "@head": 12,
+  "jaw": 13,
+  "@jaw": 14,
+  "tail1": 15,
+  "@tail1": 16,
+  "tail2": 17,
+  "@tail2": 18,
+  "earL": 19,
+  "@earL": 20,
+  "shL": 21,
+  "@shL": 22,
+  "armL": 23,
+  "@armL": 24,
+  "foreL": 25,
+  "@foreL": 26,
+  "handL": 27,
+  "@handL": 28,
+  "thighL": 29,
+  "@thighL": 30,
+  "shinL": 31,
+  "@shinL": 32,
+  "footL": 33,
+  "@footL": 34,
+  "earR": 35,
+  "@earR": 36,
+  "shR": 37,
+  "@shR": 38,
+  "armR": 39,
+  "@armR": 40,
+  "foreR": 41,
+  "@foreR": 42,
+  "handR": 43,
+  "@handR": 44,
+  "thighR": 45,
+  "@thighR": 46,
+  "shinR": 47,
+  "@shinR": 48,
+  "footR": 49,
+  "@footR": 50
+ },
+ "face_labels": {},
+ "order": {
+  "child-first": 24
+ },
+ "kinds": {
+  "origin": 25,
+  "turn": 25,
+  "move": 25,
+  "alpha": 2
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "name": "Eel gleave: Haul",
+ "kind": "gear",
+ "slot": "weapon",
+ "donor": 1249,
+ "male": "../weapon/weapon-m.bin",
+ "female": "../weapon/weapon-f.bin",
+ "inventory": "../weapon/weapon-i.bin",
+ "wear": {
+  "hands": 7462,
+  "feet": 1061,
+  "head": 1169,
+  "body": 6322,
+  "legs": 6324
+ },
+ "peers": {
+  "Dragon spear": 1249,
+  "Zamorakian spear": 11824,
+  "Dragon halberd": 3204,
+  "Crystal halberd": 23987
+ },
+ "anims": {
+  "stand": 813,
+  "walk": 1205,
+  "run": 2563,
+  "attack": 381,
+  "block": 383,
+  "special": "clips/special"
+ },
+ "icon": {
+  "zoom": 4029,
+  "angles": [
+   1960,
+   112,
+   144
+  ],
+  "offset": [
+   19,
+   -9
+  ]
+ },
+ "build": "moves.py"
+}

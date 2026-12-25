@@ -1,0 +1,2 @@
+{"name": "Wickstalker", "kind": "creature", "size": 3, "ambient": 20, "contrast": 20, "build": "build.py", "models": ["model.bin"], "peers": [4005, 13812, 6604], "clips": {"idle": "clips/idle", "walk": "clips/walk", "attack": "clips/attack", "special": "clips/special", "death": "clips/death"},
+ "lineup": [15996, 15770, 13812, 9294, 4005, 14859, 10492]}

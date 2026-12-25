@@ -1,0 +1,2 @@
+{"name": "Snig's trap (boss bar)", "kind": "interface", "build": "build.py", "peers": [{"bar": ["Cerberus", 302, 600]}, 834, 437, 308, 746],
+ "over": {"asset": "../boss", "clip": "idle", "key": 1, "spot": "grass"}, "show": "trap"}

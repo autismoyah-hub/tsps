@@ -1,0 +1,63 @@
+ckvrk
+1: Obor | 70 | Pale club-wielding giant in plain grey cave with bones, gate
+2: no | 20 | Over-detailed winged demon, ram-skull chest, pentagram decals on flat floor
+3: no | 25 | Tiny demon in arena of odd rounded floor patches, striped spikes
+4: no | 40 | One-eyed stalked beetle; sandy lair with tunnel holes looks kalphite-like
+5: no | 45 | Small red beast in ordinary fenced yard, convincing standard buildings
+6: no | 30 | Stacked horned glowing totem body on empty black cave floor
+
+fpfyk
+1: no | 50 | Smooth fuzzy purple blob; surrounding dark hills and ruined wall look natural
+2: no | 45 | Troll fits rocky arena, but furniture and bones look scattered
+3: no | 42 | Tiny plain human amid crowded, oversized, very bright repeated flowers
+4: Judge of Yama | 70 | Red horned demon matches red-streaked spikes and deliberate floor pattern
+5: Bouncer | 78 | Hound in fenced arena with skeletons, cage and adjoining cell blocks
+6: Vardorvis | 95 | Red tendrils on boss match red-wrapped trees; coherent pillared arena
+
+kdmpj
+1: no | 45 | Tiny plain human amid lavish oversized flowers; dense repeated roots underfoot
+2: no | 70 | Plain smooth cave walls, sparse old furniture, bones and simple lumpy body
+3: Ba-Ba | 96 | Huge masked baboon, golden statues, ruined walls and neatly bordered tiled floor
+4: Bouncer | 87 | Dark red hound, skeletons, fenced arena with roofed stone cells alongside
+5: Chaos Elemental | 95 | Purple cloud with tentacles on dark wasteland beside a ruined stone wall
+6: no | 50 | Red horned demon matches spikes; flat rounded floor patches look unusually plain
+
+drtqd
+1: no | 40 | Glowing ringed spike body looks too ornate for plain lava cave
+2: no | 35 | Blood-red thorn trees and mixed ruin pieces look assembled, not designed
+3: no | 30 | Magenta flowers far more detailed than the small plain humanoid boss
+4: The Kendal | 75 | Plain cave, bones, blood, chairs: modest, old quest-style set dressing
+5: no | 35 | Repeated red-striped spikes and uniform rounded floor tiles look kit-built
+6: no | 60 | Ordinary village yard, fences, skeletons; small unshowy boss fits old quests
+
+pnlny
+1: The Kendal | 82 | Crude bear-suited figure; bloodstains, bones and broken chairs fit old quest cave
+2: no | 32 | Stacked glowing tower body looks assembled; floor bare and evenly strewn
+3: Chaos Elemental | 95 | Purple cloud with tentacles on dark wilderness ground beside grey castle
+4: no | 30 | Smooth plain body, eye on stalk, spikes scattered evenly around arena
+5: Phantom Muspah | 88 | Teal armoured legless body, heavy arms, layered ice walls with icicles
+6: no | 62 | Old-style red winged demon; irregular cave with lava, skeletons, natural clutter
+
+xvxkr
+1: no | 40 | Smoothly shaded one-eyed stalk beetle in a generic kalphite-style sand cave
+2: no | 12 | Over-detailed winged demon, pentagram floor decals, showy lava throne arena
+3: Chronozon | 75 | Plain small red demon beside obelisk in lava-edged cave with skeletons
+4: no | 25 | Glowing stacked-totem body in an empty black pit with crude lava edges
+5: no | 50 | Giant red-veined fang spikes and rounded tiles dwarf a plain demon
+6: The Kendal | 68 | Small drab figure among mundane chairs, table, bones and blood
+
+dgglf
+1: Chaos Elemental | 80 | Purple tentacled cloud on dark wasteland beside ruined brick castle wall
+2: Slash Bash | 60 | Pale ogre among bones and wooden racks; stray thin line artefact
+3: no | 30 | Small humanoid dwarfed by Hespori's flower arena; white void edges
+4: Kalphite Queen | 95 | Large beetle in sandy hive chamber with tunnel holes and spikes
+5: no | 30 | Winged figure clips into urn; pink temple walls look assembled
+6: no | 40 | Small red winged demon lost in oversized cave; odd central stone
+
+wqnxp
+1: Bouncer | 62 | Plain small hound; cluttered yard built around cells, not around him
+2: no | 25 | Stacked glowing spikes look overdesigned; floor empty, pebbles evenly strewn
+3: no | 42 | Simple lumpy body, but furniture and bloodstains look staged around him
+4: no | 27 | Smooth eyestalk grub; spiky mounds scattered evenly around an open arena
+5: no | 38 | Rich architecture, but oversized winged beetle sits exactly on centred rug
+6: Nezikchened | 60 | Classic plain red demon; irregular cave, rock blocks view of player

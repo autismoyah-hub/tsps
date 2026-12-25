@@ -1,0 +1,5 @@
+{"kind": "effect", "name": "Snig's sinker", "build": "build.py", "parts": {
+  "projectile": {"model": "projectile.bin", "clip": "clips/projectile/projectile", "ambient": 30, "contrast": 20, "peers": [3254, 2489, 1580], "flight": true},
+  "impact": {"model": "impact.bin", "clip": "clips/impact/impact", "ambient": 30, "contrast": 20, "peers": [3255, 1600, 1556]},
+  "warning": {"model": "warning.bin", "clip": "clips/warning/warning", "ambient": 30, "contrast": 20, "peers": [1446, 1727, 1556]}},
+ "attack": {"caster": "../boss", "seq": [["sling_warn", 0], ["sling", 150]], "from": 280, "ahead": 420, "release": 161, "land": 191, "slope": 10, "aim_up": 90, "distance": 6, "play": [["warning", 100], ["impact", 191]], "dist": 2600}}

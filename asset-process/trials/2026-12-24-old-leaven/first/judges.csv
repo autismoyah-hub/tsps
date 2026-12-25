@@ -1,0 +1,94 @@
+n,round,question,sheet,model,ours_at,picked,sure_or_score,ours_found_or_remembered,note
+1,versions,which of three versions is most Jagex,k4m,opus,,,,,"ranked v3 > v2 > v1; worst on v3: stray pale triangles, lumpy lower edge"
+2,versions,which of three versions is most Jagex,t9w,fable,,,,,"ranked v3 > v2 > v1; worst on v3: one flat sand colour, shapeless skirt"
+3,"standing, first smooth-rolls version",which is not Jagex,a1,opus,3,3,55,1,"reduced-sculpt facets, one pale colour"
+4,"standing, first smooth-rolls version",which is not Jagex,a1,fable,3,3,60,1,"noisy triangles, one colour"
+5,"standing, first smooth-rolls version",which is not Jagex,a2,opus,1,1,60,1,tiny irregular triangles
+6,"standing, first smooth-rolls version",which is not Jagex,a2,fable,1,1,80,1,"noisy faceting, one cream"
+7,"standing, first smooth-rolls version",which is not Jagex,a3,opus,2,2,55,1,crumpled noisy shading
+8,"standing, first smooth-rolls version",which is not Jagex,a4,fable,2,2,60,1,"decimated, one cream, mitten hands"
+9,"standing, tub version",which is not Jagex,a5,opus,2,2,45,1,"one cream, soft"
+10,"standing, tub version",which is not Jagex,a5,fable,2,1,55,0,picked a real one
+11,"standing, tub version",which is not Jagex,a6,opus,3,3,45,1,"lumpy, planks pasted on"
+12,"standing, tub version",which is not Jagex,a6,fable,3,3,60,1,"lumpy, blotchy arms"
+13,"standing, tub version",which is not Jagex,a7,opus,2,2,45,1,pale blobs
+14,"standing, tub version",which is not Jagex,a7,fable,2,2,60,1,blotchy facets
+15,"standing, cloth version",which is not Jagex,c1,opus,3,2,40,0,picked Sarachnis
+16,"standing, cloth version",which is not Jagex,c1,fable,3,2,45,0,picked Sarachnis
+17,"standing, cloth version",which is not Jagex,c2,opus,1,4,45,0,real picked
+18,"standing, cloth version",which is not Jagex,c2,fable,1,4,55,0,real picked
+19,"standing, cloth version",which is not Jagex,c3,opus,2,3,50,0,real picked
+20,"standing, cloth version",which is not Jagex,c3,fable,2,1,45,0,real picked
+21,"standing, FROZEN final",which is not Jagex,f1,opus,4,4,35,1,"soft, blobby"
+22,"standing, FROZEN final",which is not Jagex,f1,fable,4,2,55,0,picked Graardor
+23,"standing, FROZEN final",which is not Jagex,f2,opus,1,1,45,1,smooth ringed cloth
+24,"standing, FROZEN final",which is not Jagex,f2,fable,1,2,55,0,real picked
+25,"standing, FROZEN final",which is not Jagex,f3,opus,2,2,50,1,smooth blue mass
+26,"standing, FROZEN final",which is not Jagex,f3,fable,2,2,50,1,balloon-like
+27,"standing, FROZEN final",which is not Jagex,f4,opus,3,4,55,0,real picked
+28,"standing, FROZEN final",which is not Jagex,f4,fable,3,2,60,0,real picked
+29,CONTROL: real Minotaur in our place,which is not Jagex,x1,opus,4,3,40,0,
+30,CONTROL: real Minotaur in our place,which is not Jagex,x1,fable,4,1,45,0,
+31,CONTROL: real Minotaur in our place,which is not Jagex,x2,opus,1,4,55,0,
+32,CONTROL: real Minotaur in our place,which is not Jagex,x2,fable,1,4,50,0,
+33,CONTROL: real Minotaur in our place,which is not Jagex,x3,opus,2,2,55,1,the real one found: reads as a reduced sculpt
+34,CONTROL: real Minotaur in our place,which is not Jagex,x3,fable,2,2,55,1,same words
+35,CONTROL: real Minotaur in our place,which is not Jagex,x4,opus,3,4,60,0,
+36,CONTROL: real Minotaur in our place,which is not Jagex,x4,fable,3,2,60,0,
+37,"standing, flat-shaded cloth (rejected)",which is not Jagex,g1,opus,4,4,60,1,
+38,"standing, flat-shaded cloth (rejected)",which is not Jagex,g1,fable,4,4,55,1,
+39,"standing, flat-shaded cloth (rejected)",which is not Jagex,g2,opus,1,1,55,1,
+40,"standing, flat-shaded cloth (rejected)",which is not Jagex,g2,fable,1,1,60,1,
+41,"standing, flat-shaded cloth (rejected)",which is not Jagex,g3,opus,2,2,45,1,
+42,"standing, flat-shaded cloth (rejected)",which is not Jagex,g3,fable,2,4,50,0,
+43,"standing, flat-shaded cloth (rejected)",which is not Jagex,g4,opus,3,4,55,0,
+44,"standing, flat-shaded cloth (rejected)",which is not Jagex,g4,fable,3,2,50,0,
+45,"standing, second (baked) form",which is not Jagex,l1,opus,2,1,40,0,
+46,"standing, second (baked) form",which is not Jagex,l2,opus,4,2,60,0,
+47,"standing, second (baked) form",which is not Jagex,l3,fable,1,1,55,1,
+48,"standing, second (baked) form",which is not Jagex,l4,fable,2,4,50,0,
+49,movement: plain blow,whose movement is not Jagex,n1,opus,4,4,40,1,whole body tips as one piece
+50,movement: plain blow,whose movement is not Jagex,n1,fable,4,1,35,0,
+51,movement: plain blow,whose movement is not Jagex,n2,opus,1,4,35,0,
+52,movement: plain blow,whose movement is not Jagex,n3,fable,3,1,40,0,
+53,movement: walk,whose movement is not Jagex,w2,opus,2,1,35,0,
+54,movement: walk,whose movement is not Jagex,w3,fable,2,1,40,0,
+55,movement: knead special,whose movement is not Jagex,k1,opus,3,2,40,0,
+56,movement: knead special,whose movement is not Jagex,k2,fable,3,1,40,0,
+57,movement: death,whose movement is not Jagex,dd1,opus,2,4,50,0,
+58,movement: death,whose movement is not Jagex,dd2,fable,2,4,40,0,
+59,"movement: prove special, before mending",whose movement is not Jagex,pp1,opus,3,3,40,1,uniform enlarge and hold
+60,"movement: prove special, before mending",whose movement is not Jagex,pp2,fable,3,3,45,1,no opposing wind-up
+61,"movement: prove special, mended",whose movement is not Jagex,pq1,opus,3,2,45,0,
+62,"movement: prove special, mended",whose movement is not Jagex,pq2,fable,3,2,35,0,
+63,"movement: prove special, mended",whose movement is not Jagex,pq3,opus,3,3,35,1,
+64,"movement: prove special, mended",whose movement is not Jagex,pq4,fable,1,4,55,0,
+65,"place, plain ground",which arena is not Jagex,q1,opus,3,3,70,1,flat floor
+66,"place, plain ground",which arena is not Jagex,q2,fable,2,3,55,0,picked a real one
+67,"place, plain ground",which arena is not Jagex,u1,opus,3,3,60,1,
+68,"place, plain ground",which arena is not Jagex,u2,fable,2,2,50,1,
+69,"place, plain ground",which arena is not Jagex,u3,opus,1,1,60,1,
+70,"place, millstone floor",which arena is not Jagex,v1,opus,3,3,65,1,
+71,"place, millstone floor",which arena is not Jagex,v2,fable,2,3,55,0,
+72,"place, millstone floor",which arena is not Jagex,v3,opus,1,1,70,1,
+73,"place, millstone floor",which arena is not Jagex,v4,fable,4,4,50,1,
+74,"place, worn floor (final)",which arena is not Jagex,y1,opus,3,3,65,1,
+75,"place, worn floor (final)",which arena is not Jagex,y2,fable,2,1,70,0,
+76,"place, worn floor (final)",which arena is not Jagex,y3,opus,1,1,80,1,
+77,"place, worn floor (final)",which arena is not Jagex,y4,fable,4,4,80,1,
+78,gear,which icon is not Jagex,i1,opus,2,3,50,0,
+79,gear,which icon is not Jagex,i2,opus,3,2,45,0,
+80,gear,which held weapon is not Jagex,h1,opus,2,2,55,1,lumpy gold head
+81,pet,which small creature is not Jagex,t1,opus,2,4,70,0,picked a real pet
+82,"memory, early version",which four of twelve would you remember,mem1,opus,9,,,1,"pale bloated creature, wooden spike"
+83,"memory, early version",which four of twelve would you remember,mem2,fable,9,,,1,"fat yeti, snowball, wooden club"
+84,"memory, early version",which four of twelve would you remember,mem3,opus,7,,,1,"pale bloated brute, cleaver in head"
+85,"memory, early version",which four of twelve would you remember,mem4,fable,11,,,1,"fat cream ogre, wooden club"
+86,"memory, early version",which four of twelve would you remember,mem5,opus,10,,,1,fat chef with ladle
+87,"memory, final",which four of twelve would you remember,mem6,opus,1,,,0,
+88,"memory, final",which four of twelve would you remember,mem7,fable,1,,,1,"fat pale ogre, raised cleaver"
+89,"memory, final",which four of twelve would you remember,mem8,opus,12,,,1,pale fat toothy brute with cleaver
+90,what is it,what is it and what is it made of,r2d,opus,,,,,'a bread or dough golem ... scored loaf ... baker's peel'; worst: face
+91,what is it,what is it and what is it made of,r2d,fable,,,,,'fat ogre-like chef monster'; worst: face
+92,story,tell it to a friend; Jagex 0-100,m4q,opus,,,35,,"told it right (flour, dough man, baked, killed); flood effect read as a glitch (mended after)"
+93,story,tell it to a friend; Jagex 0-100,m4q,fable,,,62,,told it right; flood a flat sheet (mended after); face hard to read

@@ -1,0 +1,1 @@
+{"name": "Cliff Filcher", "kind": "creature", "size": 2, "ambient": 20, "contrast": 25, "build": "build.py", "models": ["model.bin"], "peers": [14857, 15765, 417], "clips": {"idle": "clips/idle", "walk": "clips/walk", "attack": "clips/attack", "filch": "clips/filch", "death": "clips/death"}}

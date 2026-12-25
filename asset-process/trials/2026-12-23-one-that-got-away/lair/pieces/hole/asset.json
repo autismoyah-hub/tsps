@@ -1,0 +1,1 @@
+{"kind": "object", "name": "The hole it went through", "size": [1, 1], "shape": 22, "ambient": 20, "contrast": 25, "models": ["none.bin"], "peers": [], "solid": false, "states": {"hole": {"models": ["model.bin"]}}}

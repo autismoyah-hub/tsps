@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Wall", "size": [4, 1], "shape": 10, "ambient": 15, "contrast": 25, "models": ["model.bin"], "peers": [], "solid": true, "random_start": false, "clips": {"idle": "clips/stand"}, "states": {"falling": {"clips": {"idle": "clips/falling"}}, "adrift": {"clips": {"idle": "clips/adrift"}}}}

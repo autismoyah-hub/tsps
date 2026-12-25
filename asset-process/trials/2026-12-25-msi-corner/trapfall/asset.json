@@ -1,0 +1,3 @@
+{"kind": "effect", "name": "Snig's trap", "build": "build.py", "parts": {
+  "warning": {"model": "warning.bin", "clip": "clips/warning/warning", "ambient": 30, "contrast": 20, "peers": [1446, 1727, 1556]},
+  "impact": {"model": "impact.bin", "clip": "clips/impact/impact", "ambient": 30, "contrast": 20, "peers": [3255, 1600, 1556]}}}

@@ -1,0 +1,74 @@
+{
+ "name": "projectile",
+ "base_id": 9000,
+ "groups": 7,
+ "joints": {
+  "rock": {
+   "parent": "floor",
+   "origin": 0,
+   "pivot_labels": [
+    4
+   ],
+   "own_labels": [
+    3,
+    4
+   ],
+   "channels": {
+    "turn": {
+     "group": 1,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 2,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "floor": {
+   "parent": null,
+   "origin": 3,
+   "pivot_labels": [
+    2
+   ],
+   "own_labels": [
+    1,
+    2
+   ],
+   "channels": {
+    "turn": {
+     "group": 4,
+     "kind": "turn",
+     "labels": 4
+    },
+    "move": {
+     "group": 5,
+     "kind": "move",
+     "labels": 4
+    },
+    "fade_solid": {
+     "group": 6,
+     "kind": "alpha",
+     "labels": 1
+    }
+   }
+  }
+ },
+ "labels": {
+  "floor": 1,
+  "@floor": 2,
+  "rock": 3,
+  "@rock": 4
+ },
+ "face_labels": {},
+ "order": {
+  "child-first": 1
+ },
+ "kinds": {
+  "origin": 2,
+  "turn": 2,
+  "move": 2,
+  "alpha": 1
+ }
+}

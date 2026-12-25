@@ -1,0 +1,11 @@
+Hasp: 0 broken, 2 not fair or not as told, 4 to look at, 1 to know
+NOT FAIR, OR NOT AS TOLD
+  GOES BY              gap                    2 of 3  whoever stands beside him, before the middle and does nothing is not hurt   [he at 11,18, you at 10,19]
+  GOES BY              gap                    3 of 6  whoever stands farther off and does nothing is not hurt   [he at 11,18, you at 16,15]
+LOOK AT IT
+  NOBODY PLAYS IT      attack                         nothing in the fight plays this clip
+  NOBODY PLAYS IT      idle_low                       nothing in the fight plays this clip
+  STRUCK ON THE EDGE   beat                 1 of 529  tiles that are struck and lie on the very edge of what is drawn (beat_warning): one stands half dry there. Spare them   [-1,-1]
+  STRUCK ON THE EDGE   drum                 1 of 529  tiles that are struck and lie on the very edge of what is drawn (beat_warning): one stands half dry there. Spare them   [-1,-1]
+to know
+  ASKS NOTHING         pound                  6 of 6  whoever stands farther off and does nothing is not hurt   [he at 11,18, you at 12,15]

@@ -1,0 +1,73 @@
+{
+ "name": "Cullet",
+ "parts": {
+  "warning": {
+   "model": "warning.bin",
+   "clip": "clips/warning/warning",
+   "ambient": 30,
+   "contrast": 0,
+   "area": true,
+   "peers": [
+    2335,
+    1447,
+    3416
+   ]
+  },
+  "impact": {
+   "model": "impact.bin",
+   "clip": "clips/impact/impact",
+   "ambient": 50,
+   "contrast": 30,
+   "peers": [
+    3255,
+    1600,
+    1556
+   ],
+   "area": true
+  }
+ },
+ "attack": {
+  "caster": "../../boss",
+  "seq": [
+   [
+    "slam_warn",
+    0
+   ],
+   [
+    "slam",
+    90
+   ],
+   [
+    "slam_up",
+    120
+   ]
+  ],
+  "distance": 5,
+  "play": [
+   [
+    "warning",
+    0
+   ],
+   [
+    "impact",
+    92
+   ]
+  ],
+  "dodge": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "dodge_at": 30,
+  "aim": 3,
+  "aim_up": 150,
+  "dist": 1700
+ },
+ "kind": "effect",
+ "build": "build.py"
+}

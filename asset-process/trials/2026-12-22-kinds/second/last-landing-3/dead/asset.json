@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Bank", "size": [6, 7], "shape": 10, "ambient": 30, "contrast": 35, "models": ["model.bin"], "build": "build.py", "peers": [14384], "solid": false, "random_start": false, "clips": {"idle": "clips/asleep"}, "states": {"stand": {"clips": {"idle": "clips/stand"}}, "down": {"clips": {"idle": "clips/down"}}}}

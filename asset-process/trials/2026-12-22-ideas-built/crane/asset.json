@@ -1,0 +1,1 @@
+{"name": "Grey crane", "kind": "creature", "size": 1, "scale": [128, 128], "ambient": 15, "contrast": 15, "build": ["build.py", "clips.py"], "models": ["model.bin"], "peers": [15224, 2064, 1338], "clips": {"idle": "clips/idle", "walk": "clips/walk", "attack": "clips/attack", "defend": "clips/defend", "death": "clips/death"}, "lineup": [15224, 15228, 12985, 15222, 15226, 16226]}

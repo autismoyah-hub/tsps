@@ -1,0 +1,149 @@
+{
+ "name": "eyes",
+ "base_id": 9000,
+ "groups": 16,
+ "joints": {
+  "upe": {
+   "parent": "still",
+   "origin": 0,
+   "pivot_labels": [
+    4
+   ],
+   "own_labels": [
+    3,
+    4
+   ],
+   "channels": {
+    "turn": {
+     "group": 1,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 2,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "loe": {
+   "parent": "still",
+   "origin": 3,
+   "pivot_labels": [
+    6
+   ],
+   "own_labels": [
+    5,
+    6
+   ],
+   "channels": {
+    "turn": {
+     "group": 4,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 5,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "upw": {
+   "parent": "still",
+   "origin": 6,
+   "pivot_labels": [
+    8
+   ],
+   "own_labels": [
+    7,
+    8
+   ],
+   "channels": {
+    "turn": {
+     "group": 7,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 8,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "low": {
+   "parent": "still",
+   "origin": 9,
+   "pivot_labels": [
+    10
+   ],
+   "own_labels": [
+    9,
+    10
+   ],
+   "channels": {
+    "turn": {
+     "group": 10,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 11,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "still": {
+   "parent": null,
+   "origin": 12,
+   "pivot_labels": [
+    2
+   ],
+   "own_labels": [
+    1,
+    2
+   ],
+   "channels": {
+    "turn": {
+     "group": 13,
+     "kind": "turn",
+     "labels": 10
+    },
+    "move": {
+     "group": 14,
+     "kind": "move",
+     "labels": 10
+    },
+    "fade_solid": {
+     "group": 15,
+     "kind": "alpha",
+     "labels": 1
+    }
+   }
+  }
+ },
+ "labels": {
+  "still": 1,
+  "@still": 2,
+  "upe": 3,
+  "@upe": 4,
+  "loe": 5,
+  "@loe": 6,
+  "upw": 7,
+  "@upw": 8,
+  "low": 9,
+  "@low": 10
+ },
+ "face_labels": {},
+ "order": {
+  "child-first": 4
+ },
+ "kinds": {
+  "origin": 5,
+  "turn": 5,
+  "move": 5,
+  "alpha": 1
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "name": "The Sand Warden",
+ "kind": "creature",
+ "size": 5,
+ "scale": [
+  128,
+  128
+ ],
+ "ambient": 25,
+ "contrast": 25,
+ "build": "build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  10521,
+  10520,
+  3473
+ ],
+ "clips": {
+  "idle": "clips/idle",
+  "walk": "clips/walk",
+  "attack": "clips/attack",
+  "lockup_warn": "clips/lockup_warn",
+  "lockup_hit": "clips/lockup_hit",
+  "lockup_recover": "clips/lockup_recover",
+  "defend": "clips/defend",
+  "death": "clips/death",
+  "lockup_full": "clips/lockup_full"
+ },
+ "head": [
+  0,
+  590,
+  -150
+ ],
+ "lineup": [
+  14860,
+  10521,
+  10520,
+  8612,
+  12585,
+  3473,
+  12465,
+  13528
+ ],
+ "feet": [
+  [
+   94,
+   0,
+   20
+  ],
+  [
+   -94,
+   0,
+   20
+  ]
+ ]
+}

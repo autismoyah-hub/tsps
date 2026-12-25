@@ -1,0 +1,10 @@
+# Lessons (Gravel, 24 December 2026)
+
+Each with what speaks against it. Counts: `believed.md`, `README.md`; every answer: `judges.csv`.
+
+1. **Try a question on Jagex's own work before you try it on ours.** Part of every defeat at "always been in the game" was the question's: real famous bosses win it 2 of 6 against real unknown ones. Twenty minutes and 28 judges told us what to ask and what to build. *Against:* the new question may have a slant of its own that nobody has found yet.
+2. **Put the strange thing in what he DOES and leave the body plain.** The table had 0 of 44 for bodies with an idea in them. A plain troll who fights asleep was believed at 56 and told first by 8 of 8. *Against:* one boss; and a new body with an idea was not tried once more with the same care.
+3. **It is the body before the place.** Gravel keeps 58 in places that do not suit him, our others get 32 in his. But a place composed by us takes a real body from 41 to 28: take a corner of the map as it lies, find it by its story (the end of the corridor behind the sleeping guards), and level only the floor one fights on. *Against:* two foreign places, six judges.
+4. **A known people makes everything quick.** Three real trolls beside the first blockout decided skin, paint, size, jaw and club; the fight ran from end to end half an hour after the idea, and Opus, who had found our fish 33 of 33 and Old Leaven 22 of 24, found him 0 of 5 standing. *Against:* he is taken for Dad. Believed and one's own pull against each other here.
+5. **Three tiles and more must step into the blow.** Both feet planted: found 2 of 6, named for it both times. With a step 1 of 4. The chapter said so and I had not read it again. His walk, too, first moved its feet by less than a tile where he travels more than two: hold the stride against the ground he covers before looking at it. *Against:* few judges.
+6. **Let the end be the beginning.** He is not killed; he lies down and sleeps, and that is why he is there tomorrow. It cost one clip and answered why a boss comes back. *Against:* nobody was asked about it alone, and he lies down where he stands, not on his old place.

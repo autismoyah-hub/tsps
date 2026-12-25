@@ -1,0 +1,37 @@
+{
+"name": "The One That Got Away, bigger than that",
+"kind": "creature",
+"size": 5,
+"scale": [
+208,
+208
+],
+"ambient": 25,
+"contrast": 22,
+"build": "build.py",
+"models": [
+"model.bin"
+],
+"peers": [
+13657,
+15497,
+2042
+],
+"clips": {
+"idle": "clips/idle",
+"walk": "clips/walk",
+"attack": "clips/attack",
+"snap_warn": "clips/snap_warn",
+"snap": "clips/snap",
+"spit_warn": "clips/spit_warn",
+"spit": "clips/spit",
+"fall_warn": "clips/fall_warn",
+"fall": "clips/fall",
+"swell_warn": "clips/swell_warn",
+"swell": "clips/swell",
+"block": "clips/block",
+"half": "clips/half",
+"wake": "clips/wake",
+"death": "clips/death"
+}
+}

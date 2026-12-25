@@ -1,0 +1,1 @@
+{"name": "Block Y", "kind": "creature", "size": 1, "scale": [128, 128], "ambient": 25, "contrast": 25, "models": ["model.bin"], "peers": [13028, 12980, 12977], "clips": {}}

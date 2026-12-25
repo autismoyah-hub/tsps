@@ -1,0 +1,1 @@
+{"kind": "object", "name": "The great bellows", "size": [3, 3], "shape": 10, "ambient": 26, "contrast": 45, "models": ["model.bin"], "peers": [], "solid": true, "random_start": false, "clips": {"idle": "clips/pump"}, "states": {"roar": {"clips": {"idle": "clips/roar"}}, "dying": {"clips": {"idle": "clips/dying"}}}}

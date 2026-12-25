@@ -1,0 +1,131 @@
+{
+"name": "Full length",
+"kind": "effect",
+"build": "build.py",
+"parts": {
+"water0": {
+"model": "water0.bin",
+"clip": "clips/water0/water0",
+"ambient": 40,
+"contrast": 0,
+"peers": [
+1446,
+2335,
+3416
+],
+"area": true
+},
+"water1": {
+"model": "water1.bin",
+"clip": "clips/water1/water1",
+"ambient": 40,
+"contrast": 0,
+"peers": [
+1446,
+2335,
+3416
+],
+"area": true
+},
+"water2": {
+"model": "water2.bin",
+"clip": "clips/water2/water2",
+"ambient": 40,
+"contrast": 0,
+"peers": [
+1446,
+2335,
+3416
+],
+"area": true
+},
+"water3": {
+"model": "water3.bin",
+"clip": "clips/water3/water3",
+"ambient": 40,
+"contrast": 0,
+"peers": [
+1446,
+2335,
+3416
+],
+"area": true
+},
+"crash0": {
+"model": "crash0.bin",
+"clip": "clips/crash0/crash0",
+"ambient": 40,
+"contrast": 20,
+"peers": [
+3255,
+1600,
+1556
+],
+"area": true
+},
+"crash1": {
+"model": "crash1.bin",
+"clip": "clips/crash1/crash1",
+"ambient": 40,
+"contrast": 20,
+"peers": [
+3255,
+1600,
+1556
+],
+"area": true
+},
+"crash2": {
+"model": "crash2.bin",
+"clip": "clips/crash2/crash2",
+"ambient": 40,
+"contrast": 20,
+"peers": [
+3255,
+1600,
+1556
+],
+"area": true
+},
+"crash3": {
+"model": "crash3.bin",
+"clip": "clips/crash3/crash3",
+"ambient": 40,
+"contrast": 20,
+"peers": [
+3255,
+1600,
+1556
+],
+"area": true
+}
+},
+"attack": {
+"caster": "../../boss/low",
+"seq": [
+[
+"fall_warn",
+0
+],
+[
+"fall",
+180
+]
+],
+"distance": 3,
+"play": [
+[
+"water0",
+0,
+"caster"
+],
+[
+"crash0",
+187,
+"caster"
+]
+],
+"land": 188,
+"dist": 2000
+}
+}

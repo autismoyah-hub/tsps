@@ -1,0 +1,59 @@
+{
+ "kind": "effect",
+ "name": "The mouth under the lamps",
+ "build": "build.py",
+ "parts": {
+  "lamps": {
+   "model": "lamps.bin",
+   "clip": "clips/lamps/lamps",
+   "ambient": 40,
+   "contrast": 0,
+   "peers": [
+    2335,
+    1447,
+    3416
+   ]
+  },
+  "jaws": {
+   "model": "jaws.bin",
+   "clip": "clips/jaws/jaws",
+   "ambient": 30,
+   "contrast": 40,
+   "peers": [
+    3255,
+    1600,
+    1556
+   ]
+  },
+  "wave": {
+   "model": "wave.bin",
+   "clip": "clips/wave/wave",
+   "ambient": 30,
+   "contrast": 40,
+   "peers": [
+    3255,
+    1600,
+    2490
+   ]
+  }
+ },
+ "attack": {
+  "caster": "..",
+  "seq": "call",
+  "distance": 4,
+  "play": [
+   [
+    "lamps",
+    0
+   ],
+   [
+    "jaws",
+    120
+   ]
+  ],
+  "dodge_at": 70,
+  "aim": 3,
+  "aim_up": 170,
+  "dist": 1500
+ }
+}

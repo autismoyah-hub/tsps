@@ -1,0 +1,7 @@
+softened: faces 760 to 1448
+walk reach 1.039
+attack hits 29 reach 0.958 ('FL0', 0)
+reach {'idle': np.float64(1.007), 'hit': np.float64(1.139), '': np.float64(1.289)} rest low {'lipD': 15, 'lipU': 75, 'chest': -3, 'pelvis': 24, 'FL2': 2, 'HL2': 0}
+faces by part {'lip': 48, 'body': 516, 'gorge': 108, 'eye': 52, 'leg': 724}
+limbs asked to reach further than they are long (foot or hand stays short of its mark there): {'FL0': 1.79, 'HL0': 1.42, 'FR0': 1.42, 'HR0': 1.53}
+rig weirmaw: 21 joints; clips {'idle': '112 cycles, 28 keys', 'walk': '44 cycles, 11 keys', 'attack': '66 cycles, 18 keys', 'hit': '48 cycles, 13 keys', 'death': '132 cycles, 38 keys'}

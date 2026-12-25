@@ -1,0 +1,1 @@
+{"name": "idle", "id": 1, "frame_group": 1, "rig": "_rig/rig.json", "lengths": [120], "keys": [{"t": 0, "pose": {}, "ease": "hold"}, {"t": 120, "pose": {}, "ease": "hold"}], "loop": true, "sequence": {"priority": 5, "loop_frames": 1}}

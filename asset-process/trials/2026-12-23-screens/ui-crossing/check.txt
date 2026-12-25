@@ -1,0 +1,2 @@
+note shut: room round the contents, left top right bottom: (10, 40, 10, 10); real windows 10 40 10 10
+7 states, 0 BAD. No fault that shows. That says nothing about whether it is good: look at the board.

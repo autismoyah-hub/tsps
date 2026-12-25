@@ -1,0 +1,150 @@
+{
+ "name": "burst",
+ "base_id": 9000,
+ "groups": 18,
+ "joints": {
+  "fire": {
+   "parent": "floor",
+   "origin": 0,
+   "pivot_labels": [
+    4
+   ],
+   "own_labels": [
+    3,
+    4
+   ],
+   "channels": {
+    "turn": {
+     "group": 1,
+     "kind": "turn",
+     "labels": 2
+    },
+    "scale": {
+     "group": 2,
+     "kind": "scale",
+     "labels": 2
+    },
+    "move": {
+     "group": 3,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "smoke": {
+   "parent": "floor",
+   "origin": 4,
+   "pivot_labels": [
+    6
+   ],
+   "own_labels": [
+    5,
+    6
+   ],
+   "channels": {
+    "turn": {
+     "group": 5,
+     "kind": "turn",
+     "labels": 2
+    },
+    "scale": {
+     "group": 6,
+     "kind": "scale",
+     "labels": 2
+    },
+    "move": {
+     "group": 7,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "bits": {
+   "parent": "floor",
+   "origin": 8,
+   "pivot_labels": [
+    8
+   ],
+   "own_labels": [
+    7,
+    8
+   ],
+   "channels": {
+    "turn": {
+     "group": 9,
+     "kind": "turn",
+     "labels": 2
+    },
+    "scale": {
+     "group": 10,
+     "kind": "scale",
+     "labels": 2
+    },
+    "move": {
+     "group": 11,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "floor": {
+   "parent": null,
+   "origin": 12,
+   "pivot_labels": [
+    2
+   ],
+   "own_labels": [
+    1,
+    2
+   ],
+   "channels": {
+    "turn": {
+     "group": 13,
+     "kind": "turn",
+     "labels": 8
+    },
+    "move": {
+     "group": 14,
+     "kind": "move",
+     "labels": 8
+    },
+    "fade_fire": {
+     "group": 15,
+     "kind": "alpha",
+     "labels": 1
+    },
+    "fade_smoke": {
+     "group": 16,
+     "kind": "alpha",
+     "labels": 1
+    },
+    "fade_bits": {
+     "group": 17,
+     "kind": "alpha",
+     "labels": 1
+    }
+   }
+  }
+ },
+ "labels": {
+  "floor": 1,
+  "@floor": 2,
+  "fire": 3,
+  "@fire": 4,
+  "smoke": 5,
+  "@smoke": 6,
+  "bits": 7,
+  "@bits": 8
+ },
+ "face_labels": {},
+ "order": {
+  "child-first": 3
+ },
+ "kinds": {
+  "origin": 4,
+  "turn": 4,
+  "scale": 3,
+  "move": 4,
+  "alpha": 3
+ }
+}

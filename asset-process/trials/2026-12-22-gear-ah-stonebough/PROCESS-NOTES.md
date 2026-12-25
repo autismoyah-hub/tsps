@@ -1,0 +1,15 @@
+# Process notes (frozen v21, VERSION 7911797be33e), trial gear-ah
+Written as things happen.
+
+- 05:18 METHOD.md step 3 / craft/blind.md ask for `lineup --memory` and `lineup --bare` for blockouts. Both are creature-only in the kit (bare.py uses Asset.nearest; `--bare` exits "--bare is for creatures"; memory reads creature asset.json). gear.md never says how to test a gear blockout blind. Instead: my own memory sheet (scripts/memsheet.py: blockouts among real ranged sets at play size, numbered) and plain `lineup FOLDER` on the blockout folder.
+- `lineup --swap` does not work for gear (confirmed in lineup.py gears()). Control: a folder whose pieces are a real set saved as .bin with the SAME "name" and "lineup" list as ours; the pick and places are seeded by name+seed, so the real one stands exactly where ours stood.
+- 05:37 craft/gear.md "Icon": for a lopsided set "save the worn mesh centred ... and find the angles with `gear turns` (a worn helm wants xan 40 to 100)". `gear turns` only shows xan 400-624 (seen from above), so it cannot show those angles; and it wants the piece name (help says `turns FOLDER weapon`; `body` works). No example of the centring code either (Donor.P shift + d.save). Instead: typed angles [80,160,0] into asset.json and ran `gear icon --fit`.
+- 05:30 `gear check` chin/neck: with a growth on the shoulder both read BAD on a correct helm (the chapter says so). The only way to judge the helm on a bare body is to make a second asset folder by hand; there is no flag. Did that in scratch.
+- 05:30 gear.md does not say an open limb end inside a growth counts as "open rims" (found by capping one at a time).
+- 05:56 No list of gear "shields": Hueycoatl (30073+6) and Sunfire fanatic (28933+) were picked on every one of 12 sheets they stood on, ours or control. This used up the finished-set test. blind.md says look for new shields in your own answers, but with 8-10 judges you learn it only after spending them. Gear needs a default company without them.
+- 05:57 `lineup` for gear draws males only, so the female set has no blind test; nothing says so.
+- 05:50 `gear motion` with "style": "ranged" plays the bow (426) and crossbow with NO weapon in the hand (only the blowpipe clip shows one). To see a bow attack I made a scratch copy with "wear": {"weapon": 861}.
+- 05:51 gear.md allows new plates on the shoulder labels (21/25). A wide block on label 25 swung off the body as a loose lump in the bow draw. `gear check` said nothing; only enlarged frames (`gear motion ... --at --still --zoom 6`) showed it. Put it on label 8. The chapter should say a shoulder piece must be looked at in the bow draw.
+- 05:50 `gear motion FOLDER attack` showed only ours although asset.json names peers; `gear motion FOLDER 426` shows ours beside the first peer. Female files get a "-f" in their names (attack-f-front.png), male none.
+- 05:30 What `gear check`'s "chin" measures (and which way to move to cure it) is not said anywhere in the chapter; read gear.py and guessed.
+- 05:30 gear.md's memory/blockout advice for gear: four variants on one shared body confound the memory test (judges said they would mix them up).

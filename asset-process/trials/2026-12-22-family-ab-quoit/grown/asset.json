@@ -1,0 +1,1 @@
+{"name": "Quoit", "kind": "creature", "size": 2, "scale": [116, 116], "ambient": 30, "contrast": 25, "build": "build.py", "models": ["model.bin"], "peers": [13004, 16233, 3426], "clips": {"idle": "clips/idle", "walk": "clips/walk", "attack": "clips/attack", "death": "clips/death"}, "lineup": [13004, 16233, 13029, 14857, 15759, 14512]}

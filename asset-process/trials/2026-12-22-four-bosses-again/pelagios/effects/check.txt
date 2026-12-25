@@ -1,0 +1,29 @@
+
+lamps
+                                       tris        across        height   translucent       colours    colours_90         light           sat          flat           lit          life       peak_px       peak_at          seen brighter_ligh brighter_dark differs_light  differs_dark
+OURS lamps                              516         236.0          34.0          0.36            10             8     [5,36,72]           4.5           0.0        (40,0)           120           839          0.95         4-118            31            91            79           122
+2335 vfx_muspah_spike_warni             953         357.0         199.0          0.05             8             6  [64,109,119]           0.3         0.706             0            60           209           0.6          0-58            62           130           106           132
+1447 gargboss_debris_shadow             264         100.0           1.0           1.0             1             1       [0,0,0]           0.0           0.0             0           120           219          0.65         6-118           -36           -14            40            16
+3416 vfx_doom_boss_burrowed             812         280.0          57.0           0.0            13             5    [14,24,26]           3.6          0.35             0            60           998          0.77          0-58           -52            -5            57            25
+pictures: E:\unified-scratch\night\four2\pieces\Pelagios\effects\look-lamps.png
+
+jaws
+                                       tris        across        height   translucent       colours    colours_90         light           sat          flat           lit          life       peak_px       peak_at          seen brighter_ligh brighter_dark differs_light  differs_dark
+OURS jaws                               812         302.0         212.0          0.07            12             8     [5,25,48]           3.6           0.0       (30,40)            48          2146          0.04          0-46           -49            17            75            55
+3255 vfx_yama_flaming_rock_            1982         934.0         636.0           0.2            15             7     [0,80,88]           6.5         0.003      (30,100)            48           449          0.21          0-44            36           102            88           159
+1600 verzik_acidbomb_impact             288         120.0          48.0          0.85             3             2    [30,30,53]           5.9           0.0       (40,40)            35           807          0.69          6-34           -13            27            49            50
+1556 tob_xarpus_acidsplash              279         156.0         108.0           0.0             1             1    [51,51,51]           7.0           0.0             0            31           172          0.71         10-30            -8            48            61            71
+pictures: E:\unified-scratch\night\four2\pieces\Pelagios\effects\look-jaws.png
+
+wave
+                                       tris        across        height   translucent       colours    colours_90         light           sat          flat           lit          life       peak_px       peak_at          seen brighter_ligh brighter_dark differs_light  differs_dark
+OURS wave                               552         231.0          96.0          0.22             3             3    [36,56,84]           3.5           0.0       (30,40)            40          5512          0.75          0-36             3            59            80            82
+3255 vfx_yama_flaming_rock_            1982         934.0         636.0           0.2            15             7     [0,80,88]           6.5         0.003      (30,100)            48           449          0.21          0-44            36           102            88           159
+1600 verzik_acidbomb_impact             288         120.0          48.0          0.85             3             2    [30,30,53]           5.9           0.0       (40,40)            35           807          0.69          6-34           -13            27            49            50
+2490 vfx_leviathan_01_proje             640         258.0         122.0           0.5             2             2    [68,68,88]           7.0           0.0             0            30           143           0.2          0-28             9            34            31            48
+pictures: E:\unified-scratch\night\four2\pieces\Pelagios\effects\look-wave.png
+
+BAD lamps: hues [5, 6, 7, 8, 31, 33, 35, 62]: keep one family and one accent
+BAD jaws: 2146 pixels at its largest, peers 172 to 807
+BAD jaws: hues [5, 31, 32, 33, 35, 62]: keep one family and one accent
+BAD wave: 5512 pixels at its largest, peers 143 to 807

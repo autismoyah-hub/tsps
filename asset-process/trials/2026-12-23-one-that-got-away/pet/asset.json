@@ -1,0 +1,44 @@
+{
+ "name": "Tiddler",
+ "kind": "creature",
+ "size": 1,
+ "scale": [
+  28,
+  28
+ ],
+ "ambient": 25,
+ "contrast": 22,
+ "build": "build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  12014,
+  8737,
+  12858,
+  13683
+ ],
+ "spot": "grass",
+ "clips": {
+  "idle": "clips/idle",
+  "walk": "clips/walk"
+ },
+ "item": {
+  "model": "item.bin",
+  "name": "Tiddler",
+  "examine": "It was never any bigger than this.",
+  "zoom": 4019,
+  "angles": [
+   100,
+   1900,
+   0
+  ],
+  "offset": [
+   -3,
+   -92
+  ],
+  "ambient": 25,
+  "contrast": 25
+ },
+ "meant": {"*": "inside"}
+}

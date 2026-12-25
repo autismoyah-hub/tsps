@@ -1,0 +1,3 @@
+{"name": "Rotwood lizard", "kind": "creature", "size": 2, "ambient": 15, "contrast": 20,
+ "build": "build.py", "models": ["model.bin"], "skeleton_of": 13029,
+ "peers": [13029, 15413, 14550], "lineup": [15413, 14550, 15425, 14545, 12976, 13800, 15759, 14857], "clips": {"idle": 11044, "walk": 11043, "attack": 11045, "death": 11046}}

@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Carving horses", "size": [2, 1], "ambient": 20, "contrast": 15, "build": "build.py", "models": ["rough.bin"], "states": {"carved": {"models": ["carved.bin"]}}, "peers": [57185, 2279]}

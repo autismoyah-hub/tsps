@@ -1,0 +1,67 @@
+
+== male, through [808, 819, 824, 390, 7045]
+head    176 faces, open rims 69 units long, 0 edges with more than two faces (donor 52, 0)
+body    937 faces, open rims 346 units long, 3 edges with more than two faces (donor 346, 3)
+legs    672 faces, open rims 382 units long, 0 edges with more than two faces (donor 382, 0)
+-- pass through: units of line along which two pieces cut each other, worst pose
+   legs/legs     OURS 466   Masori 442   Eclipse mo 361   Hueycoatl 232     ours at rest 179, worst in 824
+   body/body     OURS 338   Masori 0   Eclipse mo 138   Hueycoatl 96     ours at rest 316, worst in 7045
+   head/head     OURS 22   Masori 0   Eclipse mo 0   Hueycoatl 0     ours at rest 19, worst in 390
+-- open up: units by which a touching point leaves what it touched
+   legs/legs     OURS 17.5   Masori 17.3   Eclipse mo 5.4   Hueycoatl 16.1     ours in 824 at (-9, 47, -12) labels (32, 44)
+   body/body     OURS 7.5   Masori 0   Eclipse mo 16.9   Hueycoatl 1.9     ours in 7045 at (27, 152, -6) labels (25, 8)
+-- longest edge growth: OURS body 14.7 head 11.3 legs 56.1   Masori body 25.6 head 11.8 legs 57.8   Eclipse mo body 6.7 head 3.0 legs 50.8   Hueycoatl body 14.8 head 4.6 legs 10.2
+-- helm on the bare head: ours, then the lowest and highest of five good real helms (* = has failed ours before)
+     cover      1.0   0.96 .. 1.0
+   * so_med     2.2   0.3 .. 2.3
+   * so_p10     -0.1   -1.7 .. 1.0
+   * so_crown   2.7   0.2 .. 3.0
+   * so_brow    0.1   -0.2 .. 2.0
+   * so_temple  1.8   -0.4 .. 2.2
+     so_nape    5.1   1.0 .. 6.9
+   * so_cheek   1.0   -1.1 .. 2.1
+   * so_jaw     2.8   -0.1 .. 4.1
+   * chin       7.8   8.5 .. 15.8   OUTSIDE
+   * neck       1.33   0.51 .. 0.76   OUTSIDE
+     low_front  166.0   163.0 .. 168.0
+     width      25.0   28.0 .. 34.0   OUTSIDE
+     above      12.0   5.0 .. 16.0
+
+== female, through [808, 819, 824, 390, 7045]
+head    176 faces, open rims 53 units long, 0 edges with more than two faces (donor 34, 0)
+body    937 faces, open rims 283 units long, 3 edges with more than two faces (donor 283, 3)
+legs    662 faces, open rims 360 units long, 0 edges with more than two faces (donor 360, 0)
+-- pass through: units of line along which two pieces cut each other, worst pose
+   legs/legs     OURS 413   Masori 486   Eclipse mo 214   Hueycoatl 152     ours at rest 201, worst in 824
+   body/body     OURS 282   Masori 0   Eclipse mo 127   Hueycoatl 50     ours at rest 246, worst in 7045
+   hair/head     OURS 0   Masori 0   Eclipse mo 75   Hueycoatl 0     ours 
+   body/legs     OURS 47   Masori 1   Eclipse mo 11   Hueycoatl 0     ours at rest 0, worst in 824
+   head/head     OURS 19   Masori 0   Eclipse mo 0   Hueycoatl 47     ours at rest 18, worst in 824
+   hands/legs    OURS 19   Masori 2   Eclipse mo 0   Hueycoatl 0     ours at rest 0, worst in 390
+-- open up: units by which a touching point leaves what it touched
+   body/legs     OURS 1.3   Masori 1.7   Eclipse mo 40.5   Hueycoatl 0     ours in 7045 at (0, 121, -8) labels (4, 8)
+   body/body     OURS 2.2   Masori 1.0   Eclipse mo 19.1   Hueycoatl 24.4     ours in 7045 at (10, 154, 10) labels (8, 8)
+   legs/legs     OURS 17.5   Masori 16.4   Eclipse mo 5.1   Hueycoatl 12.7     ours in 824 at (-9, 47, -12) labels (32, 44)
+-- longest edge growth: OURS body 11.1 head 7.9 legs 59.5   Masori body 19.3 head 12.4 legs 53.1   Eclipse mo body 5.8 head 3.5 legs 49.6   Hueycoatl body 22.0 head 3.4 legs 16.9
+-- helm on the bare head: ours, then the lowest and highest of five good real helms (* = has failed ours before)
+     cover      1.0   0.94 .. 0.99
+   * so_med     2.3   0.9 .. 2.5
+   * so_p10     0.3   -0.6 .. 1.1
+   * so_crown   2.0   0.4 .. 2.1
+   * so_brow    1.5   1.1 .. 3.3
+   * so_temple  2.8   0.6 .. 2.9
+     so_nape    5.5   1.3 .. 5.6
+   * so_cheek   0.8   0.6 .. 3.2
+   * so_jaw     3.5   1.4 .. 3.4
+   * chin       9.2   6.5 .. 10.2
+   * neck       1.39   0.49 .. 0.74   OUTSIDE
+     low_front  163.0   163.0 .. 167.0
+     width      23.0   22.0 .. 30.0
+     above      9.0   4.0 .. 15.0
+
+BAD m body/body: pass through 338, real sets at most 138; at rest 316, worst in 7045
+BAD m helm chin: 7.8, good helms 8.5 to 15.8
+BAD m helm neck: 1.33, good helms 0.51 to 0.76
+BAD f head: open rims 53 units long, the donor has 34: a hole, unless you added open sheets
+BAD f body/body: pass through 282, real sets at most 127; at rest 246, worst in 7045
+BAD f helm neck: 1.39, good helms 0.49 to 0.74

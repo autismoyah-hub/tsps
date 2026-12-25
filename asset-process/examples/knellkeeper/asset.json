@@ -1,0 +1,51 @@
+{
+ "name": "Knellkeeper",
+ "kind": "creature",
+ "size": 3,
+ "ambient": 30,
+ "contrast": 25,
+ "build": "build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  12812,
+  15996,
+  15502
+ ],
+ "clips": {
+  "idle": "clips/idle",
+  "walk": "clips/walk",
+  "attack": "clips/attack",
+  "special": "clips/special",
+  "defend": "clips/defend",
+  "death": "clips/death"
+ },
+ "feet": [
+  [
+   60,
+   0,
+   -44
+  ],
+  [
+   60,
+   0,
+   -22
+  ],
+  [
+   -60,
+   0,
+   -44
+  ],
+  [
+   -60,
+   0,
+   -22
+  ]
+ ],
+ "head": [
+  0,
+  258,
+  -140
+ ]
+}

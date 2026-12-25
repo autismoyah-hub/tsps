@@ -1,0 +1,42 @@
+{
+"name": "Empty trophy board",
+"kind": "gear",
+"build": "build.py",
+"slot": "shield",
+"donor": 11283,
+"male": "shield-m.bin",
+"female": "shield-f.bin",
+"inventory": "shield-i.bin",
+"wear_offset": [
+0,
+6
+],
+"wear": {
+"hands": 7462,
+"feet": 11836,
+"head": 26382,
+"body": 26384,
+"legs": 26386,
+"weapon": 4151
+},
+"peers": {
+"Dragonfire shield": 11283,
+"Wooden shield": 1171,
+"Elysian": 12817
+},
+"ambient": 30,
+"contrast": 20,
+"examine": "A brass plate with nothing on it. You will have to tell them.",
+"icon": {
+"zoom": 1652,
+"angles": [
+540,
+1640,
+0
+],
+"offset": [
+7,
+4
+]
+}
+}

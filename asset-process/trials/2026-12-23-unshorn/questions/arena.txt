@@ -1,0 +1,14 @@
+The picture shows two places from Old School RuneScape style games, A and B, each from two cameras. The same boss stands in both, and a player before him, so the boss is not the question: the PLACE is. Do not say or guess who made them.
+
+Look at the ground, the edge, the size and what stands round it, and answer:
+1. Which of the two looks more like a place where a boss is fought?
+2. Does one of them look like an ordinary spot of country where a boss was only set down? (A, B, both or neither)
+3. In which would you rather fight him?
+
+Read nothing else. If you cut out or enlarge a part, save it only in your own scratch folder under a name that begins with the picture's code.
+
+Answer in exactly this form and nothing else:
+ARENA: <A or B>, <0 to 100 how sure>
+ORDINARY: <A, B, both or neither>
+RATHER: <A or B>
+WHY: <two sentences at most: what makes the one a place to fight in, and what the other lacks>

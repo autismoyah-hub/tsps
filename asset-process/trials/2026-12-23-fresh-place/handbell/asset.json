@@ -1,0 +1,37 @@
+{
+ "name": "Founder's handbell",
+ "kind": "gear",
+ "build": "build.py",
+ "slot": "weapon",
+ "male": "worn.bin",
+ "female": "worn-f.bin",
+ "inventory": "inventory.bin",
+ "peers": {
+  "Rubber chicken": 4566,
+  "Bronze mace": 1422
+ },
+ "anims": {
+  "stand": 808,
+  "walk": 819,
+  "run": 824,
+  "attack": 401,
+  "block": 403,
+  "special": "clips/emote"
+ },
+ "icon": {
+  "zoom": 1081,
+  "angles": [
+   0,
+   0,
+   0
+  ],
+  "offset": [
+   4,
+   -14
+  ]
+ },
+ "wear": {
+  "body": 1757,
+  "legs": 1061
+ }
+}

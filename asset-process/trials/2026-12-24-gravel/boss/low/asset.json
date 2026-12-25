@@ -1,0 +1,49 @@
+{
+ "name": "Gravel, awake",
+ "kind": "creature",
+ "size": 3,
+ "scale": 128,
+ "ambient": 0,
+ "contrast": 0,
+ "build": "../build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  4130,
+  4120,
+  642
+ ],
+ "spot": "dungeon",
+ "head": [
+  0,
+  350,
+  -90
+ ],
+ "clips": {
+  "idle": "../clips/idle_awake",
+  "walk": "../clips/walk_awake",
+  "attack": "../clips/swing",
+  "swipe_warn": "../clips/swipe_warn",
+  "swipe": "../clips/swipe",
+  "snore_warn": "../clips/snore_warn",
+  "snore": "../clips/snore",
+  "topple_warn": "../clips/topple_warn",
+  "topple": "../clips/topple",
+  "wake": "../clips/wake",
+  "hurl_warn": "../clips/hurl_warn",
+  "hurl": "../clips/hurl",
+  "pound_warn": "../clips/pound_warn",
+  "pound": "../clips/pound",
+  "swing_warn": "../clips/swing_warn",
+  "swung": "../clips/swung",
+  "lie": "../clips/lie",
+  "rise": "../clips/rise",
+  "death": "../clips/death",
+  "block": "../clips/block_awake",
+  "idle_awake": "../clips/idle_awake",
+  "walk_awake": "../clips/walk_awake",
+  "swing": "../clips/swing",
+  "block_awake": "../clips/block_awake"
+ }
+}

@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Broken boards", "size": [1, 1], "shape": 22, "ambient": 18, "contrast": 35, "models": ["none.bin"], "peers": [], "solid": false, "states": {"stand2": {"models": ["model.bin"]}}}

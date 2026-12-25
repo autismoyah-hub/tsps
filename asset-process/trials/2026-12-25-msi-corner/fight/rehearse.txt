@@ -1,0 +1,12 @@
+Snig: 0 broken, 0 not fair or not as told, 5 to look at, 4 to know
+LOOK AT IT
+  NOBODY PLAYS IT      attack                         nothing in the fight plays this clip
+  NOBODY PLAYS IT      idle2                          nothing in the fight plays this clip
+  NOBODY PLAYS IT      tend                           nothing in the fight plays this clip
+  NOBODY PLAYS IT      walk2                          nothing in the fight plays this clip
+  FLOOR UNDER THINGS                        1 of 165  tiles of the floor nobody can stand on   [12,10]
+to know
+  ASKS NOTHING         net                  52 of 52  whoever stands beside him, before the middle and does nothing is not hurt   [he at 6,7, you at 7,6]
+  ASKS NOTHING         net                102 of 102  whoever stands beside him, at his corner and does nothing is not hurt   [he at 6,7, you at 6,6]
+  ASKS NOTHING         net                107 of 139  whoever stands farther off and does nothing is not hurt   [he at 7,9, you at 7,12]
+  FAR SIDE, WALKING    net                  67 of 95  from so many of his places whoever is on the farthest tile of the floor as he begins (a second visitor, or one who runs round him) is right and hurt: running 0.8 s 0%, running 1.3 s 0%, walking 0.8 s 45%, walking 1.3 s 71%. Up to 8 steps, 8 ticks   [he at 9,7, you at 20,6]

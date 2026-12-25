@@ -1,0 +1,18 @@
+
+warning
+                                       tris        across        height   translucent       colours    colours_90         light           sat          flat           lit          life       peak_px       peak_at          seen brighter_ligh brighter_dark differs_light  differs_dark
+OURS warning                            342         548.0           7.0           1.0             3             2      [6,6,44]           4.7           0.0        (40,0)           150          4677          0.05         4-148           -16            49            72           101
+2335 vfx_muspah_spike_warni             953         357.0         199.0          0.05             8             6  [64,109,119]           0.3         0.706             0            60           209           0.6          0-56            61           129           106           131
+1447 gargboss_debris_shadow             264         100.0           1.0           1.0             1             1       [0,0,0]           0.0           0.0             0           120           219          0.67         8-116           -36           -14            40            16
+3416 vfx_doom_boss_burrowed             812         280.0          57.0           0.0            13             5    [14,24,26]           3.6          0.35             0            60           998           0.8          0-56           -51            -5            56            24
+pictures: E:\unified-scratch\night\four2\pieces\Downcast\effects\look-warning.png
+
+impact
+                                       tris        across        height   translucent       colours    colours_90         light           sat          flat           lit          life       peak_px       peak_at          seen brighter_ligh brighter_dark differs_light  differs_dark
+OURS impact                            1394         821.0         262.0          0.14             7             4    [28,40,74]           2.4           0.0       (40,40)            48         21830          0.38          0-42            -4            46            42            66
+3255 vfx_yama_flaming_rock_            1982         934.0         636.0           0.2            15             7     [0,80,88]           6.5         0.003      (30,100)            48           449          0.21          0-44            36           102            88           159
+1600 verzik_acidbomb_impact             288         120.0          48.0          0.85             3             2    [30,30,53]           5.9           0.0       (40,40)            35           807          0.69          6-34           -13            27            49            50
+1556 tob_xarpus_acidsplash              279         156.0         108.0           0.0             1             1    [51,51,51]           7.0           0.0             0            31           172          0.71         10-30            -8            48            61            71
+pictures: E:\unified-scratch\night\four2\pieces\Downcast\effects\look-impact.png
+
+no fault found; this is not a judgement of how it looks

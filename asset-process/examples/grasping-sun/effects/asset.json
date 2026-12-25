@@ -1,0 +1,76 @@
+{
+ "kind": "effect",
+ "name": "Sunset",
+ "build": "build.py",
+ "parts": {
+  "noon": {
+   "model": "noon.bin",
+   "clip": "clips/noon/noon",
+   "ambient": 40,
+   "contrast": 0,
+   "peers": [
+    2335,
+    1447,
+    3416
+   ]
+  },
+  "sunset": {
+   "model": "sunset.bin",
+   "clip": "clips/sunset/sunset",
+   "ambient": 40,
+   "contrast": 60,
+   "peers": [
+    3255,
+    1600,
+    1556
+   ]
+  },
+  "print": {
+   "model": "print.bin",
+   "clip": "clips/print/print",
+   "ambient": 40,
+   "contrast": 0,
+   "peers": [
+    1654,
+    1767,
+    2503
+   ]
+  }
+ },
+ "attack": {
+  "caster": "..",
+  "seq": [
+   [
+    "warn",
+    0
+   ],
+   [
+    "slam",
+    120
+   ],
+   [
+    "idle",
+    210
+   ]
+  ],
+  "distance": 1,
+  "play": [
+   [
+    "noon",
+    0
+   ],
+   [
+    "sunset",
+    119
+   ],
+   [
+    "print",
+    121
+   ]
+  ],
+  "dodge_at": 36,
+  "aim": 3,
+  "aim_up": 170,
+  "dist": 1700
+ }
+}

@@ -1,0 +1,2 @@
+{"name": "Slap", "kind": "effect", "build": "build.py", "parts": {"impact": {"model": "impact.bin", "clip": "clips/impact/impact", "ambient": 35, "contrast": 30, "area": true, "peers": [3255, 1600, 1556]}},
+ "attack": {"caster": "../../boss", "seq": [["slap_warn", 0], ["slap", 120]], "distance": 3, "play": [["impact", 127]], "land": 124, "dist": 1700}}

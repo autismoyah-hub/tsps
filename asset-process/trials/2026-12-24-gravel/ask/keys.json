@@ -1,0 +1,626 @@
+{
+"lnjkj": {
+"kind": "old",
+"model": "opus",
+"places": [
+"vorkath",
+"agrith"
+]
+},
+"fmtwy": {
+"kind": "old",
+"model": "opus",
+"places": [
+"chronozon",
+"zulrah"
+]
+},
+"kgwzv": {
+"kind": "old",
+"model": "fable",
+"places": [
+"cerberus",
+"penance"
+]
+},
+"blbth": {
+"kind": "old",
+"model": "fable",
+"places": [
+"jungledemon",
+"corp"
+]
+},
+"jvqhn": {
+"kind": "old",
+"model": "opus",
+"places": [
+"sarachnis",
+"scorpia"
+]
+},
+"nfdwl": {
+"kind": "old",
+"model": "opus",
+"places": [
+"dad",
+"kbd"
+]
+},
+"bbzwb": {
+"kind": "six",
+"model": "opus",
+"places": [
+"chronozon",
+"deranged",
+"penance",
+"our-crossing",
+"our-brock",
+"our-leaven"
+]
+},
+"vkstw": {
+"kind": "six",
+"model": "opus",
+"places": [
+"agrith",
+"our-toothwalker",
+"our-fish",
+"thermy",
+"our-ferryman",
+"chaosele"
+]
+},
+"fnvrv": {
+"kind": "six",
+"model": "opus",
+"places": [
+"scorpia",
+"jungledemon",
+"our-crossing",
+"our-unshorn",
+"our-tea",
+"dad"
+]
+},
+"pwpds": {
+"kind": "six",
+"model": "opus",
+"places": [
+"jungledemon",
+"our-unshorn",
+"our-ferryman",
+"penance",
+"bouncer",
+"our-fish"
+]
+},
+"ptbtc": {
+"kind": "six",
+"model": "opus",
+"places": [
+"our-leaven",
+"our-brock",
+"chaosele",
+"our-toothwalker",
+"bouncer",
+"thermy"
+]
+},
+"qvpxp": {
+"kind": "six",
+"model": "opus",
+"places": [
+"dad",
+"our-ferryman",
+"deranged",
+"our-tea",
+"our-brock",
+"scorpia"
+]
+},
+"vrtpr": {
+"kind": "six",
+"model": "fable",
+"places": [
+"our-tea",
+"bouncer",
+"chronozon",
+"our-unshorn",
+"agrith",
+"our-toothwalker"
+]
+},
+"kzhwx": {
+"kind": "six",
+"model": "fable",
+"places": [
+"jungledemon",
+"agrith",
+"our-leaven",
+"penance",
+"our-crossing",
+"our-fish"
+]
+},
+"lfyhp": {
+"kind": "six",
+"model": "fable",
+"places": [
+"our-leaven",
+"chaosele",
+"our-tea",
+"chronozon",
+"scorpia",
+"our-crossing"
+]
+},
+"vhlzm": {
+"kind": "six",
+"model": "fable",
+"places": [
+"deranged",
+"dad",
+"thermy",
+"our-toothwalker",
+"our-brock",
+"our-ferryman"
+]
+},
+"chsvr": {
+"kind": "six",
+"model": "fable",
+"places": [
+"our-toothwalker",
+"deranged",
+"scorpia",
+"thermy",
+"our-fish",
+"our-unshorn"
+]
+},
+"qxnzr": {
+"kind": "six",
+"model": "fable",
+"places": [
+"dad",
+"our-unshorn",
+"our-ferryman",
+"bouncer",
+"our-crossing",
+"chronozon"
+]
+},
+"yscnw": {
+"kind": "six-mix",
+"model": "opus",
+"places": [
+"mixr-toothwalker",
+"yama",
+"mixo-toothwalker",
+"mixo-ferryman",
+"vardorvis",
+"mixr-leaven"
+]
+},
+"dfbsh": {
+"kind": "six-mix",
+"model": "opus",
+"places": [
+"muspah",
+"mixr-fish",
+"mixr-brock",
+"mixo-fish",
+"eclipse",
+"mixo-brock"
+]
+},
+"hctkd": {
+"kind": "six-mix",
+"model": "opus",
+"places": [
+"mixr-crossing",
+"nex",
+"baba",
+"mixo-unshorn",
+"mixo-crossing",
+"mixr-unshorn"
+]
+},
+"qlbdh": {
+"kind": "six-mix",
+"model": "opus",
+"places": [
+"kephri",
+"mixr-unshorn",
+"bluemoon",
+"mixr-crossing",
+"mixo-fish",
+"mixo-ferryman"
+]
+},
+"ymkfh": {
+"kind": "six-mix",
+"model": "opus",
+"places": [
+"nex",
+"mixo-unshorn",
+"mixr-fish",
+"mixo-brock",
+"mixr-toothwalker",
+"kephri"
+]
+},
+"cvkrh": {
+"kind": "six-mix",
+"model": "fable",
+"places": [
+"mixo-toothwalker",
+"mixr-brock",
+"mixr-leaven",
+"mixo-crossing",
+"muspah",
+"yama"
+]
+},
+"lmcrk": {
+"kind": "six-mix",
+"model": "fable",
+"places": [
+"mixo-fish",
+"mixr-fish",
+"vardorvis",
+"baba",
+"mixr-crossing",
+"mixo-toothwalker"
+]
+},
+"gtclg": {
+"kind": "six-mix",
+"model": "fable",
+"places": [
+"mixo-brock",
+"mixr-toothwalker",
+"mixr-brock",
+"eclipse",
+"mixo-ferryman",
+"bluemoon"
+]
+},
+"gbqgb": {
+"kind": "six-mix",
+"model": "fable",
+"places": [
+"mixr-leaven",
+"kephri",
+"nex",
+"mixo-crossing",
+"mixo-unshorn",
+"mixr-unshorn"
+]
+},
+"gdfzm": {
+"kind": "six-mix",
+"model": "fable",
+"places": [
+"mixo-crossing",
+"mixr-leaven",
+"mixr-unshorn",
+"vardorvis",
+"baba",
+"mixo-toothwalker"
+]
+},
+"jxdfb": {
+"kind": "six-first",
+"model": "opus",
+"places": [
+"our-gravel",
+"our-ferryman",
+"chronozon",
+"jungledemon",
+"muspah",
+"deranged"
+]
+},
+"pykjj": {
+"kind": "six-first",
+"model": "opus",
+"places": [
+"our-gravel",
+"baba",
+"bouncer",
+"our-crossing",
+"penance",
+"agrith"
+]
+},
+"dvszj": {
+"kind": "six-first",
+"model": "fable",
+"places": [
+"jungledemon",
+"our-gravel",
+"chronozon",
+"our-unshorn",
+"vardorvis",
+"penance"
+]
+},
+"tclnm": {
+"kind": "six-first",
+"model": "fable",
+"places": [
+"our-brock",
+"our-gravel",
+"kephri",
+"deranged",
+"agrith",
+"bouncer"
+]
+},
+"mjsdn": {
+"kind": "six-first",
+"model": "opus",
+"places": [
+"bouncer",
+"kephri",
+"agrith",
+"jungledemon",
+"h-dad",
+"our-ferryman"
+]
+},
+"sbrcc": {
+"kind": "six-first",
+"model": "opus",
+"places": [
+"deranged",
+"penance",
+"chronozon",
+"our-brock",
+"muspah",
+"h-general"
+]
+},
+"kmndk": {
+"kind": "six-first",
+"model": "fable",
+"places": [
+"vardorvis",
+"bouncer",
+"agrith",
+"h-general",
+"deranged",
+"our-crossing"
+]
+},
+"tbhsh": {
+"kind": "six-first",
+"model": "fable",
+"places": [
+"our-unshorn",
+"h-dad",
+"penance",
+"jungledemon",
+"chronozon",
+"baba"
+]
+},
+"wtjkj": {
+"kind": "old",
+"model": "opus",
+"places": [
+"our-gravel",
+"scurrius"
+]
+},
+"ddjws": {
+"kind": "old",
+"model": "opus",
+"places": [
+"chronozon",
+"our-gravel"
+]
+},
+"ywdfj": {
+"kind": "old",
+"model": "fable",
+"places": [
+"our-gravel",
+"sarachnis"
+]
+},
+"ndfxs": {
+"kind": "old",
+"model": "fable",
+"places": [
+"bouncer",
+"our-gravel"
+]
+},
+"dwfls": {
+"kind": "old",
+"model": "opus",
+"places": [
+"our-gravel",
+"cerberus"
+]
+},
+"zwfpv": {
+"kind": "old",
+"model": "opus",
+"places": [
+"dad",
+"our-gravel"
+]
+},
+"zyxcf": {
+"kind": "six-swap",
+"model": "opus",
+"places": [
+"penance",
+"chaosele",
+"ge-chronozon",
+"thermy",
+"vardorvis",
+"gh-brock"
+]
+},
+"ffghc": {
+"kind": "six-swap",
+"model": "opus",
+"places": [
+"gh-ferryman",
+"thermy",
+"kephri",
+"agrith",
+"deranged",
+"ge-bouncer"
+]
+},
+"rcmqg": {
+"kind": "six-swap",
+"model": "opus",
+"places": [
+"baba",
+"deranged",
+"agrith",
+"ge-chronozon",
+"penance",
+"gh-unshorn"
+]
+},
+"rwlwb": {
+"kind": "six-swap",
+"model": "fable",
+"places": [
+"agrith",
+"chaosele",
+"deranged",
+"muspah",
+"gh-brock",
+"ge-bouncer"
+]
+},
+"rzdyv": {
+"kind": "six-swap",
+"model": "fable",
+"places": [
+"gh-ferryman",
+"thermy",
+"chaosele",
+"penance",
+"ge-bouncer",
+"baba"
+]
+},
+"lwjkl": {
+"kind": "six-swap",
+"model": "fable",
+"places": [
+"vardorvis",
+"ge-chronozon",
+"gh-unshorn",
+"thermy",
+"agrith",
+"chaosele"
+]
+},
+"fbwlc": {
+"kind": "six-awake",
+"model": "opus",
+"places": [
+"bouncer",
+"ga-awake",
+"deranged",
+"kephri",
+"thermy",
+"chronozon"
+]
+},
+"cfxfh": {
+"kind": "six-awake",
+"model": "opus",
+"places": [
+"penance",
+"yama",
+"chronozon",
+"agrith",
+"chaosele",
+"ga-awake"
+]
+},
+"ftwhx": {
+"kind": "six-awake",
+"model": "opus",
+"places": [
+"penance",
+"deranged",
+"baba",
+"bouncer",
+"thermy",
+"ga-awake"
+]
+},
+"vmwsb": {
+"kind": "six-awake",
+"model": "opus",
+"places": [
+"chaosele",
+"muspah",
+"agrith",
+"bouncer",
+"ga-awake",
+"chronozon"
+]
+},
+"wlktx": {
+"kind": "six-awake",
+"model": "fable",
+"places": [
+"vardorvis",
+"chaosele",
+"agrith",
+"ga-awake",
+"thermy",
+"penance"
+]
+},
+"msbhr": {
+"kind": "six-awake",
+"model": "fable",
+"places": [
+"penance",
+"thermy",
+"ga-awake",
+"muspah",
+"deranged",
+"agrith"
+]
+},
+"stqbz": {
+"kind": "six-awake",
+"model": "fable",
+"places": [
+"ga-awake",
+"deranged",
+"chaosele",
+"bouncer",
+"baba",
+"chronozon"
+]
+},
+"rvxnt": {
+"kind": "six-awake",
+"model": "fable",
+"places": [
+"ga-awake",
+"deranged",
+"thermy",
+"kephri",
+"chaosele",
+"chronozon"
+]
+}
+}

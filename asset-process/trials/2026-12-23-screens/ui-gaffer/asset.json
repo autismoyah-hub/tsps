@@ -1,0 +1,2 @@
+{"name": "The bulb (boss bar of the Gaffer)", "kind": "interface", "build": "build.py", "peers": [{"bar": ["Cerberus", 412, 600]}, 834, 437, 308, 746],
+ "over": {"asset": "D:/work/asset-unified/projects/osrs-assets/unified/trials/2026-12-22-whole-gaffer/boss", "clip": "idle", "key": 1, "spot": "arena"}, "show": "five"}

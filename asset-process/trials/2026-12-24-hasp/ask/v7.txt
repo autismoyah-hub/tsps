@@ -1,0 +1,63 @@
+fgxnn
+1: Xarpus | 90 | Detailed palace room, coloured centre dais, lattice screens, spectator on balcony
+2: no | 48 | Old-style lava cave, but smooth red winged body and awkward rock
+3: no | 27 | Smooth stacked glowing body on large, empty, nearly featureless dark floor
+4: Chaos Elemental | 96 | Purple tentacled cloud on dark wasteland beside ruined castle wall
+5: no | 42 | Plain bald brute's legs overlap the gate; cave itself looks authentic
+6: Bouncer | 88 | Dark red hound in fenced bone-strewn arena beside stone cells
+
+pnfbg
+1: Penance Queen | 90 | Eye-stalked queen, egg-launcher mounds, wall caves form one arena
+2: Kasonde | 68 | Dense distinctive flowers and vines, small plain humanoid among them
+3: no | 38 | Stacked glowing body looks assembled; floor is bare and generic
+4: Yama | 82 | Coherent horned axe demon, matching throne, pentagrams and lava
+5: no | 58 | Rough old-style cave terrain, statues, gate, simple hunched body
+6: no | 47 | Repeated red-streaked spikes on blocky rounded floor patches, small demon
+
+wnkcy
+1: no | 30 | Small purple blob sits in mismatched dark rock, mud and brick wall
+2: no | 45 | Wooden gate and statues suit a quest site; long-armed body looks odd
+3: no | 35 | Flat, empty, uniform ice floor; glowing green head on blue body
+4: no | 60 | Lava stream, skeletons and stalagmites look like an organic game cave
+5: no | 40 | Tidy patterned floor and stylised red-streaked spikes look newly designed
+6: no | 45 | Burrow holes fit a kalphite lair; grey eye-stalk body unfamiliar
+
+kfsgr
+1: no | 25 | Overdressed arena: red-bound trees, ice rim, many broken pillars crowd the snow.
+2: no | 30 | Rounded floor tiles and uniform red-veined spikes look unlike Jagex's tilework.
+3: no | 35 | Purple blob sits on open ashy ground, no arena built around it.
+4: no | 60 | Plain cave, gate with statues, restrained scenery; ape-like body fits old models.
+5: no | 40 | Tiny red boss in ordinary fenced field, skeletons and bone cage added.
+6: no | 60 | Simple brown cave, lava stream, sparse skeletons; winged red demon looks stock.
+
+dhsjy
+1: no | 40 | Huge featureless snow floor; spikes only at rim; chunky hulking model
+2: Chaos Elemental | 93 | Purple tentacled cloud on dark ashen ground beside a brick castle wall
+3: no | 45 | Small red winged beast in familiar tan lava cave with skeletons
+4: no | 25 | Dense line-drawn vine floor and oversized pink flowers dwarf tiny boss
+5: no | 50 | Hulking brown beast at statue-flanked gate in ordinary desert canyon
+6: no | 35 | Rounded grey floor panels, red-streaked giant claws, blood pools look overdesigned
+
+psnqf
+1: no | 35 | One-eyed stalk beetle looks unlike the plain sand hive around it
+2: no | 60 | Small plain red creature in a detailed, lived-in fenced yard
+3: no | 40 | Crude rounded floor patches and repeated red-striped horn spikes
+4: Obor | 70 | Hunched brown giant behind a gated cave with torches
+5: no | 50 | Red winged beast fits the lava cave, skeletons and stalagmites
+6: no | 40 | Chequered yellow-white border and oversized beast in sarcophagus hall
+
+qlwgx
+1: no | 35 | giant's body clips through the closed gate; canyon walls crudely cut
+2: no | 30 | stacked, totem-like body with glowing patches; large, empty, unfurnished floor
+3: Bouncer | 85 | small red hound, bones, spiked fence, roofless grey stone cells
+4: no | 52 | dense, layered, well-made flowers and vines; plain small human boss
+5: Vardorvis | 97 | red tendrils from head, matching tendrilled trees, ruined square pillared arena
+6: no | 42 | odd eyestalk on smooth beetle body; spikes scattered evenly over floor
+
+cgtzv
+1: Kasonde | 74 | dense bespoke vines and snapping flowers, small plain humanoid among them
+2: Yama | 85 | carefully modelled horned demon, huge axe, throne and floor sigils match
+3: no | 32 | smooth stacked body, glowing lime parts, bare empty arena around it
+4: no | 50 | crude crawling giant overlaps gate, yet cave looks authentically old
+5: Penance Queen | 97 | eyestalk insect body, cave holes, launchers on rocks, spiky ground
+6: Chaos Elemental | 97 | purple cloud with tentacles, dark wasteland beside ruined castle wall

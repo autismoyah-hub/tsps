@@ -1,0 +1,34 @@
+{
+ "name": "Gravel's bolster",
+ "kind": "gear",
+ "build": "build.py",
+ "slot": "weapon",
+ "donor": 21003,
+ "male": "weapon-m.bin",
+ "female": "weapon-f.bin",
+ "inventory": "weapon-i.bin",
+ "peers": {
+  "Elder maul": 21003,
+  "Granite maul": 4153,
+  "Dragon warhammer": 13576
+ },
+ "anims": {
+  "stand": 7518,
+  "walk": 7520,
+  "run": 7519,
+  "attack": 7516,
+  "block": 7517
+ },
+ "icon": {
+  "zoom": 2130,
+  "angles": [
+   237,
+   429,
+   0
+  ],
+  "offset": [
+   -8,
+   -58
+  ]
+ }
+}

@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Blowhole", "size": [2, 2], "shape": 10, "ambient": 40, "contrast": 30, "models": ["model.bin"], "peers": [], "solid": true, "random_start": false, "clips": {"idle": "clips/calm"}, "states": {"spout": {"clips": {"idle": "clips/spout"}}, "last": {"clips": {"idle": "clips/last"}}}}

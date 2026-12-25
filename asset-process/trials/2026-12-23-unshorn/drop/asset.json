@@ -1,0 +1,39 @@
+{
+ "name": "Unshorn helm",
+ "kind": "gear",
+ "build": "build.py",
+ "pieces": {
+  "head": {
+   "donor": 26382,
+   "male": "head-m.bin",
+   "female": "head-f.bin",
+   "inventory": "head-i.bin",
+   "icon": {
+    "zoom": 907,
+    "angles": [
+     150,
+     150,
+     0
+    ],
+    "offset": [
+     1,
+     -6
+    ]
+   }
+  }
+ },
+ "peers": {
+  "Neitiznot faceguard": [
+   24271
+  ],
+  "Serpentine": [
+   12931
+  ],
+  "Berserker": [
+   3751
+  ],
+  "Torva": [
+   26382
+  ]
+ }
+}

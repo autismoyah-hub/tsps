@@ -1,0 +1,1 @@
+{"name": "Quoit pup", "kind": "creature", "size": 1, "scale": [104, 104], "ambient": 30, "contrast": 25, "build": "build.py", "models": ["model.bin"], "peers": [13028, 12980, 12977], "clips": {"idle": "clips/idle", "walk": "clips/walk", "attack": "clips/attack", "death": "clips/death"}, "lineup": [12980, 12977, 13028, 15425, 14563]}

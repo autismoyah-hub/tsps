@@ -1,0 +1,104 @@
+<col=00ffff>Boulder</col> 8188 140 | 11782: shape 0% paint 0%; 11783: shape 0% paint 0%
+<col=00ffff>Collapsing Pillar</col> 8377 3499 | 8378: shape 0% paint 0%
+<col=00ffff>DPS CALC</col> 15193 342 | 15669: shape 0% paint 0%
+<col=00ffff>Giant boulder</col> 7807 634 | 7808: shape 0% paint 0%; 7809: shape 0% paint 0%
+<col=00ffff>Het's Seal 11706 562 | 11707: shape 71% paint 59%
+<col=00ffff>Large boulder</col> 7810 387 | 7811: shape 0% paint 0%
+<col=00ffff>Medium boulder</col> 7812 499 | 7813: shape 0% paint 0%
+<col=00ffff>Obelisk</col> 11750 4203 | 11751: shape 81% paint 81%; 11752: shape 72% paint 72%
+<col=00ffff>Palm of Resourcefulness</col> 11700 694 | 11701: shape 0% paint 0%; 11702: shape 0% paint 0%; 11703: shape 0% paint 0%; 11704: shape 0% paint 0%
+<col=00ffff>Rocky support</col> 7709 0 | 7710: shape 0% paint 0%
+<col=00ffff>Rubble</col> 11784 347 | 11785: shape 69% paint 69%; 11786: shape 55% paint 55%; 11787: shape 30% paint 30%
+<col=00ffff>Strange tube</col> 13586 4687 | 13587: shape 99% paint 85%; 13588: shape 56% paint 56%; 13589: shape 55% paint 41%; 13592: shape 0% paint 0%
+<col=00ffff>Totem</col> 9434 1953 | 9435: shape 100% paint 93%; 9436: shape 84% paint 32%; 9437: shape 0% paint 0%; 9438: shape 0% paint 0%; 9439: shape 0% paint 0%
+Abyssal Sire 5886 2147 | 5888: shape 100% paint 100%; 5889: shape 100% paint 100%
+Alchemical Hydra 8615 3048 | 8616: shape 76% paint 76%; 8617: shape 31% paint 2%; 8618: shape 17% paint 0%; 8619: shape 0% paint 0%; 8620: shape 14% paint 0%
+Aranei 16067 753 | 16071: shape 64% paint 19%; 16074: shape 68% paint 18%
+Araxxor 13668 3460 | 13669: shape 100% paint 97%
+Black demon 240 1770 | 1432: shape 89% paint 89%; 2049: shape 34% paint 33%; 2050: shape 79% paint 75%; 2051: shape 44% paint 37%; 2052: shape 94% paint 88%
+Black dragon 252 2001 | 253: shape 73% paint 12%; 254: shape 94% paint 12%; 255: shape 92% paint 12%; 14146: shape 5% paint 0%
+Bloodthirsty Drake 12586 2277 | 12587: shape 24% paint 24%
+Bloodthirsty Shadow Wyrm 12584 2250 | 12585: shape 0% paint 0%
+Bloodthirsty gargoyle 12578 2066 | 12579: shape 0% paint 0%
+Blue dragon 265 2001 | 266: shape 73% paint 73%; 267: shape 94% paint 12%; 268: shape 92% paint 12%; 269: shape 98% paint 12%
+Branda the Fire Queen 12596 2479 | 14148: shape 88% paint 88%
+Callisto 6503 946 | 6609: shape 0% paint 0%
+Calvar'ion 11993 4350 | 11994: shape 100% paint 3%
+Cave Scenery 3337 475 | 3338: shape 21% paint 21%; 3339: shape 0% paint 0%
+Cerberus 5862 2161 | 15612: shape 100% paint 6%
+Chasm Crawler 7389 1088 | 14031: shape 100% paint 1%
+Corrupted Hunllef 9035 3521 | 9038: shape 6% paint 0%
+Crystalline Hunllef 9021 3521 | 9024: shape 6% paint 6%; 15613: shape 96% paint 0%; 15614: shape 6% paint 0%
+Dagannoth Prime 2266 683 | 15619: shape 66% paint 0%
+Dagannoth Rex 2267 594 | 15620: shape 72% paint 0%
+Dagannoth Supreme 2265 644 | 15618: shape 66% paint 0%
+Dawn 7850 2627 | 7885: shape 0% paint 0%; 15623: shape 100% paint 0%; 15635: shape 0% paint 0%
+Demon scholar 15664 1770 | 15665: shape 95% paint 85%
+Demonic Brutus 15628 1232 | 15629: shape 100% paint 0%
+Doom of Mokhaiotl 14707 3790 | 14709: shape 100% paint 100%
+Drake 8612 2037 | 8613: shape 25% paint 25%
+Dusk 7849 2418 | 7887: shape 100% paint 54%; 7889: shape 0% paint 0%; 15621: shape 0% paint 0%; 15622: shape 0% paint 0%
+Eagle 286 439 | 1490: shape 0% paint 0%; 5318: shape 0% paint 0%
+Elder aquanite 15502 2248 | 15503: shape 100% paint 100%
+Eldric the Ice King 14147 3079 | 14149: shape 81% paint 59%
+Elidinis' Warden 11746 4244 | 11755: shape 100% paint 91%; 11759: shape 2% paint 1%; 11761: shape 1% paint 0%
+Flying female vampire 3764 532 | 3765: shape 97% paint 48%; 3766: shape 97% paint 48%; 3767: shape 100% paint 89%
+Fragment of Seren 8917 2192 | 8918: shape 100% paint 100%
+Gargoyle 412 521 | 413: shape 11% paint 11%
+Greater demon 2025 1770 | 2026: shape 89% paint 6%; 2027: shape 41% paint 7%; 2028: shape 83% paint 8%; 2029: shape 51% paint 44%
+Green dragon 260 2001 | 261: shape 73% paint 12%; 262: shape 94% paint 12%; 263: shape 92% paint 12%; 264: shape 75% paint 13%
+Guardian Drake 10400 2277 | 10401: shape 24% paint 24%
+Hespori 8583 3205 | 11192: shape 100% paint 0%; 15615: shape 0% paint 0%
+Homunculus 3588 1000 | 3589: shape 35% paint 35%; 3590: shape 39% paint 39%
+Hueycoatl tail 14014 894 | 14015: shape 38% paint 38%
+Kalphite Queen 963 2198 | 965: shape 0% paint 0%; 15616: shape 0% paint 0%; 15617: shape 0% paint 0%
+Kalphite Soldier 138 1235 | 957: shape 0% paint 0%
+King Kandur Hosidius 10968 1550 | 10969: shape 75% paint 75%
+Kolodion 1607 999 | 1609: shape 0% paint 0%
+Lava dragon 6593 2149 | 12607: shape 100% paint 44%
+Lowerniel Drakan 15920 1092 | 15930: shape 85% paint 81%; 15932: shape 100% paint 100%
+Lux grub 7534 1746 | 7537: shape 0% paint 0%
+Marble gargoyle 7407 2066 | 7408: shape 0% paint 0%
+Minotaur 12812 1798 | 13814: shape 86% paint 6%; 15388: shape 94% paint 0%; 15389: shape 96% paint 5%
+Mother 8425 1492 | 8426: shape 50% paint 50%
+Nylocas Prinkipas 10803 3193 | 10805: shape 36% paint 12%; 10806: shape 69% paint 14%
+Nylocas Vasilias 8354 3193 | 8356: shape 36% paint 12%; 8357: shape 69% paint 14%
+Ogre boat 4858 834 | 4859: shape 89% paint 89%
+Phantom Muspah 12077 2435 | 12078: shape 81% paint 0%; 12079: shape 47% paint 2%; 12082: shape 76% paint 0%
+Phosani's Nightmare 377 3768 | 9416: shape 98% paint 98%; 9417: shape 27% paint 27%; 9418: shape 46% paint 46%; 9420: shape 27% paint 27%; 9421: shape 46% paint 46%
+Portal 1739 1136 | 1740: shape 78% paint 0%; 1741: shape 61% paint 0%; 1742: shape 71% paint 0%; 1743: shape 46% paint 46%; 1744: shape 29% paint 0%
+Quetzal 12886 890 | 13134: shape 99% paint 43%
+Ranis Drakan 3746 580 | 8243: shape 52% paint 52%
+Red dragon 247 2001 | 248: shape 98% paint 12%; 249: shape 94% paint 12%; 250: shape 93% paint 16%; 251: shape 75% paint 13%
+Renu 13348 722 | 13351: shape 86% paint 39%; 13352: shape 100% paint 41%; 13353: shape 100% paint 65%; 13354: shape 100% paint 65%
+Rune dragon 8027 2102 | 8031: shape 100% paint 100%
+Scarred greater demon 12373 1806 | 12388: shape 90% paint 60%
+Shadow Wyrm 10398 2250 | 10399: shape 0% paint 0%
+Skeletal Wyvern 465 776 | 466: shape 93% paint 93%; 467: shape 95% paint 95%; 468: shape 93% paint 93%
+Sol Heredit 12821 3864 | 12827: shape 42% paint 42%
+Steel dragon 139 1985 | 274: shape 100% paint 100%
+Strange Creature 12063 2483 | 12073: shape 79% paint 1%; 12075: shape 37% paint 0%; 12081: shape 100% paint 0%
+Tekton 7540 2071 | 7543: shape 100% paint 100%
+Tempoross 6257 2334 | 10575: shape 65% paint 2%
+The Hueycoatl 14009 4003 | 14011: shape 86% paint 86%
+The Jormungand 9289 2704 | 9292: shape 100% paint 87%
+The Leviathan 12214 2596 | 12219: shape 100% paint 100%
+The Maiden of Sugadinti 8360 2960 | 8361: shape 95% paint 49%; 8362: shape 86% paint 47%; 8363: shape 0% paint 0%; 8364: shape 0% paint 0%; 8365: shape 0% paint 0%
+The Nightmare 378 3768 | 9425: shape 98% paint 98%; 9426: shape 63% paint 63%; 9427: shape 46% paint 46%; 9429: shape 65% paint 65%; 9430: shape 46% paint 46%
+Thermonuclear smoke devil 499 1569 | 15611: shape 57% paint 0%
+Tok-Xil 141 679 | 2193: shape 100% paint 100%
+Tormented Demon 13599 1845 | 13600: shape 85% paint 84%; 13603: shape 0% paint 0%
+Tortoise 6075 928 | 6076: shape 56% paint 53%
+Trees 3332 473 | 3333: shape 2% paint 2%
+Tumeken's Warden 11747 4305 | 11758: shape 99% paint 88%; 11760: shape 22% paint 21%; 11762: shape 7% paint 7%
+Venenatis 6504 1000 | 6610: shape 0% paint 0%
+Verzik Vitur 8250 4074 | 8371: shape 54% paint 48%; 8373: shape 0% paint 0%; 8375: shape 2% paint 0%
+Vet'ion 6611 4350 | 6612: shape 100% paint 3%
+Vyrewatch 3713 600 | 3714: shape 97% paint 51%; 3715: shape 98% paint 50%; 3716: shape 100% paint 89%; 3725: shape 10% paint 10%; 3726: shape 10% paint 10%
+Wyrd 15996 2094 | 15999: shape 79% paint 1%; 16000: shape 79% paint 1%; 16002: shape 79% paint 1%; 16003: shape 79% paint 1%; 16004: shape 79% paint 1%
+Wyrm 8610 2248 | 8611: shape 0% paint 0%
+Xamphur 10951 3191 | 10953: shape 60% paint 29%; 10954: shape 37% paint 18%; 10956: shape 62% paint 30%
+Xarpus 8338 2246 | 8341: shape 81% paint 11%
+Yama 14176 3046 | 15645: shape 0% paint 0%
+Zalcano 9049 2905 | 9050: shape 94% paint 81%
+Zulrah 2042 1934 | 2043: shape 48% paint 0%; 2044: shape 47% paint 0%

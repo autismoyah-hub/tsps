@@ -1,0 +1,45 @@
+cairnback: base 9000, 94 groups {'origin': 31, 'turn': 31, 'move': 31, 'alpha': 1}, 31 joints, 62 named vertex labels, 0 face labels, 739 bytes; joint order {'child-first': 30}
+  beard          parent jaw          origin g0 pivot [16]  turn=g1(2), move=g2(2)
+  jaw            parent head         origin g3 pivot [14]  turn=g4(4), move=g5(4)
+  head           parent neck2        origin g6 pivot [12]  turn=g7(6), move=g8(6)
+  neck2          parent neck         origin g9 pivot [10]  turn=g10(8), move=g11(8)
+  neck           parent chest        origin g12 pivot [8]  turn=g13(10), move=g14(10)
+  FL2            parent FL1          origin g15 pivot [24]  turn=g16(2), move=g17(2)
+  FL1            parent FL0          origin g18 pivot [22]  turn=g19(4), move=g20(4)
+  FL0            parent chest        origin g21 pivot [20]  turn=g22(6), move=g23(6)
+  FR2            parent FR1          origin g24 pivot [36]  turn=g25(2), move=g26(2)
+  FR1            parent FR0          origin g27 pivot [34]  turn=g28(4), move=g29(4)
+  FR0            parent chest        origin g30 pivot [32]  turn=g31(6), move=g32(6)
+  stone1         parent chest        origin g33 pivot [44]  turn=g34(2), move=g35(2)
+  stone2         parent chest        origin g36 pivot [46]  turn=g37(2), move=g38(2)
+  stone3         parent chest        origin g39 pivot [48]  turn=g40(2), move=g41(2)
+  stone4         parent chest        origin g42 pivot [50]  turn=g43(2), move=g44(2)
+  stone5         parent chest        origin g45 pivot [52]  turn=g46(2), move=g47(2)
+  stone6         parent chest        origin g48 pivot [54]  turn=g49(2), move=g50(2)
+  stone7         parent chest        origin g51 pivot [56]  turn=g52(2), move=g53(2)
+  rag2           parent rag1         origin g54 pivot [62]  turn=g55(2), move=g56(2)
+  rag1           parent staff        origin g57 pivot [60]  turn=g58(4), move=g59(4)
+  staff          parent chest        origin g60 pivot [58]  turn=g61(6), move=g62(6)
+  chest          parent loin         origin g63 pivot [6]  turn=g64(44), move=g65(44)
+  loin           parent pelvis       origin g66 pivot [4]  turn=g67(46), move=g68(46)
+  tail           parent pelvis       origin g69 pivot [18]  turn=g70(2), move=g71(2)
+  HL2            parent HL1          origin g72 pivot [30]  turn=g73(2), move=g74(2)
+  HL1            parent HL0          origin g75 pivot [28]  turn=g76(4), move=g77(4)
+  HL0            parent pelvis       origin g78 pivot [26]  turn=g79(6), move=g80(6)
+  HR2            parent HR1          origin g81 pivot [42]  turn=g82(2), move=g83(2)
+  HR1            parent HR0          origin g84 pivot [40]  turn=g85(4), move=g86(4)
+  HR0            parent pelvis       origin g87 pivot [38]  turn=g88(6), move=g89(6)
+  pelvis         parent None         origin g90 pivot [2]  turn=g91(62), move=g92(62), fade_body=g93(1)
+wrote clips\_rig\base_9000.dat and rig.json
+walk: base 9000, sequence id 1, frame group 1, 16 frames (16 distinct files), lengths [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], total 48 cycles = 0.96 s = 1.60 server ticks
+definition: priority 5 loop_frames 16 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\walk
+idle: base 9000, sequence id 1, frame group 1, 30 frames (30 distinct files), lengths [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], total 120 cycles = 2.40 s = 4.00 server ticks
+definition: priority 5 loop_frames 30 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\idle
+attack: base 9000, sequence id 1, frame group 1, 20 frames (20 distinct files), lengths [6, 6, 6, 6, 4, 4, 4, 4, 2, 3, 4, 3, 3, 2, 2, 2, 2, 3, 3, 3], total 72 cycles = 1.44 s = 2.40 server ticks
+definition: priority 6 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\attack
+death: base 9000, sequence id 1, frame group 1, 34 frames (25 distinct files), lengths [4, 4, 5, 5, 5, 4, 5, 5, 4, 4, 2, 2, 2, 2, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], total 150 cycles = 3.00 s = 5.00 server ticks
+definition: priority 10 loop_frames 1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\death

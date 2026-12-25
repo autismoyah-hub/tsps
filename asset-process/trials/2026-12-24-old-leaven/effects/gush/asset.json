@@ -1,0 +1,1 @@
+{"kind": "effect", "name": "Leaven gush", "build": "build.py", "parts": {"burst": {"model": "burst.bin", "clip": "clips/burst/burst", "ambient": 60, "contrast": 20, "peers": [3255, 1600, 1556]}}, "attack": {"caster": "../../boss", "seq": [["half", 0]], "distance": 5, "area": true, "play": [["burst", 0, "caster"]], "dist": 2800}}

@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Shavings", "size": [1, 1], "shape": 22, "ambient": 20, "contrast": 15, "build": "build.py", "models": ["a.bin"], "states": {"few": {"models": ["b.bin"]}}, "peers": [57192]}

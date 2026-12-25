@@ -1,0 +1,4 @@
+{"name": "Stake", "kind": "effect", "build": "build.py", "parts": {
+ "warning": {"model": "warning.bin", "clip": "clips/warning/warning", "ambient": 40, "contrast": 20, "area": true, "peers": [2335, 1447, 3416]},
+ "impact": {"model": "impact.bin", "clip": "clips/impact/impact", "ambient": 40, "contrast": 40, "area": true, "peers": [3255, 1600, 1556]}},
+ "attack": {"caster": "../../boss", "seq": [["stake_warn", 0], ["stake", 150]], "distance": 4, "play": [["warning", 0], ["impact", 158]], "dodge": [[1, 0], [1, 0]], "dodge_at": 60, "dist": 1800}}

@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Mountain", "size": [1, 1], "shape": 10, "ambient": 0, "contrast": 40, "models": ["model.bin"], "peers": [], "solid": true}

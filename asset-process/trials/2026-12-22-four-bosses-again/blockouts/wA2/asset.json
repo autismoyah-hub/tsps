@@ -1,0 +1,1 @@
+{"name": "warden padlock 2", "kind": "creature", "size": 5, "scale": [128, 128], "ambient": 25, "contrast": 25, "build": "build.py", "models": ["model.bin"], "peers": [14860, 10521, 8612], "clips": {}, "lineup": [14860, 10521, 10520, 8612, 12585, 3473, 12465, 13528]}

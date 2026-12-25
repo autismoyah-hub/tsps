@@ -1,0 +1,44 @@
+{
+ "name": "The Ferryman",
+ "kind": "creature",
+ "size": 5,
+ "ambient": 25,
+ "contrast": 25,
+ "build": "build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  12077,
+  14707,
+  12591
+ ],
+ "spot": "arena",
+ "clips": {
+  "idle": "clips/idle",
+  "walk": "clips/walk",
+  "slap": "clips/slap",
+  "sting": "clips/sting",
+  "warn": "clips/warn",
+  "slam": "clips/slam",
+  "block": "clips/block",
+  "death": "clips/death"
+ },
+ "lineup": [
+  14860,
+  12465,
+  15502,
+  15504,
+  12591,
+  13668,
+  13599,
+  14031,
+  12817,
+  14709
+ ],
+ "head": [
+  0,
+  300,
+  -120
+ ]
+}

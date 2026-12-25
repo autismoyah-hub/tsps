@@ -1,0 +1,59 @@
+{
+ "name": "Tannin drink",
+ "kind": "effect",
+ "build": "../build.py",
+ "parts": {
+  "impact": {
+   "model": "impact.bin",
+   "clip": "clips/impact/impact",
+   "ambient": 40,
+   "contrast": 30,
+   "peers": [
+    3255,
+    1600,
+    1556
+   ],
+   "area": true
+  },
+  "warning": {
+   "model": "warning.bin",
+   "clip": "clips/warning/warning",
+   "ambient": 40,
+   "contrast": 20,
+   "peers": [
+    2335,
+    1447,
+    3416
+   ],
+   "area": true
+  }
+ },
+ "attack": {
+  "seq": [
+   [
+    "drink_warn",
+    0
+   ],
+   [
+    "drink",
+    240
+   ]
+  ],
+  "distance": 6,
+  "area": true,
+  "play": [
+   [
+    "warning",
+    0,
+    "caster"
+   ],
+   [
+    "impact",
+    243,
+    "caster"
+   ]
+  ],
+  "dist": 3000,
+  "caster": "../../boss"
+ }
+}

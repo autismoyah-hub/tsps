@@ -1,0 +1,16 @@
+{
+ "name": "Longbeard",
+ "idea": "A very old dwarf of whom a nose, two boots and the beard are left, and he fights with the beard.",
+ "boss": {"hitpoints": 280, "level": 226, "block": "defend"},
+ "order": ["slap", "slap", "slap", "wheel"],
+ "rest": 2,
+ "attacks": {
+  "slap": {"style": "melee", "max": 14, "pray": "melee", "answered": 4, "who": "one", "tell": "", "reach": 1, "ticks": 3,
+   "timeline": [{"tick": 0, "do": "anim", "clip": "attack"}, {"tick": 1, "do": "damage", "where": {"beside": 1}}]},
+  "wheel": {"style": "typeless", "max": 42, "pray": null, "who": "each", "tell": "He winds his beard up round himself: two steps back, before it flies out!", "ticks": 10,
+   "timeline": [{"tick": 0, "do": "anim", "clip": "wind"}, {"tick": 5, "do": "anim", "clip": "whirl"}, {"tick": 5, "do": "damage", "where": {"within": 2.75}}, {"tick": 8, "do": "anim", "clip": "settle"}]}
+ },
+ "death": {"ticks": 7},
+ "respawn": 25,
+ "sounds": {"attack": [[24, 10157, 15, 6]]}
+}

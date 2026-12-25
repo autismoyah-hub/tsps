@@ -1,0 +1,66 @@
+{
+ "name": "Pelagios",
+ "kind": "creature",
+ "size": 5,
+ "scale": [
+  128,
+  128
+ ],
+ "ambient": 25,
+ "contrast": 25,
+ "build": "build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  12465,
+  8612,
+  14860
+ ],
+ "clips": {
+  "idle": "clips/idle",
+  "walk": "clips/walk",
+  "attack": "clips/attack",
+  "attack2": "clips/attack2",
+  "call": "clips/call",
+  "defend": "clips/defend",
+  "death": "clips/death"
+ },
+ "lineup": [
+  14860,
+  10521,
+  10520,
+  8612,
+  12585,
+  3473,
+  12465,
+  13528
+ ],
+ "feet": [
+  [
+   236,
+   0,
+   -190
+  ],
+  [
+   -236,
+   0,
+   -190
+  ],
+  [
+   180,
+   0,
+   126
+  ],
+  [
+   -180,
+   0,
+   126
+  ]
+ ],
+ "head": [
+  0,
+  440,
+  -200
+ ]
+}

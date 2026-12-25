@@ -1,0 +1,1 @@
+{"name": "Eel wheel", "kind": "object", "build": "build.py", "size": [3, 2], "ambient": 15, "contrast": 15, "models": ["model.bin"], "clips": {"idle": "clips/idle"}, "peers": [26671, 28590, 5590]}

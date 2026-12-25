@@ -1,0 +1,87 @@
+{
+ "name": "light",
+ "base_id": 9000,
+ "groups": 8,
+ "joints": {
+  "beam": {
+   "parent": "still",
+   "origin": 0,
+   "pivot_labels": [
+    8
+   ],
+   "own_labels": [
+    7,
+    8
+   ],
+   "channels": {
+    "turn": {
+     "group": 1,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 2,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "still": {
+   "parent": null,
+   "origin": 3,
+   "pivot_labels": [
+    6
+   ],
+   "own_labels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "channels": {
+    "turn": {
+     "group": 4,
+     "kind": "turn",
+     "labels": 8
+    },
+    "move": {
+     "group": 5,
+     "kind": "move",
+     "labels": 8
+    },
+    "fade_solid": {
+     "group": 6,
+     "kind": "alpha",
+     "labels": 1
+    },
+    "fade_beam": {
+     "group": 7,
+     "kind": "alpha",
+     "labels": 1
+    }
+   }
+  }
+ },
+ "labels": {
+  "plinth": 1,
+  "tower": 2,
+  "gallery": 3,
+  "lamp": 4,
+  "dome": 5,
+  "@still": 6,
+  "beam": 7,
+  "@beam": 8
+ },
+ "face_labels": {},
+ "order": {
+  "child-first": 1
+ },
+ "kinds": {
+  "origin": 2,
+  "turn": 2,
+  "move": 2,
+  "alpha": 2
+ }
+}

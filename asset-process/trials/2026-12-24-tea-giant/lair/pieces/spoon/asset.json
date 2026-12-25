@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Teaspoon", "size": [5, 1], "shape": 10, "ambient": 30, "contrast": 40, "models": ["model.bin"], "peers": [], "solid": true}

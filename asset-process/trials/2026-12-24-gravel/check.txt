@@ -1,0 +1,12 @@
+WHAT A PLAYER WOULD SEE (times over what nine in ten of the game's own show; over 3 anybody sees it):
+   6.3  lie: he JUMPS by 69% of his height as it begins, even from the nearest pose (the idle)
+   1.4  death: he JUMPS by 15% of his height as it begins, even from the nearest pose (the idle)
+   1.4  block_awake: he JUMPS by 15% of his height as it begins, even from the nearest pose (the idle)
+
+THE BUILD
+  352 open edges: holes, unless they are meant sheets or pieces rooted in the skin
+  z1: 12 hidden faces (nearly clear) stand in the open in the idle, up to 88 units from the body: judges saw such a speck on sand. In every clip that does not use it also shrink it to a point inside the body (scale .02 and a put)
+  z2: 12 hidden faces (nearly clear) stand in the open in the idle, up to 122 units from the body: judges saw such a speck on sand. In every clip that does not use it also shrink it to a point inside the body (scale .02 and a put)
+  death: parts pass through each other at key 57, 792 faces (441 at rest, the peers at most 107); most of the new ones: shinR and footR +52, hips and shinR +47, hips and footR +41
+
+205 more lines (every clip against the peers, feet, folds, the strike, the joins): --all

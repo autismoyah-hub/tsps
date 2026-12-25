@@ -1,0 +1,6 @@
+{"name": "Bellfounder Osric", "kind": "creature", "size": 1, "build": ["../handbell/build.py", "moves.py"],
+ "models": [230, 249, 28515, 27139, 176, 28285, 181, "bell.bin"],
+ "recolor": [[6798, 82], [8741, 5409], [25238, 9368], [908, 5522], [43072, 9240]],
+ "head_models": [63, 81],
+ "clips": {"idle": "clips/ring", "walk": 819},
+ "peers": [1992, 5075, 3934], "lineup": [15479, 14908, 14912, 14896, 14899, 14910, 14909]}

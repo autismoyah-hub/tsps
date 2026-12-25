@@ -1,0 +1,8 @@
+head: zoom 895 angles [40, 1940, 0] offset [5, -16]: 23x29
+body: zoom 1692 angles [432, 0, 0] offset [0, -12]: 32x25
+legs: zoom 1932 angles [64, 1976, 0] offset [6, -33]: 19x29
+OURS               23x29 fill 0.36 light 40  32x25 fill 0.46 light 22  19x29 fill 0.32 light 24
+Torva              22x28 fill 0.39 light 22  30x23 fill 0.47 light 16  19x30 fill 0.34 light 14
+Oathplate          24x30 fill 0.38 light 16  31x25 fill 0.51 light 13  14x30 fill 0.32 light 16
+Justiciar          21x27 fill 0.37 light 42  33x23 fill 0.54 light 24 TOUCHES THE EDGE  25x26 fill 0.3 light 26
+picture: E:\unified-scratch\night\gear-p\set\icons.png

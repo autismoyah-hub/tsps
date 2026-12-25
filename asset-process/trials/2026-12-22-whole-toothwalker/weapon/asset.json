@@ -1,0 +1,44 @@
+{
+ "name": "Toothwalker's tusk",
+ "kind": "gear",
+ "build": "build.py",
+ "slot": "weapon",
+ "donor": 28338,
+ "male": "weapon-m.bin",
+ "female": "weapon-f.bin",
+ "inventory": "weapon-i.bin",
+ "wear": {
+  "hands": 7462,
+  "feet": 11836,
+  "head": 26382,
+  "body": 26384,
+  "legs": 26386
+ },
+ "peers": {
+  "Soulreaper axe": 28338,
+  "Elder maul": 21003,
+  "Bandos godsword": 11804,
+  "Zamorakian hasta": 11889
+ },
+ "ambient": 15,
+ "contrast": 10,
+ "anims": {
+  "stand": 10169,
+  "walk": 10170,
+  "run": 11170,
+  "attack": 10171,
+  "block": 424
+ },
+ "icon": {
+  "zoom": 3324,
+  "angles": [
+   512,
+   1792,
+   0
+  ],
+  "offset": [
+   2,
+   8
+  ]
+ }
+}

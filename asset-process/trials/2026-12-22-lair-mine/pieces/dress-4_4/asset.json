@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Rock salt", "size": [1, 2], "shape": 10, "ambient": 22, "contrast": 40, "models": ["model.bin"], "peers": [], "solid": true}

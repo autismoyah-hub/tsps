@@ -1,0 +1,4 @@
+{"kind": "effect", "name": "The shadow before him", "build": "build.py",
+ "parts": {"shade": {"model": "shade.bin", "clip": "clips/shade/shade", "ambient": 40, "contrast": 0, "area": true, "peers": [2335, 1447, 3416]},
+           "wash": {"model": "wash.bin", "clip": "clips/wash/wash", "ambient": 40, "contrast": 40, "area": true, "peers": [3255, 1600, 2490]}},
+ "attack": {"caster": "..", "seq": [["idle", 0], ["warn", 60], ["slam", 180], ["idle", 258]], "distance": 1, "play": [["shade", 60], ["wash", 180]], "land": 180, "dodge": 4, "dodge_at": 90, "aim": 2, "aim_up": 170, "dist": 1700}}

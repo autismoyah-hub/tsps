@@ -1,0 +1,1 @@
+{"name": "Donkey", "kind": "creature", "size": 2, "scale": [108, 108], "ambient": 15, "contrast": 15, "build": ["build.py", "clips.py"], "models": ["model.bin"], "skeleton_of": 2837, "peers": [15759, 12986, 2837], "clips": {"idle": 6374, "walk": 6373, "attack": "clips/attack", "defend": 6375, "death": 6377}, "lineup_from": 40000}

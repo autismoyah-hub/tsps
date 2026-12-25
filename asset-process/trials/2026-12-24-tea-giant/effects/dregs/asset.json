@@ -1,0 +1,65 @@
+{
+ "name": "Tannin dregs",
+ "kind": "effect",
+ "build": "../build.py",
+ "parts": {
+  "leaves": {
+   "model": "leaves.bin",
+   "clip": "clips/leaves/leaves",
+   "ambient": 40,
+   "contrast": 20,
+   "peers": [
+    2335,
+    1447,
+    3416
+   ]
+  },
+  "leaves2": {
+   "model": "leaves2.bin",
+   "clip": "clips/leaves2/leaves2",
+   "ambient": 40,
+   "contrast": 20,
+   "peers": [
+    2335,
+    1447,
+    3416
+   ]
+  },
+  "scald": {
+   "model": "scald.bin",
+   "clip": "clips/scald/scald",
+   "ambient": 40,
+   "contrast": 30,
+   "peers": [
+    3255,
+    1600,
+    1556
+   ]
+  }
+ },
+ "attack": {
+  "seq": [
+   [
+    "dregs_warn",
+    0
+   ],
+   [
+    "dregs",
+    180
+   ]
+  ],
+  "distance": 5,
+  "play": [
+   [
+    "leaves",
+    0
+   ],
+   [
+    "scald",
+    186
+   ]
+  ],
+  "dist": 2600,
+  "caster": "../../boss"
+ }
+}

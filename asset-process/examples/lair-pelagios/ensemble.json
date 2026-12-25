@@ -1,0 +1,521 @@
+{
+"name": "The hole in the sea",
+"room": [
+19,
+19
+],
+"land": "land.py",
+"pieces": [
+{
+"use": "pieces/sea-a",
+"at": [
+5,
+20
+],
+"rot": 0
+},
+{
+"use": "pieces/sea-a",
+"at": [
+20,
+5
+],
+"rot": 1
+},
+{
+"use": "pieces/sea-a",
+"at": [
+-7,
+5
+],
+"rot": 3
+},
+{
+"use": "pieces/sea-b",
+"at": [
+12,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/sea-b",
+"at": [
+17,
+-2
+],
+"rot": 1
+},
+{
+"use": "pieces/sea-b",
+"at": [
+-2,
+-7
+],
+"rot": 2
+},
+{
+"use": "pieces/sea-b",
+"at": [
+-7,
+12
+],
+"rot": 3
+},
+{
+"use": "pieces/sea-c",
+"at": [
+17,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/sea-c",
+"at": [
+12,
+-6
+],
+"rot": 1
+},
+{
+"use": "pieces/sea-c",
+"at": [
+-6,
+-2
+],
+"rot": 2
+},
+{
+"use": "pieces/sea-c",
+"at": [
+-2,
+17
+],
+"rot": 3
+},
+{
+"use": "pieces/mouth-e",
+"at": [
+11,
+-6
+],
+"rot": 0
+},
+{
+"use": "pieces/pass-e0",
+"at": [
+11,
+-8
+],
+"rot": 0
+},
+{
+"use": "pieces/pass-e1",
+"at": [
+11,
+-12
+],
+"rot": 0
+},
+{
+"use": "pieces/pass-e2",
+"at": [
+11,
+-16
+],
+"rot": 0
+},
+{
+"use": "pieces/mouth-w",
+"at": [
+5,
+-7
+],
+"rot": 0
+},
+{
+"use": "pieces/pass-w0",
+"at": [
+3,
+-8
+],
+"rot": 0
+},
+{
+"use": "pieces/pass-w1",
+"at": [
+3,
+-12
+],
+"rot": 0
+},
+{
+"use": "pieces/pass-w2",
+"at": [
+4,
+-16
+],
+"rot": 0
+},
+{
+"use": "pieces/spiral",
+"at": [
+10,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/spiral",
+"at": [
+10,
+0
+],
+"rot": 1
+},
+{
+"use": "pieces/spiral",
+"at": [
+0,
+0
+],
+"rot": 2
+},
+{
+"use": "pieces/spiral",
+"at": [
+0,
+10
+],
+"rot": 3
+},
+{
+"use": "pieces/causeway0",
+"at": [
+7,
+-4
+],
+"rot": 0
+},
+{
+"use": "pieces/causeway1",
+"at": [
+7,
+-8
+],
+"rot": 0
+},
+{
+"use": "pieces/causeway2",
+"at": [
+7,
+-12
+],
+"rot": 0
+},
+{
+"use": "pieces/causeway3",
+"at": [
+7,
+-17
+],
+"rot": 0
+},
+{
+"use": "pieces/light",
+"at": [
+7,
+20
+],
+"rot": 0
+},
+{
+"use": "pieces/bow",
+"at": [
+-5,
+12
+],
+"rot": 0
+},
+{
+"use": "pieces/anchor",
+"at": [
+19,
+10
+],
+"rot": 0
+},
+{
+"use": "pieces/rocks-a0",
+"at": [
+15,
+17
+],
+"rot": 0
+},
+{
+"use": "pieces/rocks-a1",
+"at": [
+15,
+0
+],
+"rot": 0
+},
+{
+"use": "pieces/rocks-a2",
+"at": [
+1,
+0
+],
+"rot": 0
+},
+{
+"use": "pieces/rocks-b0",
+"at": [
+19,
+4
+],
+"rot": 0
+},
+{
+"use": "pieces/rocks-b1",
+"at": [
+-2,
+5
+],
+"rot": 0
+},
+{
+"use": "pieces/rocks-b2",
+"at": [
+2,
+18
+],
+"rot": 0
+},
+{
+"use": "pieces/wreck",
+"at": [
+16,
+1
+],
+"rot": 0
+},
+{
+"use": "pieces/litter0",
+"at": [
+12,
+18
+],
+"rot": 0
+},
+{
+"use": "pieces/litter1",
+"at": [
+17,
+14
+],
+"rot": 0
+},
+{
+"use": "pieces/litter2",
+"at": [
+18,
+7
+],
+"rot": 0
+},
+{
+"use": "pieces/litter3",
+"at": [
+13,
+-1
+],
+"rot": 0
+},
+{
+"use": "pieces/litter4",
+"at": [
+4,
+0
+],
+"rot": 0
+},
+{
+"use": "pieces/litter5",
+"at": [
+0,
+3
+],
+"rot": 0
+},
+{
+"use": "pieces/litter6",
+"at": [
+-2,
+9
+],
+"rot": 0
+},
+{
+"use": "pieces/litter7",
+"at": [
+2,
+16
+],
+"rot": 0
+},
+{
+"use": "pieces/boat",
+"at": [
+8,
+-21
+],
+"rot": 0
+},
+{
+"use": "pieces/mast0",
+"at": [
+18,
+32
+],
+"rot": 0
+},
+{
+"use": "pieces/mast1",
+"at": [
+-8,
+35
+],
+"rot": 0
+},
+{
+"use": "pieces/mast2",
+"at": [
+38,
+24
+],
+"rot": 0
+},
+{
+"use": "pieces/mast3",
+"at": [
+-19,
+5
+],
+"rot": 0
+},
+{
+"use": "pieces/fall-a",
+"at": [
+8,
+20
+],
+"rot": 0
+},
+{
+"use": "pieces/fall-a",
+"at": [
+20,
+8
+],
+"rot": 1
+},
+{
+"use": "pieces/fall-a",
+"at": [
+-4,
+8
+],
+"rot": 3
+},
+{
+"use": "pieces/fall-b",
+"at": [
+14,
+18
+],
+"rot": 0
+},
+{
+"use": "pieces/fall-b",
+"at": [
+18,
+2
+],
+"rot": 1
+},
+{
+"use": "pieces/fall-b",
+"at": [
+2,
+-2
+],
+"rot": 2
+},
+{
+"use": "pieces/fall-b",
+"at": [
+-2,
+14
+],
+"rot": 3
+},
+{
+"use": "pieces/fall-c",
+"at": [
+19,
+15
+],
+"rot": 0
+},
+{
+"use": "pieces/fall-c",
+"at": [
+15,
+-2
+],
+"rot": 1
+},
+{
+"use": "pieces/fall-c",
+"at": [
+-2,
+2
+],
+"rot": 2
+},
+{
+"use": "pieces/fall-c",
+"at": [
+2,
+19
+],
+"rot": 3
+}
+],
+"actors": [
+{
+"use": "../pelagios",
+"at": [
+7,
+7
+],
+"angle": 0
+}
+],
+"players": [
+{
+"at": [
+9,
+3
+],
+"angle": 1024
+}
+],
+"look_at": [
+9.5,
+8
+]
+}

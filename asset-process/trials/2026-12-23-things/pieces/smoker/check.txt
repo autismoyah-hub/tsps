@@ -1,0 +1,8 @@
+Smoke stump: 552 faces, x -96..99  up -0..226  back -76..91 over all poses; 1.19 players high; crossing faces 187 (peers [0, 0, 0])
+   4 parts that count, the largest 94%, three 99% of the surface; peers: 2 83% 100%; 1 99% 100%; 6 32% 65%
+Smoke stump: smoking: 704 faces, x -96..111  up 0..307  back -76..91 over all poses; 1.62 players high; crossing faces 234 (peers [0, 0, 0])
+   6 parts that count, the largest 80%, three 92% of the surface; peers: 2 83% 100%; 1 99% 100%; 6 32% 65%
+   idle: 120 cycles, 40 keys; widest opening 0%; crossing faces 0 at key None; last key to first 0 units, largest step inside 24
+Smoke stump: done: 908 faces, x -96..99  up -0..292  back -88..91 over all poses; 1.54 players high; crossing faces 324 (peers [0, 0, 0])
+   7 parts that count, the largest 73%, three 89% of the surface; peers: 2 83% 100%; 1 99% 100%; 6 32% 65%
+no fault found; this is not a judgement of how it looks

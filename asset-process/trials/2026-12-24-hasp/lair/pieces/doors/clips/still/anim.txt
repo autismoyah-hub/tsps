@@ -1,0 +1,6 @@
+still: base 9000, sequence id 1, frame group 1, 1 frames (1 distinct files), lengths [60], total 60 cycles = 1.20 s = 2.00 server ticks
+definition: priority 5 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+  g 1 rotate    left.turn          0,0,0
+  g 2 translate left.move          0,0,0
+  g 5 rotate    right.turn         0,0,0
+  g 6 translate right.move         0,0,0

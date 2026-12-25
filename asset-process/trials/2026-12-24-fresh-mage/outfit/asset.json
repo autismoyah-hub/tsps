@@ -1,0 +1,118 @@
+{
+ "name": "Vigil",
+ "kind": "gear",
+ "build": [
+  "build.py",
+  "staff.py"
+ ],
+ "pieces": {
+  "head": {
+   "donor": 6918,
+   "male": "head-m.bin",
+   "female": "head-f.bin",
+   "inventory": "head-i.bin",
+   "icon": {
+    "zoom": 1158,
+    "angles": [
+     112,
+     68,
+     0
+    ],
+    "offset": [
+     6,
+     -9
+    ]
+   }
+  },
+  "body": {
+   "donor": 6916,
+   "male": "body-m.bin",
+   "female": "body-f.bin",
+   "inventory": "body-i.bin",
+   "icon": {
+    "zoom": 1330,
+    "angles": [
+     150,
+     0,
+     0
+    ],
+    "offset": [
+     4,
+     -34
+    ]
+   }
+  },
+  "legs": {
+   "donor": 6924,
+   "male": "legs-m.bin",
+   "female": "legs-f.bin",
+   "inventory": "legs-i.bin",
+   "icon": {
+    "zoom": 2620,
+    "angles": [
+     140,
+     100,
+     0
+    ],
+    "offset": [
+     11,
+     -39
+    ]
+   }
+  },
+  "weapon": {
+   "donor": 22323,
+   "male": "staff-m.bin",
+   "female": "staff-f.bin",
+   "inventory": "staff-i.bin",
+   "icon": {
+    "zoom": 1886,
+    "angles": [
+     512,
+     1792,
+     0
+    ],
+    "offset": [
+     6,
+     5
+    ]
+   }
+  }
+ },
+ "wear": {
+  "hands": 7462,
+  "feet": 6920
+ },
+ "style": "magic",
+ "peers": {
+  "Ancestral": [
+   21018,
+   21021,
+   21024,
+   22323
+  ],
+  "Virtus": [
+   26241,
+   26243,
+   26245,
+   21006
+  ],
+  "Infinity": [
+   6918,
+   6916,
+   6924,
+   6914
+  ],
+  "Ahrim": [
+   4708,
+   4712,
+   4714,
+   4710
+  ]
+ },
+ "anims": {
+  "stand": 813,
+  "walk": 1205,
+  "run": 1210
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "name": "He lies down",
+ "kind": "effect",
+ "build": "build.py",
+ "parts": {
+  "warning": {
+   "model": "warning.bin",
+   "clip": "clips/warning/warning",
+   "ambient": 35,
+   "contrast": 0,
+   "peers": [
+    2335,
+    1447,
+    3416
+   ],
+   "area": true
+  },
+  "impact": {
+   "model": "impact.bin",
+   "clip": "clips/impact/impact",
+   "ambient": 35,
+   "contrast": 30,
+   "peers": [
+    3255,
+    1600,
+    1556
+   ],
+   "area": true
+  }
+ },
+ "attack": {
+  "caster": "../../boss",
+  "seq": [
+   [
+    "lie_warn",
+    0
+   ],
+   [
+    "lie",
+    210
+   ]
+  ],
+  "distance": 2,
+  "play": [
+   [
+    "warning",
+    0,
+    "caster"
+   ],
+   [
+    "impact",
+    217,
+    "caster"
+   ]
+  ],
+  "land": 214,
+  "dodge": [
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    -1
+   ]
+  ],
+  "dodge_at": 60,
+  "dist": 2000
+ }
+}

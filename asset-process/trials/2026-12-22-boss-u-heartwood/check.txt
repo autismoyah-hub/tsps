@@ -1,0 +1,107 @@
+The Heartwood {'tris': 1787, 'verts': 913, 'shells': 19, 'shells_1pct': 6, 'open_edges': 58, 'bad_edges': 8} inward folds 0.099 crossing faces at rest 379
+how it is made (new real creatures, tenth to ninetieth): loose 0.53 (0.00 to 0.52) <- stuck on: grow it out of the skin (hole, spike); ringed 0.09 (0.03 to 0.12); six 0.45 (0.27 to 0.41) <- a lattice: knit; hubs 0.13 (0.08 to 0.17); lower leg 5 corners, fills 0.70 of its box (slim beasts 4 to 6 corners; a diamond fills .50)
+   98 crossings between heart and strand near (x, up, back) [12, 314, -62], both sides together
+   29 crossings between shin1 and foot1 near (x, up, back) [139, 50, -16], both sides together
+   29 crossings between shin-1 and foot-1 near (x, up, back) [139, 50, -16], both sides together
+   24 crossings between foot1 and foot1 near (x, up, back) [140, 21, -28], both sides together
+   24 crossings between root1 and root1 near (x, up, back) [172, 19, 256], both sides together
+   24 crossings between foot-1 and foot-1 near (x, up, back) [140, 21, -28], both sides together
+what gives ours away in a blind line-up (craft/blind.md), against 110 real creatures and the peers:
+  ok   separate pieces 10, the largest 49% of the surface; 6 real in 10 are one piece, 9 in 10 have 15 or fewer; peers: Ba-Ba 2, Tekton 20, Yama 2
+  LOOK 65% of the surface in patches of paint too small to be a field; real: middle 16%, nine in ten under 28%; peers: Ba-Ba 0.45, Tekton 0.62, Yama 0.27
+  ok   ground shadow no; 1 real in 3 has one; peers: Ba-Ba False, Tekton True, Yama False
+
+idle: 90 cycles, 18 keys {'stretch_p99': 1.2, 'over_2x': 1, 'widest': 0.032, 'lowest': [-5.0, 2.0], 'worst': [{'key': 7, 'labels': ['trunk1', 'root1'], 'rest': 12.8, 'opens': 22.1}], 'folded_over': 7, 'folded_at': 'key 9: trunk1 1, top1 1, thigh1/shin1 1'}
+   real 11778: over_2x 18 widest 0.072 folded 31 lowest [-90.0, -67.5]
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0]
+   real 14176: over_2x 2 widest 0.033 folded 32 lowest [0.0, 0.0]
+   crossing faces 295 at key 7 ; most: heart and strand 100, shin1 and foot1 32, shin-1 and foot-1 32, trunk-1 and thigh-1 20
+   real worst 234
+
+walk: 56 cycles, 14 keys {'stretch_p99': 1.57, 'over_2x': 11, 'widest': 0.081, 'lowest': [-13.0, 2.0], 'worst': [{'key': 8, 'labels': ['thigh1', 'root1'], 'rest': 96.5, 'opens': 56.7}, {'key': 1, 'labels': ['thigh-1', 'root-1'], 'rest': 97.2, 'opens': 55.0}, {'key': 8, 'labels': ['thigh1', 'root1'], 'rest': 105.8, 'opens': 53.5}, {'key': 1, 'labels': ['thigh-1', 'root-1'], 'rest': 98.9, 'opens': 49.9}, {'key': 8, 'labels': ['trunk1', 'thigh1'], 'rest': 18.5, 'opens': 47.4}, {'key': 8, 'labels': ['trunk1', 'thigh1'], 'rest': 9.9, 'opens': 47.4}], 'folded_over': 16, 'folded_at': 'key 9: trunk1 4, top1 2, thigh1 2', 'slip': {'travel': 4, 'planted_speed_by_foot': [3.88, 3.88]}}
+   real 11778: over_2x 38 widest 0.094 folded 31 lowest [-82.5, -41.2] slip []
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   crossing faces 373 at key 4 ; most: heart and strand 79, shin-1 and foot-1 44, shin1 and foot1 41, thigh-1 and foot-1 31
+   under the floor: hand1 -13 at key 2, hand-1 -13 at key 9
+   real worst 234
+
+attack: 66 cycles, 20 keys {'stretch_p99': 2.01, 'over_2x': 25, 'widest': 0.107, 'lowest': [-4.0, 3.0], 'worst': [{'key': 9, 'labels': ['thigh1', 'root1'], 'rest': 62.0, 'opens': 74.6}, {'key': 9, 'labels': ['trunk1', 'root1'], 'rest': 12.8, 'opens': 71.9}, {'key': 9, 'labels': ['trunk-1', 'clav-1'], 'rest': 63.2, 'opens': 64.5}, {'key': 9, 'labels': ['trunk1', 'clav1'], 'rest': 63.2, 'opens': 63.8}, {'key': 9, 'labels': ['trunk1', 'root1'], 'rest': 40.6, 'opens': 61.9}, {'key': 9, 'labels': ['trunk1', 'root1'], 'rest': 42.6, 'opens': 60.8}], 'folded_over': 30, 'folded_at': 'key 9: trunk1 3, sho-1 3, trunk-1/thigh-1 3'}
+   real 11778: over_2x 38 widest 0.094 folded 31 lowest [-82.5, -41.2] slip []
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   crossing faces 463 at key 11 ; most: heart and strand 149, shin-1 and foot-1 56, shin1 and foot1 53, trunk1 and thigh1 25
+   strike: the furthest point moves 0.66 body heights in one key, at cycle 32 (48% of the clip); at most 0.22 a key before it. Real ones measured: 0.23 to 1.06
+   weight: half of the body gets 0.26 body heights from its stand, 1.4% a cycle; the foot that moves most 0.11. Half of the real ones with two legs: 0.14 to 0.42, 0.6 to 2.1%, 0.01 to 0.35
+   real worst 234
+
+spit: 78 cycles, 20 keys {'stretch_p99': 1.95, 'over_2x': 25, 'widest': 0.12, 'lowest': [-5.0, 3.0], 'worst': [{'key': 12, 'labels': ['trunk-1', 'clav-1'], 'rest': 30.4, 'opens': 84.1}, {'key': 12, 'labels': ['top-1', 'clav-1'], 'rest': 49.7, 'opens': 83.2}, {'key': 12, 'labels': ['trunk1', 'clav1'], 'rest': 30.4, 'opens': 81.9}, {'key': 12, 'labels': ['top1', 'clav1'], 'rest': 49.7, 'opens': 81.6}, {'key': 12, 'labels': ['trunk-1', 'clav-1'], 'rest': 63.2, 'opens': 78.2}, {'key': 12, 'labels': ['trunk1', 'clav1'], 'rest': 63.2, 'opens': 77.7}], 'folded_over': 34, 'folded_at': 'key 10: clav1 4, clav-1 4, clav-1/sho-1 4'}
+   real 11778: over_2x 38 widest 0.094 folded 31 lowest [-82.5, -41.2] slip []
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   crossing faces 423 at key 11 ; most: shin1 and foot1 34, top-1 and sho-1 34, shin-1 and foot-1 34, trunk1 and thigh1 32
+   real worst 234
+
+warn: 150 cycles, 50 keys {'stretch_p99': 11.63, 'over_2x': 162, 'widest': 0.337, 'lowest': [-3.0, 128.0], 'worst': [{'key': 46, 'labels': ['strand', 'strand'], 'rest': 18.0, 'opens': 235.1}, {'key': 46, 'labels': ['strand', 'strand'], 'rest': 18.3, 'opens': 234.9}, {'key': 46, 'labels': ['strand', 'strand'], 'rest': 17.6, 'opens': 218.6}, {'key': 46, 'labels': ['strand', 'strand'], 'rest': 19.7, 'opens': 216.5}, {'key': 46, 'labels': ['strand', 'strand'], 'rest': 27.4, 'opens': 210.2}, {'key': 46, 'labels': ['strand', 'strand'], 'rest': 28.1, 'opens': 209.6}], 'folded_over': 35, 'folded_at': 'key 35: trunk-1 4, clav-1/sho-1 4, clav1/sho1 3'}
+   real 11778: over_2x 38 widest 0.094 folded 31 lowest [-82.5, -41.2] slip []
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   crossing faces 507 at key 21 ; most: top-1 and strand 86, top1 and strand 73, trunk1 and thigh1 56, trunk-1 and thigh-1 45
+   real worst 234
+
+clap: 60 cycles, 19 keys {'stretch_p99': 1.56, 'over_2x': 7, 'widest': 0.068, 'lowest': [-5.0, 108.0], 'worst': [{'key': 0, 'labels': ['clav1', 'sho1'], 'rest': 66.1, 'opens': 47.1}, {'key': 0, 'labels': ['clav-1', 'sho-1'], 'rest': 66.1, 'opens': 46.7}, {'key': 0, 'labels': ['clav-1', 'sho-1'], 'rest': 87.5, 'opens': 42.6}, {'key': 0, 'labels': ['clav1', 'sho1'], 'rest': 87.5, 'opens': 40.4}, {'key': 0, 'labels': ['trunk1', 'top1'], 'rest': 59.2, 'opens': 39.0}, {'key': 0, 'labels': ['trunk-1', 'top-1'], 'rest': 59.5, 'opens': 38.4}], 'folded_over': 19, 'folded_at': 'key 0: top1/clav1 2, clav1 2, clav1/sho1 2'}
+   real 11778: over_2x 38 widest 0.094 folded 31 lowest [-82.5, -41.2] slip []
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   crossing faces 378 at key 8 ; most: heart and strand 98, shin1 and foot1 39, shin-1 and foot-1 39, thigh1 and foot1 21
+   real worst 234
+
+hurt: 54 cycles, 13 keys {'stretch_p99': 1.42, 'over_2x': 2, 'widest': 0.062, 'lowest': [-5.0, 2.0], 'worst': [{'key': 3, 'labels': ['trunk1', 'root1'], 'rest': 12.8, 'opens': 43.1}, {'key': 3, 'labels': ['thigh1', 'root1'], 'rest': 62.0, 'opens': 42.9}, {'key': 3, 'labels': ['trunk1', 'top1'], 'rest': 63.7, 'opens': 38.7}, {'key': 3, 'labels': ['trunk1', 'top1'], 'rest': 64.1, 'opens': 37.6}, {'key': 3, 'labels': ['trunk1', 'root1'], 'rest': 40.6, 'opens': 35.5}, {'key': 3, 'labels': ['trunk1', 'root1'], 'rest': 42.6, 'opens': 35.4}], 'folded_over': 14, 'folded_at': 'key 3: trunk-1 2, sho-1/fore-1 2, trunk1 1'}
+   real 11778: over_2x 38 widest 0.094 folded 31 lowest [-82.5, -41.2] slip []
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   crossing faces 423 at key 3 ; most: heart and strand 175, shin1 and foot1 37, trunk1 and thigh1 33, shin-1 and foot-1 26
+   real worst 234
+
+phase: 105 cycles, 35 keys {'stretch_p99': 2.11, 'over_2x': 144, 'widest': 0.118, 'lowest': [0.0, 2.0], 'worst': [{'key': 3, 'labels': ['thigh1', 'root1'], 'rest': 62.0, 'opens': 82.1}, {'key': 16, 'labels': ['trunk1', 'root1'], 'rest': 12.8, 'opens': 73.3}, {'key': 17, 'labels': ['heart', 'heart'], 'rest': 63.3, 'opens': 67.5}, {'key': 17, 'labels': ['heart', 'heart'], 'rest': 61.7, 'opens': 66.4}, {'key': 19, 'labels': ['trunk-1', 'clav-1'], 'rest': 63.2, 'opens': 65.5}, {'key': 17, 'labels': ['heart', 'heart'], 'rest': 61.9, 'opens': 65.4}], 'folded_over': 27, 'folded_at': 'key 17: trunk1 4, trunk-1 3, top-1 3'}
+   real 11778: over_2x 38 widest 0.094 folded 31 lowest [-82.5, -41.2] slip []
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   crossing faces 414 at key 5 ; most: heart and strand 149, shin1 and foot1 30, shin-1 and foot-1 30, trunk1 and thigh1 24
+   real worst 234
+
+idle2: 60 cycles, 15 keys {'stretch_p99': 1.28, 'over_2x': 2, 'widest': 0.062, 'lowest': [0.0, 2.0], 'worst': [{'key': 6, 'labels': ['trunk1', 'root1'], 'rest': 12.8, 'opens': 43.1}, {'key': 10, 'labels': ['trunk-1', 'root-1'], 'rest': 34.0, 'opens': 41.0}, {'key': 7, 'labels': ['thigh1', 'root1'], 'rest': 62.0, 'opens': 37.2}, {'key': 6, 'labels': ['trunk1', 'root1'], 'rest': 40.6, 'opens': 35.4}, {'key': 6, 'labels': ['trunk1', 'root1'], 'rest': 42.6, 'opens': 33.9}, {'key': 10, 'labels': ['trunk-1', 'root-1'], 'rest': 43.4, 'opens': 25.2}], 'folded_over': 11, 'folded_at': 'key 10: trunk-1 2, trunk1 1, top1 1'}
+   real 11778: over_2x 38 widest 0.094 folded 31 lowest [-82.5, -41.2] slip []
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   crossing faces 333 at key 6 ; most: heart and strand 100, trunk1 and thigh1 38, shin1 and foot1 32, shin-1 and foot-1 32
+   real worst 234
+
+walk2: 56 cycles, 14 keys {'stretch_p99': 1.7, 'over_2x': 15, 'widest': 0.094, 'lowest': [-2.0, 3.0], 'worst': [{'key': 2, 'labels': ['thigh1', 'root1'], 'rest': 62.0, 'opens': 65.3}, {'key': 8, 'labels': ['trunk1', 'thigh1'], 'rest': 18.5, 'opens': 50.5}, {'key': 1, 'labels': ['thigh-1', 'root-1'], 'rest': 97.2, 'opens': 49.4}, {'key': 1, 'labels': ['thigh-1', 'root-1'], 'rest': 98.9, 'opens': 45.7}, {'key': 8, 'labels': ['thigh1', 'root1'], 'rest': 96.5, 'opens': 44.8}, {'key': 12, 'labels': ['trunk1', 'thigh1'], 'rest': 34.9, 'opens': 44.2}], 'folded_over': 17, 'folded_at': 'key 2: trunk-1 4, sho-1/fore-1 2, foot-1 2'}
+   real 11778: over_2x 38 widest 0.094 folded 31 lowest [-82.5, -41.2] slip []
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   crossing faces 380 at key 4 ; most: heart and strand 79, shin-1 and foot-1 44, shin1 and foot1 41, trunk1 and thigh1 31
+   real worst 234
+
+death: 200 cycles, 41 keys {'stretch_p99': 1.79, 'over_2x': 17, 'widest': 0.258, 'lowest': [-7.0, 3.0], 'worst': [{'key': 28, 'labels': ['trunk1', 'root1'], 'rest': 12.8, 'opens': 179.9}, {'key': 28, 'labels': ['thigh1', 'root1'], 'rest': 62.0, 'opens': 177.7}, {'key': 28, 'labels': ['trunk-1', 'root-1'], 'rest': 34.0, 'opens': 169.1}, {'key': 28, 'labels': ['trunk1', 'root1'], 'rest': 40.6, 'opens': 167.7}, {'key': 28, 'labels': ['trunk1', 'root1'], 'rest': 42.6, 'opens': 166.7}, {'key': 28, 'labels': ['trunk-1', 'root-1'], 'rest': 43.4, 'opens': 144.5}], 'folded_over': 43, 'folded_at': 'key 28: trunk-1 5, trunk1 4, clav-1 4'}
+   real 11778: over_2x 38 widest 0.094 folded 31 lowest [-82.5, -41.2] slip []
+   real 7540: over_2x 98 widest 0.254 folded 72 lowest [-6.0, -1.0] slip [0.39, 0.5, 0.71, 0.6, 0.33, 0.47, 0.05, 0.17, 0.44, 0.33, 0.33, 0.25, 1.0, None, 0.5]
+   real 14176: over_2x 3 widest 0.046 folded 40 lowest [0.0, 0.0] slip [0.0, 0.0]
+   crossing faces 752 at key 34 ; most: trunk1 and thigh1 69, shin1 and foot1 62, shin-1 and foot-1 62, thigh1 and foot1 55
+   ends at 68% of standing height (its highest point, a thing on its back included); the peers: Tekton 24%
+   real worst 234
+
+joins (the client cuts from one pose to the next, it never blends): idle moves at most 25 units between its own keys
+   idle to walk: 147 to 233 units; walk back to the first idle pose: 158
+   idle to attack: 26 to 90 units; attack back to the first idle pose: 58
+   idle to spit: 26 to 90 units; spit back to the first idle pose: 28
+   idle to warn: 26 to 90 units; warn back to the first idle pose: 733
+   idle to clap: 753 to 817 units; clap back to the first idle pose: 26
+   idle to hurt: 26 to 90 units; hurt back to the first idle pose: 30
+   idle to phase: 26 to 90 units; phase back to the first idle pose: 132
+   idle to idle2: 128 to 202 units; idle2 back to the first idle pose: 155
+   idle to walk2: 266 to 355 units; walk2 back to the first idle pose: 293
+   idle to death: 26 to 90 units; death back to the first idle pose: 466
+
+BAD death: parts pass through each other at key 34, 752 faces (268 at rest, the peers at most 234); most of the new ones: thigh1 and foot1 +55, thigh-1 and foot-1 +55, trunk1 and thigh1 +52

@@ -1,0 +1,168 @@
+{
+ "name": "eelwheel",
+ "base_id": 9000,
+ "groups": 18,
+ "joints": {
+  "eel": {
+   "parent": "scoop0",
+   "origin": 0,
+   "pivot_labels": [
+    12
+   ],
+   "own_labels": [
+    11,
+    12
+   ],
+   "channels": {
+    "turn": {
+     "group": 1,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 2,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "scoop0": {
+   "parent": "wheel",
+   "origin": 3,
+   "pivot_labels": [
+    6
+   ],
+   "own_labels": [
+    5,
+    6
+   ],
+   "channels": {
+    "turn": {
+     "group": 4,
+     "kind": "turn",
+     "labels": 4
+    },
+    "move": {
+     "group": 5,
+     "kind": "move",
+     "labels": 4
+    }
+   }
+  },
+  "scoop1": {
+   "parent": "wheel",
+   "origin": 6,
+   "pivot_labels": [
+    8
+   ],
+   "own_labels": [
+    7,
+    8
+   ],
+   "channels": {
+    "turn": {
+     "group": 7,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 8,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "scoop2": {
+   "parent": "wheel",
+   "origin": 9,
+   "pivot_labels": [
+    10
+   ],
+   "own_labels": [
+    9,
+    10
+   ],
+   "channels": {
+    "turn": {
+     "group": 10,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 11,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "wheel": {
+   "parent": "stand",
+   "origin": 12,
+   "pivot_labels": [
+    4
+   ],
+   "own_labels": [
+    3,
+    4
+   ],
+   "channels": {
+    "turn": {
+     "group": 13,
+     "kind": "turn",
+     "labels": 10
+    },
+    "move": {
+     "group": 14,
+     "kind": "move",
+     "labels": 10
+    }
+   }
+  },
+  "stand": {
+   "parent": null,
+   "origin": 15,
+   "pivot_labels": [
+    2
+   ],
+   "own_labels": [
+    1,
+    2
+   ],
+   "channels": {
+    "turn": {
+     "group": 16,
+     "kind": "turn",
+     "labels": 12
+    },
+    "move": {
+     "group": 17,
+     "kind": "move",
+     "labels": 12
+    }
+   }
+  }
+ },
+ "labels": {
+  "stand": 1,
+  "@stand": 2,
+  "wheel": 3,
+  "@wheel": 4,
+  "scoop0": 5,
+  "@scoop0": 6,
+  "scoop1": 7,
+  "@scoop1": 8,
+  "scoop2": 9,
+  "@scoop2": 10,
+  "eel": 11,
+  "@eel": 12
+ },
+ "face_labels": {},
+ "order": {
+  "child-first": 5
+ },
+ "kinds": {
+  "origin": 6,
+  "turn": 6,
+  "move": 6
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "kind": "effect",
+ "name": "Rimeglass: the ice",
+ "build": "build.py",
+ "parts": {
+  "frost": {
+   "model": "frost.bin",
+   "clip": "clips/frost/frost",
+   "ambient": 30,
+   "contrast": 0,
+   "peers": [
+    2335,
+    1447,
+    3416
+   ]
+  },
+  "frost2": {
+   "model": "frost2.bin",
+   "clip": "clips/frost2/frost2",
+   "ambient": 30,
+   "contrast": 0,
+   "peers": [
+    2335,
+    1447,
+    3416
+   ]
+  },
+  "burst": {
+   "model": "burst.bin",
+   "clip": "clips/burst/burst",
+   "ambient": 30,
+   "contrast": 30,
+   "peers": [
+    3255,
+    1600,
+    1556
+   ],
+   "area": true
+  }
+ },
+ "attack": {
+  "caster": "../..",
+  "seq": [
+   [
+    "idle",
+    0
+   ],
+   [
+    "ice_warning",
+    60
+   ],
+   [
+    "ice",
+    210
+   ],
+   [
+    "idle",
+    278
+   ]
+  ],
+  "distance": 2,
+  "play": [
+   [
+    "frost",
+    60
+   ],
+   [
+    "burst",
+    213
+   ]
+  ],
+  "land": 213,
+  "dodge": 2,
+  "dodge_at": 150,
+  "aim": 3,
+  "aim_up": 170,
+  "dist": 1700
+ }
+}

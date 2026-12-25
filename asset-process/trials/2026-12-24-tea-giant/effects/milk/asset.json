@@ -1,0 +1,38 @@
+{
+ "name": "Tannin milk",
+ "kind": "effect",
+ "build": "../build.py",
+ "parts": {
+  "milk": {
+   "model": "milk.bin",
+   "clip": "clips/milk/milk",
+   "ambient": 40,
+   "contrast": 30,
+   "peers": [
+    3255,
+    1600,
+    1556
+   ],
+   "area": true
+  }
+ },
+ "attack": {
+  "seq": [
+   [
+    "half",
+    0
+   ]
+  ],
+  "distance": 5,
+  "area": true,
+  "play": [
+   [
+    "milk",
+    0,
+    "caster"
+   ]
+  ],
+  "dist": 2800,
+  "caster": "../../boss"
+ }
+}

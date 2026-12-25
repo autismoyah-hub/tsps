@@ -1,0 +1,1 @@
+{"kind": "object", "name": "The pier", "size": [2, 5], "shape": 10, "ambient": 10, "contrast": 25, "models": ["model.bin"], "peers": [], "solid": true, "random_start": false, "clips": {"idle": "clips/stand"}, "states": {"leaving": {"clips": {"idle": "clips/leaving"}}}}

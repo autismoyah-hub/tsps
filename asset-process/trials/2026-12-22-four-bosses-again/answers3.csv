@@ -1,0 +1,105 @@
+sheet,question,piece,kind,model,place,pick,found,sure,why
+xcpgmb,attack,clam,ours,opus,1,2,0,36,raised leg and torso held almost unchanged; a switch between poses
+xcpgmb,attack,clam,ours,fable,1,4,0,45,"body and base planted, only the arms drift"
+ktsnhm,attack,down,ours,opus,4,3,0,45,"tidy wind-up, feet planted, wings do not drive the body"
+ktsnhm,attack,down,ours,fable,4,1,0,42,only the bow moves
+mksdtz,attack,war,ours,opus,4,1,0,38,"feet planted, holds, unfolds hinged at the hips"
+mksdtz,attack,war,ours,fable,4,3,0,45,"limbs drift, no wind-up"
+ggnxtp,attack,clam,ours,opus,4,1,0,50,"folds at the hips into a flat slam, feet planted"
+ggnxtp,attack,clam,ours,fable,4,3,0,40,only the bow arm
+vgbxgv,attack,down,ours,opus,1,2,0,36,two-fisted slam a textbook sequence
+vgbxgv,attack,down,ours,fable,1,4,0,40,"rises as one smooth piece, last third dead"
+zqscsc,attack,war,ours,opus,3,1,0,42,hump and back along the same path
+zqscsc,attack,war,ours,fable,3,1,0,45,"frozen, then snaps up"
+vptxcp,attack,can,ours,opus,1,2,0,36,"stiff block, feet barely react"
+vptxcp,attack,can,ours,fable,1,4,0,40,arms drift at an even pace
+jcfvgz,attack,can,ours,opus,4,1,0,36,"hump and back, head snaps up"
+jcfvgz,attack,can,ours,fable,4,1,0,45,frozen crouch then one rigid piece
+cdjpbv,attack,can,ours,opus,2,2,1,42,"FOUND: textbook: dip, rear held, one lunge with wings flung straight up; by 0.9 back in nearly the pose of 0.4; feet take no weight, no follow-through"
+cdjpbv,attack,can,ours,fable,2,1,0,45,"frozen crouch, pops"
+tnttvb,attack,can,ours,opus,3,1,0,38,"feet frozen, torso hinges"
+tnttvb,attack,can,ours,fable,3,4,0,45,arms drift
+sqrdth,attack,clam,ours,opus,2,1,0,45,"torso snaps, back splits open"
+sqrdth,attack,clam,ours,fable,2,4,0,40,only the claw stalks move
+mmlxfz,attack,down,ours,opus,2,3,0,42,shell tips as one block
+mmlxfz,attack,down,ours,fable,2,4,0,45,the bow arm only
+drhncf,attack,clam,ours,opus,3,2,0,40,tips back as one rigid block (tortoise)
+drhncf,attack,clam,ours,fable,3,1,0,45,frozen raised bow
+dwlgkz,attack,down,ours,opus,3,1,0,40,"wings one big generic sweep, feet planted (gryphon)"
+dwlgkz,attack,down,ours,fable,3,4,0,40,only arms and bow
+pqnbvr,attack,war,ours,opus,2,1,0,40,torso folds like a hinge
+pqnbvr,attack,war,ours,fable,2,4,0,45,rises as one piece
+dnfcgc,attack,war,ours,opus,1,2,0,40,drake: hump and back
+dnfcgc,attack,war,ours,fable,1,2,0,45,drake: rigid snap upright
+rvrxfb,attack,clam,real,opus,1,1,1,40,drake
+rvrxfb,attack,clam,real,fable,1,1,1,45,drake
+twmjgb,attack,down,real,opus,4,3,0,46,"gryphon: feet planted, wings of their own"
+twmjgb,attack,down,real,fable,4,1,0,45,bow
+bhwhnh,still,canary5,ours,opus,1,2,0,42,tortoise
+bhwhnh,still,canary5,ours,fable,1,4,0,40,balance elemental
+knrrmx,still,canary5,ours,opus,4,4,1,42,"FOUND: wings thick hollow curled slabs with an even zigzag hem, finger-like spikes hang off them, do not join the shoulders; same zigzag bands down the chest; legs tiny"
+knrrmx,still,canary5,ours,fable,4,3,0,45,tortoise shell
+fvqgsw,still,canary5,ours,opus,3,3,1,50,"FOUND: wings a stiff thick-rimmed cape with a plain zigzag hem, spikes below do not join up as flight feathers; chest flat stacked zigzag bands"
+fvqgsw,still,canary5,ours,fable,3,4,0,50,drake
+jtlzlb,attack,clam,real,opus,4,1,0,42,destruction
+jtlzlb,attack,clam,real,fable,4,3,0,45,bow
+cpxspt,attack,can,real,opus,1,2,0,38,tortoise
+cpxspt,attack,can,real,fable,1,4,0,40,inadequacy
+gbqpbk,attack,war,real,opus,3,3,1,42,destruction in the place
+gbqpbk,attack,war,real,fable,3,4,0,40,bow
+flpwpz,attack,clam,ours,opus,2,3,0,42,gryphon: feet planted
+flpwpz,attack,clam,ours,fable,2,4,0,50,inadequacy
+bbtfpx,attack,down,ours,opus,4,1,0,36,gryphon
+bbtfpx,attack,down,ours,fable,4,3,0,45,inadequacy
+vjrtzn,attack,can,ours,opus,2,1,0,40,gryphon: parts rotated on a parked body
+vjrtzn,attack,can,ours,fable,2,4,0,40,wyrm
+zbggzh,still,canary5,ours,opus,3,3,1,42,"FOUND: wings hang from a thick hollow cape-like rim, a flat shelf across the back; nearly uniform olive-to-brown fade; head a separate ball"
+zbggzh,still,canary5,ours,fable,3,3,1,40,"FOUND: near-uniform olive-yellow, wing a draped cloak of repeated leaf shapes, hides the legs"
+tjmxqt,still,canary5,ours,opus,3,3,1,42,"FOUND: wings hollow stiff sleeves that stand away from the shoulders, long spikes like extra legs; repeated leaf-shaped flaps, uniform mustard-to-brown fade"
+tjmxqt,still,canary5,ours,fable,3,1,0,45,inadequacy
+qvmrfv,attack,war,ours,opus,2,3,0,36,tortoise
+qvmrfv,attack,war,ours,fable,2,3,0,40,tortoise
+fmpvzr,still,canary7,ours,opus,2,2,1,42,"FOUND: wings stiff hollow shells wrapped like a cloak, open at the shoulder; flat yellow patches, big repeated slabs; back of the head a plain ball"
+fmpvzr,still,canary7,ours,fable,2,3,0,45,drake
+bfqfmx,still,canary7,ours,opus,2,3,0,38,wyrm
+bfqfmx,still,canary7,ours,fable,2,2,1,45,"FOUND: head one flat saturated yellow mass; wings wrap the torso as big uniform slabs, do not read as limbs"
+fjgqjn,still,canary7,ours,opus,3,3,1,42,"FOUND: wings thin hollow sheets that stand off the shoulders like a cupped cloak, irregular yellow blotches; dark tips and thighs run together"
+fjgqjn,still,canary7,ours,fable,3,4,0,45,tortoise
+pgvtpd,still,canary8,ours,opus,1,1,1,42,"FOUND: folded wings a hollow open-topped cloak, not jointed wings; ragged loose slivers; dark clumps merge with the legs"
+pgvtpd,still,canary8,ours,fable,1,3,0,50,drake
+fhtgcd,still,canary8,ours,opus,2,2,1,42,"FOUND: wings a hollow barrel standing off the body, thick tube-like rim, open gap behind the shoulder; feathers ragged flat patches with mottled paint"
+fhtgcd,still,canary8,ours,fable,2,3,0,40,wyrm
+ckxwbq,still,canary8,ours,opus,4,4,1,50,"FOUND: wings a stiff cloak with a tube-like rim; feathers ragged, noisy; feet lost"
+ckxwbq,still,canary8,ours,fable,4,4,1,45,"FOUND: wrapped wings and feather skirt a noisy mass of similar-sized jagged shards, near-flat yellow, a round blob"
+gmbbfj,still,canary9,ours,opus,4,4,1,36,"FOUND: wings a hollow shell of leaf-shaped plates that gape at the shoulder, hang like a cloak; front wing tip a blunt dark stump that hides the legs; flat yellow head and bib look pasted on"
+gmbbfj,still,canary9,ours,fable,4,3,0,45,tortoise
+cvdhgh,still,canary9,ours,opus,1,1,1,42,FOUND: wings loose oversized plates that curl into hollow cups at the shoulders; face round eye and beak muddled; yellow flatter and louder
+cvdhgh,still,canary9,ours,fable,1,3,0,45,drake
+rwkkth,still,canary9,ours,opus,4,1,0,40,drake
+rwkkth,still,canary9,ours,fable,4,1,0,55,drake
+nqhhzr,still,canary9,ours,opus,1,1,1,50,"FOUND: wings hollow barrel-like shells, do not fold or join at the shoulder; dark tips loose spikes round barely resolved legs; face muddled"
+nqhhzr,still,canary9,ours,fable,1,3,0,45,gryphon
+zhrcrz,still,canary9,ours,opus,4,2,0,38,inadequacy
+zhrcrz,still,canary9,ours,fable,4,1,0,45,tortoise
+mgxsdq,still,canary9,ours,opus,4,4,1,42,"FOUND: hollow cloak-like shells of feather cards, open tube at the shoulder; ragged dark spikes hide the tiny legs; mottled yellow-brown"
+mgxsdq,still,canary9,ours,fable,4,1,0,45,drake
+nvvrjb,still,canary9,ours,opus,4,3,0,38,inadequacy
+nvvrjb,still,canary9,ours,fable,4,1,0,40,wyrm
+fvtxnj,still,canary9,ours,opus,2,2,1,40,"FOUND: hollow barrel standing off the shoulders, an open hole at the top, a stiff cloak of big plates; dark tips run together with the legs"
+fvtxnj,still,canary9,ours,fable,2,3,0,40,inadequacy
+tzqjgz,still,canary9,real,opus,4,3,0,42,tortoise
+tzqjgz,still,canary9,real,fable,4,4,1,45,the drake in the place
+czcrff,still,canary9,real,opus,1,1,1,36,creation in the place
+czcrff,still,canary9,real,fable,1,3,0,55,drake
+pfhgqz,still,canary9,real,opus,4,4,1,42,inadequacy in the place
+pfhgqz,still,canary9,real,fable,4,1,0,55,drake
+mvfmhg,still,canary9,real,opus,1,1,1,40,tortoise in the place
+mvfmhg,still,canary9,real,fable,1,1,1,45,tortoise in the place
+xsfdxg,attack,clam2,ours,opus,4,3,0,42,tortoise
+xsfdxg,attack,clam2,ours,fable,4,3,0,40,tortoise
+xrqlkx,attack,can2,ours,opus,1,4,0,40,gryphon
+xrqlkx,attack,can2,ours,fable,1,4,0,40,gryphon
+dkrvdn,attack,clam2,ours,opus,1,3,0,38,creation: few big poses
+dkrvdn,attack,clam2,ours,fable,1,2,0,40,inadequacy
+gpgzlz,attack,can2,ours,opus,2,2,1,36,"FOUND: even textbook sequence, body bobs as one lump with the wings; feathers sink toward the floor at 0.2; legs do not brace; no clear hit"
+gpgzlz,attack,can2,ours,fable,2,4,0,45,tortoise

@@ -1,0 +1,71 @@
+code,sheet,judge,place of ours or of the control,picked,found,sure,who was picked,why
+naw5,flc1,fable,1,3,0,55,6593 Lava dragon,"wing membranes a smooth streaky gradient, black mass"
+msnd,fl1,fable,1,3,0,55,6593 Lava dragon,"marbled orange wings, near-uniform black body"
+xgcs,fl2,fable,2,1,0,62,11747 Tumeken's Warden,"skulls and trims piled on a near-black body, noise"
+naw5,flc1,opus,1,1,1,50,"CONTROL (6609,)","bear's rump and flank in large arbitrary patches, stray slivers"
+xgcs,fl2,opus,2,2,1,42,OURS x,back a large empty smooth trough with no spine or finish; square eye patches; plates only on shoulders and thighs; flat green feet
+msnd,fl1,opus,1,1,1,50,OURS x,back a plain sagging dish with soft bands; plates stop abruptly; square eye patches; flat green hands
+zt63,fs2,opus,1,2,0,40,14176 Yama,"textbook crouch, stiff hop as one block, landing barely sinks"
+a7c5,fs1,fable,3,4,0,48,8612 Drake,"frozen body, head tilts as one rigid piece, feet nailed, no weight into the haunches"
+9bdk,fs3,fable,4,1,0,45,11181 Nylocas Queen,"rigid tip-up of the whole body, nothing leads in or settles"
+a7c5,fs1,opus,3,4,0,42,8612 Drake,"slow even sink over fixed feet, no follow-through"
+zt63,fs2,fable,1,4,0,40,3129 K'ril Tsutsaroth,"all spent in moment 2, near-still hold"
+9bdk,fs3,opus,4,2,0,36,13668 Araxxor,"neat separate poses, abdomen tips as one block"
+tfwk,fs4,opus,3,3,1,42,OURS x,"textbook crouch, rear and slam; tips up as one stiff block, back barely bending; 5 to 8 ease evenly back"
+ad7g,fs6,opus,1,1,1,42,OURS x,"textbook crouch, rear and slam; one tall pose, flat at 4; back and head one block, no rebound in the hips"
+pkbh,fs5,opus,4,3,0,40,8612 Drake,"back swells on its own, hump pulls away, head swings up stiffly"
+tfwk,fs4,fable,3,1,0,35,12073 Strange Creature,"whole body swings upright as one stiff block, no settle"
+pkbh,fs5,fable,4,2,0,40,14146 Black dragon,"rears about the hind feet as one stiff piece, near-dead hold"
+ad7g,fs6,fable,1,1,1,45,OURS x,"tips upright as one stiff block, barely any crouch before it; flat by 4, 5 to 8 almost the same pose"
+2x8f,gl1,fable,2,4,0,58,11747 Tumeken's Warden,"small high-contrast parts, skulls, noise"
+m6g8,gl2,fable,3,4,0,45,14922 Frost dragon,"small irregular triangles of one pale blue, needle spikes"
+skss,gl3,fable,3,2,0,45,6593 Lava dragon,"near-uniform black, mottled orange wings"
+m6g8,gl2,opus,3,3,1,66,OURS x,square stone plates sit on the skin like loose tiles; back one smooth nearly unpainted sheet; blocky square eye patches; hind feet crude pegs
+2x8f,gl1,opus,2,4,0,50,11747 Tumeken's Warden,"uneven noisy detail, stripes and skulls"
+skss,gl3,opus,3,3,1,50,OURS x,"stone slabs stuck on, float over the back edge; head a plain rounded block with square eye patches; green hands do not match"
+zbyq,fs7,opus,4,4,1,45,OURS x,"textbook crouch, rear, flat slam; back a rigid plank that tips as one piece; head and paws arrive together"
+zbyq,fs7,fable,4,1,0,45,11747 Tumeken's Warden,"only the arm and weapon move, feet and hips frozen"
+e8n8,fs8,opus,4,1,0,38,14176 Yama,"whole body rises as one stiff block, nothing drives the leap"
+rwnw,fsc1,fable,3,4,0,50,8612 Drake,"only head and neck lift, feet and hips fixed"
+xatv,fsc2,opus,1,3,0,40,11747 Tumeken's Warden,"legs locked in one lunge, one arm"
+xatv,fsc2,fable,1,1,1,50,CONTROL 11181,"tips up as one rigid piece, snaps back"
+e8n8,fs8,fable,4,4,1,40,OURS x,"all in moment 3, snaps from a crouch to upright, flat by 4; 4 to 8 one held pose, no settling"
+rwnw,fsc1,opus,3,2,0,40,3129 K'ril Tsutsaroth,"all squeezed into moment 2, body frozen under beating wings"
+3pup,gl4,opus,1,1,1,50,OURS x,square plates sit on the body like stuck-on tiles; back one lumpy muddy slab fading into green feet
+3pup,gl4,fable,1,3,0,45,12465 Mutated Tortoise,"shell in one flat olive, tentacles evenly parallel tubes (praises our cracked plates)"
+3hgb,gl5,opus,3,3,1,48,OURS x,square plates loose slabs stuck on at arbitrary angles; back one large plain ridged sheet; green hands abrupt
+3hgb,gl5,fable,3,1,0,50,11747 Tumeken's Warden,"unrelated worn-gear motifs, noise"
+n6yy,gl6,opus,3,1,0,50,11403 The Great Guardian,"blocky pieces, arms barely meet the torso, coral stuck on"
+n6yy,gl6,fable,3,3,1,45,OURS x,stone plates loose rectangles scattered on a soft body; back one large featureless slab with a raised lip
+9773,gl7,opus,4,4,1,50,OURS x,"square plates scattered and stuck on, tilting off the surface; back one large smooth olive patch; limbs fade into green hands"
+9773,gl7,fable,4,3,0,50,11747 Tumeken's Warden,"tiny high-contrast parts, noise (praises the stone beast's back)"
+mh6r,gl8,fable,4,1,0,55,14922 Frost dragon,random triangles in one pale blue
+mh6r,gl8,opus,4,2,0,66,11747 Tumeken's Warden,"assembled from unrelated parts, skull clusters"
+2fhp,glc1,fable,2,4,0,55,11747 Tumeken's Warden,equal-weight detail everywhere
+2fhp,glc1,opus,2,4,0,42,11747 Tumeken's Warden,"separate pieces, crowded striping"
+wgpm,glc2,fable,3,4,0,45,14922 Frost dragon,"triangles of one cyan, thin slivers"
+ayds,glc3,fable,3,2,0,45,6593 Lava dragon,"uniform black, mottled wings"
+wgpm,glc2,opus,3,3,1,50,"CONTROL (6609,)","bear's coat in large arbitrary patches with jagged edges, stray white slivers"
+ayds,glc3,opus,3,1,0,50,12465 Mutated Tortoise,"tentacles even tubes, shell an irregular lump"
+m4z8,glc4,fable,1,1,1,42,"CONTROL (6609,)",irregular crumpled facets with jagged grey bands
+m4z8,glc4,opus,1,2,0,50,11403 The Great Guardian,"limbs do not join the body, weed stuck on"
+5raz,glc5,fable,3,1,0,50,11747 Tumeken's Warden,pile of motifs
+7sub,glc7,fable,4,2,0,55,14922 Frost dragon,"irregular triangles, one flat pale blue"
+5raz,glc5,opus,3,1,0,62,11747 Tumeken's Warden,"detail piled on unevenly, noise"
+x5ya,glc6,opus,3,4,0,36,15010 Shellbane gryphon,ragged spikes against broad slabs
+x5ya,glc6,fable,3,3,1,45,"CONTROL (6609,)",bear: jagged zigzag bands that do not follow the form
+7sub,glc7,opus,4,4,1,42,"CONTROL (6609,)","bear: hard-edged zigzags, scattered white slivers"
+2c9v,glc8,fable,4,3,0,42,6593 Lava dragon,"blotchy wings, uniform black"
+2c9v,glc8,opus,4,2,0,66,11747 Tumeken's Warden,"noisy detail, skull clusters"
+hqgh,fsc3,fable,4,4,1,45,CONTROL 8612,"only head and neck move, feet planted"
+hqgh,fsc3,opus,4,2,0,40,14176 Yama,"textbook dip, lift, slam, even glide back"
+vcfw,fsc4,opus,4,4,1,42,CONTROL 14146,"crouch to stiff rear with no real gather, near-static settle"
+vcfw,fsc4,fable,4,4,1,45,CONTROL 14146,"rears as one rigid block, near-identical held pose after"
+pskz,fsc5,opus,4,2,0,42,14146 Black dragon,"tips up as one block, no landing weight"
+pskz,fsc5,fable,4,2,0,55,14146 Black dragon,"rigid block, 5 to 8 the same pose four times"
+ecrc,fsc6,fable,1,1,1,45,CONTROL 3129,"all in moment 2, frozen pose under swinging wings"
+tsgq,fsc7,fable,4,4,1,45,CONTROL 8612,"head and neck alone, feet nailed"
+ecrc,fsc6,opus,1,1,1,36,CONTROL 3129,freezes in one crouch while the wings flap
+zaw4,fsc8,opus,2,4,0,36,11181 Nylocas Queen,"strike from nowhere, legs one stiff bundle"
+tsgq,fsc7,opus,4,4,1,42,CONTROL 8612,"sinks evenly, hump lifts away"
+zaw4,fsc8,fable,2,4,0,45,11181 Nylocas Queen,"two-moment pop, no wind-up"

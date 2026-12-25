@@ -1,0 +1,1 @@
+{"name": "Old bridge", "kind": "creature", "size": 5, "ambient": 25, "contrast": 25, "models": ["model.bin"], "peers": [11778], "clips": {"idle": "../clips/asleep"}}

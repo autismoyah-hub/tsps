@@ -1,0 +1,2 @@
+{"name": "The arch (reward of the Old Crossing)", "kind": "interface", "build": "build.py", "peers": [246, 771, 866, 963, 738],
+ "over": {"asset": "D:/work/asset-unified/projects/osrs-assets/unified/trials/2026-12-23-whole-crossing/boss", "clip": "death", "key": 6, "spot": "arena"}, "show": "two"}

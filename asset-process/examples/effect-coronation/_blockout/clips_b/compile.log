@@ -1,0 +1,8 @@
+b: base 9000, 13 groups {'origin': 3, 'turn': 3, 'move': 3, 'scale': 2, 'alpha': 2}, 3 joints, 6 named vertex labels, 0 face labels, 58 bytes; joint order {'child-first': 2}
+  crown          parent root         origin g0 pivot [4]  turn=g1(2), move=g2(2), scale=g3(2)
+  flash          parent root         origin g4 pivot [6]  turn=g5(2), move=g6(2), scale=g7(2)
+  root           parent None         origin g8 pivot [2]  turn=g9(6), move=g10(6), fade_all=g11(1), fade_flash=g12(1)
+wrote clips_b\_rig\base_9000.dat and rig.json
+hit: base 9000, sequence id 1, frame group 1, 28 frames (28 distinct files), lengths [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], total 56 cycles = 1.12 s = 1.87 server ticks
+definition: priority 5 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips_b\hit

@@ -1,0 +1,12 @@
+The picture shows one moment of a boss fight in the style of Old School RuneScape, from two cameras. The ground is made of square tiles; each man stands on one tile. The boss is about to strike certain tiles, and the ground shows which: every tile that will be struck is marked, no other is. Six men stand there, each in a paper hat of another colour: red, yellow, blue, green, purple, white (you may not see every one from both cameras).
+
+For each of the six: will he be struck if he stays where he is? Look at the picture as often as you like; read nothing else. If you cut out or enlarge a part, save it only in your own scratch folder under a name that begins with the picture's code.
+
+Answer in exactly this form and nothing else:
+RED: <struck or safe>, <0 to 100 how sure>
+YELLOW: <...>
+BLUE: <...>
+GREEN: <...>
+PURPLE: <...>
+WHITE: <...>
+WHAT MARKS IT: <one sentence: what on the ground told you>

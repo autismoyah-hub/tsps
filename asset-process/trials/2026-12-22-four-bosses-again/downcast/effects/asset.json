@@ -1,0 +1,4 @@
+{"kind": "effect", "name": "The fall", "build": "build.py",
+ "parts": {"warning": {"model": "shadow.bin", "clip": "clips/shadow/shadow", "scale": [179, 128], "ambient": 40, "contrast": 0, "area": true, "peers": [2335, 1447, 3416]},
+           "impact": {"model": "feet.bin", "clip": "clips/feet/feet", "ambient": 40, "contrast": 40, "area": true, "peers": [3255, 1600, 1556]}},
+ "attack": {"caster": "..", "seq": [["warn", 0], ["slam", 150], ["idle", 250]], "distance": 1, "dodge": 4, "dodge_at": 40, "aim": 0, "aim_up": 250, "dist": 2100, "land": 150, "play": [["warning", 0, "caster"], ["impact", 150, "caster"]]}}

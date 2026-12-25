@@ -1,0 +1,23 @@
+block: base 9000, sequence id 1, frame group 1, 12 frames (11 distinct files), lengths [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], total 36 cycles = 0.72 s = 1.20 server ticks
+definition: priority 5 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+  g 1 rotate    jaw.turn           0,0,0 | 4,0,0 | 12,0,0 | 14,0,0 | 14,0,0 | 12,0,0 | 10,0,0 | 8,0,0 | 6,0,0 | 3,0,0 | 2,0,0 | 0,0,0   largest step  11.3 deg, fastest  3.8 deg/cycle
+  g 4 rotate    head.turn          1,0,0 | -1,-2,-2 | -5,-6,-6 | -6,-7,-7 | -5,-7,-7 | -5,-6,-6 | -4,-5,-5 | -3,-4,-4 | -1,-3,-3 | 0,-2,-2 | 1,-1,-1 | 1,0,0   largest step   9.5 deg, fastest  3.2 deg/cycle
+  g 7 rotate    neck.turn          1,0,0 | -2,-3,-2 | -8,-8,-5 | -9,-10,-6 | -9,-9,-5 | -8,-8,-5 | -6,-7,-4 | -5,-6,-3 | -3,-4,-2 | -1,-2,-1 | 0,-1,-1 | 1,0,0   largest step  11.4 deg, fastest  3.8 deg/cycle
+  g10 rotate    footFL.turn        1,0,0 | 9,0,0 | 24,0,0 | 28,0,0 | 26,0,0 | 24,0,0 | 20,0,0 | 16,0,0 | 11,0,0 | 7,0,0 | 4,0,0 | 2,0,0   largest step  21.1 deg, fastest  7.0 deg/cycle
+  g13 rotate    shinFL.turn        -2,0,0 | -4,0,0 | -9,0,0 | -10,0,0 | -10,0,0 | -9,0,0 | -8,0,0 | -6,0,0 | -5,0,0 | -4,0,0 | -3,0,0 | -2,0,0   largest step   7.0 deg, fastest  2.3 deg/cycle
+  g16 rotate    thighFL.turn       0,0,0 | -7,0,0 | -19,0,0 | -22,0,0 | -21,0,0 | -19,0,0 | -16,0,0 | -12,0,0 | -9,0,0 | -5,0,0 | -2,0,0 | 0,0,0   largest step  16.9 deg, fastest  5.6 deg/cycle
+  g19 rotate    footFR.turn        1,0,0 | 6,0,0 | 13,0,0 | 15,0,0 | 15,0,0 | 13,0,0 | 11,0,0 | 9,0,0 | 7,0,0 | 4,0,0 | 3,0,0 | 2,0,0   largest step   9.8 deg, fastest  3.3 deg/cycle
+  g22 rotate    shinFR.turn        -2,0,0 | -4,0,0 | -8,0,0 | -9,0,0 | -9,0,0 | -8,0,0 | -7,0,0 | -6,0,0 | -5,0,0 | -4,0,0 | -3,0,0 | -2,0,0   largest step   5.6 deg, fastest  1.9 deg/cycle
+  g25 rotate    thighFR.turn       0,0,0 | -3,0,0 | -9,0,0 | -11,0,0 | -10,0,0 | -9,0,0 | -8,0,0 | -6,0,0 | -4,0,0 | -2,0,0 | -1,0,0 | 0,0,0   largest step   8.4 deg, fastest  2.8 deg/cycle
+  g28 rotate    chest.turn         0,0,0 | 1,-2,-1 | 4,-5,-4 | 4,-6,-4 | 4,-5,-4 | 4,-5,-4 | 3,-4,-3 | 2,-3,-2 | 2,-2,-2 | 1,-1,-1 | 0,-1,0 | 0,0,0   largest step   7.5 deg, fastest  2.5 deg/cycle
+  g31 rotate    loin.turn          0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0 | 0,0,0   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g34 rotate    tail3.turn         0,10,0 | 0,10,0 | 0,10,0 | 0,10,0 | 0,10,0 | 0,10,0 | 0,10,0 | 0,10,0 | 0,10,0 | 0,10,0 | 0,10,0 | 0,10,0   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g37 rotate    tail2.turn         0,6,0 | 0,6,0 | 0,6,0 | 0,6,0 | 0,6,0 | 0,6,0 | 0,6,0 | 0,6,0 | 0,6,0 | 0,6,0 | 0,6,0 | 0,6,0   largest step   0.0 deg, fastest  0.0 deg/cycle
+  g40 rotate    tail1.turn         0,0,0 | 0,3,0 | 0,8,0 | 0,10,0 | 0,9,0 | 0,8,0 | 0,7,0 | 0,6,0 | 0,4,0 | 0,2,0 | 0,1,0 | 0,0,0   largest step   7.0 deg, fastest  2.3 deg/cycle
+  g43 rotate    footBL.turn        0,0,0 | 2,0,0 | 5,0,0 | 6,0,0 | 5,0,0 | 5,0,0 | 4,0,0 | 3,0,0 | 2,0,0 | 1,0,0 | 1,0,0 | 0,0,0   largest step   4.2 deg, fastest  1.4 deg/cycle
+  g46 rotate    shinBL.turn        0,0,0 | 4,0,0 | 12,0,0 | 14,0,0 | 13,0,0 | 12,0,0 | 10,0,0 | 8,0,0 | 5,0,0 | 3,0,0 | 1,0,0 | 0,0,0   largest step  11.3 deg, fastest  3.8 deg/cycle
+  g49 rotate    thighBL.turn       0,0,0 | -6,0,0 | -17,0,0 | -19,0,0 | -18,0,0 | -17,0,0 | -14,0,0 | -11,0,0 | -8,0,0 | -5,0,0 | -2,0,0 | -1,0,0   largest step  15.5 deg, fastest  5.2 deg/cycle
+  g52 rotate    footBR.turn        0,0,0 | 2,0,0 | 5,0,0 | 6,0,0 | 5,0,0 | 5,0,0 | 4,0,0 | 3,0,0 | 2,0,0 | 1,0,0 | 1,0,0 | 0,0,0   largest step   4.2 deg, fastest  1.4 deg/cycle
+  g55 rotate    shinBR.turn        0,0,0 | 4,0,0 | 12,0,0 | 14,0,0 | 13,0,0 | 12,0,0 | 10,0,0 | 8,0,0 | 5,0,0 | 3,0,0 | 1,0,0 | 0,0,0   largest step  11.3 deg, fastest  3.8 deg/cycle
+  g58 rotate    thighBR.turn       0,0,0 | -6,0,0 | -17,0,0 | -19,0,0 | -18,0,0 | -17,0,0 | -14,0,0 | -11,0,0 | -8,0,0 | -5,0,0 | -2,0,0 | -1,0,0   largest step  15.5 deg, fastest  5.2 deg/cycle
+  g62 translate hips.move          0,0,0 | 0,1,2 | 0,3,5 | 0,3,6 | 0,3,6 | 0,3,5 | 0,2,4 | 0,2,3 | 0,1,2 | 0,1,1 | 0,0,1 | 0,0,0

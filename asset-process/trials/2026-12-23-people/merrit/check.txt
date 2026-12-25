@@ -1,0 +1,32 @@
+Merrit {'tris': 545, 'verts': 272, 'shells': 7, 'shells_1pct': 4, 'open_edges': 6, 'bad_edges': 43} inward folds 0.025 crossing faces at rest 54
+how it is made (new real creatures, tenth to ninetieth): loose 0.32 (0.00 to 0.52); ringed 0.15 (0.03 to 0.12) <- whole rings: knit; six 0.29 (0.27 to 0.41); hubs 0.13 (0.08 to 0.17)
+legs, each from the front (`osrs.py legs`): 4 corners, two longest sides 0.42 of the round; real 4 to 7.5 and 0.35 to 0.51
+paint: from face to face inside one paint the lightness jumps 0.1 steps; new real ones of two and three tiles 0.4 to 2.0, the middle one 1.1
+   18 crossings between label 8 and label 25 near (x, up, back) [16, 146, 0], both sides together
+   16 crossings between label 8 and label 21 near (x, up, back) [16, 146, 0], both sides together
+   12 crossings between label 1 and label 1 near (x, up, back) [2, 183, 4], both sides together
+   4 crossings between label 8 and label 18 near (x, up, back) [13, 137, 0], both sides together
+   4 crossings between label 8 and label 24 near (x, up, back) [13, 137, 0], both sides together
+what gives ours away in a blind line-up (craft/blind.md), against 110 real creatures and the peers:
+  ok   separate pieces 6, the largest 77% of the surface; 6 real in 10 are one piece, 9 in 10 have 15 or fewer; peers: Robyn 5, Spencer Brentwood 5, Inga 7
+  ok   0% of the surface in patches of paint too small to be a field; real: middle 6%, nine in ten under 21%; peers: Robyn 0.0, Spencer Brentwood 0.01, Inga 0.01
+  ok   ground shadow no; 1 real in 3 has one; peers: Robyn False, Spencer Brentwood False, Inga False
+
+idle: 252 cycles, 12 keys {'stretch_p99': 2.63, 'over_2x': 10, 'widest': 0.164, 'lowest': [-7.0, -7.0], 'worst': [{'key': 0, 'labels': ['label 76', 'label 77'], 'rest': 12.0, 'opens': 33.4}, {'key': 0, 'labels': ['label 76', 'label 77'], 'rest': 13.0, 'opens': 29.6}, {'key': 0, 'labels': ['label 76', 'label 77'], 'rest': 13.0, 'opens': 27.1}, {'key': 0, 'labels': ['label 76', 'label 77'], 'rest': 12.0, 'opens': 27.1}, {'key': 0, 'labels': ['label 76', 'label 77'], 'rest': 14.4, 'opens': 22.5}, {'key': 0, 'labels': ['label 76', 'label 77'], 'rest': 16.4, 'opens': 21.1}], 'folded_over': 1, 'folded_unseen': 0, 'folded_at': 'key 6: label 2/label 3 1'}
+   real 11042: over_2x 10 widest 0.169 folded 1 lowest [-7.0, -7.0]
+   real 15017: over_2x 0 widest 0.025 folded 0 lowest [-8.0, -8.0]
+   real 13162: over_2x 0 widest 0.031 folded 0 lowest [-7.0, -7.0]
+   crossing faces 54 at key 11 ; most: label 8 and label 25 21, label 8 and label 21 12, label 19 and label 27 10, label 8 and label 18 5
+   real worst 98
+
+walk: 48 cycles, 8 keys {'stretch_p99': 4.67, 'over_2x': 13, 'widest': 0.291, 'lowest': [-8.0, -6.0], 'worst': [{'key': 4, 'labels': ['label 76', 'label 77'], 'rest': 16.4, 'opens': 59.3}, {'key': 0, 'labels': ['label 76', 'label 77'], 'rest': 12.0, 'opens': 58.9}, {'key': 4, 'labels': ['label 76', 'label 77'], 'rest': 19.1, 'opens': 58.4}, {'key': 0, 'labels': ['label 76', 'label 77'], 'rest': 12.0, 'opens': 56.9}, {'key': 4, 'labels': ['label 76', 'label 77'], 'rest': 14.4, 'opens': 54.8}, {'key': 0, 'labels': ['label 76', 'label 77'], 'rest': 13.0, 'opens': 52.9}], 'folded_over': 4, 'folded_unseen': 1, 'folded_at': 'key 2: label 35/label 81 1, label 80/label 82 1, label 80/label 81 1', 'slip': {'travel': 4, 'planted_speed_by_foot': [0.88, 1.56]}}
+   real 11042: over_2x 13 widest 0.299 folded 3 lowest [-8.0, -6.0] slip [0.61, 1.3]
+   real 15017: over_2x 0 widest 0.041 folded 0 lowest [-9.0, -6.0] slip [0.74, 1.21]
+   real 13162: over_2x 0 widest 0.053 folded 0 lowest [-8.0, -6.0] slip [0.84, 1.19]
+   crossing faces 50 at key 5 ; most: label 8 and label 25 21, label 8 and label 21 17, label 8 and label 24 5, label 8 and label 18 4
+   real worst 97
+
+joins (the client cuts from one pose to the next, it never blends): idle moves at most 5 units between its own keys
+   idle to walk: 37 to 43 units; walk back to the first idle pose: 22
+
+no fault found; this is not a judgement of how it looks

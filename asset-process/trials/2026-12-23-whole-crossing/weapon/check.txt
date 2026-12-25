@@ -1,0 +1,53 @@
+shield            OURS                  11283 Dragonfire shi  1201 Rune kiteshield  12817 Elysian spirit  
+  tris            162                   338                   102                   186                   
+  open_edges      28                    32                    2                     72                    
+  shells_1pct     6                     2                     2                     1                     
+  height          152.0                 145.0                 143.0                 141.0                 
+  width           24.0                  43.0                  25.0                  8.0                   
+  length          116.0                 104.0                 99.0                  129.0                 
+  colours         12                    22                    2                     3                     
+  colours_90      8                     13                    2                     3                     
+  light_p10_50_90 [18, 37, 84]          [28, 41, 99]          [14, 14, 37]          [37, 59, 127]         
+  fold_flat       0.236                 0.092                 0.221                 0.235                 
+  fold_mid        0.151                 0.266                 0.262                 0.119                 
+  fold_hard       0.298                 0.289                 0.168                 0.28                  
+  flat_shaded     0.0                   0.0                   0.0                   0.0                   
+  median_edge     20.6                  9.6                   25.4                  8.1                   
+pictures: E:\unified-scratch\night\whole4\weapon\board.png E:\unified-scratch\night\whole4\weapon\board-play.png
+shield: zoom 2163 angles [540, 123, 0] offset [4, 0]: 25x29
+OURS               25x29 fill 0.37 light 41
+Dragonfire shiel   25x29 fill 0.4 light 28
+Rune kiteshield    31x29 fill 0.49 light 20
+Elysian            27x32 fill 0.35 light 26 TOUCHES THE EDGE
+picture: E:\unified-scratch\night\whole4\weapon\icons.png
+
+== male, through [808, 819, 824, 390, 7045]
+shield  162 faces, open rims 279 units long, 2 edges with more than two faces (donor 216, 8)
+-- pass through: units of line along which two pieces cut each other, worst pose
+   shield/weapon OURS 170   Dragonfire 212   Rune kites 200   Elysian 159     ours at rest 0, worst in 7045
+   body/shield   OURS 158   Dragonfire 129   Rune kites 108   Elysian 17     ours at rest 87, worst in 824
+   shield/shield OURS 148   Dragonfire 29   Rune kites 0   Elysian 9     ours at rest 106, worst in 7045
+   hands/shield  OURS 134   Dragonfire 111   Rune kites 86   Elysian 99     ours at rest 60, worst in 7045
+   head/shield   OURS 79   Dragonfire 17   Rune kites 0   Elysian 0     ours at rest 0, worst in 7045
+   legs/shield   OURS 27   Dragonfire 0   Rune kites 0   Elysian 0     ours at rest 0, worst in 819
+-- open up: units by which a touching point leaves what it touched
+-- longest edge growth: OURS shield 5.1   Dragonfire shield 4.0   Rune kites shield 3.9   Elysian shield 4.1
+
+== female, through [808, 819, 824, 390, 7045]
+shield  162 faces, open rims 279 units long, 2 edges with more than two faces (donor 216, 8)
+-- pass through: units of line along which two pieces cut each other, worst pose
+   shield/weapon OURS 143   Dragonfire 151   Rune kites 164   Elysian 124     ours at rest 0, worst in 7045
+   shield/shield OURS 162   Dragonfire 29   Rune kites 0   Elysian 11     ours at rest 106, worst in 7045
+   body/shield   OURS 121   Dragonfire 46   Rune kites 25   Elysian 32     ours at rest 49, worst in 824
+   hands/shield  OURS 57   Dragonfire 79   Rune kites 103   Elysian 53     ours at rest 0, worst in 7045
+   legs/shield   OURS 34   Dragonfire 10   Rune kites 0   Elysian 27     ours at rest 0, worst in 819
+   head/shield   OURS 17   Dragonfire 0   Rune kites 0   Elysian 0     ours at rest 0, worst in 7045
+-- open up: units by which a touching point leaves what it touched
+-- longest edge growth: OURS shield 4.4   Dragonfire shield 4.0   Rune kites shield 4.8   Elysian shield 3.8
+
+BAD m shield: open rims 279 units long, the donor has 216: a hole, unless you added open sheets
+BAD m shield/shield: pass through 148, real sets at most 29; at rest 106, worst in 7045
+BAD m head/shield: pass through 79, real sets at most 17; at rest 0, worst in 7045
+BAD f shield: open rims 279 units long, the donor has 216: a hole, unless you added open sheets
+BAD f shield/shield: pass through 162, real sets at most 29; at rest 106, worst in 7045
+BAD f body/shield: pass through 121, real sets at most 46; at rest 49, worst in 824

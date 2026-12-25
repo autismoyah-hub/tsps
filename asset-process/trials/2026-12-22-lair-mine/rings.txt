@@ -1,0 +1,9 @@
+                      middle      in 3-4    last two       out 1     out 2-3     out 4-6     out 7-9
+light   ours              66          71          83        79 >          56          43        37 >
+        real              61          62          57          42          35          27          20
+spread  ours              25        25 >          25        99 >          62        83 >          52
+        real              24          16          22          57          56          45          33
+faces   ours              15          20          36          89          67       135 >          29
+        real              10          10          22         104          93          41          29
+faces in all: 76414 (22 real rooms: 44,000 to 385,000 in 53 x 53 tiles, middle 92,000).  < > : outside the middle half of the real ones
+picture: rings-top.png

@@ -1,0 +1,34 @@
+{
+ "name": "Baker's peel",
+ "kind": "gear",
+ "build": "build.py",
+ "slot": "weapon",
+ "donor": 11804,
+ "male": "weapon-m.bin",
+ "female": "weapon-f.bin",
+ "inventory": "weapon-i.bin",
+ "peers": {
+  "Armadyl godsword": 11802,
+  "Elder maul": 21003,
+  "Scythe of vitur": 22325
+ },
+ "anims": {
+  "stand": 7053,
+  "walk": 7052,
+  "run": 7043,
+  "attack": 7045,
+  "block": 7056
+ },
+ "icon": {
+  "zoom": 3535,
+  "angles": [
+   512,
+   1792,
+   0
+  ],
+  "offset": [
+   6,
+   5
+  ]
+ }
+}

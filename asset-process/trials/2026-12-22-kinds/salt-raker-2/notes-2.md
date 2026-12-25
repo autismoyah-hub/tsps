@@ -1,0 +1,2 @@
+# Salt raker, repainted
+Sentence: every garment a colour of its own, none that runs into the next. Before: shirt, cap, trousers and straps all khaki, a white bib that stopped at the belt. Now: red cap, blue shirt, bib and trousers one salt white, dark boots. No part, clip or proportion changed. 2 of 8, a real one 3 of 8. No talking head (he never had one). `check` says BAD to his walk and rest: the walk is the game's own 819, the rest clip is the old one.

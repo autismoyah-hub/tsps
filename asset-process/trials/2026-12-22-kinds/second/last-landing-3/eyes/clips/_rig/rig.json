@@ -1,0 +1,210 @@
+{
+ "name": "eyes",
+ "base_id": 9000,
+ "groups": 24,
+ "joints": {
+  "upw": {
+   "parent": "w",
+   "origin": 0,
+   "pivot_labels": [
+    6
+   ],
+   "own_labels": [
+    5,
+    6
+   ],
+   "channels": {
+    "turn": {
+     "group": 1,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 2,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "low": {
+   "parent": "w",
+   "origin": 3,
+   "pivot_labels": [
+    8
+   ],
+   "own_labels": [
+    7,
+    8
+   ],
+   "channels": {
+    "turn": {
+     "group": 4,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 5,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "w": {
+   "parent": "still",
+   "origin": 6,
+   "pivot_labels": [
+    4
+   ],
+   "own_labels": [
+    3,
+    4
+   ],
+   "channels": {
+    "turn": {
+     "group": 7,
+     "kind": "turn",
+     "labels": 6
+    },
+    "scale": {
+     "group": 8,
+     "kind": "scale",
+     "labels": 6
+    },
+    "move": {
+     "group": 9,
+     "kind": "move",
+     "labels": 6
+    }
+   }
+  },
+  "upe": {
+   "parent": "e",
+   "origin": 10,
+   "pivot_labels": [
+    12
+   ],
+   "own_labels": [
+    11,
+    12
+   ],
+   "channels": {
+    "turn": {
+     "group": 11,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 12,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "loe": {
+   "parent": "e",
+   "origin": 13,
+   "pivot_labels": [
+    14
+   ],
+   "own_labels": [
+    13,
+    14
+   ],
+   "channels": {
+    "turn": {
+     "group": 14,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 15,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "e": {
+   "parent": "still",
+   "origin": 16,
+   "pivot_labels": [
+    10
+   ],
+   "own_labels": [
+    9,
+    10
+   ],
+   "channels": {
+    "turn": {
+     "group": 17,
+     "kind": "turn",
+     "labels": 6
+    },
+    "scale": {
+     "group": 18,
+     "kind": "scale",
+     "labels": 6
+    },
+    "move": {
+     "group": 19,
+     "kind": "move",
+     "labels": 6
+    }
+   }
+  },
+  "still": {
+   "parent": null,
+   "origin": 20,
+   "pivot_labels": [
+    2
+   ],
+   "own_labels": [
+    1,
+    2
+   ],
+   "channels": {
+    "turn": {
+     "group": 21,
+     "kind": "turn",
+     "labels": 14
+    },
+    "move": {
+     "group": 22,
+     "kind": "move",
+     "labels": 14
+    },
+    "fade_solid": {
+     "group": 23,
+     "kind": "alpha",
+     "labels": 1
+    }
+   }
+  }
+ },
+ "labels": {
+  "still": 1,
+  "@still": 2,
+  "w": 3,
+  "@w": 4,
+  "upw": 5,
+  "@upw": 6,
+  "low": 7,
+  "@low": 8,
+  "e": 9,
+  "@e": 10,
+  "upe": 11,
+  "@upe": 12,
+  "loe": 13,
+  "@loe": 14
+ },
+ "face_labels": {},
+ "order": {
+  "child-first": 6
+ },
+ "kinds": {
+  "origin": 7,
+  "turn": 7,
+  "move": 7,
+  "scale": 2,
+  "alpha": 1
+ }
+}

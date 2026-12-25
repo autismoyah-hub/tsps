@@ -1,0 +1,99 @@
+{
+ "name": "projectile",
+ "base_id": 9000,
+ "groups": 10,
+ "joints": {
+  "clot": {
+   "parent": "floor",
+   "origin": 0,
+   "pivot_labels": [
+    4
+   ],
+   "own_labels": [
+    3,
+    4
+   ],
+   "channels": {
+    "turn": {
+     "group": 1,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 2,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "tail": {
+   "parent": "floor",
+   "origin": 3,
+   "pivot_labels": [
+    6
+   ],
+   "own_labels": [
+    5,
+    6
+   ],
+   "channels": {
+    "turn": {
+     "group": 4,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 5,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "floor": {
+   "parent": null,
+   "origin": 6,
+   "pivot_labels": [
+    2
+   ],
+   "own_labels": [
+    1,
+    2
+   ],
+   "channels": {
+    "turn": {
+     "group": 7,
+     "kind": "turn",
+     "labels": 6
+    },
+    "move": {
+     "group": 8,
+     "kind": "move",
+     "labels": 6
+    },
+    "fade_solid": {
+     "group": 9,
+     "kind": "alpha",
+     "labels": 1
+    }
+   }
+  }
+ },
+ "labels": {
+  "floor": 1,
+  "@floor": 2,
+  "clot": 3,
+  "@clot": 4,
+  "tail": 5,
+  "@tail": 6
+ },
+ "face_labels": {},
+ "order": {
+  "child-first": 2
+ },
+ "kinds": {
+  "origin": 3,
+  "turn": 3,
+  "move": 3,
+  "alpha": 1
+ }
+}

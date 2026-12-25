@@ -1,0 +1,1 @@
+{"kind": "object", "name": "Carving bench", "size": [2, 1], "ambient": 20, "contrast": 15, "build": "build.py", "models": ["model.bin"], "peers": [2279, 7169]}

@@ -1,0 +1,59 @@
+{
+"name": "The sea",
+"kind": "effect",
+"build": "build.py",
+"parts": {
+"seep": {
+"model": "seep.bin",
+"clip": "clips/seep/seep",
+"ambient": 40,
+"contrast": 0,
+"peers": [
+1446,
+2335,
+3416
+],
+"area": true
+},
+"wave": {
+"model": "wave.bin",
+"clip": "clips/wave/wave",
+"ambient": 40,
+"contrast": 30,
+"peers": [
+1600,
+3255,
+1556
+],
+"area": true
+}
+},
+"attack": {
+"caster": "../../boss/low",
+"seq": [
+[
+"swell_warn",
+0
+],
+[
+"swell",
+180
+]
+],
+"distance": 3,
+"play": [
+[
+"seep",
+0,
+"caster"
+],
+[
+"wave",
+180,
+"caster"
+]
+],
+"land": 192,
+"dist": 2600
+}
+}
