@@ -404,6 +404,21 @@ test("moved away over an unconscious villager: not held again a tick later", asy
   });
 });
 
+test("a second pocket off the same unconscious villager: the refusal is for whoever is still there", async () => {
+  for (const leave of [null, AWAY["a move"], AWAY["a forced movement"], AWAY["a death"]]) await each(async (t) => {
+    const act = ACTS["the pocket of one knocked out"];
+    const f = await started(t, act);
+    until(f, () => act.done(f), 6);
+    const villager = f.npcs.at(-1);
+    await f.connection.dispatch([{ type: "npc_option", index: villager.getIndex(), clickType: 3 }]);
+    f.connection.processTurnPackets();
+    h.core.TaskManager.processWalkTo(f.player.getIndex());
+    await leave?.(f);
+    h.ticks(f, 3);
+    assert.equal(f.messages.filter(({ text }) => text === "You fail to pick the villager's pocket.").length, leave ? 0 : 1);
+  });
+});
+
 test("a seventh turn of the dial under any other box: the box stays, and the dial starts again", async () => {
   for (const [how, open] of Object.entries(BOXES)) await each(async (t) => {
     const act = ACTS["the safe opening"], f = actor(t, act);
