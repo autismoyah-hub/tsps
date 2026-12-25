@@ -434,6 +434,12 @@ module.exports = function attachTamayu(api, t) {
       && at.getX() >= minX && at.getX() <= maxX && at.getY() >= minY && at.getY() <= maxY);
   }
 
+  /** On one of the two tiles a hunt puts the player on; nobody walks on the arena. Anyone elsewhere in it was put there by something else. */
+  function stranded(player) {
+    const at = player.getLocation();
+    return at.equals(PLAYER_TILE) || at.equals(WIN.player);
+  }
+
   /**
    * A logout ends the hunt before the logout hooks run; it is saved where the player set off from. A death or a move out of
    * the arena ends the talk the hunt was in, unless another has begun.
@@ -448,7 +454,7 @@ module.exports = function attachTamayu(api, t) {
     }
     const back = returnTiles.get(player);
     returnTiles.delete(player);
-    if (back && inArena(player)) player.setLocation(back);
+    if (back && stranded(player)) player.setLocation(back);
   }
 
   const watching = (player) => Boolean(Scenes.get(player));
@@ -472,9 +478,9 @@ module.exports = function attachTamayu(api, t) {
     if (back) request.tile = { x: back.getX(), y: back.getY(), z: back.getZ() };
   }
 
-  /** Nothing leads out of the arena on foot: a player saved in it starts beside Tamayu. */
+  /** Nothing leads out of the arena on foot: a player saved where a hunt had them starts beside Tamayu. */
   function login({ player }) {
-    if (player && !Scenes.get(player) && inArena(player)) player.moveTo(AT_TAMAYU);
+    if (player && !Scenes.get(player) && stranded(player)) player.moveTo(AT_TAMAYU);
   }
 
   t.pauseAfter("Tamayu", READY, 4, ({ player, npc }) => t.npcAnimation(npc, DRINK), ({ player }) => POTIONS.has(used(player)));

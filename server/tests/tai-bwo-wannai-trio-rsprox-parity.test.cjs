@@ -491,6 +491,25 @@ for (const tick of [2, 15, 29]) test(`a logout ${tick} ticks into the win: saved
   assert.deepEqual([...h.core.World.getNpcs()].filter((npc) => npc && [HUNTER, VICTOR].includes(npc.getId())), []);
 });
 
+test("a save taken in the arena: only a hunt's own two tiles are left for the mine, and nobody is moved from anywhere else in it", (t) => {
+  for (const [tile, to] of [
+    [[2520, 4568, 0], [2845, 3041, 0]], [[2537, 4568, 0], [2845, 3041, 0]],
+    [[2521, 4568, 0], null], [[2537, 4569, 0], null], [[2523, 4567, 0], null], [[2530, 4571, 0], null], [[2520, 4568, 1], null],
+  ]) {
+    const f = actor(t, { at: tile, stage: 3 });
+    h.PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername() });
+    assert.deepEqual(at(f), to ?? tile, `saved at ${tile}`);
+  }
+});
+
+test("a logout in the hunt of a player something else has moved about the arena: saved where that put them", async (t) => {
+  const f = await setOff(t);
+  pass(f, 3);
+  f.player.setLocation(new h.core.Location(2530, 4571, 0));
+  f.player.onLogout();
+  assert.deepEqual(at(f), [2530, 4571, 0]);
+});
+
 const HOME = [3222, 3218, 0];
 const DEATH_JINGLE = 90;
 /** What the hunt still shows or plays after `mark`, a mark of `sent` and `blows`. */
