@@ -583,6 +583,9 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
     return true;
   }
 
+  /** human_reachforladder: live plays it down these ladders too, not human_pickupfloor (rsprox.com
+   * 5d4fad13f5f447e281cab63cdba12507 ticks 14475 and 14582, and the other three recordings). */
+  const CLIMB_ANIMATION = 828;
   const inRealLighthouse = (x, y) => x >= 2500 && x <= 2520 && y >= 3630 && y <= 3655;
   const REPAIR_FIRST_MESSAGE = "You must fix the lighthouse before any ships crash!";
 
@@ -648,7 +651,7 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
     api.emitCustomEvent(move.up ? "ladders:climbUp" : "ladders:climbDown", {
       player,
       destination: move.destination,
-      ...(move.staircase ? { animate: false } : {}),
+      ...(move.staircase ? { animate: false } : { animation: CLIMB_ANIMATION }),
       // Leaving the cave takes the player's dagannoth and its hint arrow with it (capture tick 976).
       ...(move.leavesCave ? { onArrival: () => leaveCave(player, move.keepsMother === true) } : {}),
     });
