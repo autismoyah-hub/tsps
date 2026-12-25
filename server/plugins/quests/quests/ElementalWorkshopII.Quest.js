@@ -635,8 +635,9 @@ module.exports = function registerElementalWorkshopIIQuest(api) {
 
   function climbFromBasement(player) {
     if (!climbOnce(player)) return;
-    player.sendMessage(MESSAGE.climbUp);
     Scenes.place(player, BASEMENT_UP_LANDING);
+    // Once the client has the floor again, as at the hatch: two ticks in rsprox.com a1475de8 (t1380-1382), five in f0b763e5 (t1644-1649).
+    later(player, 1, () => player.sendMessage(MESSAGE.climbUp));
   }
 
   /** The gantry stairs (ticks 511-517): the reach, and two ticks later over the stairs, a plane up or down. */

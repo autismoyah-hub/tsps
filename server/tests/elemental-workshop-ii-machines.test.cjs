@@ -343,6 +343,19 @@ test("the junction box's inlets do nothing once it is closed, or for a player wh
   }
 });
 
+test("the line of a climb onto the machine floor comes after the landing: up from the extractor room as down the hatch", async (t) => {
+  const f = await e.below(t);
+  const [[landed]] = f.log.filter(([, line]) => line === "at 1955,5155,2");
+  assert.equal(f.log.find(([, line]) => line === "chat You climb down the stairs.")[0], landed + 1);
+  e.stand(f, 1947, 5159, 0);
+  f.log.length = 0;
+  await e.click(f, 18599, 1948, 5159);
+  const up = e.until(f, "at 1950,5158,2");
+  assert.deepEqual(shown(f, up), []);
+  e.tick(f);
+  assert.deepEqual(shown(f, up + 1), ["chat You climb up the stairs."]);
+});
+
 const { HAT, magic, seated } = e;
 
 test("the extractor: each tick of its scene, the player busy from the second to the last (t1349-1360)", async (t) => {
