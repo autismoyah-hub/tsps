@@ -350,9 +350,7 @@ for (const [name, act] of Object.entries(ACTS)) {
   test(`${name}: broken off on any tick, nothing comes of it`, async () => {
     for (const [how, first] of [["on the spot"], ...Object.entries(BOXES)]) await each(async (t) => {
       const f = await started(t, act, first);
-      const play = () => until(f, () => act.done(f), act.ticks + 4);
-      if (name === "charming a snake") await lucky(play); // judged at the end of the tune
-      else play();
+      until(f, () => act.done(f), act.ticks + 4);
       assert.ok(act.done(f), `played ${how}${first ? " open before it" : ""}, it ends as it should`);
     });
     for (const [how, aside] of Object.entries(ASIDE)) {
