@@ -41,6 +41,7 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
   const { registerQuest, refreshQuestList } = require("../QuestRuntime");
   const { createTalkGuard } = require("../enlightenedjourney/Talk.EnlightenedJourney");
   const { ownsAnywhere } = require("../OwnedItems.Quests");
+  const { taken } = require("../../world/Landing");
   const { setRecordedHead } = require("../horrorfromthedeep/Chatheads.HorrorFromTheDeep");
   const { motherCombat } = require("../horrorfromthedeep/Mother.HorrorFromTheDeep");
 
@@ -1130,10 +1131,12 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
       if (bossesByPlayer.get(owner) === event.npc) bossesByPlayer.delete(owner);
       if (quest.getStage(owner) >= STAGE_DEFEATED_DAGANNOTH && !quest.isComplete(owner)) {
         quest.complete(owner);
+        owner.getPacketSender().sendEntityHintRemoval();
+        // Ours: a player who died with her, or is leaving by a teleport, goes where that takes them.
+        if (taken(owner)) return;
         // Transcript: "(The player is teleported to outside the strange wall.)", then the player and Jossik's
         // lines. Capture tick 2396: the real basement south of the wall, and the hint arrow goes.
         owner.moveTo(COMPLETION_LANDING);
-        owner.getPacketSender().sendEntityHintRemoval();
         // The variant's first two steps are the completion and the teleport, done here; the rest is the spoken lines, which
         // come as the scroll closes (rsprox.com bddf481588aa420ea6249abd7f2f843b tick 2614).
         const { afterCompletionScroll, startTranscript } = require("../QuestRuntime");
@@ -1151,6 +1154,7 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
       // player's "Okay, now that the creature's dead..." (the variant's first line ends his basement talk).
       quest.setStage(player, STAGE_DEFEATED_DAGANNOTH);
       player.getPacketSender().sendEntityHintRemoval();
+      if (taken(player)) return;
       require("../QuestRuntime").startTranscript(api, player, JOSSIK_DUNGEON_ID, PAGE, DAGANNOTH_KILLED_VARIANT,
         (steps) => steps.slice(1));
     }
@@ -1286,7 +1290,8 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
       player.moveTo(copy ? fromLighthouseCopy(from) : toLighthouseCopy(from));
       everyTick(player, () => {
         const here = player.getLocation();
-        if (here.getX() === target.x && here.getZ() === target.z
+        // Ours: the doorway stays shut for a player who has logged out, died or begun a teleport since.
+        if (player.isRegistered?.() !== false && !taken(player) && here.getX() === target.x && here.getZ() === target.z
           && here.getY() === (outside ? target.y - 1 : target.y)) {
           passThrough(player, event.object && doorwayAt(target), crossTo(target));
         }
@@ -1533,7 +1538,9 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
   }
 
   function handlePlayerDeath({ player }) {
-    if (player) clearBoss(player);
+    if (!player) return;
+    if (bossesByPlayer.has(player)) player.getPacketSender().sendEntityHintRemoval();
+    clearBoss(player);
   }
 
   function handleLogin({ player }) {
