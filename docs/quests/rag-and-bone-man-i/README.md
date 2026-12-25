@@ -70,6 +70,15 @@ lines after handing in some of the bones; polishing on a range (animates as cook
 polishing (the pot drops to the floor); a start left before "Bye!" (varp 714 goes to 2 on the next talk); quest I's Wish-list (laid out as quest II's); the finished journal; Fortunato
 before and after the quest (the Wiki's transcript). A potted bone's Empty option is not implemented.
 
+## Taken out of a talk
+
+Ours: no public recording shows it. A talk of either quest, Fortunato's before and after quest I, and Bone Voyage's with the
+Odd Old Man end for a player who is moved away, dies, is leaving with a teleport or is on a forced move: the line, box or
+menu still open goes on to nothing, and quest II's offer after the scroll doesn't come (`Hold.RagAndBoneMan.js`). Each talk
+has a chatbox owner of its own. A box or menu of something else that has come over one ends it, stays, and closes or answers
+on its own continue. The pour menu does nothing in the same cases. Bones handed in by then are in, and the next talk ends the
+quest.
+
 ## Findings
 
 None recorded.

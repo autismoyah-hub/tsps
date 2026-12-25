@@ -15,14 +15,17 @@
  *   rest by slot (II t5279-t5302). No Cooking experience.
  *
  * Ours: a range animates as it does for cooking (both recordings used fires); with no free slot the empty pot drops to
- * the floor; walking off or another action stops the batch. The potted bone's Empty option isn't implemented.
+ * the floor; walking off, another action, a teleport or a forced move stops the batch. The potted bone's Empty option
+ * isn't implemented.
  */
 const Cookers = require("../../skills/cooking/Cookers.Cooking");
+const { serialOf, stillHere } = require("./Hold.RagAndBoneMan");
 
 const POUR_SOUND = 1737; // rag_pour_vinegar
 const ADD_SOUND = 1741; // rag_put_in_pot
 const POLISH_SOUND = 2577; // fry
 const POUR_MENU_MODE = 38;
+const SKILLMULTI = 270;
 const POLISH_TICKS = 3;
 
 function createVinegar(api, common) {
@@ -42,11 +45,12 @@ function createVinegar(api, common) {
   /** Runs `step` now and then every tick until it returns false. */
   function batch(player, step) {
     stop({ player });
-    if (step() === false) return;
+    const serial = serialOf(player);
+    if (!stillHere(player, serial) || step() === false) return;
     const task = new (class extends Task {
       constructor() { super(1); }
       execute() {
-        if (!player.isRegistered() || player.getHitpoints() <= 0 || step() === false) stop({ player });
+        if (!player.isRegistered() || !stillHere(player, serial) || step() === false) stop({ player });
       }
     })();
     running.set(player, task);
@@ -81,15 +85,25 @@ function createVinegar(api, common) {
     });
   }
 
+  /** Its items are only offered while it is up: another chatbox that has come over it leaves nothing to choose. */
+  class PourMenu extends CreationMenu {
+    getItems() {
+      return this.shownTo && !this.shownTo.getPacketSender().isSubInterfaceOpen(SKILLMULTI) ? [] : super.getItems();
+    }
+  }
+
   function offerPour(player) {
     const most = fillable(player);
     if (most <= 1) {
       pour(player, most);
       return;
     }
-    player.getPacketSender().sendCreationMenu(new CreationMenu("How many pots would you like to fill?", [POT_OF_VINEGAR],
-      { execute: (_itemId, count) => pour(player, count) },
-      { mode: POUR_MENU_MODE, labels: ["Pot of vinegar"], maxAmount: most, lastAmount: most }));
+    const serial = serialOf(player);
+    const menu = new PourMenu("How many pots would you like to fill?", [POT_OF_VINEGAR],
+      { execute: (_itemId, count) => stillHere(player, serial) && pour(player, count) },
+      { mode: POUR_MENU_MODE, labels: ["Pot of vinegar"], maxAmount: most, lastAmount: most });
+    player.getPacketSender().sendCreationMenu(menu);
+    menu.shownTo = player;
   }
 
   /** The next bone of `known`: the used one while it is still there, then by slot. */
