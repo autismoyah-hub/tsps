@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Horror from the Deep",
+  "note": "2026-12-24, branch fix/horror-from-the-deep-rsprox-parity: a line, menu or box of the quest's talks (Larrissa, Gunnjorn, the strange wall, Jossik in the cave and with the casket) that is answered after its player was moved away, teleported, died or logged out leads to nothing; it no longer sets a stage, gives an item, places an offering or calls a boss. So does one covered by another feature's line, box, menu or window: every talk has an owner of its own, looked at on each Continue, and closes only its own chat. The NPC need not still be there. Ours: no public recording shows a player leaving one. Verified by server/tests/horror-from-the-deep-stale-lines.test.cjs (every step of 19 talks by 16 exits, and of 23 under ten covers, answered at once and a tick later). Task statuses unchanged."
+}
