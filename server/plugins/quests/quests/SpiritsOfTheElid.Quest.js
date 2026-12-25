@@ -767,6 +767,34 @@ module.exports = function registerSpiritsOfTheElidQuest(api) {
   // Items: robes, shoes, key, crevice, statuette
   // ==========================================================================
 
+  /** The level-up pop-up (levelup_display), which a step's own experience can bring. */
+  const LEVEL_UP_GROUP = 233;
+  /** player -> their latest timed step: the work at a channel, the arrow in the air, the water running, the rope down the root. */
+  const timedSteps = new WeakMap();
+
+  /** What the chat shows: a talk's entry or a lone box's group, -1 for nothing. */
+  const chatOf = (player) => player.getDialogueManager?.().getCurrent?.() ?? player.getPacketSender().getChatboxGroupId?.() ?? -1;
+
+  function beginStep(player, step) {
+    step.chat = chatOf(player);
+    timedSteps.set(player, step);
+    return step;
+  }
+
+  /**
+   * None of these steps has a box of its own: another chat opened since one began has the player now, so the step ends and leaves
+   * that chat alone (ours; no public recording shows it). A level-up, and the boxes that follow it, is no other chat.
+   */
+  function inAnotherChat(player, step) {
+    const chat = chatOf(player);
+    return chat !== -1 && chat !== step.chat && chat !== LEVEL_UP_GROUP && !step.levelledUp;
+  }
+
+  function handleLevelUp({ player }) {
+    const step = timedSteps.get(player);
+    if (step) step.levelledUp = true;
+  }
+
   const MEND_SOUND = 2591;
   const MEND_XP = 4;
 
@@ -843,11 +871,12 @@ module.exports = function registerSpiritsOfTheElidQuest(api) {
         if (pending.stepping && !pending.tile && !player.getLocation().equals(ROOT_LASSO_TILE)) Scenes.walk(player, ROOT_LASSO_TILE);
         return;
       }
-      const descent = { from: player.getLocation().clone() };
+      const descent = beginStep(player, { from: player.getLocation().clone() });
       ropeDescents.set(player, descent);
       player.getMovementQueue().reset();
       // Until the lasso the player can still drop the rope or cast a teleport: no descent then (no public recording).
-      const mayDescend = (tile) => player.getLocation().equals(tile) && held(player, ROPE_ITEM_ID) && !died(player) && !player.isTeleportingReturn?.();
+      const mayDescend = (tile) => player.getLocation().equals(tile) && held(player, ROPE_ITEM_ID) && !died(player) && !player.isTeleportingReturn?.()
+        && !inAnotherChat(player, descent);
       Scenes.later(player, ROOT_STEP_DELAY_TICKS, () => {
         if (ropeDescents.get(player) !== descent) return;
         // Moved off (a teleport, a walk) before the step: no descent.
@@ -934,6 +963,11 @@ module.exports = function registerSpiritsOfTheElidQuest(api) {
     player.getPacketSender().sendCameraReset();
   }
 
+  /** Nobody can walk off the climb's tile: one left on it, by another chat or a logout, is put back where the rope was thrown. */
+  function leaveClimbTile(player) {
+    if (player.getLocation().equals(ROPE_CLIMB_TILE)) player.moveTo(ROOT_LASSO_TILE.clone());
+  }
+
   /** Capture 1788: lasso, descent camera, climb, fade, teleport to (3349,9536), reset and theme. */
   function playRopeDescent(player, descent) {
     const queue = player.getMovementQueue();
@@ -946,8 +980,10 @@ module.exports = function registerSpiritsOfTheElidQuest(api) {
     // Still there: a teleport during the descent leaves the player where they went, nothing half-open.
     const stillAtRoot = () => {
       if (ropeDescents.get(player) !== descent) return false;
-      if (player.getLocation().equals(descent.tile)) return true;
+      const there = player.getLocation().equals(descent.tile);
+      if (there && !inAnotherChat(player, descent)) return true;
       breakOffDescent(player, descent);
+      if (there) leaveClimbTile(player);
       return false;
     };
     const climbAt = ROPE_CLIMB_DELAY_TICKS;
@@ -1287,11 +1323,12 @@ module.exports = function registerSpiritsOfTheElidQuest(api) {
 
   /** Runs `step(tick)` from now, each tick, until it answers true or the player is no longer at it: moved, dead or casting a teleport. */
   function workAtChannel(player, step) {
-    const work = { at: player.getLocation().clone() };
+    const work = beginStep(player, { at: player.getLocation().clone() });
     channelWork.set(player, work);
     const run = (tick) => {
       if (channelWork.get(player) !== work) return;
-      if (player.getHitpoints() <= 0 || player.isTeleportingReturn?.() || !player.getLocation().equals(work.at)) return stopChannelWork({ player });
+      if (player.getHitpoints() <= 0 || player.isTeleportingReturn?.() || !player.getLocation().equals(work.at)
+        || inAnotherChat(player, work)) return stopChannelWork({ player });
       if (step(tick)) return channelWork.delete(player);
       Scenes.later(player, 1, () => run(tick + 1));
     };
@@ -1300,6 +1337,7 @@ module.exports = function registerSpiritsOfTheElidQuest(api) {
 
   /** The water runs: the line, the bit, the sound and the experience on one tick, the machinery three ticks on. */
   function floodChannel(player, room, message = null) {
+    const water = beginStep(player, {}); // before its experience, which may bring a level-up
     if (message) player.sendMessage(message);
     player.sendMessage("The water flows into the hole.");
     setBit(player, room.channelBit);
@@ -1309,7 +1347,7 @@ module.exports = function registerSpiritsOfTheElidQuest(api) {
     const besideChannel = room.isInside(at) && at.getZ() === 0
       && room.channelTiles.some((tile) => Math.max(Math.abs(tile.getX() - at.getX()), Math.abs(tile.getY() - at.getY())) <= CHANNEL_REACH);
     const wait = (left) => {
-      if (died(player)) return release(player); // the machinery is not for the dying
+      if (died(player) || inAnotherChat(player, water)) return release(player); // the machinery is not for the dying
       // Moved off by a teleport: let go at once.
       if (!player.getLocation().equals(at)) release(player);
       else if (besideChannel && left === WHIRR_TICKS - (room.busyAfterWater ?? 0)) hold(player);
@@ -1421,15 +1459,16 @@ module.exports = function registerSpiritsOfTheElidQuest(api) {
     }
     event.handled = true;
     if (shotAtTarget.has(player) || !mayClearChannel(player, room)) return true;
+    const shot = beginStep(player, {}); // before its experience, as the water's
     method.start(player, npc);
     method.finished(player, npc); // pays for the arrow, which drops under the target
     player.getSkillManager().addExperiences(Skill.HITPOINTS, TARGET_HITPOINTS_XP);
     player.getSkillManager().addExperiences(Skill.RANGED, TARGET_HIT_XP);
-    const shot = {};
     shotAtTarget.set(player, shot);
     Scenes.later(player, TARGET_DOWN_TICKS, () => {
       if (shotAtTarget.get(player) !== shot) return;
       shotAtTarget.delete(player);
+      if (inAnotherChat(player, shot)) return;
       if (questActive(player) && !hasBit(player, room.channelBit)) floodChannel(player, room, "You manage to shoot down the target.");
     });
     return true;
@@ -1674,6 +1713,7 @@ module.exports = function registerSpiritsOfTheElidQuest(api) {
     migrateLegacyStage(player);
     refreshQuestList(player);
     syncVarbits(player);
+    leaveClimbTile(player);
   }
 
   // ==========================================================================
@@ -1746,6 +1786,7 @@ module.exports = function registerSpiritsOfTheElidQuest(api) {
   api.onPlayerDeath(handleTransitionInterrupted);
   api.onPlayerDeath(dismissGolems);
   api.onCustomEvent("player:death-began", handleDeathBegan);
+  api.onCustomEvent("level-up:popup-opened", handleLevelUp);
   api.onPlayerDeath(stopChannelWork);
   api.onPlayerLogout(stopChannelWork);
   api.onCustomEvent("player:world-input", handleChannelInput);

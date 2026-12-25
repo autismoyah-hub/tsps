@@ -1077,6 +1077,67 @@ test("the rope dropped, or a teleport cast, on the tick it is used: no descent, 
   }
 });
 
+// --- Another chat during a timed step ---
+
+/** Closes whatever is open and at once opens a line of somebody else's; whether it is still the one shown. */
+function otherChat(f) {
+  const { DialogueChainBuilder, StatementDialogue } = h.core, line = new StatementDialogue(0, "Another chat.");
+  f.player.getPacketSender().sendInterfaceRemoval();
+  f.player.getDialogueManager().startDialogues(new DialogueChainBuilder().add(line));
+  return () => f.player.getDialogueManager().getCurrent() === line && f.player.getPacketSender().getChatboxGroupId() === 229;
+}
+const spikes = async (t) => { const f = actor(t, { stage: 27, at: [3365, 9539, 0], attributes: { [BITS]: GOLEMS_BEATEN } }); level(f, "THIEVING", 37); await click(f, 10399, [3365, 9538]); return f; };
+const rocks = async (t) => { const f = actor(t, { stage: 27, at: [3377, 9547, 0], items: [BRONZE_PICKAXE], attributes: { [BITS]: GOLEMS_BEATEN } }); level(f, "MINING", 37); await click(f, 10396, [3378, 9547]); return f; };
+const arrow = async (t) => { const f = archer(t); assert.ok(await shoot(f)); return f; };
+
+test("another chat opened during a channel's work, its arrow or its hold, or on the rope down the root, ends the step and is left alone (ours)", async (t) => {
+  // [the step, the ticks in on which the other chat opens]
+  for (const [name, start, waits] of [["spikes", spikes, [1, 2, 3, 4, 5]], ["rocks", rocks, [1, 2, 3, 4]], ["arrow", arrow, [0, 1, 2, 3, 4, 5, 6, 7]],
+    ["rope", (test) => onTheRope(test), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]], ["rope, after a step", (test) => onTheRope(test, [3372, 3129]), [0, 1, 2]]]) {
+    for (const wait of waits) {
+      const f = await start(t), label = `${name}, tick ${wait}`;
+      h.ticks(f, wait);
+      const before = [h.stage(f), f.player.getAttribute(BITS) || 0, has(f, ROPE)], messages = f.messages.length, climbing = tileOf(f)[1] === 3132;
+      const at = climbing ? [3371, 3129] : tileOf(f); // nobody can walk off the climb's tile
+      const shown = otherChat(f);
+      for (let i = 0; i < 25; i++) { h.tick(f); assert.ok(shown(), `${label}: the other chat, ${i} ticks on`); }
+      assert.deepEqual([h.stage(f), f.player.getAttribute(BITS) || 0, has(f, ROPE)], before, label);
+      assert.deepEqual([tileOf(f), ...free(f)], [at, 0, false, null], label);
+      assert.deepEqual(f.messages.slice(messages).map((m) => m.text).filter((text) => text !== "Another chat."), [], label);
+    }
+  }
+});
+
+test("a level-up from the step's own experience, and the box after it, stop nothing", async (t) => {
+  for (const [start, skill, bit] of [[spikes, "THIEVING", 1450], [rocks, "MINING", 1449], [arrow, "RANGED", 1451]]) {
+    const { SkillManager } = require("../dist/game/content/skill/SkillManager");
+    const oneShort = (f) => f.player.getSkillManager().setExperience(h.core.Skill[skill], SkillManager.getExperienceForLevel(38) - 1);
+    // The shot's own experience comes before its arrow lands, the water's before the machinery.
+    const f = skill === "RANGED" ? archer(t) : await start(t);
+    oneShort(f);
+    if (skill === "RANGED") assert.ok(await shoot(f));
+    let popped = f.player.getPacketSender().getChatboxGroupId() === 233;
+    if (popped) otherChat(f);
+    for (let i = 0; i < 20 && heard(f, WHIRR) === null; i++) {
+      h.tick(f);
+      popped ||= f.player.getPacketSender().getChatboxGroupId() === 233;
+      if (popped && f.player.getPacketSender().getChatboxGroupId() === 233) otherChat(f); // the box that says what the level unlocks
+    }
+    assert.ok(popped, `${skill}: the pop-up`);
+    assert.equal(varbit(f, bit), 1);
+    assert.ok(heard(f, WHIRR), skill);
+  }
+});
+
+test("one who logged out on the rope's climb is put back where the rope was thrown; nobody near it is moved", (t) => {
+  for (const [at, to] of [[[3371, 3132], [3371, 3129]], [[3371, 3131], null], [[3371, 3130], null], [[3372, 3130], null], [[3371, 3129], null]]) {
+    const f = actor(t, { stage: 20, at: [...at, 0] });
+    h.PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername() });
+    h.ticks(f, 3);
+    assert.deepEqual(tileOf(f), to ?? at, String(at));
+  }
+});
+
 // --- The end ---
 
 test("the statuette on its plinth completes the quest: the scroll, its jingle and what is taken (3bcd4d93 t1816, 090b2699 t3997, 3b14d17c t9014, 79a10e32 t4491)", async (t) => {
