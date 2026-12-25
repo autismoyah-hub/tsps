@@ -41,12 +41,16 @@ function setup(order = 'doors-first') {
   player.setIndex(index);
   player.isRegistered = () => true;
   const messages = [], varbits = new Map();
-  let chatbox = -1;
+  let chatbox = -1, boxOwner, presenting;
   let sender;
   sender = new Proxy({
     getVarbit: id => varbits.get(id) ?? 0,
     sendVarbit(id, value) { varbits.set(id, value); return sender; },
-    sendChatboxInterface(id) { chatbox = id; return sender; },
+    sendChatboxInterface(id) { chatbox = id; boxOwner = presenting; return sender; },
+    withChatboxOwner(owner, present) { const before = presenting; presenting = owner; try { return present(); } finally { presenting = before; } },
+    getChatboxGroupId: () => chatbox,
+    getChatboxOwner: () => boxOwner,
+    closeChatboxFor(owner) { if (chatbox < 0 || boxOwner !== owner) return false; sender.sendInterfaceRemoval(); return true; },
     isChatboxInterface: id => chatbox === id,
     sendInterfaceRemoval() { chatbox = -1; player.getDialogueManager().reset(); return sender; },
   }, { get: (target, key) => target[key] ?? (() => sender) });
