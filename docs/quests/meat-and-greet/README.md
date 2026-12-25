@@ -56,6 +56,8 @@ or a way out of the arena other than the kill.
 - **The spice box** opens on the tick of the continue of "Sure thing!" (d53c688b 1342, ba7ba008 627, 1695 t8056).
 - **The way back**: the camera is reset as it goes; stage 22 and the fade a tick on, the move two after that, the picture two
   after that, and Lelia speaks two later as the player steps up to her.
+- **Heads**: Emelio's lines name the multinpc 14061 and the connoisseurs' 14063 and 14064 (Lucas' would be 14062), the others the
+  NPC itself (13337, 13807, 13806).
 - **The scroll** shows the test kebab at zoom 400 with "Access to Emelio's Kebab" / "Shop" on two lines, and its jingle plays.
 
 ## Findings
