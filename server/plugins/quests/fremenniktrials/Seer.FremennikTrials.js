@@ -597,7 +597,7 @@ module.exports = function attachFremennikTrialsSeer(api, ctx) {
     ctx.laterStaying(player, 1, () => {
       player.sendMessage(TEXT.passed);
       const peer = [...NPC.PEER][0];
-      ctx.play(player, peer, V.unlock, (steps) => steps.filter((step) => step.type === "line"));
+      ctx.playNext(player, peer, V.unlock, (steps) => steps.filter((step) => step.type === "line"));
     });
   }
 

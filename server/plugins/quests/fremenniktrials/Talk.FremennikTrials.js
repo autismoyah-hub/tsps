@@ -11,6 +11,11 @@ function staying(player) {
   return () => !taken(player) && player.getTeleportSerial?.() === serial;
 }
 
+/** The chat heads' interfaces: the player's (or a speaker's on the right) and an NPC's. */
+const LINE_GROUPS = new Set([217, 231]);
+/** Whether a line is what the player continues, not a box another plugin has laid over it. */
+const onLine = (player) => LINE_GROUPS.has(player.getPacketSender().getChatboxGroupId());
+
 /** Ends the talk on screen. */
 function endTalk(player) {
   player.getDialogueManager().reset();
@@ -60,7 +65,7 @@ function createTalkGuard(guards) {
     if (event.skip || !event.player || !guards(event.playing?.page)) return;
     const { after } = event;
     event.after = () => {
-      if (lost(event)) endTalk(event.player);
+      if (lost(event) || !onLine(event.player)) endTalk(event.player);
       else after?.();
     };
   }

@@ -22,6 +22,7 @@ function createFremennikTrialsState(api) {
   const { startTranscript } = QuestRuntime;
   const { taken } = require("../../world/Landing");
   const { staying } = require("./Talk.FremennikTrials");
+  const { inChat, sceneChat } = require("./Chat.FremennikTrials");
   const { ownsAnywhere } = require("../OwnedItems.Quests");
 
   const PAGE = "The Fremennik Trials";
@@ -181,8 +182,13 @@ function createFremennikTrialsState(api) {
     player.getInventory().getValidItems().length > 0 || player.getEquipment().getValidItems().length > 0;
 
   /** Plays one of this quest's variants for `npcId` (optionally only the steps `select` keeps). */
-  function play(player, npcId, variant, select) {
-    return startTranscript(api, player, npcId, PAGE, variant, select);
+  function play(player, npcId, variant, select, options) {
+    return startTranscript(api, player, npcId, PAGE, variant, select, null, options);
+  }
+
+  /** The same for a talk that comes by itself after a door, a climb or a scene: not over a chat that is open by then. */
+  function playNext(player, npcId, variant, select) {
+    return !inChat(player) && play(player, npcId, variant, select);
   }
 
   /** The steps with `id` anywhere in a variant's tree (a branch replayed on its own). */
@@ -234,6 +240,20 @@ function createFremennikTrialsState(api) {
     api.core.TaskManager.submit(task);
   }
 
+  /** Stops the scene's animation, a looping one with it. A death or a teleport under way has its own by now. */
+  function stopAnimation(player) {
+    if (!taken(player)) player.performAnimation(new api.core.Animation(-1));
+  }
+
+  /**
+   * A scene of the player's, by `inScene(player)`: `watch(player)` also runs on the tick its chat closes or changes, before
+   * a click can reach what took its place, and a level-up waits for its end, as it does for a talk's.
+   */
+  function watchScene(inScene, watch) {
+    api.onCustomEvent("interface:closed", ({ player }) => { if (player) watch(player); });
+    api.onCustomEvent("skill-level-up:hold", (request) => { if (request.player && inScene(request.player)) request.hold = true; });
+  }
+
   const registry = {
     chain: [],
     variants: [],
@@ -267,8 +287,8 @@ function createFremennikTrialsState(api) {
     get quest() { return quest; },
     setQuest(value) { quest = value; },
     held, owns, ownsStill, give, giveReward, take, skill, freeSlots, swapInSlot, readAttribute, trialState, setTrialState, flag, setFlag,
-    votesFor, nativeProgress, completeTrial, inBox, inRellekka, carryingAnything, play, stepsById, later,
-    staying, laterStaying, laterHere, release, everyTick,
+    votesFor, nativeProgress, completeTrial, inBox, inRellekka, carryingAnything, play, playNext, stepsById, later,
+    staying, laterStaying, laterHere, release, everyTick, inChat, sceneChat, stopAnimation, watchScene,
     registry,
     chainVariant(fn) { registry.chain.push(fn); },
     variant(npcIds, fn) {
