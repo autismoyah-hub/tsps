@@ -260,6 +260,8 @@ module.exports = function registerInAidOfTheMyrequeQuest(api) {
       "Defence, Strength & Crafting",
     ],
     scrollItemId: ROD_OF_IVANDIS_ITEM_ID,
+    scrollItemZoom: 400, // f46dc501 t8400
+    scrollItemPosition: [78, 128],
     buildJournal,
     onReward: grantReward,
   });
