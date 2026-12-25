@@ -187,7 +187,7 @@ function free(f, what) {
   assert.equal(f.player.getMovementQueue().isMovementBlocked(), false, `${what}: held`);
   assert.equal(f.player.isUntargetable(), false, `${what}: untargetable`);
   assert.equal(sender.subInterfaceTargets.has(FADE), false, `${what}: the fade is up`);
-  for (const id of [542, 6719, 12139]) assert.equal(f.calls.findLast(({ name, args }) => name === "sendVarbit" && args[0] === id)?.args[1] ?? 0, 0, `${what}: varbit ${id}`);
+  for (const id of [542, 6719, 12139, 12393]) assert.equal(f.calls.findLast(({ name, args }) => name === "sendVarbit" && args[0] === id)?.args[1] ?? 0, 0, `${what}: varbit ${id}`);
 }
 
 /** The tile of a loc on the map, by its id, near a tile. */
