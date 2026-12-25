@@ -12,7 +12,7 @@ module.exports=function registerFellowship({api,stage,advance,held,give,val,play
  const IDRIA=13540,WOOD_IDRIA=13542,THAERISK=13511,AKRISAE=13543,SILIF=13519;
  const MERCENARIES=[13535,13536,13537],SPY=13545,CAPTIVE=13546,OUTSIDER=13555,DRUID=13554;
  const TELEORB=29536,SEED=5300,ENRICHED_SEED=29538,ENRICHED_HERB=29530;
- const DYE=6955,LENS=4542,ROSE_LENS=6956,SERUM=29532,SUPER_SERUM=29531,SKETCH=29533;
+ const DYE=6955,ROSE_LENS=6956,SERUM=29532,SUPER_SERUM=29531,SKETCH=29533;
  const PAPYRUS=970,CHARCOAL=973,COINS=995;
  const DOORWAY={x:3016,y:3259,z:0};
  const COUNTERS=[53285,53286,53287],PATCHES=[53290,53291,53292],CELL=53281,DRAWERS=[53306,53307];
@@ -174,10 +174,11 @@ module.exports=function registerFellowship({api,stage,advance,held,give,val,play
   if(itemId!==SUPER_SERUM||stage(player)!==300||target.getId()!==CAPTIVE||target.getOwner?.()!==player||!held(player,SUPER_SERUM))return false;
   e.handled=true;return talk({player,npcId:CAPTIVE});
  }
+ // The rose-tinted lens is Hand in the Sand's step, here too (varbit 1532 6→4, sound 2392, its box: rsprox.net 1698 t2800).
  function combine(e){
   const {player}=e;if(stage(player)<250||stage(player)>=320)return;
   const pair=(a,b)=>(e.usedItemId===a&&e.usedWithItemId===b)||(e.usedItemId===b&&e.usedWithItemId===a);
-  const recipe=pair(DYE,LENS)?[DYE,LENS,ROSE_LENS]:pair(ENRICHED_HERB,SERUM)?[ENRICHED_HERB,SERUM,SUPER_SERUM]:null;
+  const recipe=pair(ENRICHED_HERB,SERUM)?[ENRICHED_HERB,SERUM,SUPER_SERUM]:null;
   if(!recipe)return;e.handled=true;for(const id of recipe.slice(0,2))if(!held(player,id))return;
   for(const id of recipe.slice(0,2))player.getInventory().deleteNumber(id,1);player.getInventory().adds(recipe[2],1);
  }

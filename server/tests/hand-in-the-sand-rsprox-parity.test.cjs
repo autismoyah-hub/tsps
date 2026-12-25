@@ -332,6 +332,21 @@ test("a lens made after the quest takes varbit 1532 from 6 back to 4, as on rspr
   });
 });
 
+test("the lens While Guthix Sleeps asks for is made the same way, whatever its stage there", async () => {
+  for (const guthix of [250, 260, 319]) await each(async (t) => {
+    const f = await open(t, { stage: 160, serum: 6, npc: "BETTY", items: () => [I.PINK_DYE, I.LANTERN_LENS] }, { begin: false });
+    const sender = f.player.getPacketSender(), sounds = [], sendSound = sender.sendSound;
+    sender.sendVarbit(1532, 6);
+    h.quest("while_guthix_sleeps").setStage(f.player, guthix);
+    sender.sendSound = function (id, ...rest) { sounds.push(id); return sendSound.call(this, id, ...rest); };
+    await used(f, I.PINK_DYE, { kind: "inventory", slot: slotOf(f, I.LANTERN_LENS) });
+    assert.deepEqual(texts(await play(f)), ["You use your dye to make a rose-tinted lens."], `${guthix}`);
+    assert.deepEqual([f.player.getAttribute(T.SERUM), sender.getVarbit(1532)], [4, 4]);
+    assert.ok(sounds.includes(2392), `sounds: ${sounds}`);
+    assert.deepEqual([amount(f, I.ROSE_TINTED_LENS), amount(f, I.PINK_DYE), amount(f, I.LANTERN_LENS)], [1, 0, 0]);
+  });
+});
+
 // --- The reward scroll (t9032) ---
 
 test("the reward scroll shows the sandy hand at zoom 400, at (78,128)", async (t) => {
