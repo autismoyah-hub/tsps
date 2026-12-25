@@ -208,15 +208,30 @@ function showUnlockBox(player, state, skill, fromLevel, toLevel) {
     sender.sendInterfaceDisplayState((GROUP << 16) | SKILL_LAYERS[skill.getIndex()], true);
     sender.sendClientScript(TOPLEVEL_CHATBOX_RESETBACKGROUND_SCRIPT);
     player.getDialogueManager().startDialogues(chain);
+    noteBox(player, state, skill);
   } finally {
     if (state) state.replacing = false;
   }
   return true;
 }
 
+/** The chatbox (162:568) every box here is mounted in. */
+const CHATBOX_UID = (162 << 16) | 568;
+
+/** Notes the box just mounted as the level-up's own, with its skill (null: a combat level). */
+function noteBox(player, state, skill) {
+  if (state) state.box = { mount: player.getPacketSender().getSubInterfaceAt(CHATBOX_UID), skill };
+}
+
+/** The level-up box the player's chat shows now ({ skill }, null for a combat level), or null where it shows anything else. */
+function shownLevelUp(player) {
+  const box = pending.get(player)?.box;
+  return box?.mount && player.getPacketSender().getSubInterfaceAt(CHATBOX_UID) === box.mount ? box : null;
+}
+
 const popupsEnabled = (player) => player.getPacketSender().getVarbit(POPUP_DISABLED_VARBIT) !== 1;
 
-function openPopup(player, layer, line1, line2) {
+function openPopup(player, layer, line1, line2, skill = null) {
   const state = pending.get(player);
   if (state) state.replacing = true;
   const sender = player.getPacketSender();
@@ -224,6 +239,7 @@ function openPopup(player, layer, line1, line2) {
     sender.sendInterfaceRemoval();
     sender.sendClientScript(TOPLEVEL_CHATBOX_RESETBACKGROUND_SCRIPT);
     sender.sendChatboxInterface(GROUP);
+    noteBox(player, state, skill);
     sender.sendString(`<col=000080>${line1}`, TEXT1);
     sender.sendString(line2, TEXT2);
     sender.sendString("Click here to continue", CONTINUE);
@@ -264,7 +280,7 @@ function showSkillPopup(player, skill, oldLevel, newLevel, boxed) {
   // As recorded: "an Agility level" (10), "an Attack level" (3); "Your Hitpoints are now N." (18).
   const article = /^[AEIOU]/i.test(name) ? "an" : "a";
   const now = name === "Hitpoints" ? `Your Hitpoints are now ${newLevel}.` : `Your ${name} level is now ${newLevel}.`;
-  openPopup(player, SKILL_LAYERS[skill.getIndex()], `Congratulations, you just advanced ${article} ${name} level.`, now);
+  openPopup(player, SKILL_LAYERS[skill.getIndex()], `Congratulations, you just advanced ${article} ${name} level.`, now, skill);
 }
 
 function openCombatPopup(player, from) {
@@ -450,6 +466,7 @@ function itemAction(event) {
 
 module.exports = {
   name: "SkillLevelUp",
+  shownLevelUp,
   description: "Level-up feedback: chat message, unlock messages, graphic, sound and the level-up pop-up, which pauses skilling until you press Continue.",
   config: {
     "SkillLevelUp:interruptActions": {
