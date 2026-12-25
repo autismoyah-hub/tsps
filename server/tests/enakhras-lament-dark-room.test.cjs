@@ -7,7 +7,7 @@ require('./helpers/clean-hook-log.cjs');
 const { before, after, test } = require('node:test');
 const h = require('./quest-capture-harness.cjs');
 
-const LEVEL = 278, OVERLAY = (161 << 16) | 1;
+const LEVEL = 278, MINIMAP = 6719, OVERLAY = (161 << 16) | 1;
 const BRAZIERS = { LOGS: [11011, 3114, 9306], OAK_LOGS: [11012, 3116, 9306], WILLOW_LOGS: [11013, 3118, 9306], MAPLE_LOGS: [11014, 3114, 9309], CANDLE: [11015, 3116, 9309], LIT_CANDLE: [11015, 3116, 9309], COAL: [11016, 3118, 9309] };
 const CORRIDOR = [3109, 9309, 1], LIT_ONE = 1 << 22, ALL_LIT = 63 << 19;
 let I;
@@ -51,9 +51,11 @@ test('the dark deepens a level a tick, and lifts as the braziers are lit (747147
   seen.push([level(f), overlay(f)]);
   for (let i = 0; i < 3; i++) { h.tick(f); seen.push([level(f), overlay(f)]); }
   assert.deepEqual(seen, [[1, 97], [2, 98], [3, 96], [3, 96]]);
+  assert.equal(f.player.getPacketSender().getVarbit(MINIMAP), 2, 'no minimap in the full dark (4963)');
   const after = [];
   for (const name of ['MAPLE_LOGS', 'LOGS', 'OAK_LOGS', 'CANDLE', 'COAL', 'WILLOW_LOGS']) { await light(f, name); after.push([level(f), overlay(f)]); }
   assert.deepEqual(after, [[2, 98], [2, 98], [2, 98], [1, 97], [1, 97], [0, null]]);
+  assert.equal(f.player.getPacketSender().getVarbit(MINIMAP), 0, 'and back with the first brazier (4972)');
   const last = f.calls.filter(({ name }) => /SubInterface/i.test(name)).length;
   h.ticks(f, 5);
   assert.equal(f.calls.filter(({ name }) => /SubInterface/i.test(name)).length, last, 'sent only on a change');

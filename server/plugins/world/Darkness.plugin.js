@@ -274,8 +274,9 @@ function leaveDarkness(player) {
   showDarkness(player, 0);
 }
 
-function processDarkness(player, area) {
-  showDarkness(player, darknessLevel(player, area));
+/** A tick in the dark; `level` where a place has its own (the braziers in Enakhra's Temple). */
+function processDarkness(player, area, level = darknessLevel(player, area)) {
+  showDarkness(player, level);
   if (canSee(player, area)) {
     clearDarknessTimer(player);
     return;
@@ -380,6 +381,7 @@ module.exports = {
   canAttackInDarknessAt,
   CANT_SEE_TO_ATTACK_MESSAGE,
   clearDarknessTimer,
+  showDarkness,
   leaveDarkness,
   brightness,
   darknessLevel,
