@@ -332,3 +332,19 @@ test("a full pack gets no rack weapon and no second one", () => each(async (scop
   assert.equal(varbit(f, 2029), 0);
   assert.ok(f.messages.some(({ text }) => text === "You don't have enough inventory space."));
 }));
+
+test("Tolna walks nobody who has clicked elsewhere, and their run comes back with the click", () => each(async (scope) => {
+  const f = visitor(scope, 10);
+  await entered(f);
+  f.player.setRunning(true);
+  f.player.moveTo(f.player.getPrivateArea().sourceTile(2973, 5212, 0));
+  tick(f, 1);
+  for (const id of [1076, 1077, 1075]) for (const npc of standing(f, id)) slay(npc);
+  tick(f, 2);
+  assert.equal(source(f)[0], 2975);
+  await f.connection.dispatch([{ type: "move", worldX: at(f)[0] - 6, worldY: at(f)[1], modifierFlags: 0 }]);
+  tick(f, 1);
+  assert.equal(f.player.isWalkOnly(), false);
+  tick(f, 6);
+  assert.equal(source(f)[0], 2969);
+}));
