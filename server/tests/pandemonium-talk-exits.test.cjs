@@ -8,7 +8,7 @@ const { before, after, test } = require("node:test");
 require("./helpers/clean-hook-log.cjs");
 const X = require("./helpers/pandemonium-exits.cjs");
 const { h, LUMBRIDGE, PUB, DOCK, LEDGER, at, near, own, tick, send, each, actor, state, kept, AWAY, CLICKS, logout, free,
-  talkTo, npcAt, will, dockJim, aboard, steve, grog, inYard, yardJim } = X;
+  talkTo, npcAt, will, dockJim, aboard, steve, grog, inYard, yardJim, KINDS, replaceTalk, stillUp } = X;
 let I;
 
 before(async () => { ({ I } = await X.setup()); });
@@ -123,6 +123,26 @@ for (const [talk, [who, open, picks]] of Object.entries(TALKS)) {
         });
       }
     }
+  });
+  test(`${talk}: another chat over any line ends it, and stays up`, async () => {
+    for (let depth = 0, over = false; !over; depth++) await each(async (t) => {
+      const f = actor(t, who), left = [...picks];
+      await open(f);
+      // Will may be talking already as he is clicked: the click is still to be handled, and closes any chat.
+      tick(f, 2);
+      for (let i = 0; i < depth && !over; i++) over = !await goOn(f, left) || !h.shown(f)?.text;
+      if (over) return;
+      const kind = KINDS[depth % KINDS.length], what = `${kind} at "${h.shown(f).text}"`;
+      const was = state(f), opened = f.opened.length, other = replaceTalk(f, kind);
+      tick(f, 5);
+      stillUp(f, other, what);
+      await X.answer(f, other);
+      tick(f, 5);
+      assert.deepEqual(state(f), was, what);
+      assert.deepEqual([f.boxes.slice(other.boxes), f.opened.slice(opened)], [[], []], what);
+      assert.equal(f.player.getPacketSender().getChatboxGroupId(), -1, what);
+      assert.deepEqual(f.view, { hidden: false, moved: false }, what);
+    });
   });
 }
 
