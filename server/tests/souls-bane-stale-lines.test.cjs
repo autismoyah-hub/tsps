@@ -24,8 +24,8 @@ const below = (id) => async (f) => {
 
 /** Talk -> stage, who is spoken to, the menu's picks, and the stage it leads to when nothing breaks it off. */
 const TALKS = {
-  "Launa's tale, and the quest taken": [0, above(LAUNA), ["Yes"], 1],
-  "Launa's tale, and the quest refused": [0, above(LAUNA), ["No"], 0],
+  "Launa's tale, and the quest taken": [0, above(LAUNA), ["Yes."], 1],
+  "Launa's tale, and the quest refused": [0, above(LAUNA), ["No."], 0],
   ...Object.fromEntries([1, 4, 9, 11].map((stage) => [`Launa at stage ${stage}`, [stage, above(LAUNA), [], stage]])),
   "Brana by the heads": [10, below(BRANA), [], 10],
   "Brana after the heads": [11, below(BRANA), [], 11],
@@ -82,6 +82,8 @@ test("another box in the place of a line, or as it closes, stays, and nothing mo
   }
 });
 
+const startMessages = (f) => f.messages.filter(({ text }) => text.includes("You've started a new quest"));
+
 for (const [talk, setting] of Object.entries(TALKS)) {
   test(`${talk}: a continue on another box over any line or menu closes that box, and the talk is over`, async () => {
     for (const [other, open] of Object.entries(OTHER_BOXES)) for (let depth = 0, more = true; more; depth++) await each(async (t) => {
@@ -89,13 +91,13 @@ for (const [talk, setting] of Object.entries(TALKS)) {
       if (!reached) { more = false; return; }
       const { f, line } = reached, what = `${other} over "${line.text}"`;
       open(f);
-      const was = [saved(f), coins(f), inside(f)], from = f.said.length;
+      const was = [saved(f), coins(f), startMessages(f).length, inside(f)], from = f.said.length;
       const answer = { type: "dialogue_continue", ...OTHER_CONTINUES[other] };
       await send(f, answer);
       assert.deepEqual(box(f)[0], -1, `${what}: a box is up`);
       await send(f, answer);
       tick(f, 4);
-      assert.deepEqual([saved(f), coins(f), inside(f)], was, what);
+      assert.deepEqual([saved(f), coins(f), startMessages(f).length, inside(f)], was, what);
       assert.equal(h.shown(f), null, `${what}: ${h.shown(f)?.text}`);
       assert.deepEqual(f.said.slice(from).filter(({ text }) => text !== line.text && !text.includes(OTHER_TEXT)), [], what);
     });
@@ -143,3 +145,35 @@ for (const [talk, setting] of Object.entries(TALKS)) {
     });
   });
 }
+
+test("carried on without a break, each talk leads where it should, and the quest starts with the player's promise", async () => {
+  for (const [talk, [stage, meet, picks, end]] of Object.entries(TALKS)) await each(async (t) => {
+    const f = await open(t, stage, meet), left = [...picks];
+    let promised = null;
+    do {
+      if (h.stage(f) !== stage) promised ??= h.shown(f)?.text ?? "after the last line";
+    } while (await goOn(f, left));
+    tick(f, 2);
+    assert.equal(h.stage(f), end, talk);
+    // rsprox 00053d5d tick 395 and ef167fcf tick 1714: the stage with this line, three after the answer.
+    if (end === 1 && stage === 0) assert.equal(promised, "Don't worry. I'll investigate.");
+    assert.equal(startMessages(f).length, end === 1 && stage === 0 ? 1 : 0, talk);
+  });
+});
+
+test("a continue of a line the player has left closes nothing else: neither a main interface nor another box", async () => {
+  const MODAL = 311;
+  for (const [talk, setting] of Object.entries(TALKS)) for (const other of [null, "a lone message box"]) await each(async (t) => {
+    const { f, line } = await toLine(t, setting, 1), what = `${talk} at "${line.text}"${other ? ", under another box" : ""}`;
+    const group = f.player.getPacketSender().getChatboxGroupId(), was = saved(f);
+    AWAY["a move"](f);
+    f.player.getPacketSender().sendInterface(MODAL);
+    if (other) OTHER_BOXES[other](f);
+    assert.equal(f.player.getInterfaceId(), MODAL);
+    await send(f, { type: "dialogue_continue", ...(other ? OTHER_CONTINUES[other] : { widgetId: (group << 16) | 5, childIndex: -1 }) });
+    tick(f, 2);
+    assert.equal(f.player.getInterfaceId(), MODAL, what);
+    assert.equal(box(f)[0], -1, what);
+    assert.deepEqual(saved(f), was, what);
+  });
+});

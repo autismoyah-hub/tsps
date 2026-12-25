@@ -6,9 +6,16 @@
  * page. Ours: no public recording continues such a line.
  */
 const { taken } = require("../../world/Landing");
-const { PAGE } = require("./Common.SoulsBane");
+const { HEAD, PAGE } = require("./Common.SoulsBane");
 
 const AFTER_PAGE = "Tolna";
+/** In Tolna's tale at the rift (rsprox 00053d5d tick 3354, ef167fcf tick 4213). */
+const WIKI_WORDS = "At least what ever it is";
+const RECORDED_WORDS = "At least whatever it is";
+const START_PROMPT = "Start the A Soul's Bane quest?";
+const STARTING_LINE = "Don't worry. I'll investigate.";
+/** The heads of two lines whose words other quests speak with another head (rsprox 00053d5d ticks 336 and 3376). */
+const PLAYER_HEADS = new Map([["Hi there.", HEAD.HAPPY], ["Thanks.", HEAD.NEUTRAL]]);
 
 /** Player -> { owner, serial, playing }: whose the boxes of their last talk are, their teleport serial as it began, and what its events name. */
 const talks = new WeakMap();
@@ -56,22 +63,38 @@ function onContinue(event) {
   if (over(player) && own) event.handled = true;
 }
 
+/** Where the recordings differ from the Wiki's words, or from another quest's head for the same words. */
+function asRecorded(event) {
+  const head = PLAYER_HEADS.get(event.step?.player);
+  if (head !== undefined) event.expression = head;
+  if (!event.text?.includes(WIKI_WORDS)) return;
+  event.text = event.text.replace(WIKI_WORDS, RECORDED_WORDS);
+  event.expression = HEAD.NEUTRAL_LONGER;
+}
+
 /** Last of the line handlers: what they set to follow the line's continue waits for the check, and the next line for the continue. */
 function holdLine(event) {
   if (!ours(event)) return;
+  if (event.playing.page === PAGE) asRecorded(event);
   const { player, after } = event;
   event.after = () => {
     if (!over(player)) after?.();
   };
 }
 
+/** The quest starts with this line, not with the answer three lines before it (rsprox 00053d5d tick 395, ef167fcf tick 1714). */
+const starts = (event) => ours(event) && event.step?.player === STARTING_LINE;
+
 /** An option picked: the menu is closed by then. */
 function holdChoice(event) {
   if (ours(event) && over(event.player)) event.end = true;
 }
 
+/** The start's answers have a full stop, which the Wiki leaves out (rsprox 00053d5d tick 384, ef167fcf tick 1703). */
 function holdMenu(event) {
-  if (ours(event) && over(event.player)) event.handled = true;
+  if (!ours(event)) return;
+  if (over(event.player)) event.handled = true;
+  else if (event.prompt === START_PROMPT) event.options = event.options.map((option) => ({ ...option, text: `${option.text}.` }));
 }
 
 /** For a prompt of the quest's own: called as it opens, it returns the check for its answer. */
@@ -80,4 +103,4 @@ function asked(player) {
   return () => !taken(player) && serialOf(player) === serial;
 }
 
-module.exports = { AFTER_PAGE, play, onContinue, holdLine, holdChoice, holdMenu, asked, over };
+module.exports = { AFTER_PAGE, play, onContinue, holdLine, holdChoice, holdMenu, asked, starts };
