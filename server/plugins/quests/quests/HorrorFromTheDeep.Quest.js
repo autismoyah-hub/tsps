@@ -41,6 +41,7 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
   const { registerQuest, refreshQuestList } = require("../QuestRuntime");
   const { createTalkGuard } = require("../enlightenedjourney/Talk.EnlightenedJourney");
   const { ownsAnywhere } = require("../OwnedItems.Quests");
+  const { setRecordedHead } = require("../horrorfromthedeep/Chatheads.HorrorFromTheDeep");
   const { motherCombat } = require("../horrorfromthedeep/Mother.HorrorFromTheDeep");
 
   const LARRISSA_NPC_IDS = new Set([NpcIdentifiers.LARRISSA, NpcIdentifiers.LARRISSA_2]);
@@ -170,6 +171,8 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
   const isQuestTalk = ({ playing, npcId }) => playing !== undefined && (playing.page === PAGE || QUEST_NPC_IDS.has(npcId));
   /** Ours: a talk ends once its player was moved out of it or has left the world. isQuestTalk says whose, so it takes any page. */
   const Talk = createTalkGuard({ pages: { has: () => true }, inScene: (player) => (player.isRegistered?.() === false ? false : null) });
+  /** The pages whose lines were recorded: the quest's, and Jossik's with the casket. */
+  const HEAD_PAGES = new Set([PAGE, "Jossik"]);
   const CASKET_VARIANT = "initial-dialogue-after-horror-from-the-deep";
   /** What Rewards opens on in place of that talk's two greetings; its own variant in the data is only this line. */
   const REWARDS_LINE = "Ah yes, I wanted to talk to you about the casket you found on that monster's corpse...";
@@ -600,6 +603,15 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
   /** human_reachforladder: live plays it down these ladders too, not human_pickupfloor (rsprox.com
    * 5d4fad13f5f447e281cab63cdba12507 ticks 14475 and 14582, and the other three recordings). */
   const CLIMB_ANIMATION = 828;
+  /** The first talk opens on the player's "Hello there.", which the Wiki leaves out (rsprox.com
+   * 5d4fad13f5f447e281cab63cdba12507 tick 13605, and the other three recordings). */
+  function talkToLarrissa({ player, npc, npcId }) {
+    if (!LARRISSA_NPC_IDS.has(npcId) || quest.isStarted(player)) return false;
+    api.emitCustomEvent("npc-dialogue:start", { player, npc, npcId, variant: larrissaVariant(player, npcId),
+      select: (steps) => [{ player: "Hello there." }, ...steps] });
+    return true;
+  }
+
   const inRealLighthouse = (x, y) => x >= 2500 && x <= 2520 && y >= 3630 && y <= 3655;
   const REPAIR_FIRST_MESSAGE = "You must fix the lighthouse before any ships crash!";
 
@@ -1560,10 +1572,12 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
   api.onNpcDialogueCondition(answerCondition);
   api.onNpcInteraction("Jossik", { Rewards: askForRewards });
   api.onNpcInteraction("Gunnjorn", { "Talk-to": talkToGunnjorn });
+  api.onNpcInteraction("Larrissa", { "Talk-to": talkToLarrissa });
   api.onCustomEvent("npc-dialogue:hook", handleStartHook);
   api.onCustomEvent("npc-dialogue:action", handleAction);
   api.onCustomEvent("npc-dialogue:choice", handleChoice);
   api.onCustomEvent("npc-dialogue:menu", holdMenu);
+  api.onCustomEvent("npc-dialogue:line", setRecordedHead.bind(null, HEAD_PAGES));
   api.onCustomEvent("npc-dialogue:line", handleLarrissaLine);
   api.onCustomEvent("npc-dialogue:line", holdLine); // the last of them: it holds what the others set
   api.onCustomEvent("ladders:climb", handleLadderClaim);
