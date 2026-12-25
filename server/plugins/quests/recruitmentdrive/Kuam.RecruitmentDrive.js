@@ -41,7 +41,7 @@ module.exports = function createKuamRoom(api, course, ids) {
     const fight = { leye: null, weapons: new Map() };
     fights.set(player, fight);
     WEAPONS.forEach((_, index) => layWeapon(player, fight, index));
-    course.say(player, introLines(), () => spawnLeye(player));
+    course.speak(player, introLines(), () => spawnLeye(player));
   }
 
   function layWeapon(player, fight, index) {
@@ -80,7 +80,7 @@ module.exports = function createKuamRoom(api, course, ids) {
     const index = fight?.weapons.get(event.groundItem);
     if (index === undefined) return;
     fight.weapons.delete(event.groundItem);
-    course.later(event.player, 1, () => {
+    course.laterInside(event.player, 1, () => {
       if (fights.get(event.player) === fight) layWeapon(event.player, fight, index);
     });
   }
@@ -131,19 +131,11 @@ module.exports = function createKuamRoom(api, course, ids) {
     return true;
   }
 
-  function playerDied({ player }) {
-    // Death hands back the kept items first (PlayerDeath); the room's weapons stay in the grounds.
-    if (!course.inRoom(player, ROOM)) return;
-    course.clearItems(player);
-    course.abandon(player);
-  }
-
   course.defineRoom(ROOM, { enter, clear });
   api.onNpcInteraction("Sir Kuam Ferentse", { "Talk-to": talk });
   api.onGroundItemPickup(retakeWeapon);
   api.onNpcBeforeDeath(beforeDeath);
   api.onNpcDeath(death);
-  api.onPlayerDeath(playerDied);
 
   return { fights, bladed };
 };
