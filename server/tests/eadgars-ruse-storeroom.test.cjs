@@ -145,6 +145,63 @@ test("the sleeping guard wakes on the tick the item box closes, by a continue, a
   });
 });
 
+test("a dose of stamina potion closes the box and wakes him as well (bf3b46f2 t10679)", async (t) => {
+  const f = await took(t);
+  const { ItemIdentifiers, Item } = h.core, dose = ItemIdentifiers.STAMINA_POTION_2_;
+  f.player.getInventory().add(new Item(dose, 1), false);
+  await h.dispatch(f, { type: "inventory_action", slot: f.player.getInventory().getSlotForItemId(dose), itemId: dose, widgetId: 149 << 16, option: "Drink", optionIndex: 2 });
+  assert.deepEqual(f.did.map(([, what]) => what), ["Hm?", 284]);
+  h.ticks(f, 4);
+  assert.deepEqual(at(f), DOOR);
+});
+
+/** The crate's box closed with another chat in its place, or covered by one. */
+const REPLACED = {
+  "closed, and a dialogue opened at once": [229, (f) => {
+    const { DialogueChainBuilder, StatementDialogue } = h.core;
+    f.player.getPacketSender().closeInterface(ITEM_BOX);
+    f.player.getDialogueManager().startDialogues(new DialogueChainBuilder().add(new StatementDialogue(0, "Unrelated.")));
+  }],
+  "a lone message box over it": [229, (f) => h.core.StatementDialogue.send(f.player, "Unrelated.")],
+  "a lone menu over it": [219, (f) => h.PM.createApi("EadgarsRuseStoreroom").sendMultiChatboxPrompt(f.player, "Unrelated?", "Yes", () => {}, "No", () => {})],
+  "a lone item box over it": [ITEM_BOX, (f) => h.core.ItemStatementDialogue.send(f.player, h.core.ItemIdentifiers.LOGS, "Unrelated.")],
+};
+for (const [how, [group, replace]] of Object.entries(REPLACED)) {
+  test(`the crate's item box, ${how}: that chat stays, and the guard sleeps on`, async () => {
+    for (const later of group === ITEM_BOX ? [25, 1, 0] : [25, 1]) await each(async (t) => {
+      const f = await took(t);
+      h.ticks(f, 2);
+      replace(f);
+      for (let i = 0; i < later; i++) tick(f);
+      assert.equal(f.player.getPacketSender().getChatboxGroupId(), group, "left alone");
+      f.player.getPacketSender().closeInterface(group);
+      for (let i = 0; i < 10; i++) tick(f);
+      assert.deepEqual(f.did.filter(([, what]) => what !== "graphic"), [], `closed ${later} ticks on`);
+      assert.deepEqual(at(f), BY_CRATE.slice(0, 2));
+    });
+  });
+}
+
+test("the crate's item box is forgotten when its player leaves: no other item box wakes the guard after", async () => {
+  const LEAVES = {
+    "a move out and back": (f) => {
+      f.player.moveTo(new h.core.Location(...LUMBRIDGE, 0));
+      for (let i = 0; i < 2; i++) tick(f);
+      f.player.moveTo(new h.core.Location(...BY_CRATE));
+      tick(f);
+    },
+    "a logout": (f) => h.PM.emitPlayerLogout({ player: f.player, username: f.player.getUsername() }),
+  };
+  for (const [name, leave] of Object.entries(LEAVES)) await each(async (t) => {
+    const f = await took(t);
+    leave(f);
+    f.player.getPacketSender().closeInterface(ITEM_BOX);
+    for (let i = 0; i < 10; i++) tick(f);
+    assert.deepEqual(f.did.filter(([, what]) => what !== "graphic"), [], name);
+    assert.deepEqual(at(f), BY_CRATE.slice(0, 2), name);
+  });
+});
+
 test("while his rock is on its way the crate gives nothing", async (t) => {
   const f = await took(t);
   await goOn(f);
