@@ -149,6 +149,10 @@ module.exports = function registerTheGolemQuest(api) {
   // The letter (3479,3092) and the strange implement (2713,4913) are world spawns (ground-items.json).
   const UZER_RUINS_ZONE = { minX: 2706, maxX: 2738, minY: 4881, maxY: 4918, levels: [0] };
   const COMPLETED_SCROLL_GROUP = 153;
+  const LINE_GROUPS = [231, 217]; // an NPC's line and the player's
+  const ITEM_BOX_GROUPS = [193];
+  /** The talks the quest plays itself carry an owner, which tells their chatboxes from any other. */
+  const OWNED = { scoped: true };
   const COMPLETION_JINGLE_ID = 152; // "quest complete 1"
   const SCROLL_ITEM_ZOOM = 400;
 
@@ -327,29 +331,67 @@ module.exports = function registerTheGolemQuest(api) {
 
   // --- A talk or a box continued elsewhere (Ours: no public recording) -------------------------
 
-  const tileOf = (player) => player.getLocation().clone();
+  /** Where a player stands: the tile, the copy of the map it is in, and the teleports begun so far. */
+  const placeOf = (player, tile = player.getLocation().clone()) =>
+    ({ tile, area: player.getPrivateArea?.() ?? null, teleports: player.getTeleportSerial?.() });
 
-  /** Still in the world, alive and on the tile the talk or box opened on. */
-  function stillOn(player, tile) {
-    if (player.isRegistered?.() === false || player.getHitpoints?.() <= 0) return false;
-    return !tile || player.getLocation().equals(tile);
+  /** Still in the world, alive, where the talk or box opened, and with no teleport begun since. */
+  function stillAt(player, place) {
+    if (player.isRegistered?.() === false || player.getHitpoints?.() <= 0 || player.isTeleportingReturn?.() === true) return false;
+    return player.getLocation().equals(place.tile) && (player.getPrivateArea?.() ?? null) === place.area
+      && player.getTeleportSerial?.() === place.teleports;
   }
 
+  /** The place each talk began, by the tile its events share; its first line notes it as the talk starts. */
+  const talkPlaces = new WeakMap();
+  function talkHolds({ player, startedOn }) {
+    if (!startedOn) return stillAt(player, placeOf(player));
+    if (!talkPlaces.has(startedOn)) talkPlaces.set(startedOn, placeOf(player, startedOn));
+    return stillAt(player, talkPlaces.get(startedOn));
+  }
+
+  /** Whether the chatbox up is the running dialogue's own, of one of these kinds: a lone box can cover it, and take its Continue. */
+  function showsOwn(player, groups) {
+    const sender = player.getPacketSender();
+    return groups.includes(sender.getChatboxGroupId()) && sender.getChatboxOwner() === player.getDialogueManager().getOwner();
+  }
+
+  /**
+   * Ends the talk, and closes the chatbox and nothing else. Reached by a Continue, the chatbox up is the one that was continued:
+   * the talk's own, or a lone box over it, which its own Continue closes (DialogueManager.closeUnownedBox).
+   */
   function endTalk(player) {
     reprogramming.delete(player);
     player.getDialogueManager().reset();
-    player.getPacketSender().sendInterfaceRemoval();
+    const sender = player.getPacketSender(), chatbox = sender.getChatboxGroupId();
+    if (chatbox >= 0) sender.closeInterface(chatbox);
   }
 
-  /** A line continued by a player who was moved away, died or left leads to nothing: no stage, line, menu or action. */
+  /**
+   * A line continued by a player who was moved away, teleports, died or left leads to nothing: no stage, line, menu or action.
+   * Nor does the Continue of a lone box that covers the line.
+   */
   function holdLine(event) {
-    const { player, startedOn, after } = event;
-    event.after = () => (stillOn(player, startedOn) ? after?.() : endTalk(player));
+    const { player, after } = event;
+    talkHolds(event);
+    event.after = () => (talkHolds(event) && showsOwn(player, LINE_GROUPS) ? after?.() : endTalk(player));
   }
 
   /** An option picked after such a move ends the talk (npc-dialogue:hook and npc-dialogue:choice). */
   function endStaleChoice(event) {
-    if (event.playing?.page === PAGE && !stillOn(event.player, event.startedOn)) event.end = true;
+    if (event.playing?.page === PAGE && !talkHolds(event)) event.end = true;
+  }
+
+  /**
+   * `run` in `ticks` ticks, for a player who is still there with nothing opened since. Anything opened meanwhile, a lone box
+   * too, ends the step and is left as it is. `always` runs first either way.
+   */
+  function scheduleUndisturbed(player, ticks, run, always) {
+    const place = placeOf(player), sender = player.getPacketSender(), opens = sender.getInterruptibleInterfaceOpens();
+    schedule(player, ticks, () => {
+      always?.();
+      if (stillAt(player, place) && !sender.hasModalInterface() && sender.getInterruptibleInterfaceOpens() === opens) run();
+    });
   }
 
   function schedule(player, ticks, run) {
@@ -360,15 +402,15 @@ module.exports = function registerTheGolemQuest(api) {
     }));
   }
 
-  /** An item box (objectbox 193), as live shows a hand-out; `then` runs once it is continued on the same tile. */
+  /** An item box (objectbox 193), as live shows a hand-out; `then` runs once it is itself continued in the same place. */
   function itemBox(player, itemId, text, then) {
     const { DialogueChainBuilder, ItemStatementDialogue, ActionDialogue } = api.core;
     const chain = new DialogueChainBuilder().add(new ItemStatementDialogue(0, itemId, text));
     if (then) {
-      const tile = tileOf(player);
-      chain.add(new ActionDialogue(1, { execute: () => (stillOn(player, tile) ? then() : endTalk(player)) }));
+      const place = placeOf(player);
+      chain.add(new ActionDialogue(1, { execute: () => (stillAt(player, place) && showsOwn(player, ITEM_BOX_GROUPS) ? then() : endTalk(player)) }));
     }
-    player.getDialogueManager().startDialogues(chain);
+    player.getDialogueManager().startDialogues(chain, {});
   }
 
   /** A plain message box (messagebox 229). */
@@ -597,7 +639,7 @@ module.exports = function registerTheGolemQuest(api) {
   /** Ticks 1934 and 1940: after the quest Elissa's menu is "What do you do here?|What is this place?|Sorry, I need to go." */
   function handleMenu(notice) {
     if (notice.playing?.page !== PAGE) return;
-    if (!stillOn(notice.player, notice.startedOn)) {
+    if (!talkHolds(notice)) {
       notice.handled = true;
       endTalk(notice.player);
       return;
@@ -616,9 +658,9 @@ module.exports = function registerTheGolemQuest(api) {
   }
 
   function handleStartHook(event) {
-    const { player, npcId, hook, startedOn } = event;
+    const { player, npcId, hook } = event;
     if (!GOLEM_NPC_IDS.has(npcId) || hook !== START_HOOK) return;
-    if (!stillOn(player, startedOn)) {
+    if (!talkHolds(event)) {
       event.end = true;
       return;
     }
@@ -795,7 +837,7 @@ module.exports = function registerTheGolemQuest(api) {
     quest.setStage(player, STAGE_OPEN_PORTAL);
     itemBox(player, SOFT_CLAY_ITEM_ID, CLAY_BOXES[3], () =>
       startTranscript(api, player, npcId, PAGE, "using-the-soft-clay-on-the-golem-after-using-the-fourth-soft-clay",
-        (steps) => steps.filter((step) => step.type !== "message")));
+        (steps) => steps.filter((step) => step.type !== "message"), null, OWNED));
     return true;
   }
 
@@ -817,7 +859,7 @@ module.exports = function registerTheGolemQuest(api) {
     player.getPacketSender().sendSound(SOUND_PROGRAM, 1, 0);
     reprogramming.add(player);
     startTranscript(api, player, npcId, PAGE,
-      "returning-to-uzer-after-using-the-strange-implement-on-the-golem-in-uzer-and-adding-the-new-instructions");
+      "returning-to-uzer-after-using-the-strange-implement-on-the-golem-in-uzer-and-adding-the-new-instructions", undefined, null, OWNED);
     return true;
   }
 
@@ -928,10 +970,7 @@ module.exports = function registerTheGolemQuest(api) {
       setVarbit(player, VARBIT_RETRIEVED_STATUETTE, 1);
     }
     giveOrDrop(player, STATUETTE_ITEM_ID);
-    const tile = tileOf(player);
-    schedule(player, CASE_BOX_TICKS, () => {
-      if (stillOn(player, tile)) itemBox(player, STATUETTE_ITEM_ID, "You open the cabinet and retrieve the statuette.");
-    });
+    scheduleUndisturbed(player, CASE_BOX_TICKS, () => itemBox(player, STATUETTE_ITEM_ID, "You open the cabinet and retrieve the statuette."));
   }
 
   function openDisplayCase(player) {
@@ -1091,18 +1130,16 @@ module.exports = function registerTheGolemQuest(api) {
   function searchBookcase(player) {
     if (searching.has(player)) return;
     searching.add(player);
-    const tile = tileOf(player);
     player.sendMessage("You search the bookcase...");
-    schedule(player, BOOKCASE_SEARCH_TICKS, () => {
-      searching.delete(player);
-      if (!stillOn(player, tile)) return; // Ours: gone before the find, nothing is found.
+    // Ours: a player who has gone, or has something else open by then, finds nothing.
+    scheduleUndisturbed(player, BOOKCASE_SEARCH_TICKS, () => {
       if (ownsAnywhere(api, player, NOTES_ITEM_ID)) {
         player.sendMessage("You already have Varmen's expedition notes, so you find nothing of interest.");
         return;
       }
       giveOrDrop(player, NOTES_ITEM_ID);
       itemBox(player, NOTES_ITEM_ID, "You find Varmen's expedition notes.");
-    });
+    }, () => searching.delete(player));
   }
 
   function interactionOption(event) {
@@ -1183,7 +1220,7 @@ module.exports = function registerTheGolemQuest(api) {
     // the Storm registers first and claims it in its own stages.
     if (GOLEM_NPC_IDS.has(event.npcId) && action === "talk-to") {
       event.handled = true;
-      startTranscript(api, player, GOLEM_NPC_ID, PAGE, golemVariant(player));
+      startTranscript(api, player, GOLEM_NPC_ID, PAGE, golemVariant(player), undefined, null, OWNED);
       return;
     }
     if (event.npcId === CURATOR_NPC_ID && action === "pickpocket") {

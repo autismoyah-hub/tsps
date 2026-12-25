@@ -221,7 +221,9 @@ function realDispatchPlayer(shieldStage, ds2Stage, heroesStage, extra = {}) {
   const items = extra.items ?? new Map();
   const state = { texts: [], packets: [], chain: null, sends: 0 };
   let packet;
-  packet = new Proxy({}, { get: (_, method) => (...args) => { state.packets.push([method, ...args]); return packet; } });
+  // An action runs from the line it follows, whose chatbox is up and nobody's in particular (The Golem looks).
+  const shown = { getChatboxGroupId: () => 231, getChatboxOwner: () => undefined };
+  packet = new Proxy({}, { get: (_, method) => shown[method] ?? ((...args) => { state.packets.push([method, ...args]); return packet; }) });
   const inventory = {
     getAmount: (id) => items.get(id) || 0,
     adds: (id, amount) => items.set(id, (items.get(id) || 0) + amount),
@@ -256,7 +258,7 @@ function realDispatchPlayer(shieldStage, ds2Stage, heroesStage, extra = {}) {
           }
         }
       },
-      reset() {}, isActive: () => false, getCurrent: () => null, advance() {},
+      reset() {}, isActive: () => false, getCurrent: () => null, getOwner: () => undefined, advance() {},
     }),
     getFrameUpdater: () => ({ clear() {} }),
     getUsername: () => 'RealDispatch', getDisplayName: () => 'RealDispatch', getLocation: () => new core.Location(3209, 3495, 0),
