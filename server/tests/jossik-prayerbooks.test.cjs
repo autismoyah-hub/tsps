@@ -95,6 +95,11 @@ test('replacement interaction and logout cancel delayed dialogue handoff',async 
   }
 });
 
+test('a logout with the prayerbooks open lets go of Jossik',t=>{
+  const f=fixture(t); rewards(f); assert.equal(f.npc.getInteractingMobile(),f.player);
+  PM.emitPlayerLogout({player:f.player,username:f.player.getUsername()}); assert.ok(f.npc.getInteractingMobile()===null);
+});
+
 test('a real same-tile move packet supersedes the deferred prayerbook handoff',async t=>{
   const f=fixture(t); await ask(f);
   const before=f.player.getLocation().clone();
