@@ -156,6 +156,7 @@ const ASIDE = {
     f.player.setRegistered(false);
   },
 };
+const CHATHEADS = require("../plugins/quests/data/the-feud-chatheads.json");
 const OTHER = "An unrelated line.";
 const BOXES = {
   "a statement": (f) => f.player.getDialogueManager().startDialogues(new h.core.DialogueChainBuilder().add(new h.core.StatementDialogue(0, OTHER))),
@@ -203,16 +204,31 @@ async function replay(t, talk, path) {
   return f;
 }
 
+/** Each line's recorded head beside the one sent for it (the-feud-chatheads.json): lines checked, over all the talks. */
+const checkedHeads = new Set();
+function watchHeads(f) {
+  const heads = {}, sender = f.player.getPacketSender(), animate = sender.sendInterfaceAnimation.bind(sender);
+  sender.sendInterfaceAnimation = (uid, animation) => { heads[uid >> 16] = animation; return animate(uid, animation); };
+  return (line) => {
+    const player = line.who === "PLAYER", names = Object.keys(CHATHEADS).filter((name) => (player ? /^player( to |$)/.test(name) : name === line.who));
+    const known = names.map((name) => CHATHEADS[name][line.text]).filter((head) => head !== undefined);
+    if (!known.length) return;
+    assert.ok(known.includes(heads[player ? 217 : 231]), `${line.who}: ${line.text}: ${heads[player ? 217 : 231]}, recorded ${known}`);
+    checkedHeads.add(`${line.who}: ${line.text}`);
+  };
+}
+
 /** Every line and option of a talk once, by its words: the paths to them. */
 async function paths(talk) {
   const seen = new Set(), found = [], open = [[]];
   while (open.length) {
     const path = open.pop();
     await each(async (t) => {
-      const f = await replay(t, talk, path);
+      const f = await replay(t, talk, path), check = watchHeads(f);
       for (let at = [...path]; at.length < 90;) {
         const line = h.shown(f);
         if (!line) return;
+        if (at.length > path.length && line.who !== "menu") check(line);
         if (line.who === "menu") {
           for (const option of line.text.split("|")) {
             const key = `${line.text}>${option}`;
@@ -283,6 +299,10 @@ for (const [name, talk] of Object.entries(TALKS)) {
     }
   });
 }
+
+test("the recorded chat heads went out with the talks above", () => {
+  assert.ok(checkedHeads.size >= 200, String(checkedHeads.size));
+});
 
 /**
  * The acts of some ticks: how each starts, how long until it is over, and what the control run changes. `ends`: the ways aside
