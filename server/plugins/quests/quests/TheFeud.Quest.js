@@ -19,6 +19,7 @@ const { createQuestScenes } = require("../QuestScenes");
 const createIds = require("../thefeud/Ids.TheFeud");
 const { createState, STAGE, VARP_STAGE, VARBIT, FIELDS, LEGACY, SAVE_VERSION_ATTRIBUTE } = require("../thefeud/State.TheFeud");
 const { buildJournal } = require("../thefeud/Journal.TheFeud");
+const createStay = require("../thefeud/Stay.TheFeud");
 const createScript = require("../thefeud/Script.TheFeud");
 const createTalk = require("../thefeud/Talk.TheFeud");
 const createVillagers = require("../thefeud/Villagers.TheFeud");
@@ -41,6 +42,7 @@ module.exports = function registerTheFeudQuest(api) {
   let quest;
   const state = createState(api, () => quest);
   const scenes = createQuestScenes(api);
+  const stay = createStay(api);
   const script = createScript(api);
   const villagers = createVillagers(api, ids, state, script, scenes);
   const talk = createTalk(api, ids, state, script, {
@@ -162,8 +164,9 @@ module.exports = function registerTheFeudQuest(api) {
   });
 
   api.onServerStartup(drunkenAliDrinks);
-  api.onCustomEvent("npc-dialogue:action", script.handleAction);
-  api.onCustomEvent("npc-dialogue:line", script.handleLine);
+  stay.listen("npc-dialogue:action", script.handleAction);
+  stay.listen("npc-dialogue:line", script.handleLine);
+  stay.holdAll();
   api.onCustomEvent("quest:stage-changed", stageChanged);
   api.onCustomEvent("ugthanki-dung:sauce-poured", saucePoured);
   api.onNpcInteraction("Ali Morrisane", { "Talk-to": talk.aliMorrisane });

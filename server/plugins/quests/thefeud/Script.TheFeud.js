@@ -145,11 +145,11 @@ module.exports = function createScript(api) {
     };
     const dress = (list) => mapSteps(list, (step) => own(step) ?? (step.pick
       ? { ...step, pick: (who, action) => dress(step.pick(who, action) ?? []) } : undefined));
-    return startTranscript(api, player, contentId, PAGE, "getting-started", () => dress(steps), npc ?? null);
+    return startTranscript(api, player, contentId, PAGE, "getting-started", () => dress(steps), npc ?? null, { scoped: true });
   }
 
   /** Boxes and player lines with nobody spoken to (searching the house, the money pot). */
-  const alone = (player, npcId, steps) => startTranscript(api, player, npcId, PAGE, "getting-started", () => steps, null);
+  const alone = (player, npcId, steps) => startTranscript(api, player, npcId, PAGE, "getting-started", () => steps, null, { scoped: true });
 
   /** "npc-dialogue:action": this file's own steps. */
   function handleAction(event) {
