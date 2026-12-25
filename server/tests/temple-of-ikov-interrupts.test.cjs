@@ -455,6 +455,112 @@ test("Lucien's defeat: his line continued after a teleport, a death or a move gi
   }
 });
 
+const manager = (f) => f.player.getDialogueManager();
+const OTHER = "Unrelated statement.";
+/** Another chat of each kind: a dialogue, and the boxes no dialogue stands behind. */
+const OTHER_CHATS = {
+  "a dialogue": (f) => manager(f).startDialogues(new core.DialogueChainBuilder().add(new core.StatementDialogue(0, OTHER))),
+  "a message box (229)": (f) => core.StatementDialogue.send(f.player, OTHER),
+  "a menu (219)": (f) => h.MultiChatboxPrompt.showPrompt("ikov-test", f.player, OTHER, ["Yes.", () => {}, "No.", () => {}]),
+  "an item box (193)": (f) => core.ItemStatementDialogue.send(f.player, core.ItemIdentifiers.BUCKET, OTHER),
+};
+/** Opens another chat, at once after closing what is on screen or over it; answers whether that one is still up, untouched. */
+function replaceChat(f, open, close = true) {
+  const sender = f.player.getPacketSender(), opened = [], show = sender.sendChatboxInterface.bind(sender), remove = sender.sendInterfaceRemoval.bind(sender);
+  if (close) sender.sendInterfaceRemoval();
+  open(f);
+  const was = [boxOf(f), manager(f).getCurrent()];
+  assert.ok(was[0] >= 0, "it is open"); // over a scene's line, a lone box still has the scene's own dialogue behind it
+  sender.sendChatboxInterface = (id, ...rest) => { opened.push(id); return show(id, ...rest); };
+  return { check: (name) => {
+    assert.deepEqual(opened, [], `${name}: nothing opened over the other chat`);
+    assert.equal(boxOf(f), was[0], `${name}: the other chat is still up`);
+    assert.equal((!close && was[1]?.getText?.() !== OTHER) || manager(f).getCurrent() === was[1], true, `${name}: and the same`);
+    remove();
+  } };
+}
+
+test("the Fire Warrior's door: another chat on any tick ends the scene and stays", async (t) => {
+  for (const close of [true, false]) for (const [kind, open] of Object.entries(OTHER_CHATS)) for (let after = 0; after <= 9; after++) {
+    const f = await atTheDoor(t), name = `${kind} ${close ? "in its place" : "over it"} on tick ${after}`;
+    playDoor(f, after);
+    const looks = sent(f, "sendCameraLookAt").length, other = replaceChat(f, open, close);
+    ticks(f, 25);
+    other.check(name);
+    letGo(f, name);
+    assert.equal(sent(f, "sendCameraLookAt").length, looks, `${name}: the camera turns no more`);
+    assert.equal(resetAt(f), after + 1, `${name}: the camera is back the tick after`);
+    assert.equal(at(f)[1], after < 8 ? 9870 : 9869, `${name}: no knock-back after it`);
+    leave(f);
+  }
+});
+
+test("the Fire Warrior's door: a chat opened on the way there keeps it shut until the next click", async (t) => {
+  for (const [kind, open] of Object.entries(OTHER_CHATS)) {
+    const f = actor(t, { stage: 30, at: [2646, 9866, 0] });
+    await openDoor(f);
+    ticks(f, 1);
+    assert.ok(at(f)[1] < 9870, "still on the way");
+    const other = replaceChat(f, open);
+    ticks(f, 25);
+    assert.deepEqual([at(f), f.camera, fireWarriorOf(f) === undefined], [[2646, 9870, 0], [], true], kind);
+    other.check(kind);
+    await openDoor(f);
+    ticks(f, LONG_ENOUGH);
+    assert.deepEqual([at(f), resetAt({ ...f, began: 0 }) > 0], [[2646, 9869, 0], true], `${kind}: then it plays`);
+    leave(f);
+  }
+});
+
+for (const [scene, length, begin, check] of SCENES) {
+  test(`${scene}: another chat on any tick is left alone`, async (t) => {
+    const left = await begin(t);
+    ticks(left, 25);
+    const plays = outcome(left);
+    leave(left);
+    for (const close of [true, false]) for (const [kind, open] of Object.entries(OTHER_CHATS)) for (let after = 0; after <= length; after++) {
+      const f = await begin(t), name = `${kind} ${close ? "in its place" : "over it"} on tick ${after}`;
+      ticks(f, after);
+      if (h.quest().isComplete(f.player)) { leave(f); continue; } // the scroll is up: his defeat is over
+      const attacks = f.attacks?.length, other = replaceChat(f, open, close);
+      ticks(f, 25);
+      if (!attacks) other.check(name); // a fight closes a chat by itself
+      letGo(f, name);
+      if (scene === "Lucien's defeat") {
+        assert.deepEqual([h.stage(f), fletching(f)], [70, 0], `${name}: nothing given`);
+        await check(f, "another chat", name);
+      } else if (f.guardian) {
+        if (!attacks) assert.deepEqual([f.attacks.length, f.guardian.getCombat().getTarget() === f.player], [0, false], `${name}: it does not turn on them`);
+      } else assert.deepEqual(outcome(f), plays, name); // no chat of its own to lose: it plays on around the other
+      leave(f);
+    }
+  });
+}
+
+test("Lucien's defeat: a box already up as he falls is not the scene's, and his line takes its place", async (t) => {
+  // Its group is all the scene looks at.
+  const levelUp = (f) => f.player.getPacketSender().sendChatboxInterface(233);
+  for (const [kind, open] of Object.entries({ ...OTHER_CHATS, "a level-up (233)": levelUp })) for (const replaced of [false, true]) {
+    const name = `${kind}, ${replaced ? "another after it" : "left up"}`;
+    const g = actor(t, { stage: 70, at: [3122, 3485, 0], attributes: { "quest.temple_of_ikov.side": 1 } });
+    g.player.getEquipment().setItem(core.Equipment.AMULET_SLOT, new core.Item(core.ItemIdentifiers.ARMADYL_PENDANT, 1));
+    const lucien = h.spawn(g, 13644, [3122, 3484, 0]);
+    lucien.__skipDefaultRespawn = true;
+    open(g);
+    core.CombatFactory.addPendingHit(new core.PendingHit(g.player, lucien, core.CombatFactory.getMethod(g.player),
+      { statusDamage: true, damage: lucien.getHitpoints(), handleAfterHitEffects: false }));
+    await until(g, () => lucien.getHitpoints() <= 0);
+    assert.ok(boxOf(g) >= 0, `${name}: still up as he falls`);
+    const other = replaced && replaceChat(g, OTHER_CHATS["a message box (229)"]);
+    ticks(g, 1);
+    assert.equal(boxOf(g), replaced ? 229 : 231, name);
+    ticks(g, 24);
+    if (replaced) other.check(name);
+    assert.equal(h.quest().isComplete(g.player), !replaced, name);
+    leave(g);
+  }
+});
+
 test("a player moved away as the Guardian speaks over the staff is not fought", async (t) => {
   const f = await SCENES.find(([scene]) => scene === "the Guardian's turn on the player")[2](t);
   f.player.moveTo(new core.Location(...AWAY));
