@@ -756,6 +756,9 @@ module.exports = function registerShadowsOfCustodiaQuest(api) {
     return player.getDialogueManager().getOwner() !== owner || (sender.getChatboxGroupId() >= 0 && sender.getChatboxOwner() !== owner);
   }
 
+  /** Live's song for the new place starts as the screen fades back in, not with the move (55eb951085de40f1bdfe8a34ded7649e tick 7744). */
+  const holdMusic = (player, on) => player.setAttribute(api.core.PlayerSession.MUSIC_HOLD_ATTRIBUTE, on ? true : null);
+
   /** Lets go of a held player: the dark, the controls, what they were doing, and the scene's own chat. */
   function breakOff(player) {
     const scene = heldScenes.get(player);
@@ -765,6 +768,7 @@ module.exports = function registerShadowsOfCustodiaQuest(api) {
     if (scene.busy) player.getPacketSender().sendVarbit(VARBIT.BUSY, 0);
     if (scene.owner !== undefined) Talk.cancel(player, scene.owner);
     Scenes.closeFade(player);
+    holdMusic(player, false);
     const free = settled(player), movement = player.getMovementQueue(), blocked = !free && movement.isMovementBlocked();
     if (free) player.performAnimation(Animation.DEFAULT_RESET_ANIMATION);
     Scenes.controls(player, false);
@@ -788,6 +792,7 @@ module.exports = function registerShadowsOfCustodiaQuest(api) {
       () => Scenes.controls(player, true),
       null,
       (scene) => {
+        holdMusic(player, true);
         Scenes.end(player, false, { release: false });
         player.moveTo(new Location(...landing));
         scene.here = onTheWay(player);
@@ -799,6 +804,7 @@ module.exports = function registerShadowsOfCustodiaQuest(api) {
   }
 
   function fadeBackIn(player) {
+    holdMusic(player, false);
     Scenes.fade(player, false);
     Scenes.controls(player, false);
     Scenes.later(player, 2, () => Scenes.closeFade(player));
@@ -972,6 +978,7 @@ module.exports = function registerShadowsOfCustodiaQuest(api) {
         const visit = denVisit(player);
         if (visit === null) return breakOff(player);
         player.performAnimation(Animation.DEFAULT_RESET_ANIMATION);
+        holdMusic(player, true);
         if (visit === "none") player.moveTo(new Location(...DEN_LANDING));
         else openDen(player, visit === "antos");
         scene.here = onTheWay(player);
