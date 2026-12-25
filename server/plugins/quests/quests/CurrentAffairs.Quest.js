@@ -215,6 +215,7 @@ module.exports = function registerCurrentAffairsQuest(api) {
   const CATCH_FISHING_XP = 1;
   const CONSULT_ANIMATION = 13081; // the player's, as they ask the mayor (3467)
 
+  const COMPLETION_JINGLE = 154;
   const KIT_PRICE = 50;
   const KIT_SLOTS = 2;
   const NO_ROOM = "You don't have enough inventory space.";
@@ -1327,7 +1328,13 @@ module.exports = function registerCurrentAffairsQuest(api) {
     ],
     rewardItemId: SAWMILL_COUPON_ITEM_ID,
     rewardItemLabel: "25 Sawmill coupons (oak)",
-    otherRewards: ["Access to sea charting currents", "The current duck", "The Mayor of Catherby"],
+    otherRewards: ["Access to charting currents", "The current duck", "The Mayor of Catherby"],
+    // The scroll and its jingle: rsprox a1f3b1ae t2106, 6434f838 t1527.
+    rewardOrder: ["xp", "other", "item"],
+    scrollItemId: MAYOR_ITEM_ID,
+    scrollItemZoom: 400,
+    scrollItemPosition: [78, 128],
+    completionJingleId: COMPLETION_JINGLE,
     buildJournal,
     onReward: grantReward,
   });
