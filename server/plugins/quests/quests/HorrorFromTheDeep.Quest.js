@@ -39,6 +39,7 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
     Location,
   } = api.core;
   const { registerQuest, refreshQuestList } = require("../QuestRuntime");
+  const { createTalkGuard } = require("../enlightenedjourney/Talk.EnlightenedJourney");
 
   const LARRISSA_NPC_IDS = new Set([NpcIdentifiers.LARRISSA, NpcIdentifiers.LARRISSA_2]);
   const JOSSIK_DUNGEON_ID = NpcIdentifiers.JOSSIK_2; // 4424, seated in the cave during the quest
@@ -153,6 +154,11 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
   const BASEMENT_LANDING = new Location(2519, 9995, 0);
   // The quest transcript page (npc-dialogues.json "Horror from the Deep") and its variants.
   const PAGE = "Horror from the Deep";
+  /** Every talk on the quest's page, and every talk of its people on whatever page it is written. */
+  const QUEST_NPC_IDS = new Set([...LARRISSA_NPC_IDS, ...JOSSIK_NPC_IDS, GUNNJORN_NPC_ID]);
+  const isQuestTalk = ({ playing, npcId }) => playing !== undefined && (playing.page === PAGE || QUEST_NPC_IDS.has(npcId));
+  /** Ours: a talk ends once its player was moved out of it or has left the world. isQuestTalk says whose, so it takes any page. */
+  const Talk = createTalkGuard({ pages: { has: () => true }, inScene: (player) => (player.isRegistered?.() === false ? false : null) });
   const MOTHER_KILLED_VARIANT = "upon-killing-the-dagannoth-mother";
   const DAGANNOTH_KILLED_VARIANT = "upon-killing-the-dagannoth-or-talking-to-jossik";
   const LADDER_BEFORE_REPAIR_VARIANT = "talking-to-larrissa-inside-the-lighthouse-attempting-to-climb-down-the-iron-ladder-before-fixing-the-lighthouse";
@@ -692,7 +698,7 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
 
   function handleStartHook(event) {
     const { player, npcId, hook } = event;
-    if (!LARRISSA_NPC_IDS.has(npcId) || hook !== START_HOOK) return;
+    if (!LARRISSA_NPC_IDS.has(npcId) || hook !== START_HOOK || Talk.endsAt(event)) return;
     if (quest.getStage(player) >= STAGE_STARTED) return;
     if (!barcrawlComplete(player)) {
       event.end = true;
@@ -938,10 +944,23 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
     }
   }
 
+  function handleChoice(event) {
+    if (isQuestTalk(event)) Talk.endsAt(event);
+  }
+
+  function holdMenu(event) {
+    if (isQuestTalk(event)) Talk.holdMenu(event);
+  }
+
+  function holdLine(event) {
+    if (isQuestTalk(event)) Talk.holdLine(event);
+  }
+
   /** Gunnjorn's key hand-out, the dagannoth spawns and the terminal completion action. */
   function handleAction(event) {
     const { player, npcId, stepId } = event;
     if (!player) return;
+    if (isQuestTalk(event) && Talk.endsAt(event)) return;
     if (npcId === GUNNJORN_NPC_ID && (stepId === "Wh6Z8x" || stepId === "fpqzrz")) {
       if (!hasItem(player, LIGHTHOUSE_KEY)) {
         player.getInventory().adds(LIGHTHOUSE_KEY, 1);
@@ -1436,7 +1455,10 @@ module.exports = function registerHorrorFromTheDeepQuest(api) {
   api.onNpcInteraction("Gunnjorn", { "Talk-to": talkToGunnjorn });
   api.onCustomEvent("npc-dialogue:hook", handleStartHook);
   api.onCustomEvent("npc-dialogue:action", handleAction);
+  api.onCustomEvent("npc-dialogue:choice", handleChoice);
+  api.onCustomEvent("npc-dialogue:menu", holdMenu);
   api.onCustomEvent("npc-dialogue:line", handleLarrissaLine);
+  api.onCustomEvent("npc-dialogue:line", holdLine); // the last of them: it holds what the others set
   api.onCustomEvent("ladders:climb", handleLadderClaim);
   api.onNpcDeath(handleNpcDeath);
   api.onNpcHitModify(handleMotherHit);
