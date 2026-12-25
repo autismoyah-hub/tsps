@@ -324,3 +324,76 @@ test("the gate's shock: its sound, then a fifth of the Hitpoints the player has 
   assert.equal(f.player.getHitpoints(), 40);
   assert.equal(says(f, "you feel a shock").length, 1);
 });
+
+/** Kills the form by a real death. */
+const kill = (npc) => { npc.setHitpoints(0); };
+const experiment = (f) => own(f, FORMS)[0];
+async function enter(f) {
+  await clickLoc(f, SHED_DOOR);
+  until(f, () => tile(f.player)[0] >= 2934, "the way into the shed");
+  go(f, 3);
+}
+async function shed(t, options = {}) {
+  const f = actor(t, { at: [2933, 3463, 0], stage: 5, items: [SHED_KEY], ...options });
+  await enter(f);
+  f.player.moveTo(new core.Location(...(options.stand ?? IN_SHED)));
+  go(f);
+  assert.equal(own(f, FORMS).length, 1);
+  return f;
+}
+
+test("each next form comes out a tick after the last hit, from the middle of the shed, with its sound", async (t) => {
+  // The player's tile -> where the 1-tile spider and the 2-tile bear and wolf are first seen.
+  for (const [stand, spider, larger] of [[SHED_SOUTH, [2936, 3461], [2936, 3461]], [[2935, 3463, 0], [2935, 3462], null], [IN_SHED, [2934, 3462], [2935, 3462]]]) {
+    const f = await shed(t, { stand });
+    for (const index of [0, 1, 2]) {
+      const old = experiment(f);
+      assert.equal(old.getId(), FORMS[index]);
+      areaSounds.length = 0;
+      kill(old);
+      const killed = f.tick;
+      assert.ok(experiment(f) === old, "still there on the tick of the hit");
+      assert.deepEqual(says(f, "The shapeshifters' body").length, index);
+      go(f);
+      const next = experiment(f);
+      assert.deepEqual([own(f, FORMS).length, next.getId(), next.getHitpoints()], [1, FORMS[index + 1], [31, 41, 51][index]]);
+      assert.equal(says(f, "The shapeshifters' body").at(-1), killed + 1);
+      assert.deepEqual(areaSounds.filter((s) => [537, 300, 2181].includes(s.soundId)).map((s) => [s.soundId, s.x, s.y, s.radius]), [[[537, 300, 2181][index], 2935, 3462, 10]]);
+      const seen = index === 0 ? spider : larger;
+      if (seen) assert.deepEqual(tile(next), seen, `form ${index + 2} with the player on ${stand}`);
+    }
+  }
+});
+
+test("no next form comes for a player who teleports away or dies on the killing tick", async (t) => {
+  for (const [how, leave] of [["moved away", LEFT["moved away"]], ["in a teleport", LEFT["in a teleport"]], ["dead", LEFT.dead]]) {
+    const f = await shed(t);
+    areaSounds.length = 0;
+    kill(experiment(f));
+    leave(f);
+    go(f, 4);
+    assert.deepEqual([own(f, FORMS).length, says(f, "The shapeshifter").length], [0, 0], how);
+    assert.equal(areaSounds.filter((s) => [537, 300, 2181].includes(s.soundId)).length, 0, how);
+    until(f, () => !f.player.isDyingReturn() && !f.player.isTeleportingReturn(), "the way out");
+    f.player.getInventory().deleteNumber(SHED_KEY, 1);
+    f.player.getInventory().add(new core.Item(SHED_KEY, 1), false);
+    teleTo(f, [2933, 3463]);
+    go(f, 2);
+    await enter(f);
+    assert.deepEqual(own(f, FORMS).map((npc) => npc.getId()), [FORMS[0]], `${how}: the next way in starts over`);
+  }
+});
+
+test("a new form gives up under the old one's hold and waits, for a player it is not aggressive to", async (t) => {
+  const f = await shed(t, { stand: [2935, 3463, 0] });
+  experiment(f).getCombat().attack(f.player);
+  go(f, 6);
+  kill(experiment(f));
+  go(f, 4);
+  const spider = experiment(f);
+  assert.equal(spider.getId(), FORMS[1]);
+  assert.equal(spider.getCombat().getTarget() ?? null, null, "it has given up");
+  const hp = f.player.getHitpoints();
+  go(f, 14);
+  assert.ok(f.player.getHitpoints() >= hp, "and does not swing");
+});
