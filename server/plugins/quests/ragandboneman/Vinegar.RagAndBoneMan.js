@@ -10,15 +10,17 @@
  * - A raw bone on a pot of vinegar: every raw bone carried goes in, one a tick from the click, the used one first and
  *   the rest by slot, each with the first pot of vinegar, with synth 1741 (II t5467-t5476). On an empty pot: "You'll need
  *   to fill the pot with vinegar first." (I t885).
- * - A potted bone on a fire: human_firecooking and synth 2577 on arrival, the polished bone and then the
+ * - A potted bone on a fire: human_firecooking and synth 2577 two ticks after the last step up to it (rsprox.com 856ff56a
+ *   ticks 1171-1173, 6d7bb68c 18948-18950), at once when already there (2f5a2889 1543, 2b821256 1693), the polished bone and then the
  *   empty pot three ticks later, the next bone's animation a tick after that; the used one first, the
  *   rest by slot (II t5279-t5302). No Cooking experience.
  *
  * Ours: a range animates as it does for cooking (both recordings used fires); with no free slot the empty pot drops to
- * the floor; walking off, another action, a teleport or a forced move stops the batch. The potted bone's Empty option
- * isn't implemented.
+ * the floor; walking off, another action, a teleport or a forced move stops the batch, one still waiting to begin too.
+ * The potted bone's Empty option isn't implemented.
  */
 const Cookers = require("../../skills/cooking/Cookers.Cooking");
+const { afterArrival, isDelayed } = require("../../objects/ArriveDelay");
 const { serialOf, stillHere } = require("./Hold.RagAndBoneMan");
 
 const POUR_SOUND = 1737; // rag_pour_vinegar
@@ -35,26 +37,39 @@ function createVinegar(api, common) {
   const JUG_OF_VINEGAR = ItemIdentifiers.JUG_OF_VINEGAR;
   const POT_OF_VINEGAR = ItemIdentifiers.POT_OF_VINEGAR;
   const POT = ItemIdentifiers.POT;
-  const running = new WeakMap(); // player -> the batch being worked through
+  const running = new WeakMap(); // player -> the batch being worked through, or about to be
 
   function stop({ player }) {
     running.get(player)?.stop();
     running.delete(player);
   }
 
-  /** Runs `step` now and then every tick until it returns false. */
-  function batch(player, step) {
+  /**
+   * Runs `step` as `begin` calls back (at once, or a tick on for an arrive delay) and then every tick until it returns
+   * false. The task has the player's key, so a walk, or a use or click on anything else, ends it, before it began too.
+   */
+  function batch(player, step, begin = (go) => go()) {
     stop({ player });
     const serial = serialOf(player);
-    if (!stillHere(player, serial) || step() === false) return;
+    let begun = false;
+    let waited = 0;
+    const go = () => {
+      if (!player.isRegistered() || !stillHere(player, serial) || step() === false) task.stop();
+    };
     const task = new (class extends Task {
-      constructor() { super(1); }
+      constructor() { super(1, player.getIndex()); }
       execute() {
-        if (!player.isRegistered() || !stillHere(player, serial) || step() === false) stop({ player });
+        if (begun) go();
+        else if (++waited > 1) this.stop(); // the arrive delay let the op go
       }
     })();
     running.set(player, task);
     TaskManager.submit(task);
+    begin(() => {
+      if (!task.isRunning()) return;
+      begun = true;
+      go();
+    });
   }
 
   /** Takes one of each of `from` and puts `to` in the first slot free after that. */
@@ -154,6 +169,7 @@ function createVinegar(api, common) {
     const definition = event.definition ?? object?.getDefinition?.();
     if (!byPotted.has(itemId) || !definition || !Cookers.isCooker(definition)) return;
     event.handled = true;
+    if (isDelayed(api.core, player)) return;
     const cooker = {
       objectId: object.getId(), location: object.getLocation().clone(), privateArea: object.getPrivateArea(),
       objectType: object.getType(), objectFace: object.getFace(),
@@ -181,7 +197,7 @@ function createVinegar(api, common) {
       }
       bone = null;
       return player.getInventory().getItems().some((item) => item && byPotted.has(item.getId()));
-    });
+    }, (go) => afterArrival(api.core, player, go));
   }
 
   return { itemOnItem, itemOnObject, stop };

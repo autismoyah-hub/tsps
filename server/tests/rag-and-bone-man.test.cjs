@@ -658,8 +658,93 @@ test("quest II's bones keep the server's ordinary time for an untradeable drop",
   assert.deepEqual(groundItems(bystander, [I.WOLF_BONE]), []);
 });
 
+test('polishing waits a tick more after walking up, and starts at once when already there (856ff56a t1171-t1176, 6d7bb68c t18948-t18953; 2f5a2889 t1543)', async (t) => {
+  for (const [from, wait] of [[[FIRE_TILE[0] + 3, FIRE_TILE[1] - 1], 2], [[FIRE_TILE[0], FIRE_TILE[1] - 1], null]]) {
+    const a = actor(t, { [A.stageI]: 1 }, byName(['GOBLIN_SKULL_IN_VINEGAR', 'BEAR_RIBS_IN_VINEGAR']));
+    a.p.moveTo(new core.Location(...from, 0));
+    a.tick(2);
+    a.take();
+    await a.use(0, 'fire');
+    let stepped = null, at = a.p.getLocation().clone();
+    const seen = [];
+    for (let tick = 1; tick <= 16; tick++) {
+      a.tick();
+      if (!a.p.getLocation().equals(at)) { stepped = tick; at = a.p.getLocation().clone(); }
+      for (const entry of a.take()) if (entry[0] === 'anim' || /polished/.test(entry[2])) seen.push([tick, entry[0]]);
+    }
+    const start = wait === null ? 1 : stepped + wait;
+    assert.equal(stepped === null, wait === null);
+    assert.deepEqual(seen, [[start, 'anim'], [start + 3, 'chat'], [start + 4, 'anim'], [start + 7, 'chat']]);
+  }
+});
+
 /** On a forced move of a few ticks, as an obstacle's or a scene's. */
 const forced = (a) => core.TaskManager.submit(new ForceMovementTask(a.p, 3, new ForceMovement(a.p.getLocation().clone(), new core.Location(0, -1, 0), 0, 90, 0, -1)));
+const FIRE_USE = (a, id) => a.now({ type: 'item_on_object', objectId: FIRE, x: FIRE_TILE[0], y: FIRE_TILE[1], itemId: id, slot: a.slots().indexOf(id), widgetId: INVENTORY });
+/** What ends the polishing, and what is left to show for it. */
+const ENDS = {
+  'another inventory action': (a) => a.p.clearPendingAction(),
+  'cooking on the same fire': (a) => FIRE_USE(a, I.RAW_SHRIMPS),
+  'lighting a log': (a) => a.now({ type: 'inventory_use_on', slot: a.slots().indexOf(I.TINDERBOX), itemId: I.TINDERBOX,
+    target: { kind: 'inventory', slot: a.slots().indexOf(I.LOGS), itemId: I.LOGS } }),
+  'a teleport being cast': (a) => a.p.setTeleporting(true),
+  'a move elsewhere': (a) => a.p.moveTo(new core.Location(3222, 3218, 0)),
+  'a forced move': forced,
+};
+for (const [end, act] of Object.entries(ENDS)) test(`polishing ends with ${end}, in the wait after walking up and between two bones`, async (t) => {
+  const items = ['GOBLIN_SKULL_IN_VINEGAR', 'BEAR_RIBS_IN_VINEGAR', 'RAW_SHRIMPS', 'LOGS', 'TINDERBOX'];
+  const potted = (a) => byName(items.slice(0, 2)).map(a.count);
+  /** Whether a bone went on the fire since the last look; food on it sounds the same. */
+  const begins = (a) => a.take().some((entry) => entry[0] === 'sound' && entry[1] === 2577) && !end.startsWith('cooking');
+  const a = actor(t, { [A.stageI]: 1 }, byName(items));
+  a.p.moveTo(new core.Location(FIRE_TILE[0] + 3, FIRE_TILE[1] - 1, 0));
+  a.tick(2);
+  await a.use(0, 'fire');
+  const from = a.p.getLocation().clone();
+  for (let i = 0; i < 6 && a.p.getLocation().equals(from); i++) a.tick();
+  a.tick(); // the op has come; the arrive delay's tick is next
+  assert.ok(!a.take().some((entry) => entry[0] === 'sound'), 'not begun');
+  await act(a);
+  const slots = potted(a);
+  a.tick(12);
+  assert.equal(begins(a), false, 'nothing begins');
+  assert.deepEqual([slots, potted(a), a.count(polishedOf('GOBLIN_SKULL')), a.count(polishedOf('BEAR_RIBS'))], [[1, 1], [1, 1], 0, 0], 'in the wait');
+  const b = actor(t, { [A.stageI]: 1 }, byName(items));
+  b.p.moveTo(new core.Location(FIRE_TILE[0], FIRE_TILE[1] - 1, 0));
+  b.tick(2);
+  await b.use(0, 'fire');
+  for (let i = 0; i < 12 && b.count(polishedOf('GOBLIN_SKULL')) === 0; i++) b.tick();
+  b.take();
+  await act(b);
+  b.tick(12);
+  assert.equal(begins(b), false, 'no other begins');
+  assert.deepEqual([b.count(polishedOf('GOBLIN_SKULL')), ...potted(b)], [1, 0, 1], 'after the first');
+});
+
+test('a use of a bone on the fire in the tick of the arrive delay is ignored, and nothing is polished on a teleport', async (t) => {
+  const useNow = (a) => {
+    const object = core.MapObjects.getPrivateArea(a.p, FIRE, new core.Location(...FIRE_TILE, 0));
+    return PM.emitItemOnObject({ player: a.p, object, objectId: FIRE, itemId: I.GOBLIN_SKULL_IN_VINEGAR, item: a.p.getInventory().getItems()[0], itemSlot: 0, location: {}, handled: false });
+  };
+  const animations = (a) => a.take().filter((entry) => entry[0] === 'anim' && entry[1] === 897).length;
+  const a = actor(t, { [A.stageI]: 1 }, byName(['GOBLIN_SKULL_IN_VINEGAR', 'BEAR_RIBS_IN_VINEGAR']));
+  a.p.moveTo(new core.Location(FIRE_TILE[0] + 3, FIRE_TILE[1] - 1, 0));
+  a.tick(2);
+  await a.use(0, 'fire');
+  let begun = 0;
+  for (let i = 0; i < 12 && !begun; i++) { a.tick(); begun = animations(a); }
+  assert.equal(begun, 1);
+  assert.equal(useNow(a), true);
+  assert.equal(animations(a), 0, 'the delay eats it');
+  const b = actor(t, { [A.stageI]: 1 }, byName(['GOBLIN_SKULL_IN_VINEGAR']));
+  b.p.moveTo(new core.Location(FIRE_TILE[0], FIRE_TILE[1] - 1, 0));
+  b.tick(2);
+  b.p.setTeleporting(true);
+  b.take();
+  useNow(b);
+  assert.equal(animations(b), 0);
+});
+
 const AWAY = [3222, 3218];
 const RUN_VARP = 173, SPELLBOOK = 218, VARROCK_TABLET = 8007;
 const whole = (a) => ({

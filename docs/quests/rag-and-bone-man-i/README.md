@@ -51,7 +51,9 @@ plugin tick by tick; a tick below is given with the first eight letters of its r
 - **Adding bones** (II t5467-t5476). One use adds every raw bone carried, one a tick, the used one first, synth 1741. An
   empty pot answers "You'll need to fill the pot with vinegar first." (I t885).
 - **Polishing** (II t5279-t5302). On a fire: animation 897 and synth 2577, three ticks later the polished bone and the
-  empty pot, a tick later the next bone. No Cooking experience.
+  empty pot, a tick later the next bone. No Cooking experience. The first animation comes two ticks after the last step
+  up to the fire (856ff56a t1171-t1173, 6d7bb68c t18948-t18950), and at once for a player already there (2f5a2889 t1543,
+  2b821256 t1693): live's arrive delay (`ArriveDelay.js`).
 - **Not sent.** varp 716 gains bit 2 as the bones are handed in (2f5a2889 t1593, 2b821256 t1749, 856ff56a t1241, 6d7bb68c
   t19049). The cache names no varbit there and nothing in the client is known to read it.
 - **Completion** (I t1451): 1 Quest Point, 500 Cooking and 500 Prayer XP, jingle 152. Closing the scroll goes straight on to his offer
@@ -80,7 +82,7 @@ Odd Old Man end for a player who is moved away, dies, is leaving with a teleport
 menu still open goes on to nothing, and quest II's offer after the scroll doesn't come (`Hold.RagAndBoneMan.js`). Each talk
 has a chatbox owner of its own. A box or menu of something else that has come over one ends it, stays, and closes or answers
 on its own continue. The pour menu does nothing in the same cases. Bones handed in by then are in, and the next talk ends the
-quest.
+quest. Polishing, and the wait before it, end the same way and with any other action.
 
 ## Findings
 

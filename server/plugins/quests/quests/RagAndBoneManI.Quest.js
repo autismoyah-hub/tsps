@@ -16,6 +16,7 @@ const { common: createCommon, ATTRIBUTE, OWN_DROP, STAGE_COMPLETE, STAGE_STARTED
 const { createJournal } = require("../ragandboneman/Journal.RagAndBoneMan");
 const { resumed } = require("../ragandboneman/Hold.RagAndBoneMan");
 const { createTalk } = require("../ragandboneman/Talk.RagAndBoneMan");
+const { ignoreInputWhenDue } = require("../../objects/ArriveDelay");
 const { createVinegar } = require("../ragandboneman/Vinegar.RagAndBoneMan");
 
 /** A bone in vinegar that a save from before the update left in the pot-boiler. */
@@ -93,6 +94,7 @@ module.exports = function registerRagAndBoneManIQuest(api) {
   api.onItemOnObject(vinegar.itemOnObject, { noted: false });
   api.onCustomEvent("player:interaction-cleared", vinegar.stop);
   api.onPlayerDisconnect(vinegar.stop);
+  ignoreInputWhenDue(api);
   api.onObjectInteraction("Wish-list", { Read: journal.readWishList });
   api.onCustomEvent("npc-drops:quest-item", questItem);
   api.onCustomEvent("npc-drops:roll", bonesLie);
