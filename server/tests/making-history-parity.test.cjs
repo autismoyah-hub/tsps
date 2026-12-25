@@ -763,3 +763,47 @@ test("Droalak and Melina are understood with Morytania legs 2 or better, as with
   }
   for (const legs of [null, "MORYTANIA_LEGS_1"]) assert.equal(await heard(DROALAK, legs), "Droalak: wooo wooo", String(legs));
 });
+
+// --- The quests in progress, newest first ----------------------------------------------------------------------
+
+const RECENT_VARBIT = 16741, LAST_STARTED_VARBIT = 16760, LAST_COMPLETED_VARBIT = 16767, MAKING_HISTORY_ID = 97, ENCHANTED_KEY_ID = 98, OTHER = 5;
+test("577cff7c ticks 1374, 1473, 1645, 98a0c03b, d189294a: each letter puts the quest first again, and its end The Enchanted Key", async (t) => {
+  for (const [name, first] of [["the letter", MAKING_HISTORY_ID], ["the King's reply", MAKING_HISTORY_ID], ["the finale", ENCHANTED_KEY_ID]]) {
+    const f = await reach(t, name), sender = f.player.getPacketSender();
+    f.player.setAttribute("quests:recent", [OTHER, MAKING_HISTORY_ID]);
+    const started = sender.getVarbit(LAST_STARTED_VARBIT);
+    await h.continueLine(f);
+    assert.equal(sender.getVarbit(RECENT_VARBIT), first, name);
+    assert.equal(sender.getVarbit(RECENT_VARBIT + 1), OTHER, name);
+    assert.equal(sender.getVarbit(LAST_STARTED_VARBIT), started, name);
+    if (first === ENCHANTED_KEY_ID) assert.equal(sender.getVarbit(LAST_COMPLETED_VARBIT), MAKING_HISTORY_ID);
+  }
+});
+
+for (const exit of ["continue", "unrelated close", "logout", "reset"]) {
+  test(`the eleventh dig and its dissolve box: ${exit}`, async (t) => {
+    const { sites } = require("../plugins/quests/makinghistory/data/enchanted-key.json");
+    const last = sites.at(-1);
+    const f = actor(t, { at: [last.x, last.y, 0], stage: COMPLETE, items: ["SPADE", "ENCHANTED_KEY"],
+      attributes: { "enchanted-key:order": sites.map((s) => s.key), "enchanted-key:treasures-found": 10 } });
+    const sender = f.player.getPacketSender();
+    assert.equal(sender.getVarbit(RECENT_VARBIT), ENCHANTED_KEY_ID);
+    await dig(f);
+    assert.equal(chatbox(f), 193);
+    assert.equal(sender.getVarbit(12393), 1);
+    if (exit === "unrelated close") {
+      sender.sendSubInterface((161 << 16) | 18, 259, 1);
+      sender.closeInterface(259);
+      assert.deepEqual([chatbox(f), sender.getVarbit(12393), sender.getVarbit(RECENT_VARBIT)], [193, 1, ENCHANTED_KEY_ID]);
+    }
+    if (exit === "logout") WAYS_OUT["logged out"](f);
+    else await h.continueLine(f);
+    assert.ok(!f.player.getAttribute("quests:recent").includes(ENCHANTED_KEY_ID));
+    assert.equal(f.player.getAttribute("quests:last-completed")[0], ENCHANTED_KEY_ID);
+    if (exit === "reset") {
+      require("../plugins/quests/QuestCommand.plugin")._test.questCommand({ player: f.player, parts: ["quest", "the_enchanted_key", "reset"] });
+      assert.notEqual(sender.getVarbit(LAST_COMPLETED_VARBIT), ENCHANTED_KEY_ID);
+      assert.ok(!f.player.getAttribute("quests:last-completed").includes(ENCHANTED_KEY_ID));
+    }
+  });
+}

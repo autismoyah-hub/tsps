@@ -1,6 +1,7 @@
 "use strict";
 
 const QuestRuntime = require("../QuestRuntime");
+const { markProgress } = require("../Recent.QuestRuntime");
 const { sites } = require("./data/enchanted-key.json");
 const ORDER_ATTRIBUTE = "enchanted-key:order";
 const FOUND_ATTRIBUTE = "enchanted-key:treasures-found";
@@ -42,6 +43,7 @@ const LAST_DISTANCE = new WeakMap();
 /** busy: set while the last treasure's box is up (local 1002311 ticks 2111-2115). */
 const BUSY_VARBIT = 12393;
 /** Players whose last treasure's box is open. */
+const ITEM_BOX = 193;
 const DISSOLVE_BOX = new WeakSet();
 let api;
 let core;
@@ -196,12 +198,23 @@ function dig({ player }) {
 function finishDissolveBox(player) {
   if (!DISSOLVE_BOX.delete(player)) return;
   player.getPacketSender().sendVarbit(BUSY_VARBIT, 0);
+  finishRow(player);
   QuestRuntime.refreshQuestList(player);
 }
+/** Out of the quests in progress and first of those last completed, as a quest's own completion goes (Recent.QuestRuntime.js). */
+function finishRow(player) {
+  api.emitCustomEvent("quest:stage-changed", { player, key: miniquest.key, quest: miniquest, previous: 1, stage: 2 });
+}
 /** The box closed any other way than its continue (Escape, walking away, another interface). */
-function dissolveBoxClosed({ player }) { if (player) finishDissolveBox(player); }
-function resetComparison({ player }) { LAST_DISTANCE.delete(player); DISSOLVE_BOX.delete(player); }
-/** Making History finished (or reset): the miniquest's row starts (or goes back) at once, not at the next login. */
+function dissolveBoxClosed({ player, interfaceId }) {
+  if (player && interfaceId === ITEM_BOX) finishDissolveBox(player);
+}
+
+function resetComparison({ player }) {
+  LAST_DISTANCE.delete(player);
+  if (DISSOLVE_BOX.delete(player)) finishRow(player);
+}
+
 function parentStageChanged({ player, key, stage: parentStage }) {
   if (key !== quest.key || !player) return;
   // Making History reset (::quest reset, reset-all): the route goes with it, so the miniquest is
@@ -212,6 +225,8 @@ function parentStageChanged({ player, key, stage: parentStage }) {
     LAST_DISTANCE.delete(player);
     player.getPacketSender().sendVarbit(LOCSTATUS_VARBIT, 0);
   }
+  if (parentStage === 0) api.emitCustomEvent("quest:stage-changed", { player, key: miniquest.key, quest: miniquest, previous: 1, stage: 0 });
+  else if (quest.isComplete(player) && !complete(player)) markProgress(api, player, miniquest);
   player.getPacketSender().sendVarbit(STATUS_VARBIT, stage(player));
   sync({ player });
   QuestRuntime.refreshQuestList(player);
@@ -237,6 +252,7 @@ function completeRoute(player) {
     if (held > 0) container.deleted(KEY, held, false);
   }
   sync({ player });
+  finishRow(player);
   QuestRuntime.refreshQuestList(player);
   return true;
 }
@@ -252,11 +268,15 @@ function setStageForCommand(player, value) {
     if (!quest.isComplete(player) || !route(player)) return;
     player.setAttribute(FOUND_ATTRIBUTE, sites.length);
     sync({ player });
+    finishRow(player);
     QuestRuntime.refreshQuestList(player);
     return;
   }
+  const previous = stage(player);
+  if (DISSOLVE_BOX.delete(player)) player.getPacketSender().sendVarbit(BUSY_VARBIT, 0);
   player.setAttribute(FOUND_ATTRIBUTE, 0);
   player.setAttribute(ORDER_ATTRIBUTE, []);
+  api.emitCustomEvent("quest:stage-changed", { player, key: miniquest.key, quest: miniquest, previous, stage: 0 });
   player.getPacketSender().sendVarbit(LOCSTATUS_VARBIT, 0).sendVarbit(STATUS_VARBIT, stage(player));
   QuestRuntime.refreshQuestList(player);
 }
