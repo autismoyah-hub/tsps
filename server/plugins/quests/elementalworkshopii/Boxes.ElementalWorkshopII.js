@@ -2,12 +2,16 @@
 const { taken } = require("../../world/Landing");
 
 /**
- * Elemental Workshop II's message and item boxes, lines and menus, the workbench's make menu.
+ * Elemental Workshop II's message and item boxes, lines and menus, the workbench's make menu, and busy (varbit 12393) while one is up.
  *
  * Each has an owner, so a Continue or a choice counts only while that box is still what the chat shows and its player has not
  * been taken away from it: dead, teleporting, in a forced move or moved elsewhere. Another feature's box in its place, a window or
  * a creation menu opened over it, or a prompt for an amount or a name ends it and is left as it is. Ours: no public recording
  * shows any of these. A walk closes the chat by itself.
+ *
+ * Live says busy from the box to its answer, and through it when another follows on the same tick (rsprox.com
+ * a1475de85bcb4b23befb314fd5aed33f t1272-1277, t272-281). For a box that a click on a loc opens at once it says so a tick after
+ * the box (t348-349, t747-748, t1279 is a tick after its pull), for any other with it (t272, t836, t1028).
  */
 const MAIN_MODAL = (161 << 16) | 16; // toplevel_osrs_stretch:mainmodal
 const CHAT_MODAL = (162 << 16) | 568; // chatbox:chatmodal
@@ -15,12 +19,14 @@ const CREATION_MENU = 270; // skillmulti
 /** Mount types that take the place of what is open; an overlay leaves it. */
 const MODAL_TYPES = new Set([0, 3]);
 
-module.exports = function createBoxes(api) {
+module.exports = function createBoxes(api, { isHeld }) {
   const { ActionDialogue, CreationMenu, DialogueChainBuilder, OptionDialogue, Task, TaskManager } = api.core;
   /** Player -> their latest box: { player, owner, serial, prompts, under }. */
   const latest = new WeakMap();
   /** Player -> the workbench's make menu: { player, creation, serial, at, prompts, under }. */
   const making = new WeakMap();
+  /** Whether a click on a loc or an NPC is being answered right now. */
+  let clicked = false;
 
   const gone = (player) => taken(player) || player.isRegistered?.() === false || player.getForceMovement() != null;
   /** The answers an amount or a name prompt is waiting to give. */
@@ -50,6 +56,32 @@ module.exports = function createBoxes(api) {
   const makingOver = (menu) => !makingUp(menu) || gone(menu.player) || menu.serial !== menu.player.getTeleportSerial()
     || !menu.player.getLocation().equals(menu.at) || covered(menu) || prompted(menu);
 
+  // ---- Busy ----
+
+  /** Takes busy off, unless a machine, a box or a window keeps it on: a window's own close does it. */
+  function idle(player) {
+    const box = latest.get(player), menu = making.get(player);
+    if (isHeld(player) || (box && up(box)) || (menu && makingUp(menu)) || player.getInterfaceId() > 0) return;
+    player.getPacketSender().setBusyModal(false);
+  }
+
+  /** Busy while `still()`: now, or a tick from now for what a click on a loc has opened. */
+  function busy(player, still) {
+    if (!clicked) return void player.getPacketSender().setBusyModal(true);
+    const task = new Task(1, false);
+    task.execute = () => {
+      task.stop();
+      if (still()) player.getPacketSender().setBusyModal(true);
+    };
+    TaskManager.submit(task);
+  }
+
+  /** One of the quest's windows, busy while it is open; its close, by any route, ends that (PacketSender.setBusyModal). */
+  function openWindow(player, id) {
+    player.getPacketSender().sendInterface(id);
+    busy(player, () => player.getInterfaceId() === id);
+  }
+
   // ---- Boxes ----
 
   /** Closes the box and its chain, and nothing that has come in their place. */
@@ -57,13 +89,17 @@ module.exports = function createBoxes(api) {
     const { player, owner } = box, manager = player.getDialogueManager();
     if (up(box)) player.getPacketSender().closeChatboxFor(owner);
     if (manager.getOwner() === owner) manager.reset();
+    idle(player);
   }
 
-  /** The box's Continue or choice: closed, then `then` if it was still theirs to answer. */
+  /** The box's Continue or choice: closed, then `then` if it was still theirs to answer. Busy lasts through what `then` opens. */
   function answer(box, then) {
-    const stale = over(box);
-    close(box);
-    if (!stale) then?.();
+    const { player } = box, stale = over(box);
+    player.getPacketSender().holdBusyModal(() => {
+      close(box);
+      if (!stale) then?.();
+    });
+    idle(player);
   }
 
   /** `look` on every tick until it is done: for what comes over a box without a word, a prompt, a move or another's box. */
@@ -78,6 +114,7 @@ module.exports = function createBoxes(api) {
     const box = { ...asOpened(player), owner: {} };
     latest.set(player, box);
     player.getDialogueManager().startDialogues(entry(box), box.owner);
+    busy(player, () => up(box));
     everyTick(box.owner, () => {
       const sender = player.getPacketSender();
       // Gone from the chat with the menu that took its place: the sender still has it down as open.
@@ -97,6 +134,7 @@ module.exports = function createBoxes(api) {
     if (making.get(player) === menu) making.delete(player);
     if (makingUp(menu)) player.getPacketSender().closeCreationMenu();
     else if (player.getCreationMenu() === creation) player.setCreationMenu(null);
+    idle(player);
   }
 
   /** A make menu of `items`; `choose(item, amount)` for a choice made with it still up and its player still there. */
@@ -105,6 +143,7 @@ module.exports = function createBoxes(api) {
     const creation = menu.creation = new CreationMenu(title, items, { execute(itemId, amount) { endMaking(menu); choose(itemId, amount); } }, options);
     player.getPacketSender().sendCreationMenu(creation);
     making.set(player, menu);
+    busy(player, () => makingUp(menu));
     everyTick(menu, () => {
       if (making.get(player) !== menu) return false;
       if (makingOver(menu)) endMaking(menu);
@@ -120,6 +159,12 @@ module.exports = function createBoxes(api) {
     const box = latest.get(player), menu = making.get(player);
     if (box && player.getDialogueManager().getOwner() === box.owner && over(box)) close(box);
     if (menu && makingOver(menu)) endMaking(menu);
+  }
+
+  /** "interface:closed": a box closed by something else, such as a click in the pack, is no longer busy. */
+  function closed({ player }) {
+    const box = latest.get(player);
+    if (box && player.getPacketSender().isBusyModal() && !up(box)) idle(player);
   }
 
   /**
@@ -153,8 +198,16 @@ module.exports = function createBoxes(api) {
       .add(new OptionDialogue(0, { executeOption: (option) => answer(box, () => choose(Number(option))) }, ...options).setTitle(title))),
     make: openMaking,
     clear,
+    idle,
+    openWindow,
+    /** A handler of a click on a loc or an NPC: the client is told busy a tick after what it opens. */
+    fromClick: (handler) => (event) => {
+      clicked = true;
+      try { return handler(event); } finally { clicked = false; }
+    },
     register() {
       api.onCustomEvent("interface:opened", windowOpened);
+      api.onCustomEvent("interface:closed", closed);
       api.onCustomEvent("player:input", answered);
     },
   };

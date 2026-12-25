@@ -125,6 +125,47 @@ test("a window, creation menu or prompt over a box ends the box and stays", asyn
   }
 });
 
+test("busy from each box to its answer: a tick after one a loc opens, with one the pack opens, and on through the next (t263-270, t272-281, t691-699)", async (t) => {
+  const busy = (f) => f.log.filter(([, line]) => line.startsWith("busy")).map(([, line]) => line);
+  const start = await BOXES["the quest's start"].open(t);
+  const [opened] = start.log.find(([, line]) => line === "open 219");
+  e.tick(start);
+  assert.deepEqual(start.log.filter(([, line]) => line.startsWith("busy")), [[opened + 1, "busy=1"]]);
+  await answerOf(start, 1)();
+  assert.equal(chatbox(start), 193);
+  await answerOf(start)();
+  assert.deepEqual(busy(start), ["busy=1", "busy=0"]);
+
+  const book = await BOXES["the book's bookmark"].open(t);
+  assert.deepEqual(busy(book), ["busy=1"]);
+  await answerOf(book)();
+  assert.deepEqual([book.p.getInterfaceId(), e.bit(book, "busy")], [392, 1], "through to the book");
+  await book.connection.dispatch([{ type: "interface_close" }], true);
+  assert.equal(e.bit(book, "busy"), 0);
+
+  // However else it goes: another's box in its place, a click in the pack, a walk, a death.
+  for (const leave of [FOREIGN[229], (f) => e.pack(f, I.BRONZE_DAGGER, "Drop"), (f) => e.walk(f, 1952, 5150), EXITS.death]) {
+    const f = await BOXES["the schematics"].open(t);
+    f.p.getInventory().adds(I.BRONZE_DAGGER, 1);
+    e.tick(f);
+    assert.equal(e.bit(f, "busy"), 1);
+    await leave(f);
+    e.tick(f, 2);
+    assert.equal(e.bit(f, "busy"), 0);
+  }
+});
+
+test("a last box with nothing after it closes no window opened over it", async (t) => {
+  const f = await e.below(t);
+  e.stand(f, 1949, 5160);
+  await e.click(f, ...e.LOCS.INLET);
+  e.until(f, "box You open the valve");
+  const answer = answerOf(f);
+  f.p.getBank(0).open();
+  await answer();
+  assert.ok(WINDOWS["the bank"][1](f));
+});
+
 test("a walk or Escape closes a box, and its answer then gives nothing", async (t) => {
   for (const leave of [(f) => e.walk(f, 1952, 5150), (f) => f.connection.dispatch([{ type: "interface_close" }])]) {
     const f = await BOXES["the schematics"].open(t), answer = answerOf(f, 1);
@@ -167,6 +208,16 @@ async function making(t) {
   return f;
 }
 const made = (f) => holds(f, I.CRANE_CLAW) > 0 || f.log.some(([, line]) => line === "anim 896");
+
+test("the workbench's menu is busy from a tick after it to the choice, and makes the item (f0b763e5 t897-908)", async (t) => {
+  const f = await making(t), [opened] = f.log.find(([, line]) => line === "open 270");
+  e.tick(f, 2);
+  assert.deepEqual(f.log.filter(([, line]) => line.startsWith("busy")), [[opened + 1, "busy=1"]]);
+  await f.choose();
+  assert.equal(e.bit(f, "busy"), 0);
+  e.tick(f, 3);
+  assert.equal(holds(f, I.CRANE_CLAW), 1);
+});
 
 test("a box, window, menu or prompt over the workbench's menu ends it: a choice left over makes nothing and closes nothing", async (t) => {
   const COVERS = { ...Object.fromEntries(Object.entries(FOREIGN).map(([group, send]) => [group, [send, (f) => e.mounted(f) === Number(group) && chatbox(f) === Number(group)]])), ...WINDOWS };

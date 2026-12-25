@@ -33,10 +33,10 @@ module.exports = function registerElementalWorkshopIIQuest(api) {
   const { holdsHammer } = require("../../items/Hammers");
   const { ignoreInputWhenDue } = require("../../objects/ArriveDelay");
   const { died } = require("../../world/Landing");
-  const Hold = require("../elementalworkshopii/Hold.ElementalWorkshopII")(api, { idle: (player) => player.getPacketSender().setBusyModal(false) });
+  const Hold = require("../elementalworkshopii/Hold.ElementalWorkshopII")(api, { idle: (player) => Boxes.idle(player) });
   const { hold, isHeld, away } = Hold;
   const { ownsAnywhere } = require("../OwnedItems.Quests");
-  const Boxes = require("../elementalworkshopii/Boxes.ElementalWorkshopII")(api);
+  const Boxes = require("../elementalworkshopii/Boxes.ElementalWorkshopII")(api, { isHeld });
   const I = api.core.ItemIdentifiers;
   const O = api.core.ObjectIdentifiers;
 
@@ -549,7 +549,7 @@ module.exports = function registerElementalWorkshopIIQuest(api) {
     const packet = player.getPacketSender();
     DATA.note.forEach((text, index) => packet.sendString(text, (222 << 16) | (index + 1)));
     packet.sendInterfaceScript(2524, [-1, -1]);
-    packet.sendInterface(222);
+    Boxes.openWindow(player, 222);
     if (stage(player) === STAGE.BOOK_READ) {
       setMachine(player, VARBIT.HIDE_KEY, 1);
       quest.setStage(player, STAGE.NOTE_READ);
@@ -563,7 +563,7 @@ module.exports = function registerElementalWorkshopIIQuest(api) {
   /** elem2_maintenance_scroll (466), as tick 1340 opens it. */
   function readLeverSchematic(player) {
     player.getPacketSender().sendInterfaceScript(2524, [-1, -1]);
-    player.getPacketSender().sendInterface(466);
+    Boxes.openWindow(player, 466);
   }
 
   // ==========================================================================
@@ -931,7 +931,7 @@ module.exports = function registerElementalWorkshopIIQuest(api) {
     packet.sendConfig(261, 0);
     packet.sendConfig(262, 3 - fitted.length);
     packet.sendInterfaceScript(2524, [2299666, 200]);
-    packet.sendInterface(JUNCTION_WINDOW);
+    Boxes.openWindow(player, JUNCTION_WINDOW);
   }
 
   /** Ticks 526-536: an inlet, then its other end. */
@@ -976,8 +976,10 @@ module.exports = function registerElementalWorkshopIIQuest(api) {
     // The client may have closed it by itself: it sends its close on this tick in both. Anything opened since (a window, a menu,
     // a prompt, a chatbox) stays, and a player who has left the box, or is walking off, says nothing.
     if (!atJunction(player, visit) || player.getMovementQueue().hasPendingWork() || packet.getInterruptibleInterfaceOpens() !== opens || !Boxes.clear(player, JUNCTION_WINDOW)) return;
-    if (player.getInterfaceId() === JUNCTION_WINDOW) packet.sendInterfaceRemoval();
-    playerLine(player, line("into-the-workshop-connecting-the-junction-box-pipes"));
+    packet.holdBusyModal(() => {
+      if (player.getInterfaceId() === JUNCTION_WINDOW) packet.sendInterfaceRemoval();
+      playerLine(player, line("into-the-workshop-connecting-the-junction-box-pipes"));
+    });
   }
 
   /**
@@ -1788,10 +1790,10 @@ module.exports = function registerElementalWorkshopIIQuest(api) {
   api.onCustomEvent("door:toggle", mindDoorToggle);
   api.onObjectRoute(routeAdjacentObjectUse);
   api.onObjectRoute(routeToPin);
-  api.onObjectInteraction(handleObjectInteraction);
-  api.onItemOnObject(handleItemOnObject);
-  api.onItemOnNpc(handleItemOnNpc);
-  api.onNpcInteraction(handleNpcInteraction);
+  api.onObjectInteraction(Boxes.fromClick(handleObjectInteraction));
+  api.onItemOnObject(Boxes.fromClick(handleItemOnObject));
+  api.onItemOnNpc(Boxes.fromClick(handleItemOnNpc));
+  api.onNpcInteraction(Boxes.fromClick(handleNpcInteraction));
   api.onItemAction(handleItemAction);
   api.onInterfaceActionClick(clickJunction);
   Boxes.register();
