@@ -1174,6 +1174,8 @@ module.exports = function registerShadowsOfCustodiaQuest(api) {
     questPoints: 2,
     completionJingleId: 153,
     scrollItemId: ItemIdentifiers.ANTLER_GUARD, // 31081, the completed-scroll icon (capture 4190)
+    scrollItemZoom: 400, // rsprox.com 55eb951085de40f1bdfe8a34ded7649e tick 8078
+    scrollItemPosition: [78, 128],
     xpRewards: [
       { skillId: Skill.SLAYER.getIndex(), amount: 10000, label: "Slayer" },
       { skillId: Skill.HUNTER.getIndex(), amount: 4000, label: "Hunter" },
