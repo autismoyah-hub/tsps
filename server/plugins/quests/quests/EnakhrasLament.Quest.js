@@ -84,7 +84,7 @@ module.exports = function registerEnakhrasLamentQuest(api) {
   const { createDarkRoom } = require("../enakhraslament/DarkRoom.EnakhrasLament");
   const { createBoneguards } = require("../enakhraslament/Boneguards.EnakhrasLament");
   const { createFallScene } = require("../enakhraslament/FallScene.EnakhrasLament");
-  const { died, aboard } = require("../../world/Landing.js");
+  const { died, aboard, onTheWay } = require("../../world/Landing.js");
   const { ownsAnywhere } = require("../OwnedItems.Quests");
   const { createTalkGuard, stays } = require("../enakhraslament/Talk.EnakhrasLament");
   const { chatUp } = require("../enakhraslament/SceneChat.EnakhrasLament");
@@ -1956,9 +1956,9 @@ module.exports = function registerEnakhrasLamentQuest(api) {
       if (placed >= 3) {
         advanceTo(player, STAGE_WALL_BUILT);
         // 4255 and 5347: Enakhra cries out the tick after.
-        const stillThere = aboard(player);
+        const stillThere = aboard(player), notMoved = onTheWay(player);
         TaskManager.submit(new CountdownTask(player, 1, () => {
-          if (!player.isRegistered() || !stillThere() || chatUp(player)) return;
+          if (!player.isRegistered() || !stillThere() || !notMoved() || chatUp(player)) return;
           startTranscript(api, player, ENAKHRA_NPC_ID, PAGE, "middle-floor-of-enakhra-s-temple-finishing-the-wall");
         }));
       }
@@ -2106,12 +2106,12 @@ module.exports = function registerEnakhrasLamentQuest(api) {
     playFeedback(player, { animation: PICK_UP_ANIMATION });
     player.getPacketSender().sendVarbit(VARBIT_BUSY, 1);
     takingRubble.add(player);
-    const stillThere = aboard(player);
+    const stillThere = aboard(player), notMoved = onTheWay(player);
     TaskManager.submit(new CountdownTask(player, 1, () => {
       takingRubble.delete(player);
       if (!player.isRegistered()) return;
       player.getPacketSender().sendVarbit(VARBIT_BUSY, 0);
-      if (!stillThere()) return;
+      if (!stillThere() || !notMoved()) return;
       if (chatUp(player)) { // another chat: the stone stays
         player.performAnimation(new Animation(-1));
         return;

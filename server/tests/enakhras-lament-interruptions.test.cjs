@@ -53,7 +53,7 @@ const TIMED = {
 };
 for (const [name, [scene, start, come, all, none, casting]] of Object.entries(TIMED)) {
   test(`${name}: not for one who has left in the tick before it, and once for one who has not`, async (t) => {
-    const LEAVING = { ...TELEPORTS, 'moved away': null, death: die, logout };
+    const LEAVING = { ...TELEPORTS, 'moved away': null, 'moved away and back': null, death: die, logout };
     for (const [label, exit] of Object.entries({ 'no click': null, ...CLICKS, ...LEAVING })) {
       const f = await started(t, { ...scene, async start(actor) {
         equip(actor);
@@ -62,7 +62,9 @@ for (const [name, [scene, start, come, all, none, casting]] of Object.entries(TI
         await start(actor);
       } });
       const early = come(f);
-      if (label === 'moved away') f.player.moveTo(new h.core.Location(...LUMBRIDGE));
+      const at = where(f);
+      if (label.startsWith('moved away')) f.player.moveTo(new h.core.Location(...LUMBRIDGE));
+      if (label === 'moved away and back') f.player.moveTo(new h.core.Location(...at));
       if (exit === die || exit === logout) exit(f);
       else if (exit) await send(f, exit(f));
       if (label === 'logout') f.player.isRegistered = () => false;
