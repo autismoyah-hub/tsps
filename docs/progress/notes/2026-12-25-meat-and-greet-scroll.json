@@ -1,0 +1,8 @@
+{
+  "item": "Quests/Meat and Greet",
+  "note": "2026-12-25, branch fix/meat-and-greet-rsprox-parity: the reward scroll draws the kebab at zoom 400 with \"Access to Emelio's Kebab\" and \"Shop\" on two lines, and jingle 152 plays (d53c688b24434f6e8f477502f0e8de91 t2645, 464c82fd0640467b905888cfb0ad4607 t1412). Checked by server/tests/meat-and-greet-scroll.test.cjs.",
+  "implementedIn": [
+    "server/plugins/quests/quests/MeatAndGreet.Quest.js",
+    "server/tests/meat-and-greet-scroll.test.cjs"
+  ]
+}

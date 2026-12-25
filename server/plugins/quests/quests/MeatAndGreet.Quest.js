@@ -115,6 +115,7 @@ module.exports = function registerMeatAndGreetQuest(api) {
   const OLD_BITS_ATTRIBUTE = "quest.meat_and_greet.bits";
   const OLD_RECIPE_ATTRIBUTE = "quest.meat_and_greet.recipe";
   const STAGE_VERSION = 1;
+  const COMPLETION_JINGLE = 152; // quest complete 1
 
   // The spice box keypad (interface 888, clientscript 7374) and its code, as captured.
   const KEYPAD_INTERFACE = 888;
@@ -1343,7 +1344,10 @@ module.exports = function registerMeatAndGreetQuest(api) {
     questPoints: 1,
     xpRewards: [{ skillId: Skill.COOKING.getIndex(), amount: 8000, label: "Cooking" }],
     scrollItemId: TEST_KEBAB_ITEM_ID,
-    otherRewards: ["Access to Emelio's Kebab Shop"],
+    scrollItemZoom: 400,
+    scrollItemPosition: [78, 127],
+    otherRewards: ["Access to Emelio's Kebab", "Shop"],
+    completionJingleId: COMPLETION_JINGLE,
     buildJournal,
     onReward: grantReward,
   });
