@@ -174,18 +174,16 @@ module.exports = function attachTinsay(api, t) {
         if (t.handsIn(event, ITEM.STUFFED_MONKEY)) event.box = { items: [ITEM.STUFFED_MONKEY] };
         return;
       case EATS_SANDWICH:
-        t.later(player, 1, () => t.npcAnimation(npc, EAT));
-        event.wait = t.hold(event, 5);
+        event.wait = t.hold(event, 5, t.inPause(event, 1, () => t.npcAnimation(npc, EAT)));
         return;
       case PERFECT_BONES_BOX:
         if (!t.handsIn(event, ITEM.MARINATED_BONES)) return;
         t.take(player, ITEM.MARINATED_BONES);
         t.raise(player, KEY.TINSAY, TINSAY.DONE);
-        event.box = { items: [ITEM.MARINATED_BONES], pauseTicks: 9 };
+        event.box = { items: [ITEM.MARINATED_BONES], pauseTicks: 9, onPause: t.inPause(event, 2, () => t.npcAnimation(npc, RETCH)) };
         event.after = () => {
           t.npcAnimation(npc, EAT);
           player.getPacketSender().sendJingle(BONES_JINGLE, 0);
-          t.later(player, 2, () => t.npcAnimation(npc, RETCH));
         };
         return;
       case BURNT_BONES_BACK:

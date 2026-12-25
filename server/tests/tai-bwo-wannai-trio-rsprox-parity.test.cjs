@@ -517,6 +517,25 @@ for (const win of [false, true]) test(`moved away on any tick of ${win ? "the wi
   }
 });
 
+for (const win of [false, true]) for (const close of [true, false]) test(`another box ${close ? "opened as the talk is closed" : "in the talk's place"} on any tick of ${win ? "the win" : "a watched hunt"}: the hunt is off, that box stays, and it can be watched again`, async (t) => {
+  for (let tick = 0; tick < (win ? 30 : 25); tick++) {
+    const f = await setOff(t, { win }), before = state(f, "tamayu");
+    pass(f, tick);
+    if (close) f.player.getPacketSender().sendInterfaceRemoval();
+    const box = new h.core.StatementDialogue(0, "Something else altogether."), dialogues = f.player.getDialogueManager();
+    dialogues.startDialogues(new h.core.DialogueChainBuilder().add(box));
+    const mark = marks(f);
+    pass(f, 25);
+    assert.deepEqual(heardSince(f, mark), [], `tick ${tick}`);
+    assert.ok(dialogues.getCurrent() === box && f.player.getPacketSender().getChatboxGroupId() >= 0, `tick ${tick}: the box stays`);
+    assert.deepEqual([at(f), state(f, "tamayu"), f.player.getPrivateArea()], [BY_TAMAYU, before, null], `tick ${tick}`);
+    assert.equal(f.player.getMovementQueue().isMovementBlocked?.() ?? false, false);
+    await h.continueLine(f);
+    pass(f, 5);
+    assert.equal(h.shown(f), null);
+  }
+});
+
 const WHIP = 4151;
 for (const win of [false, true]) test(`a real death on any tick of ${win ? "the win" : "a watched hunt"}: silence, the grave where the player set off, and nothing counted`, async (t) => {
   for (let tick = 0; tick < (win ? 30 : 25); tick++) {

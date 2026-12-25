@@ -73,11 +73,16 @@ module.exports = function createTalks(api, t) {
     carried(event) {
       talkOf(event).serial = serial(event.player);
     },
-    /** A check for later: whether the talk of `event` still goes on, with its player there. */
+    /**
+     * A check for later: whether the talk of `event` still goes on, with its player there. Its own chat, not any: another
+     * dialogue opened since has another owner (`t.play` starts each talk with one of its own).
+     */
     going(event) {
       const { player } = event;
       const talk = talkOf(event);
-      return () => player.getDialogueManager().isActive() && latest.get(player) === talk && !lost(player, talk);
+      const dialogues = player.getDialogueManager();
+      const owner = dialogues.getOwner();
+      return () => dialogues.isActive() && dialogues.getOwner() === owner && latest.get(player) === talk && !lost(player, talk);
     },
     /** The same for whether it has lost its player (moved, teleporting or dead), the talk open or not. */
     lost(event) {

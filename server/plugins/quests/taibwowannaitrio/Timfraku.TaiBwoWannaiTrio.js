@@ -177,7 +177,7 @@ module.exports = function attachTimfraku(api, t) {
   function afterScroll(player, npc) {
     const stillThere = aboard(player);
     afterCompletionScroll(player, () => {
-      if (stillThere() && !t.leaving(player)) t.play(player, NPC.TIMFRAKU, VARIANT.REWARD, rewardTail, npc);
+      if (stillThere() && !t.leaving(player) && !player.getDialogueManager().isActive()) t.play(player, NPC.TIMFRAKU, VARIANT.REWARD, rewardTail, npc);
     });
   }
 

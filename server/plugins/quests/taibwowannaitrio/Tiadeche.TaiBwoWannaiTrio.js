@@ -186,9 +186,13 @@ module.exports = function attachTiadeche(api, t) {
     event.handled = true;
   }
 
-  t.pauseAfter("Tiadeche", "As you say, Bwana.", 12, ({ player, npc }) => {
+  t.pauseAfter("Tiadeche", "As you say, Bwana.", 12, (event) => {
+    const { player, npc } = event;
+    const going = t.talks.going(event);
     player.sendMessage("Tiadeche attempts to use the Karambwan vessel.");
-    t.later(player, 2, () => t.npcAnimation(npc, OCTOPUS_POT));
+    t.later(player, 2, () => {
+      if (going()) t.npcAnimation(npc, OCTOPUS_POT);
+    });
   });
 
   api.onNpcInteraction("Tiadeche", { "Talk-to": talk });

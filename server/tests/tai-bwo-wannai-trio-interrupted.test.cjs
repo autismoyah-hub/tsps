@@ -290,6 +290,76 @@ for (const [name, scene, back, box] of [
   }
 });
 
+/** An unrelated one-line box, as another plugin opens one; the check returned is whether it is still the one up. */
+function openOther(f) {
+  const box = new h.core.StatementDialogue(0, "Something else altogether."), dialogues = f.player.getDialogueManager();
+  dialogues.startDialogues(new h.core.DialogueChainBuilder().add(box));
+  const group = f.player.getPacketSender().getChatboxGroupId();
+  assert.ok(group >= 0);
+  return () => dialogues.getCurrent() === box && f.player.getPacketSender().getChatboxGroupId() === group;
+}
+/** The held steps: the scene, the line or box before the pause, its ticks, and what comes back to the pack. */
+for (const [name, scene, last, ticks, back] of [
+  ["Timfraku concentrates", { npc: TIMFRAKU, stage: 1 }, "Then it must be true.", 4],
+  ["Lubufu thinks", SCENES["the apprentice's vessel"], "My, you're keen aren't you?", 3],
+  ["Tiadeche tries the vessel", SCENES["Tiadeche's catch"], "As you say, Bwana.", 12],
+  ["Tiadeche tries the empty vessel", SCENES["Tiadeche's empty vessel"], "As you say, Bwana.", 12, VESSEL],
+  ["Tinsay mutters", { npc: TINSAY }, "Right ... what do you need?", 4],
+  ["Tinsay drinks", SCENES["the rum"], "You hand Tinsay the sliced bananas in Karamjan rum.", 4],
+  ["Tinsay thinks", SCENES["the rum"], "I'm thinking...", 4],
+  ["Tinsay eats the sandwich", SCENES["the sandwich"], "You hand Tinsay the seaweed in monkey skin sandwich.", 5],
+  ["Tinsay eats the bones", SCENES["the marinated bones, the last of the three"], "You hand Tinsay the burnt Jogre bones marinated in Karambwanji.", 9],
+  ["Tinsay studies the vessel", SCENES["the vessel studied"], "You hand over the Karambwan vessel to Tinsay.", 4, BAITED],
+  ["Tamayu drinks", SCENES["the potion"], "Thank you Bwana. Now I must prepare for my next hunt.", 4],
+  ["Tamayu skins the monkey", SCENES["the monkey"], "You hand over the monkey corpse to Tamayu.", 4, CORPSE],
+]) test(`${name}: closed there or on any tick of the pause and another box opened at once, nothing of it happens and that box stays`, async (t) => {
+  let paused = 0;
+  for (const close of [true, false]) for (let at = -1; at < ticks; at++) {
+    const over = [], f = begin({ after: (leave) => over.push(leave) }, scene), where = `${close ? "closed" : "replaced"}, tick ${at}`;
+    await start(f, scene);
+    for (let i = 0; i < 40 && h.shown(f)?.text !== last; i++) await step(f);
+    assert.equal(h.shown(f)?.text, last, name);
+    if (at >= 0) {
+      const group = f.player.getPacketSender().getChatboxGroupId();
+      await send(f, { type: "dialogue_continue", widgetId: (group << 16) | ([231, 217].includes(group) ? 5 : 0), childIndex: -1 });
+      for (let i = 0; i < 2 && h.shown(f)?.text === last; i++) h.tick(f); // taken up by the next tick at the latest
+      h.ticks(f, at);
+      if (h.shown(f)) { over[0](); break; } // the pause is over
+      paused++;
+    }
+    const gestures = [], animate = f.partner.performAnimation;
+    f.partner.performAnimation = (animation) => gestures.push(animation.getId());
+    if (close) f.player.getPacketSender().sendInterfaceRemoval();
+    const stays = openOther(f);
+    const keys = ["tiadeche", "tinsay", "tamayu", "lubufu", "agility", "spear", "karambwan"], all = () => [stage(f), ...keys.map((key) => state(f, key))];
+    const [was, sent, messages] = [all(), f.sent.length, f.messages.length];
+    h.ticks(f, 25);
+    f.partner.performAnimation = animate;
+    assert.ok(stays(), where);
+    assert.deepEqual(all(), was, where);
+    assert.deepEqual([gestures, f.sent.slice(sent), f.messages.slice(messages)], [[], [], []], where);
+    assert.deepEqual([MANUAL, SKIN, MONKEY_BONES].map((id) => owned(f, id)), [0, 0, 0], where);
+    if (back) assert.equal(owned(f, back), 1, where);
+    await h.continueLine(f);
+    h.ticks(f, 5);
+    assert.deepEqual([h.shown(f), f.player.getDialogueManager().isActive(), all()], [null, false, was], `${where}: nor once that is closed`);
+    over[0]();
+  }
+  assert.ok(paused >= 2 * (ticks - 1), `${paused} ticks of the pause tried`);
+});
+
+test("the scroll closed and another box opened at once: that box stays, and Timfraku's menu does not come", async (t) => {
+  for (const before of [true, false]) {
+    const f = await toScroll(t);
+    if (before) openOther(f); // over the rating; Escape closes the lot
+    await send(f, { type: "interface_close" });
+    h.tick(f); // the turn Escape is taken up on, Timfraku's line with it
+    const stays = openOther(f);
+    h.ticks(f, 25);
+    assert.ok(stays());
+  }
+});
+
 /** Timfraku's reward up to the open scroll. */
 async function toScroll(t) {
   const f = begin(t, SCENES["the reward"]);
@@ -407,7 +477,7 @@ for (const [when, values] of [
   }
 });
 
-test("Tinsay writes another manual for one lost, and only one: a second vessel used while he studies the first stays with the player", async (t) => {
+test("Tinsay writes another manual for one lost, and only one: a second vessel used while he studies the first brings that one back", async (t) => {
   for (let wait = 0; wait < 6; wait++) {
     const f = begin(t, { npc: TINSAY, items: [VESSEL, BAITED], attributes: { tinsay: 7, tiadeche: 5 } });
     await start(f, {}, VESSEL);
@@ -416,7 +486,7 @@ test("Tinsay writes another manual for one lost, and only one: a second vessel u
     h.ticks(f, wait);
     await start(f, {}, BAITED);
     await finish(f);
-    assert.deepEqual([owned(f, VESSEL), owned(f, BAITED), owned(f, MANUAL)], [0, 1, 1], `${wait} ticks on`);
+    assert.deepEqual([owned(f, VESSEL), owned(f, BAITED), owned(f, MANUAL)], wait < 3 ? [1, 0, 1] : [0, 1, 1], `${wait} ticks on`);
   }
 });
 
@@ -435,7 +505,7 @@ for (const ending of ["continued", "walked away from"]) test(`Tinsay: a second v
     if (ending === "walked away from") await move(f, -1, 0);
     await finish(f);
     h.ticks(f, 10);
-    assert.deepEqual([owned(f, VESSEL), owned(f, BAITED), owned(f, MANUAL), state(f, "tiadeche")], [0, 1, 1, 5], `${wait} ticks on`);
+    assert.deepEqual([owned(f, VESSEL), owned(f, BAITED), owned(f, MANUAL), state(f, "tiadeche")], ending === "continued" ? [1, 0, 1, 5] : [1, 1, 0, 4], `${wait} ticks on`);
   }
 });
 
