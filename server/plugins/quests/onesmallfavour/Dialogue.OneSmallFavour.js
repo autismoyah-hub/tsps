@@ -44,6 +44,7 @@ module.exports = function attachDialogue(api, osf) {
 
   function variantFor(player, npcId, stage) {
     const holds = (itemId, count = 1) => has(player, itemId, count);
+    const lost = (itemId) => !owns(player, itemId);
     if (stage <= 0) return npcId === NPC.YANNI ? "starting-up-speaking-to-yanni-salika" : null;
 
     if (npcId === NPC.YANNI) {
@@ -54,14 +55,14 @@ module.exports = function attachDialogue(api, osf) {
     if (NPC.FORESTERS.has(npcId)) {
       const ask = `${A}asking-jungle-forester-for-red-mahogany`;
       if (stage === STAGE.STARTED) return ask;
-      if (stage < STAGE.BRIAN) return holds(ITEM.BLUNT_AXE) ? `${ask}-returning-to-the-jungle-forester-without-completing-the-favour`
-        : `${ask}-returning-to-the-jungle-forester-after-losing-the-blunt-axe`;
+      if (stage < STAGE.BRIAN) return lost(ITEM.BLUNT_AXE) ? `${ask}-returning-to-the-jungle-forester-after-losing-the-blunt-axe`
+        : `${ask}-returning-to-the-jungle-forester-without-completing-the-favour`;
       if (stage < STAGE.WITNESS) return `${ask}-returning-to-the-jungle-forester-without-completing-the-favour`;
       // Brian's box hands the axe over before its continue moves 265 to 270; a player who closed it there still holds the axe.
       if (stage === STAGE.WITNESS || stage === STAGE.SHARP_AXE) return holds(ITEM.SHARPENED_AXE) ? `${B}jungle-forester-with-the-sharpened-axe`
         : `${ask}-returning-to-the-jungle-forester-without-completing-the-favour`;
-      if (stage === STAGE.MAHOGANY) return holds(ITEM.RED_MAHOGANY_LOG) ? `${B}jungle-forester-with-the-red-mahogany`
-        : `${B}jungle-forester-losing-the-red-mahogany-logs`;
+      if (stage === STAGE.MAHOGANY) return lost(ITEM.RED_MAHOGANY_LOG) ? `${B}jungle-forester-losing-the-red-mahogany-logs`
+        : `${B}jungle-forester-with-the-red-mahogany`;
       return null;
     }
     if (npcId === NPC.SHANKS) {
@@ -73,7 +74,7 @@ module.exports = function attachDialogue(api, osf) {
       if (stage === STAGE.AXE || stage === STAGE.SHANKS) return `${A}asking-brian-to-sharpen-the-axe`;
       if (stage < STAGE.WITNESS) return `${A}asking-brian-to-sharpen-the-axe-returning-to-brian-without-completing-the-favour`;
       if (stage === STAGE.WITNESS) return `${B}brian-before-getting-the-axe`;
-      if (stage === STAGE.SHARP_AXE) return holds(ITEM.SHARPENED_AXE) ? `${B}brian-with-the-axe` : `${B}brian-without-the-axe`;
+      if (stage === STAGE.SHARP_AXE) return lost(ITEM.SHARPENED_AXE) ? `${B}brian-without-the-axe` : `${B}brian-with-the-axe`;
       return null;
     }
     if (NPC.AGGIES.has(npcId)) {
@@ -130,7 +131,7 @@ module.exports = function attachDialogue(api, osf) {
           : `${B}horkiv-getting-the-chicken-cages-without-any-pigeon-cages`;
       }
       if (stage === STAGE.CHICKEN_CAGES) {
-        return holds(ITEM.CHICKEN_CAGE, 5) ? `${B}horkiv-with-all-the-chicken-cages`
+        return cagesMissing(player) === 0 ? `${B}horkiv-with-all-the-chicken-cages`
           : `${B}horkiv-getting-the-chicken-cages-without-some-of-the-chicken-cages`;
       }
       return null;
@@ -146,7 +147,7 @@ module.exports = function attachDialogue(api, osf) {
         return holds(ITEM.AIRTIGHT_POT) ? `${B}apothecary-with-an-airtight-pot` : `${ask}-returning-to-the-apothecary-without-the-airtight-pot`;
       }
       if (stage === STAGE.SALTS) {
-        return holds(ITEM.BREATHING_SALTS) ? `${B}apothecary-with-breathing-salts` : `${B}apothecary-without-breathing-salts`;
+        return lost(ITEM.BREATHING_SALTS) ? `${B}apothecary-without-breathing-salts` : `${B}apothecary-with-breathing-salts`;
       }
       return null;
     }
@@ -156,8 +157,8 @@ module.exports = function attachDialogue(api, osf) {
         return `${A}tassie-s-request-returning-to-tassie-without-completing-the-favour`;
       }
       if (stage === STAGE.HAMMERSPIKE_YIELDS) return `${B}tassie`;
-      // Ours: the lesson again (and its clay) for a player with no lid, pot or salts left; the Wiki has no line for it.
-      if (stage === STAGE.POT_LIDS && ![ITEM.UNFIRED_POT_LID, ITEM.POT_LID, ITEM.AIRTIGHT_POT, ITEM.SOFT_CLAY].some((id) => holds(id))) {
+      // Ours: the lesson again (and its clay) for a player with no lid, pot or clay left; the Wiki has no line for it.
+      if (stage === STAGE.POT_LIDS && ![ITEM.UNFIRED_POT_LID, ITEM.POT_LID, ITEM.AIRTIGHT_POT].some((id) => owns(player, id)) && !holds(ITEM.SOFT_CLAY)) {
         return `${B}tassie`;
       }
       return null;
@@ -214,7 +215,7 @@ module.exports = function attachDialogue(api, osf) {
       if (stage === STAGE.VANE_PARTS) return osf.vanePartsLost(player) ? `${vane}losing-the-parts` : `${vane}retrieving-the-parts`;
       if (stage === STAGE.VANE_FIXED) return `${B}farsight-after-repairing-the-weather-vane`;
       if (stage === STAGE.REPORT) {
-        return holds(ITEM.WEATHER_REPORT) ? `${B}farsight-with-the-weather-report` : `${B}farsight-after-losing-the-weather-report`;
+        return lost(ITEM.WEATHER_REPORT) ? `${B}farsight-after-losing-the-weather-report` : `${B}farsight-with-the-weather-report`;
       }
       return null;
     }
@@ -228,8 +229,8 @@ module.exports = function attachDialogue(api, osf) {
           : `${A}asking-wizard-cromperty-for-a-spell-returning-to-wizard-cromperty-without-completing-the-favour`;
       }
       if (stage >= STAGE.SCROLL && stage < STAGE.PETRA_FREED) {
-        return holds(ITEM.ANIMATE_ROCK_SCROLL) ? `${B}wizard-cromperty-with-the-animate-rock-scroll`
-          : `${B}wizard-cromperty-after-losing-the-animate-rock-scroll`;
+        return lost(ITEM.ANIMATE_ROCK_SCROLL) ? `${B}wizard-cromperty-after-losing-the-animate-rock-scroll`
+          : `${B}wizard-cromperty-with-the-animate-rock-scroll`;
       }
       return null;
     }
@@ -237,11 +238,11 @@ module.exports = function attachDialogue(api, osf) {
       const ask = `${A}asking-tindel-marchant-for-iron-oxide`;
       if (stage === STAGE.CROMPERTY) return ask;
       if (stage >= STAGE.TINDEL && stage < STAGE.COMFY_MATTRESS) {
-        return holds(ITEM.STODGY_MATTRESS) ? `${ask}-returning-to-tindel-marchant-without-completing-the-favour`
-          : `${ask}-returning-to-tindel-marchant-after-losing-the-mattress`;
+        return lost(ITEM.STODGY_MATTRESS) ? `${ask}-returning-to-tindel-marchant-after-losing-the-mattress`
+          : `${ask}-returning-to-tindel-marchant-without-completing-the-favour`;
       }
       if (stage === STAGE.COMFY_MATTRESS) return `${B}tindel-with-the-feathered-mattress`;
-      if (stage === STAGE.IRON_OXIDE) return holds(ITEM.IRON_OXIDE) ? `${B}tindel-with-the-iron-oxide` : `${B}tindel-after-losing-the-iron-oxide`;
+      if (stage === STAGE.IRON_OXIDE) return lost(ITEM.IRON_OXIDE) ? `${B}tindel-after-losing-the-iron-oxide` : `${B}tindel-with-the-iron-oxide`;
       return null;
     }
     if (NPC.RANTZ.has(npcId)) {
@@ -249,7 +250,7 @@ module.exports = function attachDialogue(api, osf) {
       if (stage >= STAGE.RANTZ && stage < STAGE.LIGHTS_ON) return `${A}asking-rantz-the-ogre-for-a-mattress-returning-to-rantz-without-completing-the-favour`;
       if (stage === STAGE.LIGHTS_ON) return `${B}rantz-after-helping-with-the-gnome-glider`;
       if (stage === STAGE.COMFY_MATTRESS) {
-        return holds(ITEM.COMFY_MATTRESS) ? `${B}rantz-with-the-comfy-mattress` : `${B}rantz-after-losing-the-comfy-mattress`;
+        return lost(ITEM.COMFY_MATTRESS) ? `${B}rantz-after-losing-the-comfy-mattress` : `${B}rantz-with-the-comfy-mattress`;
       }
       return null;
     }
@@ -310,7 +311,7 @@ module.exports = function attachDialogue(api, osf) {
     ["b6-Anp", (p) => !has(p, ITEM.BLUNT_AXE)],
     ["-e5oRH", (p) => !has(p, ITEM.STEEL_BAR, 3)],
     ["mqzK4R", (p) => has(p, ITEM.STEEL_BAR, 3)],
-    ["ICVUtB", (p) => !has(p, ITEM.HERBAL_TINCTURE)],
+    ["ICVUtB", (p) => !owns(p, ITEM.HERBAL_TINCTURE)],
     ["q6QSGi", coinsBelow(10)], ["ikhDn6", coinsAtLeast(10)],
     ["88K3dn", coinsBelow(500)], ["a5al5_", coinsAtLeast(500)],
     ["sxngz5", (p) => !has(p, ITEM.STODGY_MATTRESS)], ["mdWr29", (p) => !has(p, ITEM.STODGY_MATTRESS)],
@@ -348,8 +349,9 @@ module.exports = function attachDialogue(api, osf) {
     return text.replace(/\[(?:a single\/X|number)\] pigeon cage(?:\[s\]|s)/, cages === 1 ? "a single pigeon cage" : `${cages} pigeon cages`);
   }
 
+  /** The cages Seth still lacks, wherever the player has put the others. */
   function cagesMissing(player) {
-    return Math.max(0, 5 - amount(player, ITEM.CHICKEN_CAGE));
+    return Math.max(0, 5 - ownedCount(player, ITEM.CHICKEN_CAGE));
   }
 
   function answerCondition(event) {
@@ -601,7 +603,19 @@ module.exports = function attachDialogue(api, osf) {
       player.sendMessage(NOT_ENOUGH_COINS);
       return;
     }
+    // The page has no step for it: his words are that another costs 100 coins.
+    if (NPC.CROMPERTY.has(npcId) && option === "Ok, here you go!" && stage >= STAGE.SCROLL) {
+      if (owns(player, ITEM.ANIMATE_ROCK_SCROLL)) return talks.endAt(event);
+      if (!take(player, ITEM.COINS, 100)) {
+        talks.endAt(event);
+        player.sendMessage(NOT_ENOUGH_COINS);
+        return;
+      }
+      add(player, ITEM.ANIMATE_ROCK_SCROLL);
+      return;
+    }
     if (npcId === NPC.FARSIGHT && option === "Ok, I'll pay for them!") {
+      if (!osf.vanePartsLost(player)) return talks.endAt(event); // all found meanwhile: nothing to pay for
       if (!take(player, ITEM.COINS, 1000)) {
         talks.endAt(event);
         player.sendMessage(NOT_ENOUGH_COINS);
@@ -700,8 +714,8 @@ module.exports = function attachDialogue(api, osf) {
       event.before = () => { before?.(); osf.later(player, 1, () => osf.gangLaugh?.(player, event.npc)); };
     }
     for (const [npcs, line, itemId, when] of LINE_GIFTS) {
-      if (text.startsWith(line) && is(npcs, npcId) && when(stage) && !has(player, itemId)) {
-        then(() => add(player, itemId));
+      if (text.startsWith(line) && is(npcs, npcId) && when(stage) && !owns(player, itemId)) {
+        then(() => { if (when(state.getStage(player)) && !owns(player, itemId)) add(player, itemId); });
         return;
       }
     }
@@ -763,7 +777,7 @@ module.exports = function attachDialogue(api, osf) {
     ["AL3iNH", { box: item(ITEM.GUTHIX_REST_3), stage: [STAGE.SANFEW, STAGE.TEA_GIVEN], onContinue: (player) => osf.takeGuthixRest(player) }],
     ["QVgWFx", { box: item(ITEM.STODGY_MATTRESS), give: ITEM.STODGY_MATTRESS, now: [STAGE.CROMPERTY, STAGE.TINDEL] }],
     ["XDJxj8", { box: item(ITEM.STODGY_MATTRESS), pay: 100, give: ITEM.STODGY_MATTRESS }],
-    ["S8UwpK", { pay: 10, give: ITEM.CHISEL }],
+    ["S8UwpK", { pay: 10, give: ITEM.CHISEL, tool: true }],
     ["khx7U0", { box: item(ITEM.COMFY_MATTRESS), take: ITEM.STODGY_MATTRESS, give: ITEM.COMFY_MATTRESS, now: [STAGE.LIGHTS_ON, STAGE.COMFY_MATTRESS] }],
     ["AjI0FX", { box: item(ITEM.COMFY_MATTRESS), take: ITEM.STODGY_MATTRESS, pay: 200, give: ITEM.COMFY_MATTRESS }],
     ["bkR9OA", { box: pair(ITEM.COMFY_MATTRESS, ITEM.IRON_OXIDE), take: ITEM.COMFY_MATTRESS, give: ITEM.IRON_OXIDE,
@@ -825,19 +839,22 @@ module.exports = function attachDialogue(api, osf) {
     if (entry.gem) return sellGem(event);
     if (entry.run) {
       const missing = cagesMissing(player);
+      if (missing === 0) return talks.endAt(event); // found meanwhile
       if (!entry.run(player)) {
         event.text = NOT_ENOUGH_COINS;
         return;
       }
       event.text = fillCages(String(event.text), missing);
     }
-    if (entry.take && !has(player, entry.take)) return talks.endAt(event); // gone since the talk began: nothing is given for it
+    const held = entry.give && !entry.more && (entry.tool ? has : owns)(player, entry.give);
+    if (held && !entry.now) return talks.endAt(event);
+    if (!held && entry.take && !has(player, entry.take)) return talks.endAt(event); // gone since the talk began: nothing is given for it
     if (entry.pay && !take(player, ITEM.COINS, entry.pay)) {
       event.text = NOT_ENOUGH_COINS;
       return;
     }
-    if (entry.take) take(player, entry.take, 1);
-    if (entry.give && !has(player, entry.give)) add(player, entry.give);
+    if (entry.take && !held) take(player, entry.take, 1);
+    if (entry.give && !held) add(player, entry.give);
     if (entry.chat) player.sendMessage(entry.chat);
     if (entry.now) state.advance(player, entry.now[0], entry.now[1]);
     if (entry.box) event.box = { ...entry.box };
@@ -851,7 +868,7 @@ module.exports = function attachDialogue(api, osf) {
         // What it takes was there when the talk began; gone since, the talk ends with nothing changed.
         if (entry.takes && !take(player, ...entry.takes)) return endTalk(player);
         if (entry.onContinue?.(player, event) === false) return endTalk(player);
-        if (entry.hands && !has(player, entry.hands)) add(player, entry.hands);
+        if (entry.hands && !owns(player, entry.hands)) add(player, entry.hands);
         state.advance(player, from, to);
       };
     }
@@ -865,6 +882,7 @@ module.exports = function attachDialogue(api, osf) {
     const { player } = event;
     const gem = pendingGem.get(player) ?? osf.gemWanted(player);
     pendingGem.delete(player);
+    if (gem && (has(player, ITEM.UNCUT[gem]) || has(player, ITEM.CUT[gem]))) return talks.endAt(event); // found meanwhile
     if (!gem || !take(player, ITEM.COINS, 500)) {
       event.text = NOT_ENOUGH_COINS;
       return;
@@ -906,7 +924,7 @@ module.exports = function attachDialogue(api, osf) {
       case "tY7TjH":
         return;
       case "HIa9CW": // Brian's spare sharpened axe
-        if (!has(player, ITEM.SHARPENED_AXE)) add(player, ITEM.SHARPENED_AXE);
+        if (!owns(player, ITEM.SHARPENED_AXE)) add(player, ITEM.SHARPENED_AXE);
         return;
       case "_KicpJ":
         event.handled = true;

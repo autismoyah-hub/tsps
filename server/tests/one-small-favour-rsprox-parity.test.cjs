@@ -120,6 +120,205 @@ for (const [talk, picks, text, option, id] of TAKES) test(`with item ${id} gone 
   f.leave();
 });
 
+// ------------------------------------------------------------------ a lost item is one the player has nowhere
+
+const LOST = [
+  ["the forester, the axe lost", I.BLUNT_AXE, "I've lost your unsharpened axe, I need a new one."],
+  ["the forester, the log lost", I.LOG, "I've lost that red mahogany you gave me!"],
+  ["Brian, the axe lost", I.SHARP_AXE, "I've lost that sharpened axe you gave me?"],
+  ["Phantuwti, the report lost", I.REPORT, "I've lost the weather report."],
+  ["Cromperty, the scroll lost", I.SCROLL, "I need another animate rock spell."],
+  ["Tindel, the mattress lost", I.STODGY, "Erm, I've lost the mattress..."],
+  ["Tindel, the oxide lost", I.OXIDE, "I've lost the iron oxide, can I have some more?"],
+  ["Rantz, the filled mattress lost", I.COMFY, "I've lost that filled mattress you gave me!"],
+  ["Phantuwti, the parts lost", [BROKEN_DIRECTIONALS, BROKEN_ORNAMENT, BROKEN_PILLAR], "I need to find spare parts for the weather vane."],
+];
+for (const [talk, id, option] of LOST) test(`"${option}" is offered only for an item the player has nowhere: ${talk}`, async () => {
+  const f = await begin(TALKS[talk]);
+  assert.ok((await menuOf(f)).includes(option), "lost");
+  f.leave();
+  for (const [place, keep] of [
+    ["the bank", (g, one) => g.player.getBank(0).adds(one, 1)],
+    ["the floor", (g, one) => h.core.ItemOnGroundManager.registerLocation(g.player, new h.core.Item(one, 1), g.player.getLocation().clone())],
+  ]) {
+    const g = await begin(TALKS[talk]);
+    await escape(g);
+    for (const one of [id].flat()) keep(g, one);
+    await h.talk(g, partners.get(TALKS[talk].npc));
+    assert.equal((await menuOf(g)).includes(option), false, place);
+    for (const ground of [...h.core.ItemOnGroundManager.ownedBy(g.player.getUsername())]) h.core.ItemOnGroundManager.deregister(ground);
+    g.leave();
+  }
+});
+
+test("a herbal tincture on the floor or in the bank is not rustled up again", async () => {
+  for (const keep of [null, (f) => f.player.getBank(0).adds(I.TINCTURE, 1), (f) => h.core.ItemOnGroundManager.registerLocation(f.player, new h.core.Item(I.TINCTURE, 1), f.player.getLocation().clone())]) {
+    const f = await begin(TALKS["the Apothecary, the tincture lost"]);
+    keep?.(f);
+    await answer(f);
+    await answer(f, "Talk about One Small Favour.");
+    for (let i = 0; i < 8 && h.shown(f); i++) await answer(f);
+    assert.equal(count(f, I.TINCTURE), keep ? 0 : 1);
+    assert.equal(f.said.some(({ text }) => text.startsWith("I've lost that herbal tincture")), !keep);
+    for (const ground of [...h.core.ItemOnGroundManager.ownedBy(f.player.getUsername())]) h.core.ItemOnGroundManager.deregister(ground);
+    f.leave();
+  }
+});
+
+/** Kills the player for real, with four things dearer than anything of the quest: the rest is in their grave. */
+function kill(f) {
+  const { Item, HitDamage, HitMask, World } = h.core;
+  f.player.getInventory().add(new Item(4151, 1), false);
+  for (const id of [4587, 1305, 1377]) f.player.getInventory().add(new Item(id, 1), false);
+  const queue = f.player.getCombat().getHitQueue();
+  queue.addPendingDamage([new HitDamage(f.player.getHitpoints(), HitMask.RED)]);
+  queue.process(World.getProcessCycle());
+  h.ticks(f, 12);
+}
+const kept = (f) => {
+  const state = { player: f.player, grave: null, office: [] };
+  h.PM.emitCustomEvent("gravestones:state", state);
+  const of = (list) => (list ?? []).filter(Boolean).map((entry) => entry.id);
+  return { grave: of(state.grave?.items), office: of(state.office) };
+};
+/** The grave runs out, as its timer has it: its items go to Death's Office. */
+function expire(f) {
+  h.PM.emitCustomEvent("gravestones:expire", { player: f.player });
+  h.ticks(f, 2);
+}
+async function talkAgain(f, npc) {
+  f.player.moveTo(new h.core.Location(...HERE));
+  h.ticks(f, 2);
+  await h.talk(f, partners.get(npc));
+}
+
+for (const [talk, id, option] of [["the forester, the axe lost", I.BLUNT_AXE, "I've lost your unsharpened axe, I need a new one."],
+  ["Brian, the axe lost", I.SHARP_AXE, "I've lost that sharpened axe you gave me?"]]) {
+  test(`item ${id} in a real grave, and then at Death's Office, is not a lost one`, async () => {
+    const f = await begin(TALKS[talk]);
+    await escape(f);
+    f.player.getInventory().add(new h.core.Item(id, 1), false);
+    kill(f);
+    assert.ok(kept(f).grave.includes(id), JSON.stringify(kept(f)));
+    await talkAgain(f, TALKS[talk].npc);
+    assert.equal((await menuOf(f)).includes(option), false, "in the grave");
+    await escape(f);
+    expire(f);
+    assert.ok(kept(f).office.includes(id), JSON.stringify(kept(f)));
+    await talkAgain(f, TALKS[talk].npc);
+    assert.equal((await menuOf(f)).includes(option), false, "at Death's Office");
+    f.leave();
+  });
+}
+
+test("Yanni gives back only a lamp the player has nowhere: not one in a real grave, at Death's Office, on the floor or banked", async () => {
+  const lamps = (f) => f.player.getInventory().getAmount(I.LAMP);
+  const lampless = async (put) => {
+    const f = await begin({ npc: N.YANNI, stage: 280, items: [I.LAMP, I.LAMP] });
+    await escape(f);
+    await put(f);
+    return f;
+  };
+  const drop = (f) => { f.player.getInventory().deleteNumber(I.LAMP, 1); h.core.ItemOnGroundManager.registerLocation(f.player, new h.core.Item(I.LAMP, 1), f.player.getLocation().clone()); };
+  for (const [where, put, left] of [["a grave", kill, 0], ["Death's Office", (f) => { kill(f); expire(f); }, 0], ["the floor", drop, 1],
+    ["the bank", (f) => { f.player.getInventory().deleteNumber(I.LAMP, 1); f.player.getBank(0).adds(I.LAMP, 1); }, 1]]) {
+    const f = await lampless(put);
+    assert.equal(lamps(f), left, where);
+    await talkAgain(f, N.YANNI);
+    assert.equal(lamps(f), left, where);
+    for (const ground of [...h.core.ItemOnGroundManager.ownedBy(f.player.getUsername())]) h.core.ItemOnGroundManager.deregister(ground);
+    f.leave();
+  }
+  const f = await lampless((g) => g.player.getInventory().deleteNumber(I.LAMP, 1));
+  await talkAgain(f, N.YANNI);
+  assert.equal(lamps(f), 2, "really gone");
+  f.leave();
+});
+
+test("Tassie's lesson is not had again with a lid or pot banked, and Horvik sells no cage in place of a banked one", async () => {
+  const banked = async (talk, id, count = 1) => {
+    const f = await begin(talk);
+    await escape(f);
+    f.player.getBank(0).adds(id, count);
+    await h.talk(f, partners.get(talk.npc));
+    return f;
+  };
+  const LESSON = /^Hey there, Hammerspike won't be bothering you anymore/;
+  const again = await begin({ npc: N.TASSIE, stage: 235 });
+  assert.ok(again.said.some(({ text }) => LESSON.test(text)), "with none anywhere");
+  again.leave();
+  for (const id of [4438, 4440, I.AIRTIGHT_POT]) {
+    const f = await banked({ npc: N.TASSIE, stage: 235, items: [I.SOFT_CLAY] }, id);
+    f.player.getInventory().deleteNumber(I.SOFT_CLAY, 1);
+    await escape(f);
+    const said = f.said.length;
+    await h.talk(f, partners.get(N.TASSIE));
+    assert.equal(f.said.slice(said).some(({ text }) => LESSON.test(text)), false, `item ${id} banked`);
+    f.leave();
+  }
+  const sells = async (f) => { for (let i = 0; i < 12 && h.shown(f); i++) {
+    const line = h.shown(f), lost = line.who === "menu" ? line.text.split("|").find((option) => option.startsWith("I've lost")) : undefined;
+    if (line.who === "menu" && !lost) return line.text;
+    await answer(f, lost);
+  } return ""; };
+  const three = await banked({ npc: N.HORVIK, stage: 250, items: [I.PIGEON_CAGE, I.PIGEON_CAGE, I.COINS], coins: 500 }, I.CHICKEN_CAGE, 3);
+  assert.match(await sells(three), /200 gold/, "two are missing");
+  three.leave();
+  const all = await banked({ npc: N.HORVIK, stage: 250, items: [...Array(5).fill(I.PIGEON_CAGE), I.COINS], coins: 500 }, I.CHICKEN_CAGE, 5);
+  assert.match(await sells(all), /What should I do now\?/, "none is");
+  all.leave();
+});
+
+/** A replacement got back in the middle of the talk: nothing is paid, traded or given for it. */
+const PAID = [
+  ["the forester, the log lost", ["I've lost that red mahogany you gave me!"], [I.LOG]],
+  ["Cromperty, the scroll lost", ["I need another animate rock spell."], [I.SCROLL]],
+  ["Tindel, the mattress lost", ["Erm, I've lost the mattress..."], [I.STODGY]],
+  ["Tindel, the oxide lost", ["I've lost the iron oxide, can I have some more?"], [I.OXIDE]],
+  ["Rantz, the filled mattress lost", ["I've lost that filled mattress you gave me!"], [I.COMFY]],
+  ["the Apothecary, the salts lost", ["Talk about One Small Favour."], [I.SALTS]],
+  ["Phantuwti, the parts lost", ["I need to find spare parts for the weather vane."], [BROKEN_DIRECTIONALS, BROKEN_ORNAMENT, BROKEN_PILLAR]],
+];
+/** Pays: takes the first option that offers to, on through the talk. */
+async function pay(f, give) {
+  const coins = () => count(f, I.COINS), had = coins();
+  for (let i = 0; i < 40 && h.shown(f); i++) {
+    const line = h.shown(f);
+    if (line.who === "menu") {
+      const options = line.text.split("|"), option = options.find((entry) => /pay|coins|gold|Okay|Ok,|Yes/.test(entry)) ?? options[0];
+      give?.();
+      give = null;
+      await answer(f, option);
+    } else await answer(f);
+  }
+  return had - coins();
+}
+for (const [talk, picks, ids] of PAID) test(`${talk}: found again before paying, nothing is taken or given`, async () => {
+  const start = async () => {
+    const f = await begin(TALKS[talk]);
+    for (const pick of picks) { while (h.shown(f) && h.shown(f).who !== "menu") await answer(f); await answer(f, pick); }
+    return f;
+  };
+  const control = await start();
+  assert.ok(await pay(control) > 0, `paid: ${JSON.stringify(control.said.slice(-3))}`);
+  assert.deepEqual(ids.map((id) => count(control, id)), ids.map(() => 1), "for a lost one");
+  control.leave();
+  const f = await start();
+  let was = null;
+  const found = () => { for (const id of ids) f.player.getInventory().add(new h.core.Item(id, 1), false); was = items(f); };
+  const paid = await pay(f, found);
+  if (was === null) assert.fail("no menu to pay at");
+  assert.equal(paid, 0);
+  assert.deepEqual(items(f), was);
+  f.leave();
+});
+
+test("Tassie gives soft clay to a player who carries some (7f3bb30e t5320)", async () => {
+  const f = await playTo({ npc: N.TASSIE, stage: 230, items: [I.SOFT_CLAY] }, [], "Tassie gives you some clay!");
+  assert.deepEqual([h.stage(f), count(f, I.SOFT_CLAY)], [235, 2]);
+  f.leave();
+});
+
 // ------------------------------------------------------------------ the Apothecary, Sanfew, Cromperty
 
 /** Plays on from here: each line with the ticks the empty box before it stood, and what the partner's body did. */
