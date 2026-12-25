@@ -394,6 +394,16 @@ for (const [name, act] of Object.entries(ACTS)) {
   });
 }
 
+test("moved away over an unconscious villager: not held again a tick later", async () => {
+  await each(async (t) => {
+    const f = await started(t, ACTS["the pocket of one knocked out"]);
+    h.tick(f);
+    f.player.moveTo(new h.core.Location(...LUMBRIDGE));
+    h.ticks(f, 1);
+    assert.equal(held(f), false);
+  });
+});
+
 test("a seventh turn of the dial under any other box: the box stays, and the dial starts again", async () => {
   for (const [how, open] of Object.entries(BOXES)) await each(async (t) => {
     const act = ACTS["the safe opening"], f = actor(t, act);
