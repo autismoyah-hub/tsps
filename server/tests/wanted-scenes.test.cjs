@@ -171,24 +171,37 @@ test("Solus appears at each offset he was seen at, from where the player scans, 
   }
 });
 
-test("the fourth stop: Flames of Zamorak take 69 HP to 10, never below 1, and Savant wakes the player outside Falador Castle", (t) => {
+test("the fourth stop: Flames of Zamorak leave 10 HP, from 69 as from 74, and no hit kills, and Savant wakes the player outside Falador Castle", (t) => {
   const { player } = actor(t, [2797, 3163], { position: 4, destination: 13 });
   player.getSkillManager().setCurrentLevel?.(core.Skill.HITPOINTS, 69);
   player.setHitpoints?.(69);
   scan(player);
   tick(50);
-  assert.equal(player.getHitpoints(), 10, "85% of 69, rounded up, is the capture's 59");
+  assert.equal(player.getHitpoints(), 10, "the capture's 59 from 69");
   tick(5);
   assert.deepEqual([player.getLocation().getX(), player.getLocation().getY()], [2971, 3338]);
   tick(ScenesModule.POSITION_SCENES[4].lines[20] - 55);
   assert.equal(player.getInventory().getAmount(core.ItemIdentifiers.BONE_SPEAR), 1, "the bone spear clue");
   assert.equal(player.getAttribute("wanted:destination"), 3, "Dorgesh-Kaan is next");
 
-  const low = actor(t, [2797, 3163], { position: 4, destination: 13 }).player;
-  low.setHitpoints?.(1);
-  scan(low);
-  tick(51);
-  assert.equal(low.getHitpoints(), 1, "the flames never kill");
+  const other = actor(t, [2662, 3500], { position: 4, destination: 16 }).player;
+  other.getSkillManager().setCurrentLevel?.(core.Skill.HITPOINTS, 74);
+  other.setHitpoints?.(74);
+  scan(other);
+  tick(50);
+  assert.equal(other.getHitpoints(), 10, "recording 8f6aed1f's 64 from 74 (tick 807)");
+
+  // The hit sent at +50: at 10 or fewer none, not one of 0.
+  for (const [hitpoints, hits] of [[1, []], [10, []], [11, [1]], [73, [63]]]) {
+    const low = actor(t, [2797, 3163], { position: 4, destination: 13 }).player, sent = [];
+    low.getSkillManager().setCurrentLevel?.(core.Skill.HITPOINTS, hitpoints);
+    low.setHitpoints?.(hitpoints);
+    const hit = low.addTickHit.bind(low);
+    low.addTickHit = (damage) => { sent.push(damage.getDamage()); return hit(damage); };
+    scan(low);
+    tick(51);
+    assert.deepEqual([low.getHitpoints(), sent], [Math.min(hitpoints, 10), hits], `from ${hitpoints}`);
+  }
 });
 
 test("the sixth stop: the knight comes on the continue, and its death hands over 20 noted pure essence", (t) => {
