@@ -891,9 +891,9 @@ test("More > Ranged shows the sigil and the chosen XP, independently of other pl
 test("t2760-2786: the kill: Darklight in its place, the boxes with it, the skill menus, stage 125 on the wire, 10,000 XP in the skill once", async (t) => {
   const { f, raw, before, said } = await finishFight(t, h.core.Skill.STRENGTH, ["--- More ---", "--- Previous ---", "* Strength *"]);
   assert.equal(f.player.getEquipment().getItems()[h.core.Equipment.WEAPON_SLOT]?.getId(), I.DARKLIGHT);
-  assert.deepEqual(said.slice(0, 3), [
+  // The second box takes the first's place by itself (after-the-fight, fight-end), so a reader this quick continues that one.
+  assert.deepEqual(said.slice(0, 2), [
     "ItemStatementDialogue: As you strike the final blow, Silverlight is drenched with Agrith-Naar's foul-smelling ichor!",
-    "ItemStatementDialogue: You try to wipe Silverlight clean, but Agrith-Naar's blood has fused with the blade. You heft the sword and sense that it has become more powerful.",
     "StatementDialogue: You feel the power flowing up into your arm. You can direct it into any combat skill...",
   ]);
   assert.ok(said.includes("MENU[Select a skill to advance]: * Hitpoints *|* Magic *|* Ranged *|--- Previous ---"), said.join("\n"));

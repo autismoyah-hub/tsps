@@ -19,7 +19,7 @@
  * where they recorded the same step.
  */
 const CameraShake = require("../../interface/CameraShake.plugin");
-const { taken } = require("../../world/Landing");
+const { died, taken } = require("../../world/Landing");
 
 module.exports = function registerShadowOfTheStormQuest(api) {
   const {
@@ -2281,6 +2281,7 @@ module.exports = function registerShadowOfTheStormQuest(api) {
 
   const MUSIC_INCANTATION = 519;
   const MUSIC_GRIP_OF_THE_TALON = 520;
+  const MUSIC_THRONE_OF_THE_DEMON = 379;
   const SEQ_DEATH_DELAY = 30;
 
   /** A quest's own track: unlocked (with its message) and played (ours t1636, t2204). */
@@ -3066,33 +3067,44 @@ module.exports = function registerShadowOfTheStormQuest(api) {
     }
   }
 
+  /**
+   * His last hitpoint, whatever took it: a blow, a spell, poison, recoil, Vengeance. He is his summoner's, so the
+   * summoner alone answers for it. The Wiki: Silverlight equipped and in melee distance, or his health is restored to 12.
+   */
   function handleAgrithNaarBeforeDeath(event) {
     const npc = event.npc;
-    if (!npc || npc.getId?.() !== NpcIdentifiers.AGRITH_NAAR) return;
-    const killer = event.killer ?? npc.getCombat?.().getKiller?.(false);
-    if (!killer || killer.isPlayer?.() !== true) return;
-    if (demonNpcs.get(killer) !== npc) return;
-    // The Wiki: Silverlight equipped and in melee distance as he loses his last hitpoints, whatever
-    // lands it (a spell or poison included), or his health is restored to 12.
-    const inMelee = api.core.CombatRange.canReach(npc, api.core.CombatFactory.MELEE_COMBAT, killer);
-    if (silverlightEquipped(killer) && inMelee) return;
+    if (npc?.getId?.() !== NpcIdentifiers.AGRITH_NAAR) return;
+    const player = npc.getOwner?.();
+    if (!player || demonNpcs.get(player) !== npc) return;
+    const armed = silverlightEquipped(player);
+    const inMelee = api.core.CombatRange.canReach(npc, api.core.CombatFactory.MELEE_COMBAT, player);
+    // Ours: one who falls with him has not beaten him.
+    const fallen = died(player) || player.getHitpoints() <= 0;
+    if (armed && inMelee && !fallen) return;
     npc.setHitpoints(DEMON_HP_ON_REGEN);
-    // Ours t2709: the player had stepped away as the blow landed. No capture has the unarmed case;
-    // it restores him without a message.
-    if (!inMelee) killer.sendMessage("Silverlight's power can't affect Agrith-Naar from this far away.");
     event.preventDeath = true;
+    if (fallen) return;
+    // Rev 243, e188f12e t267-t268 (in melee, another weapon): the message comes the tick after the blow. The user's
+    // capture t2709 has the other, the player having stepped away as the blow landed.
+    if (!armed) Scenes.later(player, 1, () => player.sendMessage("You can't kill Agrith-Naar except with Silverlight."));
+    else player.sendMessage("Silverlight's power can't affect Agrith-Naar from this far away.");
   }
 
-  function handleAgrithNaarDeath(event) {
-    const killer = event.killer;
-    const npc = event.npc;
-    if (!killer?.isPlayer?.() || !npc) return;
-    if (demonNpcs.get(killer) !== npc) return;
-    demonNpcs.delete(killer);
-    convertSilverlightToDarklight(killer);
-    setStage(killer, STAGE_KILLED);
+  /** Rev 243, e188f12e t294-t300: Darklight, stage 124 and the box come as he starts to fall, 5 ticks before he is gone. */
+  function handleAgrithNaarFalling({ npc }) {
+    if (npc?.getId?.() !== NpcIdentifiers.AGRITH_NAAR) return;
+    const player = npc.getOwner?.();
+    if (!player || demonNpcs.get(player) !== npc) return;
+    demonNpcs.delete(player);
+    // Killed since the blow (ours): stage 120 stays, and the room has him again.
+    if (died(player) || player.getHitpoints() <= 0 || player.isRegistered?.() === false) return;
+    convertSilverlightToDarklight(player);
+    setStage(player, STAGE_KILLED);
+    playTrack(player, MUSIC_THRONE_OF_THE_DEMON); // both, with the box
     // Rsprox 572 tick 1419: this line is not in the transcript, and comes first.
-    Talks.show(killer, [new ItemStatementDialogue(0, DARKLIGHT_ITEM_ID, FINAL_BLOW_TEXT)], () => finishTalk(killer));
+    // The sword's own words take its place a tick later, with no continue (rev 243, e188f12e t295-t296, db1de8c7 t14467-t14468).
+    const box = Talks.show(player, [new ItemStatementDialogue(0, DARKLIGHT_ITEM_ID, FINAL_BLOW_TEXT)], () => finishTalk(player));
+    Scenes.later(player, 1, () => { if (Talks.going(player, box)) finishTalk(player); });
   }
 
   // ============================================================================
@@ -3386,7 +3398,7 @@ module.exports = function registerShadowOfTheStormQuest(api) {
   api.onZoneExit(UZER_ZONE, handleUzerExit);
   api.registerNpcCombatMethodProvider([NpcIdentifiers.AGRITH_NAAR], AgrithNaarCombat, { singleton: false });
   api.onNpcBeforeDeath(handleAgrithNaarBeforeDeath);
-  api.onNpcDeath(handleAgrithNaarDeath);
+  api.onNpcDeathAnimation(handleAgrithNaarFalling);
   api.onPlayerLogin(handleLogin);
   api.onPlayerLogout(handleLogout);
 };

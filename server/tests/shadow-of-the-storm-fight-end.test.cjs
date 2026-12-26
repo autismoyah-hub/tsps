@@ -1,0 +1,156 @@
+// Run after `yarn build`: node --test tests/shadow-of-the-storm-fight-end.test.cjs
+//
+// Agrith-Naar's last hitpoint. Rev 243, normal world 664, e188f12e1a404689a9a9a723708f8d32: t267 another weapon takes it, t268
+// "You can't kill Agrith-Naar except with Silverlight." and he fights on; t294 Silverlight takes it, t295 he falls with stage 124,
+// Darklight and the first box, t300 he is gone. Whose blow it was, and a player falling with him, are ours.
+process.env.DISABLE_PLAYER_BOTS = "1";
+const assert = require("node:assert/strict");
+const { before, after, test } = require("node:test");
+const { h, S, BIT, ALL_ARRIVED, ROOM, setup, tick, own, each, actor, logout } = require("./helpers/shadow-of-the-storm.cjs");
+
+const UNARMED = "You can't kill Agrith-Naar except with Silverlight.";
+const FAR = "Silverlight's power can't affect Agrith-Naar from this far away.";
+const FINAL = /^As you strike the final blow/, FUSED = /^You try to wipe Silverlight clean/;
+let core, I, N;
+before(async () => { ({ core, I, N } = await setup()); });
+after(() => h.PM.emitServerShutdown({}));
+
+/** In the room at stage 120 with him there, beside him unless `far`. */
+function fight(t, { weapon = I.SILVERLIGHT_2, far = false } = {}) {
+  const f = actor(t, { stage: S.SUMMONED, at: ROOM, helpers: ALL_ARRIVED | BIT.MATTHEW, worn: () => (weapon ? [["WEAPON_SLOT", weapon]] : []) });
+  h.PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername(), isNewAccount: false });
+  tick(f, 2);
+  const demon = own(f, N.AGRITH_NAAR);
+  assert.ok(demon, "control: he is there");
+  const at = demon.getLocation();
+  f.player.moveTo(new core.Location(at.getX(), far ? at.getY() + 9 : at.getY() + demon.getSize(), at.getZ()));
+  tick(f);
+  f.messages.length = 0;
+  return { f, demon };
+}
+const said = (f) => f.messages.map((m) => m.text).filter((text) => /Silverlight/.test(text));
+const weapon = (f) => f.player.getEquipment().getItems()[core.Equipment.WEAPON_SLOT]?.getId();
+const hit = (attacker, target, type) => target.getCombat().getHitQueue().addPendingHit(new core.PendingHit(attacker, target, core.CombatFactory[type],
+  { delay: 0, damage: 4, rollAccuracy: false, experience: false, handleAfterHitEffects: false }), 0);
+/** What can take his last hitpoint: the player's own blows, damage nobody is written down for, and another player's. */
+const BLOWS = {
+  "a blow": (f, demon) => hit(f.player, demon, "MELEE_COMBAT"),
+  "a spell": (f, demon) => hit(f.player, demon, "MAGIC_COMBAT"),
+  "recoil or poison": (f, demon) => demon.getCombat().getHitQueue().addPendingDamage([new core.HitDamage(4, core.HitMask.RED)]),
+  "damage with no hit": (f, demon) => demon.setHitpoints(0),
+};
+/** Ticks until `ready`, or -1. */
+function until(f, ready, limit = 12) {
+  for (let i = 0; i <= limit; i++) { if (ready()) return i; tick(f); }
+  return -1;
+}
+
+test("whatever takes his last hitpoint beside a player with Silverlight: he falls, and Darklight, stage 124 and the box come as he does", async () => {
+  for (const [name, land] of Object.entries(BLOWS)) await each(async (t) => {
+    const { f, demon } = fight(t);
+    demon.setHitpoints(4);
+    land(f, demon);
+    const fell = until(f, () => h.stage(f) === S.KILLED);
+    assert.ok(fell >= 0 && fell <= 2, `${name}: stage 124 after ${fell} ticks`);
+    assert.equal(weapon(f), I.DARKLIGHT, name);
+    assert.match(h.shown(f)?.text ?? "", FINAL, name);
+    tick(f);
+    assert.match(h.shown(f)?.text ?? "", FUSED, `${name}: a tick later, with no continue`);
+    assert.equal(demon.isRegistered(), true, `${name}: still falling with the box up`);
+    const gone = until(f, () => core.World.getRemoveNPCQueue().includes(demon) || !demon.isRegistered());
+    assert.equal(gone, 4, `${name}: gone 5 ticks after the first box`);
+    assert.match(h.shown(f)?.text ?? "", FUSED, `${name}: the box outlasts him`);
+    assert.deepEqual(said(f).filter((text) => text === UNARMED || text === FAR), [], name);
+  });
+});
+
+test("without Silverlight in hand he is back at 12 hitpoints, with the recorded message the tick after", async () => {
+  for (const held of [0, I.RUNE_SCIMITAR]) for (const [name, land] of Object.entries(BLOWS)) await each(async (t) => {
+    const { f, demon } = fight(t, { weapon: held });
+    f.player.getInventory().adds(I.SILVERLIGHT_2, 1);
+    demon.setHitpoints(4);
+    land(f, demon);
+    const back = until(f, () => demon.getHitpoints() === 12);
+    assert.ok(back >= 0, `${name}: ${demon.getHitpoints()}`);
+    tick(f, 2);
+    assert.deepEqual(said(f), [UNARMED], name);
+    tick(f, 6);
+    assert.equal(h.stage(f), S.SUMMONED, name);
+    assert.ok(demon.isRegistered(), name);
+    // Silverlight then ends it (e188f12e t294).
+    f.player.getEquipment().setItem(core.Equipment.WEAPON_SLOT, new core.Item(I.SILVERLIGHT_2, 1));
+    demon.setHitpoints(4);
+    land(f, demon);
+    assert.ok(until(f, () => h.stage(f) === S.KILLED) >= 0, `${name}: then Silverlight`);
+  });
+});
+
+test("from too far away he is back at 12 hitpoints whatever took the last one, with that message only", async () => {
+  for (const [name, land] of Object.entries(BLOWS)) await each(async (t) => {
+    const { f, demon } = fight(t, { far: true });
+    demon.setHitpoints(4);
+    land(f, demon);
+    assert.ok(until(f, () => demon.getHitpoints() === 12) >= 0, name);
+    tick(f, 6);
+    assert.deepEqual(said(f), [FAR], name);
+    assert.equal(h.stage(f), S.SUMMONED, name);
+  });
+});
+
+test("one who falls with him has not beaten him; the room has him again", async () => {
+  await each(async (t) => {
+    const { f, demon } = fight(t);
+    f.player.setHitpoints(0);
+    f.player.appendDeath();
+    demon.setHitpoints(0);
+    tick(f, 12);
+    assert.equal(h.stage(f), S.SUMMONED);
+    assert.notEqual(weapon(f), I.DARKLIGHT);
+    assert.equal(f.player.getInventory().getAmount(I.DARKLIGHT), 0);
+    f.player.moveTo(new core.Location(...ROOM));
+    h.PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername(), isNewAccount: false });
+    tick(f, 2);
+    assert.ok(own(f, N.AGRITH_NAAR), "there again");
+  });
+});
+
+test("another player's blow is judged by the summoner's sword and place, and moves only the summoner's quest", async () => {
+  await each(async (t) => {
+    const { f, demon } = fight(t);
+    const other = actor(t, { stage: S.SUMMONED, at: ROOM, helpers: ALL_ARRIVED, worn: () => [["WEAPON_SLOT", I.SILVERLIGHT_2]] });
+    demon.setHitpoints(4);
+    hit(other.player, demon, "MELEE_COMBAT");
+    assert.ok(until(f, () => h.stage(f) === S.KILLED) >= 0);
+    tick(other, 6);
+    assert.equal(h.stage(other), S.SUMMONED);
+    assert.equal(weapon(other), I.SILVERLIGHT_2);
+  });
+});
+
+test("logging out as he falls leaves the stage earned, and nothing of him behind", async () => {
+  await each(async (t) => {
+    const { f, demon } = fight(t);
+    demon.setHitpoints(4);
+    BLOWS["a blow"](f, demon);
+    assert.ok(until(f, () => h.stage(f) === S.KILLED) >= 0);
+    logout(f);
+    for (let i = 0; i < 8; i++) core.TaskManager.process();
+    assert.equal(h.stage(f), S.KILLED);
+    assert.ok(core.World.getRemoveNPCQueue().includes(demon) || !demon.isRegistered());
+  });
+});
+
+test("e188f12e t295-296, db1d t14467-14468: the second Darklight box takes the first's place a tick later, with no continue", async () => {
+  await each(async (t) => {
+    const { f, demon } = fight(t);
+    const songs = f.calls.filter((c) => c.name === "sendSong").length;
+    demon.setHitpoints(0);
+    const seen = [];
+    for (let i = 0; i < 9; i++) { tick(f); const text = h.shown(f)?.text; if (text && seen.at(-1)?.[1] !== text) seen.push([i, text]); }
+    assert.match(seen[0][1], /^As you strike the final blow/);
+    assert.match(seen[1][1], /^You try to wipe Silverlight clean/);
+    assert.equal(seen[1][0] - seen[0][0], 1);
+    assert.equal(seen.length, 2, "which waits for its continue");
+    assert.deepEqual(f.calls.filter((c) => c.name === "sendSong").slice(songs).map((c) => c.args[0]), [379], "Throne of the Demon plays");
+  });
+});
