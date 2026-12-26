@@ -461,8 +461,7 @@ class Raid {
         return;
       }
       if (from) {
-        // Picked up since the answer.
-        from.takeBack(player, player.getLocation().clone());
+        from.keepRaidItems(player);
         from.map.leave(player, false);
       }
       this.letIn(player);
@@ -800,8 +799,6 @@ class Raid {
       return;
     }
     reloading.add(player);
-    // Saved in these ticks, they are put outside at login.
-    player.setAttribute(Shared.ATTR.INSIDE, true);
     party.raid = new Raid(party);
     party.raid.buildFor(player, RELOAD, () => onWay() && !taken(player) && this.map.contains(player.getLocation()), this);
   }
@@ -978,11 +975,17 @@ class Raid {
     return false;
   }
 
+  /** What a raider let go took up of the raid's since then stays in it (ours): only then is a save no longer one made inside. */
+  keepRaidItems(player) {
+    this.takeBack(player, player.getLocation().clone());
+    if (!raidOf(player)) player.setAttribute(Shared.ATTR.INSIDE, null);
+  }
+
   /** Out to Mount Quidamortem from a raid that has let them go, if they are still on its map. */
   putOut(player) {
+    this.keepRaidItems(player);
     movedOut(player);
     this.hideRaidHud(player);
-    player.setAttribute(Shared.ATTR.INSIDE, null);
     if (!this.map?.contains?.(player.getLocation())) return;
     this.map.leave(player, false);
     player.moveTo(Shared.loc(Shared.OUTSIDE));
@@ -1015,8 +1018,11 @@ class Raid {
     for (const player of [...this.players]) {
       if (reason === "no-leader") player.sendMessage("As there is no one else eligible to kick players from this channel, the raid has been destroyed.");
       this.removePlayer(player, false);
+      // Saved before they are off the map, login puts them outside without the raid's items.
+      if (this.map?.contains?.(player.getLocation())) player.setAttribute(Shared.ATTR.INSIDE, true);
       if (player === staying) continue;
       Shared.fadeMove(player, () => {
+        this.keepRaidItems(player);
         movedOut(player);
         if (this.map?.contains?.(player.getLocation())) this.map.leave(player, false);
         player.moveTo(Shared.loc(Shared.OUTSIDE));

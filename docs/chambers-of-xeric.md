@@ -115,7 +115,8 @@ The rooms' set-up is covered by `server/tests/chambers-of-xeric.test.cjs`. A who
 **Scale** (820: a party scaled to 50 reports "24+ players"): the raid scales to the higher of its raiders and the party's scale. Monsters, the Olm's phases, caps, varbit 9540, and the team size in messages and personal bests use it. Team-size Combat Achievements (Solo, Trio, 5-Scale) count the raiders who started it: no source says a scaled raid counts as its scale.
 
 **Reload** (the first room's steps, 2528): before the raid begins, the leader can generate a new layout ("Reload the raid to generate a new layout?"). Anyone else inside is put out (Wiki), a tick after the answer. The leader goes from one raid straight into the next and is never outside, the same 16 times (t471-686): the screen goes black with the answer (`948 [0, 255, 0, 0, 50]`), 2 ticks later they are on the new raid's start tile with "Inviting party..." and no entry sound, a tick later the overlay and tab open again, and the tab's counts come back 8 ticks after they are inside.
-- In those 2 ticks they can't teleport or drop anything, and what they hold of the raid's stays in the old raid (ours).
+- In those 2 ticks the leader can't teleport or drop anything (ours). Whoever else a reload or a raid's end puts out can still teleport.
+- What the leader, or anyone else a raid's end puts out, holds of the raid's stays in that raid, also when they take it up before they are out. A save made before they are out puts them outside at login, without it (ours).
 - A leader who dies in them gets up on Mount Quidamortem with everything, one who logs out is saved there, and one who leaves the channel is put out there (ours: no public recording).
 
 The answer to the Reload question, and to the party tab's "Begin the raid.", counts only from whoever leads the party at that moment, still in that raid.
