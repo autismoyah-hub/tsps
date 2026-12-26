@@ -24,7 +24,6 @@
  *   the furnace (t2298-2330) and the well (t2407-2410).
  */
 const ObstacleRunner = require("../../skills/agility/ObstacleRunner.Agility");
-const PlayerHitSounds = require("../../combat/PlayerHitSounds.plugin");
 const { openBook } = require("../QuestRuntime");
 const Cookers = require("../../skills/cooking/Cookers.Cooking");
 
@@ -265,7 +264,7 @@ function gridCell(x, y) {
 function register(api, common) {
   const { core } = api;
   const {
-    Location, Animation, Graphic, GameObject, ObjectManager, MapObjects, HitDamage, HitMask, Item, ItemDefinition,
+    Location, Animation, Graphic, GameObject, ObjectManager, MapObjects, Item, ItemDefinition,
     Equipment, Skill, CreationMenu, StatementDialogue, Sounds, Task, TaskManager, World,
   } = core;
   const { STAGE, BIT, ITEM, FADE } = common;
@@ -273,7 +272,7 @@ function register(api, common) {
   api.persistAttribute(GRID_ATTRIBUTE, 0);
 
   // ---- helpers ------------------------------------------------------------------------------------
-  const { busy } = common;
+  const { busy, hurt } = common;
   const loc = ([x, y, z = PLANE]) => new Location(x, y, z);
   const level = (player, skill) => player.getSkillManager().getCurrentLevel(skill);
   /** The steps set busy themselves, so a run cut short by a death or a teleport clears what they left up. */
@@ -314,14 +313,6 @@ function register(api, common) {
       constructor() { super(ticks, undefined, false); }
       execute() { this.stop(); fn(); }
     })());
-  }
-
-  /** Damage the pass deals the player, with their own hurt sound (human_hit_1-4, delay 20). */
-  function hurt(player, amount) {
-    if (amount <= 0 || player.getHitpoints() <= 0) return;
-    const hit = new HitDamage(amount, HitMask.RED);
-    if (typeof hit.onApplied === "function") hit.onApplied((taken) => { if (taken > 0) PlayerHitSounds.playOwnHurtSound(player); });
-    player.getCombat().getHitQueue().addPendingDamage([hit]);
   }
 
   function objectAt(id, tile) {

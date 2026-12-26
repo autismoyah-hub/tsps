@@ -11,6 +11,7 @@
  * NPCs (Iban, Kardia, the soulless, the demons, the monks and the slaves) show while varp 161 <= 9.
  */
 const ObstacleRunner = require("../../skills/agility/ObstacleRunner.Agility");
+const PlayerHitSounds = require("../../combat/PlayerHitSounds.plugin");
 const { taken } = require("../../world/Landing");
 
 const PAGE = "Underground Pass";
@@ -222,7 +223,7 @@ function inPass(location) {
 function createCommon(api) {
   const {
     DialogueChainBuilder, StatementDialogue, ItemStatementDialogue, DoubleItemStatementDialogue, NpcDialogue,
-    PlayerDialogue, ActionDialogue, EndDialogue, Task, TaskManager, CountdownTask, Animation, Graphic, Location, Item,
+    PlayerDialogue, ActionDialogue, EndDialogue, Task, TaskManager, CountdownTask, Animation, Graphic, Location, Item, HitDamage, HitMask,
   } = api.core;
   const { startTranscript } = require("../QuestRuntime");
 
@@ -548,6 +549,14 @@ function createCommon(api) {
     closeFade(player);
     free(player);
   }
+  /** Damage the pass deals the player, with their own hurt sound (human_hit_1-4, delay 20). */
+  function hurt(player, amount) {
+    if (amount <= 0 || player.getHitpoints() <= 0) return;
+    const hit = new HitDamage(amount, HitMask.RED);
+    if (typeof hit.onApplied === "function") hit.onApplied((dealt) => { if (dealt > 0) PlayerHitSounds.playOwnHurtSound(player); });
+    player.getCombat().getHitQueue().addPendingDamage([hit]);
+  }
+
   const minimap = (player, off) => player.getPacketSender().sendVarbit(MINIMAP_STATE_VARBIT, off ? 2 : 0);
 
   /**
