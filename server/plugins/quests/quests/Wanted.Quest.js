@@ -88,6 +88,7 @@ module.exports = function registerWantedQuest(api) {
   const VARBIT_WANTED_MAIN = 1051; // "wanted_main", varp 571 bits 0-10
   const VARBIT_SQUIRE = 1052;
   const VARBIT_INTEL = 1053;
+  const VARBIT_CONTACTED = 1054; // set with Savant's first words (A 794)
   const VARBIT_DAQUARIUS = 1055;
   const VARBIT_MAGE = 1056;
   const VARBIT_EXPOSITION = 1058;
@@ -635,9 +636,9 @@ module.exports = function registerWantedQuest(api) {
     return Number(player.getAttribute(BLACK_KNIGHT_DEAD_ATTRIBUTE)) === 1;
   }
 
-  function setBlackKnightDead(player, value) {
-    player.setAttribute(BLACK_KNIGHT_DEAD_ATTRIBUTE, value ? 1 : 0);
-    if (value) earnInvestigation(player, DAQUARIUS_ATTRIBUTE, VARBIT_DAQUARIUS, 2);
+  /** Daquarius's hint varbit goes to 2 as his "Stop!" is continued, not with the kill (A 1284-1290). */
+  function hintKnightDead(player) {
+    earnInvestigation(player, DAQUARIUS_ATTRIBUTE, VARBIT_DAQUARIUS, 2);
   }
 
   function questComplete(player, key) {
@@ -661,6 +662,7 @@ module.exports = function registerWantedQuest(api) {
 
   function syncInvestigation(player) {
     writeVarbit(player, VARBIT_SQUIRE, squireJoke(player) ? 1 : 0);
+    writeVarbit(player, VARBIT_CONTACTED, quest.getStage(player) >= STAGE_CONTACTED ? 1 : 0);
     for (const [attribute, varbit] of INVESTIGATION_FLAGS) {
       writeVarbit(player, varbit, Number(player.getAttribute(attribute)) || 0);
     }
@@ -766,14 +768,7 @@ module.exports = function registerWantedQuest(api) {
     // reference enters this quest below, after checking the start requirements.
     if (stage === 0) return null;
     if (stage === STAGE_STARTED) return V_TIFFY_CONTINUE;
-    if (stage === STAGE_DECLINED) {
-      quest.setStage(player, STAGE_CRISIS);
-      if (squireJoke(player)) {
-        setSquireJoke(player, false);
-        return V_TIFFY_SQUIRE_FIX;
-      }
-      return V_TIFFY_CRISIS;
-    }
+    if (stage === STAGE_DECLINED) return squireJoke(player) ? V_TIFFY_SQUIRE_FIX : V_TIFFY_CRISIS;
     if (stage === STAGE_CRISIS) return V_TIFFY_BEFORE_AMIK;
     if (stage === STAGE_MISSION) {
       return hasItem(player, COMMORB_ITEM_ID) ? V_TIFFY_BEFORE_USE : V_TIFFY_MISSION;
@@ -790,17 +785,8 @@ module.exports = function registerWantedQuest(api) {
   function daquariusVariantKey(player) {
     const stage = quest.getStage(player);
     if (stage < STAGE_CONTACTED || stage >= STAGE_COMPLETE) return null;
-    if (stage === STAGE_CONTACTED) {
-      quest.setStage(player, STAGE_DAQUARIUS);
-      return V_DAQUARIUS;
-    }
-    if (stage === STAGE_DAQUARIUS) {
-      if (blackKnightDead(player)) {
-        quest.setStage(player, STAGE_FUR);
-        return V_DAQUARIUS_AFTER;
-      }
-      return V_DAQUARIUS_BEFORE;
-    }
+    if (stage === STAGE_CONTACTED) return V_DAQUARIUS;
+    if (stage === STAGE_DAQUARIUS) return blackKnightDead(player) ? V_DAQUARIUS_AFTER : V_DAQUARIUS_BEFORE;
     return V_DAQUARIUS_LEARNED;
   }
 
@@ -859,6 +845,7 @@ module.exports = function registerWantedQuest(api) {
     const { player, npc, npcId, definition, clickType } = event;
     if (npcId !== VARROCK_MAGE_NPC_ID || otherMageTopics.has(player)) return;
     if (definition.getActions()[clickType - 1] !== "Talk-to") return;
+    // Paid and gone before Savant's last line: this Talk-to finishes it (ours).
     if (quest.getStage(player) === STAGE_MAGE_DEAL && magePaid(player)) quest.setStage(player, STAGE_EAST);
     const stage = quest.getStage(player);
     if (stage < STAGE_FUR || stage > STAGE_MAGE_DEAL) return;
@@ -901,7 +888,7 @@ module.exports = function registerWantedQuest(api) {
   function answerCondition({ npcId, player, stepId }) {
     if (!player || typeof stepId !== "string") return null;
     if (npcId === SIR_AMIK_VARZE_NPC_ID) {
-      if (stepId === "ANzKYK") return false; // only routed here after asking Tiffy
+      if (stepId === "ANzKYK") return quest.getStage(player) === STAGE_STARTED && wireStage(STAGE_STARTED, player) < 3; // Tiffy's plan not heard
       if (stepId === "w_d7ap") return wearsInitiateArmour(player);
       if (stepId === "OUdNKz") return hasHat(player);
       if (stepId === "T0nCk0") return bankHasHat(player);
@@ -1003,10 +990,10 @@ module.exports = function registerWantedQuest(api) {
    * The essence goes with "I have your essences right here, take them." and the mage's hint varbit
    * goes to 2 (tick 2030); varbit 1051 moves to 9 only with Savant's "Wow, that's some good
    * thinking" at the end of the talk (tick 2053, handleLine). Paid and gone before that line, the
-   * next Talk-to finishes it (talkToMage).
+   * next Talk-to finishes it (offerVarrockMageTopics).
    */
   function takeEssencePrice(player) {
-    if (quest.getStage(player) !== STAGE_MAGE_DEAL || magePaid(player)) return;
+    if (magePaid(player)) return;
     if (hasItem(player, PURE_ESSENCE_ITEM_ID, 20)) {
       player.getInventory().deleteNumber(PURE_ESSENCE_ITEM_ID, 20);
     } else if (hasItem(player, RUNE_ESSENCE_ITEM_ID, 20)) {
@@ -1021,77 +1008,87 @@ module.exports = function registerWantedQuest(api) {
     return (Number(player.getAttribute(MAGE_HINT_ATTRIBUTE)) || 0) >= 2;
   }
 
-  /** Lines a varbit rides on (capture ticks in the comments). */
-  const WIRE_LINES = [
-    { npcId: SIR_TIFFY_CASHIEN_NPC_ID, stage: STAGE_STARTED, text: "I guess... I don't really like blindly following orders though...", value: 2 }, // 296
-    { npcId: SIR_TIFFY_CASHIEN_NPC_ID, stage: STAGE_STARTED, text: "Okaaaay....", value: 3 }, // 321
-    { npcId: SIR_TIFFY_CASHIEN_NPC_ID, stage: STAGE_MISSION, prefix: "Well old ", includes: "we will need to equip you for the task", value: 7 }, // 977
+  /**
+   * What each line does as it is shown, with the public recordings' ticks (docs/quests/wanted/README.md: A is 2223ad18, B 8f6aed1f) or
+   * the private capture's. `npcId` is who the talk is with, `stage` when it counts, `text` how the line starts.
+   */
+  const LINE_EFFECTS = [
+    // Tiffy's briefing: 1 with the hook, 2, 3 (A 248, 268, 287).
+    { npcId: SIR_TIFFY_CASHIEN_NPC_ID, stage: STAGE_STARTED, text: "I guess... I don't really like blindly following orders", run: (player) => setWireOverride(player, 2) },
+    { npcId: SIR_TIFFY_CASHIEN_NPC_ID, stage: STAGE_STARTED, text: "Okaaaay....", run: (player) => setWireOverride(player, 3) },
+    // Amik's offer declined (A 440), or taken (private 639).
+    { npcId: SIR_AMIK_VARZE_NPC_ID, stage: STAGE_STARTED, text: "You are a strange one", run: (player) => answerSquireship(player, false) },
+    { npcId: SIR_AMIK_VARZE_NPC_ID, stage: STAGE_STARTED, text: "As you wish, from this day forth you are my Squire!", run: (player) => answerSquireship(player, true) },
+    // The crisis (A 508), or word sent to Amik about his squire (private 737).
+    { npcId: SIR_TIFFY_CASHIEN_NPC_ID, stage: STAGE_DECLINED, text: "You know... Is all this back and forth", run: arrangeCrisis },
+    { npcId: SIR_TIFFY_CASHIEN_NPC_ID, stage: STAGE_DECLINED, text: "Go and speak to Amik again, and then immediately", run: arrangeCrisis },
+    { npcId: SIR_AMIK_VARZE_NPC_ID, stage: STAGE_CRISIS, text: "Very well then; In the name of King Valence", run: (player) => quest.setStage(player, STAGE_MISSION) }, // A 642
+    { npcId: SIR_TIFFY_CASHIEN_NPC_ID, stage: STAGE_MISSION, text: "Well old", includes: "we will need to equip you for the task", run: (player) => setWireOverride(player, 7) }, // A 732
+    // Savant: known (A 794), and her records sent (A 844).
+    { npcId: SAVANT_NPC_ID, stage: STAGE_COMMORB, text: "Well, hello!", run: (player) => { quest.setStage(player, STAGE_CONTACTED); writeVarbit(player, VARBIT_CONTACTED, 1); } },
+    { npcId: SAVANT_NPC_ID, text: "No, that would take far too long...", run: (player) => earnInvestigation(player, INTEL_ATTRIBUTE, VARBIT_INTEL) },
+    { npcId: SAVANT_NPC_ID, text: "Record 1 shows Lord Daquarius", run: (player) => earnInvestigation(player, INTEL_ATTRIBUTE, VARBIT_INTEL) },
+    // Daquarius: Savant's advice, as the player answers it (A 1245), and what he knew (A 1341).
+    { npcId: LORD_DAQUARIUS_NPC_ID, stage: STAGE_CONTACTED, text: "Understood.", run: (player) => {
+      earnInvestigation(player, DAQUARIUS_ATTRIBUTE, VARBIT_DAQUARIUS);
+      quest.setStage(player, STAGE_DAQUARIUS);
+    } },
+    { npcId: LORD_DAQUARIUS_NPC_ID, stage: STAGE_DAQUARIUS, text: "Yes, it is, but back to the task at hand.", run: (player) => {
+      hintKnightDead(player); // his "Stop!" may have been left unread
+      earnInvestigation(player, EXPOSITION_ATTRIBUTE, VARBIT_EXPOSITION);
+      quest.setStage(player, STAGE_FUR);
+    } },
+    { npcId: LORD_DAQUARIUS_NPC_ID, text: "I have already told you, I know nothing except that he left some fur", run: (player) => earnInvestigation(player, EXPOSITION_ATTRIBUTE, VARBIT_EXPOSITION) },
+    // The mage's price (A 1565), its payment (A 1592) and where Solus must be (A 1636).
+    { npcId: VARROCK_MAGE_NPC_ID, stage: STAGE_FUR, text: "Twenty parts of rune essence is my price", run: (player) => {
+      earnInvestigation(player, MAGE_HINT_ATTRIBUTE, VARBIT_MAGE);
+      quest.setStage(player, STAGE_MAGE_DEAL);
+    } },
+    { npcId: VARROCK_MAGE_NPC_ID, text: "I do indeed. My price for this information is 20 pieces of rune essence.", run: (player) => earnInvestigation(player, MAGE_HINT_ATTRIBUTE, VARBIT_MAGE) },
+    { npcId: VARROCK_MAGE_NPC_ID, stage: STAGE_MAGE_DEAL, text: "I have your essences right here", run: takeEssencePrice },
+    { npcId: VARROCK_MAGE_NPC_ID, stage: STAGE_MAGE_DEAL, text: "Wow, that's some good thinking", run: (player) => quest.setStage(player, STAGE_EAST) },
+    { npcId: SAVANT_NPC_ID, stage: STAGE_HUNT, text: "So I should try a scan here in Canifis?", run: (player) => {
+      if (getPosition(player) === POSITION_CANIFIS) writeVarbit(player, MISSION_VARBIT[MISSION_CANIFIS], 1); // B 167
+    } },
+    { npcId: SAVANT_NPC_ID, text: "I have sent you a duplicate", run: grantLostHat },
+    ...["Here, take this Communications Orb", "Very careless of you, what? Here, take another"].map((text) => (
+      { npcId: SIR_TIFFY_CASHIEN_NPC_ID, text, run: (player) => { if (!grantCommorbFromTiffy(player)) player.sendMessage(TIFFY_NO_SPACE_TEXT); } })),
+  ];
+  /** What each line does once it is continued. */
+  const AFTER_LINES = [
+    { npcId: LORD_DAQUARIUS_NPC_ID, stage: STAGE_DAQUARIUS, text: "Stop! I will tell you what you want!", run: hintKnightDead },
+    // Squire Amik goes straight on to the Asgarnian Ale errand (private 639-661).
+    { npcId: SIR_AMIK_VARZE_NPC_ID, stage: STAGE_DECLINED, text: "As you wish, from this day forth you are my Squire!", run: (player, { npcId, npc }) => talk(player, npcId, V_AMIK_SQUIRE, { npc }) },
+    { npcId: WILDERNESS_MAGE_NPC_ID, text: "This isn't the place to talk. Visit me in Varrock's Chaos Temple", run: (player) => {
+      if (quest.getStage(player) < STAGE_FUR || quest.getStage(player) > STAGE_MAGE_DEAL) return;
+      player.setAttribute(MAGE_INVITATION_ATTRIBUTE, 1);
+      syncMageInvitation(player);
+    } },
   ];
 
-  function wireLine(player, npcId, text) {
-    const stage = quest.getStage(player);
-    for (const line of WIRE_LINES) {
-      if (line.npcId !== npcId || line.stage !== stage) continue;
-      if (line.text ? text !== line.text : !(text.startsWith(line.prefix) && text.includes(line.includes))) continue;
-      setWireOverride(player, line.value);
-    }
+  /** The effect of `lines` for this event's line, checked again as it runs. */
+  function effectOf(lines, event, next) {
+    const effect = lines.find(({ npcId, text, includes = "" }) => event.npcId === npcId && event.text.startsWith(text) && event.text.includes(includes));
+    if (!effect) return next;
+    return () => {
+      next?.();
+      if (effect.stage === undefined || quest.getStage(event.player) === effect.stage) effect.run(event.player, event);
+    };
   }
 
   function handleLine(event) {
-    const { player, npcId, text } = event;
-    if (!player || typeof text !== "string") return;
-    wireLine(player, npcId, text);
-    // Squire Amik goes straight on to the Asgarnian Ale errand (capture ticks 639-661).
-    if (npcId === SIR_AMIK_VARZE_NPC_ID && text === "As you wish, from this day forth you are my Squire!"
-      && quest.getStage(player) === STAGE_DECLINED && squireJoke(player)) {
-      const previous = event.after;
-      event.after = () => {
-        previous?.();
-        talk(player, npcId, V_AMIK_SQUIRE, { npc: event.npc });
-      };
-    }
-    if (npcId === SAVANT_NPC_ID && text === "So I should try a scan here in Canifis?" && quest.getStage(player) === STAGE_HUNT
-      && getPosition(player) === POSITION_CANIFIS) writeVarbit(player, MISSION_VARBIT[MISSION_CANIFIS], 1); // tick 2409
-    if (npcId === VARROCK_MAGE_NPC_ID && quest.getStage(player) === STAGE_MAGE_DEAL
-      && text.startsWith("Wow, that's some good thinking")) quest.setStage(player, STAGE_EAST); // tick 2053
-    if (npcId === WILDERNESS_MAGE_NPC_ID && quest.getStage(player) >= STAGE_FUR
-      && quest.getStage(player) <= STAGE_MAGE_DEAL && text.startsWith("This isn't the place to talk. Visit me in Varrock's Chaos Temple")) {
-      const previous = event.after;
-      event.after = () => {
-        previous?.();
-        player.setAttribute(MAGE_INVITATION_ATTRIBUTE, 1);
-        syncMageInvitation(player);
-      };
-    }
-    if (npcId === SAVANT_NPC_ID && (text === "From the look of the record, he would be worth talking to as well."
-      || text.startsWith("Record 1 shows Lord Daquarius"))) earnInvestigation(player, INTEL_ATTRIBUTE, VARBIT_INTEL);
-    if (npcId === LORD_DAQUARIUS_NPC_ID) {
-      if (text.startsWith("You're going to have to find some other way to intimidate him")) earnInvestigation(player, DAQUARIUS_ATTRIBUTE, VARBIT_DAQUARIUS);
-      if (text.startsWith("All I know is that he left behind some fur")
-        || text.startsWith("I have already told you, I know nothing except that he left some fur")) earnInvestigation(player, EXPOSITION_ATTRIBUTE, VARBIT_EXPOSITION);
-    }
-    if (npcId === VARROCK_MAGE_NPC_ID && (text.startsWith("Twenty parts of rune essence is my price")
-      || text === "I do indeed. My price for this information is 20 pieces of rune essence.")) earnInvestigation(player, MAGE_HINT_ATTRIBUTE, VARBIT_MAGE);
-    if (
-      npcId === SIR_TIFFY_CASHIEN_NPC_ID &&
-      (text.includes("Here, take this Communications Orb") ||
-        text.includes("Here, take another"))
-    ) {
-      if (!grantCommorbFromTiffy(player)) player.sendMessage(TIFFY_NO_SPACE_TEXT);
-      return;
-    }
-    if (npcId === SAVANT_NPC_ID && text.includes("I have sent you a duplicate")) {
-      grantLostHat(player);
-      return;
-    }
-    if (npcId === VARROCK_MAGE_NPC_ID && text.includes("I have your essences right here")) {
-      takeEssencePrice(player);
-    }
+    if (!event.player || typeof event.text !== "string") return;
+    event.before = effectOf(LINE_EFFECTS, event, event.before);
+    event.after = effectOf(AFTER_LINES, event, event.after);
   }
 
-  /** The squireship offer's reply ("Yes please!" / "No, not right now..."), from the menu or after the entail talk. */
-  function applySquireReply(player, accepted) {
-    if (quest.getStage(player) !== STAGE_STARTED) return;
+  function arrangeCrisis(player) {
+    if (squireJoke(player)) setSquireJoke(player, false);
+    quest.setStage(player, STAGE_CRISIS);
+  }
+
+  /** The squireship: declined, as Tiffy told them to, or taken. */
+  function answerSquireship(player, accepted) {
     setSquireJoke(player, accepted);
     quest.setStage(player, STAGE_DECLINED);
   }
@@ -1100,20 +1097,6 @@ module.exports = function registerWantedQuest(api) {
     const { player, npcId, option } = event;
     if (!player || typeof option !== "string") return;
     const text = option.toLowerCase();
-    if (npcId === SIR_AMIK_VARZE_NPC_ID) {
-      if (quest.getStage(player) === STAGE_STARTED) {
-        if (text.includes("yes please")) {
-          applySquireReply(player, true);
-        } else if (text.includes("no, not right now")) {
-          applySquireReply(player, false);
-        }
-        return;
-      }
-      if (quest.getStage(player) === STAGE_CRISIS && text.includes("sure, i'll help you")) {
-        quest.setStage(player, STAGE_MISSION);
-      }
-      return;
-    }
     if (npcId === SIR_TIFFY_CASHIEN_NPC_ID && quest.getStage(player) === STAGE_MISSION) {
       if (text.includes("buy one")) {
         orbPathByPlayer.set(player, "buy");
@@ -1142,8 +1125,20 @@ module.exports = function registerWantedQuest(api) {
     if (npcId !== VARROCK_MAGE_NPC_ID || !event.pages?.some(({ page }) => page === PAGE)) return;
     const stage = quest.getStage(player);
     if (stage < STAGE_FUR || stage > STAGE_MAGE_DEAL) return;
-    if (text === "solus dellagar." && stage === STAGE_FUR) quest.setStage(player, STAGE_MAGE_DEAL);
     if (text === "something else." && event.npc) openOtherMageTopics(event);
+  }
+
+  const optionOf = (steps, text) => steps.find((step) => step.type === "choice")?.options?.find((option) => option.text === text);
+
+  /**
+   * Started, and asked about the quest at once: Tiffy's whole briefing (recordings 2223ad18, ticks 275-290, and 714ad099). The
+   * transcript's jump leads to his reminder instead, which leaves out the plan Sir Amik asks for.
+   */
+  function withBriefing(steps) {
+    const ASK = "Ask about the Wanted! Quest", briefing = optionOf(loadTranscripts(api)[PAGE].variants[V_TIFFY_CONTINUE], ASK);
+    const into = (list, text, change) => list.map((step) => (step.type !== "choice" ? step
+      : { ...step, options: step.options.map((option) => (option.text === text ? { ...option, steps: change(option.steps) } : option)) }));
+    return into(steps, "Yes.", (started) => into(started, ASK, () => briefing.steps));
   }
 
   /** What Sir Amik says once the hat is his. */
@@ -1167,8 +1162,7 @@ module.exports = function registerWantedQuest(api) {
       event.handled = true;
       event.end = true;
       talk(player, npcId, V_TIFFY_START, { npc: event.npc, select: (steps) =>
-        steps.find((step) => step.type === "choice")?.options
-          ?.find((option) => option.text === "Do you have any jobs for me yet?")?.steps ?? [] });
+        withBriefing(optionOf(steps, "Do you have any jobs for me yet?")?.steps ?? []) });
       return;
     }
     if (npcId === SIR_AMIK_VARZE_NPC_ID && stepId === "iDVsvn") { // "Congratulations! Quest complete!"
@@ -1315,7 +1309,6 @@ module.exports = function registerWantedQuest(api) {
       return;
     }
     if (stage === STAGE_COMMORB) {
-      quest.setStage(player, STAGE_CONTACTED);
       talk(player, SAVANT_NPC_ID, V_SAVANT_FIRST);
       return;
     }
@@ -1431,7 +1424,7 @@ module.exports = function registerWantedQuest(api) {
     }
     if (!killer) return;
     if (TAVERLEY_BLACK_KNIGHT_IDS.has(event.npcId) && quest.getStage(killer) === STAGE_DAQUARIUS && !blackKnightDead(killer)) {
-      setBlackKnightDead(killer, true);
+      killer.setAttribute(BLACK_KNIGHT_DEAD_ATTRIBUTE, 1);
       talk(killer, LORD_DAQUARIUS_NPC_ID, V_DAQUARIUS_STOP);
     }
   }
