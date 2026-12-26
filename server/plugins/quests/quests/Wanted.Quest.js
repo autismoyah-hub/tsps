@@ -80,7 +80,7 @@
  */
 module.exports = function registerWantedQuest(api) {
   const { ItemIdentifiers, NpcIdentifiers, Skill } = api.core;
-  const { loadTranscripts, refreshQuestList, registerQuest, startTranscript } = require("../QuestRuntime");
+  const { afterCompletionScroll, loadTranscripts, refreshQuestList, registerQuest, startTranscript } = require("../QuestRuntime");
 
   const PAGE = "Wanted!";
   const VARP_WANTED = 571; // "quest_wanted"
@@ -1142,6 +1142,12 @@ module.exports = function registerWantedQuest(api) {
     if (text === "something else." && event.npc) openOtherMageTopics(event);
   }
 
+  /** What Sir Amik says once the hat is his. */
+  function afterTheHat(steps) {
+    const withHat = steps.find((step) => step.id === "OUdNKz").steps;
+    return withHat.slice(withHat.findIndex((step) => step.id === "iDVsvn") + 1);
+  }
+
   function handleDialogueAction(event) {
     const { player, npcId, stepId } = event;
     if (!player) return;
@@ -1162,10 +1168,14 @@ module.exports = function registerWantedQuest(api) {
       return;
     }
     if (npcId === SIR_AMIK_VARZE_NPC_ID && stepId === "iDVsvn") { // "Congratulations! Quest complete!"
+      // Live says nothing under the scroll: he goes on, on the tick the player closes it (recording 8f6aed1f, ticks 1714-1716).
+      // Without the hat nothing is completed, and he says nothing more.
       event.handled = true;
+      event.end = true;
       if (quest.getStage(player) >= STAGE_DEFEATED && hasHat(player) && !quest.isComplete(player)) {
         player.getInventory().deleteNumber(SOLUSS_HAT_ITEM_ID, 1);
         quest.complete(player);
+        afterCompletionScroll(player, () => startTranscript(api, player, npcId, PAGE, V_AMIK_DONE, afterTheHat, event.npc));
       }
       return;
     }
