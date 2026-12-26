@@ -79,6 +79,7 @@ module.exports = function registerWantedQuest(api) {
   const { afterCompletionScroll, loadTranscripts, refreshQuestList, registerQuest, startTranscript } = require("../QuestRuntime");
   const talks = require("../wanted/Talk.Wanted")(api);
   const lines = require("../wanted/Lines.Wanted")(api);
+  const { ownsAnywhere } = require("../OwnedItems.Quests");
 
   const PAGE = "Wanted!";
   const VARP_WANTED = 571; // "quest_wanted"
@@ -758,9 +759,9 @@ module.exports = function registerWantedQuest(api) {
     if (stage === STAGE_DECLINED) return squireJoke(player) ? V_TIFFY_SQUIRE_FIX : V_TIFFY_CRISIS;
     if (stage === STAGE_CRISIS) return V_TIFFY_BEFORE_AMIK;
     if (stage === STAGE_MISSION) {
-      return hasItem(player, COMMORB_ITEM_ID) ? V_TIFFY_BEFORE_USE : V_TIFFY_MISSION;
+      return ownsAnywhere(api, player, COMMORB_ITEM_ID) ? V_TIFFY_BEFORE_USE : V_TIFFY_MISSION;
     }
-    if (!hasItem(player, COMMORB_ITEM_ID)) return V_TIFFY_ORB_LOST;
+    if (!ownsAnywhere(api, player, COMMORB_ITEM_ID)) return V_TIFFY_ORB_LOST;
     return stage >= STAGE_DEFEATED ? V_TIFFY_DONE : V_TIFFY_BEFORE_USE;
   }
 
@@ -900,7 +901,7 @@ module.exports = function registerWantedQuest(api) {
       return null;
     }
     if (npcId === SAVANT_NPC_ID && stepId === "6G5sML") {
-      return !hasHat(player) && !bankHasHat(player);
+      return !ownsAnywhere(api, player, SOLUSS_HAT_ITEM_ID);
     }
     if (npcId === SAVANT_NPC_ID) {
       // The Current Assignment recap describes the destination being hunted.
@@ -936,7 +937,7 @@ module.exports = function registerWantedQuest(api) {
   /** Gives the orb; false when the bag has no room for it (nothing is taken then), true otherwise. */
   function grantCommorbFromTiffy(player) {
     const stage = quest.getStage(player);
-    if (stage < STAGE_MISSION || quest.isComplete(player) || hasItem(player, COMMORB_ITEM_ID)) return true;
+    if (stage < STAGE_MISSION || quest.isComplete(player) || ownsAnywhere(api, player, COMMORB_ITEM_ID)) return true;
     // The transcript checks for space when Buy One is picked (Pih8D4); should the bag fill after that, paying first
     // would lose the coins. The caller refuses with Tiffy's line from that check. (Taking off worn gear closes the chat.)
     if (!roomForCommorb(player, stage === STAGE_MISSION ? orbPathByPlayer.get(player) : null)) return false;
@@ -965,7 +966,7 @@ module.exports = function registerWantedQuest(api) {
   }
 
   function grantLostHat(player) {
-    if (quest.getStage(player) !== STAGE_DEFEATED || hasHat(player) || bankHasHat(player)) return;
+    if (quest.getStage(player) !== STAGE_DEFEATED || ownsAnywhere(api, player, SOLUSS_HAT_ITEM_ID)) return;
     if (player.getInventory().isFull()) {
       player.sendMessage("You need a free inventory slot for Solus's hat.");
       return;

@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Wanted!",
+  "note": "2026-12-26, branch fix/wanted-rsprox-parity: Sir Tiffy replaces the CommOrb, and Savant Solus's hat, only when the player has none carried, worn, banked, in a grave, at Death's Office, with an item retrieval service or on the ground. Before, an orb that was not carried counted as lost, and a hat outside the pack and the bank did. A full pack keeps either for the next time they are asked. Ours: no public recording loses one. Tests: wanted-lost-items.",
+  "implementedIn": [
+    "server/plugins/quests/quests/Wanted.Quest.js"
+  ]
+}

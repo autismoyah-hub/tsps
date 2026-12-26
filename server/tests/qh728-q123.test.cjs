@@ -167,6 +167,7 @@ function harness({ realTranscript = false } = {}) {
   const api = new Proxy({
     core: immediateCore,
     persistAttribute: noop,
+    getItemOnGroundManager: () => ({ ownedBy: () => [] }),
     onNpcDialogueVariant: (handler) => variants.push(handler),
     onNpcDialogueCondition: (handler) => conditions.push(handler),
     onBeforeNpcInteraction(handler) {
