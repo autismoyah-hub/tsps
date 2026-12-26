@@ -49,9 +49,9 @@ for (t = 0; t < (HOW === "full" ? 6000 : 900) && (end === null || t < end); t++)
     continue;
   }
   if (t < wait || me.way.length || me.moved === t) continue;
-  if (does === "ask") { const w = way(me.at, beside(person.at, 1, 1)); if (w === null) { stuck.push("nobody can walk up to the person"); does = "work"; continue; } if (w.length) { me.way = w; continue; } ask(); does = HOW === "full" && rounds ? "end" : "work"; if (does === "end") end = t + 40; wait = t + 1; continue; }
+  if (does === "ask") { const w = way(me.at, beside(person.at, 1, 1)); if (w === null) { stuck.push("nobody can walk up to the person (a shut door is a wall here: leave the doorway open)"); does = "work"; continue; } if (w.length) { me.way = w; continue; } ask(); does = HOW === "full" && rounds ? "end" : "work"; if (does === "end") end = t + 40; wait = t + 1; continue; }
   if (does === "work") { const w = way(me.at, (z) => beside(T.at, W, H)(z) && (z[0] < T.at[0] || z[0] >= T.at[0] + W)) ?? way(me.at, beside(T.at, W, H));          // from the side, or he hides it from the film's camera
-    if (w === null) { stuck.push(`nobody can walk up to the ${T.name}`); break; } if (w.length) { me.way = w; continue; } does = "at it"; if (two) { const v = way(two.at, (z) => beside(T.at, W, H)(z) && key(z) !== key(me.at)); two.way = v ?? []; } }
+    if (w === null) { stuck.push(`nobody can walk up to the ${T.name} (a shut door is a wall here: leave the doorway open)`); break; } if (w.length) { me.way = w; continue; } does = "at it"; if (two) { const v = way(two.at, (z) => beside(T.at, W, H)(z) && key(z) !== key(me.at)); two.way = v ?? []; } }
   if (does === "at it") {
     const s = stageNow(), L = acts(s), ok = L.find(([, a]) => a.goes && !a.wrong), no = L.find(([, a]) => a.wrong), pick = HOW === "wrong" ? no ?? ok : ok; if (s !== stage) { stage = s; wait = t + 2; if (D.window && me.shows >= 0) continue; }
     if (HOW === "idle" && rounds++ > 2) { does = "off"; me.way = way(me.at, (z) => Math.max(Math.abs(z[0] - T.at[0]), Math.abs(z[1] - T.at[1])) > 8) ?? []; continue; }

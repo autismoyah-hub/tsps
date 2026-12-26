@@ -3,7 +3,7 @@
 // data/encounters/NAME.json say all (osrskit/encounter.py, "bar" and "reward"), and the parts are named in data/unified-hud/GROUP-states.json as `ui export` wrote them.
 //
 //  "bar":    {"group": 30980, "fill": ["hp.fill", 114], "text": "hp.text", "count": ["glass.bulb0", .., "glass.bulb6"], "burst": ["glass.burst", 2], "dead": "glass.cold"}
-//            count: one part for every step of his round. The n-th is shown when the n-th blow has landed, the last one the moment his last attack begins; when that lands: burst, so many ticks, then the first.
+//            count: one part for every step of his round (so not with "chance"). The n-th is shown when the n-th blow has landed, the last one the moment his last attack begins; when that lands: burst, so many ticks, then the first.
 //  "reward": {"group": 30970, "stones": ["stone0", ..], "pulls": ["pull0", ..], "loot": ["loot0", ..], "key": 3, "wall": "wall", "fallen": "fallen", "say": "say", "worth": "worth", "take": "take", "bank": "bank", "leave": "bin",
 //             "table": [{"item": 995, "count": [90000, 240000], "each": 1}, ..  one for every stone but the key], "rare": {"item": 50580, "one_in": 3, "name": "The Keystone"}, "again": 64899, "after": 6}
 //            Everybody who struck him gets a window and a roll of his own. "again": an object that opens it once more while something is left in it.

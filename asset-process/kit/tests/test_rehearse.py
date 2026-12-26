@@ -41,6 +41,19 @@ class Rehearsal(unittest.TestCase):
         def under(f): self.far(f); f['attacks']['wide']['timeline'][-1]['where'] = dict(beyond=1.6); f['attacks']['late'] = {**copy.deepcopy(f['attacks']['hit']), 'below': .5}; f['order'] = ['wide', 'late', 'run', 'hit']
         self.assertNotIn('never_came', {r['kind'] for r in self.rows(under)})
 
+    def test_an_outline_that_strikes_nobody_is_named(self):
+        """Desktop-E: corners written clockwise struck nobody, and `check` had nothing to say; nor of a bar that counts a round which "chance" does not have."""
+        said = lambda f: ' '.join(f'{p}: {w}' for p, w in N.lacks(f)); f = whole(); O = f['attacks']['run']['timeline'][-1]['where']; self.assertEqual(said(f), ''); O['outline'] = O['outline'][::-1]; self.assertIn('clockwise', said(f)); O['outline'] = [[0, 0], [4, 0], [1, 1], [0, 4]]; self.assertIn('dent', said(f))
+        f = whole(); f['bar'] = dict(group=1, count=['a', 'b']); self.assertEqual(said(f), ''); f['chance'] = True; self.assertIn('no round', said(f))
+
+    def test_the_bar_of_a_round_with_an_attack_twice(self):
+        """The film's bar went by the first place of a name in the order: 6, 5, 4, 3, 5, 3, 4 slates."""
+        from osrskit import fightfilm as F, ui
+        g = json.loads((KIT.parent / 'examples/ui-lampwatch/interface.json').read_text(encoding='utf8'))['group']; f = whole(); f['order'] = ['hit', 'run', 'hit', 'wide']; f['bar'] = dict(group=g, count=['a', 'b', 'c'])
+        with tempfile.TemporaryDirectory() as t:
+            shutil.copytree(KIT.parent / 'examples/ui-lampwatch', Path(t) / 'bar'); (Path(t) / 'x').mkdir(); B = F.OwnBar(Path(t) / 'x', f, dict(rows=[dict(do='attack', name=n, c=300 * i) for i, n in enumerate(['hit', 'run', 'hit', 'wide', 'hit'])]))
+        self.assertEqual([n for _, n in B.at], ['a', 'b', 'c', 'c', 'c', 'a', 'b'])
+
     def test_a_whole_fight_has_nothing_to_say(self):
         L = self.rows(self.far, w=lambda q: q['spots'].update({'71': 290})); self.assertEqual([r for r in L if R.KIND[r['kind']][0] > 0], []); self.assertIn(('asks_nothing', 'wide'), {(r['kind'], r['attack']) for r in L}); self.assertIn('nothing found', R.table('x', []))
 

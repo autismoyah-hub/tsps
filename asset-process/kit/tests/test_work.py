@@ -80,6 +80,18 @@ class Works(unittest.TestCase):
             self.assertEqual([(c['text'], tuple(c['raw_position']), c['hidden']) for c in now.values()], full(s))
 
 
+class TheFilm(unittest.TestCase):
+    def test_a_window_moved_aside_is_whole(self):
+        """Desktop-E: "at" moved the window and the cut stayed in the middle: half a window in the film, and `check` content."""
+        from osrskit import ui
+        f = KIT.parent / 'examples/ui-tidetown'; a = ui.Interface(f) if (f / 'interface.json').exists() else self.skipTest('not built'); g = a.ui['group']; top = a.ui['names'].get('window')
+        if top is None: self.skipTest('no part called window')
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / 'w').mkdir(); (Path(t) / f'w/{g}-states.json').write_text(json.dumps(dict(parts=dict(window=next(c['id'] for c in next(iter(a.states.values())) if c['file'] == top))))); (Path(t) / f'w/{g}.json').write_text('{}'); (Path(t) / 'w/made_from.json').write_text(json.dumps(dict(folder=str(f))))
+            one, two = (W.Window(Path(t), dict(window=dict(group=g, **k))) for k in ({}, dict(at=[-3, 2])))
+        self.assertEqual([y - x for x, y in zip(one.crop, two.crop)], [-3, 2, -3, 2]); self.assertEqual(one.picture().tobytes(), two.picture().tobytes())
+
+
 class WithTheGame(unittest.TestCase):
     def test_hands(self):
         self.assertIn('Hammer (2347)', W.hold(898)[3]); self.assertIn('it needs the tool worn', W.hold(401)[3]); self.assertEqual(W.hold(899)[3], 'weapon hand EMPTY, other hand EMPTY')

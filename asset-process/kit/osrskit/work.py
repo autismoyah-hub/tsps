@@ -222,7 +222,8 @@ class Window:
         m = f.parent / 'made_from.json'; src = (f.parent / json.loads(m.read_text(encoding='utf8'))['folder']).resolve() if m.exists() else None
         if not src or not (src / 'interface.json').exists(): print('the window is not in the film: the folder it was exported from is not here (ui export it again with this kit)'); return
         self.a = ui.Interface(src); self.ok, self.pics = True, {}; self.reset(); s = self.a.scene(next(iter(self.a.states))); b = [v['at'] + v['size'] for v in s.lay.values() if v['size'][0] < 512 and v['size'][1] < 334] if all('size' in v for v in s.lay.values()) else []
-        im = self.a.draw(next(iter(self.a.states)), np.full((334, 512, 3), (1, 2, 3), np.uint8)); y, x = np.where((im != (1, 2, 3)).any(2)); self.crop = (int(x.min()), int(y.min()), int(x.max()) + 1, int(y.max()) + 1)
+        at, P = w['window'].get('at'), json.loads(f.read_text(encoding='utf8')).get('parts', {}); at and P.get('window') in self.now and self.take(['place', P['window'], *at])          # the plugin moves it as it opens: the cut goes with it
+        im = self.drawn((1, 2, 3)); y, x = np.where((im != (1, 2, 3)).any(2)); self.crop = (int(x.min()), int(y.min()), int(x.max()) + 1, int(y.max()) + 1)
 
     def reset(self):
         import copy
@@ -237,11 +238,14 @@ class Window:
         elif k == 'place': self.now[i]['raw_position'] = list(v)
         elif k == 'colour': r, g, b = (v[0] >> q & 31 for q in (10, 5, 0)); self.now[i]['colors'] = [r << 19 | g << 11 | b << 3, 0, 0, 0]
 
-    def picture(self):
+    def drawn(self, ground):
         from . import ui
+        n = next(iter(self.a.states)); self.a.own(); s = ui.Scene(list(self.now.values())); keep = self.a._s.get(n); self.a._s[n] = s; px = self.a.draw(n, np.full((334, 512, 3), ground, np.uint8)); self.a._s[n] = keep; return np.asarray(px)
+
+    def picture(self):
         k = json.dumps(list(self.now.values()), sort_keys=True, default=str); h = hashlib.sha1(k.encode()).hexdigest()
         if h not in self.pics:
-            n = next(iter(self.a.states)); self.a.own(); s = ui.Scene(list(self.now.values())); keep = self.a._s.get(n); self.a._s[n] = s; px = self.a.draw(n, np.full((334, 512, 3), (30, 28, 24), np.uint8)); self.a._s[n] = keep; self.pics[h] = Image.fromarray(np.asarray(px).astype(np.uint8)).crop(self.crop)
+            self.pics[h] = Image.fromarray(self.drawn((30, 28, 24)).astype(np.uint8)).crop(self.crop)
         return self.pics[h]
 
 

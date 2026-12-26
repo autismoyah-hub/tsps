@@ -24,7 +24,7 @@ Read `METHOD.md` and `craft/object.md` first. For a boss's place go to "Lairs an
 
 - `room` [w, d] in tiles; its south-west tile is 0,0. `at` of a piece is ITS south-west tile, after rotation. `"shape"` and `"rot"` in a row stand one of the game's walls or corners: `craft/object.md`, "Where it sits"; 0 west, 1 north, 2 east, 3 south.
 - `floor`: our own ground: `rgb` (blended by the client over ten tiles), `overlay` (a real floor id, sharp at tile edges: 4 = dark boards), `outside`. Or `"at": [x, y, plane]` to stand the pieces on a real map spot.
-- `walls`: `use` one wall folder or id, `sides` "wnes", `doors` with a real door id (1535), `swap` to put a window or a braced variant at [x, y, rotation]. Corners come by themselves.
+- `walls`: `use` one wall folder or id, `sides` "wnes", `doors` with a real door id (1535; for a place one works in or a fight leave the doorway open: `work check` and a server that does not know this door take it for a wall), `swap` to put a window or a braced variant at [x, y, rotation]. Corners come by themselves.
 - Pieces outside 0..w, 0..d are allowed (trees, bushes) and not counted.
 - Real objects cost nothing: barrels 362, sacks 365, crates 354 / 355, stool 1102, candles 202, shelves 1016 (`osrs.py study ID,ID --obj` shows them; a shelf turned the wrong way is two posts).
 - **What hangs on a wall of the room's own has `"shape": 5`;** with 4 a window or net lies inside the wall, and a whole count was run on a room without its windows. It says IN THE WALL now and does not count them.

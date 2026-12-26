@@ -221,9 +221,9 @@ class OwnBar:
     def __init__(self, export, f, rec):
         from . import ui; self.ui, b = ui, f['bar']; folder = next((p.parent for q in (Path(export), Path(export).resolve().parent) for p in sorted(q.glob('*/interface.json')) if json.loads(p.read_text(encoding='utf8'))['group'] == b['group']), None); self.at = None
         if folder is None: print(f"no interface of group {b['group']} beside the export: the film has the plain bar"); return
-        a = ui.Interface(folder); self.parts = a.states[next(iter(a.states))]; self.names = a.ui['names']; self.b, self.most = b, f['boss']['hitpoints']; self.pic = {}; C, O = b.get('count') or [], f['order']; self.at = [(0, C[0] if C else None)]
+        a = ui.Interface(folder); self.parts = a.states[next(iter(a.states))]; self.names = a.ui['names']; self.b, self.most = b, f['boss']['hitpoints']; self.pic = {}; C, O, i = b.get('count') or [], f['order'], -1; self.at = [(0, C[0] if C else None)]
         for r in rec['rows']:
-            if r['do'] == 'attack' and C: n = O.index(r['name']) + 1; hit = min((q['tick'] for q in f['attacks'][r['name']]['timeline'] if q['do'] == 'damage'), default=0); n == len(O) and self.at.append((r['c'], C[-1])); self.at.append((r['c'] + 30 * hit + 8, C[n % len(O)]))
+            if r['do'] == 'attack' and C: i = next((i + k) % len(O) for k in range(1, len(O) + 1) if O[(i + k) % len(O)] == r['name']); n = i + 1; hit = min((q['tick'] for q in f['attacks'][r['name']]['timeline'] if q['do'] == 'damage'), default=0); n == len(O) and self.at.append((r['c'], C[-1])); self.at.append((r['c'] + 30 * hit + 8, C[min(n % len(O), len(C) - 1)]))
         dead = next((r['c'] for r in rec['rows'] if r['do'] == 'anim' and r['seq'] == f['boss']['clips'][f['boss']['death']]['seq']), None)
         if dead is not None and b.get('dead'): self.at.append((dead + 150, b['dead']))
     def draw(self, im, c, hp):

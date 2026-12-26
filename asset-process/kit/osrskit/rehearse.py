@@ -157,6 +157,7 @@ def drawn(f, folder, edges=None):
             if best is None or len(v) < len(best[0]): best = v, r['graphic'], len(R), on_mark; rim_of = r['graphic']; rim = [(x, y) for x, y in R for d, k in [(float(np.hypot(x - mid[0], y - mid[1])), int(np.arctan2(y - mid[1], x - mid[0]) / np.pi * 36 + 36) % 72)] if struck(x, y) and d < 8 and min(abs(d - hi[k]), abs(d - lo[k]) if np.isfinite(lo[k]) else 9) < .2]
         rim_ = [q for q in rim if best and rim_of == best[1]]
         if rim_ and not best[0]: rows.append(dict(kind='edge', attack=name, bad=len(rim_), of=best[2], say=f'tiles that are struck and lie on the very edge of what is drawn ({best[1]}): one stands half dry there. Spare them', at=f'{rim_[0][0]:g},{rim_[0][1]:g}'))
+        if best and best[0] and len(best[0]) <= .01 * best[2] and not any(q[2] for q in best[0]): continue          # a handful that look struck and are safe do nobody harm
         if best and best[0] and len(best[0]) < .4 * best[2]:
             v, g, of, on_mark = best; hit = sum(q[2] for q in v); x, y, z = v[0]; rows.append(dict(kind='drawn', attack=name, bad=len(v), of=of, say=f'tiles between the edge that is drawn ({g}) and the edge that strikes: {hit} are struck and look safe, {len(v) - hit} look struck and are safe', at=f"{x:g},{y:g} from {'the mark' if on_mark else 'his middle'}"))
     return rows
