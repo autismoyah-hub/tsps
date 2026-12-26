@@ -58,22 +58,23 @@ const OBJECTBOX = 193;
 const OBJECTBOX_SET_BUTTONS = 2868;
 
 /**
- * Solus appears this far from the scanning player, per mission, as the capture had it (player tile
- * from the scan sound, Solus's from his npc add). It is one sample, not a fixed tile: the Canifis
- * scans of rsprox recordings 229/02617 and 231/00365 put him at +0,+4, +1,+2 and +1,+3 from the
- * player, the rev 242.1 run at +0,-4. Missions without a sample put him a tile west (ours).
+ * Where Solus has appeared from the scanning player, per mission: one of these each time, in no known order (player tile from the
+ * scan sound, Solus's from his npc add). Seen in the private rev 242.1 capture, public recording 8f6aed1f ("B") and, for Canifis,
+ * two older rsprox.net ones (229/02617, 231/00365). Missions without a sample put him a tile west (ours).
  */
-const SOLUS_OFFSET = {
-  1: [0, -4], // player 3489,3482, Solus 3489,3478
-  2: [3, -1], // 3191,3362 -> 3194,3361
-  3: [-1, 1], // 3317,9611 -> 3316,9612 (the maiden)
-  6: [-1, 1], // 3083,3248 -> 3082,3249
-  13: [0, -1], // 2797,3163 -> 2797,3162
-  18: [-1, 0], // 2551,3082 -> 2550,3082
+const SOLUS_OFFSETS = {
+  1: [[0, -4], [1, -2], [0, 4], [1, 2], [1, 3]], // 3489,3482 -> 3489,3478; B 3484,3478 -> 3485,3476; the older ones
+  2: [[3, -1], [-1, -2]], // 3191,3362 -> 3194,3361; B -> 3190,3360
+  3: [[-1, 1]], // 3317,9611 -> 3316,9612 (the maiden)
+  6: [[-1, 1]], // 3083,3248 -> 3082,3249
+  13: [[0, -1], [-4, 0]], // 2797,3163 -> 2797,3162; B 2795,3162 -> 2791,3162
+  14: [[1, 0]], // B 2442,3090 -> 2443,3090
+  16: [[2, -2]], // B 2662,3500 -> 2664,3498
+  18: [[-1, 0]], // 2551,3082 -> 2550,3082
 };
 const DEFAULT_SOLUS_OFFSET = [-1, 0];
-/** The summoned Black Knight's offset from the player (Yanille: player 2551,3082, knight 2553,3081). */
-const KNIGHT_OFFSET = [2, -1];
+/** The summoned Black Knight's from the player: Yanille 2551,3082 -> 2553,3081; Castle Wars (B) 2442,3090 -> 2443,3089. */
+const KNIGHT_OFFSETS = [[2, -1], [1, -1]];
 /** Solus's captured tile at the maiden stop; the escape walk below starts beside it. */
 const DORGESHUUN_SOLUS = [3316, 9612];
 
@@ -371,10 +372,10 @@ module.exports = function createWantedScenes(api, talks, lines, hooks) {
     if (npc?.isRegistered?.()) api.removeNpc(npc);
   }
 
-  /** The tile `offset` from the player, or the tile west of them (then theirs) when it is blocked. */
-  function besidePlayer(player, offset) {
-    const here = player.getLocation();
-    for (const [dx, dy] of [offset, DEFAULT_SOLUS_OFFSET]) {
+  /** A tile at one of `offsets` from the player, or the tile west of them (then theirs) when they are all blocked. */
+  function besidePlayer(player, offsets) {
+    const here = player.getLocation(), first = Math.floor(Math.random() * offsets.length);
+    for (const [dx, dy] of [...offsets.slice(first), ...offsets.slice(0, first), DEFAULT_SOLUS_OFFSET]) {
       const tile = new Location(here.getX() + dx, here.getY() + dy, here.getZ());
       if (!RegionManager.blocked(tile, player.getPrivateArea?.() ?? null)) return tile;
     }
@@ -382,7 +383,7 @@ module.exports = function createWantedScenes(api, talks, lines, hooks) {
   }
 
   function solusTile(player, mission) {
-    return besidePlayer(player, SOLUS_OFFSET[mission] ?? DEFAULT_SOLUS_OFFSET);
+    return besidePlayer(player, SOLUS_OFFSETS[mission] ?? [DEFAULT_SOLUS_OFFSET]);
   }
 
   function playScanEffect(player) {
@@ -533,7 +534,7 @@ module.exports = function createWantedScenes(api, talks, lines, hooks) {
 
   function summonKnight(player, state) {
     const here = player.getLocation();
-    const tile = besidePlayer(player, KNIGHT_OFFSET);
+    const tile = besidePlayer(player, KNIGHT_OFFSETS);
     const knight = spawn(player, BLACK_KNIGHT, tile);
     if (!knight) return;
     const [say] = overheads(POSITION_SCENES[6].variant, ["Black Knight"]);

@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Wanted!",
+  "note": "2026-12-26, branch fix/wanted-rsprox-parity: Solus appears at one of the offsets from the player that recordings have shown for the stop, drawn at random: Canifis +0,-4, +1,-2, +0,+4, +1,+2 or +1,+3; the Champions' Guild +3,-1 or -1,-2; the Brimhaven pub +0,-1 or -4,+0; McGrubor's Wood +2,-2; Castle Wars +1,+0. The summoned Black Knight comes at +2,-1 or +1,-1. New samples are public recording 8f6aed1f's. The draw is ours: how live picks the tile is not known. Tests: wanted-scenes.",
+  "implementedIn": [
+    "server/plugins/quests/wanted/Scenes.Wanted.js"
+  ]
+}

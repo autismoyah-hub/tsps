@@ -113,6 +113,7 @@ const owned = (player, id) => [...World.getNpcs()].find((npc) => npc?.getId?.() 
 
 test("Canifis: Solus appears, lines are held, the varbits move at Argh! and the grey horsey comes with its box", (t) => {
   const { player, log } = actor(t, [3489, 3482], { position: 1, destination: 1, pending: 6 });
+  t.mock.method(Math, "random", () => 0); // the first of the seen offsets
   const table = ScenesModule.POSITION_SCENES[1];
   scan(player);
   tick(2);
@@ -143,14 +144,31 @@ test("Canifis: Solus appears, lines are held, the varbits move at Argh! and the 
   assert.equal(player.getAttribute("wanted:destination"), 6);
 });
 
-test("Solus appears at the captured offset from where the player scans, not on one fixed tile", (t) => {
-  // Older Canifis recordings scanned from 3487,3482 and 3485,3481 (rsprox 229/02617, 231/00365).
-  const { player } = actor(t, [3485, 3481], { position: 1, destination: 1, pending: 6 });
-  scan(player);
-  tick(2);
-  const solus = owned(player, 4939);
-  assert.ok(solus, "wanted_solus1 (4939) appears");
-  assert.deepEqual([solus.getLocation().getX(), solus.getLocation().getY()], [3485, 3477], "four south, as captured");
+test("Solus appears at each offset he was seen at, from where the player scans, in turn of the draw", (t) => {
+  // [the scan's tile, position, mission, wanted_solusN, the offsets of the recordings (with their own tile where a wall is in the way)]
+  const SEEN = [
+    [[3489, 3482], 1, 1, 4939, [[0, -4], [1, -2], [0, 4], [1, 2], [1, 3]]],
+    [[3191, 3362], 3, 2, 4940, [[3, -1], [-1, -2]]],
+    [[3083, 3248], 2, 6, 4944, [[-1, 1]]],
+    [[2795, 3162], 2, 13, 4951, [[0, -1, [2797, 3163]], [-4, 0]]],
+    [[2442, 3090], 6, 14, 4952, [[1, 0]]],
+    [[2662, 3500], 4, 16, 4954, [[2, -2]]],
+    [[2551, 3082], 6, 18, 4956, [[-1, 0]]],
+  ];
+  let draw = 0;
+  t.mock.method(Math, "random", () => draw);
+  for (const [stop, position, destination, id, offsets] of SEEN) for (const [index, [dx, dy, at = stop]] of offsets.entries()) {
+    const { player } = actor(t, at, { position, destination, pending: 6 });
+    draw = (index + 0.5) / offsets.length;
+    scan(player);
+    tick(2);
+    const solus = owned(player, id);
+    assert.ok(solus, `${id} appears`);
+    assert.deepEqual([solus.getLocation().getX() - at[0], solus.getLocation().getY() - at[1]], [dx, dy], `mission ${destination}`);
+    player.moveTo(new core.Location(3222, 3218, 0));
+    tick(2);
+    assert.equal(owned(player, id), null);
+  }
 });
 
 test("the fourth stop: Flames of Zamorak take 69 HP to 10, never below 1, and Savant wakes the player outside Falador Castle", (t) => {
@@ -175,6 +193,7 @@ test("the fourth stop: Flames of Zamorak take 69 HP to 10, never below 1, and Sa
 
 test("the sixth stop: the knight comes on the continue, and its death hands over 20 noted pure essence", (t) => {
   const { player, log } = actor(t, [2551, 3082], { position: 6, destination: 18 });
+  t.mock.method(Math, "random", () => 0); // the first of the seen offsets
   scan(player);
   tick(ScenesModule.POSITION_SCENES[6].off);
   assert.equal(log.lines.at(-1).text, "Say hello to my little friend! And goodbye to me!");
