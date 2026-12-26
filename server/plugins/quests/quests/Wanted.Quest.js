@@ -37,21 +37,17 @@
  * at the next one: random items at 1/3/5, blue cape at 2, bone spear at 4 and
  * 20 noted pure essence at 6.
  *
- * Every scan that finds Solus, and the rune essence mine finale, is a scene
- * played by ../wanted/Scenes.Wanted.js from the user's whole-quest RSProx
- * capture ("Wanted!", rev 242.1, 2026-11-12; ticks cited there and in
- * docs/quests/wanted/README.md). From that capture, here: varbit 1051 steps
- * 1/2/3 through Tiffy's briefing and 6/7 as Tiffy starts on the orb; the
- * mage's price is taken with "I have your essences" (hint varbit 2) and 1051
- * moves to 9 on Savant's closing line; the Canifis call comes a tick after the
- * player enters Canifis and sets mission 1 on "So I should try a scan here in
- * Canifis?"; a scan before the hunt only says "There is nothing nearby to
- * scan.", after Solus "You have nothing to scan for...", and Contact after
- * completion "Your Comm Orb remains dark."; the mine's scene starts with a
- * wizard's teleport there (runecrafting:essence-teleport), not a scan.
+ * Every scan that finds Solus, and the rune essence mine finale, is a scene played by
+ * ../wanted/Scenes.Wanted.js. The quest follows two whole playthroughs in public recordings
+ * (2223ad18 with 8f6aed1f, 714ad099 with ded1bb52) and the user's private capture (rev 242.1,
+ * 2026-11-12; "capture ticks" below); docs/quests/wanted/README.md has them line by line. Each
+ * varbit moves with one line of a talk (LINE_EFFECTS), so a talk left before that line can be had
+ * again. A scan before the hunt only says "There is nothing nearby to scan.", after Solus "You
+ * have nothing to scan for...", and Contact after completion "Your Comm Orb remains dark."; the
+ * mine's scene starts with a wizard's teleport there (runecrafting:essence-teleport), not a scan.
  *
- * Source: the capture above, then OSRS Wiki "Wanted!" and "Transcript:Wanted!";
- * cache ids from the generated identifiers and scripts/lookup-gameval.ts.
+ * Source: those recordings, then OSRS Wiki "Wanted!" and "Transcript:Wanted!"; cache ids from the
+ * generated identifiers and scripts/lookup-gameval.ts.
  * Rewards per the Wiki and the capture's scroll: 1 Quest point, 5,000 Slayer XP
  * and access to the White Knight Armoury.
  * Start requires 32 quest points, The Lost Tribe, Recruitment Drive and Priest
@@ -74,8 +70,8 @@
  *     only inside his Taverley room (the wiki's leave-the-room rule is not
  *     modelled).
  *   - Solus's hat is only received when there is inventory room, per the wiki.
- *   - The decline branch at Sir Amik is uncaptured (the run accepted the
- *     squireship): its wire values are the Quest Helper keys.
+ *   - A talk or scene that loses its player ends (Talk.Wanted.js, Scenes.Wanted.js): ours, as no
+ *     public recording leaves one.
  *   - A completed player falls through to Sir Tiffy's own transcript page.
  */
 module.exports = function registerWantedQuest(api) {
