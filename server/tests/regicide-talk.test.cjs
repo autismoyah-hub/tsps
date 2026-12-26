@@ -135,6 +135,22 @@ test("Lathas starts it on Yes, with the start message as the player's next line 
   assert.ok(heads(f).includes(9228), "if_setnpchead kinglathas");
 });
 
+test("each head moves as live's does, a line with the player's name in it too (8085 t1162-t1173, t2185, t2468)", async (t) => {
+  /** Talks to `npc` and returns the head's animation with each line shown until `last`. */
+  const heads = async (where, stage, npc, last, picks, extra = {}) => {
+    const f = actor(t, where, { stage, spawn: npc, ...extra });
+    const sender = f.player.getPacketSender(), original = sender.sendInterfaceAnimation.bind(sender), sent = [];
+    sender.sendInterfaceAnimation = (uid, anim) => { sent.push(typeof anim === "number" ? anim : anim.getId()); return original(uid, anim); };
+    await h.talk(f, f.npc);
+    await until(f, last, picks);
+    return sent;
+  };
+  assert.deepEqual((await heads("lathas", 1, NPC.LATHAS, "I assume you have a plan?", ["I assume you have a plan?"])).slice(0, 3), [589, 590, 567]);
+  assert.deepEqual((await heads("iorwerth", 3, NPC.IORWERTH, "Ahh... ")).slice(0, 2), [589, 590], "Hello there, I'm ...; Ahh... ...");
+  assert.equal((await heads("tracker", 4, NPC.TRACKER, "No I'm "))[2], 589, "No I'm ...!");
+  assert.equal((await heads("iorwerth", 11, NPC.IORWERTH, "Good day ", undefined, { bits: 1 << 15, items: [ITEM.BOOK] }))[1], 589, "Good day ... (8085 t3271, bc56 t5237)");
+});
+
 test("without 10 Crafting Lathas's Yes is refused; 56 Agility is not needed to start (Wiki requirements)", async (t) => {
   const f = actor(t, "lathas", { stage: 1, crafting: 5, spawn: NPC.LATHAS });
   await h.talk(f, f.npc);
