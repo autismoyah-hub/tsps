@@ -1,0 +1,4 @@
+{"name": "Stone islander", "kind": "creature", "size": 1, "scale": [146, 123],
+ "models": [215, "face.bin", "body.bin", "arms.bin", "hands.bin", "legs.bin", 14848, "coat.bin", "stone.bin"],
+ "recolor": [[6798, 4147], [8741, 5542], [8078, 5538], [23326, 41125], [8887, 4117], [8747, 4114], [5815, 4111]],
+ "build": "build.py", "clips": {"idle": 808, "walk": 819}, "peers": [1992, 5075, 3934]}

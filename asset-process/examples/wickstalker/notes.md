@@ -64,3 +64,5 @@ Size: 319 high (shoulder about 220), 321 across the rack, 391 long; 2104 triangl
 - **Walk.** Real footfalls (`gait` with phases None) and `carriage` with a big bounce (`bob=.075`, the Dark beast's). The fore and hind foot of a side now meet under the body and part again, as the Dark beast's do.
 - **Attack.** `strike(..., 'lunge')` under the old neck and head: it sinks back, shoots out low over a fore foot, a hind leg trails. The head turns 40 degrees at the hit in place of 60, or the rack went through its own haunch now that the body is low.
 - Left: the lamp on the near side still swings through the shoulder in the return.
+
+**26 December 2026: the attack was made again after the build** (`archaeology/W11-construction/strike`): `osrs.py struck examples/wickstalker attack --after 34 --out examples/wickstalker`, once. Whoever builds this piece anew brings the old attack back and must run it again, once.

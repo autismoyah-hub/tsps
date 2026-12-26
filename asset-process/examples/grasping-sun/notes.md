@@ -62,3 +62,5 @@ Joints 44: body, hub (jaw, tongue, three roots of two), ring, eight arms of four
 - **Missing:** a second attack style, run, stagger, phase change, sounds, his room. The moon face is asleep: opening its eyes would be the second phase.
 
 **22 December, evening.** A real creature laid under the fall (warn, slam) (`osrskit.onto`, last lines of the script); names, lengths and hits as they were. The pictures and reels here still show the old movement. `trials/2026-12-22-moves2`
+
+**26 December 2026: the attack was made again after the build** (`archaeology/W11-construction/strike`): `osrs.py struck examples/grasping-sun attack --after 44 --on 5 --out examples/grasping-sun`, once. Whoever builds this piece anew brings the old attack back and must run it again, once.

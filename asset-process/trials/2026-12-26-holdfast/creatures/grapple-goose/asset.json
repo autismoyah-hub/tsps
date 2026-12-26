@@ -1,0 +1,3 @@
+{"name": "Grapple goose", "kind": "creature", "size": 1, "ambient": 20, "contrast": 20,
+ "build": "build.py", "models": ["model.bin"],
+ "peers": [12605, 12537, 12491, 14857], "clips": {"idle": "clips/idle", "walk": "clips/walk"}}

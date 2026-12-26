@@ -1,0 +1,3 @@
+Turf house: 736 faces, x -281..280  up -0..340  back -318..310 over all poses; 1.79 players high; crossing faces 580 (peers [19, 36, 240])
+   16 parts that count, the largest 57%, three 67% of the surface; peers: 1 99% 100%; 3 59% 100%; 15 27% 65%
+BAD Turf house: 79% flat shaded: reads blocky

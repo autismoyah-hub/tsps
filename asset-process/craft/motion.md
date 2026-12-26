@@ -18,6 +18,8 @@ Read `METHOD.md` and the chapter of your creature first. One client cycle is 20 
 
 ## The rules
 
+**No idle stands like a doll (26 December).** "Perfectly symmetrical rest stance, the others look posed" was said most often against four sound animals of ours. One foot of each pair a little ahead, the weight on one side, the head a few degrees aside: one line a leg in the idle, and with uneven plates and quills they went from 12 of 16 found to 7 of 17 (`trials/2026-12-26-holdfast/CREATURES.md`). For a movement that must TELL something (wind, a weight, sleep) try three crude idles on five judges, "what is happening here?", before you make one well.
+
 1. **Walk: leave the footfalls to `gait`.** Give every leg the phase `None`. A real fore foot follows the hind foot of its own side by 0.42 of a stride: they meet under the belly and part again.
 2. **A walk is not done without `strut`:** with `gait` alone the hips bob, sway and turn as real ones do, but neck, head, tail, load and lifted feet move too little (a moment changes .12, real .17), and that is called "a rigid block, only the legs go". `strut` (`osrskit.onto`) lays a real walker's hips, chest and head under yours, the standing feet stay: `strut(R, s, 'walk', 'lynx', back, ...)`, the rest as in `onto`; or `bear`, `drake`, `jaguar`; two legs `giant`, `minotaur`, `demon`, `avatar`. Six walks: found 15 of 18, then 8 of 18; a ram 4 of 8, then 1 of 8. A trunk without a bend stays found (3 of 4).
 3. **Attack: the whole body goes, and the feet go with it.** Nearly nine in ten real ones step, leap or rear. `strike` does it on four legs, `blow` on two.
@@ -81,7 +83,15 @@ A creature's own idea is worth more than a real move laid on it. Three of ours w
 3. **While he waits, something goes on:** cloth, free arm, ears 2 to 5 cycles behind what carries them, hips one ahead. IN the blow nothing trails, or it goes soft.
 4. **After the hit it swings on:** trunk 7 to 8 degrees down and back within 17 cycles, a load on its chain longer. It lies ON the ground: hands and load keep their height when the hips sink.
 
-Points 1, 3, 4 alone: 0 of 24 beside a real one. With point 2: 24 of 24 beside the old one, 8 of 24 beside the real one. Not blind; better by a long way.
+Points 1, 3, 4 alone: 0 of 24 beside a real one. With point 2: 24 of 24 beside the old one, 8 of 24 beside the real one.
+
+**A tool does it now:** `osrs.py motion X attack` says how far hips, chest and feet go beside real ones; `osrs.py struck X attack --out DIR` gives what is missing, poses and hit kept; then `osrs.py pair X DIR OUT --clip attack`. Fourteen more went through it: ten taken, on two legs, on four and on none.
+
+5. **Where feet and body are there already, leave it.** Cairnback, Pelagios' attack, Knell, Quoit: no difference seen.
+6. **Never stretch the fall to be rid of JERKS.** 4 cycles to 7: "slow, without weight", 3 of 8. Cut the wait, not the blow.
+7. **On four legs** a step of .45, less lag behind; chest and fore paw carry the blow, a real bear's hips hardly move. **Without legs** what carries the rest draws back and falls in; hands that stand stay, the others land together.
+8. **A death keeps its rests.** The hold at the top of the yawn, the pauses between the slices: taken out, 5 of 8 and 1 of 8. Quicken the falls between them (Gravel's troll: 14 of 16).
+9. **Ask twice before you believe a 7 of 8.** Two of them came back as 3 of 8, the same clip.
 
 ## A special: `onto`
 

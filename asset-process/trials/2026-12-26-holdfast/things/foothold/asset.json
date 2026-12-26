@@ -1,0 +1,35 @@
+{
+ "name": "Foothold",
+ "kind": "gear",
+ "build": "build.py",
+ "slot": "weapon",
+ "donor": 21003,
+ "male": "weapon-m.bin",
+ "female": "weapon-f.bin",
+ "inventory": "weapon-i.bin",
+ "wear": {},
+ "peers": {
+  "Elder maul": 21003,
+  "Barrelchest anchor": 27855,
+  "Granite maul": 4153
+ },
+ "anims": {
+  "stand": 7518,
+  "walk": 7520,
+  "run": 7519,
+  "attack": 7516,
+  "block": 7517
+ },
+ "icon": {
+  "zoom": 2011,
+  "angles": [
+   512,
+   1792,
+   0
+  ],
+  "offset": [
+   -12,
+   5
+  ]
+ }
+}

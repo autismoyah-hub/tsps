@@ -1,0 +1,5 @@
+Lying wind mill: 866 faces, x -178..177  up 0..270  back -179..177 over all poses; 1.42 players high; crossing faces 482 (peers [0, 36])
+   25 parts that count, the largest 16%, three 38% of the surface; peers: 5 52% 88%; 3 59% 100%
+   idle: 240 cycles, 60 keys; widest opening 0%; crossing faces 12 at key 0; last key to first 17 units, largest step inside 22
+BAD Lying wind mill: 152 open edges, peers at most 72: holes, unless they are meant sheets
+BAD Lying wind mill: 866 faces against [390, 500]

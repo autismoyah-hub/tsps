@@ -1,0 +1,3 @@
+Boat shed: 704 faces, x -239..240  up -0..239  back -133..133 over all poses; 1.26 players high; crossing faces 236 (peers [24, 240, 36])
+   9 parts that count, the largest 61%, three 73% of the surface; peers: 3 93% 98%; 15 27% 65%; 3 59% 100%
+BAD Boat shed: reaches 5 past its 4 x 2 tiles (in some pose): it will cut into its neighbour

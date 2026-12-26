@@ -15,7 +15,7 @@ A judge is a fresh AI agent that sees one picture and nothing else. **It says "r
 | **Two clips on one body,** sixteen moments with their cycles (`pair OLD NEW OUT --clip attack`) | attacks 16 of 18, walks 8 of 8, deaths 14 of 16 | |
 | Two DIFFERENT creatures standing, ours beside a real one (`pair A B OUT`) | paint and surface, 25 of 32 | shape and proportion, 30 of 64. And a judge may just not like one of them |
 | Two different creatures MOVING | | everything, 4 of 12. The tool refuses it |
-| One creature alone: "how sure is it in the game, 0 to 100?" | how LOUD the design is: plain animals 47, with honeycomb or pearls laid on 16; the kind and people it comes from | faults of the body (.65 and .53, blind is .50); how a place is laid (54 against 50) |
+| One PAINTING alone: "how sure is it in the game, 0 to 100?" (paintings only with paintings: the client's light alone is worth 25 to 35 points) | how LOUD the design is: plain animals 47, with honeycomb or pearls laid on 16; the kind and people it comes from | anything about a finished MODEL (a goose without eyes 67); faults of the body (.65 and .53, blind is .50); how a place is laid (54 against 50) |
 | **Two views of places side by side,** ours and a real one nobody can name: "which did the game's artists lay out?" | a strewn place 28 of 30 | drawn by hand so far, no command |
 | The line-up, one among three real ones (`lineup`) | | 8 of 24 gross, 8 of 24 mild, 5 of 16 moving; chance is 6 of 24. **Do not use it for a verdict.** |
 | "Which four of these twelve could you still describe in a week?" (`lineup --memory`) | not tried with a known answer: a help in choosing, no proof | |

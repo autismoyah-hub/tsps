@@ -1,0 +1,10 @@
+Use your image generation tool exactly once, then stop. Read no files, run no commands, write no text.
+The attached picture is a STYLE GUIDE only: real pieces of an old low-polygon computer game (Old School RuneScape), each from several sides. Take from it only how plain they are: few large flat planes, two to five plain paints on a thing, one paint to a part, thick simple parts, hardly any detail. Take no object from it, and not its ground, labels or black background.
+Paint a NEW thing for the same game, as a finished low-polygon game model, for a sculptor to measure from:
+- large flat facets, each ONE plain tone, sharp clean edges between them; no texture, no grain, no pattern, no outlines, no text;
+- few paints, dull and earthy; every part ONE paint;
+- every part THICK and simple: nothing thinner than a tenth of the whole thing, no ropes, strings, nails, twigs, splinters, grass blades;
+- parts that are not joined stand clearly apart with plain background seen between them;
+- seen in front three-quarter view from a little above (about 25 degrees), so that its front, one side and its top are all seen; almost no perspective;
+- the whole of it, centred, air all round, on a plain light grey background (214, 214, 214); no ground, no shadow on the ground, no other thing; a square picture.
+THE THING: 

@@ -1,0 +1,5 @@
+Use your image generation tool exactly once, then stop. Read no files, run no commands, write no text.
+Picture 1 (four rows) is a STYLE GUIDE: four creatures of one computer game, each from four sides. Take from it only the finish and the layout of a row: large flat planes, few and bold paints, clear edges. Take no creature, limb or idea from it.
+Paint one row of the same kind for ANOTHER creature, described below: four views of one and the same body side by side: front, side facing left, back, and three quarters seen from above as a player sees it. No ground, no shadow on the ground, no text, no frame, no outlines, no texture, no glow.
+A single wide picture, four times as wide as high, plain light grey background (214, 214, 214).
+The creature:

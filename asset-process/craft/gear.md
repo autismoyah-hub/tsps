@@ -15,6 +15,8 @@ In order: choose the donor or the stance, study it, three blockouts, build, look
 
 ## Steps
 
+**Since 26 December: one painting in place of three blockouts in words (`craft/painting.md`),** the thing alone, a weapon flat from the side with its shaft upright. A held thing is painted too thick: a staff of 14 units hides both hands, 8 to 9 is right, and cut away under the right fist. Doubling the points at an edge does nothing on worn things, the client welds them again: for hard planes flat faces, each quad laid nearly plane. A crown drawn up and bent straight back is a cone from the front; bent to one side it reads from everywhere.
+
 1. `gear find TEXT`, then `gear study SET,SET,SET` (a set is ids joined by +). Look at the front, the rear and the play-size sheet.
 2. `gear atlas ITEM` for each donor. It shows which label and which priority covers what. Edit nothing you have not found on it.
 3. Blockouts: three variants, 200 to 350 faces of new geometry each, in folders of their own. `gear board A --versus B,C --sexes m`. Pick the helm on its own black shape and the body on its own. The best body may carry the worst helm.

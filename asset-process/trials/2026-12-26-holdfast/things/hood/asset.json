@@ -1,0 +1,37 @@
+{
+ "name": "Storm hood",
+ "kind": "gear",
+ "build": "build.py",
+ "pieces": {
+  "head": {
+   "donor": 30073,
+   "fit": "hood",
+   "male": "head-m.bin",
+   "female": "head-f.bin",
+   "inventory": "head-i.bin",
+   "icon": {
+    "zoom": 995,
+    "angles": [
+     60,
+     215,
+     0
+    ],
+    "offset": [
+     7,
+     -10
+    ]
+   }
+  }
+ },
+ "peers": {
+  "Hueycoatl hide coif": [
+   30073
+  ],
+  "Snow goggles & hat": [
+   27568
+  ],
+  "Bandos coif": [
+   12504
+  ]
+ }
+}

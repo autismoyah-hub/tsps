@@ -104,4 +104,5 @@ def tones_line(m):
 
 def said(a):
     """What `check` says of movement and paint."""
-    out = [l for n in a.d['clips'] for l in lines(a, n)]; t = tones_line(a.body()) if a.d['kind'] == 'creature' else None; return out + ([t] if t else [])
+    from . import share
+    out = [l for n in a.d['clips'] for l in lines(a, n) + share.lines(a, n)]; t = tones_line(a.body()) if a.d['kind'] == 'creature' else None; return out + ([t] if t else [])

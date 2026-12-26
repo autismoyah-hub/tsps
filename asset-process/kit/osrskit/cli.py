@@ -21,6 +21,7 @@ look at ours beside the real
         [--views other] [--peers none] [--zoom 3] [--out x.png]            other = the -x side, rear and play camera; or names, comma between
   close FOLDER [--at x,up,back] [--zoom 6] [--clip attack --key 3]         one part near by: the heads, ours over the peers', or any point
   motion FOLDER CLIP [PEER SEQ] [--view front34] [--big]                   a clip beside a real one: strip and small film. --big: only the film, large enough to judge by eye (about 640 pixels each), on --spot
+  struck FOLDER [CLIP] --out DIR [--hit 34] [--after 32]                    an old attack given a body: his poses, his hit; hips, step and turn as far as real ones go (osrskit/struck.py). Then: pair FOLDER DIR OUT --clip CLIP
   motion strip NPC SEQ | FOLDER CLIP [OUT.png] [--n 8] [--under SHEET.png]     a clip as its eight telling moments from two sides, with cycles and pace: to work a NEW movement from; --under: those cycles under your painted sheet (craft/motion.md)
   reel FOLDER [CLIP,CLIP] [--views front34,side] [--n 12]                  ours alone: each clip as a strip from each view (reel-CLIP.png), and one small film. reel FOLDER [CLIP,CLIP] --big: one large film from one view (--view), film.webp
   all FOLDER                          everything for a showing: check, both boards, head, reel, walk (some minutes)
@@ -68,6 +69,7 @@ def main(argv=None):
     if a and a[0] == 'cross': from . import paint; raise SystemExit(paint.main(a[1:]))
     if a and a[0] == 'judge': from . import judge; raise SystemExit(judge.main(a[1:]))
     if a and a[0] == 'pair': from . import pair; raise SystemExit(pair.main(a[1:]))
+    if a and a[0] == 'struck': from . import struck; struck.main(a[1:]); return
     if a and a[0] == 'sheet': from . import sheet; raise SystemExit(sheet.main(a[1:]))
     if a and a[0] == 'pet': from . import pets; raise SystemExit(pets.main(a[1:]))
     if a and a[0] == 'health':

@@ -1,0 +1,8 @@
+Attached is a finished creature design. Paint THE SAME creature once more, for a sculptor to measure from: same species, same proportions, same colours, same flat low-polygon facets, same everything it wears and carries, but in an OPEN NEUTRAL STANCE so that nothing touches anything it is not grown to.
+- all limbs well apart from the body and from each other, clear background visible between every arm and the trunk, between the legs, between fingers;
+- standing upright and level on its feet, weight even, head and neck forward, seen in front three-quarter view from chest height, facing left;
+- hands open and empty in front of nothing; mouth a little open; cloth and hair hanging away from the limbs;
+- large flat facets, each one plain tone, six to eight flat colours in big separate fields, no texture, no pattern, no outlines, no shadow on the ground;
+- one figure alone, whole, centred, plain light grey background (214,214,214), square picture.
+Make exactly one image, then stop. Read no files, run no commands, write no text.
+This one: 

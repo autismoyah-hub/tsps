@@ -1,0 +1,5 @@
+Use your image generation tool exactly once, then stop. Read no files, run no commands, write no text.
+Picture 1 (four rows) is a STYLE GUIDE for the finish only: large flat planes, few paints, clear edges. Take no creature from it.
+Picture 2 shows ONE creature in one view, enlarged and a little soft. Paint exactly this picture again, sharp: the same creature, the same view and turn, the same outline, pose, parts, planes and colours, in the same place and at the same size in the frame. Change nothing, add nothing, leave nothing out. No ground, no shadow, no text, no frame, no outlines, no texture.
+A square picture, plain light grey background (214, 214, 214).
+What it shows:

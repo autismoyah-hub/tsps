@@ -6,6 +6,8 @@ Read `METHOD.md` first. **Do not model a body, and do not repaint a finely paint
 
 ## The order of work
 
+**Since 26 December: one painting first (`craft/painting.md`), for a person too:** the kit man reshaped, the game's own head and boots, coat, straps and load of one's own: 13 minutes (`trials/2026-12-26-holdfast/things/islander`).
+
 1. **One sentence:** who, and the ONE thing (or none: 29% of real townspeople are remembered by nothing). Then one line he says.
 2. **Seven parts of one sex from the table,** in this order: head, beard, body, sleeves, hands, legs, shoes.
 3. **Six paints** from two families of colour (below). `asset.json`: `models`, `recolor`, `head_models`, `"clips": {"idle": 808, "walk": 819}`. Nothing to build.

@@ -74,3 +74,5 @@ Rebuild: python <kit>/osrs.py build .  (body.py, clips.py) and  build effects  (
 - lockup_*: "skin opens 16%" at labels 73 = the cell, which is scaled up 1.55 on purpose.
 - lockup_recover / lockup_full: about 1,100 more faces cross than at rest (cell passing close to body and chain). Not fixed.
 - effects: mark about 1,500 and cell about 2,300 pixels against 172 to 998: a cage must be bigger than the player it closes on.
+
+**26 December 2026: the attack was made again after the build** (`archaeology/W11-construction/strike`): `osrs.py struck trials/2026-12-22-boss-g-warden attack --hit 38 --after 31 --out trials/2026-12-22-boss-g-warden`, once. Whoever builds this piece anew brings the old attack back and must run it again, once.

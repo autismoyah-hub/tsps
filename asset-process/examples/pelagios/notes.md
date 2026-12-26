@@ -26,3 +26,5 @@ Special, with the `call` clip: **lamps** (120 cycles, four ticks) then **jaws** 
 
 ## Walk and attack made again (22 December, the study behind `craft/motion.md`)
 Walk: real footfalls and `carriage`, 64 cycles in place of 56; the limbs close under the body and open again as Callisto's. Attack: `strike(..., 'rear', paws=(.8, -.1, 45))`: it sinks first, stands higher, lands deeper and further ahead, the hind feet follow; still at cycle 45, so the wave fits. Left as it was: `attack2` (the bite) moves only head and neck, and `check` says so.
+
+**26 December 2026: the attack was made again after the build** (`archaeology/W11-construction/strike`): `osrs.py struck examples/pelagios attack2 --after 34 --blow 6 --out examples/pelagios`, once. Whoever builds this piece anew brings the old attack back and must run it again, once.

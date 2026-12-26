@@ -9,6 +9,8 @@ FOLDER is ONE piece with its `asset.json`. Worked examples in `trials/2026-12-23
 
 ## The order of work
 
+**Since 26 December: begin with one painting (`craft/painting.md`).** Ten things of ten were good in 3 to 14 minutes. It takes the place of steps 2 to 4 below.
+
 1. **Is there one in the game already?** `osrs.py find TEXT obj`. Plain furniture is taken from there, not made.
 2. **What it is, in one line, and the one thing a player will remember.** One oddity, no second. "The fish is too long for the stump: his tail stands out of the top."
 3. **Three real peers** of the same size and use: `osrs.py study ID,ID --obj`. Names lie: open the picture.

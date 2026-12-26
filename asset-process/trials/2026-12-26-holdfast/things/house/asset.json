@@ -1,0 +1,1 @@
+{"name": "Turf house", "kind": "object", "build": "build.py", "size": [5, 5], "ambient": 28, "contrast": 30, "models": ["model.bin"], "peers": [57855, 46805, 61941]}

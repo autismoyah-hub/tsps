@@ -1,0 +1,1 @@
+{"name": "Boat shed", "kind": "object", "build": "build.py", "size": [4, 2], "shape": 10, "ambient": 25, "contrast": 25, "models": ["model.bin"], "peers": [52683, 61941, 46805]}

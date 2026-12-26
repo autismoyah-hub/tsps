@@ -5,7 +5,7 @@
 Everything needed to make an original Old School RuneScape style asset and see it in the real game client beside Jagex's own: one method, one chapter per kind of asset, one tool.
 
 1. Needs 64-bit Windows, Python 3.11+, Node.js for fights. Here: `python -m venv ../osrs-venv`, `../osrs-venv/Scripts/activate`, `pip install -r kit/requirements.txt`, `python kit/osrs.py game C:/osrs/cache239` (gets the game's files ready, below), then `python kit/osrs.py doctor`.
-2. Read `METHOD.md`, then the chapters for your kind of asset, in the order of the table below.
+2. Read `METHOD.md`, then **`craft/painting.md`** (every asset begins with one painting since 26 December), then the chapters for your kind of asset, in the order of the table below.
 3. Open the worked example, look at its pictures and read its `build.py`. Copy its layout, not its design.
 4. Make a folder of your own outside this one and start at step 1 of the method.
 
