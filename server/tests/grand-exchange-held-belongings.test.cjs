@@ -372,7 +372,7 @@ test("Death on the Isle's villa: shut while the Head Butler holds everything", a
   setStage(f, "death_on_the_isle", 14);
   const say = (stepId) => emit("npc-dialogue:action", { player: f.player, npcId: h.core.NpcIdentifiers.HEAD_BUTLER, stepId, pages: [{ page: "Death on the Isle" }] });
   say("9kVMFj");
-  await keptOut(f, "at the door");
+  await keptOut(f, "at the door", { told: false });
   h.ticks(f, 6);
   assert.equal(lobsters(f), 0);
   assert.equal(f.player.getLocation().getX(), 1434);
