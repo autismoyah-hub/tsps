@@ -147,3 +147,32 @@ test("the last guest questioned: the accusation is open at once", async (t) => {
   await X.readThrough(f, X.toActor("Xocotla"), ["Yes."], ({ text }) => said.push(text));
   assert.ok(said.some((text) => text.startsWith("Xocotla! I believe you were responsible")), said.join("|"));
 });
+
+/** Reads on until the `n`th fade out. */
+async function toFade(f, open, picks, n = 1) {
+  await open(f);
+  const outs = () => f.fades.filter(({ out }) => out).length;
+  for (let i = 0; i < 400 && outs() < n; i++) if (!await X.goOn(f, picks)) tick(f);
+  assert.equal(outs(), n, "it fades out");
+}
+
+// 1695 t6036-6040, f56c6e47712843e9a9e87cd26aec2db0 the same.
+test("into the villa: the Head Butler takes everything with the move, not before", async (t) => {
+  const f = actor(t, { ...X.TALKS["the head butler"][0], items: () => [I.LOBSTER] });
+  await toFade(f, X.TALKS["the head butler"][1], ["I am."]);
+  tick(f, 2);
+  assert.deepEqual([X.pack(f, I.LOBSTER), varbit(f, 14283), h.stage(f)], [1, 0, 12]);
+  tick(f);
+  assert.deepEqual([X.pack(f, I.LOBSTER), varbit(f, 14283), h.stage(f)], [0, 5, 14]);
+  assert.equal(f.player.getEquipment().get(core.Equipment.WEAPON_SLOT).getId(), I.BUTLERS_TRAY_3);
+});
+
+// 1695 t6272, f56c6e47712843e9a9e87cd26aec2db0 t1115.
+test("the questioning over: the case file, the stage and the way out come together", async (t) => {
+  const f = actor(t, X.TALKS["the man on the floor"][0]);
+  await toFade(f, X.TALKS["the man on the floor"][1], [], 2);
+  tick(f, 2);
+  assert.deepEqual([h.stage(f), at(f), X.pack(f, I.CASE_FILE)], [21, [1438, 2938, 0], 0]);
+  tick(f);
+  assert.deepEqual([h.stage(f), at(f), X.pack(f, I.CASE_FILE)], [22, [1438, 2940, 0], 1]);
+});

@@ -40,6 +40,7 @@ const FADES = {
   "into the villa": [...TALK("the head butler"), 14, [1434, 2934, 0], 3],
   "out by the staff entrance": [TALK("the head butler")[0], inVilla, ["Yes."], 14, [1426, 2919, 0], 3],
   "the arrest": [...TALK("the man on the floor"), 20, [1438, 2938, 0], 3],
+  "out of the room": [...TALK("the man on the floor"), 22, [1438, 2940, 0], 3, 2],
   "everyone upstairs": [...TALK("the evidence"), 28, null, 3],
   "Adala escorted away": [{ stage: 32, at: X.TOP, flags: X.ASKED }, X.toActor("Hutza"), [], 33, null, 3],
   "the others leave": [{ stage: 32, at: X.TOP, flags: X.ASKED }, X.toActor("Hutza"), [], 34, null, 3, 2],
