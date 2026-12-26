@@ -14558,10 +14558,10 @@ test('Regicide keeps the approach side clear when routing to the Isafdar leaf tr
   assert.deepEqual(event.destination, { x: 2274, y: 3176, z: 0 }, 'north approach remains outside the whole 3×3 trap');
 });
 
-test('Regicide leaves completed Well of Voyage crossings to the shared loc route', () => {
+test('Regicide leaves the second Well of Voyage to the shared loc route until the quest is started', () => {
   const { api, handlers } = mockApi();
   require('../plugins/quests/quests/Regicide.Quest')(api);
-  const attributes = new Map([['quest.regicide.stage', 15]]);
+  const attributes = new Map([['quest.regicide.stage', 1]]);
   const moves = [];
   const player = {
     getAttribute: (key) => attributes.get(key),
@@ -14579,7 +14579,7 @@ test('Regicide leaves completed Well of Voyage crossings to the shared loc route
 
   for (const handler of handlers.objects) handler(event);
 
-  assert.equal(event.handled, false, 'the native Well of Voyage route can handle the completed-quest traversal');
+  assert.equal(event.handled, false, 'the crossing with its scene is only for a player who has started the quest (regicide-obstacles.test.cjs)');
   assert.deepEqual(moves, []);
 });
 

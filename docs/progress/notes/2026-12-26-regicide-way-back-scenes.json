@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Regicide",
+  "note": "2026-12-26, branch fix/regicide-rsprox-parity: The way back from Isafdar plays its scenes: the cave entrance shows \"You enter the cave...\" behind the crawl and the fade, and the second Well of Voyage plays the first one's journey and ends in that well's own temple instead of the ruined one. On all four trips the interface stays held until the box is gone, and a death or a teleport on the way no longer leaves the overlay up or carries the player on."
+}
