@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Underground Pass",
+  "note": "2026-12-26, branch fix/underground-pass-rsprox-parity: the quest starts (varp 161 to 1, the Koftik bits, the start message) as the player's \"There's only one way to find out. Where do I start?\" is continued, together with King Lathas's reply, instead of as that line shows (rsprox.com recordings 8034ff95a06a4edab1d5749a82a9639f t432-433 and c8df92f4cf4b4463ae64a527ce666da5 t2525-2526). Checked by server/tests/underground-pass-talk.test.cjs."
+}

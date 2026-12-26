@@ -3,9 +3,10 @@
  * rev 243 capture by osrsreboxed-db#192); this unit picks the variant for each NPC, answers the prose
  * conditions and runs what a conversation does, when the capture does it:
  *
- * - King Lathas (spawn 9228): the quest starts as the player's "There's only one way to find out" shows (t35):
- *   varp 161 to 1, the Koftik bits for bridge/grid/maze/temple/end set (those Koftiks hidden) and the start
- *   message. It completes when his "For now, I thank you..." is continued (t5958), with the bridge Koftik
+ * - King Lathas (spawn 9228): the quest starts as the player's "There's only one way to find out" is continued
+ *   (rsprox.com 8034ff95 t432-433, c8df92f4 t2525-2526): varp 161 to 1, the Koftik bits for
+ *   bridge/grid/maze/temple/end set (those Koftiks hidden) and the start message, with his "You'll find the
+ *   entrance". It completes when his "For now, I thank you..." is continued (t5958), with the bridge Koftik
  *   hidden; the conversation then carries on to his menu (t5964-5985).
  * - Koftik outside (4528): stage 2 and the bridge Koftik shown as his "Anyway, head on in" shows (t182).
  * - Koftik at the bridge (4529): the damp cloth goes in with its objectbox (t501); continuing it sets
@@ -384,8 +385,8 @@ function register(api, common) {
         && match.test(entry.player ?? entry.text));
       return step?.player ?? step?.text;
     };
-    // Lathas: t35 and t5958.
-    add(SHOWN, "lathas", lineOf(V.LATHAS_START, /^There's only one way to find out/), start);
+    // Lathas: 8034ff95 t433 and the capture's t5958.
+    add(AFTER, "lathas", lineOf(V.LATHAS_START, /^There's only one way to find out/), start);
     add(AFTER, "lathas", lineOf(V.LATHAS_FINISH, /^For now, I thank you/), complete);
     // Koftik outside: t182 (and his answer to "I'll take my chances.", 243/923505 t619, which ends the same conversation).
     add(SHOWN, "koftik", lineOf(V.KOFTIK_OUTSIDE, /^Anyway, head on in/), meetKoftik);
