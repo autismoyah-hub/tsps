@@ -312,12 +312,16 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
   const BOX_DELAY_WINE = 3;
   // The theatre exchanges: the player's swing, the target's block, and Naiatli's fall (ticks 6903-6940).
   const STAGE_SWING_SEQ = 390;
+  // The scenes' own songs: upstairs as the screen comes back, until Adala gives in; on the stage until "Bravo!" (rsprox.net
+  // 1695 t6548, t6945, t7006; f56c6e47712843e9a9e87cd26aec2db0 t1652, t2009, t2494, t2607).
+  const MUSIC_ACCUSATION = 810, MUSIC_STAGE = 242;
   const STAGE_BLOCK_SEQ = 425;
   const STAGE_FALL_SEQ = 9101;
   const STAGE_SWING_SOUND = 2500;
   const STAGE_HIT_SOUND = 513;
   const STAGE_FALL_SOUND = 512;
   const FALL_DELAY = 3;
+  const STAGE_FIGHT_OVER = 6; // doti_final_fight from "Bravo!" on
   // Clodius steps in at "Aha, villain!" (1472,2938) and meets the player at 1469,2937.
   const CLODIUS_STEP_IN = [1472, 2938];
   const CLODIUS_ENGAGE = [1469, 2937];
@@ -1443,7 +1447,7 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
       setFinalFight(player, 2); player.setAttribute(flagKey('fight.step'), 2);
       trackedNpcs.get(player)?.get('clodius')?.getMovementQueue().addSteps(new Location(...CLODIUS_STEP_IN, 0));
     });
-    if (text === 'Bravo!') at(text, 45, 45, () => setFinalFight(player, 6));
+    if (text === 'Bravo!') at(text, 45, 45, () => { setFinalFight(player, STAGE_FIGHT_OVER); playSong(player, null); });
     at('You win some and you lose some I guess. All the best, [player name]!', 49, 49, () => quest.complete(player), 'after');
   }
 
@@ -1467,9 +1471,17 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
     process(mobile) { if (mobile.isPlayer()) resumeScene(mobile.getAsPlayer()); }
   }
 
+  /** The song of the scene the player is in; null for the area's own. */
+  function playSong(player, track) {
+    const scene = Scenes.get(player);
+    if (scene) scene.rules.musicTrack = track;
+  }
+
   function openAccusation(player) {
     if (Scenes.get(player)?.name === 'doti-accusation') return;
-    const scene = Scenes.open(player, 'doti-accusation', [TOP_FLOOR_BOUNDS], { multi: true, canAttack: (attacker, target) => target?.__dotiOwner === player || attacker?.__dotiOwner === player ? null : false });
+    // Behind a fade the song waits for the light.
+    const song = fading.has(player) || stageOf(player) >= STAGE_ADALA_BEATEN ? null : MUSIC_ACCUSATION;
+    const scene = Scenes.open(player, 'doti-accusation', [TOP_FLOOR_BOUNDS], { multi: true, musicTrack: song, canAttack: (attacker, target) => target?.__dotiOwner === player || attacker?.__dotiOwner === player ? null : false });
     // 1106 tick 6533 (instance E level 2), the same tiles as 1695.
     for (const [id, x, y] of [[PATZI,1446,2934],[ADALA,1446,2933],[CONSTANTINIUS,1446,2931],[COZYAC,1442,2929],[XOCOTLA,1444,2928],[PAVO,1442,2931],[STRADIUS,1442,2933],[HUTZA,1442,2935]]) {
       if (id !== ADALA || stageOf(player) < STAGE_ADALA_GONE) Scenes.actor(scene, id, [x,y,2]);
@@ -1478,7 +1490,7 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
 
   function openStage(player) {
     if (Scenes.get(player)?.name === 'doti-stage') return;
-    const scene = Scenes.open(player, 'doti-stage', [THEATRE_BOUNDS]);
+    const scene = Scenes.open(player, 'doti-stage', [THEATRE_BOUNDS], { musicTrack: Number(player.getAttribute(FINAL_FIGHT_ATTRIBUTE)) === STAGE_FIGHT_OVER ? null : MUSIC_STAGE });
     // 1106 tick 6889 (instance H): the audience, Stradius by the wings, and Hutza (13836, "Leave")
     // at the stage door facing south.
     for (const [id,x,y] of [[CONSTANTINIUS,1459,2938],[COZYAC,1458,2926],[PAVO,1457,2939],[XOCOTLA,1457,2932],[PATZI,1459,2929],[STRADIUS,1472,2925]]) Scenes.actor(scene, id, [x,y]);
@@ -1686,6 +1698,7 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
     const scene = Scenes.get(player);
     if (scene?.name === 'doti-accusation' && !accusationActor(player, ADALA)) Scenes.actor(scene, ADALA, [tile.getX(), tile.getY(), tile.getZ()]);
     setSpectators(player, false);
+    playSong(player, null);
     player.getCombat().reset();
     if (stageOf(player) < STAGE_ADALA_BEATEN) quest.setStage(player, STAGE_ADALA_BEATEN);
     playVariant(player, ADALA_NOMASK, "the-accusation-fighting-adala");
@@ -1895,6 +1908,7 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
           if (stageOf(player) < STAGE_ACCUSATIONS) quest.setStage(player, STAGE_ACCUSATIONS);
           player.moveTo(TOP_FLOOR);
           openAccusation(player);
+          Scenes.later(Scenes.get(player), 1, () => playSong(player, MUSIC_ACCUSATION));
         });
         return;
       case "fAjuOG":

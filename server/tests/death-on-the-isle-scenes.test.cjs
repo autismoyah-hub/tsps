@@ -176,3 +176,28 @@ test("the questioning over: the case file, the stage and the way out come togeth
   tick(f);
   assert.deepEqual([h.stage(f), at(f), X.pack(f, I.CASE_FILE)], [22, [1438, 2940, 0], 1]);
 });
+
+const song = (f) => (f.player.getArea() ? h.PM.callArea(f.player.getArea(), "getMusicTrack", f.player) ?? null : null);
+// 1695 t6547-6548, f56c6e47712843e9a9e87cd26aec2db0 t1651-1652.
+test("upstairs: A Matter of Intrigue starts as the screen comes back", async (t) => {
+  const [who, open, picks] = X.TALKS["the evidence"], f = actor(t, who);
+  await toFade(f, open, [...picks]);
+  tick(f, 3);
+  assert.deepEqual([h.stage(f), song(f)], [28, null]);
+  tick(f);
+  assert.equal(song(f), 810);
+});
+// 1695 t6945, t7006, f56c6e47712843e9a9e87cd26aec2db0 t2494, t2607.
+test("the stage: Time Out from the first tick on it until Bravo!", async (t) => {
+  const [who, open, picks] = X.TALKS["the killer named"], f = actor(t, who);
+  await toFade(f, open, [...picks]);
+  tick(f, 3);
+  assert.deepEqual([at(f), song(f)], [X.ON_STAGE, 242]);
+  const end = actor(t, X.stageStep(3));
+  assert.equal(song(end), 242);
+  await X.toActor("Naiatli")(end);
+  await readUntil(end, "And so I take my leave");
+  assert.equal(song(end), 242);
+  await readUntil(end, "Bravo!");
+  assert.equal(song(end), null, "the villa's own");
+});
