@@ -1,0 +1,8 @@
+{
+  "item": "Quests/Wanted!",
+  "note": "2026-12-26, branch fix/wanted-rsprox-parity: A talk of the quest ends when the player dies, teleports, is carried off or moved, and when another chatbox, the bank, a creation menu or a prompt opens over it; nothing of it goes on. Ours: no public recording continues one.",
+  "implementedIn": [
+    "server/plugins/quests/wanted/Talk.Wanted.js",
+    "server/plugins/quests/quests/Wanted.Quest.js"
+  ]
+}
