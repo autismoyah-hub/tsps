@@ -5,8 +5,9 @@
  * plugin supplies the variant selector for Unferth, Bob, Hild, Gertrude, Reldo, the
  * Sphinx, the Apothecary and the player's cat, the start hook, the prose-condition
  * answers, the catspeak-amulet enchant, the five Unferth chores (bed, fireplace,
- * table, shears/patch), the doctor/nurse disguise and cure, and the two cutscenes as
- * their transcripts. tailoftwocats/ has the talks' guard and their recorded lines.
+ * table, shears/patch), the doctor/nurse disguise and cure, and the Sphinx's cutscene
+ * as its transcript. tailoftwocats/ has the talks' guard, their recorded lines and Bob's
+ * holiday (the scene in his last talk).
  *
  * Stage lives in varbit 1028 "twocats_quest" (varp 568, bits 0-6). Evidence:
  * `yarn dump:cs2 4024` maps quest DB row 142 ("quest_tailoftwocats" gameval; table-0
@@ -53,9 +54,6 @@
  *    (6201 -> 4236, varbit 6145) is revealed from then on.
  *  - The Sphinx's long cutscene has no public recording: its lines play as a talk and its
  *    stage directions come as chat lines. The summary is as recorded.
- *  - Bob and Neite's holiday plays the same way and then moves the player to Unferth's
- *    house. The recorded scene (rsprox.com 91ccd60ef3f64047adcb3029131b470a t508-717) is
- *    not built.
  *  - The patch grows after 20 minutes (wiki: 15-35); MCP advance_time advances it.
  *    potatoes' "milk placed first" table state (feedhuman 2) has no wiki message.
  *  - Object prompts the transcript lacks (needing 4 seeds/a dibber, no logs in the
@@ -86,6 +84,8 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
   const { createLocator } = require("../tailoftwocats/Locator.TailOfTwoCats");
   const { createRoaming } = require("../tailoftwocats/Roaming.TailOfTwoCats");
   const Talks = require("../tailoftwocats/Talk.TailOfTwoCats").createGuard(api);
+  const { createHoliday, FIRST_STEP, LAST_STEP } = require("../tailoftwocats/Holiday.TailOfTwoCats");
+  const Holiday = createHoliday(api, Talks, { back: backFromHoliday });
 
   const PAGE = "A Tail of Two Cats";
   const PREREQUISITE_KEY = "ictlharins_little_helper";
@@ -366,7 +366,6 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
   /** Cutscene stage directions that have no executable contract. */
   const CUTSCENE_ACTION_IDS = new Set([
     "oM_XLm", "sFWpWr", "rTsL08", "QPBp_6", "ldKrip", "w3r0oK",
-    "qbg5Z1", "0yQwFB", "v9fKhL", "bYn47U", "8Y-TyB",
   ]);
 
   let quest;
@@ -1379,16 +1378,10 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
       Talks.carried(player);
       return;
     }
-    if (stepId === "EmFpdJ") {
-      if (!talkMaySetOff(event)) return;
+    if (stepId === FIRST_STEP) {
       event.handled = true;
-      player.sendMessage(String(text ?? ""));
-      player.moveTo(new Location(BURTHORPE_TELEPORT.getX(), BURTHORPE_TELEPORT.getY(), BURTHORPE_TELEPORT.getZ()));
-      Talks.carried(player);
-      if (quest.getStage(player) < STAGE_BOB_BACK) {
-        quest.setStage(player, STAGE_BOB_BACK);
-        syncVarbits(player);
-      }
+      event.end = true;
+      if (quest.getStage(player) === STAGE_CURED && talkMaySetOff(event)) Holiday.play(player);
       return;
     }
     if (stepId === "-5euge") {
@@ -1401,6 +1394,17 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
       event.handled = true;
       player.sendMessage(String(text ?? ""));
     }
+  }
+
+  /** Bob's holiday told, and the player back by Unferth's house: the next stage with the talk's last line (91ccd60ef3f64047adcb3029131b470a t717). */
+  function backFromHoliday(player) {
+    if (quest.getStage(player) === STAGE_CURED) {
+      quest.setStage(player, STAGE_BOB_BACK);
+      syncVarbits(player);
+    }
+    playTalk(player, NpcIdentifiers.BOB, "back-to-bob", {
+      select: (steps) => steps.slice(steps.findIndex((step) => step.id === LAST_STEP) + 1),
+    });
   }
 
   // ==========================================================================
@@ -2097,6 +2101,7 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
     if (key === "a_tail_of_two_cats") syncStage(player);
   });
   Talks.register(); // before the handlers below, which leave a talk that is over alone
+  Holiday.register();
   api.onCustomEvent("ground-items:take", refuseSecondAmulet);
   api.onNpcDialogueVariant(selectVariant);
   api.onNpcDialogueCondition(answerCondition);
