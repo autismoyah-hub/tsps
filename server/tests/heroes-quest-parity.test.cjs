@@ -270,3 +270,144 @@ for (const [name, id, [x, y, face], [leafX, leafY, leafFace], from, to, back, ca
     }
   });
 }
+
+const keyringOnFloor = () => [...core.World.getItems()].filter((item) => item.getItem().getId() === I.GRIPS_KEYRING && !item.isPendingRemoval());
+const take = (f, item) => f.connection.dispatch([{ type: "ground_item_action", itemId: item.getItem().getId(), x: item.getPosition().getX(), y: item.getPosition().getY(), optionIndex: 3 }]);
+
+for (const stage of [4, 15]) {
+  test(`a Phoenix member's kill at stage ${stage}: the keyring lies in the partner's sight at once, for 199 ticks, and the partner takes it (138 t587-593)`, async (t) => {
+    const shooter = actor(t, { at: [2780, 3198, 0], stage });
+    const partner = actor(t, { at: [2776, 3197, 0], gang: BLACK_ARM, stage: 11 });
+    settle(shooter, partner);
+    for (const lasts of [true, false]) {
+      const grip = h.spawn(shooter, NPC.GRIP[0], [2774, 3197, 0]);
+      h.PM.emitNpcDeath({ killer: shooter.player, player: shooter.player, npc: grip, npcId: NPC.GRIP[0], location: { x: 2774, y: 3197, z: 0 } });
+      const [keyring, ...more] = keyringOnFloor();
+      assert.equal(more.length, 0);
+      assert.deepEqual([keyring.getPosition().getX(), keyring.getPosition().getY()], [2774, 3197]);
+      if (lasts) {
+        assert.equal(keyring.getDespawnDelay(), 199);
+        for (let i = 0; i < 196; i++) together(shooter, partner);
+        assert.equal(keyringOnFloor().length, 1, "still there");
+        for (let i = 0; i < 3; i++) together(shooter, partner);
+        assert.equal(keyringOnFloor().length, 0, "gone by then");
+        continue;
+      }
+      await take(partner, keyring);
+      for (let i = 0; i < 12; i++) together(shooter, partner);
+      assert.equal(count(partner, I.GRIPS_KEYRING), 1);
+      assert.equal(keyringOnFloor().length, 0);
+    }
+    assert.equal(h.stage(shooter), stage === 4 ? 5 : 15);
+    assert.equal(h.stage(partner), 11, "the partner's own stage waits for the chest");
+  });
+}
+
+const useOn = (f, item, other) => f.connection.dispatch([{ type: "item_on_player", targetIndex: other.player.getIndex(), itemId: item, slot: slotOf(f, item), widgetId: 149 << 16 }]);
+const floor = (id) => [...core.World.getItems()].filter((item) => item.getItem().getId() === id && !item.isPendingRemoval());
+async function offer(t, id, giver = {}, taker = {}) {
+  const f = actor(t, { at: [2777, 3186, 0], gang: BLACK_ARM, stage: 11, items: [id], ...giver });
+  const g = actor(t, { at: [2778, 3186, 0], stage: 4, ...taker });
+  settle(f, g);
+  await useOn(f, id, g);
+  for (let i = 0; i < 4 && !h.shown(f); i++) together(f, g);
+  t.after(() => { for (const item of floor(id)) core.ItemOnGroundManager.deregister(item); });
+  return { f, g };
+}
+const yes = async (f, g) => {
+  await f.connection.dispatch([{ type: "dialogue_continue", widgetId: h.MultiChatboxPrompt.OPTIONS_WIDGET_ID, childIndex: 1 }]);
+  together(f, g);
+};
+
+for (const [name, label] of [["MISCELLANEOUS_KEY", "miscellaneous key"], ["PETES_CANDLESTICK", "candlestick"]]) {
+  test(`the ${label} used on the partner lies on the partner's tile, theirs, for 200 ticks (138 t407-409, t663-666; 15a t713-719)`, async (t) => {
+    const { f, g } = await offer(t, I[name]);
+    assert.deepEqual(h.shown(f), { who: "menu", text: "Yes|No", title: `Drop your ${label} for ${g.player.getDisplayName()} to take?` });
+    clear(f); clear(g);
+    await yes(f, g);
+    const [item, ...more] = floor(I[name]);
+    assert.equal(more.length, 0);
+    assert.deepEqual([item.getPosition().getX(), item.getPosition().getY(), item.getOwner(), item.getDespawnDelay()], [2778, 3186, g.player.getUsername(), 200]);
+    assert.equal(count(f, I[name]), 0);
+    assert.deepEqual(texts(f), [`${g.player.getDisplayName()} can now take the item from the ground.`]);
+    assert.deepEqual(texts(g), [`<col=ef1020>${f.player.getDisplayName()} has dropped something for you to take.</col>`]);
+    await take(f, item);
+    for (let i = 0; i < 3; i++) together(f, g);
+    assert.equal(count(f, I[name]), 0, "not the giver's to take back at first");
+    await take(g, item);
+    for (let i = 0; i < 4; i++) together(f, g);
+    assert.equal(count(g, I[name]), 1);
+  });
+}
+
+test("a hand-over answered too late drops nothing: either has gone, or the item is no longer in its slot", async (t) => {
+  const id = I.PETES_CANDLESTICK;
+  const late = {
+    "the giver moved": ({ f }) => f.player.moveTo(new core.Location(...FAR)),
+    "the taker moved": ({ g }) => g.player.moveTo(new core.Location(...FAR)),
+    "the taker died": ({ g }) => { g.player.setHitpoints(0); g.player.appendDeath(); },
+    "the taker logged out": ({ g }) => g.player.setRegistered(false),
+    "the item gone": ({ f }) => f.player.getInventory().deleteNumber(id, 1),
+    "another in its place": ({ f }) => f.player.getInventory().setItem(slotOf(f, id), new core.Item(I.COINS, 5)),
+  };
+  for (const [why, change] of Object.entries(late)) {
+    const pair = await offer(t, id);
+    change(pair);
+    const had = count(pair.f, id);
+    await yes(pair.f, pair.g);
+    assert.deepEqual([floor(id).length, count(pair.f, id)], [0, had], why);
+  }
+});
+
+test("two players play it through: the key, Grip, the keyring, the chest and the candlestick", async (t) => {
+  const black = actor(t, { at: [2777, 3186, 0], gang: BLACK_ARM, stage: 11, items: [I.MISCELLANEOUS_KEY] });
+  const phoenix = actor(t, { at: [2778, 3186, 0], stage: 4 });
+  settle(black, phoenix);
+  const run = (n) => { for (let i = 0; i < n; i++) together(black, phoenix); };
+  await useOn(black, I.MISCELLANEOUS_KEY, phoenix); run(1);
+  await yes(black, phoenix);
+  await take(phoenix, floor(I.MISCELLANEOUS_KEY)[0]); run(3);
+  assert.equal(count(phoenix, I.MISCELLANEOUS_KEY), 1);
+  // The key on the side door, from the garden (138 t516-519).
+  phoenix.player.moveTo(new core.Location(2781, 3196, 0)); run(2);
+  await phoenix.connection.dispatch([{ type: "item_on_object", objectId: 2622, x: 2781, y: 3197, itemId: I.MISCELLANEOUS_KEY, slot: slotOf(phoenix, I.MISCELLANEOUS_KEY), widgetId: 149 << 16 }]);
+  run(4);
+  assert.deepEqual(tileOf(phoenix), [2781, 3197]);
+  // Grip shot from the side room (138 t572-589).
+  phoenix.player.moveTo(new core.Location(2780, 3198, 0));
+  black.player.moveTo(new core.Location(2776, 3197, 0)); run(2);
+  const grip = h.spawn(phoenix, NPC.GRIP[0], [2774, 3197, 0]);
+  grip.setHitpoints(1);
+  phoenix.player.getEquipment().setItem(core.Equipment.WEAPON_SLOT, new core.Item(I.SHORTBOW, 1));
+  phoenix.player.getEquipment().setItem(core.Equipment.AMMUNITION_SLOT, new core.Item(I.BRONZE_ARROW, 100));
+  core.WeaponInterfaceManager.assign(phoenix.player);
+  phoenix.player.getSkillManager().setMaxLevels(core.Skill.RANGED, 99).setCurrentLevel(core.Skill.RANGED, 99, false);
+  await phoenix.connection.dispatch([{ type: "npc_option", index: grip.getIndex(), clickType: 2 }]);
+  let hit = null, fell = null, ticks = 0;
+  for (; ticks < 90 && fell === null; ticks++) {
+    run(1);
+    if (hit === null && grip.getHitpoints() <= 0) hit = ticks;
+    if (keyringOnFloor().length) fell = ticks;
+  }
+  assert.equal(fell - hit, 3, "the keyring three ticks after the last hit (138 t586-589)");
+  assert.equal(h.stage(phoenix), 5, "with stage 5");
+  assert.equal(grip.isRegistered(), false, "and he is gone");
+  await take(black, keyringOnFloor()[0]); run(4);
+  assert.equal(count(black, I.GRIPS_KEYRING), 1);
+  black.player.moveTo(new core.Location(2763, 3197, 0)); run(2);
+  await clickLoc(black, 2621, 2764, 3197); run(4);
+  assert.deepEqual(tileOf(black), [2764, 3197]);
+  black.player.moveTo(new core.Location(2766, 3198, 0)); run(2);
+  await clickLoc(black, 2632, 2766, 3199); run(4);
+  await clickLoc(black, 2633, 2766, 3199); run(4);
+  assert.deepEqual([count(black, I.PETES_CANDLESTICK), h.stage(black)], [2, 12]);
+  phoenix.player.getInventory().deleteNumber(I.PETES_CANDLESTICK, 1); // the solo route's stand-in
+  black.player.closeInterruptibleInterfaces();
+  black.player.moveTo(new core.Location(2777, 3186, 0));
+  phoenix.player.moveTo(new core.Location(2778, 3186, 0));
+  run(2);
+  await useOn(black, I.PETES_CANDLESTICK, phoenix); run(1);
+  await yes(black, phoenix);
+  await take(phoenix, floor(I.PETES_CANDLESTICK)[0]); run(3);
+  assert.deepEqual([count(black, I.PETES_CANDLESTICK), count(phoenix, I.PETES_CANDLESTICK)], [1, 1]);
+});

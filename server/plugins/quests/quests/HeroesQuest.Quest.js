@@ -36,11 +36,14 @@
  * The Phoenix Gang's route, the hand-in and the Heroes' Guild door follow the user's revision 243.1 captures
  * (HeroesQuest-PhoenixGangPt1 / HeroesQuest-PhoenixGangPt2+Unlocks, "Pt1"/"Pt2" below): the stage moves, which
  * message steps are boxes, the kitchen door, the secret panel, the side door, Grip's keyring on the ground, the
- * blamish oil and oily rod, the journal and the completion scroll. No capture covers the Black Arm Gang's route; it
- * follows the Wiki's walkthrough (OSRS Wiki, Heroes' Quest) and the transcript's Black Arm variants, with the same
- * door and box handling as the Phoenix side.
+ * blamish oil and oily rod, the journal and the completion scroll. The public recordings, named below by their first three
+ * letters, are in docs/quests/heroes-quest/README.md: 2f8 (the start), 138 (the Phoenix route with a Black Arm partner) and
+ * 41b (the feather, the eel and the end). No public recording is of a Black Arm member; that route follows the Wiki's
+ * walkthrough (OSRS Wiki, Heroes' Quest) and the transcript's Black Arm variants, with the same door and box handling as
+ * the Phoenix side, and what 138 shows of the partner.
  *
- * Solo stand-ins (the deviation above):
+ * Two players can do it as live has it: the key and a candlestick change hands (handOver, or a trade), and the partner
+ * takes Grip's keyring (dropKeyring). Solo stand-ins (the deviation above):
  * - Phoenix: the side room behind door 2622 is walled off from the rest of the mansion, so the keyring Grip drops
  *   there (Pt2 tick 189, on his tile) is out of reach; live's Black Arm partner picks it up and brings a
  *   candlestick. Live's own journal says so at the kill ("A rival gang member collected a candlestick for me after
@@ -49,9 +52,10 @@
  *   stage 4 or 5, who has no Black Arm partner to get the key from.
  * - Black Arm: the player kills Grip (stage 11, or 12 to replace a lost keyring) and picks up his keyring from the floor.
  */
+const { staying } = require("../../world/Landing");
 
 module.exports = function registerHeroesQuest(api) {
-  const { Area, Boundary, Equipment, HitDamage, HitMask, Skill, Item, ItemIdentifiers, NpcIdentifiers, Location, CacheDefinitions, ItemStatementDialogue } = api.core;
+  const { Area, Boundary, Equipment, HitDamage, HitMask, Skill, Item, ItemIdentifiers, NpcIdentifiers, Location, CacheDefinitions, ItemStatementDialogue, ItemOnGround, GroundItemState } = api.core;
   const { registerQuest, refreshQuestList, QUEST_POINTS_ATTRIBUTE } = require("../QuestRuntime");
   const Herblore = require("../../skills/herblore/Common.Herblore");
 
@@ -197,6 +201,14 @@ module.exports = function registerHeroesQuest(api) {
 
   const BLACK_ARMOUR = [ItemIdentifiers.BLACK_FULL_HELM, ItemIdentifiers.BLACK_PLATEBODY, ItemIdentifiers.BLACK_PLATELEGS];
   const wearingBlackArmour = (player) => BLACK_ARMOUR.every((id) => player.getEquipment().contains(id));
+  /** Grip's keyring on the floor (138 tick 589). */
+  const KEYRING_TICKS = 199;
+  /** What the partners use on each other (138 ticks 407 and 663), with the name in the giver's question. */
+  const HANDED_OVER = new Map([[MISC_KEY, "miscellaneous key"], [CANDLESTICK, "candlestick"]]);
+  /** Theirs for 200 ticks, and anyone's to see after 100. */
+  const HANDED_OVER_DROP = Object.freeze({ despawnDelay: 200 });
+  const PUT_DOWN_SOUND = 2739;
+
   /** Grip's "You hand the ID papers over to Grip." message step. */
   const PAPERS_HANDED_OVER_ID = "7k6mux";
 
@@ -658,33 +670,66 @@ module.exports = function registerHeroesQuest(api) {
   const mayKillGrip = (player) => isBlackArm(player)
     && (quest.getStage(player) === STAGE_BLACK_GRIP || quest.getStage(player) === STAGE_BLACK_CANDLESTICK);
 
+  /** Nobody's own: an untradeable drop with an owner would stay out of the partner's sight. */
+  function dropKeyring(at, area) {
+    const keyring = new ItemOnGround(GroundItemState.SEEN_BY_EVERYONE, undefined, at, new Item(KEYRING, 1), false, -1, area);
+    keyring.setDespawnDelay(KEYRING_TICKS);
+    api.getItemOnGroundManager().register(keyring);
+  }
+
   /**
-   * Grip's death. Pt2 tick 189: the Phoenix member's kill (stage 4, through the side room's arrowslit) writes stage 5
-   * and Grip's keyring falls on his tile for the killer, where live's Black Arm partner picks it up. The Black Arm
-   * member's own kill (stages 11 and 12, the solo deviation) drops it the same way, in reach. The Phoenix member who owns no
-   * candlestick is handed one (the solo stand-in for the partner's candlestick, see the header).
+   * Grip's death. 138 ticks 587-593: the Phoenix member's kill (stage 4, through the side room's arrowslit) writes stage 5
+   * and Grip's keyring lies on his tile, in everyone's sight, and the Black Arm partner takes it four ticks later. So it
+   * does for a Phoenix member who is back to help (Wiki, Trivia), and for the Black Arm member's own kill (stages 11 and
+   * 12, the solo deviation). The Phoenix member who owns no candlestick is handed one (the solo stand-in for the partner's
+   * candlestick, see the header).
    */
   function handleNpcDeath(event) {
     const player = event.killer ?? event.player;
     const { npcId } = event;
     if (!player || npcId !== GRIP_NPC_ID) return;
     const stage = quest.getStage(player);
-    const phoenix = isPhoenix(player) && (stage === STAGE_PHOENIX_CHARLIE || stage === STAGE_PHOENIX_GRIP);
-    const blackArm = mayKillGrip(player);
-    if (!phoenix && !blackArm) return;
+    if (!(isPhoenix(player) && stage >= STAGE_PHOENIX_CHARLIE) && !mayKillGrip(player)) return;
     const at = event.location
       ? new Location(event.location.x, event.location.y, event.location.z)
       : event.npc?.getLocation?.()?.clone?.();
-    if (at && !api.core.Bank.owns(player, KEYRING)) {
-      api.getItemOnGroundManager().registerLocation(player, new Item(KEYRING, 1), at);
-    }
-    if (!phoenix) return;
+    if (at) dropKeyring(at, event.npc?.getPrivateArea?.() ?? null);
+    if (!isPhoenix(player) || stage > STAGE_PHOENIX_GRIP) return;
     if (stage === STAGE_PHOENIX_CHARLIE) quest.setStage(player, STAGE_PHOENIX_GRIP);
     if (!api.core.Bank.owns(player, CANDLESTICK)) {
       player.getInventory().forceAdd(player, new Item(CANDLESTICK, 1));
       // Ours (no capture: live's candlestick comes from the partner by trade), in the words of live's journal.
       player.sendMessage("A rival gang member collects a candlestick from the Treasure Room for you.");
     }
+  }
+
+  /**
+   * The miscellaneous key or a candlestick used on the partner (138 ticks 407-409 and 663-666; the giver's question, line
+   * and sound as Shield of Arrav's certificates have them, 15a ticks 713-716): it lies on the other player's tile, theirs
+   * alone at first. Ours: the item's name in the question, and that nothing is dropped once either has gone.
+   */
+  function handOver(event) {
+    const { player, target, itemId, slot } = event;
+    const name = HANDED_OVER.get(itemId);
+    const inventory = player.getInventory();
+    const held = () => inventory.getItems()[slot]?.getId() === itemId;
+    if (!name || !target?.getInventory || !held()) return;
+    event.handled = true;
+    const giverStays = staying(player), takerStays = staying(target);
+    const together = () => [player, target].every((one) => one.isRegistered() && one.getForceMovement() == null)
+      && giverStays() && takerStays() && player.getPrivateArea() === target.getPrivateArea()
+      && target.getLocation().isWithinDistance(player.getLocation(), 1);
+    api.sendMultiChatboxPrompt(player, `Drop your ${name} for ${target.getDisplayName()} to take?`,
+      "Yes", () => {
+        if (!held() || !together()) return;
+        inventory.deleteAtSlot(slot, 1);
+        const ground = api.getItemOnGroundManager();
+        ground.cameFrom(player, ground.registerLocation(target, new Item(itemId, 1), target.getLocation().clone(), undefined, HANDED_OVER_DROP));
+        player.sendMessage(`${target.getDisplayName()} can now take the item from the ground.`);
+        target.sendMessage(`<col=ef1020>${player.getDisplayName()} has dropped something for you to take.</col>`);
+        for (const one of [player, target]) one.getPacketSender().sendSound(PUT_DOWN_SOUND, 1, 0);
+      },
+      "No", () => {});
   }
 
   /** Both canonical key handovers: the first reporting-in menu and Grip's repeat duty menu. */
@@ -1115,6 +1160,7 @@ module.exports = function registerHeroesQuest(api) {
   api.onCustomEvent("magic:can-telekinetic-grab", handleFeatherTelegrab);
   api.onCustomEvent("npc-drops:context", withholdFireFeather);
   api.onItemOnObject(handleKeyOnDoor, { noted: false });
+  api.onItemOnPlayer(handOver, { noted: false });
   api.onCustomEvent("npc-dialogue:action", receiveCabinetWhisky);
   api.onObjectInteraction("Chest", { Search: searchCandlestickChest });
   api.onObjectInteraction("Cupboard", { Search: searchGripCupboard });
