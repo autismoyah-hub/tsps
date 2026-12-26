@@ -48,7 +48,8 @@ by osrsreboxed-db#198.
 - **Iban's temple to Isafdar:**
   - The temple doors lead to the Well of Voyage copy (t974-t979).
   - Koftik's food (t984-t1019).
-  - The well (t1029-t1031) and the cave exit (t1048-t1089).
+  - The well (t1029-t1031) and the cave exit (t1048-t1089). The way back, through the cave entrance and the other
+    well, is rsprox.net 2968 (t2556-t2563, t2835-t2859, t3976-t3979).
   - Idris, Morvran and Essyllt's ambush (t1089-t1112).
 - **Isafdar:**
   - The dense forest crossings (t1676-t1692, t1835-t1877).

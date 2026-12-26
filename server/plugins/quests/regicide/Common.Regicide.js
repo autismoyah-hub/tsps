@@ -104,6 +104,8 @@ const ITEM = Object.freeze({
 
 const LOC = Object.freeze({
   WELL: 4004, // regicide_voyage_temple_well1 (2008,4711,1)
+  WELL_BACK: 4005, // regicide_voyage_temple_well2 (2341,9622,0)
+  CAVE_ENTRANCE: 4006, // regicide_voyage_temple_entrance (2313,3215,0)
   CAVE_EXIT: 4007, // regicide_voyage_temple_exit (2312,9623,0)
   FOOTPRINTS: 2004, // regicide_old_camp_footprints
   CROSS_OVER: [3937, 3938, 3939], // regicide_cross_over1-3
@@ -311,6 +313,45 @@ function createCommon(api) {
   const sound = (player, id, delay = 0, loops = 1) => player.getPacketSender().sendSoundEffect(id, loops, delay, 255);
   const message = (player, text) => player.sendMessage(text);
   const busy = (player, on) => player.getPacketSender().sendVarbit(BUSY_VARBIT, on ? 1 : 0);
+  /** Player -> the checks that hold their client's busy flag. */
+  const busyHolds = new WeakMap();
+  /**
+   * Holds the client's busy flag for as long as `holding()` is true, looked at every tick, or until the returned
+   * function is called. The flag goes once no hold of this quest is left and no obstacle is being crossed.
+   */
+  function holdBusy(player, holding) {
+    const holds = busyHolds.get(player) ?? new Set();
+    busyHolds.set(player, holds.add(holding));
+    busy(player, true);
+    const release = () => {
+      if (!holds.delete(holding) || holds.size > 0) return;
+      busyHolds.delete(player);
+      if (!ObstacleRunner.isBusy(player)) busy(player, false);
+    };
+    const watch = () => later(player, 1, () => {
+      if (!holds.has(holding)) return;
+      if (holding()) watch();
+      else release();
+    });
+    watch();
+    return release;
+  }
+  /** A message box with something behind it: `closed` runs once, as it is continued or on the tick after it goes any other way. */
+  function heldBox(player, text, closed) {
+    let open = true;
+    const end = () => {
+      if (!open) return;
+      open = false;
+      closed();
+    };
+    mesbox(player, text, end);
+    const manager = player.getDialogueManager(), box = manager.getCurrent();
+    const watch = () => later(player, 1, () => {
+      if (open && manager.getCurrent() === box) watch();
+      else end();
+    });
+    watch();
+  }
   const at = ([x, y, z = 0]) => new Location(x, y, z);
   const moveTo = (player, tile) => player.moveTo(at(tile));
   function hurt(player, amount) {
@@ -323,7 +364,12 @@ function createCommon(api) {
     if (close) later(player, close, () => sender.closeSubInterface(ATMOSPHERE_UID));
     return mount;
   }
-  const closeFade = (player) => player.getPacketSender().closeSubInterface(ATMOSPHERE_UID);
+  /** Takes down `group` over the scene, and nothing another scene has put there since. */
+  function closeOverlay(player, group) {
+    const sender = player.getPacketSender();
+    if (sender.getSubInterfaceAt(ATMOSPHERE_UID)?.groupId === group) sender.closeSubInterface(ATMOSPHERE_UID);
+  }
+  const closeFade = (player) => closeOverlay(player, FADE_OVERLAY);
   const minimap = (player, off) => player.getPacketSender().sendVarbit(MINIMAP_STATE_VARBIT, off ? 2 : 0);
   /**
    * Walks an NPC along `tiles` step by step (straight segments, as the capture's walks go). Scripted walks
@@ -353,7 +399,7 @@ function createCommon(api) {
     stage, advance, bits, sendBits, field, setField, flag, setFlag, count, login,
     has, wearing, owns, freeSlots, give, take, takeEverywhere, replaceInSlot, heldRabbit,
     play, chain, mesbox, itemBox, closeChat,
-    later, present, anim, gfx, sound, message, busy, at, moveTo, hurt, fade, closeFade, minimap, run, questComplete, walkNpc,
+    later, present, anim, gfx, sound, message, busy, holdBusy, heldBox, closeOverlay, at, moveTo, hurt, fade, closeFade, minimap, run, questComplete, walkNpc,
   };
 }
 
