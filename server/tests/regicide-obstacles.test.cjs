@@ -345,6 +345,14 @@ test("sticks: a teleport in the tick before the step ends the try", async (t) =>
   assert.equal(countOf(f, SPRUNG), 0);
 });
 
+test("the trap counters stop at 5 (rsprox.net 2972 t13536)", async (t) => {
+  t.mock.method(Math, "random", () => 0.999);
+  const f = actor(t, [2238, 3181, 0], { bits: (4 << 12) | (5 << 6) });
+  for (let i = 0; i < 2; i++) await click(f, 3922, 2235, 3181);
+  assert.equal((Number(f.player.getAttribute(BITS)) >>> 12) & 7, 5);
+  assert.equal((Number(f.player.getAttribute(BITS)) >>> 6) & 7, 5);
+});
+
 test("sticks with a tree against one end are crossed there and back, never into the tree", async (t) => {
   t.mock.method(Math, "random", () => 0);
   for (const [sticks, west, east] of [[[2200, 3169], [2199, 3169, 0], [2202, 3169, 0]], [[2275, 3163], [2274, 3163, 0], [2277, 3163, 0]]]) {
