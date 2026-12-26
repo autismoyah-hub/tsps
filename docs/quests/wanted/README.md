@@ -149,9 +149,10 @@ in; +23 "VERY well done, ..." continues.
   trail had not moved on is scanned again. A scan while his knight is up or falling finds nothing, and the knight's death counts
   once. A forced movement as the essence mine sends the player home lands first. While a scene's cutscene is on, Escape, a walk click, the run orb, an emote and
   a side tab do nothing.
+- A Black Knight killed while a chatbox or a window is up counts, and Lord Daquarius says nothing over it (ours).
 - Bringing Sir Amik the Asgarnian Ale, and Tiffy's lines between hearing what the CommOrb needs and making it, are in no
   public recording and not played.
-- Playback has a menu of ours for the two observation records; the dossiers' text is not in the transcript.
+- No public recording opens Playback: its menus follow the Wiki's tree, and a dossier plays as message boxes (ours).
 - The Black Knight that intimidates Lord Daquarius counts wherever it dies (the Wiki has a rule about leaving his room).
 
 ## Findings

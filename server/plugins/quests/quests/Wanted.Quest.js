@@ -389,7 +389,7 @@ module.exports = function registerWantedQuest(api) {
     missed: (player) => { if (!talks.leaving(player)) talk(player, SAVANT_NPC_ID, V_SAVANT_FAILING); },
   });
   const Playback = require("../wanted/Playback.Wanted")(api, {
-    startTranscript,
+    startTranscript: (_api, player, npcId, page, variant, select) => talk(player, npcId, variant, { page, select }),
     page: PAGE,
     savantNpcId: SAVANT_NPC_ID,
     variants: { solus: V_RECORD_DOSSIER, daquarius: V_DOSSIER_DAQUARIUS, mage: V_DOSSIER_MAGE },
@@ -980,8 +980,10 @@ module.exports = function registerWantedQuest(api) {
   function refuseCommorb(player) {
     const { DialogueChainBuilder, NpcDialogue } = api.core;
     const chain = new DialogueChainBuilder();
+    const owner = {};
     chain.add(new NpcDialogue(0, SIR_TIFFY_CASHIEN_NPC_ID, TIFFY_NO_SPACE_TEXT));
-    player.getDialogueManager().startDialogues(chain);
+    player.getDialogueManager().startDialogues(chain, owner);
+    talks.adopt(player, owner);
   }
 
   /** Whether Savant sends no other hat. One dropped is no longer theirs: "To keep a hat for after the quest, drop trick it" (Wiki). */
@@ -1336,53 +1338,30 @@ module.exports = function registerWantedQuest(api) {
       player.sendMessage("There is nothing recorded on the CommOrb yet.");
       return;
     }
-    const dismiss = () => player.getPacketSender().sendInterfaceRemoval();
     // The records are classified outside the White Knights' Castle (the dump's
     // playback variant carries both branches); the dossiers are not.
     const playRecord = (variant) => {
-      if (!inZone(player, WHITE_KNIGHTS_CASTLE_ZONE)) {
-        startTranscript(api, player, SAVANT_NPC_ID, PAGE, V_SAVANT_PLAYBACK, () => [
-          { type: "call", branch: "gqybR2" },
-        ]);
-        return;
-      }
-      replayRecord(player, variant);
+      if (inZone(player, WHITE_KNIGHTS_CASTLE_ZONE)) replayRecord(player, variant);
+      else talk(player, SAVANT_NPC_ID, V_SAVANT_PLAYBACK, { select: () => [{ type: "call", branch: "gqybR2" }] });
     };
-    const relatedDossiers = () => api.sendMultiChatboxPrompt(
-      player,
-      "Select Dossier",
-      "Lord Daquarius",
-      () => Playback.playDossier(player, "daquarius"),
-      "Zamorakian Research Mage",
-      () => Playback.playDossier(player, "mage"),
-      "Cancel",
-      dismiss
-    );
-    const currentAssignment = () => api.sendMultiChatboxPrompt(
-      player,
-      "Select Information Log",
-      "Dossier on Solus Dellagar",
-      () => Playback.playDossier(player, "solus"),
-      "Solus Observation Record 1",
-      () => playRecord(V_RECORD_1),
-      "Solus Observation Record 2",
-      () => playRecord(V_RECORD_2),
-      "Related Dossiers",
-      relatedDossiers,
-      "Cancel",
-      dismiss
-    );
-    api.sendMultiChatboxPrompt(
-      player,
-      "Select Information",
-      "Current Assignment",
-      currentAssignment,
-      "Previous Assignments",
-      () => startTranscript(api, player, SAVANT_NPC_ID, PAGE, V_SAVANT_PLAYBACK, (steps) =>
-        steps[0]?.options?.find((option) => option.text === "Previous Assignments")?.steps ?? []),
-      "Cancel",
-      dismiss
-    );
+    const relatedDossiers = () => talks.menu(player, "Select Dossier", [
+      ["Lord Daquarius", () => Playback.playDossier(player, "daquarius")],
+      ["Zamorakian Research Mage", () => Playback.playDossier(player, "mage")],
+      ["Cancel"],
+    ]);
+    const currentAssignment = () => talks.menu(player, "Select Information Log", [
+      ["Dossier on Solus Dellagar", () => Playback.playDossier(player, "solus")],
+      ["Solus Observation Record 1", () => playRecord(V_RECORD_1)],
+      ["Solus Observation Record 2", () => playRecord(V_RECORD_2)],
+      ["Related Dossiers", relatedDossiers],
+      ["Cancel"],
+    ]);
+    talks.menu(player, "Select Information", [
+      ["Current Assignment", currentAssignment],
+      ["Previous Assignments", () => talk(player, SAVANT_NPC_ID, V_SAVANT_PLAYBACK, { select: (steps) =>
+        steps[0]?.options?.find((option) => option.text === "Previous Assignments")?.steps ?? [] })],
+      ["Cancel"],
+    ]);
   }
 
   function handleCommorbAction(event) {
@@ -1426,7 +1405,9 @@ module.exports = function registerWantedQuest(api) {
     }
     if (!killer) return;
     if (TAVERLEY_BLACK_KNIGHT_IDS.has(event.npcId) && quest.getStage(killer) === STAGE_DAQUARIUS && !blackKnightDead(killer)) {
-      talk(killer, LORD_DAQUARIUS_NPC_ID, V_DAQUARIUS_STOP);
+      // Ours: with a window or another chatbox up (a level-up, say) the kill counts and he says nothing over it.
+      if (talks.busy(killer)) setBlackKnightDead(killer, true);
+      else talk(killer, LORD_DAQUARIUS_NPC_ID, V_DAQUARIUS_STOP);
     }
   }
 
@@ -1536,6 +1517,12 @@ module.exports = function registerWantedQuest(api) {
         "",
         "Savant suggests the <col=800000>Zamorakian mage</col> in south-east",
         "<col=800000>Varrock</col> may know more.",
+      ];
+    }
+    if (stage >= STAGE_DAQUARIUS && blackKnightDead(player)) {
+      return [
+        "One of his Black Knights is dead, and <col=800000>Lord Daquarius</col> is",
+        "ready to talk.",
       ];
     }
     if (stage >= STAGE_DAQUARIUS) {

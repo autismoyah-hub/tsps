@@ -96,6 +96,8 @@ const TALKS = {
   "the mage, paid": { npc: MAGE, stage: S.MAGE_DEAL, items: [COMMORB, ...Array(20).fill(ESSENCE)], attributes: { "mage-of-zamorak:varrock-invitation": 1 } },
   "Savant, a scan of the wrong place": { stage: S.HUNT, items: [COMMORB], attributes: { "quest.wanted.mission": 1, "wanted:destination": 1 }, start: orb("Scan") },
   "Savant, the hat": { stage: S.DEFEATED, items: [COMMORB], start: orb("Contact") },
+  Playback: { stage: S.CONTACTED, at: CASTLE, items: [COMMORB], start: orb("Playback") },
+  "Playback outside the castle": { stage: S.CONTACTED, items: [COMMORB], start: orb("Playback") },
   "Tiffy, Solus beaten": { npc: TIFFY, stage: S.DEFEATED, items: [COMMORB, HAT] },
   "Amik, no hat": { npc: AMIK, stage: S.DEFEATED, items: [COMMORB] },
   "Amik, the hat": { npc: AMIK, stage: S.DEFEATED, items: [COMMORB, HAT] },
@@ -151,7 +153,7 @@ async function walkThrough(talk, probe) {
 for (const [name, talk] of Object.entries(TALKS)) talk.name = name;
 
 /** Between them they have the quest's boxes, menus, stages and items. */
-const TAKEN = ["Amik, the squireship", "Tiffy, the crisis", "Amik, deputised", "Tiffy, the orb bought", "Daquarius, after a kill", "the mage, paid", "Savant, the hat", "Amik, the hat"];
+const TAKEN = ["Amik, the squireship", "Tiffy, the crisis", "Amik, deputised", "Tiffy, the orb bought", "Daquarius, after a kill", "the mage, paid", "Savant, the hat", "Amik, the hat", "Playback"];
 
 const closed = (f) => assert.deepEqual([h.shown(f), chat(f), f.player.getDialogueManager().isActive()], [null, -1, false]);
 /** Nothing has come of what was open, and nothing is open now. */

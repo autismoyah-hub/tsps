@@ -178,19 +178,31 @@ module.exports = function createTalks(api) {
     return () => !leaving(player) && serial(player) === from && player.getPacketSender().getChatboxGroupId() < 0 && !covered(player, prompts);
   }
 
+  /** Whether anything is open: a chatbox, a bank, a creation menu or a prompt. */
+  const busy = (player) => player.getPacketSender().getChatboxGroupId() >= 0 || covered(player, []);
+
+  /** Looks after a box of `owner`'s shown by itself, as after a talk. `alive()` tells whether its continue still counts. */
+  function adopt(player, owner) {
+    const talk = { serial: serial(player), prompts: promptsOf(player), ours: true, owner };
+    latest.set(player, talk);
+    watch(player, talk);
+    return () => talk.over !== true && !lost(player, talk);
+  }
+
   return {
-    PAGE, serial, leaving, foreign, promptsOf, closeOwn, waiting,
+    PAGE, serial, leaving, foreign, promptsOf, closeOwn, waiting, busy, adopt,
     /** Ends the talk the player is in, from one of its own lines. */
     end(player) {
       const talk = latest.get(player);
       if (talk) close(player, talk);
     },
-    /** Looks after a box of `owner`'s shown by itself, as after a talk. `alive()` tells whether its continue still counts. */
-    adopt(player, owner) {
-      const talk = { serial: serial(player), prompts: promptsOf(player), ours: true, owner };
-      latest.set(player, talk);
-      watch(player, talk);
-      return () => talk.over !== true && !lost(player, talk);
+    /** A menu of the quest's by itself, looked after as a talk is: `picks` are [text, what it does] pairs. */
+    menu(player, title, picks) {
+      const owner = {};
+      let alive = () => false;
+      const pairs = picks.flatMap(([text, pick]) => [text, () => { if (alive()) pick?.(); }]);
+      player.getPacketSender().withChatboxOwner(owner, () => api.sendMultiChatboxPrompt(player, title, ...pairs));
+      alive = adopt(player, owner);
     },
     /** The quest's way to a dialogue event: silent for a talk that has lost its player. */
     listen(name, handler) {
