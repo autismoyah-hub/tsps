@@ -1,0 +1,9 @@
+{
+  "item": "Quests/A Tail of Two Cats",
+  "note": "2026-12-26, branch fix/tail-of-two-cats-rsprox-parity: Reldo takes out his book as he finds the page on Robert the Strong: varbit 1036, animation 1350 and varbit 1028 at 28, all put back at \"Hmm... Doesn't sound very believable.\" (rsprox.com dee90af81a064f0c9aef3eb9bf6127e5 t17794, t17831) or when the talk ends before it; before, nothing of it was sent. One more bit of the quest's saved flags keeps the 28. Task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/quests/quests/TailOfTwoCats.Quest.js",
+    "server/plugins/quests/tailoftwocats/Talk.TailOfTwoCats.js",
+    "server/tests/tail-of-two-cats-reldo.test.cjs"
+  ]
+}

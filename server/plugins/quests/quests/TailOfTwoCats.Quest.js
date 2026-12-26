@@ -83,6 +83,7 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
   const VARBIT_CHORES_FEEDHUMAN = 1031;
   const VARBIT_CHORES_TIDYHUMAN = 1032;
   const VARBIT_CHORES_TIDYGARDEN = 1033;
+  const VARBIT_RELDO_BOOK = 1036; // Reldo's multi 6203: 4242, or 4243 with the book
   const VARBIT_BOB_INVISIBLE = 6144; // varp 1687 bit 9
   const VARBIT_NIETE_VISIBLE = 6145; // varp 1687 bit 10
 
@@ -120,7 +121,10 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
   ]);
   /** Hild has said what she needs, still on STAGE_STARTED: rsprox.com dee90af81a064f0c9aef3eb9bf6127e5 t16767. */
   const WIRE_HILD_ASKS = 10;
+  /** Reldo has found his page on Robert the Strong, still on STAGE_ASKED_GERTRUDE: the same recording, t17794. */
+  const WIRE_RELDO_READS = 28;
   function wireStage(stage, player) {
+    if (stage === STAGE_ASKED_GERTRUDE && player && hasFlag(player, BIT_RELDO_READ)) return WIRE_RELDO_READS;
     if (stage === STAGE_STARTED && player && hasFlag(player, BIT_HILD_MET)) return WIRE_HILD_ASKS;
     return WIRE_STAGE.get(stage) ?? stage;
   }
@@ -308,6 +312,7 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
   const PATCH_ATTRIBUTE = "quest.a_tail_of_two_cats.patch";
 
   const BIT_HILD_MET = 1 << 0;
+  const BIT_RELDO_READ = 1 << 1;
 
   /** Hild's spell (rsprox.com dee90af81a064f0c9aef3eb9bf6127e5 t16788), its spotanim's height in the packet's units. */
   const ENCHANT = { seq: 720, spotanim: 154, height: 92, sound: 139, ticks: 2 };
@@ -921,6 +926,40 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
     return steps.map((step) => (step.id === "z6MmKU" && handIn ? { ...step, steps: handIn.steps } : step));
   }
 
+  /** Player -> the Reldo who is reading to them. */
+  const readers = new WeakMap();
+  const READS = 1350;
+  function shutBook(player) {
+    const reldo = readers.get(player);
+    if (!reldo) return;
+    readers.delete(player);
+    player.getPacketSender().sendVarbit(VARBIT_RELDO_BOOK, 0);
+    if (reldo.isRegistered()) reldo.performAnimation(Animation.DEFAULT_RESET_ANIMATION);
+  }
+
+  /**
+   * Reldo reads from his book from "Fourth Age... Popular Lore..." to the player's "Hmm..." (dee90af81a064f0c9aef3eb9bf6127e5
+   * t17794, t17831); a talk that ends before that shuts it too (ours).
+   */
+  function reldoReads(event) {
+    if (event.playing?.page !== PAGE || event.playing.variant !== "finding-bob-talking-to-reldo") return;
+    const { player, npc } = event;
+    if (event.text.startsWith("Fourth Age... Popular Lore...")) {
+      event.before = () => {
+        if (npc) {
+          readers.set(player, npc);
+          npc.performAnimation(new Animation(READS));
+        }
+        player.getPacketSender().sendVarbit(VARBIT_RELDO_BOOK, npc ? 1 : 0);
+        if (quest.getStage(player) !== STAGE_ASKED_GERTRUDE || hasFlag(player, BIT_RELDO_READ)) return;
+        setFlag(player, BIT_RELDO_READ);
+        quest.setStage(player, STAGE_ASKED_GERTRUDE); // sends its 28
+      };
+    } else if (event.text === "Hmm... Doesn't sound very believable.") {
+      event.before = () => shutBook(player);
+    }
+  }
+
   /** What she needs, from here on (t16767). */
   function hildAsks(event) {
     if (event.playing?.page !== PAGE || event.playing.variant !== "starting-out-talking-to-hild"
@@ -1457,7 +1496,7 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
     if (UNFERTH_NPC_IDS.has(npcId) || BOB_NPC_IDS.has(npcId) || npcId === HILD_NPC_ID) {
       if (isQuestComplete(player, PREREQUISITE_KEY)) letCatOut(player);
     }
-    event.handled = Talks.play(player, npcId, { npc, select: npcId === HILD_NPC_ID ? enchantNow : undefined });
+    event.handled = Talks.play(player, npcId, { npc, select: npcId === HILD_NPC_ID ? enchantNow : undefined, onEnd: () => shutBook(player) });
     return event.handled;
   }
 
@@ -1969,6 +2008,7 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
   api.onNpcDialogueCondition(answerCondition);
   api.onCustomEvent("npc-dialogue:line", startLine);
   api.onCustomEvent("npc-dialogue:line", hildAsks);
+  api.onCustomEvent("npc-dialogue:line", reldoReads);
   api.onCustomEvent("npc-dialogue:choice", hearTopic);
   api.onCustomEvent("npc-dialogue:line", revealLead);
   api.onCustomEvent("npc-dialogue:action", handleAction);
