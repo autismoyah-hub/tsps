@@ -945,10 +945,20 @@ module.exports = function registerWantedQuest(api) {
     return path != null && inventory.getAmount(COINS_ITEM_ID) === 10000;
   }
 
+  /** Whether what the orb is made from, or its 10,000 coins, is still there. */
+  function canPayForCommorb(player, path) {
+    return path === "make" ? commorbComponents(player) === 3 : hasItem(player, COINS_ITEM_ID, 10000);
+  }
+
   /** Gives the orb; false when the bag has no room for it (nothing is taken then), true otherwise. */
   function grantCommorbFromTiffy(player) {
     const stage = quest.getStage(player);
     if (stage < STAGE_MISSION || quest.isComplete(player) || ownsAnywhere(api, player, COMMORB_ITEM_ID)) return true;
+    if (stage === STAGE_MISSION && !canPayForCommorb(player, orbPathByPlayer.get(player))) {
+      orbPathByPlayer.delete(player);
+      talks.end(player); // nothing is handed over
+      return true;
+    }
     // The transcript checks for space when Buy One is picked (Pih8D4); should the bag fill after that, paying first
     // would lose the coins. The caller refuses with Tiffy's line from that check. (Taking off worn gear closes the chat.)
     if (!roomForCommorb(player, stage === STAGE_MISSION ? orbPathByPlayer.get(player) : null)) return false;
@@ -959,7 +969,7 @@ module.exports = function registerWantedQuest(api) {
         player.getInventory().deleteNumber(LAW_RUNE_ITEM_ID, 1);
         player.getInventory().deleteNumber(ENCHANTED_GEM_ITEM_ID, 1);
         player.getInventory().deleteNumber(MOLTEN_GLASS_ITEM_ID, 1);
-      } else if (hasItem(player, COINS_ITEM_ID, 10000)) {
+      } else {
         player.getInventory().deleteNumber(COINS_ITEM_ID, 10000);
       }
     }
