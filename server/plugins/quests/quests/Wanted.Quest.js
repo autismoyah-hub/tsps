@@ -82,6 +82,7 @@ module.exports = function registerWantedQuest(api) {
   const { ItemIdentifiers, NpcIdentifiers, Skill } = api.core;
   const { afterCompletionScroll, loadTranscripts, refreshQuestList, registerQuest, startTranscript } = require("../QuestRuntime");
   const talks = require("../wanted/Talk.Wanted")(api);
+  const lines = require("../wanted/Lines.Wanted")(api);
 
   const PAGE = "Wanted!";
   const VARP_WANTED = 571; // "quest_wanted"
@@ -378,7 +379,7 @@ module.exports = function registerWantedQuest(api) {
   ];
 
   let quest;
-  const Scenes = require("../wanted/Scenes.Wanted")(api, {
+  const Scenes = require("../wanted/Scenes.Wanted")(api, lines, {
     advance: sceneAdvance,
     clue: sceneClue,
     knight: (player, knight) => {
@@ -1647,6 +1648,7 @@ module.exports = function registerWantedQuest(api) {
   api.onBeforeNpcInteraction(offerVarrockMageTopics);
   api.onNpcInteraction("Mage of Zamorak", { "Talk-to": talkToMage });
   talks.listen("npc-dialogue:hook", handleHook);
+  talks.listen("npc-dialogue:line", lines.animate);
   talks.listen("npc-dialogue:line", handleLine);
   talks.listen("npc-dialogue:action", handleDialogueAction);
   talks.listen("npc-dialogue:choice", handleChoice);
