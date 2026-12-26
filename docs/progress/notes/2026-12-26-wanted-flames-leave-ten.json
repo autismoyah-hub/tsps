@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Wanted!",
+  "note": "2026-12-26, branch fix/wanted-rsprox-parity: Solus's Flames of Zamorak at the fourth stop leave the player on 10 Hitpoints: 64 from 74 in public recording 8f6aed1f (tick 807), 59 from 69 in the earlier private capture. Before, 85% of the current Hitpoints rounded up, which gives 63 from 74. Public recording ded1bb52 has 63 (tick 1141, Hitpoints then 10). That they leave 10 from any other number is inferred from these three; the Wiki's quick guide calls it a percentage. The hit now comes with the player's own hurt voice at delay 20, as in 8f6aed1f (518) and ded1bb52 (521); it had no sound. Not built: a tick later live fades the screen out and hides the Hitpoints display. Ours: a player with 10 or fewer is not hit at all, not even for 0; no public recording shows one. Tests: wanted-scenes, wanted-scenes-left.",
+  "implementedIn": [
+    "server/plugins/quests/wanted/Scenes.Wanted.js"
+  ]
+}

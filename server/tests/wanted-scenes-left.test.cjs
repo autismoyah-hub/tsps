@@ -101,6 +101,26 @@ for (const name of ["a teleport spell", "a teleport tablet"]) test(`${name} betw
   f.leave();
 });
 
+test("the Flames of Zamorak: the hit comes with the player's hurt voice, in the voice they chose; with 10 Hitpoints neither comes", async () => {
+  // 8f6aed1f: 1655 at t806, then the hit of 64 and 518 at t807, both sounds at delay 20; ded1bb52: 1655 at t1140, 63 and 521 at t1141.
+  for (const [hitpoints, type, voices] of [[74, 0, [518, 519, 520, 521]], [73, 1, [509, 510]], [10, 0, null]]) {
+    const f = hunt(4, { ...STOPS[4] }), { player } = f, sender = player.getPacketSender(), sounds = [], hits = [];
+    player.setAttribute("hit-sounds:type", type);
+    player.getSkillManager().setMaxLevels(h.core.Skill.HITPOINTS, 80, false);
+    player.setHitpoints(hitpoints);
+    const { sendSoundEffect } = sender, { addTickHit } = player;
+    sender.sendSoundEffect = function (id, loop, delay, ...rest) { sounds.push([f.tick - f.from, id, delay]); return sendSoundEffect.call(this, id, loop, delay, ...rest); };
+    player.addTickHit = function (hit) { hits.push([f.tick - f.from, hit.getDamage()]); return addTickHit.call(this, hit); };
+    await orb("Scan")(f);
+    f.from = f.tick;
+    h.ticks(f, 52);
+    assert.deepEqual(hits, voices ? [[50, hitpoints - 10]] : [], `from ${hitpoints}`);
+    assert.deepEqual(sounds.map(([tick, id, delay]) => [tick, voices?.includes(id) ? "voice" : id, delay]), [[49, 1655, 20], ...(voices ? [[50, "voice", 20]] : [])], `from ${hitpoints}`);
+    assert.equal(player.getHitpoints(), 10);
+    f.leave();
+  }
+});
+
 test("a step between the scan and Solus: the scene plays from there", async () => {
   const f = await scanned(1, 0);
   await CLICKS["a one-tile walk"](f);
