@@ -91,6 +91,7 @@ function harness(questModule, completedQuests = new Set()) {
       getAmount: (id) => items.get(id) ?? 0,
       getFreeSlots: () => 28,
       isFull: () => false,
+      getItems: () => [],
       adds: (id, amount = 1) => items.set(id, (items.get(id) ?? 0) + amount),
       deleteNumber: (id, amount = 1) => {
         assert.ok((items.get(id) ?? 0) >= amount, `deleting ${amount} of ${id} with ${items.get(id) ?? 0}`);
@@ -307,6 +308,7 @@ test('Throne of Miscellania: Astrid uses the dance and bow, and switching heirs 
     "I'm so glad you agree!", 'Yes, my father made a wise decision when he chose him to be his advisor.', "How do you know I wouldn't hit you as well?");
   p.items.set(I.ASSORTED_FLOWERS, 1);
   h.itemOnNpc(p, N.PRINCESS_ASTRID, I.ASSORTED_FLOWERS);
+  h.show(p, N.PRINCESS_ASTRID, "Thank you! They're lovely!");
   p.moveTo(new core.Location(2502, 3867, 1));
   h.emit('player:emote', { player: p, slot: 20 });
   assert.equal(p.varbits.get(96), 0, 'the clap is Brand only');
@@ -315,6 +317,7 @@ test('Throne of Miscellania: Astrid uses the dance and bow, and switching heirs 
   h.show(p, N.PRINCESS_ASTRID, 'Very well, Princess.', 'Thank you.', 'He realised that neither of us have an army.', "It's good to know someone who shares my interests.");
   p.items.set(I.SHORTBOW, 1);
   h.itemOnNpc(p, N.PRINCESS_ASTRID, I.SHORTBOW);
+  h.show(p, N.PRINCESS_ASTRID, "Thank you! It's lovely!");
   assert.equal(p.varbits.get(95), 1);
   assert.equal(p.items.get(I.SHORTBOW), 0);
   h.show(p, N.PRINCESS_ASTRID, 'Not yet, my dear; let us just say you have made it onto the shortlist.',
