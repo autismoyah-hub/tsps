@@ -5,8 +5,8 @@ const assert = require("node:assert/strict");
 const { before, after, test } = require("node:test");
 const {
   h, send, widget, setup, actor, begin, answer, step, play, varbit, slots, items, progress, TALKS, BIT, UP_TO, AFFECTION,
-  AFFECTION_VARBIT, AUDIENCE, TRUSTED, VARGAS, ASTRID, COURT, FLOWERS, SHORTBOW, GOLD_RING, EMERALD_RING, IRON_BAR,
-  AWFUL_ANTHEM, GOOD_ANTHEM, TREATY, NIB, PEN,
+  APPROVAL, AFFECTION_VARBIT, AUDIENCE, TRUSTED, VARGAS, ASTRID, COURT, FLOWERS, SHORTBOW, GOLD_RING, EMERALD_RING, IRON_BAR,
+  LOBSTER, AWFUL_ANTHEM, GOOD_ANTHEM, TREATY, NIB, PEN,
 } = require("./helpers/throne-of-miscellania.cjs");
 
 before(setup);
@@ -212,4 +212,25 @@ test("the heirs' menu comes with the click that leaves his last line", async (t)
   assert.equal(shown.at(-1).who, "menu");
   assert.equal(shown.at(-1).text, "I think Prince Brand would make the best heir.|Never mind.");
   assert.equal(ticks.at(-1) - ticks.at(-2), 1, "one click, one tick");
+});
+
+/** f239706f and d98bfe20: 65 of 121 lobsters raised approval, each with Frodi's "Thanks!", and nothing was said at 75%. */
+test("a lobster fished for Frodi raises approval half the time, with his thanks", async (t) => {
+  const random = Math.random, FRODI = 3655;
+  const NATIVE = "throne-of-miscellania:approval-native", CATCH = "You catch a lobster and give it to Fisherman Frodi.";
+  t.after(() => { Math.random = random; });
+  for (const [roll, gain] of [[0.49, 1], [0.5, 0]]) {
+    const f = actor(t, { at: [2577, 3852, 0], stage: 90, items: [LOBSTER], attributes: { [NATIVE]: 95 } });
+    const frodi = h.spawn(f, FRODI, [2576, 3852, 0]), thanks = [], events = [];
+    h.ticks(f, 2);
+    f.player.getLocalNpcs().includes(frodi) || f.player.getLocalNpcs().push(frodi);
+    frodi.forceChat = (text) => thanks.push(text);
+    f.messages.length = 0;
+    Math.random = () => roll;
+    h.PM.emitCustomEvent("fishing:success", { player: f.player, itemId: LOBSTER, amount: 1 });
+    Math.random = random;
+    assert.deepEqual([f.player.getAttribute(NATIVE) - 95, f.player.getInventory().getAmount(LOBSTER), thanks], [gain, 0, gain ? ["Thanks!"] : []]);
+    if (gain) assert.equal(varbit(f, APPROVAL), 96);
+    assert.deepEqual(f.messages.map(({ type, text }) => [type, text]), [[h.core.ChatType.SPAM, CATCH]]);
+  }
 });

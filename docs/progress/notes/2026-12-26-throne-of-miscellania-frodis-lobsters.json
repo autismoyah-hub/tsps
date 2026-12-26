@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Throne of Miscellania",
+  "note": "2026-12-26, branch fix/throne-of-miscellania-rsprox-parity: a lobster fished beside Fisherman Frodi raises approval about half the time, each time with his \"Thanks!\", its message is on the spam channel, and nothing is said at 75% (rsprox.com recording f239706f20b8484bb5f80e85bd0a026c (rev 243, normal world 459, 2026-12-20) and d98bfe20477840fa9c9db1ea475d37e3: 65 of 121 catches). The other work is unrecorded and unchanged. Verified by server/tests/throne-of-miscellania-capture.test.cjs."
+}
