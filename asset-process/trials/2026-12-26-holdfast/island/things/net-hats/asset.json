@@ -1,0 +1,1 @@
+{"name": "Drift net", "kind": "object", "build": "build.py", "size": [1, 3], "ambient": 22, "contrast": 20, "models": ["model.bin"], "peers": [], "solid": true}

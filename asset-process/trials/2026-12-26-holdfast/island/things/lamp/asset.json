@@ -1,0 +1,1 @@
+{"name": "Lamp in a stone", "kind": "object", "build": "build.py", "size": [1, 1], "ambient": 30, "contrast": 20, "models": ["model.bin"], "peers": [46805, 57856, 60190], "contour": 0}

@@ -1,0 +1,1 @@
+{"name":"Gust","kind":"effect","build":"build.py","parts":{"blow":{"model":"blow.bin","clip":"clips/blow/blow","ambient":60,"contrast":10,"peers":[]},"stir":{"model":"stir.bin","clip":"clips/stir/stir","ambient":60,"contrast":10,"peers":[]},"snuff":{"model":"snuff.bin","clip":"clips/snuff/snuff","ambient":40,"contrast":20,"peers":[]}}}

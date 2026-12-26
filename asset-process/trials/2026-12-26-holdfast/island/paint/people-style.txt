@@ -1,0 +1,6 @@
+Use your image generation tool exactly once, then stop. Read no files, run no commands, write no text.
+The attached picture is a STYLE GUIDE only: real people of an old low-polygon computer game (Old School RuneScape). Take from it only how plain they are, their proportions (about six and a half heads high, small head, big hands), and how few plain paints they have. Take no person, hat or tool from it, and not its ground.
+Paint ONE NEW person for the same game, as a finished low-polygon game model, for a maker to build from: large flat facets, each ONE plain tone, clean edges; no texture, no pattern, no outlines, no text; six to eight dull earthy paints, one paint to a part; thick simple parts; at most ONE thing to remember.
+Standing straight and level on both feet, both arms hanging down and held well away from the body, hands open and empty, plain background seen between arms and body and between the legs; front three-quarter view from chest height, facing left; the face clear, with brow, eyes and nose. The whole figure, centred, air all round, plain light grey background (214, 214, 214), no ground, no shadow; a square picture.
+The person comes from Holdfast, a bare northern island where a gale has blown from one side for ever: everything loose on them, hair, hem, scarf, is blown toward the RIGHT of the picture.
+THE PERSON: 

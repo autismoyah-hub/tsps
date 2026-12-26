@@ -17,6 +17,19 @@ For a fight begin at `craft/encounter.md`; here nobody dies. This chapter says i
 11. **Blind** (`craft/blind.md`), each part among its like.
 12. `osrs.py work adopt EXPORT DEST`: free numbers, free ground, one plugin for all such places (`kit/extra/Work.plugin.js`). Then into a server (`craft/server.md`).
 
+## A place with a rule of its own: Holdfast (26 December, `trials/2026-12-26-holdfast/island`)
+
+An island where the wind pushes whoever stands in no lee, and a flame to be carried from lamp to lamp. No fight, four people, two things to take home, one secret; two strangers with a screen, a mouse and no word of explanation found all of it. What its maker learned:
+
+1. **One page and one painting before anything is built** (`island/PAGE.md`): what the place does to the PLAYER, who lives there and wants what, what speaks against it. Then the rule alone on a bare field with a real mouse, an hour; then the place.
+2. **The rule is taught by what one holds in one's own hands.** The flame lies flat three ticks before the gust; both strangers understood it from that, none from the chat.
+3. **Give a stranger mouse and keys and nothing else, then mend what annoyed them.** None of what they found stood in any check: a path cut off by a gust said "I can't reach that!", a light went out without a word, a boat could not be reached.
+4. **Keep every click.** What pushes a player eats the walk they had begun: the plugin sees each click (`player:world-input`) and says it again when they stand (`core.dispatchClientMessages`), 79 of 79 kept. A push is two tiles and ends in a lee; three felt like being robbed.
+5. **An object with two lives needs no second number:** a clip sent with `sendObjectAnimation` whose `loop_frames` is 1 holds its last frame until the next is sent. Tell each visitor when they come within 22 tiles: the client forgets what is far off.
+6. **A thing can stand as a creature nobody can click** (`isInteractable: false`, `drawMapDot: false`) where object numbers are short.
+7. Items made on one of the game's keep its requirements until `itemDef.requirements` is given.
+8. Its people's talk (`island/world/talks.json`): each wants one thing, nobody explains the place, and the sad word is never said ("east").
+
 ## What it hands over
 
 `person/`, `thing/` (its states), `effects/`, `window/`, `room/`, `reward/`, each with `asset.json` and `build.py`; `export/` with one folder a piece and `work.json`; the script that fills it in; `work-right.mp4`, `work-wrong.mp4`; `README.md` (what one does there, what is weak, what is unchecked).

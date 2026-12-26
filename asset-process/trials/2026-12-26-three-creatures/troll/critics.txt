@@ -1,0 +1,46 @@
+THE THREE WORST PLACES (worst first)
+
+1. Attack, cycle 22 to 26, both views: the raised left arm and fist.
+   Wrong: the arm folds up tight against the chest and head. From in front the fist covers the left eye and half of the brow; from the side at 22 it covers the whole face, and at 26 it lies over the brow and eye, seeming to go into the head. The fist, the forearm and the chest are all turned away from the light and become one near-black mass, so the arm cannot be told from the body. This is the top of the blow, the one moment the player must read.
+   Do: carry the elbow out to the side and the fist up and clear of the head, above the edge of the turf, with open ground or sky between fist and face at 22 and at 26. Turn the forearm so that its lit side faces outward. Lift the chest and underarm colours one or two steps so that the arm stands off from them.
+
+2. Attack, cycle 31 (still ending at 37), from the side and from in front; the same again in death, cycle 48, and less in death 62 to 174: the hind legs.
+   Wrong: as the body drops, the hind leg is thrown out flat behind and its shin and foot sink into the ground. The underside is washed over with the ground colour and has no clean edge; from in front only a pale stump sticks out behind the turf. It falls exactly on the impact, and at 26 the same foot was standing properly.
+   Do: keep the hind feet planted where they stand at 26, and let the hips come down by bending the knees outward. If the foot must slide back, raise it so that its sole never goes below the ground. Check every cycle from 26 to 37 and death from 36 to 62, not only the key poses.
+
+3. Death, cycle 62 to 174, both views: the front arms and the sheep in the final pose.
+   Wrong: the body never comes to rest on the ground. The left arm still reaches forward to a planted fist, the shoulders are held up, the turf sits level, and the sheep stands upright on top as if nothing had happened. It reads as crouching or asleep, and that one picture holds for more than 100 cycles until the fade.
+   Do: let the arms give way (elbows out, forearms flat, knuckles rolled over), put the chin and chest on the ground and tip the hill to one side, with one small settling bounce at about 60 to 70. Give the sheep an ending of its own: it slides or tumbles down the turf and lies on its side, or hops off, before the fade.
+
+WORTH, 0 TO 10
+standing.png: 8
+attack.png:   6
+walk.png:     6.5
+block.png:    7
+death.png:    5
+
+WHAT IT IS
+A grey, tusked stone troll-beast on all fours that carries a grassy hill with a sheep grazing on it; in its attack it crouches, rears up on its hind legs with the left fist raised and slams down on the ground, and the shock throws the sheep into the air before it lands on the hill again.
+THREE WORST PLACES
+
+1. Attack, cycle 22 to 26, both views: the raised left arm and fist (the one nearest the camera).
+   Wrong: at 22 from the side the fist lies exactly over the face, so the head is gone; at 26 from the front it covers one eye and half the brow, and from the side it hides everything above the mouth. The fist, forearm and chest turn almost black together, so the arm has no edge against the body and reads as a dark slab growing out of the chest. This is the top of the blow, the moment the player should read best.
+   Do: carry the fist higher and further out to its own side, clear of the brow and above the turf edge, so that there is background between fist and head in both views. Bend the elbow visibly. Turn the forearm so its lit side faces outward, or lighten the faces of the palm and the underside of the arm.
+
+2. Attack, cycle 31 (still a little at 37), and death, cycle 48 to 62, clearest from the side: the hind foot and shin.
+   Wrong: when the body drops, the hind leg folds out backwards into a flat, pale, smeared wedge. The toes and the ankle are lost, the shading runs out into the colour of the ground, and the foot looks partly sunk into it or torn from the leg. At 26 it was a clean standing foot, at 43 it is one again, so it seems to melt and come back.
+   Do: keep the hind foot planted, sole flat, at the place it has at 26. Let the hip sink and the knee bend outward to take up the drop. Rotate the foot against the shin so it stays level, check that no point goes below the ground, and lower the body a little less if the leg cannot fold that far.
+
+3. Death, cycle 48 to 174, both views: the front arms and the sheep on top.
+   Wrong: the giant never really falls. Both fists stay planted in front as in standing, the turf hill stays upright, only the head and belly sink. From 62 to 174 the pose hardly changes, so for more than two seconds it looks like a resting creature, not a dead one. The sheep stands on it upright as if nothing had happened; at 48 from the side its front feet also hang in the air over the slope.
+   Do: let one arm give way at about 40 to 48 so the shoulder and that side of the hill hit the ground, the other arm slide out flat with an open hand, the chin land on the ground, then one small settling. Give the sheep an ending of its own: thrown up by the impact, landing with all feet on the turf, then lying down or toppling over before the fade.
+
+NUMBERS (0 to 10)
+standing.png: 7.5
+attack.png: 6
+walk.png: 6.5
+block.png: 6.5
+death.png: 4.5
+
+WHAT IT IS
+A hunched, tusked stone giant or troll that carries a grassy hill on its back with a sheep grazing on it; in its attack it rears up on its hind legs, lifts its left fist and slams it down on the ground in front of it, and the shock throws the sheep into the air, which then lands back on the hill.

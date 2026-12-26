@@ -1,0 +1,1 @@
+{"name": "Grass", "kind": "object", "build": "build.py", "size": [1, 1], "solid": false, "ambient": 25, "contrast": 20, "models": ["model.bin"], "clips": {"lie": "clips/lie", "stand": "clips/stand"}, "peers": []}

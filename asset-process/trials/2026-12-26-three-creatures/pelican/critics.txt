@@ -1,0 +1,48 @@
+THE THREE WORST PLACES
+
+1. Attack, cycle 26 (between 22 and 31), both views: both feet.
+   Wrong: the feet are gone. They are drawn up inside the belly; only a toe or claw tip shows at the underside, and in the front view one dark claw pixel comes through the white breast. At 22 the feet stand out in front of the body, at 31 they are planted under it again, so in the middle of the strike the bird is a legless white bowl sitting on or just above the ground.
+   Do: keep the feet outside the belly for the whole lunge. If it is a hop, raise the body more and let both feet hang visibly below it, toes down; if it is not, leave them planted and move only the body forward over them. Check every cycle from 23 to 30 for claws coming through the breast.
+
+2. Attack, cycle 18 to 22 (worst at 22), from the front at an angle, also from the side: head, neck and throat pouch.
+   Wrong: the head is thrown so far back that it sinks behind the shoulders. Head, eyes and neck disappear; what is left is a bare white ball with a brown balloon standing on it and two boots on top. The pouch meets the body at a narrow point with dark red specks at the seam, the bill is seen only as a thin edge, and nothing reads as a pelican swallowing. This is the wind-up, the pose the player should read best.
+   Do: turn the head back about a third less, and raise and stretch the neck so that white neck and the eye stay visible above the shoulders. Keep the pouch hanging from the lower bill and overlapping the throat, close the seam, and let the boots kick above the open bill.
+
+3. Walk, cycle 10 to 16, from the front at an angle: the far foot (the bird's right), as it swings forward.
+   Wrong: the lifted foot goes through the belly. At 13 an orange sliver of it shows on the white breast just under the pouch, at 16 a black claw sticks out of the belly's edge with no foot attached. From 1 to 16 the bird otherwise seems to stand on one leg, because the other foot is wholly hidden in the body.
+   Do: lift the foot less and carry it further forward and outward, around the belly, or raise and roll the body over the standing leg to make room. The whole foot should be visible in front of the belly at the passing moment.
+
+(Next in line: death, cycle 69 to 152, from the side: one foot sticks out above the body with hardly any leg, and the body and wings do not move at all while only the boots kick; let the leg sag and the upper wing sink.)
+
+NUMBERS
+standing.png: 8
+attack.png: 5
+walk.png: 5
+block.png: 7
+death.png: 6
+
+WHAT IT IS
+A fat, angry pelican with a half-swallowed man in its throat pouch, only his trouser legs and boots sticking out of the bill; in its attack it ducks, throws its head back as if to gulp him down, then lunges with wings raised and slams bill, pouch and the victim's boots down on its enemy, after which the legs kick and it settles again.
+THREE WORST PLACES (worst first)
+
+1. Attack, cycle 26 (between the shown moments 22 and 31), both views: the bird's own feet.
+   Wrong: the belly drops down over both feet. Only a claw tip and a scrap of orange stick out under it, and one dark claw speck shows through the white of the breast. For this moment the bird is a legless bag on the ground. At 22 the feet stand in front of the body, at 31 they are behind under the tail, so the change of place happens hidden inside the belly and reads as a jump. It falls right in the forward throw, where the player is looking.
+   Do: raise the body at 24 to 28 by about the height of a foot, so both feet stay whole and visible below the belly. Keep the feet planted on one spot from 18 to 31 and let the body travel over them; or, if a hop is meant, lift the feet clearly off the ground with the body. No claw may come through the breast.
+
+2. Attack, cycle 18 to 22, from in front at an angle (22 also from the side): head, neck and pouch.
+   Wrong: the head tips so far back that it goes behind the body. At 22, from in front, there is no eye, no crest and no neck, and of the beak only a thin orange edge. What remains is a plain white ball with a brown balloon standing on it and two boots on top. The gulp is the best idea of the creature, and just there the player cannot see who is swallowing. The large, bare, evenly lit breast makes it emptier still.
+   Do: tip the head back about 30 degrees less at 22, and bring the neck up and forward so that a piece of white neck stands between breast and pouch. Turn the head a little to one side so an eye and the length of the beak show from in front. Keep the beak open wide around the legs; let the boots, not the head, make the highest point.
+
+3. Walk, cycle 10 to 16, from in front at an angle (10 also from the side): the lifted far foot.
+   Wrong: the foot is lifted into the belly instead of forward past it. At 10 it is gone altogether and the bird stands on one foot. At 13 an orange sliver of it comes through the white breast below the pouch; at 16 only a black claw sticks out at the belly's edge. From the side at 10 there is an orange speck in the belly just above the standing foot. The walk is seen more than anything else, and this comes back every round.
+   Do: lift the foot less and carry it further forward and outward, so it passes in front of and below the belly. Lean the body more over the standing foot to make room, or raise the whole body a little during the step. Then check the other foot at the mirrored moment, half a round later.
+
+WORTH, 0 to 10
+standing.png  8
+attack.png    6
+walk.png      6
+block.png     7
+death.png     7
+
+WHAT IT IS
+A fat, bad-tempered pelican with a swallowed man's legs and boots sticking out of its beak; in its attack it ducks, throws its head back to gulp him further down, then flings itself forward with wings raised and hits the opponent with beak and the man's boots.

@@ -33,3 +33,16 @@ He hauls some 10 units lower, folds over his knees until 34 (crown 224 up) and i
 3. A rope as one skin over many joints, with sag and wave; a fist that knows the line it holds.
 4. Scale for weighted clips: her shadow grows and shrinks by four joints round it.
 5. Numbered points and a depth buffer in `B.look`.
+
+## The minute without wind: `lull`, `calm`, `lift` (03:48 to 04:16, about 28 minutes)
+
+1. `still.py` makes the three on the same model and skeleton; run it after `build.py`. `idle`, `walk`, `attack` and `model.bin` are byte for byte what they were (sha256 before and after). `meas.py` prints the numbers below.
+2. Joins, furthest point of the whole body: idle's first key to `lull` 0.0, `lull` to `calm` 0.0, `calm` round to itself 0.5, `calm` to `lift` 0.0, `lift` to idle's first key 0.0. Begin `lull` when the idle comes round to its first key: from the middle of the idle it is up to 58 units.
+3. `lull`, 130 cycles, 58 keys: flutter dead at 20, arms wave once (20 to 46), he **sits** down hard at 57, she sinks, stops a hand over the floor and drops at 86, knees give, both still from 105. Sitting was clean, so no staggering back.
+4. `calm`, 384 cycles, 96 keys: looks at her fore hoof (36 to 102), left, right (114 to 190), four hooves 22 units to the side and back (198 to 292), looks up at him and chews (294 to 331), he tilts his head and tugs once (332 to 374).
+5. `lift`, 124 cycles, 58 keys: two small puffs, then the gust; fore hooves off at 45, hind at 56; at 76 the rope is dead straight, and only then does he leave the ground; in his lean from 114.
+6. The rope keeps its length (.99 to 1.01) and is hung by calculation: what is too much lies on the floor. Nothing of either body is under the floor in any key; no hoof or foot slides in `calm`.
+7. Her fore hooves stand 1.8 tiles before his middle, the middle of her trunk 2.1; nearer, her nose is on his soles.
+8. Still wrong: his feet slide 2 to 4 units in the one key in which they leave or meet the floor (`lull` 42, `lift` 74 to 82); at the top of his wave the fore fist is 11 units short of its mark; the rope lies in ten straight pieces, so on the floor it shows corners.
+9. In `calm` 44 faces fold where her legs enter the trunk (her legs were drawn tucked, not standing); looked at close by, no hole shows. `check` names nothing in the three that a player would see.
+10. No viewer has seen them yet. Pictures: `reel-lull.png`, `reel-calm.png`, `reel-lift.png`, and `film-lull-calm-lift.webp`, the three one after the other.

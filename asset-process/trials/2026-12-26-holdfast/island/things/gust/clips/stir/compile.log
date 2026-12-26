@@ -1,0 +1,13 @@
+stir: base 9000, 27 groups {'origin': 8, 'turn': 8, 'move': 8, 'alpha': 3}, 8 joints, 16 named vertex labels, 0 face labels, 128 bytes; joint order {'child-first': 7}
+  s0             parent floor        origin g0 pivot [4]  turn=g1(2), move=g2(2)
+  s1             parent floor        origin g3 pivot [6]  turn=g4(2), move=g5(2)
+  s2             parent floor        origin g6 pivot [8]  turn=g7(2), move=g8(2)
+  s3             parent floor        origin g9 pivot [10]  turn=g10(2), move=g11(2)
+  s4             parent floor        origin g12 pivot [12]  turn=g13(2), move=g14(2)
+  s5             parent floor        origin g15 pivot [14]  turn=g16(2), move=g17(2)
+  s6             parent floor        origin g18 pivot [16]  turn=g19(2), move=g20(2)
+  floor          parent None         origin g21 pivot [2]  turn=g22(16), move=g23(16), fade_g0=g24(1), fade_g1=g25(1), fade_g2=g26(1)
+wrote clips\stir\_rig\base_9000.dat and rig.json
+stir: base 9000, sequence id 1, frame group 1, 40 frames (40 distinct files), lengths [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], total 80 cycles = 1.60 s = 2.67 server ticks
+definition: priority 5 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\stir\stir

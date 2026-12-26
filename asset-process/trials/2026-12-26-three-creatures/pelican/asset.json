@@ -1,0 +1,3 @@
+{"name": "Gulper", "kind": "creature", "size": 3, "ambient": 20, "contrast": 20, "build": "build.py", "models": ["model.bin"], "peers": [4863, 12464, 13030],
+ "clips": {"idle": "clips/idle", "walk": "clips/walk", "attack": "clips/attack", "block": "clips/block", "death": "clips/death"},
+ "head": [0, 285, 10]}

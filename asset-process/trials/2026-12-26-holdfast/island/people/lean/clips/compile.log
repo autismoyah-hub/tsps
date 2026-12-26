@@ -1,0 +1,6 @@
+lean: base 0, sequence id 1, frame group 1, 20 frames (19 distinct files), lengths [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8], total 160 cycles = 3.20 s = 5.33 server ticks
+definition: priority 5 loop_frames 20 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\lean
+fall: base 0, sequence id 1, frame group 1, 15 frames (15 distinct files), lengths [6, 2, 2, 2, 1, 1, 1, 10, 110, 5, 5, 5, 5, 5, 10], total 170 cycles = 3.40 s = 5.67 server ticks
+definition: priority 5 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\fall

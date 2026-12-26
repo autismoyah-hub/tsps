@@ -1,0 +1,4 @@
+{"name": "Tove", "kind": "creature", "size": 1, "scale": [106, 86],
+ "models": ["head.bin", "hair.bin", "coat.bin", "arms.bin", "hands.bin", "legs.bin", "feet.bin", "rope.bin"],
+ "build": "build.py", "clips": {"idle": 808, "walk": 819}, "peers": [5075, 3934, 1992],
+ "head_models": ["chat_face.bin", "chat_hair.bin"]}

@@ -1,1 +1,1 @@
-{"name": "Prow Tortoise", "kind": "creature", "size": 2, "ambient": 25, "contrast": 20, "build": "build.py", "models": ["model.bin"], "head": [0, 30, -108], "peers": [15429, 12490, 14550, 13004], "clips": {"idle": "clips/idle", "walk": "clips/walk"}}
+{"name": "Prow Tortoise", "kind": "creature", "size": 2, "ambient": 25, "contrast": 20, "build": "build.py", "models": ["model.bin"], "head": [0, 30, -108], "peers": [15429, 12490, 14550, 13004], "clips": {"idle": "clips/idle", "walk": "clips/walk", "lull": "clips/lull", "still": "clips/still", "crawl": "clips/crawl"}}

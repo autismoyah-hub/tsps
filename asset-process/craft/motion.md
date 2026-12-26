@@ -18,7 +18,7 @@ Read `METHOD.md` and the chapter of your creature first. One client cycle is 20 
 
 ## The rules
 
-**No idle stands like a doll (26 December).** "Perfectly symmetrical rest stance, the others look posed" was said most often against four sound animals of ours. One foot of each pair a little ahead, the weight on one side, the head a few degrees aside: one line a leg in the idle, and with uneven plates and quills they went from 12 of 16 found to 7 of 17 (`trials/2026-12-26-holdfast/CREATURES.md`). For a movement that must TELL something (wind, a weight, sleep) try three crude idles on five judges, "what is happening here?", before you make one well.
+**No idle stands like a doll (26 December).** "Perfectly symmetrical rest stance, the others look posed" was said most often against four sound animals of ours. One foot of each pair a little ahead, the weight on one side, the head a few degrees aside: one line a leg in the idle, and even plates and quills made uneven (`trials/2026-12-26-holdfast/CREATURES.md`). *Said by judges in so many words, and right to the eye; that it helps is NOT shown: the counts behind it (12 of 16, then 7 of 17) came from the blind line-up.* For a movement that must TELL something (wind, a weight, sleep) try three crude idles on five judges, "what is happening here?", before you make one well.
 
 1. **Walk: leave the footfalls to `gait`.** Give every leg the phase `None`. A real fore foot follows the hind foot of its own side by 0.42 of a stride: they meet under the belly and part again.
 2. **A walk is not done without `strut`:** with `gait` alone the hips bob, sway and turn as real ones do, but neck, head, tail, load and lifted feet move too little (a moment changes .12, real .17), and that is called "a rigid block, only the legs go". `strut` (`osrskit.onto`) lays a real walker's hips, chest and head under yours, the standing feet stay: `strut(R, s, 'walk', 'lynx', back, ...)`, the rest as in `onto`; or `bear`, `drake`, `jaguar`; two legs `giant`, `minotaur`, `demon`, `avatar`. Six walks: found 15 of 18, then 8 of 18; a ram 4 of 8, then 1 of 8. A trunk without a bend stays found (3 of 4).
@@ -73,6 +73,10 @@ b = blow(R, s, LEGS, ARMS, 330, 'swing', side=-1, between=['waist'], neck=['neck
 - **Size decides the feet.** One moves in 1 of 5 attacks at one tile, 3 of 4 at two, 9 of 10 from three up: up in the wind-up, down WITH the blow. Man-sized: `step=0, k=.5`.
 - Hips first, then chest, hand last; the face stays on the player; wings, cloak and weapon a little later.
 - `k`: how far the body goes. A deep sink makes a skirted or armoured one a heap: `k=.7`. One bent on its knuckles is better by hand: its face must open upward in the wind-up.
+
+## The second round (26 December, `trials/2026-12-26-three-creatures`)
+
+Three creatures out of paintings STOOD better than they moved: two fresh critics apart gave 7.5 to 8 for the stance, 5 to 6 for attack and walk. They were asked for the three worst PLACES of each clip and named nearly the same ones; 13 to 31 minutes on these alone, and the second version was taken 12 of 12. So: when all clips stand, two critics who do not know each other, three places each, mend those and nothing else, then `osrs.py pair OLD NEW OUT --clip attack`.
 
 ## Mending an old attack
 

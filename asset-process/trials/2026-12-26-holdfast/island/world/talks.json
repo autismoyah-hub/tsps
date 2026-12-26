@@ -1,0 +1,446 @@
+{
+ "ragna": {
+  "start": [
+   [
+    "neutral",
+    "You're new. You stand straight."
+   ],
+   [
+    "neutral",
+    "That goes."
+   ],
+   {
+    "ask": "What do you say?",
+    "options": [
+     [
+      "Do you keep the lamps?",
+      "lamps"
+     ],
+     [
+      "Why do they face east?",
+      "east"
+     ],
+     [
+      "May I have a light?",
+      "light"
+     ]
+    ]
+   }
+  ],
+  "lamps": [
+   [
+    "neutral",
+    "There are eight. My mother said nine, but she never could count."
+   ],
+   [
+    "neutral",
+    "These two I keep. The other six are out past the wall."
+   ],
+   [
+    "sad",
+    "I went past the wall once. I weigh nothing. Orm took me down off the net."
+   ],
+   {
+    "ask": "What do you say?",
+    "options": [
+     [
+      "I could light them.",
+      "light"
+     ],
+     [
+      "Goodbye.",
+      null
+     ]
+    ]
+   }
+  ],
+  "east": [
+   [
+    "neutral",
+    "That's where people go."
+   ],
+   [
+    "neutral",
+    "It would be rude to face the other way."
+   ],
+   {
+    "ask": "What do you say?",
+    "options": [
+     [
+      "May I have a light?",
+      "light"
+     ],
+     [
+      "Goodbye.",
+      null
+     ]
+    ]
+   }
+  ],
+  "light": [
+   [
+    "happy",
+    "Here. Both hands. You don't run with it."
+   ],
+   [
+    "neutral",
+    "It minds the wind. It will tell you so before I can."
+   ],
+   {
+    "do": "light"
+   }
+  ],
+  "has": [
+   [
+    "neutral",
+    "You've got one. Go on, then. Out through the gap."
+   ]
+  ],
+  "hood": [
+   [
+    "happy",
+    "You got it to the mill! I saw it from the door. One spark, and then it stayed."
+   ],
+   [
+    "neutral",
+    "Have this. It was mine, when I still went places."
+   ],
+   {
+    "do": "hood"
+   },
+   [
+    "neutral",
+    "It has a slit. You can run west in it. Nobody runs west."
+   ]
+  ],
+  "again": [
+   [
+    "neutral",
+    "You've lost it. Well. It'll be on the net."
+   ],
+   [
+    "neutral",
+    "I've got two. One was my mother's."
+   ],
+   {
+    "do": "hood"
+   }
+  ],
+  "after": [
+   [
+    "neutral",
+    "I could hear my own feet. The left one is very loud."
+   ],
+   {
+    "ask": "What do you say?",
+    "options": [
+     [
+      "There were nine lamps.",
+      "nine"
+     ],
+     [
+      "May I have a light?",
+      "light"
+     ],
+     [
+      "Goodbye.",
+      null
+     ]
+    ]
+   }
+  ],
+  "nine": [
+   [
+    "neutral",
+    "She could count, then."
+   ],
+   [
+    "sad",
+    "I told her she couldn't. Forty years I told her."
+   ]
+  ],
+  "still": [
+   [
+    "sad",
+    "Shh."
+   ]
+  ]
+ },
+ "orm": {
+  "start": [
+   [
+    "neutral",
+    "Don't help me with the stone."
+   ],
+   {
+    "ask": "What do you say?",
+    "options": [
+     [
+      "How long have you carried it?",
+      "long"
+     ],
+     [
+      "What if you put it down?",
+      "down"
+     ],
+     [
+      "It's a good stone.",
+      "good"
+     ]
+    ]
+   }
+  ],
+  "long": [
+   [
+    "neutral",
+    "Since my brother put his down to scratch."
+   ],
+   {
+    "ask": "What do you say?",
+    "options": [
+     [
+      "Where is he now?",
+      "where"
+     ],
+     [
+      "I see.",
+      null
+     ]
+    ]
+   }
+  ],
+  "where": [
+   [
+    "neutral",
+    "East."
+   ]
+  ],
+  "down": [
+   [
+    "neutral",
+    "Then there's a stone on the ground, and I'm somewhere else."
+   ]
+  ],
+  "good": [
+   [
+    "happy",
+    "It's got a flat side."
+   ]
+  ],
+  "gift": [
+   [
+    "neutral",
+    "That was you. With the lamps."
+   ],
+   [
+    "neutral",
+    "I put it down. Eleven years. I went up like bread."
+   ],
+   [
+    "sad",
+    "This was my brother's. He left it by the door. He was only going to be a minute."
+   ],
+   {
+    "do": "foothold"
+   },
+   [
+    "neutral",
+    "Lean on it when it blows. It stays where it is, and so do you."
+   ]
+  ],
+  "again": [
+   [
+    "neutral",
+    "You put it down somewhere, did you."
+   ],
+   [
+    "neutral",
+    "He made two. He was going to teach me."
+   ],
+   {
+    "do": "foothold"
+   }
+  ],
+  "after": [
+   [
+    "neutral",
+    "I've got the stone on again. It fits."
+   ],
+   [
+    "neutral",
+    "It was a big sea, though. For how small it sounded."
+   ]
+  ],
+  "still": [
+   [
+    "neutral",
+    "Listen."
+   ],
+   [
+    "neutral",
+    "That's the sea. I thought it was bigger."
+   ]
+  ]
+ },
+ "tove": {
+  "start": [
+   [
+    "happy",
+    "Did you lose a hat? Everybody's lost a hat."
+   ],
+   {
+    "ask": "What do you say?",
+    "options": [
+     [
+      "What do you do here?",
+      "do"
+     ],
+     [
+      "Why the rope?",
+      "rope"
+     ],
+     [
+      "I haven't got a hat.",
+      "hat"
+     ]
+    ]
+   }
+  ],
+  "do": [
+   [
+    "happy",
+    "I pick over the net. Everything comes here in the end. Hats, mostly."
+   ],
+   [
+    "neutral",
+    "People go over the top."
+   ],
+   {
+    "ask": "What do you say?",
+    "options": [
+     [
+      "What would you like best?",
+      "want"
+     ],
+     [
+      "Goodbye.",
+      null
+     ]
+    ]
+   }
+  ],
+  "want": [
+   [
+    "happy",
+    "To drop something. And then it's THERE."
+   ],
+   [
+    "neutral",
+    "By my feet. Not over there. Not in the sea."
+   ]
+  ],
+  "rope": [
+   [
+    "neutral",
+    "Mum says till I'm heavier."
+   ],
+   [
+    "happy",
+    "I eat as much as I can."
+   ]
+  ],
+  "hat": [
+   [
+    "neutral",
+    "That's what they all say. And then I find it."
+   ]
+  ],
+  "after": [
+   [
+    "happy",
+    "It landed by my feet! You can go and look!"
+   ],
+   [
+    "neutral",
+    "I'm not going to pick it up. If I pick it up it's just a hat."
+   ]
+  ],
+  "still": [
+   [
+    "happy",
+    "It stayed! I dropped it and it stayed!"
+   ]
+  ]
+ },
+ "ulla": {
+  "start": [
+   [
+    "neutral",
+    "You walked? On those?"
+   ],
+   [
+    "neutral",
+    "Nobody walks out here. They talk about it."
+   ],
+   {
+    "ask": "What do you say?",
+    "options": [
+     [
+      "Is this your mill?",
+      "mill"
+     ],
+     [
+      "Is it not lonely here?",
+      "lonely"
+     ],
+     [
+      "What is behind the mill?",
+      "behind"
+     ]
+    ]
+   }
+  ],
+  "mill": [
+   [
+    "neutral",
+    "It has turned since my grandmother. There's been no corn for twelve years. It grinds the mill."
+   ],
+   [
+    "sad",
+    "I'd like it to stop. Only for a bit. My good spoon is in there."
+   ]
+  ],
+  "lonely": [
+   [
+    "neutral",
+    "There's the mill."
+   ],
+   [
+    "neutral",
+    "It always says the same thing. So I know when it's lying."
+   ]
+  ],
+  "behind": [
+   [
+    "neutral",
+    "The wind."
+   ]
+  ],
+  "after": [
+   [
+    "happy",
+    "Look. Not even bent."
+   ],
+   [
+    "neutral",
+    "I've got nothing to eat with it. But look at it."
+   ]
+  ],
+  "still": [
+   [
+    "happy",
+    "QUIET, you great thing. I'm listening."
+   ]
+  ]
+ }
+}

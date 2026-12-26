@@ -1,0 +1,402 @@
+[
+ {
+  "label": 1,
+  "name": "hips",
+  "parent": null,
+  "place": [
+   0.0,
+   108.0,
+   92.0
+  ]
+ },
+ {
+  "label": 3,
+  "name": "spine",
+  "parent": "hips",
+  "place": [
+   0.0,
+   140.0,
+   45.0
+  ]
+ },
+ {
+  "label": 5,
+  "name": "chest",
+  "parent": "spine",
+  "place": [
+   0.0,
+   160.0,
+   -5.0
+  ]
+ },
+ {
+  "label": 7,
+  "name": "neck",
+  "parent": "chest",
+  "place": [
+   0.0,
+   158.0,
+   -58.0
+  ]
+ },
+ {
+  "label": 9,
+  "name": "head",
+  "parent": "neck",
+  "place": [
+   0.0,
+   160.0,
+   -78.0
+  ]
+ },
+ {
+  "label": 11,
+  "name": "jaw",
+  "parent": "head",
+  "place": [
+   0.0,
+   128.0,
+   -86.0
+  ]
+ },
+ {
+  "label": 13,
+  "name": "lids",
+  "parent": "head",
+  "place": [
+   0.0,
+   172.0,
+   -120.0
+  ]
+ },
+ {
+  "label": 15,
+  "name": "turf",
+  "parent": "spine",
+  "place": [
+   0.0,
+   200.0,
+   20.0
+  ]
+ },
+ {
+  "label": 17,
+  "name": "turf_f",
+  "parent": "chest",
+  "place": [
+   0.0,
+   160.0,
+   -5.0
+  ]
+ },
+ {
+  "label": 19,
+  "name": "turf_b",
+  "parent": "hips",
+  "place": [
+   0.0,
+   108.0,
+   92.0
+  ]
+ },
+ {
+  "label": 21,
+  "name": "turf_l",
+  "parent": "turf",
+  "place": [
+   92.0,
+   236.0,
+   0.0
+  ]
+ },
+ {
+  "label": 23,
+  "name": "turf_r",
+  "parent": "turf",
+  "place": [
+   -92.0,
+   236.0,
+   0.0
+  ]
+ },
+ {
+  "label": 25,
+  "name": "sheep",
+  "parent": "turf",
+  "place": [
+   8.0,
+   269.3,
+   -7.0
+  ]
+ },
+ {
+  "label": 27,
+  "name": "sheep_head",
+  "parent": "sheep",
+  "place": [
+   -16.8,
+   290.9,
+   -31.8
+  ]
+ },
+ {
+  "label": 29,
+  "name": "sheep_foreleg_l",
+  "parent": "sheep",
+  "place": [
+   2.6,
+   286.4,
+   -31.0
+  ]
+ },
+ {
+  "label": 31,
+  "name": "sheep_hindleg_l",
+  "parent": "sheep",
+  "place": [
+   35.7,
+   286.4,
+   2.1
+  ]
+ },
+ {
+  "label": 33,
+  "name": "sheep_foreleg_r",
+  "parent": "sheep",
+  "place": [
+   -16.0,
+   286.4,
+   -12.4
+  ]
+ },
+ {
+  "label": 35,
+  "name": "sheep_hindleg_r",
+  "parent": "sheep",
+  "place": [
+   17.1,
+   286.4,
+   20.7
+  ]
+ },
+ {
+  "label": 37,
+  "name": "shoulder_l",
+  "parent": "chest",
+  "place": [
+   96.0,
+   172.0,
+   -12.0
+  ]
+ },
+ {
+  "label": 39,
+  "name": "arm_l",
+  "parent": "chest",
+  "place": [
+   96.0,
+   172.0,
+   -12.0
+  ]
+ },
+ {
+  "label": 41,
+  "name": "forearm_l",
+  "parent": "arm_l",
+  "place": [
+   122.0,
+   132.0,
+   0.0
+  ]
+ },
+ {
+  "label": 43,
+  "name": "hand_l",
+  "parent": "forearm_l",
+  "place": [
+   122.0,
+   64.0,
+   -46.0
+  ]
+ },
+ {
+  "label": 45,
+  "name": "fingers_l",
+  "parent": "hand_l",
+  "place": [
+   120.0,
+   36.0,
+   -92.0
+  ]
+ },
+ {
+  "label": 47,
+  "name": "thumb_l",
+  "parent": "hand_l",
+  "place": [
+   82.0,
+   46.0,
+   -44.0
+  ]
+ },
+ {
+  "label": 49,
+  "name": "groin_l",
+  "parent": "hips",
+  "place": [
+   46.0,
+   92.0,
+   84.0
+  ]
+ },
+ {
+  "label": 51,
+  "name": "thigh_l",
+  "parent": "hips",
+  "place": [
+   46.0,
+   92.0,
+   84.0
+  ]
+ },
+ {
+  "label": 53,
+  "name": "shin_l",
+  "parent": "thigh_l",
+  "place": [
+   46.0,
+   57.0,
+   62.0
+  ]
+ },
+ {
+  "label": 55,
+  "name": "foot_l",
+  "parent": "shin_l",
+  "place": [
+   42.0,
+   26.0,
+   84.0
+  ]
+ },
+ {
+  "label": 57,
+  "name": "toes_l",
+  "parent": "foot_l",
+  "place": [
+   42.0,
+   10.0,
+   52.0
+  ]
+ },
+ {
+  "label": 59,
+  "name": "shoulder_r",
+  "parent": "chest",
+  "place": [
+   -96.0,
+   172.0,
+   -12.0
+  ]
+ },
+ {
+  "label": 61,
+  "name": "arm_r",
+  "parent": "chest",
+  "place": [
+   -96.0,
+   172.0,
+   -12.0
+  ]
+ },
+ {
+  "label": 63,
+  "name": "forearm_r",
+  "parent": "arm_r",
+  "place": [
+   -122.0,
+   132.0,
+   0.0
+  ]
+ },
+ {
+  "label": 65,
+  "name": "hand_r",
+  "parent": "forearm_r",
+  "place": [
+   -122.0,
+   64.0,
+   -46.0
+  ]
+ },
+ {
+  "label": 67,
+  "name": "fingers_r",
+  "parent": "hand_r",
+  "place": [
+   -120.0,
+   36.0,
+   -92.0
+  ]
+ },
+ {
+  "label": 69,
+  "name": "thumb_r",
+  "parent": "hand_r",
+  "place": [
+   -82.0,
+   46.0,
+   -44.0
+  ]
+ },
+ {
+  "label": 71,
+  "name": "groin_r",
+  "parent": "hips",
+  "place": [
+   -46.0,
+   92.0,
+   84.0
+  ]
+ },
+ {
+  "label": 73,
+  "name": "thigh_r",
+  "parent": "hips",
+  "place": [
+   -46.0,
+   92.0,
+   84.0
+  ]
+ },
+ {
+  "label": 75,
+  "name": "shin_r",
+  "parent": "thigh_r",
+  "place": [
+   -46.0,
+   57.0,
+   62.0
+  ]
+ },
+ {
+  "label": 77,
+  "name": "foot_r",
+  "parent": "shin_r",
+  "place": [
+   -42.0,
+   26.0,
+   84.0
+  ]
+ },
+ {
+  "label": 79,
+  "name": "toes_r",
+  "parent": "foot_r",
+  "place": [
+   -42.0,
+   10.0,
+   52.0
+  ]
+ }
+]

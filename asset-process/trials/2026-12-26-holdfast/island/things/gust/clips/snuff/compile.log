@@ -1,0 +1,11 @@
+snuff: base 9000, 28 groups {'origin': 6, 'turn': 6, 'scale': 5, 'move': 6, 'alpha': 5}, 6 joints, 12 named vertex labels, 0 face labels, 124 bytes; joint order {'child-first': 5}
+  p0             parent floor        origin g0 pivot [4]  turn=g1(2), scale=g2(2), move=g3(2)
+  p1             parent floor        origin g4 pivot [6]  turn=g5(2), scale=g6(2), move=g7(2)
+  p2             parent floor        origin g8 pivot [8]  turn=g9(2), scale=g10(2), move=g11(2)
+  p3             parent floor        origin g12 pivot [10]  turn=g13(2), scale=g14(2), move=g15(2)
+  p4             parent floor        origin g16 pivot [12]  turn=g17(2), scale=g18(2), move=g19(2)
+  floor          parent None         origin g20 pivot [2]  turn=g21(12), move=g22(12), fade_k0=g23(1), fade_k1=g24(1), fade_k2=g25(1), fade_k3=g26(1), fade_k4=g27(1)
+wrote clips\snuff\_rig\base_9000.dat and rig.json
+snuff: base 9000, sequence id 1, frame group 1, 20 frames (20 distinct files), lengths [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], total 60 cycles = 1.20 s = 2.00 server ticks
+definition: priority 5 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\snuff\snuff

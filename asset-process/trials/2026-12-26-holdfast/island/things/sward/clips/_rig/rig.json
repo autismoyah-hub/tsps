@@ -1,0 +1,168 @@
+{
+ "name": "sward",
+ "base_id": 9000,
+ "groups": 18,
+ "joints": {
+  "r0": {
+   "parent": "root",
+   "origin": 0,
+   "pivot_labels": [
+    4
+   ],
+   "own_labels": [
+    3,
+    4
+   ],
+   "channels": {
+    "turn": {
+     "group": 1,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 2,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "r1": {
+   "parent": "root",
+   "origin": 3,
+   "pivot_labels": [
+    6
+   ],
+   "own_labels": [
+    5,
+    6
+   ],
+   "channels": {
+    "turn": {
+     "group": 4,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 5,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "r2": {
+   "parent": "root",
+   "origin": 6,
+   "pivot_labels": [
+    8
+   ],
+   "own_labels": [
+    7,
+    8
+   ],
+   "channels": {
+    "turn": {
+     "group": 7,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 8,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "r3": {
+   "parent": "root",
+   "origin": 9,
+   "pivot_labels": [
+    10
+   ],
+   "own_labels": [
+    9,
+    10
+   ],
+   "channels": {
+    "turn": {
+     "group": 10,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 11,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "r4": {
+   "parent": "root",
+   "origin": 12,
+   "pivot_labels": [
+    12
+   ],
+   "own_labels": [
+    11,
+    12
+   ],
+   "channels": {
+    "turn": {
+     "group": 13,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 14,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "root": {
+   "parent": null,
+   "origin": 15,
+   "pivot_labels": [
+    2
+   ],
+   "own_labels": [
+    1,
+    2
+   ],
+   "channels": {
+    "turn": {
+     "group": 16,
+     "kind": "turn",
+     "labels": 12
+    },
+    "move": {
+     "group": 17,
+     "kind": "move",
+     "labels": 12
+    }
+   }
+  }
+ },
+ "labels": {
+  "root": 1,
+  "@root": 2,
+  "r0": 3,
+  "@r0": 4,
+  "r1": 5,
+  "@r1": 6,
+  "r2": 7,
+  "@r2": 8,
+  "r3": 9,
+  "@r3": 10,
+  "r4": 11,
+  "@r4": 12
+ },
+ "face_labels": {},
+ "order": {
+  "child-first": 5
+ },
+ "kinds": {
+  "origin": 6,
+  "turn": 6,
+  "move": 6
+ }
+}

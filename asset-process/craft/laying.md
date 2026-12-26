@@ -1,6 +1,6 @@
 # Laying a place: read this before the first tile
 
-A place of ours is told from a real one by how it is LAID, not by its things. Two trials on 26 December 2026 (`archaeology/W11-construction/places2`, `places3`), ten real places since 2019 that nobody could name; every maker had one sentence, the kit and about twenty minutes:
+A place of ours is told from a real one by how it is LAID, not by its things. Three trials on 26 December 2026 (`archaeology/W11-construction/places2`, `places3`, `dense`), fourteen real places since 2019 that nobody could name; every maker had one sentence, the kit and about twenty minutes:
 
 | given on top of the sentence | the real one was picked over it | against the page alone |
 | --- | --- | --- |
@@ -12,12 +12,16 @@ A place of ours is told from a real one by how it is LAID, not by its things. Tw
 | a painting of the place, the page in the painter's prompt (second) | 29 of 32 | lost 30 of 32 |
 | that painting and the page in the maker's hand (second) | 30 of 32 | lost 31 of 32 |
 | a painting from a mended prompt (second) | 47 of 48 | lost 30 of 32 |
+| **this page, whole, with its + lines: four places with HOUSES CLOSE TOGETHER (third)** | **60 of 64** | |
+| the page without its + lines (third) | 15 of 16 | lost 15 of 16 |
+| this page and three lines for streets: never one house, no wall of one piece, one big thing free in a room (third) | 62 of 64 | lost 26 of 32 |
+| the page without + and "put in half of it" (third) | 16 of 16 | lost 16 of 16 |
 
-*What it does not say:* four new places, two makers each. In three of them the judges could not tell ours from the real one (9 of 24 picked the real); the tailor's shop still lost 8 of 8, as the hamlet and the shop did in the first trial. **Houses in a dense setting are not solved.**
+*What it does not say:* four new places, two makers each. In three of them the judges could not tell ours from the real one (9 of 24 picked the real); the tailor's shop still lost 8 of 8, as the hamlet and the shop did in the first trial. **Houses close together are not solved:** the third trial was nothing but such places, and the real one was picked over this page 60 of 64. Three attempts to add a line for them made it worse. Do not add one without a trial.
 
 ## The page: before you begin, and again line by line before you end
 
-Lines 1 to 6 are the tried page; a few of its numbers were widened to fit the four new places. What is marked + was added after the second trial, from counts and judges' reasons: two makers used it on Holdfast, but it has NOT been tried against a real place.
+Lines 1 to 6 are the tried page; a few of its numbers were widened to fit the four new places. What is marked + was added after the second trial. It has been tried since: with the + lines the same places were picked over those without in 15 of 16. It stays.
 
 1. **House outlines are crooked, not boxes.** Cut corners (a wall laid along the diagonal of a tile: shape 9, in `bigplace` `P.slant`), one or two a house, no more; a wing, a notch, a door in a slanting wall, or houses that lean on one another.
 2. **Bare ground is left bare,** and lies together, on one side: in a village about a quarter of the tiles, in open land a fifth to a half, in a room with its surroundings an eighth or less. + **Bare means that nothing STANDS there; it is not a lawn.** Two or three paints run into each other, tufts, weeds, leaves and stones lie over it unevenly, its border is ragged and stragglers stand in it.
@@ -54,4 +58,9 @@ A maker copies a painting tile for tile, and with it the painter's laying: one w
 1. Twenty minutes of laying, seventy to a hundred looks. Makers stop after ten to fourteen by themselves; send them back once. Waiting does not count.
 2. If you do not know what such a place looks like: `osrs.py scenery like WORDS` finds and draws two real ones. For what stands there, not to learn laying.
 3. The measure LAST and once, `osrs.py scenery placing FOLDER`, against gross slips only (everything turned one way, things that never touch, no bare ground). **Never "until it is met":** a place that met all fourteen rows lost every time, and it pulls a rich place down to the average.
-4. Side by side with a real one of its kind and size (`craft/blind.md`). The mark is now 53 of 100 for the real one, over four places; one place alone says little (it went from 2 of 8 to 8 of 8).
+4. Side by side with a real one of its kind and size (`craft/blind.md`). The mark is 53 of 100 for the real one, over four places in the open, and 94 where houses stand close together; one place alone says little (it went from 2 of 8 to 8 of 8).
+5. **Do not write a rule out of the judges' reasons.** They say what the loser looks like, not why it lost: places too full were "packed", the same places laid at half were "sparse, props standing alone on bare ground", and lost worse. Try it, or leave it.
+
+## A paved square or street in a town (counted and used once, on Sanctevere)
+
+In a town the paving is made of whole tiles with corners cut at forty-five degrees, runs up to every door, and has a KERB of flat pieces all round (shape 22). Civitas: cobble overlay 328; straight kerb 52335 on the unpaved tile beside it (paving to the north: turn 3, east 0, south 1, west 2); 52343 on a half-paved corner tile; 52344 on an unpaved tile with paving on two sides. `own3.pave(P, tiles, paint)` in `out/dense/sanctevere` lays all of it. The town laid anew was picked over the old one 6 of 6; what the kerb alone did of that is not known, and beside real towns it still lost 12 of 12.

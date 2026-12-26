@@ -1,0 +1,1 @@
+{"name": "Hat", "kind": "object", "build": "build.py", "size": [1, 1], "ambient": 22, "contrast": 20, "models": ["model.bin"], "peers": [], "solid": false}

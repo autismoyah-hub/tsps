@@ -1,0 +1,46 @@
+THE THREE WORST PLACES
+
+1. Attack, cycle 38 (between 34 and 44), worst from the side: the bell and the bare back.
+What is wrong: just after the hands come down, the bell tips so far forward that its crown points at the enemy and its rear rim stands up in the air. The whole back lies bare: a plain, smooth grey egg with no spine, shoulder blades or colour change. The bell touches the body only at its front rim, so it looks like a hat falling off, not a shell the creature lives in. From in front the bell also covers the eye and the face, right at the blow.
+What I would do: cut the forward tip to about half, so the rear rim never rises above the middle of the back, and slide the bell back and down so that it stays seated on the body. Keep the crack and the eye turned to the enemy. Give the back a spine ridge and a darker upper side for the little that still shows.
+
+2. Attack, cycle 24 to 28, from the side: the torso behind the near arm, where it meets the mouth of the bell.
+What is wrong: with the bell thrown back, the grey body ends in a hard, jagged edge of pale triangles against the black inside. It looks like a cut-open shell and not like a back going into the dark. The bell hangs behind it, with nothing visible carrying it. This is the pose held longest in the eye, the big reveal. (At the same moment the far raised hand is seen edge-on and shrinks to a thin spike.)
+What I would do: close the body at the back and carry it deeper into the bell, with its last ring of faces coloured down to the black of the inside, so no edge shows. Bring the bell some way forward so its lower rim rests on the hips. Turn the far wrist 30 to 40 degrees so the palm and spread fingers can be read from the side too.
+
+3. Death, cycle 49 to 119, both views: the one hand left outside the bell, and the bell's front rim at cycle 61.
+What is wrong: between 40 and 49 the bell drops and three of the four limbs are simply gone under it, while one hand lies flat in front with its fingers spread as in the standing pose. It looks planted, not dead. At 61 the bell rocks up and shows a black lump of belly under the rim, with no other limb to be seen. After that nothing changes until the fade, and the eye is still open and bright in the crack.
+What I would do: show the other hand being dragged in under the rim between 40 and 49, so the player sees where it goes. Let the last hand twitch once after the bell settles, then curl its fingers and roll half over by about cycle 88. Close or darken the eye at the same time. Flatten the body at 61 so only darkness shows under the lifted rim.
+
+NUMBERS (0 to 10)
+standing.png: 7.5
+attack.png: 6
+walk.png: 6
+block.png: 7
+death.png: 5.5
+
+WHAT IT IS
+A grey, long-fingered, one-eyed goblin- or frog-like thing that lives under a cracked old bronze bell like a hermit crab and peers out through the crack; in its attack it rears up on its hind legs, throws the bell back to show its black face and eye with both hands raised, then slams down on its hands and swings the bell forward at the enemy like a headbutt.
+THREE WORST PLACES
+
+1. Attack, cycle 19 to 28, both views (worst at 24 and 28 from in front): the head under the lifted bell.
+   Wrong: this is the moment the creature shows itself, and there is almost nothing to see. The head is a plain black lump in front of the equally black inside of the bell, so its outline is lost and only the yellow eye is left hanging. It has no mouth, brow or lid. Where the black meets the grey body, the border is a hard, straight polygon edge beside the shoulder, like a missing face colour. The same edge shows in block, cycle 6, and death, cycle 13. From the side at block 6 the eye stands on top of the head as a loose yellow bit.
+   Do: make the inside of the bell a dark green-brown, clearly lighter than the head, with a lighter inner lip. Give the head two or three dark grey tones, a brow or lid round the eye and a mouth that opens at 24 to 28. Break the black/grey border into a ragged edge, or step it over one row of in-between faces. Sink the eye into a socket.
+
+2. Attack, cycle 38, from the side (and from in front at the same cycle): the bell tipped forward and the bare back behind it.
+   Wrong: the bell lies nearly level in front of the body, crown forward. Behind it sticks out a smooth, empty grey egg with no spine, shoulder or hip. The bell looks as if it is sliding off, not carried by anything. A black scrap of the head shows at the lower rim, by the near arm. From in front, eye and head are both gone and one sees only a bell on its side, just when the blow should read.
+   Do: tip the bell about a third less, and keep its rear rim touching the back so that it stays seated. Bring the body forward with it. Model a spine ridge and shoulder blades in a second grey on the back. Keep the head wholly inside, with the eye in the crack.
+
+3. Death, cycle 49 to 119, both views: the bell after it has come down, and the eye in the crack.
+   Wrong: the bell stands upright and whole, and the eye is still open and bright yellow in the crack (clear at 49, 76 and after). With one hand flat in front, it reads as a creature hiding, not a dead one. At 61 the bell lifts again and the black and grey belly bulges out under the front rim; a sliver is still there at 76.
+   Do: shut or darken the eye by about 60 and leave the crack black. Let the bell come to rest tilted, one rim on the ground. Flatten the body further so nothing shows below the rim during the rebound. Let the fingers of the outstretched hand curl once and go slack.
+
+NUMBERS (0 to 10)
+standing.png: 7.5
+attack.png:   6
+walk.png:     6.5
+block.png:    6.5
+death.png:    5.5
+
+WHAT IT IS
+A grey, long-handed, one-eyed goblin- or toad-like thing living under a cracked bronze bell like a hermit crab in its shell; in its attack it rears up on its hind legs, throws the bell back and both hands high, then slams down on its hands and swings the bell forward at its victim.

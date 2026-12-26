@@ -1,0 +1,1 @@
+{"name": "Glow", "kind": "effect", "build": "build.py", "parts": {"pool": {"model": "pool.bin", "clip": "clips/pool/pool", "ambient": 60, "contrast": 0, "peers": []}, "low": {"model": "low.bin", "clip": "clips/low/low", "ambient": 60, "contrast": 0, "peers": []}}}

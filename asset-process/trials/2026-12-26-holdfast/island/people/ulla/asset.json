@@ -1,0 +1,4 @@
+{"name": "Ulla", "kind": "creature", "size": 1, "scale": [142, 126],
+ "models": ["head.bin", "face.bin", "body.bin", "arms.bin", "hands.bin", "legs.bin", "boots.bin", "smock.bin"],
+ "build": "build.py", "clips": {"idle": 808, "walk": 819}, "peers": [5075, 3934, 1992],
+ "head_models": ["chat_head.bin", "chat_own.bin"]}

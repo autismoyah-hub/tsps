@@ -1,0 +1,1 @@
+{"name": "Hill troll", "kind": "creature", "size": 3, "ambient": 25, "contrast": 25, "build": "build.py", "models": ["model.bin"], "peers": [15502, 9032, 4314], "clips": {"idle": "clips/idle", "walk": "clips/walk", "attack": "clips/attack", "block": "clips/block", "death": "clips/death"}, "head": [0, 155, -120]}

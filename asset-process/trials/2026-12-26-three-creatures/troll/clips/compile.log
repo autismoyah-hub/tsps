@@ -1,0 +1,57 @@
+hilltroll: base 9000, 122 groups {'origin': 40, 'turn': 40, 'move': 40, 'scale': 1, 'alpha': 1}, 40 joints, 80 named vertex labels, 0 face labels, 974 bytes; joint order {'child-first': 39}
+  jaw            parent head         origin g0 pivot [12]  turn=g1(2), move=g2(2)
+  lids           parent head         origin g3 pivot [14]  turn=g4(2), move=g5(2)
+  head           parent neck         origin g6 pivot [10]  turn=g7(6), move=g8(6)
+  neck           parent chest        origin g9 pivot [8]  turn=g10(8), move=g11(8)
+  turf_f         parent chest        origin g12 pivot [18]  turn=g13(2), move=g14(2)
+  shoulder_l     parent chest        origin g15 pivot [38]  turn=g16(2), move=g17(2)
+  fingers_l      parent hand_l       origin g18 pivot [46]  turn=g19(2), move=g20(2)
+  thumb_l        parent hand_l       origin g21 pivot [48]  turn=g22(2), move=g23(2)
+  hand_l         parent forearm_l    origin g24 pivot [44]  turn=g25(6), move=g26(6)
+  forearm_l      parent arm_l        origin g27 pivot [42]  turn=g28(8), move=g29(8)
+  arm_l          parent chest        origin g30 pivot [40]  turn=g31(10), move=g32(10)
+  shoulder_r     parent chest        origin g33 pivot [60]  turn=g34(2), move=g35(2)
+  fingers_r      parent hand_r       origin g36 pivot [68]  turn=g37(2), scale=g38(2), move=g39(2)
+  thumb_r        parent hand_r       origin g40 pivot [70]  turn=g41(2), move=g42(2)
+  hand_r         parent forearm_r    origin g43 pivot [66]  turn=g44(6), move=g45(6)
+  forearm_r      parent arm_r        origin g46 pivot [64]  turn=g47(8), move=g48(8)
+  arm_r          parent chest        origin g49 pivot [62]  turn=g50(10), move=g51(10)
+  chest          parent spine        origin g52 pivot [6]  turn=g53(36), move=g54(36)
+  turf_l         parent turf         origin g55 pivot [22]  turn=g56(2), move=g57(2)
+  turf_r         parent turf         origin g58 pivot [24]  turn=g59(2), move=g60(2)
+  sheep_head     parent sheep        origin g61 pivot [28]  turn=g62(2), move=g63(2)
+  sheep_foreleg_l parent sheep        origin g64 pivot [30]  turn=g65(2), move=g66(2)
+  sheep_hindleg_l parent sheep        origin g67 pivot [32]  turn=g68(2), move=g69(2)
+  sheep_foreleg_r parent sheep        origin g70 pivot [34]  turn=g71(2), move=g72(2)
+  sheep_hindleg_r parent sheep        origin g73 pivot [36]  turn=g74(2), move=g75(2)
+  sheep          parent turf         origin g76 pivot [26]  turn=g77(12), move=g78(12)
+  turf           parent spine        origin g79 pivot [16]  turn=g80(18), move=g81(18)
+  spine          parent hips         origin g82 pivot [4]  turn=g83(56), move=g84(56)
+  turf_b         parent hips         origin g85 pivot [20]  turn=g86(2), move=g87(2)
+  groin_l        parent hips         origin g88 pivot [50]  turn=g89(2), move=g90(2)
+  toes_l         parent foot_l       origin g91 pivot [58]  turn=g92(2), move=g93(2)
+  foot_l         parent shin_l       origin g94 pivot [56]  turn=g95(4), move=g96(4)
+  shin_l         parent thigh_l      origin g97 pivot [54]  turn=g98(6), move=g99(6)
+  thigh_l        parent hips         origin g100 pivot [52]  turn=g101(8), move=g102(8)
+  groin_r        parent hips         origin g103 pivot [72]  turn=g104(2), move=g105(2)
+  toes_r         parent foot_r       origin g106 pivot [80]  turn=g107(2), move=g108(2)
+  foot_r         parent shin_r       origin g109 pivot [78]  turn=g110(4), move=g111(4)
+  shin_r         parent thigh_r      origin g112 pivot [76]  turn=g113(6), move=g114(6)
+  thigh_r        parent hips         origin g115 pivot [74]  turn=g116(8), move=g117(8)
+  hips           parent None         origin g118 pivot [2]  turn=g119(80), move=g120(80), fade_body=g121(1)
+wrote C:\work\bench\f\troll\clips\_rig\base_9000.dat and rig.json
+idle: base 9000, sequence id 1, frame group 1, 24 frames (24 distinct files), lengths [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], total 96 cycles = 1.92 s = 3.20 server ticks
+definition: priority 5 loop_frames 24 max_loops 99 precedence None priority_moving None restart 2
+wrote C:\work\bench\f\troll\clips\idle
+walk: base 9000, sequence id 1, frame group 1, 20 frames (20 distinct files), lengths [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], total 40 cycles = 0.80 s = 1.33 server ticks
+definition: priority 5 loop_frames 20 max_loops 99 precedence None priority_moving None restart 2
+wrote C:\work\bench\f\troll\clips\walk
+attack: base 9000, sequence id 1, frame group 1, 21 frames (21 distinct files), lengths [3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], total 60 cycles = 1.20 s = 2.00 server ticks
+definition: priority 6 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote C:\work\bench\f\troll\clips\attack
+block: base 9000, sequence id 1, frame group 1, 15 frames (15 distinct files), lengths [2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4], total 48 cycles = 0.96 s = 1.60 server ticks
+definition: priority 5 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote C:\work\bench\f\troll\clips\block
+death: base 9000, sequence id 1, frame group 1, 48 frames (46 distinct files), lengths [3, 3, 3, 3, 3, 3, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 5, 5, 6, 6, 6, 6, 6, 6, 4, 3, 3, 3, 3, 3, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6], total 200 cycles = 4.00 s = 6.67 server ticks
+definition: priority 10 loop_frames 1 max_loops 99 precedence None priority_moving None restart 2
+wrote C:\work\bench\f\troll\clips\death

@@ -1,0 +1,2 @@
+{"name": "Dead ringer", "kind": "creature", "size": 3, "ambient": 20, "contrast": 20, "build": "build.py", "models": ["model.bin"], "peers": [12490, 15502, 14031],
+ "clips": {"idle": "clips/idle", "walk": "clips/walk", "attack": "clips/attack", "block": "clips/block", "death": "clips/death"}, "head": [0, 160, -90]}

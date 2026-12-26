@@ -1,0 +1,1 @@
+{"name": "Lying wind mill", "kind": "object", "build": "build.py", "size": [3, 3], "shape": 10, "rotation": 0, "ambient": 34, "contrast": 28, "models": ["model.bin"], "clips": {"idle": "clips/idle", "stop": "clips/stop"}, "peers": [52588, 46805]}

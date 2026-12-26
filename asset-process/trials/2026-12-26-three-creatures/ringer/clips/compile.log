@@ -1,0 +1,54 @@
+ringer: base 9000, 129 groups {'origin': 37, 'turn': 37, 'move': 37, 'scale': 6, 'alpha': 12}, 37 joints, 74 named vertex labels, 0 face labels, 978 bytes; joint order {'child-first': 35}
+  ragl_b         parent ragl_a       origin g0 pivot [16]  turn=g1(2), move=g2(2)
+  ragl_a         parent crown        origin g3 pivot [14]  turn=g4(4), move=g5(4)
+  rags_b         parent rags_a       origin g6 pivot [20]  turn=g7(2), move=g8(2)
+  rags_a         parent crown        origin g9 pivot [18]  turn=g10(4), move=g11(4)
+  crown          parent bell         origin g12 pivot [8]  turn=g13(10), move=g14(10)
+  bell           parent spine        origin g15 pivot [6]  turn=g16(12), move=g17(12)
+  eye            parent spine        origin g18 pivot [10]  turn=g19(2), scale=g20(2), move=g21(2)
+  jaw            parent trunk        origin g22 pivot [26]  turn=g23(2), move=g24(2)
+  trunk          parent spine        origin g25 pivot [22]  turn=g26(4), scale=g27(4), move=g28(4)
+  thumb_l        parent hand_l       origin g29 pivot [34]  turn=g30(2), move=g31(2)
+  index_l        parent hand_l       origin g32 pivot [36]  turn=g33(2), move=g34(2)
+  middle_l       parent hand_l       origin g35 pivot [38]  turn=g36(2), move=g37(2)
+  ring_l         parent hand_l       origin g38 pivot [40]  turn=g39(2), move=g40(2)
+  little_l       parent hand_l       origin g41 pivot [42]  turn=g42(2), move=g43(2)
+  hand_l         parent forearm_l    origin g44 pivot [32]  turn=g45(12), move=g46(12)
+  forearm_l      parent arm_l        origin g47 pivot [30]  turn=g48(14), move=g49(14)
+  arm_l          parent spine        origin g50 pivot [28]  turn=g51(16), move=g52(16)
+  thumb_r        parent hand_r       origin g53 pivot [58]  turn=g54(2), move=g55(2)
+  index_r        parent hand_r       origin g56 pivot [60]  turn=g57(2), move=g58(2)
+  middle_r       parent hand_r       origin g59 pivot [62]  turn=g60(2), move=g61(2)
+  ring_r         parent hand_r       origin g62 pivot [64]  turn=g63(2), move=g64(2)
+  little_r       parent hand_r       origin g65 pivot [66]  turn=g66(2), move=g67(2)
+  hand_r         parent forearm_r    origin g68 pivot [56]  turn=g69(12), move=g70(12)
+  forearm_r      parent arm_r        origin g71 pivot [54]  turn=g72(14), move=g73(14)
+  arm_r          parent spine        origin g74 pivot [52]  turn=g75(16), scale=g76(16), move=g77(16)
+  spine          parent hips         origin g78 pivot [4]  turn=g79(52), move=g80(52)
+  rump           parent hips         origin g81 pivot [24]  turn=g82(2), scale=g83(2), move=g84(2)
+  toes_l         parent foot_l       origin g85 pivot [50]  turn=g86(2), move=g87(2)
+  foot_l         parent shin_l       origin g88 pivot [48]  turn=g89(4), move=g90(4)
+  shin_l         parent thigh_l      origin g91 pivot [46]  turn=g92(6), move=g93(6)
+  thigh_l        parent hips         origin g94 pivot [44]  turn=g95(8), scale=g96(8), move=g97(8)
+  toes_r         parent foot_r       origin g98 pivot [74]  turn=g99(2), move=g100(2)
+  foot_r         parent shin_r       origin g101 pivot [72]  turn=g102(4), move=g103(4)
+  shin_r         parent thigh_r      origin g104 pivot [70]  turn=g105(6), move=g106(6)
+  thigh_r        parent hips         origin g107 pivot [68]  turn=g108(8), scale=g109(8), move=g110(8)
+  hips           parent None         origin g111 pivot [2]  turn=g112(72), move=g113(72), fade_body=g114(1), fade_hid=g115(1), fade_dweller=g116(1), fade_plug=g117(1), fade_eye=g118(1), fade_armr=g119(1)
+  floor          parent None         origin g120 pivot [12]  turn=g121(2), move=g122(2), fade_body=g123(1), fade_hid=g124(1), fade_dweller=g125(1), fade_plug=g126(1), fade_eye=g127(1), fade_armr=g128(1)
+wrote C:\work\bench\f\ringer\clips\_rig\base_9000.dat and rig.json
+idle: base 9000, sequence id 1, frame group 1, 30 frames (30 distinct files), lengths [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], total 120 cycles = 2.40 s = 4.00 server ticks
+definition: priority 5 loop_frames 30 max_loops 99 precedence None priority_moving None restart 2
+wrote C:\work\bench\f\ringer\clips\idle
+walk: base 9000, sequence id 1, frame group 1, 14 frames (14 distinct files), lengths [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], total 42 cycles = 0.84 s = 1.40 server ticks
+definition: priority 5 loop_frames 14 max_loops 99 precedence None priority_moving None restart 2
+wrote C:\work\bench\f\ringer\clips\walk
+attack: base 9000, sequence id 1, frame group 1, 24 frames (24 distinct files), lengths [3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 2], total 63 cycles = 1.26 s = 2.10 server ticks
+definition: priority 6 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote C:\work\bench\f\ringer\clips\attack
+block: base 9000, sequence id 1, frame group 1, 16 frames (16 distinct files), lengths [2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4], total 48 cycles = 0.96 s = 1.60 server ticks
+definition: priority 5 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote C:\work\bench\f\ringer\clips\block
+death: base 9000, sequence id 1, frame group 1, 47 frames (47 distinct files), lengths [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 2], total 152 cycles = 3.04 s = 5.07 server ticks
+definition: priority 10 loop_frames 1 max_loops 99 precedence None priority_moving None restart 2
+wrote C:\work\bench\f\ringer\clips\death

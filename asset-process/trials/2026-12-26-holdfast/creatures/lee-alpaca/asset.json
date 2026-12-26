@@ -1,3 +1,1 @@
-{"name": "Lee alpaca", "kind": "creature", "size": 2, "ambient": 20, "contrast": 20,
- "build": "build.py", "models": ["model.bin"],
- "peers": [12986, 13006, 13133], "clips": {"idle": "clips/idle", "walk": "clips/walk"}}
+{"name": "Lee alpaca", "kind": "creature", "size": 2, "ambient": 20, "contrast": 20, "build": "build.py", "models": ["model.bin"], "peers": [12986, 13006, 13133], "clips": {"idle": "clips/idle", "walk": "clips/walk", "lull": "clips/lull", "still": "clips/still"}}

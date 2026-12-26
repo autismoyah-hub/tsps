@@ -1,0 +1,4 @@
+{"name": "Ragna", "kind": "creature", "size": 1, "scale": [112, 114],
+ "models": ["head.bin", "face.bin", "body.bin", "arms.bin", "hands.bin", "boots.bin", "dress.bin", "shawl.bin", "stones.bin"],
+ "build": "build.py", "clips": {"idle": 808, "walk": 819}, "peers": [5075, 3934, 1992],
+ "head_models": ["chat_head.bin", "chat_own.bin"]}

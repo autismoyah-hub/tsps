@@ -1,0 +1,1 @@
+{"name": "Gale rack", "kind": "object", "build": "build.py", "size": [3, 2], "shape": 10, "rotation": 0, "ambient": 15, "contrast": 15, "models": ["model.bin"], "peers": [62079, 52683, 46805], "clips": {"idle": "clips/idle", "hang": "clips/hang"}}

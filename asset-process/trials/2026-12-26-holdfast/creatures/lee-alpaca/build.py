@@ -48,4 +48,34 @@ def idle(t):
     p['pelvis']=(p['pelvis'][0],p['pelvis'][1]-2.5,p['pelvis'][2]+1.5); p['neck']=(p['neck'][0],p['neck'][1]+7,p['neck'][2]); p['neck2']=(p['neck2'][0],p['neck2'][1]+6,0); p['head']=(p['head'][0],p['head'][1]+6,p['head'][2]+2)
     OFF={'FL':(2,0,-14),'FR':(-1,0,8),'HL':(1,0,13),'HR':(-3,0,-13)}
     [R.plant(p,l[0],l[1],tuple(np.add(l[1],OFF[l[0][0][:2]])),l[3]) for l in legs]; return p
-R.sampled('idle',idle,N,4); R.write('clips',weighted=True)
+R.sampled('idle',idle,N,4)
+
+# ---- the minute without wind. lull: once, begins and ends at idle's first key. still: a loop for the rest of the minute, begins and ends there too
+Z=(0,0,0)
+def on(p,j,*d): q=p.get(j,Z); p[j]=tuple(np.add(q,d))
+def feet(p,off):
+    for l in legs: R.plant(p,l[0],l[1],tuple(np.add(l[1],off(l[0][0][:2]))),l[3])
+def low(p,j,pts):
+    """the lowest of these points of a joint (places as in the body's own numbers)"""
+    M,t=R.frame(p,j); return min((M@np.array(q,float)+t)[1] for q in pts)
+def lift(p,j,axis,pts,joint,step,most,floor=1.):
+    """turn (or raise) `joint` until the points of j lie on the floor and not under it"""
+    for _ in range(int(most/abs(step))):
+        if low(p,j,pts)>=floor: break
+        on(p,joint,*(step if k==axis else 0 for k in range(3)))
+REST={'FL':(2,0,-14),'FR':(-1,0,8),'HL':(1,0,13),'HR':(-3,0,-13)}
+def lull(t):
+    p=idle(0); f=key(t,(0,0),(8,0),(14,-.08),(28,1),(33,.9),(38,1),(64,1),(92,-.04),(102,0),(210,0)); g=max(f,0); on(p,'pelvis',21*f,0,0); on(p,'pelvis.move',0,-62*g,30*f); on(p,'loin',-3*f,0,0); on(p,'chest',-2*f,0,0); on(p,'neck',-6*f,0,0); on(p,'neck2',-4*f,0,0); on(p,'head',-6*f,0,0)
+    d=key(t,(0,0),(10,0),(24,-.5),(34,1),(44,.6),(140,.7),(200,0),(210,0)); on(p,'fringe',-13*d,0,0); on(p,'breast',-8*d,0,0); on(p,'lockL',-8*d,0,0); on(p,'lockR',-8*d,0,0); e=key(t,(0,0),(20,0),(34,1),(180,.8),(210,0)); on(p,'earL',-14*e,8*e,0); on(p,'earR',-14*e,-8*e,0)
+    sh=key(t,(0,0),(104,0),(108,1),(124,.6),(130,0),(210,0))*math.sin(2*math.pi*(t-104)/8); on(p,'neck2',0,5*sh,0); on(p,'head',0,6*sh,12*sh); on(p,'fringe',0,0,-10*sh)          # up again, it shakes the wool out of its eyes
+    look=key(t,(0,0),(134,0),(146,1),(166,1),(178,-1),(194,-1),(206,0),(210,0)); on(p,'neck',2*abs(look),12*look,0); on(p,'neck2',0,10*look,0); on(p,'head',0,10*look,7*look)
+    feet(p,REST.get)
+    for _ in range(14):
+        if min(low(p,q,[(x,57,66-DZ),(x,40,60-DZ)]) for q,x in (('HL1',24),('HR1',-24)))>=3: break
+        on(p,'pelvis.move',0,2,0); feet(p,REST.get)
+    return p
+def still(t,n=280):
+    p=idle(0); a=2*math.pi*t/n; look=key(t,(0,0),(36,0),(54,1),(104,1),(124,0),(146,0),(164,-1),(226,-1),(246,0),(280,0)); w=.5*(1-math.cos(a)); on(p,'pelvis.move',0,.8*math.sin(3*a),0); on(p,'neck',2*abs(look),12*look,0); on(p,'neck2',0,10*look,0); on(p,'head',0,10*look,7*look)
+    on(p,'fringe',-8*w,0,0); on(p,'breast',-6*w,0,0); on(p,'lockL',-6*w,0,0); on(p,'lockR',-6*w,0,0); on(p,'jaw',-4*max(0,math.sin(2*math.pi*t/20))*(1 if 60<t<100 or 170<t<220 else 0),0,0); feet(p,REST.get); return p
+R.sampled('lull',lull,210,2); R.sampled('still',still,280,7)
+R.write('clips',weighted=True)
