@@ -153,3 +153,56 @@ test("B t26413: the two crates' wooden shield sets their varbit to 2, which the 
   h.PM.emitCustomEvent("player:bootstrap-complete", { player: f.player });
   assert.deepEqual(sets(f, VB.CRATES), [2]);
 });
+
+test("N t7933-7934, B t26803, A t1436-1441: the diadem is back on display once the player has left the museum's map square", async (t) => {
+  const finished = async (at) => {
+    const f = actor(t, { stage: 36, at });
+    await talkTo(f, E.HERMINIUS);
+    await until(f, says("Well, what matters is that you found it."), ["About that empty display..."]);
+    await next(f);
+    assert.equal(h.stage(f), 38);
+    h.ticks(f, 80);
+    assert.deepEqual(sets(f, VB.DIADEM), [], "not while the player stays");
+    return f;
+  };
+  const walker = await finished(at(E.HERMINIUS));
+  E.place(walker, [1727, 3136, 0]);
+  h.tick(walker);
+  walker.player.getMovementQueue().addSteps(new h.core.Location(1727, 3134, 0));
+  for (let i = 0; i < 5 && walker.player.getLocation().getY() >= 3136; i++) h.tick(walker);
+  assert.equal(walker.player.getLocation().getY(), 3134);
+  assert.deepEqual(sets(walker, VB.DIADEM), [], "the step over the edge");
+  h.tick(walker);
+  assert.deepEqual(sets(walker, VB.DIADEM), [1], "the tick after");
+
+  const flier = await finished(at(E.HERMINIUS));
+  flier.player.moveTo(new h.core.Location(...E.LUMBRIDGE));
+  h.tick(flier);
+  assert.deepEqual(sets(flier, VB.DIADEM), [1], "with the landing");
+
+  const edge = [1727, 3136, 0];
+  const returning = actor(t, { stage: 38, at: edge });
+  returning.connection.sendPlayerBootstrap();
+  assert.equal(varbit(returning, VB.DIADEM), 0, "still inside on login");
+  for (const distance of [1, 2]) {
+    const near = actor(t, { stage: 38, at: edge });
+    near.player.moveTo(new h.core.Location(1727, 3136 - distance, 0));
+    h.tick(near);
+    assert.deepEqual(sets(near, VB.DIADEM), [1], "a nearby landing");
+  }
+  for (const logout of [false, true]) {
+    const f = actor(t, { stage: 38, at: edge });
+    f.player.getMovementQueue().addSteps(new h.core.Location(1727, 3134, 0));
+    h.tick(f);
+    assert.equal(f.player.getLocation().getY(), 3134);
+    if (logout) h.core.World.getPlayers().remove(f.player);
+    else f.player.moveTo(new h.core.Location(...edge));
+    h.tick(f);
+    assert.deepEqual(sets(f, VB.DIADEM), [], logout ? "logged out" : "back inside");
+  }
+
+  const early = actor(t, { stage: 36 });
+  E.place(early, E.LUMBRIDGE);
+  h.ticks(early, 3);
+  assert.deepEqual(sets(early, VB.DIADEM), [], "not before the quest is done");
+});
