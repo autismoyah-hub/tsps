@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Haunted Mine",
+  "note": "2026-12-25, branch fix/haunted-mine-rsprox-parity: the shard, the quest, jingle 152 and the scroll come on one tick, and the scroll draws the salve amulet at zoom 400 at 78,128 with one reward line, \"Access to Tarn's Lair\" (73c0ea1a tick 2008, 8904ca58 tick 21840). Verified by server/tests/haunted-mine-capture.test.cjs. Task statuses unchanged."
+}
