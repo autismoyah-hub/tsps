@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Death on the Isle",
+  "note": "2026-12-26, branch fix/death-on-the-isle-rsprox-parity: Naiatli and Clodius stand on the stage again (stages 42-48) for a player who left it and comes back, not only after a login; upstairs (28-33) the player's own company does. From Adala's defeat on, any of the guests goes on with the talk that was cut off. Ours: no public recording leaves either floor.",
+  "implementedIn": [
+    "server/plugins/quests/quests/DeathOnTheIsle.Quest.js"
+  ]
+}

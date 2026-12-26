@@ -159,3 +159,211 @@ for (const [stage, y] of [[4, 2966], [6, 2967]]) {
     });
   });
 }
+
+const everyone = (f, names) => { for (const name of names) assert.ok(X.ownActor(f, name), `${name} is there`); };
+const UPSTAIRS = ["Patzi", "Constantinius", "Cozyac", "Xocotla", "Pavo", "Stradius", "Hutza"], CAST = ["Naiatli", "Clodius", "Hutza"];
+const step = (f, tile) => { f.player.moveTo(new core.Location(...tile)); tick(f, 3); };
+
+// Ours: no public recording leaves these floors. Their company is the player's own, and the stage's was gone until the next login.
+test("upstairs: down the stairs and back up, everyone is there again", async (t) => {
+  const f = actor(t, { stage: 28, at: X.TOP });
+  everyone(f, [...UPSTAIRS, "Adala"]);
+  step(f, X.VILLA);
+  assert.ok(!X.ownActor(f, "Hutza"), "they stay upstairs");
+  step(f, X.TOP);
+  everyone(f, [...UPSTAIRS, "Adala"]);
+  assert.equal(h.stage(f), 28);
+});
+
+test("the stage: Hutza lets the player off it, and back on it Naiatli is there", async (t) => {
+  const f = actor(t, { stage: 42, at: X.ON_STAGE, flags: ["on.stage"] });
+  everyone(f, CAST);
+  await X.readThrough(f, X.toActor("Hutza"), ["Yes."]);
+  assert.deepEqual(at(f), [1468, 9328, 0]);
+  step(f, X.THEATRE);
+  await X.readThrough(f, X.toActor("Hutza"), []);
+  assert.equal(has(f, "on.stage"), true);
+  everyone(f, CAST);
+  await X.toActor("Naiatli")(f);
+  await readUntil(f, "At last, the vile villain shows themselves!");
+});
+
+// Ours: cut off after "You win!", the talk goes on from the guards' words with whoever is asked.
+for (const who of ["Hutza", "Patzi", "Cozyac", "Adala"]) test(`Adala beaten and the talk cut off: ${who} takes it up again`, async (t) => {
+  const f = actor(t, { stage: 32, at: X.TOP, flags: X.ASKED }), said = [];
+  await X.readThrough(f, X.toActor(who), [], ({ text }) => said.push(text));
+  assert.match(said[0], /^She may be telling the truth, /);
+  assert.ok(said.includes("Adala is escorted away."));
+  assert.equal(said.at(-1), "The others depart for the theatre.");
+  assert.equal(h.stage(f), 34);
+});
+
+test("Adala gone and the talk cut off: she is not there again, and the play is talked over", async (t) => {
+  const f = actor(t, { stage: 33, at: X.TOP, flags: X.ASKED }), said = [];
+  assert.ok(!X.ownActor(f, "Adala"), "she is gone");
+  await X.readThrough(f, X.toActor("Constantinius"), [], ({ text }) => said.push(text));
+  assert.equal(said[0], "Does this mean we can get on with tonight's play?");
+  assert.equal(h.stage(f), 34);
+});
+
+for (const stage of [32, 33]) test("only the upstairs actors resume the aftermath at stage " + stage, async t => {
+  const f = actor(t, { stage, at: [1425, 2919, 0] });
+  await X.talkTo("HEAD_BUTLER")(f);
+  assert.equal(h.shown(f)?.text, "Ah, welcome back. Are you ready to enter?");
+  await X.proceed(f);
+  await h.choose(f, "Not quite.");
+  tick(f, 8);
+  assert.equal(h.stage(f), stage);
+  step(f, X.TOP);
+  await X.readThrough(f, X.toActor("Hutza"), []);
+  assert.equal(h.stage(f), 34);
+});
+
+// Ours: a recorded stage already reached stays reached, but Hutza must still admit the player.
+async function refusedPlay(f) {
+  const before = X.state(f);
+  for (const [name, option] of [["Naiatli", "Talk-to"], ["Naiatli", "Attack"], ["Clodius", "Attack"]]) {
+    const npc = X.ownActor(f, name);
+    assert.ok(npc, name);
+    const clickType = npc.getDefinition().getActions().indexOf(option) + 1;
+    assert.ok(clickType > 0, name + " has " + option);
+    const messages = f.messages.length;
+    await X.send(f, { type: "npc_option", index: npc.getIndex(), clickType });
+    for (let i = 0; i < 16; i++) X.fightTick(f);
+    assert.equal(h.shown(f)?.text, undefined, name);
+    assert.deepEqual(X.state(f), before, name);
+    assert.ok(!f.messages.slice(messages).some(({ text }) => text.startsWith("Clodius:")), name);
+  }
+}
+
+test("an interrupted admission and a walk back after leaving both need Hutza", async t => {
+  const [who, open, picks] = X.TALKS["the killer named"], f = actor(t, who);
+  await open(f);
+  const left = [...picks];
+  for (let i = 0; i < 120 && !f.fades.length; i++) if (!await X.goOn(f, left)) tick(f);
+  assert.equal(f.fades.at(-1)?.out, true);
+  f.player.getBank(0).open();
+  tick(f, 8);
+  assert.ok(X.WINDOWS["a bank"][1](f));
+  await X.CLICKS.Escape(f);
+  tick(f, 2);
+  assert.equal(h.stage(f), 42);
+  assert.equal(has(f, "on.stage"), false);
+  await refusedPlay(f);
+  await X.readThrough(f, X.toActor("Hutza"), []);
+  assert.equal(has(f, "on.stage"), true);
+  await X.readThrough(f, X.toActor("Hutza"), ["Yes."]);
+  assert.equal(has(f, "on.stage"), false);
+  step(f, X.THEATRE);
+  await refusedPlay(f);
+});
+
+for (const where of ["worn", "pack", "bank", "ground", "grave", "office"]) {
+  test(`Hutza accounts for the prop sword in the ${where}`, async t => {
+    const f = actor(t, { stage: 42, at: X.THEATRE }), player = f.player;
+    const api = h.PM.createApi("PropSwordTest"), id = I.PROP_SWORD_3, sword = new core.Item(id, 1);
+    const bag = player.getInventory(), gear = player.getEquipment(), slot = core.Equipment.WEAPON_SLOT;
+    const count = () => require("../plugins/quests/OwnedItems.Quests").amountAnywhere(api, player, id);
+    const stored = () => {
+      const state = { player };
+      h.PM.emitCustomEvent("gravestones:state", state);
+      return state;
+    };
+    if (where === "worn") gear.setItem(slot, sword);
+    else if (where === "pack") bag.add(sword, false);
+    else if (where === "bank") player.getBank(0).add(sword, false);
+    else if (where === "ground") api.getItemOnGroundManager().registerLocation(player, sword, player.getLocation().clone());
+    else {
+      h.PM.emitCustomEvent("gravestones:met-death", { player });
+      for (let i = 0; i < 3; i++) bag.add(new core.Item(I.ABYSSAL_WHIP, 1), false);
+      bag.add(sword, false);
+      X.AWAY["a death"](f);
+      until(f, () => stored().grave?.items.some(item => item?.id === id), 40);
+      if (where === "office") {
+        player.getAttribute("gravestones:grave").duration = 1;
+        until(f, () => stored().office.some(item => item?.id === id), 40);
+      }
+      step(f, X.THEATRE);
+    }
+    assert.equal(count(), 1);
+    await X.readThrough(f, X.toActor("Hutza"), []);
+    assert.equal(count(), 1);
+    const local = where === "pack" || where === "worn";
+    assert.equal(has(f, "on.stage"), local);
+    assert.equal(gear.getAmount(id), Number(local));
+    if (where === "bank") {
+      player.getBank(0).open();
+      core.Bank.withdraw(player, id, player.getBank(0).getSlotForItemId(id), 1, 0);
+      assert.equal(bag.getAmount(id), 1);
+      await X.CLICKS.Escape(f);
+      tick(f, 2);
+      await X.readThrough(f, X.toActor("Hutza"), []);
+      assert.equal(has(f, "on.stage"), true);
+      assert.equal(gear.getAmount(id), 1);
+      assert.equal(count(), 1);
+    }
+  });
+}
+
+test("loss of the wine stage cancels the pending sound and item box", async t => {
+  const [who, open] = X.TALKS["the wine"], f = actor(t, who);
+  await open(f);
+  for (let i = 0; i < 30 && !f.animations.some(a => a.id === 11591); i++) if (!await X.goOn(f, [])) tick(f);
+  assert.ok(f.animations.some(a => a.id === 11591));
+  f.player.setAttribute(X.STAGE, 2);
+  tick(f, 8);
+  assert.equal(f.sounds.some(s => s.id === 2589), false);
+  assert.equal(f.boxes.includes(193), false);
+});
+
+for (const wait of [0, 2]) test(`Naiatli: the delayed ${wait ? "fall" : "hit"} still requires the play`, async () => {
+  for (const loss of ["none", "sword", "admission", "stage", "move", "force", "spell", "tablet"]) await X.each(async t => {
+    const f = actor(t, X.stageStep(3)), player = f.player;
+    await X.toActor("Naiatli")(f);
+    const heard = id => f.sounds.some(sound => sound.id === id);
+    for (let i = 0; i < 60 && !heard(2500); i++) if (!await X.goOn(f, [])) tick(f);
+    assert.ok(heard(2500));
+    tick(f, wait);
+    const cue = wait ? 512 : 513;
+    assert.equal(heard(cue), false, loss);
+    if (loss === "sword") {
+      await X.send(f, { type: "widget_action", groupId: 387, childId: 18, widgetId: (387 << 16) | 18,
+        buttonNum: 1, slot: -1, itemId: I.PROP_SWORD_3 });
+      // If removal is refused, still probe the delayed step with simulated equipment loss.
+      if (player.getEquipment().getAmount(I.PROP_SWORD_3)) player.getEquipment().setItem(core.Equipment.WEAPON_SLOT, new core.Item(-1, 0));
+    }
+    if (loss === "admission") player.setAttribute(X.flag("on.stage"), false);
+    if (loss === "stage") player.setAttribute(X.STAGE, 2);
+    if (loss === "move") player.moveTo(player.getLocation().clone());
+    if (loss === "force") X.force(f);
+    if (loss === "spell") X.AWAY["a spell"](f);
+    if (loss === "tablet") X.AWAY["a teleport tab"](f);
+    tick(f);
+    assert.equal(heard(cue), loss === "none", loss);
+    assert.equal(h.stage(f), loss === "stage" ? 2 : 45);
+  });
+});
+
+test("Hutza retries a failed sword swap without losing the weapon", async t => {
+  const f = actor(t, { stage: 42, at: X.THEATRE }), bag = f.player.getInventory(), equipment = f.player.getEquipment();
+  const slot = core.Equipment.WEAPON_SLOT, weapon = I.RUNE_2H_SWORD;
+  equipment.setItem(slot, new core.Item(weapon, 1));
+  for (let i = 0; i < 28; i++) bag.add(new core.Item(I.LOBSTER, 1), false);
+  assert.equal(bag.getFreeSlots(), 0);
+  await X.readThrough(f, X.toActor("Hutza"), []);
+  assert.equal(has(f, "on.stage"), false);
+  assert.equal(equipment.getItems()[slot].getId(), weapon);
+  await refusedPlay(f);
+  bag.deleteNumber(I.LOBSTER, 1);
+  await X.readThrough(f, X.toActor("Hutza"), []);
+  assert.equal(has(f, "on.stage"), true);
+  assert.equal(equipment.getItems()[slot].getId(), I.PROP_SWORD_3);
+  assert.equal(bag.getAmount(weapon), 1);
+  await X.toActor("Naiatli")(f);
+  await readUntil(f, "At last, the vile villain shows themselves!");
+  equipment.setItem(slot, new core.Item(-1, 0));
+  await X.proceed(f);
+  tick(f, 5);
+  assert.equal(h.shown(f)?.text, undefined);
+  assert.equal(h.stage(f), 42);
+});
