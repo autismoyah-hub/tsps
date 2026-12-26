@@ -147,13 +147,17 @@ test("Canifis: Solus appears, lines are held, the varbits move at Argh! and the 
 test("Solus appears at each offset he was seen at, from where the player scans, in turn of the draw", (t) => {
   // [the scan's tile, position, mission, wanted_solusN, the offsets of the recordings (with their own tile where a wall is in the way)]
   const SEEN = [
-    [[3489, 3482], 1, 1, 4939, [[0, -4], [1, -2], [0, 4], [1, 2], [1, 3]]],
-    [[3191, 3362], 3, 2, 4940, [[3, -1], [-1, -2]]],
+    [[3489, 3482], 1, 1, 4939, [[0, -4], [1, -2], [0, -3], [0, 4], [1, 2], [1, 3]]],
+    [[3191, 3362], 3, 2, 4940, [[3, -1], [-1, -2], [1, 0]]],
+    [[3317, 9611], 5, 3, 6264, [[-1, 1], [0, -1, [3317, 9612]], [-1, -1, [3313, 9613]]]],
+    [[2916, 3160], 2, 5, 4943, [[-3, 0]]],
     [[3083, 3248], 2, 6, 4944, [[-1, 1]]],
     [[2795, 3162], 2, 13, 4951, [[0, -1, [2797, 3163]], [-4, 0]]],
     [[2442, 3090], 6, 14, 4952, [[1, 0]]],
     [[2662, 3500], 4, 16, 4954, [[2, -2]]],
+    [[3429, 3535], 6, 17, 4955, [[0, -1]]],
     [[2551, 3082], 6, 18, 4956, [[-1, 0]]],
+    [[3221, 9552], 4, 19, 4957, [[-1, -2]]],
   ];
   let draw = 0;
   t.mock.method(Math, "random", () => draw);
@@ -171,7 +175,34 @@ test("Solus appears at each offset he was seen at, from where the player scans, 
   }
 });
 
-test("the fourth stop: Flames of Zamorak leave 10 HP, from 69 as from 74, and no hit kills, and Savant wakes the player outside Falador Castle", (t) => {
+test("the maiden walks off away from the player, each recorded way", (t) => {
+  // [the player's tile, the draw, tick after the scan -> his tile]
+  const WAYS = [
+    [[3317, 9611], 0, { 48: [3315, 9613], 55: [3308, 9613], 64: [3302, 9618] }],
+    [[3317, 9612], 0.5, { 47: [3317, 9611], 48: [3316, 9611], 55: [3316, 9611], 56: [3317, 9611], 64: [3317, 9611] }], // 8f6aed1f, 1094-1102
+    [[3313, 9613], 0.9, { 48: [3311, 9612], 51: [3308, 9611], 56: [3304, 9608], 63: [3298, 9605] }], // ded1bb52, 1421-1436
+  ];
+  let draw = 0;
+  t.mock.method(Math, "random", () => draw);
+  for (const [at, first, ticks] of WAYS) {
+    const { player } = actor(t, at, { position: 5, destination: 3, pending: 18 });
+    draw = first;
+    scan(player);
+    tick(2);
+    const maiden = [...World.getNpcs()].find((npc) => npc?.isRegistered?.() && npc.getOwner?.() === player && npc.getId() === 6264);
+    for (const [when, tile] of Object.entries(ticks)) {
+      while (now < Number(when)) {
+        tick();
+        maiden.getMovementQueue().process();
+      }
+      assert.deepEqual([maiden.getLocation().getX(), maiden.getLocation().getY()], tile, `at +${when} from ${at}`);
+    }
+    player.moveTo(new core.Location(3222, 3218, 0));
+    tick(2);
+  }
+});
+
+test("the fourth stop: Flames of Zamorak leave 10 HP, from 69 as from 73 and 74, and no hit kills, and Savant wakes the player outside Falador Castle", (t) => {
   const { player } = actor(t, [2797, 3163], { position: 4, destination: 13 });
   player.getSkillManager().setCurrentLevel?.(core.Skill.HITPOINTS, 69);
   player.setHitpoints?.(69);
@@ -184,12 +215,15 @@ test("the fourth stop: Flames of Zamorak leave 10 HP, from 69 as from 74, and no
   assert.equal(player.getInventory().getAmount(core.ItemIdentifiers.BONE_SPEAR), 1, "the bone spear clue");
   assert.equal(player.getAttribute("wanted:destination"), 3, "Dorgesh-Kaan is next");
 
-  const other = actor(t, [2662, 3500], { position: 4, destination: 16 }).player;
-  other.getSkillManager().setCurrentLevel?.(core.Skill.HITPOINTS, 74);
-  other.setHitpoints?.(74);
-  scan(other);
-  tick(50);
-  assert.equal(other.getHitpoints(), 10, "recording 8f6aed1f's 64 from 74 (tick 807)");
+  // Recordings 8f6aed1f (tick 807, 64) and ded1bb52 (tick 1141, 63).
+  for (const [tile, destination, hitpoints] of [[[2662, 3500], 16, 74], [[3221, 9552], 19, 73]]) {
+    const other = actor(t, tile, { position: 4, destination }).player;
+    other.getSkillManager().setCurrentLevel?.(core.Skill.HITPOINTS, hitpoints);
+    other.setHitpoints?.(hitpoints);
+    scan(other);
+    tick(50);
+    assert.equal(other.getHitpoints(), 10, `from ${hitpoints}`);
+  }
 
   // The hit sent at +50: at 10 or fewer none, not one of 0.
   for (const [hitpoints, hits] of [[1, []], [10, []], [11, [1]], [73, [63]]]) {
