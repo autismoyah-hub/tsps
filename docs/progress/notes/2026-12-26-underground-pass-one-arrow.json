@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Underground Pass",
+  "note": "2026-12-26, branch fix/underground-pass-rsprox-parity: wrapping or lighting when only one arrow can be made opens no menu and says so in the singular (rsprox.com recordings 8034ff95a06a4edab1d5749a82a9639f t734-743 and c8df92f4cf4b4463ae64a527ce666da5 t2818-2827). Ours: one arrow picked from the menu reads the same. Checked by server/tests/underground-pass-upper.test.cjs."
+}

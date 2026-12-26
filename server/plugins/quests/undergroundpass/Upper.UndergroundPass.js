@@ -156,8 +156,10 @@ const TEXT = Object.freeze({
   CLOTH_FULL: "You find some cloth but you don't don't have enough inventory room to take any.", // sic (Wiki)
   WRAP_TITLE: "How many would you like to make?",
   WRAP: "You wrap oily cloth around the arrow heads.",
+  WRAP_ONE: "You wrap the oily cloth around the arrow head.",
   LIGHT_TITLE: "How many would you like to light?",
   LIGHT: "You light the cloth wrapped arrow heads.",
+  LIGHT_ONE: "You light the cloth wrapped arrow head.",
   FIRE: ["You fire your arrow at the rope supporting the bridge...", "...the arrow impales the rope support.",
     "You rush across the bridge as it falls."],
   NO_BOW: "You'll need a bow to do that.",
@@ -513,39 +515,48 @@ function register(api, common) {
     return true;
   }
 
+  /** No menu when only one can be made (rsprox.com 8034ff95 t734-743, c8df92f4 t2818-2827). Ours: one picked from it reads the same. */
   function wrapArrows(player, arrowId) {
     const unlit = ARROWS.get(arrowId);
     const max = Math.min(player.getInventory().getAmount(arrowId), player.getInventory().getAmount(ITEM.DAMP_CLOTH));
     if (max <= 0) return;
+    const wrap = (amount) => {
+      const count = Math.min(amount, player.getInventory().getAmount(arrowId), player.getInventory().getAmount(ITEM.DAMP_CLOTH));
+      if (count <= 0) return;
+      // The cloth (one per slot) goes first, so the wrapped arrows always have room.
+      player.getInventory().delete(ITEM.DAMP_CLOTH, count);
+      convert(player, arrowId, unlit, count);
+      common.message(player, count === 1 ? TEXT.WRAP_ONE : TEXT.WRAP);
+    };
+    if (max === 1) return wrap(1);
     const release = menuBusy(player);
     const menu = new CreationMenu(TEXT.WRAP_TITLE, [unlit], {
       execute: (_item, amount) => {
         release();
-        const count = Math.min(amount, player.getInventory().getAmount(arrowId), player.getInventory().getAmount(ITEM.DAMP_CLOTH));
-        if (count <= 0) return;
-        // The cloth (one per slot) goes first, so the wrapped arrows always have room.
-        player.getInventory().delete(ITEM.DAMP_CLOTH, count);
-        convert(player, arrowId, unlit, count);
-        common.message(player, TEXT.WRAP);
+        wrap(amount);
       },
     }, { mode: 0, maxAmount: max, onClose: release });
     player.getPacketSender().sendCreationMenu(menu);
   }
 
-  /** Skillmulti mode 21, as live sends it for lighting (t581). */
+  /** Skillmulti mode 21, as live sends it for lighting (t581); none for a single arrow. */
   function lightArrows(player, unlit) {
     const lit = LIT.get(unlit);
     const max = player.getInventory().getAmount(unlit);
     if (max <= 0) return;
+    const light = (amount) => {
+      const count = Math.min(amount, player.getInventory().getAmount(unlit));
+      if (count <= 0) return;
+      if (!convert(player, unlit, lit, count)) return;
+      common.message(player, count === 1 ? TEXT.LIGHT_ONE : TEXT.LIGHT);
+      common.sound(player, SFX.FIRE_LIT);
+    };
+    if (max === 1) return light(1);
     const release = menuBusy(player);
     const menu = new CreationMenu(TEXT.LIGHT_TITLE, [lit], {
       execute: (_item, amount) => {
         release();
-        const count = Math.min(amount, player.getInventory().getAmount(unlit));
-        if (count <= 0) return;
-        if (!convert(player, unlit, lit, count)) return;
-        common.message(player, TEXT.LIGHT);
-        common.sound(player, SFX.FIRE_LIT);
+        light(amount);
       },
     }, { mode: 21, maxAmount: max, onClose: release });
     player.getPacketSender().sendCreationMenu(menu);
