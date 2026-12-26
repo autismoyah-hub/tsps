@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Death on the Isle",
+  "note": "2026-12-26, branch review/death-on-the-isle-performance-r1: Naiatli and Clodius stand on the stage again (stages 42-48) for a player who left it and comes back, not only after a login; upstairs (28-33) the player's own company does. From Adala's defeat on, any of the guests goes on with the talk that was cut off. Hutza retrieves a stored sword once. Naiatli waits for Continue and resumes after the strike (rsprox.com f56c6e47712843e9a9e87cd26aec2db0 t2590-2607 and 38f9b57f0467402589c594a3266f8584 t5491-5497). The final conversation follows the player through the gear return. Interrupted custody is a local choice (no public recording).",
+  "implementedIn": [
+    "server/plugins/quests/quests/DeathOnTheIsle.Quest.js"
+  ]
+}

@@ -29,7 +29,7 @@ function harness(name) {
     registerArea: area => areas.push(area),
     registerCombatMethodResolver: resolver => combatResolvers.push(resolver),
     getObjectManager: () => objectManager,
-    getItemOnGroundManager: () => ({ registerLocation: (...args) => ground.push(args) }),
+    getItemOnGroundManager: () => ({ registerLocation: (...args) => ground.push(args), ownedBy: () => [] }),
     onCustomEvent: (key, fn) => (events[key] ??= []).push(fn),
     emitCustomEvent: (key, event) => (events[key] ?? []).forEach(fn => fn(event)),
     persistAttribute: noop,
@@ -55,7 +55,7 @@ function harness(name) {
     action(p, npcId, stepId) { const event = { player: p, npcId, stepId, pages: [{ page: h.quest.name }] }; h.emit('npc-dialogue:action', event); return event; },
     /** An action the transcript waits on (a fade): resume it, then let `ticks` pass. */
     fade(p, npcId, stepId, ticks) { const event = h.action(p, npcId, stepId); assert.equal(typeof event.wait, 'function', `${stepId} fades`); event.wait(noop); h.tick(ticks); return event; },
-    npc(p, npcId, option = 'Talk-to') { const event = { player: p, npcId, clickType: 1, definition: { getActions: () => [option] } }; (hooks.onNpcInteraction ?? []).forEach(fn => fn(event)); return event; },
+    npc(p, npcId, option = 'Talk-to', npc = null) { const event = { player: p, npcId, npc, clickType: 1, definition: { getActions: () => [option] } }; (hooks.onNpcInteraction ?? []).forEach(fn => fn(event)); return event; },
     object(p, objectId) { const event = { player: p, objectId, definition: { id: objectId } }; (hooks.onObjectInteraction ?? []).forEach(fn => fn(event)); return event; },
     item(p, itemId, option = 'Inspect') { (hooks.onItemAction ?? []).forEach(fn => fn({ player: p, itemId, option })); },
     tick(count) { while (count-- > 0) [...tasks].forEach(task => task.tick()); },
@@ -91,7 +91,7 @@ function player() {
   }, { get: (t, key) => t[key] ?? ((...args) => { log.push([key, ...args]); return packet; }) });
   const p = { attrs, configs, varbits, log, xp, messages, inventory, equipment, index: nextIndex++,
     getAttribute: key => attrs.get(key), setAttribute: (key, value) => attrs.set(key, value), getInventory: () => inventory,
-    getEquipment: () => equipment, getPacketSender: () => packet, getDialogueManager: () => manager,
+    getBanks: () => [], getEquipment: () => equipment, getPacketSender: () => packet, getDialogueManager: () => manager,
     getSkillManager: () => ({ addExperiences: (skill, amount) => xp.push([skill.getIndex(), amount]), getMaxLevel: () => 99 }),
     getMovementQueue: () => ({ reset() { return this; }, addSteps(to) { location = to; return this; }, setBlockMovement(value) { p.blocked = value; p.hold = (p.hold ?? 0) + 1; return this; },
       getBlockMovementGeneration: () => p.hold ?? 0, isMovementBlocked: () => Boolean(p.blocked) }),
@@ -387,8 +387,12 @@ test('DOTI destroyed evidence is re-stolen from the same suspect (inventory chec
 
 test('DOTI stage 33 interruption: a guard re-talk replays the departure and reaches the theatre', () => {
   const { h, p } = doti();
+  h.quest.setStage(p, 27);
+  h.fade(p, N.STRADIUS, 'saoG_F', 4);
   h.quest.setStage(p, 33);
-  h.npc(p, N.HUTZA, 'Talk-to');
+  const guard = h.npcs.find(npc => npc.id === N.HUTZA && npc.owner === p && !npc.removed);
+  assert.ok(guard);
+  h.npc(p, N.HUTZA, 'Talk-to', guard);
   h.continueUntil(p, () => p.log.some(row => row[0] === 'text' && row[1] === 'The others depart for the theatre.'));
   h.tick(4);
   assert.equal(h.quest.getStage(p), 34, 'the interrupted escort resumes at the departure box');
