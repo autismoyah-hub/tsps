@@ -184,7 +184,7 @@ const FINALE = {
 };
 const FINALE_DONE = { variant: "rune-essence-mine-ending-the-hunt-after-defeating-solus", lines: [2, 9, 13, 23] };
 
-module.exports = function createWantedScenes(api, talks, hooks) {
+module.exports = function createWantedScenes(api, talks, lines, hooks) {
   const {
     ActionDialogue, Animation, DialogueChainBuilder, Graphic, HitDamage, HitMask, Item, ItemOnGroundManager, Location,
     NpcDialogue, PlayerDialogue, RegionManager, StatementDialogue, Task, TaskManager,
@@ -286,9 +286,9 @@ module.exports = function createWantedScenes(api, talks, hooks) {
 
   /** A chathead line; `last` is continued by the player and runs `done`, the others are held. */
   function showLine(player, state, line, last, done) {
-    const text = formatPlayerText(line.text, player);
-    const speaker = line.player ? "player" : line.speaker;
-    const anim = expression(speaker, line.text);
+    const live = line.box ? null : lines.recorded(player, line.player === true, line.text);
+    const text = live?.boxes[0] ?? formatPlayerText(line.text, player);
+    const anim = live?.heads[0] ?? expression(line.player ? "player" : line.speaker, line.text);
     const chain = new DialogueChainBuilder();
     // Closing the last line any other way than its continue ends it (`adopt`).
     const continued = last && { execute() {
@@ -345,7 +345,7 @@ module.exports = function createWantedScenes(api, talks, hooks) {
 
   function headFor(state, speaker) {
     if (speaker === "Savant") return SAVANT_HEAD;
-    if (speaker === "Solus") return SOLUS_GENERIC;
+    if (speaker === "Solus" || state.finale) return SOLUS_GENERIC;
     return state.solus?.getNpcTransformationId?.() > 0 ? state.solus.getNpcTransformationId() : state.headId ?? SOLUS_GENERIC;
   }
 
@@ -686,6 +686,10 @@ module.exports = function createWantedScenes(api, talks, hooks) {
       player.getPacketSender().sendCameraUnlock(false).sendCameraReset();
       Scenes.camera(player, [2898, 4818, 300], [2900, 4821, 30], FINALE_RATES);
     });
+    // He says each in the chatbox too, whole, with its first part (recording 8f6aed1f, ticks 1483-1543); all but "YOU DIE NOW!".
+    for (const [index, [tick]] of FINALE.says.slice(0, -1).entries()) {
+      later(tick, () => finaleLine(player, state, { speaker: "Solus Dellagar", text: says[index] }));
+    }
     later(116, () => {
       talks.closeOwn(player, state.owner);
       player.getPacketSender().sendCameraReset();

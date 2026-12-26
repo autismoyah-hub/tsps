@@ -34,7 +34,7 @@ let sceneHooks = null;
 const scenePlays = [];
 require.cache[scenesPath] = {
   id: scenesPath, filename: scenesPath, loaded: true,
-  exports: (_api, _talks, hooks) => {
+  exports: (_api, _talks, _lines, hooks) => {
     sceneHooks = hooks;
     return {
       playScan: (player, position, options) => { scenePlays.push({ player, position, ...options }); return true; },

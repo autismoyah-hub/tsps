@@ -1,0 +1,9 @@
+{
+  "item": "Quests/Wanted!",
+  "note": "2026-12-26, branch fix/wanted-rsprox-parity: the 395 lines the public recordings 2223ad18 and 8f6aed1f show break where live breaks them and use live's head animation (the first row's, plus one for each further row, which holds on all 404 recorded chatheads). In the essence mine Solus says each taunt in the chatbox too, held and whole, with the first part of his overhead (8f6aed1f ticks 1483-1543); \"YOU DIE NOW!\" is overhead alone. The worm clue's line reads \"a very specific kind of worm\". Lines no public recording shows keep the transcript's words and the heads they had. Tests: wanted-lines.",
+  "implementedIn": [
+    "server/plugins/quests/wanted/Lines.Wanted.js",
+    "server/plugins/quests/wanted/data/lines.json",
+    "server/plugins/quests/wanted/Scenes.Wanted.js"
+  ]
+}
