@@ -293,6 +293,8 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
   const WINDOW_MESSAGE = "It's a tight fit, but you manage to squeeze through the boards covering the window.";
   const WINDOW_SEQ = 828; // tick 6009, the move one tick later
   const WINDOW_SOUND = 9527;
+  const WINDOW_XP = 1; // each way (rsprox.net 1695 t5944 and t5961, f56c6e47712843e9a9e87cd26aec2db0 the same)
+  const WARDROBE_SOUND = 9529; // rsprox.net 1695 t5950
   const PICKPOCKET_SEQ = 881; // ticks 6474-6498: seq, sound and 10 Thieving XP per quest pickpocket
   const PICKPOCKET_SOUND = 2581;
   const PICKPOCKET_XP = 10;
@@ -1663,16 +1665,13 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
       event.handled = true; event.end = true; player.sendMessage('You need some free inventory space.'); return;
     }
     switch (stepId) {
-      case "Uj6RhJ":
-        if (stageOf(player) < STAGE_WINDOW) quest.setStage(player, STAGE_WINDOW);
-        return;
       case "0NeKgL":
         if (stageOf(player) < STAGE_UNIFORM) quest.setStage(player, STAGE_UNIFORM);
         return;
       case "VOULZt":
-        event.handled = true; event.end = true;
-        fadeMove(player, () => { if (stageOf(player) < STAGE_ADALA_INSIDE) quest.setStage(player, STAGE_ADALA_INSIDE); },
-          () => playVariant(player, PATZI, UNIFORM_TALK_WITH, steps => steps.slice(6)));
+        // Shows through the fade, then Patzi goes on (rsprox.net 1695 t5982-5988, f56c6e47712843e9a9e87cd26aec2db0 t431-439).
+        event.box = { statement: true, holdTicks: FADE_BOX_HOLD };
+        fadeMove(player, () => { if (stageOf(player) < STAGE_ADALA_INSIDE) quest.setStage(player, STAGE_ADALA_INSIDE); });
         return;
       case "wNdlW9":
         if (!hasFlag(player, "wine")) playWineScene(player);
@@ -1955,7 +1954,7 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
       player.getLocation().getY() <= 2977;
     event.handled = true;
     if (inside) {
-      squeezeThroughWindow(player, WINDOW_OUTSIDE, () => player.sendMessage(WINDOW_MESSAGE));
+      squeezeThroughWindow(player, WINDOW_OUTSIDE);
       return;
     }
     if (wanderingGuardNear(player)) {
@@ -1966,15 +1965,21 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
       );
       return;
     }
-    squeezeThroughWindow(player, WINDOW_INSIDE, () => playVariant(player, PATZI, "getting-a-uniform-sneaking-in"));
+    squeezeThroughWindow(player, WINDOW_INSIDE);
   }
 
-  /** 1106 ticks 6009-6010 and 6024-6025: the squeeze, then the move and its line a tick later, both ways. */
-  function squeezeThroughWindow(player, destination, then) {
+  /** The squeeze, then the move, its chat message and 1 Agility XP a tick later, both ways (rsprox.net 1695 t5943-5944, t5960-5961). */
+  function squeezeThroughWindow(player, destination) {
     player.getMovementQueue().reset();
     player.performAnimation(new Animation(WINDOW_SEQ));
     player.getPacketSender().sendSound(WINDOW_SOUND, 1, 0);
-    Scenes.later(player, 1, () => { if (died(player)) return; player.moveTo(destination); then(); });
+    Scenes.later(player, 1, () => {
+      if (died(player)) return;
+      player.sendMessage(WINDOW_MESSAGE);
+      if (destination === WINDOW_INSIDE && stageOf(player) < STAGE_WINDOW) quest.setStage(player, STAGE_WINDOW);
+      player.moveTo(destination);
+      player.getSkillManager().addExperiences(Skill.AGILITY, WINDOW_XP);
+    });
   }
 
   function handleWardrobe(event) {
@@ -1989,6 +1994,7 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
     if (player.getInventory().getFreeSlots() < 2) { player.sendMessage('You need two free inventory spaces.'); return; }
     addItem(player, UNIFORM_TOP);
     addItem(player, UNIFORM_BOTTOM);
+    player.getPacketSender().sendSound(WARDROBE_SOUND, 1, 0);
     playVariant(player, PATZI, "getting-a-uniform-stealing-a-uniform");
   }
 
