@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Regicide",
+  "note": "2026-12-26, branch fix/regicide-rsprox-parity: a teleport, a death or a forced move ends any of the quest's talks, and so does another chatbox, a window, a make menu or a prompt opened over it: the line, box or menu then answered gives nothing, moves no stage and opens nothing. The letter Arianwyn reads no longer brings her talk back after a teleport, and Lathas's last line no longer completes the quest for a player taken from it: the letter is gone by then, and Lord Iorwerth has another. Walking off or logging out on that line completes it as before. Ours: no public recording leaves one of these talks that way."
+}

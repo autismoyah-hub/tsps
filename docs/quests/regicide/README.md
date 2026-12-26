@@ -89,6 +89,10 @@ by osrsreboxed-db#198.
   2016) say some places were excluded without naming them. He comes again 50 ticks after his chat is closed early.
 - A shot cut short by death or a teleport: once fired it counts (stage 12), before that the bomb is handed back.
 - The king's last line closed by walking off or a logout still completes the quest.
+- A teleport, a death or a forced move takes the player out of any talk, and so does another chatbox, a window, a make
+- A teleport, a death or a forced move takes the player out of any talk, and so does another chatbox, a window, a make
+  menu or a prompt over it: what was still open leads to nothing. On the king's last line the letter is gone by then
+  (t4830); Lord Iorwerth has another.
 - The forest guard's idle time before he leaves (two 50-tick checks out of combat).
 - The naphtha takes the barrel's slot when the pack is full.
 - Arianwyn's chat closed early: she stays for Talk-to, and leaving the road ends the scene so coming back restarts it.

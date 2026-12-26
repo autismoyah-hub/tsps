@@ -33,7 +33,13 @@
  *
  * Ours (no capture, no Wiki): the start requirement messages; the second page of Iorwerth's paged menu (the
  * three options left, no way back); the messenger walks up beside the player at login.
+ *
+ * Ours: every talk ends when its player is taken out of it (a teleport, a death, a forced move) or when another chatbox, a
+ * window, a make menu or a prompt opens over it, and what was still open leads to nothing. No public recording leaves one
+ * that way. The quest plays its talks itself for that (`play`, `talkTo`), with the guard Family Crest's talks have.
  */
+const createTalks = require("../quests/Talk.FamilyCrest");
+const { staying } = require("../../world/Landing");
 const LINES = require("./data/lines.json").lines;
 
 const V = Object.freeze({
@@ -118,7 +124,7 @@ const LETTER = Object.freeze({
 });
 
 function register(api, common) {
-  const { questStartMessage, startTranscript, loadTranscripts, getRegisteredQuests } = require("../QuestRuntime");
+  const { questStartMessage, loadTranscripts, getRegisteredQuests } = require("../QuestRuntime");
   const { PAGE, STAGE, NPC, ITEM } = common;
   const { Skill } = api.core;
 
@@ -154,6 +160,8 @@ function register(api, common) {
   /** The tracker's "Leave me be" after his first refusal (no varbit holds it; this login only). */
   const trackerRefused = new WeakSet();
   const regicide = (variant) => ({ page: PAGE, variant });
+  /** The pages of these talks: the quest's, and those only its own NPCs have. */
+  const talks = createTalks({ api, pages: new Set([PAGE, GUARD_PAGE, "Tyras guard (Catapult)", "General Hining"]) });
 
   // ---- dump helpers ----------------------------------------------------------------------------
   function steps(variant, page = PAGE) {
@@ -318,22 +326,29 @@ function register(api, common) {
   }
   /**
    * The letter goes as the king's last line shows (t4830) and the quest completes as it is continued (t4835). Ours:
-   * a line closed any other way (walking off, a logout) completes it as well, so the letter is never lost for nothing.
+   * a line closed by walking off or by a logout completes it as well, so the letter is never lost for nothing. A player
+   * taken away from it (a teleport, a death, a forced move) completes nothing: Lord Iorwerth has another letter for them.
    */
-  const handingIn = new WeakSet();
+  /** Player -> whether they are still where the king's last line showed. */
+  const handingIn = new WeakMap();
+  function closed(player) {
+    const here = handingIn.get(player);
+    if (here?.() && player.getForceMovement() == null) return complete(player);
+    handingIn.delete(player);
+  }
   function handIn(player) {
     common.take(player, ITEM.IORWERTHS_MESSAGE);
     // Wiki (Regicide): a crystal pendant still held or banked is removed at the end.
     common.takeEverywhere(player, ITEM.PENDANT);
-    handingIn.add(player);
+    handingIn.set(player, staying(player));
     const watch = () => common.later(player, 1, () => {
       if (!handingIn.has(player)) return;
       if (player.getDialogueManager?.()?.getCurrent?.()) return watch();
-      complete(player);
+      closed(player);
     });
     watch();
   }
-  api.onPlayerLogout(({ player }) => { if (handingIn.has(player)) complete(player); });
+  api.onPlayerLogout(({ player }) => closed(player));
 
   let effects = null;
   function table() {
@@ -453,17 +468,20 @@ function register(api, common) {
     sender.sendString(LETTER.text, (LETTER.INTERFACE << 16) | LETTER.TEXT);
     sender.sendString(LETTER.signature, (LETTER.INTERFACE << 16) | LETTER.SIGNATURE);
     sender.sendInterface(LETTER.INTERFACE);
-    reading.set(player, npc ?? null);
+    reading.set(player, { npc: npc ?? null, here: staying(player) });
   }
   function letterClosed({ player, interfaceId }) {
     if (!player || interfaceId !== LETTER.INTERFACE || !reading.has(player)) return;
-    const npc = reading.get(player);
+    const { npc, here } = reading.get(player);
     reading.delete(player);
-    if (stage(player) !== STAGE.SCROLL) return;
-    startTranscript(api, player, NPC.ARIANWYN, PAGE, V.ARIANWYN, (list) => {
-      const index = list.findIndex((step) => step.id === STEP.OPENS_MESSAGE);
-      return index >= 0 ? list.slice(index + 1) : [];
-    }, npc);
+    // A teleport closes the window before it takes the player, so they are looked at once the click is done with.
+    player.getPacketSender().afterInterfaceRemoval(() => {
+      if (stage(player) !== STAGE.SCROLL || !here()) return;
+      play(player, NPC.ARIANWYN, V.ARIANWYN, npc, (list) => {
+        const index = list.findIndex((step) => step.id === STEP.OPENS_MESSAGE);
+        return index >= 0 ? list.slice(index + 1) : [];
+      });
+    });
   }
 
   function handleAction(event) {
@@ -515,7 +533,7 @@ function register(api, common) {
     if (!own) return;
     choice.end = true;
     const branch = optionSteps(CHEMIST_OWN, null, own, CHEMIST_PAGE);
-    queueMicrotask(() => startTranscript(api, player, NPC.CHEMIST, CHEMIST_PAGE, CHEMIST_OWN, () => branch, choice.npc ?? null));
+    queueMicrotask(() => talks.play(player, NPC.CHEMIST, { page: CHEMIST_PAGE, variant: CHEMIST_OWN }, () => branch, choice.npc ?? null));
   }
 
   // ---- the start from Underground Pass -------------------------------------------------------------
@@ -540,7 +558,7 @@ function register(api, common) {
       return;
     }
     const branch = optionSteps(V.LATHAS_START, "Start the Regicide quest?", "Yes.");
-    queueMicrotask(() => startTranscript(api, player, event.npcId ?? NPC.LATHAS, PAGE, V.LATHAS_START, () => branch, event.npc ?? null));
+    queueMicrotask(() => talks.play(player, event.npcId ?? NPC.LATHAS, regicide(V.LATHAS_START), () => branch, event.npc ?? null));
   }
 
   // ---- clicks -------------------------------------------------------------------------------------
@@ -578,9 +596,24 @@ function register(api, common) {
     common.message(player, "Nothing interesting happens.");
   }
 
+  /**
+   * Talk-to on one of the quest's NPCs, when the talk he has now is this quest's: the pick is the one every quest's
+   * selectors come to together, as a plain Talk-to makes it, so another quest's talk with him stays its own.
+   */
+  function talkTo(event) {
+    const { player, npc } = event;
+    if (!player || !npc || !GROUP.has(npc.getId?.()) && !GROUP.has(event.npcId)) return;
+    if (!/^talk-to$/i.test(event.definition?.getActions?.()?.[event.clickType - 1] ?? "")) return;
+    const own = selectVariant(event);
+    if (!own) return;
+    const picked = api.core.PluginManager.emitNpcDialogueVariant({ player, npc, npcId: event.npcId, definition: event.definition, pages: [] });
+    if (picked?.page !== own.page || picked.variant !== own.variant) return;
+    if (talks.play(player, event.npcId, own, undefined, npc)) event.handled = true;
+  }
+
   /** Plays a Regicide variant for an NPC outside Talk-to (a loc, an item used on it). */
   function play(player, npcId, variant, npc = null, select) {
-    return startTranscript(api, player, npc?.getContentId?.(player) ?? npcId, PAGE, variant, select, npc) !== false;
+    return talks.play(player, npc?.getContentId?.(player) ?? npcId, regicide(variant), select, npc);
   }
   /**
    * A cooked rabbit used on the catapult guard: the Wiki's one player line ("using a cooked rabbit on the
@@ -599,11 +632,13 @@ function register(api, common) {
   api.onNpcDialogueVariant(selectVariant);
   api.onNpcDialogueCondition(answerCondition);
   api.onBeforeNpcInteraction(npcInteraction);
-  api.onCustomEvent("npc-dialogue:line", handleLine);
-  api.onCustomEvent("npc-dialogue:action", handleAction);
-  api.onCustomEvent("npc-dialogue:menu", handleMenu);
-  api.onCustomEvent("npc-dialogue:choice", handleChoice);
-  api.onCustomEvent("npc-dialogue:hook", startHook);
+  api.onNpcInteraction(talkTo);
+  talks.listen("npc-dialogue:line", handleLine);
+  talks.listen("npc-dialogue:action", handleAction);
+  talks.listen("npc-dialogue:menu", handleMenu);
+  talks.listen("npc-dialogue:choice", handleChoice);
+  talks.listen("npc-dialogue:hook", startHook);
+  talks.holdAll();
   api.onCustomEvent("interface:closed", letterClosed);
 
   /** The footprints' box (t1642) as the dump writes it. */
