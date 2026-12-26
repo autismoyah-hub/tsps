@@ -412,8 +412,8 @@ class Raid {
     }
     // Another raid may still have to put them outside: that move doesn't take them anywhere else.
     const onWay = leaving.has(player) ? () => true : onTheWay(player);
-    // Held still, something else has them: the Ectophial's pour, before its teleport.
-    const coming = () => onWay() && !taken(player) && player.getMovementQueue?.().isMovementBlocked?.() !== true;
+    // Held still, something else has them: the Ectophial's pour, before its teleport. So has a forced movement, which lands.
+    const coming = () => onWay() && !taken(player) && player.getForceMovement?.() == null && player.getMovementQueue?.().isMovementBlocked?.() !== true;
     if (!this.map) {
       this.buildFor(player, FIRST_ENTRY, coming);
       return;
@@ -800,7 +800,7 @@ class Raid {
     }
     reloading.add(player);
     party.raid = new Raid(party);
-    party.raid.buildFor(player, RELOAD, () => onWay() && !taken(player) && this.map.contains(player.getLocation()), this);
+    party.raid.buildFor(player, RELOAD, () => onWay() && !taken(player) && player.getForceMovement?.() == null && this.map.contains(player.getLocation()), this);
   }
 
   // ---------------------------------------------------------------- deaths
@@ -911,6 +911,7 @@ class Raid {
 
   /** The area noticed a raider leaving (a logout, or a move it didn't make itself). */
   playerLeftArea(player, logout) {
+    this.stopMovement(player);
     if (!this.players.has(player)) {
       // Let go by the raid but not yet moved out (the fade): a logout saves them outside, not on the map.
       if (leaving.delete(player) && logout && this.map?.contains?.(player.getLocation())) player.moveTo(Shared.loc(Shared.OUTSIDE));
@@ -981,10 +982,17 @@ class Raid {
     if (!raidOf(player)) player.setAttribute(Shared.ATTR.INSIDE, null);
   }
 
+  /** A forced movement lands on the tile it set off for, wherever its player is by then: one begun on this map ends with their time on it. */
+  stopMovement(player) {
+    const start = player.getForceMovement?.()?.getStart();
+    if (start && this.map?.contains?.(start)) player.setForceMovement(null);
+  }
+
   /** Out to Mount Quidamortem from a raid that has let them go, if they are still on its map. */
   putOut(player) {
     this.keepRaidItems(player);
     movedOut(player);
+    this.stopMovement(player);
     this.hideRaidHud(player);
     if (!this.map?.contains?.(player.getLocation())) return;
     this.map.leave(player, false);
@@ -1024,6 +1032,7 @@ class Raid {
       Shared.fadeMove(player, () => {
         this.keepRaidItems(player);
         movedOut(player);
+        this.stopMovement(player);
         if (this.map?.contains?.(player.getLocation())) this.map.leave(player, false);
         player.moveTo(Shared.loc(Shared.OUTSIDE));
         this.hideRaidHud(player);

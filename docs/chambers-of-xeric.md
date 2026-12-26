@@ -96,7 +96,7 @@ The rooms' set-up is covered by `server/tests/chambers-of-xeric.test.cjs`. A who
    The recording has no line about the raid being constructed in its 17 builds, so there is none. It shows nobody entering a raid that already stands: that way in keeps its timing (the fade on the click, inside a tick later).
 
    Nor does it show who else is told: the rest of the party on the mountain gets the invitation as the player the raid is built for lands, the leader or not, and again on the click of each who enters a raid that already stands, even if they then don't get in (ours).
-4. A player who dies between the click and being let in stays where they fell, and one who teleports goes where the teleport takes them, as on the other ways in. Neither is in the raid. Their party is still theirs. While anyone else is inside or on their way, a leader's place is kept for them (ours). Clicking Enter again changes nothing. If whoever the raid is being built for logs out or leaves the channel and nobody else is in, it closes.
+4. A player who dies between the click and being let in stays where they fell, and one who teleports goes where the teleport takes them, as on the other ways in. Neither is in the raid. Nor is one whom a forced movement has just then, also when the raid already stands: it ends where it was going (ours). Their party is still theirs. While anyone else is inside or on their way, a leader's place is kept for them (ours). Clicking Enter again changes nothing. If whoever the raid is being built for logs out or leaves the channel and nobody else is in, it closes.
 
 ## The raid
 
@@ -117,7 +117,8 @@ The rooms' set-up is covered by `server/tests/chambers-of-xeric.test.cjs`. A who
 **Reload** (the first room's steps, 2528): before the raid begins, the leader can generate a new layout ("Reload the raid to generate a new layout?"). Anyone else inside is put out (Wiki), a tick after the answer. The leader goes from one raid straight into the next and is never outside, the same 16 times (t471-686): the screen goes black with the answer (`948 [0, 255, 0, 0, 50]`), 2 ticks later they are on the new raid's start tile with "Inviting party..." and no entry sound, a tick later the overlay and tab open again, and the tab's counts come back 8 ticks after they are inside.
 - In those 2 ticks the leader can't teleport or drop anything (ours). Whoever else a reload or a raid's end puts out can still teleport.
 - What the leader, or anyone else a raid's end puts out, holds of the raid's stays in that raid, also when they take it up before they are out. A save made before they are out puts them outside at login, without it (ours).
-- A leader who dies in them gets up on Mount Quidamortem with everything, one who logs out is saved there, and one who leaves the channel is put out there (ours: no public recording).
+- A leader who dies in them gets up on Mount Quidamortem with everything, one who logs out is saved there, and one who leaves the channel, or whom a forced movement has as the new raid would take them in, is put out there (ours: no public recording).
+- A forced movement that began on a raid's map doesn't land once its player is off that map, put out or moved away; one that began elsewhere does (ours).
 
 The answer to the Reload question, and to the party tab's "Begin the raid.", counts only from whoever leads the party at that moment, still in that raid.
 
