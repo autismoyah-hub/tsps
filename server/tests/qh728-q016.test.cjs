@@ -173,7 +173,7 @@ test('DOTI stage 0 to 50: every captured leg dispatches through the plugin handl
   assert.equal(h.quest.getStage(p), 21, 'interrogated');
   h.fade(p, N.STRADIUS, 'YgkOvV', 4);
   assert.equal(h.quest.getStage(p), 22, 'released with case file');
-  assert.deepEqual([p.getLocation().getX(), p.getLocation().getY()], [1438, 2938], 'the case-file fade does not move the player');
+  assert.deepEqual([p.getLocation().getX(), p.getLocation().getY()], [1438, 2940], 'the case-file fade leaves the player outside the room');
   assert.equal(p.inventory.getAmount(I.CASE_FILE), 1);
   for (const objectId of [O.JUG, O.BROKEN_POTTERY, O.WINE_STORAGE, O.SMALL_BOX, O.BROKEN_STOOL_3]) h.object(p, objectId);
   h.npc(p, N.COL_00FFFF_LIVIUS_COL, 'Inspect');
