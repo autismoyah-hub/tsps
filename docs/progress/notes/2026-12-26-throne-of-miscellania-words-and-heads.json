@@ -1,0 +1,9 @@
+{
+  "item": "Quests/Throne of Miscellania",
+  "note": "2026-12-26, branch fix/throne-of-miscellania-rsprox-parity: 191 lines of the quest have the chat head live sends, the sung verses keep their rows, and the king asks whether Sigrid is convinced before he is shown the treaty (rsprox.com recording f239706f20b8484bb5f80e85bd0a026c (rev 243, normal world 459, 2026-12-20); d98bfe20477840fa9c9db1ea475d37e3 for the ceremony; 7077741c4fef4651b3aa9f4692a20b6e, normal world 405, 2026-12-25, for talks after the quest). Prince Brand's courtship is unrecorded and keeps the default heads. Verified by server/tests/throne-of-miscellania-recording.test.cjs, which plays the route against the recorded lines.",
+  "implementedIn": [
+    "server/plugins/quests/throneofmiscellania/ChatHeads.ThroneOfMiscellania.js",
+    "server/plugins/quests/data/throne-of-miscellania-chatheads.json",
+    "server/tests/throne-of-miscellania-recording.test.cjs"
+  ]
+}
