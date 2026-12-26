@@ -28,6 +28,7 @@
  * Words are the transcript's (npc-dialogues.json "Wanted!"); heads' animations come from
  * data/chathead-animations.json, which holds this capture's lines.
  */
+const PlayerHitSounds = require("../../combat/PlayerHitSounds.plugin");
 const { createQuestScenes } = require("../QuestScenes");
 const HEAD_ANIMATIONS = require("../data/chathead-animations.json");
 
@@ -76,6 +77,7 @@ const KNIGHT_OFFSETS = [[2, -1], [1, -1]];
 const DORGESHUUN_SOLUS = [3316, 9612];
 
 const CAMELOT = [2756, 3479, 0];
+const FLAMES_LEAVE = 10;
 const FALADOR_CASTLE = [2971, 3338, 0];
 const DORGESHUUN_ESCAPE = [[3315, 9613], [3308, 9613], [3307, 9614], [3306, 9614], [3306, 9616], [3305, 9616],
   [3305, 9617], [3304, 9618], [3302, 9618]];
@@ -471,13 +473,16 @@ module.exports = function createWantedScenes(api, recordedLines, hooks) {
   }
 
   /**
-   * Flames of Zamorak at the fourth stop: "a high percentage of your current Hitpoints", never
-   * fatal (Wiki quick guide). Ours: 85%, rounded up, which is the capture's 59 from 69 (tick 3290).
+   * Flames of Zamorak at the fourth stop: every recorded hit left 10 Hitpoints: 59 from 69 (capture tick 3290), 64 from 74
+   * (recording 8f6aed1f, tick 807) and 63 (recording ded1bb52, tick 1141), each with the player's hurt voice (518, 521). That it
+   * leaves 10 from any other number is inferred; the Wiki's quick guide calls it a percentage and never fatal. No recording has a
+   * player with 10 or fewer; ours: they are not hit at all, not even for 0.
    */
   function flames(player) {
-    const current = player.getHitpoints();
-    const damage = Math.max(0, Math.min(current - 1, Math.ceil(current * 0.85)));
+    const damage = player.getHitpoints() - FLAMES_LEAVE;
+    if (damage <= 0) return;
     player.addTickHit(player.decrementHealth(new HitDamage(damage, HitMask.RED)));
+    PlayerHitSounds.playOwnHurtSound(player);
   }
 
   function finish(player, state) {
