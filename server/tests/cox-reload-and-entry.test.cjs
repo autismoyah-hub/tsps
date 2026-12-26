@@ -6,6 +6,7 @@
 const cox = require("./helpers/cox-party.cjs");
 const assert = require("node:assert/strict");
 const { before, test } = require("node:test");
+const { World } = require("../dist/game/World");
 const { PlayerSession } = require("../dist/net/PlayerSession");
 const Protocol = require("../dist/net/protocol/ClientProtocol");
 
@@ -73,6 +74,17 @@ async function ask(party, leader) {
   await cox.clickObject(leader, steps, "Reload");
   cox.until(() => leader.player.getPacketSender().isChatboxInterface(OPTIONS));
 }
+/** Beside the mountain's entrance, warned, in a party whose raid is not built yet. */
+async function atEntrance(t) {
+  const { party, clients: [leader] } = await cox.party(t, 1, { begin: false });
+  party.raid.destroy("empty");
+  cox.ticks(6);
+  leader.player.setAttribute(cox.Shared.ATTR.WARNED, true);
+  const { MapObjects } = require("../dist/game/entity/impl/object/MapObjects");
+  const door = MapObjects.getObjectsAt(new cox.core.Location(1232, 3573, 0), null).find((found) => found.getId() === cox.Shared.OBJECT.ENTRANCE);
+  cox.place(leader, cox.beside({ map: null }, door));
+  return { party, leader, door };
+}
 /** "Yes, reload the raid.": the next World tick answers it. */
 const answer = ({ connection }) => connection.dispatch([{ type: "dialogue_continue", widgetId: (OPTIONS << 16) | 1, childIndex: 1 }]);
 
@@ -84,13 +96,7 @@ function assertOut(client, party, old, message) {
 }
 
 test("rsprox 2528 t421-431: the entry a raid is built for", async (t) => {
-  const { party, clients: [leader] } = await cox.party(t, 1, { begin: false });
-  party.raid.destroy("empty");
-  cox.ticks(6);
-  leader.player.setAttribute(cox.Shared.ATTR.WARNED, true);
-  const { MapObjects } = require("../dist/game/entity/impl/object/MapObjects");
-  const door = MapObjects.getObjectsAt(new cox.core.Location(1232, 3573, 0), null).find((found) => found.getId() === cox.Shared.OBJECT.ENTRANCE);
-  cox.place(leader, cox.beside({ map: null }, door));
+  const { party, leader, door } = await atEntrance(t);
   await cox.clickObject(leader, door, "Enter");
   leader.lines.length = 0;
   const seen = {};
@@ -267,4 +273,46 @@ test("someone who enters the new raid first keeps it when its leader logs out on
   await cox.logout(leader);
   cox.ticks(6);
   assert.deepEqual([raid.destroyed, names(raid), inside(raid, second), old.map.isDestroyed()], [false, [second.name], true, true]);
+});
+
+test("a raid item taken in a reload's two ticks doesn't get out, whatever stops the reload", async (t) => {
+  const leave = { type: "friends_chat_action", action: { action: "leave" } };
+  for (const [how, packets, stop] of [
+    ["leaves the channel", [leave], async () => {}],
+    ["is moved away", [], async ({ player }) => player.moveTo(new cox.core.Location(3213, 3424, 0))],
+  ]) {
+    const { raid: old, party, leader } = await asked(t);
+    cox.give(leader, RAID_ITEM);
+    await answer(leader);
+    cox.ticks(1); // the raid's own copy lies at their feet now
+    const [x, y] = cox.at(leader);
+    await leader.connection.dispatch([{ type: "ground_item_action", itemId: RAID_ITEM, x, y, option: "Take" }, ...packets]);
+    cox.ticks(1);
+    assert.equal(cox.amount(leader, RAID_ITEM), 1, `${how}: taken up`);
+    await stop(leader);
+    cox.ticks(16);
+    assert.deepEqual([cox.amount(leader, RAID_ITEM), cox.amount(leader, WHIP), marked(leader), old.map.isDestroyed(), !party.raid], [0, 1, false, true, true], how);
+    const at = cox.at(leader);
+    await cox.logout(leader);
+    const back = cox.comeBack(leader);
+    assert.deepEqual([cox.amount(back, RAID_ITEM), cox.amount(back, WHIP), cox.at(back)], [0, 1, at], `${how}: saved`);
+  }
+});
+
+test("a raid item taken by someone else as a reload puts them out stays in the old raid", async (t) => {
+  const { raid: old, party, leader, clients: [, second] } = await asked(t, 2);
+  cox.give(second, WHIP);
+  cox.give(second, RAID_ITEM);
+  // The leader's answer drops it, and the second's own click on the same tick takes it up.
+  t.after(() => { World.nextPlayerOrderShuffleCycle = 0; });
+  World.playerProcessOrder = [...new Set([leader.player, second.player, ...World.playerProcessOrder])];
+  World.nextPlayerOrderShuffleCycle = Infinity;
+  await answer(leader);
+  const [x, y] = cox.at(second);
+  await second.connection.dispatch([{ type: "ground_item_action", itemId: RAID_ITEM, x, y, option: "Take" }]);
+  cox.ticks(1);
+  assert.equal(cox.amount(second, RAID_ITEM), 1, "taken up");
+  cox.ticks(8);
+  assertOut(second, party, old, "the other");
+  assert.deepEqual([cox.amount(second, RAID_ITEM), cox.amount(second, WHIP)], [0, 1]);
 });
