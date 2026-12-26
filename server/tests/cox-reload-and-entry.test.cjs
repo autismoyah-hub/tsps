@@ -316,3 +316,55 @@ test("a raid item taken by someone else as a reload puts them out stays in the o
   assertOut(second, party, old, "the other");
   assert.deepEqual([cox.amount(second, RAID_ITEM), cox.amount(second, WHIP)], [0, 1]);
 });
+
+/** A shove one tile east that lands five ticks from now. */
+function shove({ player }) {
+  const { ForceMovement } = require("../dist/game/model/ForceMovement");
+  const { ForceMovementTask } = require("../dist/game/task/impl/ForceMovementTask");
+  const { TaskManager } = require("../dist/game/task/TaskManager");
+  const { Location } = cox.core;
+  TaskManager.submit(new ForceMovementTask(player, 5, new ForceMovement(player.getLocation().clone(), new Location(1, 0, 0), 0, 150, 1, 819)));
+}
+
+test("a forced movement under way at the entrance ends outside, and nobody is taken in", async (t) => {
+  for (const wait of [1, 2]) {
+    const { party, leader, door } = await atEntrance(t);
+    await cox.clickObject(leader, door, "Enter");
+    cox.ticks(wait);
+    const { raid } = party;
+    const [x, y, z] = cox.at(leader);
+    shove(leader);
+    run(leader, 16);
+    assert.deepEqual(cox.at(leader), [x + 1, y, z], `${wait} ticks after the click`);
+    assert.deepEqual([marked(leader), raid.destroyed, leader.player.getForceMovement() == null], [false, true, true]);
+    assert.equal(ticksOf(leader, Protocol.encodeWidgetCloseSub(SLOT)).length, wait === 2 ? 1 : 0, "the black goes if it came");
+    await cox.clickObject(leader, door, "Enter");
+    cox.until(() => party.raid && inside(party.raid, leader));
+  }
+});
+
+test("a forced movement under way in a reload's two ticks doesn't land: the leader is put out", async (t) => {
+  for (const wait of [1, 2]) {
+    const { raid: old, party, leader } = await asked(t);
+    await answer(leader);
+    cox.ticks(wait);
+    const { raid } = party;
+    shove(leader);
+    const tiles = [];
+    run(leader, 16, () => tiles.push(cox.at(leader).join()));
+    assertOut(leader, party, old, `${wait} ticks after the answer`);
+    const { x, y, z } = cox.Shared.OUTSIDE;
+    assert.deepEqual([...new Set(tiles.slice(2))], [`${x},${y},${z}`], "and stays there");
+    assert.deepEqual([raid.destroyed, leader.player.getForceMovement() == null, cox.amount(leader, WHIP)], [true, true, 1]);
+  }
+});
+
+test("a forced movement of someone a reload puts out doesn't land either", async (t) => {
+  const { raid: old, party, leader, clients: [, second] } = await asked(t, 2);
+  await answer(leader);
+  cox.ticks(1);
+  shove(second);
+  cox.ticks(16);
+  assertOut(second, party, old, "the other");
+  assert.deepEqual(cox.at(second), [cox.Shared.OUTSIDE.x, cox.Shared.OUTSIDE.y, cox.Shared.OUTSIDE.z]);
+});

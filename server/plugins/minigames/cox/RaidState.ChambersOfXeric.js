@@ -412,8 +412,8 @@ class Raid {
     }
     // Another raid may still have to put them outside: that move doesn't take them anywhere else.
     const onWay = leaving.has(player) ? () => true : onTheWay(player);
-    // Held still, something else has them: the Ectophial's pour, before its teleport.
-    const coming = () => onWay() && !taken(player) && player.getMovementQueue?.().isMovementBlocked?.() !== true;
+    // Held still, something else has them: the Ectophial's pour, before its teleport. So has a forced movement, which lands.
+    const coming = () => onWay() && !taken(player) && player.getForceMovement?.() == null && player.getMovementQueue?.().isMovementBlocked?.() !== true;
     if (!this.map) {
       this.buildFor(player, FIRST_ENTRY, coming);
       return;
@@ -802,7 +802,7 @@ class Raid {
     // Saved in these ticks, they are put outside at login.
     player.setAttribute(Shared.ATTR.INSIDE, true);
     party.raid = new Raid(party);
-    party.raid.buildFor(player, RELOAD, () => onWay() && !taken(player) && this.map.contains(player.getLocation()), this);
+    party.raid.buildFor(player, RELOAD, () => onWay() && !taken(player) && player.getForceMovement?.() == null && this.map.contains(player.getLocation()), this);
   }
 
   // ---------------------------------------------------------------- deaths
@@ -989,6 +989,8 @@ class Raid {
     this.hideRaidHud(player);
     player.setAttribute(Shared.ATTR.INSIDE, null);
     if (!this.map?.contains?.(player.getLocation())) return;
+    // A forced movement under way would land them on a tile of the old map.
+    player.setForceMovement?.(null);
     this.map.leave(player, false);
     player.moveTo(Shared.loc(Shared.OUTSIDE));
   }
@@ -1024,6 +1026,7 @@ class Raid {
       Shared.fadeMove(player, () => {
         this.keepRaidItems(player);
         movedOut(player);
+        player.setForceMovement?.(null);
         if (this.map?.contains?.(player.getLocation())) this.map.leave(player, false);
         player.moveTo(Shared.loc(Shared.OUTSIDE));
         this.hideRaidHud(player);
