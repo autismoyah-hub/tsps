@@ -25,9 +25,9 @@ async function setup() {
 const hunt = (position, { at, destination, pending = 0 }) => stand({
   at, stage: S.HUNT, items: [COMMORB], attributes: { "quest.wanted.mission": position, "wanted:destination": destination, "wanted:pending-destination": pending },
 });
-/** The scene of a stop, `ticks` after its scan. */
-async function scanned(position, ticks) {
-  const f = hunt(Number(position), STOPS[position]);
+/** The scene of a stop, `ticks` after its scan, with the clue to `pending`. */
+async function scanned(position, ticks, pending = STOPS[position].pending) {
+  const f = hunt(Number(position), { ...STOPS[position], pending });
   await orb("Scan")(f);
   f.from = f.tick;
   h.ticks(f, ticks);
