@@ -40,7 +40,8 @@ test("the four of them, her growl, a bark every six ticks, and the second outlaw
   assert.ok(answers.every(([, words]) => PLEAS.includes(words)));
   assert.deepEqual(spot(own(f, DOG)), [3135, 3474], "she stands before him");
   assert.deepEqual(spot(second), [3135, 3475], "he stays where he is");
-  assert.ok(Math.min(...worst) >= second.getMaxHitpoints() - 2, "bitten for two at most");
+  assert.ok(Math.min(...worst) >= 18, `bitten for ${20 - Math.min(...worst)} at most`);
+  assert.deepEqual([own(f, FIRST).getMaxHitpoints(), second.getMaxHitpoints()], [20, 20]);
   assert.equal(own(f, FIRST).getCombat().getTarget(), f.player, "the first outlaw is the player's to fight");
   assert.deepEqual(f.log.filter(([at, kind, id]) => at >= zero && kind === "synth" && id === 12127).map(([at]) => at - zero), [1]);
 });
@@ -54,6 +55,13 @@ test("the second outlaw is let be once the player turns on him, and she goes on 
   live(f, 24);
   assert.equal(said(f, SECOND, from).length, 0);
   assert.equal(said(f, DOG, from).filter(([, words]) => words === "Bark bark").length, 4);
+});
+
+test("the outlaws' swings and parries are the recorded ones", () => {
+  for (const id of [FIRST, SECOND]) {
+    const definition = core.NpcDefinition.forId(id);
+    assert.deepEqual([definition.getAttackAnim(), definition.getDefenceAnim(), definition.getDeathAnim()], [390, 388, 836]);
+  }
 });
 
 test("both beaten, in either order and whatever gets the kill: the scene begins as the last one's body goes", async () => {

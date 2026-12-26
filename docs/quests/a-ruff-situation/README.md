@@ -60,7 +60,7 @@ client has the quest done at once, the real shelter two ticks on, and the reward
 
 **The fight** (A t3164, B t1483). The first outlaw comes for the player. The dog takes on the second, who stays put until the
 player attacks him: she barks every 6 ticks, and 2 ticks after a bark he is hit for 0 to 2, says something and is soon whole
-again.
+again. Both have 20 Hitpoints, attack with 390 and parry with 388; hit 3533, attack 2500, death 3532.
 
 **Around it.** Talia's introduction sets varbit 15911 as she asks for someone worldly. The dog follows (varps 447 and 448) from
 stage 55 until the goblins are gone at 70, with neither 15897 nor 15898 set. The guard is by the bank at stages 15 to 30 and

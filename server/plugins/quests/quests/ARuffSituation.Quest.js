@@ -7,6 +7,7 @@ module.exports = function registerARuffSituationQuest(api) {
     Animation, CountdownTask, DialogueChainBuilder, ItemStatementDialogue, Task, TaskManager,
     ItemIdentifiers,
     Location,
+    NpcDefinition,
     NpcIdentifiers,
     Skill,
     World,
@@ -1223,6 +1224,13 @@ module.exports = function registerARuffSituationQuest(api) {
     ];
   }
 
+  /** Both outlaws' as recorded: 20 Hitpoints, a sword's slash and its parry. */
+  const OUTLAW_COMBAT = { hitpoints: 20, attackAnim: 390, defenceAnim: 388 };
+
+  function atStartup() {
+    for (const id of OUTLAW_BITS.keys()) Object.assign(NpcDefinition.forId(id), OUTLAW_COMBAT);
+  }
+
   function grantReward(player) {
     player.getSkillManager().addExperiences(Skill.CRAFTING, 1000);
   }
@@ -1282,5 +1290,6 @@ module.exports = function registerARuffSituationQuest(api) {
   api.onPlayerLogout(handleLogout);
   scenes.register();
   talk.register(); // after the quest's own line and action handlers
+  api.onServerStartup(atStartup);
   api.onPlayerDisconnect(handleLogout);
 };
