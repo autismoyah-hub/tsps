@@ -625,6 +625,16 @@ module.exports = function registerHeroesQuest(api) {
   const BLAMISH_OIL_LEVEL = 25;
   const BLAMISH_OIL_XP = 80;
 
+  /** Turns the two items used on each other into what they make, in the slots clicked. */
+  function swap({ player, usedItemId, usedItemSlot, usedWithItemId, usedWithItemSlot }, made) {
+    const inventory = player.getInventory(), into = new Map(made);
+    const pair = [[usedItemSlot, usedItemId], [usedWithItemSlot, usedWithItemId]];
+    if (!pair.every(([slot, id]) => inventory.getItems()[slot]?.getId() === id)) return false;
+    for (const [slot, id] of pair) inventory.setItem(slot, new Item(into.get(id), 1));
+    inventory.refreshItems();
+    return true;
+  }
+
   /** Blamish slime + unfinished harralander potion -> blamish oil. */
   function handleSlimeOnPotion(event) {
     const ids = [event.usedItemId, event.usedWithItemId];
@@ -638,14 +648,12 @@ module.exports = function registerHeroesQuest(api) {
       Herblore.mesbox(player, `You need a Herblore level of ${BLAMISH_OIL_LEVEL} to combine those.`);
       return;
     }
-    // Pt1 ticks 276-277: the slime's jar comes back as a sample bottle, the potion becomes the
-    // oil, and a filtered "You mix the slime into your potion." with the mixing animation (363).
-    take(player, BLAMISH_SLIME);
-    take(player, HARRALANDER_UNF);
-    give(player, BLAMISH_OIL);
-    player.getInventory().forceAdd(player, new Item(SAMPLE_BOTTLE, 1));
+    // Pt1 ticks 276-277, 41b tick 603: the slime's jar comes back as a sample bottle and the potion becomes the oil, each in
+    // its own slot, and a filtered "You mix the slime into your potion." with the mixing animation (363) and sound.
+    if (!swap(event, [[HARRALANDER_UNF, BLAMISH_OIL], [BLAMISH_SLIME, SAMPLE_BOTTLE]])) return;
     player.getSkillManager().addExperiences(Skill.HERBLORE, BLAMISH_OIL_XP);
     Herblore.spam(player, "You mix the slime into your potion.");
+    Herblore.sound(player, Herblore.MIX_SOUND);
     player.performAnimation(new api.core.Animation(363));
   }
 
@@ -654,13 +662,11 @@ module.exports = function registerHeroesQuest(api) {
     const ids = [event.usedItemId, event.usedWithItemId];
     if (!ids.includes(BLAMISH_OIL) || !ids.includes(FISHING_ROD)) return;
     const { player } = event;
-    // Pt1 tick 284: the rod becomes the oily rod, the oil's vial is kept, and an item box shows the oily rod.
-    take(player, BLAMISH_OIL);
-    take(player, FISHING_ROD);
-    give(player, OILY_ROD);
-    player.getInventory().forceAdd(player, new Item(VIAL, 1));
-    talks.showBox(player, new ItemStatementDialogue(0, OILY_ROD, "You rub the oil into the fishing rod."));
     event.handled = true;
+    // Pt1 tick 284, 41b tick 607: the rod becomes the oily rod and the oil its vial, each in its own slot, and an item box
+    // shows the oily rod.
+    if (!swap(event, [[FISHING_ROD, OILY_ROD], [BLAMISH_OIL, VIAL]])) return;
+    talks.showBox(player, new ItemStatementDialogue(0, OILY_ROD, "You rub the oil into the fishing rod."));
   }
 
   /**
