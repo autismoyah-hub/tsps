@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Shadow of the Storm",
+  "note": "2026-12-26, branch fix/shadow-of-the-storm-rsprox-parity: each of the 139 lines that rsprox.com 6fda120df59944eb819955286a075c63 and db1de8c79abf40dcbc4a6e81251646b3 hold has its recorded chat animation. Every line used to have the default. A line neither has keeps it.",
+  "implementedIn": [
+    "server/plugins/quests/shadowofthestorm/ChatHeads.ShadowOfTheStorm.js"
+  ]
+}

@@ -55,6 +55,7 @@ module.exports = function registerShadowOfTheStormQuest(api) {
   const { createQuestScenes, holdSceneClicks } = require("../QuestScenes");
   const { ownsAnywhere } = require("../OwnedItems.Quests");
   const Talks = require("../shadowofthestorm/Talk.ShadowOfTheStorm")(api);
+  const setHead = require("../shadowofthestorm/ChatHeads.ShadowOfTheStorm");
 
   const PAGE = "Shadow of the Storm";
   const GOLEM_PAGE = "Clay golem";
@@ -2285,6 +2286,7 @@ module.exports = function registerShadowOfTheStormQuest(api) {
   function fillTranscriptText(event) {
     if (!event?.player || typeof event.text !== "string") return;
     if (!OWN_NPC_IDS.has(event.npcId)) return;
+    setHead(event);
     const isPlayerLine = typeof event.step?.player === "string";
     if (!isPlayerLine) {
       const head = chatheadFor(event);
@@ -2333,8 +2335,10 @@ module.exports = function registerShadowOfTheStormQuest(api) {
     if (spokenBy(event, MATTHEW_NPC_IDS) && /^\*gulp\* +/.test(text)) event.boxes = [text.replace(/^\*gulp\* +/, "*gulp*<br><br>")];
     // Rev 243, 6fda120d t3277 and db1de8c7 t13737: with the dyed sword the two are one line.
     if (isPlayerLine && MATTHEW_NPC_IDS.has(event.npcId) && hasDyedSilverlight(event.player)) {
-      if (text === DEMON_LINE) text = `${DEMON_LINE} ${SWORD_LINE}`;
-      else if (text === SWORD_LINE) { event.skip = true; return; }
+      if (text === DEMON_LINE) {
+        event.text = text = `${DEMON_LINE} ${SWORD_LINE}`;
+        setHead(event);
+      } else if (text === SWORD_LINE) { event.skip = true; return; }
     }
     // Rev 243, 6fda120d t4331 and db1de8c7 t14059.
     if (spokenBy(event, BADDEN_NPC_IDS) && text === "All right!") text = "Alright!";
