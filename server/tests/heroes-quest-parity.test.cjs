@@ -20,7 +20,7 @@ const NPC = {
 let I, core;
 before(async () => {
   h.key = "heroes_quest";
-  await h.setup([[2904, 3511], [3246, 9780], [2793, 3189], [3014, 3225], [3186, 3385], [2812, 3171], [3222, 3218], [2849, 3386]], { definitions: true });
+  await h.setup([[2904, 3511], [3246, 9780], [2793, 3189], [3014, 3225], [3186, 3385], [2812, 3171], [3222, 3218], [2849, 3386], [2774, 3192]], { definitions: true });
   core = h.core;
   I = core.ItemIdentifiers;
 });
@@ -226,3 +226,47 @@ test("a shop opened from a talk stays open: Gerrant's and Alfonse's", async (t) 
     assert.equal(h.shown(f), null);
   }
 });
+
+// --- Scarface Pete's mansion with a partner -------------------------------------------------------------
+
+const { MapObjects } = require("../dist/game/entity/impl/object/MapObjects");
+const locsAt = (x, y) => MapObjects.getObjectsAt(new core.Location(x, y, 0), null).map((o) => [o.getId(), o.getFace()]);
+const tileOf = (f) => [f.player.getLocation().getX(), f.player.getLocation().getY()];
+/** One tick of the whole world, which reads each player's clicks in their turn. */
+function together(...fs) {
+  for (const f of fs) {
+    f.tick++;
+    f.player.getSession().setTurnPacketProcessor(() => f.connection.processTurnPackets());
+  }
+  core.World.process();
+}
+/** Two ticks in the world first: a click before that is lost. */
+const settle = (...fs) => { together(...fs); together(...fs); fs.forEach(clear); };
+const clickLoc = (f, id, x, y) => f.connection.dispatch([{ type: "object_option", id, x, y, clickType: 1 }]);
+const INVISWALL = 38848, LEAF = 1542;
+
+for (const [name, id, [x, y, face], [leafX, leafY, leafFace], from, to, back, carried] of [
+  ["Garv's front door (138 t368-370, t521-523, t651-653)", 2627, [2774, 3187, 1], [2774, 3188, 2], [2774, 3187], [2774, 3188], [2774, 3187]],
+  ["the treasure room's door (138 t617-619, t639-641)", 2621, [2764, 3197, 0], [2763, 3197, 1], [2763, 3197], [2764, 3197], [2763, 3197], "GRIPS_KEYRING"],
+]) {
+  test(`${name}: the open leaf for two ticks, for everyone, and the wall stays for the others`, async (t) => {
+    const f = actor(t, { at: [...from, 0], gang: BLACK_ARM, stage: 11, items: carried ? [I[carried]] : [] });
+    const watcher = actor(t, { at: [2778, 3186, 0], stage: 5 });
+    settle(f, watcher);
+    for (const goal of [to, back]) {
+      clear(f);
+      await clickLoc(f, id, x, y);
+      let opened = 0;
+      for (let i = 0; i < 8; i++) {
+        together(f, watcher);
+        if (!locsAt(leafX, leafY).some(([loc, turn]) => loc === LEAF && turn === leafFace)) continue;
+        opened++;
+        assert.ok(locsAt(x, y).some(([loc, turn]) => loc === INVISWALL && turn === face), "the wall stands in the doorway");
+      }
+      assert.equal(opened, 2);
+      assert.deepEqual(tileOf(f), goal);
+      assert.ok(locsAt(x, y).some(([loc, turn]) => loc === id && turn === face), "closed again");
+      assert.deepEqual(f.calls.filter((c) => c.name === "sendSoundEffect").map((c) => c.args[0]).filter((sound) => sound === 62), [62], "door_open, once");
+    }
+  });
+}
