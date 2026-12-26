@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Regicide",
+  "note": "2026-12-26, branch fix/regicide-rsprox-parity: Idris now appears 33 ticks after the player comes out of the cave, wherever in the forest they have walked to by then, instead of about five. The ambush holds the interface from his arrival to the scouts' last line."
+}
