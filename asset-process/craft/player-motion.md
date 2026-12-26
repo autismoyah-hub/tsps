@@ -47,7 +47,7 @@ Holds: 3 or 4 cycles, 1 to 2 in the blow, 4 to 20 after it. The blow falls at 35
 7. **Home in a sixth of the clip,** straight from the last held pose.
 8. The oldest (dragon longsword, battleaxe, mace) are one arm and nothing else. Do not copy those: judges pick them too.
 
-**Judged:** `osrs.py lineup FOLDER OUT --special [--swap turn]` puts ours among three real ones of the same hold (one hand, two hands, a pole), all in the same clothes; `--attack` a plain blow. Found: the key 3 of 6, the sting 2 of 4, the stranger's Haul 2 of 4; a real one in their places 1 of 6. *Against:* 20 answers, none surer than 55, and the Soulreaper axe's own special was picked 3 times of 6.
+**Judged until 26 December, by a question that is blind for movement (`craft/blind.md`):** `osrs.py lineup FOLDER OUT --special [--swap turn]` puts ours among three real ones of the same hold (one hand, two hands, a pole), all in the same clothes; `--attack` a plain blow. Found: the key 3 of 6, the sting 2 of 4, the stranger's Haul 2 of 4; a real one in their places 1 of 6. *Against:* 20 answers, none surer than 55, and the Soulreaper axe's own special was picked 3 times of 6.
 
 ## The joints
 

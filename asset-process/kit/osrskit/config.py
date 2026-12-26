@@ -47,7 +47,7 @@ def maybe(key):
     except SystemExit: return None
 
 
-OURS = ('looked', 'overlays', 'cells', 'moments', 'real', 'ui-views', 'shot_*', 'icon_*', 'room_*.json', 'room_*.png', 'fight_*.json', '_beside.json')          # what the kit draws again by itself when it is gone
+OURS = ('looked', 'pair-checks', 'overlays', 'cells', 'moments', 'real', 'ui-views', 'shot_*', 'icon_*', 'room_*.json', 'room_*.png', 'fight_*.json', '_beside.json')          # what the kit draws again by itself when it is gone
 
 
 def inside():

@@ -3,7 +3,7 @@
 Read `METHOD.md` first. Rooms: `craft/room.md`. "Found 3 of 8" is explained in `START.md`.
 
     osrs.py scenery look FOLDER [--versus OLD] [--peers ID,ID|none]     every side x3, and at play size with a player on a light and a dark floor
-    osrs.py scenery film FOLDER idle PEER          osrs.py scenery check FOLDER          osrs.py lineup FOLDER OUT
+    osrs.py scenery film FOLDER idle PEER          osrs.py scenery check FOLDER          osrs.py pair OLD NEW OUT
 
 FOLDER is ONE piece with its `asset.json`. Worked examples in `trials/2026-12-23-things/pieces/`: `jar` (plain), `smoker` (a station: three states, moves), `head` (for a boss's hall), `wheel` (a machine).
 

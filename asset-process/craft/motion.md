@@ -12,7 +12,7 @@ Read `METHOD.md` and the chapter of your creature first. One client cycle is 20 
 3. **The attack, whole from a real one:** `strike` on four legs, `blow` on two. It is the clip that gives ours away.
 4. **For a boss** the warnings and specials, with `onto` laid under your own keys; `cast` for what he lets go.
 5. **Being hit** (clip `block`) and **death** (`fall`, or `lay` for an odd body).
-6. `osrs.py motion X attack PEER SEQ` for each clip beside a real one, `osrs.py check X`, then `osrs.py lineup X OUT --attack` (`craft/blind.md`).
+6. `osrs.py motion X attack PEER SEQ` for each clip beside a real one, `osrs.py check X`, then the new clip against the old one: `osrs.py pair OLD NEW OUT --clip attack` (`craft/blind.md`).
 
 `R` is the skeleton, `s` the skin; `idle(0)` is your own function that returns the idle pose at a cycle. At work: `examples/ferryman/clips.py`, `examples/cairnback/build.py`.
 

@@ -11,7 +11,7 @@ Read `METHOD.md` first. **Do not model a body, and do not repaint a finely paint
 3. **Six paints** from two families of colour (below). `asset.json`: `models`, `recolor`, `head_models`, `"clips": {"idle": 808, "walk": 819}`. Nothing to build.
 4. **The chat head from the table.** No guessing: the same hair, the same paints.
 5. The one thing: one own model, or one real tool. Then, only for him who has one, a gesture.
-6. `board`, `head --mood neutral,sad,happy --text "his own line"`, `reel`; `lineup --as person`, `--as head`. Freeze, then count.
+6. `board`, `head --mood neutral,sad,happy --text "his own line"`, `reel`; each round against the one before: `osrs.py pair OLD NEW OUT` (`craft/blind.md`).
 
 ### The parts
 

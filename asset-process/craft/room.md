@@ -16,7 +16,7 @@ Read `METHOD.md` and `craft/object.md` first. For a boss's place go to "Lairs an
 3. **The whole room in blockout** from real ids and rough pieces, judged beside the real place. A piece judged alone says nothing about the room.
 4. **Then our own pieces, one at a time,** each to the standard of `craft/object.md`. "Each crafted one at a time to create a perfect scene." (The owner.)
 5. **Then the room again**, with a player in it, from all four views. Expect to change wall and floor tones here, not before.
-6. **Blind** (`osrs.py lineup FOLDER OUT`, `craft/blind.md`).
+6. **Beside a real one of its kind and size,** side by side, a strewn one among them (`craft/blind.md`).
 
 **What is known.** The owner graded furnished rooms Strong (scribes' hall, observatory, armoury at the second try). In line-ups **stock furniture put there by somebody careless, with one odd thing in it, passes** (the Yeti's back room 2 of 7, a real one 2 of 7: `trials/2026-12-22-room-w-yetis-back-room`); the two rooms in which every piece belongs to one trade, `examples/scenery-chandlery` and `examples/room-figurehead`, were found 8 of 8. Use those two for their code.
 

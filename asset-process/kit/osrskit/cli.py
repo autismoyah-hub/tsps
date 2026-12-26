@@ -21,9 +21,12 @@ look at ours beside the real
         [--views other] [--peers none] [--zoom 3] [--out x.png]            other = the -x side, rear and play camera; or names, comma between
   close FOLDER [--at x,up,back] [--zoom 6] [--clip attack --key 3]         one part near by: the heads, ours over the peers', or any point
   motion FOLDER CLIP [PEER SEQ] [--view front34] [--big]                   a clip beside a real one: strip and small film. --big: only the film, large enough to judge by eye (about 640 pixels each), on --spot
+  motion strip NPC SEQ | FOLDER CLIP [OUT.png] [--n 8] [--under SHEET.png]     a clip as its eight telling moments from two sides, with cycles and pace: to work a NEW movement from; --under: those cycles under your painted sheet (craft/motion.md)
   reel FOLDER [CLIP,CLIP] [--views front34,side] [--n 12]                  ours alone: each clip as a strip from each view (reel-CLIP.png), and one small film. reel FOLDER [CLIP,CLIP] --big: one large film from one view (--view), film.webp
   all FOLDER                          everything for a showing: check, both boards, head, reel, walk (some minutes)
   walk FOLDER [PEER] [--view sideb]   it really walks and turns in the client
+  pair A B OUT [--clip attack[,12496]] [--same]   THE WAY THAT SEES, for a movement or a body: two of them (folders or npc ids; A may be B: two clips on one body), one above the other, both ways round, sixteen moments with their cycles or four sides; then judge deal,
+                                      which puts a spoilt check before every judge by itself. pair --check DIR: those checks, to look at (osrskit/pair.py)
   lineup FOLDER OUT [--n 4] [--seed 1] [--swap ID|X,Y,Z] [--real 4]   the blind test: ours among three real ones nobody knows by heart, no names; the answer in OUT.key.json (craft/blind.md); prints whom it took for company and why
   lineup FOLDER OUT --as icon|head|person|thing|held|worn|lair|fight [--part impact | of a set's icons: body] [--among COMPANY] [--swap turn]   the same for everything that is no creature: gear on a man and a woman, icons, talking heads, hits, displays (kinds.py; effects, interfaces and lairs come here by themselves); --swap turn: the control
   lineup FOLDER OUT --bare            the same for a blockout: everybody brought to the same bareness; needs no clips
@@ -64,6 +67,7 @@ def main(argv=None):
         home.run(a[1:]); return
     if a and a[0] == 'cross': from . import paint; raise SystemExit(paint.main(a[1:]))
     if a and a[0] == 'judge': from . import judge; raise SystemExit(judge.main(a[1:]))
+    if a and a[0] == 'pair': from . import pair; raise SystemExit(pair.main(a[1:]))
     if a and a[0] == 'sheet': from . import sheet; raise SystemExit(sheet.main(a[1:]))
     if a and a[0] == 'pet': from . import pets; raise SystemExit(pets.main(a[1:]))
     if a and a[0] == 'health':
@@ -77,9 +81,10 @@ def main(argv=None):
     if a and a[0] in ('gear', 'player', 'scenery', 'effect', 'ui'):
         from importlib import import_module; return import_module('.' + {'effect': 'effects'}.get(a[0], a[0]), __package__).main(a[1:])
     from .options import split
-    a, opt = split(a, ('at', 'clip', 'key', 'n', 'out', 'peers', 'size', 'spot', 'versus', 'view', 'views', 'zoom', 'want', 'npc', 'object', 'item', 'model', 'seq', 'part', 'span', 'seed', 'real', 'swap', 'memory', 'mood', 'text', 'name', 'as', 'among', 'turned'), ('walk', 'attack', 'death', 'special', 'obj', 'help', 'bare', 'states', 'big', 'here', 'light', 'game', 'all'))
+    a, opt = split(a, ('at', 'under', 'clip', 'key', 'n', 'out', 'peers', 'size', 'spot', 'versus', 'view', 'views', 'zoom', 'want', 'npc', 'object', 'item', 'model', 'seq', 'part', 'span', 'seed', 'real', 'swap', 'memory', 'mood', 'text', 'name', 'as', 'among', 'turned'), ('walk', 'attack', 'death', 'special', 'obj', 'help', 'bare', 'states', 'big', 'here', 'light', 'game', 'all'))
     if not a or a[0] in ('help', '-h') or 'help' in opt: print(__doc__); return
     c, a = a[0], a[1:]; ints = lambda s: [int(x) for x in s.split(',')]; zoom = float(opt['zoom']) if 'zoom' in opt else None; zoom = int(zoom) if zoom and zoom == int(zoom) else zoom
+    if c == 'motion' and a and a[0] == 'strip': from . import strip; strip.strip(a[1], a[2], a[3] if len(a) > 3 else opt.get('out', 'strip.png'), int(opt.get('n', 8)), opt.get('under')); return
     if c in ('board', 'close', 'motion', 'walk', 'reel', 'joints', 'table', 'check') and a and (Path(a[0]) / 'asset.json').exists():
         import json; k = json.loads((Path(a[0]) / 'asset.json').read_text(encoding='utf8')).get('kind'); of = {'gear': 'gear', 'interface': 'ui', 'effect': 'effect'}.get(k)
         if k == 'object' and c == 'check': from . import scenery; raise SystemExit(scenery.check(a[0]))
