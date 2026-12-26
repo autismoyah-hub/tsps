@@ -23,6 +23,11 @@ at 1449-1511, Matthew and the ritual call at 1603-1660, the first ritual at 1680
 recordings 3333 (revision 235) and 572 (revision 227), which the earlier plugin was built from, agree
 where they recorded the same step, except where noted.
 
+Compared again on 2026-12-26 with four rsprox.com recordings, all revision 243 on normal worlds and cited by their first
+eight characters: 6fda120df59944eb819955286a075c63 (Badden's start to the second chant), db1de8c79abf40dcbc4a6e81251646b3
+(the whole quest from Badden on), e188f12e1a404689a9a9a723708f8d32 (the fight and completion) and
+7540d1398ade4e04aee69237b00be6fd (Reen's start and Badden's first talk).
+
 The plugin is `server/plugins/quests/quests/ShadowOfTheStorm.Quest.js`; the tome's text is
 `server/plugins/quests/data/shadow-of-the-storm-tome.json`. The words are the Wiki's "Shadow of the
 Storm" transcript, with osrsreboxed-db's correction adding what the capture has and the transcript
@@ -31,7 +36,8 @@ lacks (see "Dialogue"). The sigil is cast in Crafting's silver interface
 implement's spawn are The Golem's; black dye itself is Land of the Goblins'.
 
 Checked by `server/tests/shadow-of-the-storm-capture.test.cjs` (real Player, packets, plugins, cache and
-map), `shadow-of-the-storm-items.test.cjs`, `-after-the-fight`, `-demon`, `-stairs`, the Shadow cases in
+map), `shadow-of-the-storm-items.test.cjs`, `-after-the-fight`, `-demon`, `-stairs`, `-talk-exits`,
+`-scenes`, `-timing`, `-words`, `-fight-end`, `-owned`, the Shadow cases in
 `golem-storm-quest-parity.test.cjs` and `npc-dialogue-event-entrypoints-feast-pandemonium.test.cjs`, and in game over the
 agent MCP.
 
@@ -46,12 +52,12 @@ agent MCP.
 | 50 | Matthew's "Josef must have hidden the book somewhere in the ruins" (940) |
 | 60 | the golem's "He was carrying a large book" (1086); the kiln is drawn then |
 | 70 | the player's "Don't worry. I'm here to kill the demon!" to Matthew, with the book (1620) |
-| 80 | nine ticks after Matthew's "Are you prepared for the ritual?" talk ends (1627 -> 1636), with Denath's call |
+| 80 | with Denath's call, 11 ticks after Matthew's "Thank goodness! I think Denath is nearly ready" is continued (db1de8c7 13747 -> 13758; 6fda120d 12), nothing more asked of the player. For one who left the room first, 11 ticks after his "Are you prepared for the ritual?" (1625 -> 1636) |
 | 90 | the first chant in Denath's order, as the chorus finishes (1739) |
 | 100 | the ghosts kill Tanya (1845) |
 | 110 | continuing Matthew's "*gulp* Okay, here we go..." (2134 -> 2135), once all four helpers have arrived |
 | 120 | the second chant in the book's order (2201) |
-| 124 | the last hit with Silverlight worn, in melee (2760) |
+| 124 | the last hit with Silverlight worn, in melee, as he starts to fall (2760; e188f12e 295, gone at 300) |
 | 125 | the reward skill picked (2782); the plugin's own stage is 130 |
 
 The completion threshold is the cache's quest DB row. Quest Helper keys its steps on the same values.
@@ -68,8 +74,10 @@ The completion threshold is the cache's quest DB row. Quest Helper keys its step
 | 1379 agrith_convinced_golem | 1 refusing (1932), 2 reprogrammed (2008), 3 taking a sigil (2021) | |
 | 348 golem_clay (The Golem's) | 5 as the golem walks off (2021), 6 arrived (2041), 4 again with the kill (2760) | 6277 shows at 0-4, the walker 6183 at 5 |
 
-The helpers' arrival delays (15, 32, 22 and 20 ticks) are this capture's; a relog on the way counts as
-arrived. The kilns' multiloc on 1372 shows "Look-in" (10246-10248) at 60 only; the rubble 10249 shows
+A helper arrives 15 ticks (Dave) or 20 ticks (the others) after their recruiting line, and not while a talk is
+open: Badden's arrival comes as Reen's talk ends (6fda120d 4376, db1de8c7 14098), Reen's as the golem's does (4418,
+14151). The golem's 20 is recorded twice; Badden's and Reen's lie between 14 and 22, and 20 is our choice. The walking
+copies are gone 3 ticks after they reach the stairs. A relog on the way counts as arrived. The kilns' multiloc on 1372 shows "Look-in" (10246-10248) at 60 only; the rubble 10249 shows
 Eric (10250) and the sand storms (1988) show at 90-110.
 
 ## The throne room
@@ -85,7 +93,8 @@ until the ritual. After the quest the room is the plain map with "You step into 
   13132-13169, both revision 243 on normal worlds); the player and Dave
   walk the corridor between invisible walls (3550) up to Denath under a moving camera, with the "denath
   cutscene" jingle; the walls go after Denath's "Indeed?"; the cutscene state ends as Denath asks "So
-  you wish to join us?".
+  you wish to join us?", and Dave walks off south then, gone 10 ticks later whichever line is up (6fda120d
+  2776-2786, db1de8c7 13181-13191).
 - **Tanya's laugh (872-884):** each laugh overhead too, the camera climbing away from her, back for
   Patrick's line.
 - **The ritual call (1636-1646):** Denath's call overhead and in the chatbox, "Incantation" unlocked,
@@ -97,14 +106,18 @@ until the ritual. After the quest the room is the plain map with "You step into 
 - **Wrong chants:** 2880 on everyone, Denath's "You fool!" (1706) or Matthew's "No, we need to perform
   the ritual forwards" (2169) with the sigil-form head, the camera back; the sigils stay out.
 - **The first ritual's end (1739-1788):** the cutscene state, the magic circle, Denath's 482 and 2888,
-  his sigil where he stood (1751), BOOM, the closing portal, Dave, Eric and Tanya running off; each line
-  carries its own camera.
+  his sigil where he stood (1751), BOOM, the closing portal; each line
+  carries its own camera. Matthew, Jennifer and Patrick step in towards the player as they speak; Dave runs
+  on his "I'm getting out of here!", Eric and Tanya on "No, don't leave!", each gone 10 ticks after setting
+  off, after the cutscene too (6fda120d 4186-4222, db1de8c7 13845-13881).
 - **The summoning (2201-2226):** the circle and the open portal back, Agrith-Naar's arrival (482, 4623,
-  "Grip of the Talon"), his Fire Blast at Matthew (bones left), the player's lines, then the fight.
+  "Grip of the Talon"), his Fire Blast at Matthew (156 and his 398, db1de8c7 14312; bones left), the player's lines, then the fight.
 
 - **Every cutscene** (escort, first ritual's end, summoning) closes the side tabs as it starts and
   reopens them as it ends (716-774, 1741-1790, 2200-2227). If its talk is gone anyway (the chat shut for
-  three ticks), the scene ends the way its last line would (ours).
+  three ticks), the scene ends the way its last line would (ours). The player's own clicks do not reach the
+  game while it runs, and one taken out of it keeps no box, camera or hold; Denath gone and Matthew dead
+  follow from the stage (ours).
 
 ## The fight
 
@@ -112,7 +125,14 @@ Fire Blast is launched at 51 and lands at 46 + 10 a tile, as the capture's proje
 A landed blast shows 128 with fireblast_hit (156) as it lands (2513); a miss splashes, 85 with
 spellfail (227) and no hitsplat (2235 and 42 more). The cast sound 155 is an area sound. The Wiki's
 rules decide the rest: Telekinetic Grab against Protect from Magic out of melee, his hitpoints back to
-12 for a last blow out of melee or without Silverlight.
+12 for a last blow out of melee or without Silverlight, whatever lands it (recoil and poison too).
+
+- Without Silverlight, in melee: "You can't kill Agrith-Naar except with Silverlight." the tick after the
+  blow (e188f12e 267-268). Out of melee: "Silverlight's power can't affect Agrith-Naar from this far away."
+  (2709).
+- The kill: Darklight, stage 124, "Throne of the Demon" and the first box come as he starts to fall; the
+  second box takes its place a tick later with no continue; he is gone, and his ashes there, 5 ticks after
+  the first (e188f12e 295-300, db1de8c7 14467-14472).
 
 ## Uzer during the storm (stages 90-110)
 
@@ -130,22 +150,24 @@ Storm"), with the capture's additions: Reen's "Do you know where Silverlight is?
 (714) and his greeting without "sister" (1028), the player's "I'll get ready." (1626, 1660), Denath's
 stage-80 talk (1644), Tanya's own stage-80 line (1673) and the player's name where the Wiki has its
 editor's (1788). Chatheads are the clicked NPC's (1984, 1985, 1986, 1987, 913, 6277), the sigil form's
-in a ritual (898, 904).
+in a ritual (898, 904). The chat animation of each of the 139 lines 6fda120d and db1de8c7 hold is in
+`server/plugins/quests/data/shadow-of-the-storm-chatheads.json`; any other line keeps the default.
+
+Three wordings of theirs are ours in the quest's plugin, the transcript having others: Badden's "Alright!"
+(6fda120d 4331), the one line "Don't worry. I'm here to kill the demon! This is the demon-slaying sword
+Silverlight, ..." with the dyed sword (6fda120d 3277) and the empty row after Matthew's "*gulp*" (db1de8c7
+14256).
 
 ## Recorded differences (the Wiki's kept)
 
 - "You must hurry!" after the player's "Not yet." to Reen (the capture ends there, 84).
-- Badden's "All right!" (capture "Alright!", 1916).
 - Patrick, not Matthew, says "Look, we've told you not to do that." after Tanya's laugh (capture 887:
   Matthew).
-- The two lines "Don't worry. I'm here to kill the demon!" and "This is the demon-slaying sword..." (the
-  capture shows them as one, 1620).
 - Agrith-Naar stays where he was summoned (the Wiki; the NW torch safespot). The capture has him
-  shift a tile or two after the player (2229-2758).
+  shift a tile or two after the player (2229-2758), e188f12e has him walk after them (23-30), and
+  db1de8c7 has him stay.
 - Badden's "Well I came here and opened a portal..." (capture "Well, I came here...", 390) and Reen's
   post-quest "un-summoned" (capture "un- summoned").
-- Matthew's "*gulp*" line breaks after "*gulp*" as live does (2134); live's blank line between is
-  dropped by the engine's chat layout.
 - Patrick's "Those gems on the demon's throne look valuable..." shows while The Golem's gems are still
   on the throne (the Wiki's condition; the recording account had taken them).
 - Dyeing Silverlight takes every clean Silverlight carried (the Wiki's warning on the Silverlight page).
@@ -159,12 +181,14 @@ transcript returns to his opening question.
 
 ## Ours
 
-- The helpers' arrival delays and the descent rockfall's spread (3-18 ticks) are from one sample each.
+- Badden's and Reen's arrival after 20 ticks, within the recorded bounds; the descent rockfall's spread (3-18
+  ticks) is from one sample each.
+- Every talk, menu and box ends when its player is taken out of it or another chat or window comes over it
+  (`server/plugins/quests/shadowofthestorm/Talk.ShadowOfTheStorm.js`).
+- One who falls with Agrith-Naar has not beaten him: he is restored to 12 with no message.
 - The journal at stages 30, 50, 70, 80, 100 and after the quest (the capture opens it at 10, 20, 40, 60,
   90 and 120).
 - The refusal for a player without The Golem and Demon Slayer (no source has Reen's).
-- A final blow without Silverlight restores his 12 hitpoints with no message (the capture's message is
-  for being too far away).
 - The room is a private area at the source coordinates rather than a client instance.
 - The strange implement on the golem once it is reprogrammed: the default "Nothing interesting happens.".
 - Black dye gives the vial back for every item it dyes. The capture shows it for the desert shirt and
@@ -173,7 +197,7 @@ transcript returns to his opening question.
 - Dying in the fight: no source covers it. The player respawns as from any death, the stage stays 120,
   and the portal brings back a room with Agrith-Naar at full health and the cast that had arrived.
 - A Demonic tome lost after Matthew has read it (stages 70 to 110): he hands over another before his talk,
-  when none is carried or banked. No source shows it. The second ritual needs the tome's word order, and
+  when none is carried, banked, on the ground or in the grave. No source shows it. The second ritual needs the tome's word order, and
   the kilns can only be searched at stage 60.
 - A logout in the summoning before Matthew's death line: he is dead at the next login (he always dies
   in that scene).
