@@ -1,0 +1,116 @@
+// What the throne-of-miscellania-* capture tests share: Princess Astrid's route, each talk played with real packets by a real
+// player on the real map with every plugin, and the state it could move on.
+const assert = require("node:assert/strict");
+const { h, AWAY, CLICKS, home, readyToTeleport, logout, each, box, send, widget } = require("./tears-of-guthix-interrupts.cjs");
+
+h.key = "throne_of_miscellania";
+const [FLOWERS, SHORTBOW, GOLD_RING, EMERALD_RING, IRON_BAR, LOBSTER] = [2472, 841, 1635, 1639, 2351, 377];
+const [AWFUL_ANTHEM, GOOD_ANTHEM, TREATY, NIB, PEN] = [3894, 3895, 3896, 3897, 3898];
+const TRACKED = [FLOWERS, SHORTBOW, GOLD_RING, EMERALD_RING, IRON_BAR, LOBSTER, AWFUL_ANTHEM, GOOD_ANTHEM, TREATY, NIB, PEN];
+const BITS = "throne-of-miscellania:bits", AFFECTION = "throne-of-miscellania:affection";
+const APPROVAL = 72, AFFECTION_VARBIT = 73, AUDIENCE = 77, TRUSTED = 14606;
+const QUEST_VARBITS = [APPROVAL, AFFECTION_VARBIT, AUDIENCE, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, TRUSTED];
+/** The quest's saved bits: first set, flowers, formal, second set, bow, after the bow, third set, kiss, met, greeted, dance. */
+const BIT = { S1: 7, FLOWERS: 1 << 3, FORMAL: 1 << 4, S2: 7 << 5, BOW: 1 << 8, AFTER_BOW: 1 << 9, S3: 7 << 10, KISS: 1 << 13, MET: 1 << 14, GREETED: 1 << 15, DANCE: 1 << 16 };
+const UP_TO = {};
+UP_TO.met = BIT.MET;
+UP_TO.first = UP_TO.met | BIT.S1;
+UP_TO.flowers = UP_TO.first | BIT.FLOWERS;
+UP_TO.dance = UP_TO.flowers | BIT.DANCE;
+UP_TO.formal = UP_TO.dance | BIT.FORMAL;
+UP_TO.second = UP_TO.formal | BIT.S2;
+UP_TO.bow = UP_TO.second | BIT.BOW;
+UP_TO.afterBow = UP_TO.bow | BIT.AFTER_BOW;
+UP_TO.third = UP_TO.afterBow | BIT.S3;
+UP_TO.kiss = UP_TO.third | BIT.KISS;
+
+const COURT = [2502, 3858, 1], HER_ROOM = [2502, 3866, 1], ETCETERIA = [2612, 3877, 1], HIS_ROOM = [2502, 3851, 1];
+const VARGAS = { npc: 3668, by: [2501, 3860, 1], at: COURT }, ASTRID = { npc: 3667, by: [2502, 3868, 1], at: HER_ROOM };
+const SIGRID = { npc: 765, by: [2613, 3878, 1], at: ETCETERIA }, BRAND = { npc: 3666, by: [2502, 3852, 1], at: HIS_ROOM };
+const GHRIM = { npc: 3670, by: [2499, 3857, 1], at: [2499, 3858, 1] }, GUARD = { npc: 3669, by: [2505, 3856, 1], at: [2505, 3855, 1] };
+const DERRIK = { npc: 3671, by: [2552, 3897, 0], at: [2552, 3896, 0] };
+const HEIR = "I want to earn Princess Astrid's approval.";
+
+/** Where a talk starts, with what, and what is picked at each menu. `use`: the item used on the NPC, by slot. */
+const TALKS = {
+  "the guard": { ...GUARD, picks: [] },
+  "Vargas, the start": { ...VARGAS, picks: ["Yes.", HEIR] },
+  "Astrid, the introduction": { ...ASTRID, stage: 10, bits: 0, picks: [] },
+  "Astrid, archery": { ...ASTRID, stage: 10, bits: BIT.MET | 0b110, picks: ["Archery is a noble art!"] },
+  "Astrid, the flowers": { ...ASTRID, stage: 10, bits: UP_TO.first, items: [FLOWERS], use: 0, picks: ["Yes"] },
+  "Astrid, the formal introduction": { ...ASTRID, stage: 10, bits: UP_TO.dance, picks: [] },
+  "Astrid, the bow": { ...ASTRID, stage: 10, bits: UP_TO.second, items: [SHORTBOW], use: 0, picks: ["Yes"] },
+  "Astrid, after the bow": { ...ASTRID, stage: 10, bits: UP_TO.bow, picks: [] },
+  "Astrid, the ring": { ...ASTRID, stage: 10, bits: UP_TO.kiss, items: [GOLD_RING], use: 0, picks: ["Yes", "Yes"] },
+  "Ghrim, the anthem": { ...GHRIM, stage: 50, items: [AWFUL_ANTHEM], picks: ["How do I make peace with Etceteria?"] },
+  "Sigrid, the good anthem": { ...SIGRID, stage: 60, items: [GOOD_ANTHEM], picks: [] },
+  "Derrik, the nib": { ...DERRIK, stage: 80, items: [IRON_BAR], picks: ["I have a slightly strange request..."] },
+  "Vargas, the pen": { ...VARGAS, stage: 80, items: [PEN], picks: ["Never mind."] },
+};
+
+const setup = () => h.setup([[2502, 3859], [2612, 3875], [2550, 3897], [2514, 3865], [2576, 3852], [3222, 3218]], { definitions: true });
+
+/** A player as `talk` has them, without the talk begun. */
+function actor(t, { at, stage = 0, items = [], bits = 0, done = ["fremennik_trials", "heroes_quest"], attributes = {} }) {
+  const f = h.actor(t, { at, stage, items, done, attributes: { "account:onboarded": true, [BITS]: bits, ...attributes } });
+  h.tick(f);
+  return f;
+}
+
+const useOn = (f, npc, itemId, slot) => h.dispatch(f, { type: "item_on_npc", targetIndex: npc.getIndex(), itemId, slot, widgetId: 149 << 16 });
+
+/** Starts the talk `talk` describes with an actor already there. */
+async function start(f, talk) {
+  const npc = h.spawn(f, talk.npc, talk.by);
+  f.picks = [...talk.picks];
+  if (talk.use === undefined) await h.talk(f, npc);
+  else {
+    await useOn(f, npc, talk.items[talk.use], talk.use);
+    for (let i = 0; i < 10 && !h.shown(f); i++) h.tick(f);
+  }
+  assert.ok(h.shown(f), "the talk opened");
+  return npc;
+}
+
+async function begin(t, talk) {
+  const f = actor(t, talk);
+  readyToTeleport(f);
+  await start(f, talk);
+  return f;
+}
+
+/** The client's answer to what is on screen: the menu's next pick, or the box's continue. */
+function answer(f) {
+  const menu = h.MultiChatboxPrompt.getPending(f.player);
+  if (menu) return { type: "dialogue_continue", widgetId: h.MultiChatboxPrompt.OPTIONS_WIDGET_ID, childIndex: menu.options.indexOf(f.picks[0]) + 1 };
+  return { type: "dialogue_continue", widgetId: box(f)[0] << 16, childIndex: -1 };
+}
+
+/** Continues the box, or answers the menu with the next pick. False once the talk is over. */
+async function step(f) {
+  const shown = h.shown(f);
+  if (!shown) return false;
+  if (shown.who !== "menu") await h.continueLine(f);
+  else if (f.picks.length) await h.choose(f, f.picks.shift());
+  else return false;
+  return h.shown(f) !== null;
+}
+
+const varbit = (f, id) => f.player.getPacketSender().getVarbit(id);
+const slots = (f) => f.player.getInventory().getItems().map((item) => item?.getId() ?? -1);
+const items = (f) => TRACKED.map((id) => f.player.getInventory().getAmount(id));
+/** What the quest's talks could have moved on. */
+const progress = (f) => ({ stage: h.stage(f), bits: f.player.getAttribute(BITS), varbits: QUEST_VARBITS.map((id) => varbit(f, id)) });
+
+/** Plays the open talk to its end: each box's words and menu, with `look(f)` as it was shown. */
+async function play(f, look = progress) {
+  const shown = [];
+  do shown.push({ ...h.shown(f), saw: look(f) }); while (await step(f));
+  return shown;
+}
+
+module.exports = {
+  h, AWAY, CLICKS, home, readyToTeleport, logout, each, box, send, widget, setup, actor, start, begin, answer, step, play, useOn, varbit, slots, items, progress,
+  TALKS, BIT, BITS, UP_TO, AFFECTION, APPROVAL, AFFECTION_VARBIT, AUDIENCE, TRUSTED, HEIR, VARGAS, ASTRID, SIGRID, BRAND, GHRIM, GUARD, DERRIK, COURT, HER_ROOM,
+  FLOWERS, SHORTBOW, GOLD_RING, EMERALD_RING, IRON_BAR, LOBSTER, AWFUL_ANTHEM, GOOD_ANTHEM, TREATY, NIB, PEN,
+};

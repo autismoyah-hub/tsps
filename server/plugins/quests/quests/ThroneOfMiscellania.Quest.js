@@ -72,9 +72,11 @@
  */
 module.exports = function registerThroneOfMiscellaniaQuest(api) {
   const { ItemIdentifiers, NpcIdentifiers, Skill, World } = api.core;
-  const { registerQuest, refreshQuestList, startTranscript } = require("../QuestRuntime");
+  const { registerQuest, refreshQuestList } = require("../QuestRuntime");
   const { crossingFor } = require("../../objects/WallDoor.Doors");
   const ObstacleRunner = require("../../skills/agility/ObstacleRunner.Agility");
+  // Every talk before the quest is complete ends with the player taken out of it (Current Affairs' guard says how).
+  const talks = require("../currentaffairs/Talk.CurrentAffairs")(api);
 
   const THRONE_ROOM_DOOR = "Throne Room Door";
   /** Synth 46, played as the throne room door lets the player through. */
@@ -675,11 +677,18 @@ module.exports = function registerThroneOfMiscellaniaQuest(api) {
     return undefined;
   }
 
-  /** Plays a named variant through NpcDialogues; falls back to the runtime replay. */
-  function playVariant(player, npcId, variant) {
-    const request = { player, npcId, variant, handled: false };
-    api.emitCustomEvent("npc-dialogue:start", request);
-    if (!request.handled) startTranscript(api, player, npcId, PAGE, variant);
+  function playVariant(player, npcId, variant, npc = null) {
+    talks.play(player, npcId, PAGE, variant, { npc });
+  }
+
+  /** Talk-to while the quest is unfinished; the regent's talks are the page's own, as are those with nothing to say of it. */
+  function talkTo(event) {
+    const { player, npc, npcId } = event;
+    if (quest.getStage(player) >= STAGE_COMPLETE || !OWN_NPC_IDS.has(npcId)) return false;
+    const chosen = selectVariant(event);
+    if (!chosen) return false;
+    talks.play(player, npcId, chosen.page, chosen.variant, { npc });
+    return true;
   }
 
   function replayNextTick(player, action) {
@@ -884,9 +893,8 @@ module.exports = function registerThroneOfMiscellaniaQuest(api) {
     if (entering && !grantedAudience(player)) {
       const guard = nearestThroneRoomGuard(object);
       if (guard) player.setPositionToFace?.(guard.getLocation());
-      api.emitCustomEvent("npc-dialogue:start", {
-        player, npc: guard, npcId: GUARD_NPC_ID, variant: selectGuard(player), handled: false,
-      });
+      const { page, variant } = selectGuard(player);
+      talks.play(player, GUARD_NPC_ID, page, variant, { npc: guard });
       return true;
     }
     // A player beside the doorway steps onto its approach tile first, then across.
@@ -1059,7 +1067,7 @@ module.exports = function registerThroneOfMiscellaniaQuest(api) {
 
   function handleChoice(event) {
     const { player, npcId, option } = event;
-    if (!player || typeof option !== "string") return;
+    if (!player || typeof option !== "string" || event.end) return;
     if (npcId === KING_VARGAS_NPC_ID) {
       if (option.startsWith("I want to earn Prince Brand")) {
         switchHeir(player, PARTNER_BRAND);
@@ -1130,7 +1138,7 @@ module.exports = function registerThroneOfMiscellaniaQuest(api) {
 
   function handleStartHook(event) {
     const { player, npcId, hook } = event;
-    if (!player || npcId !== KING_VARGAS_NPC_ID || hook !== START_HOOK) return;
+    if (!player || npcId !== KING_VARGAS_NPC_ID || hook !== START_HOOK || event.end) return;
     if (quest.getStage(player) !== 0) return;
     if (!questComplete(player, "fremennik_trials") || !questComplete(player, "heroes_quest")) {
       refusingStart.add(player);
@@ -1495,6 +1503,10 @@ module.exports = function registerThroneOfMiscellaniaQuest(api) {
     },
   });
 
+  talks.register();
+  for (const name of ["King Vargas", "Queen Sigrid", "Prince Brand", "Princess Astrid", "Advisor Ghrim", "Guard", "Derrik"]) {
+    api.onNpcInteraction(name, { "Talk-to": talkTo });
+  }
   api.onNpcDialogueVariant(selectVariant);
   api.onNpcDialogueCondition(answerCondition);
   api.onCustomEvent("npc-dialogue:hook", handleStartHook);
