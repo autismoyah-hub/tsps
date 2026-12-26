@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Underground Pass",
+  "note": "2026-12-26, branch fix/underground-pass-rsprox-parity: a line, menu or hand-out box of the quest's talks that is still up when the player dies, teleports, is moved or gets another feature's chatbox ends there, so answering it no longer gives a stage or an item (Ours: no public recording continues one). Checked by server/tests/underground-pass-stale-lines.test.cjs.",
+  "implementedIn": [
+    "server/tests/underground-pass-stale-lines.test.cjs"
+  ]
+}
