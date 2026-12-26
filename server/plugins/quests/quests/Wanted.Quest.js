@@ -378,7 +378,7 @@ module.exports = function registerWantedQuest(api) {
   ];
 
   let quest;
-  const Scenes = require("../wanted/Scenes.Wanted")(api, {
+  const Scenes = require("../wanted/Scenes.Wanted")(api, talks, {
     advance: sceneAdvance,
     clue: sceneClue,
     knight: (player, knight) => {
@@ -388,6 +388,7 @@ module.exports = function registerWantedQuest(api) {
       summonedKnightByPlayer.set(player, knight);
     },
     fight: (player, solus) => solusByPlayer.set(player, solus),
+    missed: (player) => { if (!talks.leaving(player)) talk(player, SAVANT_NPC_ID, V_SAVANT_FAILING); },
   });
   const Playback = require("../wanted/Playback.Wanted")(api, {
     startTranscript,
@@ -1218,6 +1219,7 @@ module.exports = function registerWantedQuest(api) {
       next,
       clueStep: definition?.firstCondition ?? null,
       boxItem: definition?.boxItem ?? definition?.clueItem ?? -1,
+      there: () => inZone(player, MISSION_DEFINITIONS[destination].zone),
     });
   }
 
@@ -1251,9 +1253,11 @@ module.exports = function registerWantedQuest(api) {
     later(player, 2, () => talk(player, SAVANT_NPC_ID, V_SAVANT_FAILING));
   }
 
+  const BUSY_MESSAGE = "Please finish what you're doing first.";
+
   function handleScan(player) {
     const stage = quest.getStage(player);
-    if (Scenes.active(player)) return;
+    if (Scenes.active(player)) return player.sendMessage(BUSY_MESSAGE);
     // Before the hunt the orb only answers (capture ticks 1037-1038 and 2085, wire 8 and 9).
     if (stage === STAGE_EAST && inZone(player, CANIFIS_ZONE)) {
       beginHunt(player);
@@ -1269,6 +1273,8 @@ module.exports = function registerWantedQuest(api) {
       later(player, 2, () => player.sendMessage("You have nothing to scan for..."));
       return;
     }
+    // His knight is still up, or falling: that kill moves the trail on, so the scan finds nothing (ours).
+    if (summonedKnightByPlayer.get(player)?.isRegistered?.()) return failScan(player);
     const state = ensureHuntState(player);
     const zone = MISSION_DEFINITIONS[state.destination]?.zone;
     // The mine's scene comes with the teleport into it (claimEssenceTeleport), never from a scan.
@@ -1285,7 +1291,7 @@ module.exports = function registerWantedQuest(api) {
       player.sendMessage("Your Comm Orb remains dark."); // capture tick 4542
       return;
     }
-    if (Scenes.active(player)) return;
+    if (Scenes.active(player)) return player.sendMessage(BUSY_MESSAGE);
     if (stage < STAGE_MISSION) {
       player.sendMessage("You have no Temple Knight contact to reach yet.");
       return;
