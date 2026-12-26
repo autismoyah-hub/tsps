@@ -1,0 +1,8 @@
+{
+  "item": "Quests/Wanted!",
+  "note": "2026-12-26, branch fix/wanted-rsprox-parity: the quest moves on the line that moves it in the public recording 2223ad18: squireship declined (varbit 1051 = 4) on \"You are a strange one\", the crisis (5) on \"You know... Is all this back and forth\", deputised (6) on \"Very well then; In the name of King Valence\", Savant known (varbit 1054 = 1) on \"Well, hello!\", her records (1053) on \"No, that would take far too long\", Daquarius's hint (1055 = 1) on \"You're going to have to find some other way\", the kill (1055 = 2) when his \"Stop!\" is continued, what he knew (1058) on \"Yes, it is, but back to the task at hand\", and the mage's price (1056 = 1) on \"Twenty parts of rune essence\". Before, the stage moved as the talk opened or at the menu before the line. A talk left before its line can be had again. The accepted-squire lines keep the ticks of the earlier private capture. Tests: wanted-stages.",
+  "implementedIn": [
+    "server/plugins/quests/quests/Wanted.Quest.js",
+    "server/tests/wanted-stages.test.cjs"
+  ]
+}

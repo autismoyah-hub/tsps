@@ -263,6 +263,8 @@ function harness({ realTranscript = false } = {}) {
     line(npcId, text) {
       const event = { player, npcId, text, handled: false };
       emit('npc-dialogue:line', event);
+      event.before?.(); // shown
+      event.after?.(); // and continued
       return event;
     },
     action(stepId, kind = 'action', npcId) {
@@ -398,18 +400,20 @@ test('registered handlers drive every mandatory leg and transmit canonical compl
   // Sir Amik's squireship offer -> decline path -> Tiffy's crisis plan.
   assert.equal(h.talk('Sir Amik Varze', N.SIR_AMIK_VARZE_4).handled, true);
   assert.equal(h.transcripts.at(-1).variant, 'falador-castle-first-visit-to-sir-amik');
-  h.choice(N.SIR_AMIK_VARZE_4, 'No, not right now...');
+  h.line(N.SIR_AMIK_VARZE_4, 'You are a strange one [player name], how did you ever become an Initiate of our order?');
   assert.equal(h.quest.getStage(p), 2);
   assert.equal(wireValue(p), 4, 'durable stage 2 is QH key 4 (see Tiffy)');
 
   assert.equal(h.talk('Sir Tiffy Cashien', N.SIR_TIFFY_CASHIEN).handled, true);
   assert.equal(h.transcripts.at(-1).variant, 'falador-park-the-crisis-talking-to-sir-tiffy-after-declining-to-be-amik-s-squire');
+  assert.equal(h.quest.getStage(p), 2, 'the stage waits for its line');
+  h.line(N.SIR_TIFFY_CASHIEN, 'You know... Is all this back and forth REALLY necessary, Sir Tiffy?');
   assert.equal(h.quest.getStage(p), 3);
   assert.equal(wireValue(p), 5, 'durable stage 3 is QH key 5 (see Sir Amik again)');
 
   assert.equal(h.talk('Sir Amik Varze', N.SIR_AMIK_VARZE_4).handled, true);
   assert.equal(h.transcripts.at(-1).variant, 'falador-castle-second-visit-to-sir-amik');
-  h.choice(N.SIR_AMIK_VARZE_4, "Sure, I'll help you!");
+  h.line(N.SIR_AMIK_VARZE_4, 'Very well then; In the name of King Valence...');
   assert.equal(h.quest.getStage(p), 4);
   assert.equal(wireValue(p), 6, 'durable stage 4 is QH key 6 (see Tiffy for the orb)');
 
@@ -429,19 +433,25 @@ test('registered handlers drive every mandatory leg and transmit canonical compl
   // Contact Savant, then Daquarius and the Black Knight.
   assert.equal(h.itemAction(2).handled, true);
   assert.equal(h.transcripts.at(-1).variant, 'falador-park-mission-details-contacting-savant');
+  assert.equal(h.quest.getStage(p), 5);
+  h.line(N.SAVANT, 'Well, hello!');
+  assert.equal(h.varbit(1054), 1);
   assert.equal(h.quest.getStage(p), 6);
   assert.equal(wireValue(p), 8);
 
   assert.equal(h.talk('Lord Daquarius', N.LORD_DAQUARIUS).handled, true);
   assert.equal(h.transcripts.at(-1).variant, 'lord-daquarius');
+  h.line(N.LORD_DAQUARIUS, "You're going to have to find some other way to intimidate him into giving you the information we need.");
   assert.equal(h.quest.getStage(p), 7);
 
   h.death(N.BLACK_KNIGHT_2, {});
-  assert.equal(p.attrs.get('quest.wanted.black-knight-dead'), 1);
   assert.equal(h.transcripts.at(-1).variant, 'lord-daquarius-after-killing-a-black-knight');
+  h.line(N.LORD_DAQUARIUS, 'Stop! I will tell you what you want! Please, just stop killing my men!');
+  assert.equal(p.attrs.get('quest.wanted.black-knight-dead'), 1);
 
   assert.equal(h.talk('Lord Daquarius', N.LORD_DAQUARIUS).handled, true);
   assert.equal(h.transcripts.at(-1).variant, 'lord-daquarius-talking-to-lord-daquarius-after-killing-a-black-knight');
+  h.line(N.LORD_DAQUARIUS, 'Yes, it is, but back to the task at hand.');
   assert.equal(h.quest.getStage(p), 8);
   assert.equal(wireValue(p), 8, 'all investigation stages carry QH key 8');
   assert.equal(h.spawns.some(npc => npc.id === N.MAGE_OF_ZAMORAK_3), false, 'map transform owns the chapel mage; no duplicate child');
@@ -451,7 +461,7 @@ test('registered handlers drive every mandatory leg and transmit canonical compl
   // generic variant selector deliberately yields to that registered route.
   assert.equal(h.dispatchNpc(N.MAGE_OF_ZAMORAK_3).handled, true);
   assert.equal(h.transcripts.at(-1).variant, 'zamorakian-mage');
-  h.choice(N.MAGE_OF_ZAMORAK_3, 'Solus Dellagar.');
+  h.line(N.MAGE_OF_ZAMORAK_3, 'Twenty parts of rune essence is my price for my information. You may take it or leave it...');
   assert.equal(h.quest.getStage(p), 9);
   assert.equal(wireValue(p), 8);
   h.line(N.MAGE_OF_ZAMORAK_3, 'I have your essences right here, take them.');
@@ -812,23 +822,23 @@ test('earned investigation auxiliaries and the accepted-squire helper branch rep
   let sender = new PacketSender(p); p.getPacketSender = () => sender;
   sender.sendConfig(571, 1 << 13); sender.sendConfig(572, 1 << 24);
   h.quest.setStage(p, 1);
-  h.choice(N.SIR_AMIK_VARZE_4, 'Yes please!');
+  h.line(N.SIR_AMIK_VARZE_4, 'As you wish, from this day forth you are my Squire!');
   assert.equal(sender.getVarbit(1052), 1);
   assert.equal(sender.getVarbit(1051), 3, 'accepted squire goes back to Tiffy via helper key3');
-  h.talk('Sir Tiffy Cashien', N.SIR_TIFFY_CASHIEN);
+  h.line(N.SIR_TIFFY_CASHIEN, 'Go and speak to Amik again, and then immediately speak to me again, what?');
   assert.equal(sender.getVarbit(1052), 0);
   h.quest.setStage(p, 6);
-  h.line(N.SAVANT, 'From the look of the record, he would be worth talking to as well.');
+  h.line(N.SAVANT, 'No, that would take far too long...');
   assert.equal(sender.getVarbit(1053), 1);
   h.talk('Lord Daquarius', N.LORD_DAQUARIUS);
   h.line(N.LORD_DAQUARIUS, "You're going to have to find some other way to intimidate him into giving you the information we need.");
   assert.equal(sender.getVarbit(1055), 1);
   h.death(N.BLACK_KNIGHT_2, new NPC(N.BLACK_KNIGHT_2, new core.Location(2926, 9706, 0)));
+  h.line(N.LORD_DAQUARIUS, 'Stop! I will tell you what you want! Please, just stop killing my men!');
   assert.equal(sender.getVarbit(1055), 2);
   h.talk('Lord Daquarius', N.LORD_DAQUARIUS);
-  h.line(N.LORD_DAQUARIUS, 'All I know is that he left behind some fur when he left, I would expect him to be in an area with furred creatures of some sort.');
+  h.line(N.LORD_DAQUARIUS, 'Yes, it is, but back to the task at hand.');
   assert.equal(sender.getVarbit(1058), 1);
-  h.choice(N.MAGE_OF_ZAMORAK_3, 'Solus Dellagar.');
   h.line(N.MAGE_OF_ZAMORAK_3, 'Twenty parts of rune essence is my price for my information. You may take it or leave it...');
   assert.equal(sender.getVarbit(1056), 1);
   assert.equal(sender.getVarp(571) & (1 << 13), 1 << 13);

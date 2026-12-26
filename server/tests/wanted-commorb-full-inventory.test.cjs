@@ -129,6 +129,7 @@ test("the Varrock mage offers Solus and his other topics when Temple of the Eye 
   f.p.closeInterruptibleInterfaces();
   talk();
   await reply(1);
+  for (let i = 0; i < 20 && f.quest.getStage(f.p) !== MAGE_DEAL; i++) await reply(); // the mage's price
   assert.equal(f.quest.getStage(f.p), MAGE_DEAL);
   f.p.closeInterruptibleInterfaces();
   for (let slot = 0; slot < 20; slot++) f.inv.setItem(slot, new core.Item(I.RUNE_ESSENCE, 1));
