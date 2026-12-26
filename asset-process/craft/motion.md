@@ -102,7 +102,7 @@ d = fall(R, s, LEGS, ARMS, 330, 'kneel', stand=idle(0), neck=['neck'], head='hea
 ```
 
 - **Nearly every real one goes UP first,** to cycle 20: the head to one and a half times its height, the front 35 degrees, on two legs the arms. Then ONE fast fall of 4 to 7 keys, a small rebound, still.
-- **Two legs:** `kneel` (4 in 10 end a heap on knees and hands), `flat` (on the face, by way of the knees), `back` (over the heels, limbs in the air: the Troll).
+- **Two legs:** `kneel` (4 in 10 end a heap on knees and hands), `flat` (on the face, by way of the knees; an animal that goes stooped on two legs is tipped onto its nose by it: a death of its own with `lay`), `back` (over the heels, limbs in the air: the Troll).
 - **Four legs:** `side`, more than half of 45: chest and rump fall TOGETHER in 13 cycles, a third of its height to one side, legs straight out. `sink`, a quarter: down over its feet, which slide out before and behind (`feet='fold'` for hooves). `fore`, `hind`: one end first, the other 20 cycles later; `stay=True` leaves the rump up. `back`: rears and goes over (dragon, rat).
 - **What hangs low cannot sink:** send it over.
 - Two in three fade, soon after they lie, in 20 to 30 cycles: `s.glow('body', 0)` before the first face, `R.fade('body', [s.glows['body']])`, full BY the last key (classic only). What turns upside down is dark: the light is baked while it stands.

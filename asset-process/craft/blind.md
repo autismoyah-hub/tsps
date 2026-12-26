@@ -30,6 +30,8 @@ Stage 1: give each version its own paint; four of ours in one scheme "blurred in
 
 The same seed gives the same sheet. `"lineup": [npc ids]` in `asset.json` names the real ones, chosen by eye (gear: `{"name": [helm, body, legs]}`; `--as icon --part body` takes the bodies out of them). Without it `"style": "magic"` brings robes and staves; a set that has a weapon is shown without it.
 
+**Look at the sheet before you ask anybody:** is every one on it of the same kind as yours? The kit put people beside an animal on two legs and beside a giant's pet, and loose wheels beside a machine that works. Then name the company yourself (`--swap`, `--versus`, `"lineup"` in asset.json, `--as pet`, `--among benches`). An effect as large as the arena, drawn round HIM, is shown round a player here: judge it from stills of the fight film.
+
 ## Asking
 
 - **A fresh agent for each sheet, and the desk work to the kit** (everybody wrote it anew, ten minutes each time, and twice judges were sent to nothing or to the wrong sheet):

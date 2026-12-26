@@ -41,6 +41,14 @@ class Rehearsal(unittest.TestCase):
         def under(f): self.far(f); f['attacks']['wide']['timeline'][-1]['where'] = dict(beyond=1.6); f['attacks']['late'] = {**copy.deepcopy(f['attacks']['hit']), 'below': .5}; f['order'] = ['wide', 'late', 'run', 'hit']
         self.assertNotIn('never_came', {r['kind'] for r in self.rows(under)})
 
+    def test_two_things_with_one_number_are_named(self):
+        """Desktop-E: a drop's special and an effect both took --seq 50200, and only `adopt`, after the films, said so. A second form may repeat the numbers of the first."""
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t); f = whole(); (t / 'fight.json').write_text(json.dumps(f))
+            def put(name, kind, i, h, npc=None):
+                (t / name / 'tsps/merge').mkdir(parents=True); (t / name / 'tsps/merge/custom-definitions.json').write_text(json.dumps(dict(assets=[dict(kind=kind, id=i, hash=h, name=name)]))); d = t / name / 'tsps/server/plugins/world/data/unified'; d.mkdir(parents=True); (d / 'x.json').write_text(json.dumps(dict(definitions=[dict(kind='npc', id=npc)] if npc else [])))
+            put('boss', 'animation', 50200, 'a', 300); put('low', 'animation', 50200, 'b', 301); self.assertEqual(N.clash(t, f), []); put('drop', 'animation', 50200, 'c'); L = N.clash(t, f); self.assertEqual(len(L), 1); self.assertIn('--seq', L[0]); self.assertIn('drop', L[0])
+
     def test_an_outline_that_strikes_nobody_is_named(self):
         """Desktop-E: corners written clockwise struck nobody, and `check` had nothing to say; nor of a bar that counts a round which "chance" does not have."""
         said = lambda f: ' '.join(f'{p}: {w}' for p, w in N.lacks(f)); f = whole(); O = f['attacks']['run']['timeline'][-1]['where']; self.assertEqual(said(f), ''); O['outline'] = O['outline'][::-1]; self.assertIn('clockwise', said(f)); O['outline'] = [[0, 0], [4, 0], [1, 1], [0, 4]]; self.assertIn('dent', said(f))
