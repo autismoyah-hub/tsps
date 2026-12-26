@@ -17,7 +17,6 @@
  */
 const CameraShake = require("../../interface/CameraShake.plugin");
 const path = require("path");
-const { died } = require("../../world/Landing");
 
 const TALE = require(path.join(__dirname, "..", "data", "underground-pass-tale-of-iban.json"));
 
@@ -109,6 +108,12 @@ function register(api, common) {
     player.getMovementQueue().setBlockMovement(false);
     if (!keepBusy) player.getPacketSender().sendVarbit(BUSY_VARBIT, 0);
   }
+  /** Ends a hold whose scene a death or a teleport has cut short: its held box, its fade and its busy go too. */
+  const cutShort = (token) => (player) => {
+    if (holds.get(player) !== token) return;
+    release(player, token, true);
+    common.letGo(player);
+  };
   /** The box a scene ends with: the player is free, and busy (and its fade) stay until it closes. */
   function endingBox(player, token, text, closed = null) {
     release(player, token, true);
@@ -138,7 +143,7 @@ function register(api, common) {
     const location = object.getLocation();
     const sender = player.getPacketSender();
     sender.sendObject(new GameObject(id, location, object.getType?.() ?? 10, object.getFace?.() ?? 0, null));
-    if (ticks) common.later(player, ticks, () => sender.sendObject(object));
+    if (ticks) common.takeBack(player, ticks, () => sender.sendObject(object));
   }
 
   // ---- the dwarves' tunnels ----------------------------------------------------------------
@@ -147,11 +152,13 @@ function register(api, common) {
     const token = hold(player);
     heldBox(player, tunnel.text);
     common.fade(player, FADE.TO_BLACK);
-    common.later(player, 2, () => died(player) || common.moveTo(player, tunnel.to));
-    common.later(player, 3, () => {
-      common.fade(player, FADE.FROM_BLACK);
-      endingBox(player, token, tunnel.text, closeFade);
-    });
+    common.scene(player, [
+      [2, () => common.moveTo(player, tunnel.to)],
+      [3, () => {
+        common.fade(player, FADE.FROM_BLACK);
+        endingBox(player, token, tunnel.text, closeFade);
+      }],
+    ], cutShort(token));
   }
 
   // ---- the broken bridges ------------------------------------------------------------------
@@ -195,12 +202,10 @@ function register(api, common) {
     player.performAnimation(new Animation(SEQ.LONGJUMP, 20));
     player.setForceMovement(glide);
     common.sound(player, SOUND.jump_no_land, 35);
-    common.later(player, 1, () => { if (player.getForceMovement() === glide) player.setForceMovement(null); });
-    common.later(player, 2, () => common.message(player, "...you manage to cross safely."));
-    common.later(player, 3, () => release(player, token));
-    if (sameTile(at(to), TEMPLE_VIEW_LANDING) && !common.hasBit(player, BIT.SEEN_TEMPLE)) {
-      common.later(player, 4, () => showTemple(player));
-    }
+    const land = () => { if (player.getForceMovement() === glide) player.setForceMovement(null); };
+    const steps = [[1, land], [2, () => common.message(player, "...you manage to cross safely.")], [3, () => release(player, token)]];
+    if (sameTile(at(to), TEMPLE_VIEW_LANDING) && !common.hasBit(player, BIT.SEEN_TEMPLE)) steps.push([4, () => showTemple(player)]);
+    common.scene(player, steps, () => { land(); cutShort(token)(player); });
   }
 
   /** t5118-5123: the drop, the fade, the cavern below; the fall's damage is the Wiki's 20% + 5. */
@@ -209,12 +214,10 @@ function register(api, common) {
     player.performAnimation(new Animation(SEQ.JUMP_DOWN, 15));
     common.fade(player, FADE.TO_BLACK);
     common.sound(player, SOUND.jump_no_land, 15);
-    common.later(player, 2, () => {
-      if (died(player)) return;
+    common.scene(player, [[2, () => {
       common.message(player, "...but you tumble into the darkness.");
       common.moveTo(player, FALL_LANDING);
-    });
-    common.later(player, 3, () => {
+    }], [3, () => {
       player.forceChat("Ouch!");
       const max = player.getSkillManager().getMaxLevel(api.core.Skill.HITPOINTS);
       player.getCombat().getHitQueue().addPendingDamage([new HitDamage(Math.floor(max * 0.2) + 5, HitMask.RED)]);
@@ -223,7 +226,7 @@ function register(api, common) {
       common.sound(player, SOUND.human_hit_3, 20);
       common.fade(player, FADE.FROM_BLACK, { close: 2 });
       release(player, token);
-    });
+    }]], cutShort(token));
   }
 
   /** t5621-5641: the camera over the temple, the box to continue after 11 ticks. */
@@ -238,6 +241,9 @@ function register(api, common) {
     common.later(player, 11, () => {
       player.getPacketSender().sendCameraReset();
       endingBox(player, token, text);
+    }, () => {
+      player.getPacketSender().sendCameraReset();
+      cutShort(token)(player);
     });
   }
 
@@ -327,13 +333,13 @@ function register(api, common) {
     const token = hold(player);
     heldBox(player, "You place the cat on the floor and then knock on the door...");
     common.anim(player, SEQ.PICKUP_FLOOR);
-    common.later(player, 5, () => {
+    common.scene(player, [[5, () => {
+      if (!common.has(player, ITEM.CAT)) return cutShort(token)(player);
       player.getInventory().delete(ITEM.CAT, 1);
       common.setBit(player, BIT.GAVECAT);
-    });
-    common.later(player, 6, () => {
-      endingBox(player, token, "...the witch takes the cat inside while you hide around the corner.");
-    });
+    }], [6, () => {
+      if (common.hasBit(player, BIT.GAVECAT)) endingBox(player, token, "...the witch takes the cat inside while you hide around the corner.");
+    }]], cutShort(token));
     return true;
   }
 
@@ -544,13 +550,12 @@ function register(api, common) {
     common.anim(player, SEQ.CREATE_FIRE);
     const sender = player.getPacketSender();
     const walls = FIREWALLS.map(([x, y, shape, face]) => new GameObject(LOC.FIREWALL, new Location(x, y, 0), shape, face, null));
-    common.later(player, 3, () => {
+    common.scene(player, [[3, () => {
       common.message(player, "You light the tomb and it bursts into flames.");
       common.anim(player, -1);
       common.sound(player, SOUND.bigfire);
       for (const wall of walls) sender.sendObject(wall);
-    });
-    common.later(player, 7, () => {
+    }], [7, () => {
       release(player, token);
       if (doll && common.has(player, ITEM.DOLL)) {
         common.setBit(player, BIT.ASHES);
@@ -561,8 +566,8 @@ function register(api, common) {
       } else {
         common.itemBox(player, ITEM.ASHES, "You search the remains of the tomb and find the ashes of Iban's corpse but you don't have enough room to take them.");
       }
-    });
-    common.later(player, 12, () => { for (const wall of walls) sender.sendObjectRemoval(wall); });
+    }]], cutShort(token));
+    common.takeBack(player, 12, () => { for (const wall of walls) sender.sendObjectRemoval(wall); });
     return true;
   }
 
@@ -648,7 +653,7 @@ function register(api, common) {
     player.setFlag?.(IGNORE_CLIPPING, true);
     queue.reset();
     queue.addSteps(at(to));
-    common.later(player, 3, () => endStep(player));
+    common.takeBack(player, 3, () => endStep(player));
   }
 
   const regicideStage = (player) => getRegisteredQuests().find((entry) => entry.key === "regicide")?.getStage(player) ?? 0;
@@ -672,15 +677,13 @@ function register(api, common) {
     // Regicide t976-t978: the sound with the fade, the open door with the message, the move a tick on.
     common.sound(player, SOUND.bigdoor_open);
     common.fade(player, [0, 255, 0, 0, 50]);
-    common.later(player, 1, () => {
+    common.scene(player, [[1, () => {
       common.message(player, "You pull open the large doors...");
       swapLoc(player, object, object.getId() + 2, 3);
-    });
-    common.later(player, 2, () => died(player) || common.moveTo(player, to));
-    common.later(player, 3, () => {
+    }], [2, () => common.moveTo(player, to)], [3, () => {
       common.message(player, leaving ? "...and walk out of the temple" : "...and enter the temple.");
       common.fade(player, [0, 0, 0, 255, 50], { close: 2 });
-    });
+    }]], closeFade);
   }
 
   function templeDoor(player, object) {
@@ -747,11 +750,11 @@ function register(api, common) {
       rounds.set(player, { wait: ROUND.AFTER_SPEECH, t: -1, shout: "I'll swallow your soul!", doorY: inside?.[1] });
     };
     speaking.set(player, finish);
-    common.later(player, 2, () => {
+    common.scene(player, [[2, () => {
       if (over) return;
       token = hold(player);
       if (inside && player.getLocation().getX() >= TEMPLE_ENTRY_X) common.moveTo(player, inside);
-    });
+    }], [24, finish]], finish);
     player.getDialogueManager().startDialogues(new api.core.DialogueChainBuilder().add(new api.core.ActionDialogue(0, {
       execute: () => {
         new api.core.NpcDialogue(0, NPC.IBAN,
@@ -762,7 +765,6 @@ function register(api, common) {
     // No round until the speech's hold ends (t5733); its shout is then the recording's (t5735), and later
     // rounds take the transcript's random six.
     rounds.set(player, { wait: Infinity, t: -1, doorY: inside?.[1] });
-    common.later(player, 24, finish);
   }
   /** Players in Iban's speech: the function that ends it. */
   const speaking = new WeakMap();
@@ -862,14 +864,6 @@ function register(api, common) {
     const iban = nearestNpc([NPC.IBAN], player.getLocation(), 15);
     player.getInventory().delete(ITEM.DOLL, 1);
     heldBox(player, "You throw the doll of Iban into the pit.");
-    common.later(player, 1, () => iban?.forceChat("What's happening? It's dark here... so dark!"));
-    common.later(player, 4, () => CameraShake.send(player.getPacketSender(), "atmospheric", 0, 8, 0, 0));
-    common.later(player, 5, () => heldBox(player, "A huge roar comes from the well as the temple starts to collapse."));
-    common.later(player, 6, () => {
-      iban?.forceChat("Noooooooo!");
-      common.fade(player, FADE.TO_BLACK);
-    });
-    common.later(player, 8, () => common.minimap(player, true));
     const ending = () => {
       if (stage(player) >= STAGE.DOLL) return;
       common.advance(player, STAGE.DOLL);
@@ -880,19 +874,36 @@ function register(api, common) {
     };
     // The doll is gone at the throw, so a logout before the landing finishes the ending where it saves.
     throwing.set(player, () => { ending(); common.moveTo(player, IBAN_THROWN_TO); });
-    common.later(player, 9, ending);
-    common.later(player, 10, () => {
-      heldBox(player, "You're thrown from the temple platform and down into the depths...");
-      common.moveTo(player, IBAN_THROWN_TO);
-      player.getPacketSender().sendCameraReset();
+    common.scene(player, [
+      [1, () => iban?.forceChat("What's happening? It's dark here... so dark!")],
+      [4, () => CameraShake.send(player.getPacketSender(), "atmospheric", 0, 8, 0, 0)],
+      [5, () => heldBox(player, "A huge roar comes from the well as the temple starts to collapse.")],
+      [6, () => {
+        iban?.forceChat("Noooooooo!");
+        common.fade(player, FADE.TO_BLACK);
+      }],
+      [8, () => common.minimap(player, true)],
+      [9, ending],
+      [10, () => {
+        heldBox(player, "You're thrown from the temple platform and down into the depths...");
+        common.moveTo(player, IBAN_THROWN_TO);
+        player.getPacketSender().sendCameraReset();
+        throwing.delete(player);
+      }],
+      [15, () => {
+        common.minimap(player, false);
+        common.anim(player, SEQ.GETUP);
+        common.sound(player, SOUND.fall_land);
+        common.fade(player, FADE.FROM_BLACK);
+        endingBox(player, token, "You land in a cave. Iban's staff lands next to you. You pick it up.", closeFade);
+      }],
+    ], () => {
+      // The doll is in the pit: Iban's end stands wherever the player is now, and nothing moves them.
       throwing.delete(player);
-    });
-    common.later(player, 15, () => {
+      ending();
       common.minimap(player, false);
-      common.anim(player, SEQ.GETUP);
-      common.sound(player, SOUND.fall_land);
-      common.fade(player, FADE.FROM_BLACK);
-      endingBox(player, token, "You land in a cave. Iban's staff lands next to you. You pick it up.", closeFade);
+      player.getPacketSender().sendCameraReset();
+      cutShort(token)(player);
     });
   }
 

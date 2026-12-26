@@ -450,12 +450,37 @@ function createCommon(api) {
   const closeChat = (player) => player.getPacketSender().sendInterfaceRemoval();
 
   // ---- timing and effects -------------------------------------------------------------------
-  /** Runs `fn` `ticks` ticks from now, unless the player has logged out by then. */
-  function later(player, ticks, fn) {
+  /**
+   * A timed scene: `[[tick, fn], ...]`, ticks counted from now. It ends early, and `cut` runs once in place of the rest,
+   * when the player dies, sets off on a teleport or is moved by anything but the scene itself; a logout just ends it.
+   */
+  function scene(player, steps, cut) {
+    const last = Math.max(...steps.map(([tick]) => tick));
+    let tick = 0, serial = player.getTeleportSerial?.();
+    TaskManager.submit(new (class extends Task {
+      constructor() { super(1, { player, unit: "underground-pass:scene" }, false); }
+      execute() {
+        if (player.isRegistered?.() === false) return this.stop();
+        if (taken(player) || player.getTeleportSerial?.() !== serial) {
+          this.stop();
+          cut?.(player);
+          return;
+        }
+        if (++tick >= last) this.stop();
+        for (const [at, fn] of steps) if (at === tick) fn(player);
+        serial = player.getTeleportSerial?.();
+      }
+    })());
+  }
+  /** One step of a scene, `ticks` ticks from now. */
+  function later(player, ticks, fn, cut) {
     if (ticks <= 0) return fn(player);
+    scene(player, [[ticks, fn]], cut);
+  }
+  /** What the client was sent, taken back `ticks` ticks from now wherever the player is by then. */
+  function takeBack(player, ticks, fn) {
     TaskManager.submit(new CountdownTask({ player, unit: "underground-pass" }, ticks, () => {
-      if (player.isRegistered?.() === false) return;
-      fn(player);
+      if (player.isRegistered?.() !== false) fn(player);
     }));
   }
   /**
@@ -509,7 +534,7 @@ function createCommon(api) {
   function fade(player, values, { close } = {}) {
     const sender = player.getPacketSender();
     const mount = sender.mountSubInterface(ATMOSPHERE_UID, FADE_OVERLAY, 1, { postScripts: [{ scriptId: FADE_SCRIPT, args: values }] });
-    if (close) later(player, close, () => sender.closeSubInterface(ATMOSPHERE_UID));
+    if (close) takeBack(player, close, () => { if (sender.getSubInterfaceAt(ATMOSPHERE_UID) === mount) sender.closeSubInterface(ATMOSPHERE_UID); });
     return mount;
   }
   /** Takes the fade down, if it is still up. */
@@ -560,7 +585,7 @@ function createCommon(api) {
     stage, advance, bits, hasBit, setBit, koftik, sendBits, orbsDestroyed, badgesThrown, dollElements, login,
     has, freeSlots, replaceInSlot, play, chain, mesbox, itemBox, doubleBox, menu, heldBox, closeChat,
     busy, whilePrompted, sceneHeld, closeFade, letGo,
-    later, worldLater, onPassTick, onPassAggression, onPassCanAttack, inPass, anim, gfx, sound, message, moveTo, fade, minimap, questComplete, inheritCombat, SHOWN_FORM,
+    later, scene, takeBack, worldLater, onPassTick, onPassAggression, onPassCanAttack, inPass, anim, gfx, sound, message, moveTo, fade, minimap, questComplete, inheritCombat, SHOWN_FORM,
   };
 }
 

@@ -41,7 +41,6 @@
 const LINES = require("./data/lines.json").lines;
 const DIARY = require("../quests/data/underground-pass-diary");
 const { talkMaySetOff } = require("../../world/LastClick");
-const { onTheWay } = require("../../world/Landing");
 const { createTalks } = require("../../world/ScopedTalks");
 
 const P = "the-underground-pass-";
@@ -567,14 +566,14 @@ function register(api, common) {
 
   /** t5827-5838: fade to black, Koftik hidden and the player at the entrance on t5830, fade back on t5831. */
   function leadOut(player) {
-    const aboard = onTheWay(player);
     common.fade(player, FADE.TO_BLACK);
-    common.later(player, 3, () => {
-      if (!aboard()) return;
-      common.koftik(player, { end: 1 });
-      common.moveTo(player, ENTRANCE);
-    });
-    common.later(player, 4, () => common.fade(player, FADE.FROM_BLACK, { close: 7 }));
+    common.scene(player, [
+      [3, () => {
+        common.koftik(player, { end: 1 });
+        common.moveTo(player, ENTRANCE);
+      }],
+      [4, () => common.fade(player, FADE.FROM_BLACK, { close: 7 })],
+    ], common.closeFade);
   }
 
   function handleAction(event) {

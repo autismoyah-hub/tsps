@@ -988,13 +988,14 @@ function register(api, common) {
     busy(player, true);
     common.anim(player, SEQ.FURNACE);
     common.sound(player, SFX.FURNACE);
-    common.later(player, 2, () => {
-      if (!common.has(player, ITEM.ORBS[index])) return busy(player, false);
+    common.scene(player, [[2, () => {
+      if (!common.has(player, ITEM.ORBS[index])) return common.letGo(player);
       common.setBit(player, BIT.ORB[index]);
       player.getInventory().delete(ITEM.ORBS[index], 1);
       player.getInventory().refreshItems();
-      common.later(player, 1, () => common.mesbox(player, TEXT.FURNACE[1], undefined, { busyUp: true }));
-    });
+    }], [3, () => {
+      if (common.hasBit(player, BIT.ORB[index])) common.mesbox(player, TEXT.FURNACE[1], undefined, { busyUp: true });
+    }]], common.letGo);
     return true;
   }
 

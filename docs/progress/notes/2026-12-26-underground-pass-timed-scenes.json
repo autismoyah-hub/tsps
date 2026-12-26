@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Underground Pass",
+  "note": "2026-12-26, branch fix/underground-pass-rsprox-parity: the quest's timed scenes (the lair's tunnels, broken bridges and temple view, the witch's cat, Iban's tomb, the doll in the pit, the orbs in the furnace, Koftik's way out, the post-quest temple doors) stop when their player dies, casts a teleport or is moved by anything else: no pull-back, no later item or line, and movement, busy, box, fade, camera and minimap are given back. The doll once thrown still ends Iban. Ours: no recording leaves one of these scenes half-way.",
+  "implementedIn": [
+    "server/tests/underground-pass-scene-exits.test.cjs"
+  ]
+}
