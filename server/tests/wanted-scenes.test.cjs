@@ -171,18 +171,25 @@ test("Solus appears at each offset he was seen at, from where the player scans, 
   }
 });
 
-test("the fourth stop: Flames of Zamorak take 69 HP to 10, never below 1, and Savant wakes the player outside Falador Castle", (t) => {
+test("the fourth stop: Flames of Zamorak leave 10 HP, from 69 as from 74, and no hit kills, and Savant wakes the player outside Falador Castle", (t) => {
   const { player } = actor(t, [2797, 3163], { position: 4, destination: 13 });
   player.getSkillManager().setCurrentLevel?.(core.Skill.HITPOINTS, 69);
   player.setHitpoints?.(69);
   scan(player);
   tick(50);
-  assert.equal(player.getHitpoints(), 10, "85% of 69, rounded up, is the capture's 59");
+  assert.equal(player.getHitpoints(), 10, "the capture's 59 from 69");
   tick(5);
   assert.deepEqual([player.getLocation().getX(), player.getLocation().getY()], [2971, 3338]);
   tick(ScenesModule.POSITION_SCENES[4].lines[20] - 55);
   assert.equal(player.getInventory().getAmount(core.ItemIdentifiers.BONE_SPEAR), 1, "the bone spear clue");
   assert.equal(player.getAttribute("wanted:destination"), 3, "Dorgesh-Kaan is next");
+
+  const other = actor(t, [2662, 3500], { position: 4, destination: 16 }).player;
+  other.getSkillManager().setCurrentLevel?.(core.Skill.HITPOINTS, 74);
+  other.setHitpoints?.(74);
+  scan(other);
+  tick(50);
+  assert.equal(other.getHitpoints(), 10, "recording 8f6aed1f's 64 from 74 (tick 807)");
 
   const low = actor(t, [2797, 3163], { position: 4, destination: 13 }).player;
   low.setHitpoints?.(1);

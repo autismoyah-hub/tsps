@@ -79,6 +79,7 @@ const KNIGHT_OFFSETS = [[2, -1], [1, -1]];
 const DORGESHUUN_SOLUS = [3316, 9612];
 
 const CAMELOT = [2756, 3479, 0];
+const FLAMES_LEAVE = 10;
 const FALADOR_CASTLE = [2971, 3338, 0];
 const DORGESHUUN_ESCAPE = [[3315, 9613], [3308, 9613], [3307, 9614], [3306, 9614], [3306, 9616], [3305, 9616],
   [3305, 9617], [3304, 9618], [3302, 9618]];
@@ -506,12 +507,11 @@ module.exports = function createWantedScenes(api, talks, lines, hooks) {
   }
 
   /**
-   * Flames of Zamorak at the fourth stop: "a high percentage of your current Hitpoints", never
-   * fatal (Wiki quick guide). Ours: 85%, rounded up, which is the capture's 59 from 69 (tick 3290).
+   * Flames of Zamorak at the fourth stop: both recorded hits left 10 Hitpoints, 59 from 69 (capture tick 3290) and 64 from 74
+   * (recording 8f6aed1f, tick 807). Never fatal (Wiki quick guide). Ours: no hit on a player with 10 or fewer.
    */
   function flames(player) {
-    const current = player.getHitpoints();
-    const damage = Math.max(0, Math.min(current - 1, Math.ceil(current * 0.85)));
+    const damage = Math.max(0, player.getHitpoints() - FLAMES_LEAVE);
     player.addTickHit(player.decrementHealth(new HitDamage(damage, HitMask.RED)));
   }
 

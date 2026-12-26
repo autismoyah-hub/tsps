@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Wanted!",
+  "note": "2026-12-26, branch fix/wanted-rsprox-parity: Solus's Flames of Zamorak at the fourth stop leave the player on 10 Hitpoints: 64 from 74 in public recording 8f6aed1f (tick 807), 59 from 69 in the earlier private capture. Before, 85% of the current Hitpoints rounded up, which gives 63 from 74. Ours: a player with 10 or fewer is not hurt; no public recording shows one. Tests: wanted-scenes.",
+  "implementedIn": [
+    "server/plugins/quests/wanted/Scenes.Wanted.js"
+  ]
+}
