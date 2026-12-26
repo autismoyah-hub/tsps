@@ -71,6 +71,8 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
   const createPlantGrowth = require("../PlantGrowth.Quests");
   const { talkMaySetOff } = require("../../world/LastClick");
   const Talks = require("../tailoftwocats/Talk.TailOfTwoCats").createGuard(api);
+  const { createHoliday, FIRST_STEP, LAST_STEP } = require("../tailoftwocats/Holiday.TailOfTwoCats");
+  const Holiday = createHoliday(api, Talks, { back: backFromHoliday });
 
   const PAGE = "A Tail of Two Cats";
   const PREREQUISITE_KEY = "ictlharins_little_helper";
@@ -343,7 +345,6 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
   /** Cutscene stage directions that have no executable contract. */
   const CUTSCENE_ACTION_IDS = new Set([
     "oM_XLm", "sFWpWr", "rTsL08", "QPBp_6", "ldKrip", "w3r0oK",
-    "qbg5Z1", "0yQwFB", "v9fKhL", "bYn47U", "8Y-TyB",
   ]);
 
   let quest;
@@ -1337,15 +1338,10 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
       player.moveTo(new Location(BURTHORPE_TELEPORT.getX(), BURTHORPE_TELEPORT.getY(), BURTHORPE_TELEPORT.getZ()));
       return;
     }
-    if (stepId === "EmFpdJ") {
-      if (!talkMaySetOff(event)) return;
+    if (stepId === FIRST_STEP) {
       event.handled = true;
-      player.sendMessage(String(text ?? ""));
-      player.moveTo(new Location(BURTHORPE_TELEPORT.getX(), BURTHORPE_TELEPORT.getY(), BURTHORPE_TELEPORT.getZ()));
-      if (quest.getStage(player) < STAGE_BOB_BACK) {
-        quest.setStage(player, STAGE_BOB_BACK);
-        syncVarbits(player);
-      }
+      event.end = true;
+      if (quest.getStage(player) === STAGE_CURED && talkMaySetOff(event)) Holiday.play(player);
       return;
     }
     if (stepId === "-5euge") {
@@ -1358,6 +1354,17 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
       event.handled = true;
       player.sendMessage(String(text ?? ""));
     }
+  }
+
+  /** Bob's holiday told, and the player back by Unferth's house: the next stage with the talk's last line (91ccd60ef3f64047adcb3029131b470a t717). */
+  function backFromHoliday(player) {
+    if (quest.getStage(player) === STAGE_CURED) {
+      quest.setStage(player, STAGE_BOB_BACK);
+      syncVarbits(player);
+    }
+    playTalk(player, NpcIdentifiers.BOB, "back-to-bob", {
+      select: (steps) => steps.slice(steps.findIndex((step) => step.id === LAST_STEP) + 1),
+    });
   }
 
   // ==========================================================================
@@ -2028,6 +2035,7 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
     if (key === "a_tail_of_two_cats") syncStage(player);
   });
   Talks.register(); // before the handlers below, which leave a talk that is over alone
+  Holiday.register();
   api.onCustomEvent("ground-items:take", refuseSecondAmulet);
   api.onNpcDialogueVariant(selectVariant);
   api.onNpcDialogueCondition(answerCondition);
