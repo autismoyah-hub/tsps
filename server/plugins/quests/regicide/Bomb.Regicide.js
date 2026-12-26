@@ -11,8 +11,8 @@
  * - The pestle and mortar on quicklime with a pot held: the spam line, human_herbing_grind and grind, the
  *   pot of quicklime where the quicklime was (t2458). On sulphur: "You grind the sulphur to dust." for each
  *   sulphur held, every two ticks (t2466, t2468).
- * - Mixing: quicklime dust into naphtha (t2818), then sulphur dust to seal it (t2822), the barrel keeping its
- *   slot; the cloth for its fuse (t3217).
+ * - Mixing: quicklime dust into naphtha (t2818), then sulphur dust to seal it (t2822), each result in the
+ *   first free slot (rsprox.com 8085 t3916, t3922); the cloth for its fuse (t3217).
  * - The Big Book of Bangs: Read sets regicide_read_book, plays human_readbook and opens the indexed book
  *   (680) as captured (t2248-t2256, data/book.json); its page turns are the runtime's.
  *
@@ -119,8 +119,8 @@ function register(api, common) {
   function stopGrinding(player) { grinding.delete(player); }
 
   // ---- mixing ---------------------------------------------------------------------------------
-  /** [ingredient, barrel, result, lines]: the barrel keeps its slot and the ingredient's slot empties, the pot
-   *  with it (t2818, t2822, t3217). */
+  /** [ingredient, barrel, result, lines]: both go, the pot with the quicklime, and the result takes the first free
+   *  slot (rsprox.com 8085 t3916: from 8 and 11 to 5; t3922: from 5 and 9 to 5). */
   const SEAL = ["Now you just need to make a fuse for it."];
   const MIXES = [
     [ITEM.QUICKLIME_DUST, ITEM.BARREL_NAPHTHA, ITEM.MIX_QUICKLIME, ["You mix the quicklime dust into the naphtha."]],
@@ -133,7 +133,8 @@ function register(api, common) {
     for (const [ingredient, barrel, result, lines] of MIXES) {
       if (!((a === ingredient && b === barrel) || (b === ingredient && a === barrel))) continue;
       common.take(player, ingredient);
-      common.replaceInSlot(player, barrel, result);
+      common.take(player, barrel);
+      common.give(player, result);
       lines.forEach((line) => common.message(player, line));
       return true;
     }
