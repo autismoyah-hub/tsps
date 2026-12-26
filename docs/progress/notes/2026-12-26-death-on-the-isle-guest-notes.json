@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Death on the Isle",
+  "note": "2026-12-26, branch fix/death-on-the-isle-rsprox-parity: Meeting, asking and questioning the guests, and the body, set their varbits at the recorded line (rsprox.net 1695 t6058-6640; rsprox.com f56c6e47712843e9a9e87cd26aec2db0), not as the talk opens.",
+  "implementedIn": [
+    "server/plugins/quests/quests/DeathOnTheIsle.Quest.js"
+  ]
+}
