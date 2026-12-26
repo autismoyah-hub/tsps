@@ -42,6 +42,7 @@ function actor(t, { stage = 0, at: tile = PATZI, items = [], flags = [], attribu
   });
   const skills = f.player.getSkillManager();
   for (const [skill, level] of [["THIEVING", 40], ["AGILITY", 40], ["HITPOINTS", 60]]) skills.setMaxLevels(core.Skill[skill], level).setCurrentLevel(core.Skill[skill], level, false);
+  if (flags.includes("on.stage")) f.player.getEquipment().setItem(core.Equipment.WEAPON_SLOT, new core.Item(core.ItemIdentifiers.PROP_SWORD_3, 1));
   if (name) f.player.setUsername(name);
   f.opened = [];
   f.boxes = [];

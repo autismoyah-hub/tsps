@@ -41,6 +41,8 @@ const FADES = {
   "out by the staff entrance": [TALK("the head butler")[0], inVilla, ["Yes."], 14, [1426, 2919, 0], 3],
   "the arrest": [...TALK("the man on the floor"), 20, [1438, 2938, 0], 3],
   "everyone upstairs": [...TALK("the evidence"), 28, null, 3],
+  "Adala escorted away": [{ stage: 32, at: X.TOP, flags: X.ASKED }, X.toActor("Hutza"), [], 33, null, 3],
+  "the others leave": [{ stage: 32, at: X.TOP, flags: X.ASKED }, X.toActor("Hutza"), [], 34, null, 3, 2],
   "onto the stage": [...TALK("the killer named"), 42, X.ON_STAGE, 3],
   "off the stage": [X.stageStep(3), X.toActor("Naiatli"), [], 49, [1444, 2934, 0], 3],
   "into backstage": [{ stage: 38, at: [1478, 2926, 0], flags: ["backstage.intro"] }, press(54715, [1477, 2927]), [], 38, [1468, 9328, 0], 2],
