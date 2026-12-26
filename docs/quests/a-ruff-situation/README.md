@@ -64,7 +64,7 @@ again. Both have 20 Hitpoints, attack with 390 and parry with 388; hit 3533, att
 
 **Around it.** Talia's introduction sets varbit 15911 as she asks for someone worldly. The dog follows (varps 447 and 448) from
 stage 55 until the goblins are gone at 70, with neither 15897 nor 15898 set. The guard is by the bank at stages 15 to 30 and
-about it from 35 to 100, as the cache's NPCs 16491 and 16492 turn on the quest's varbit.
+about it from 35 to 100, as the cache's NPCs 16491 and 16492 turn on the quest's varbit. Talia, Chase and Sky wander the shelter; Blaze, Vinny and Rumi show there from stage 120.
 
 **Ours, with no public recording:**
 
