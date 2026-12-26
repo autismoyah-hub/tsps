@@ -332,10 +332,18 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
     [PATZI, 13844], [CONSTANTINIUS, 13845], [COZYAC, 13846], [XOCOTLA, 13847],
     [PAVO, 13848], [STRADIUS, 13849], [HUTZA, 13850],
   ]);
+  /** Where everyone stands upstairs (rsprox.net 1695 t6547), and where those who step back do. */
+  const UPSTAIRS = new Map([
+    [PATZI, [1446, 2934]], [ADALA, [1446, 2933]], [CONSTANTINIUS, [1446, 2931]], [COZYAC, [1442, 2929]],
+    [XOCOTLA, [1444, 2928]], [PAVO, [1442, 2931]], [STRADIUS, [1442, 2933]], [HUTZA, [1442, 2935]],
+  ]);
+  const SPECTATOR_STEPS = new Map([[HUTZA, [1443, 2936]], [PAVO, [1441, 2931]], [COZYAC, [1442, 2930]], [XOCOTLA, [1444, 2929]]]);
+  const YIELD_TICKS = 3;
+  const BAR_FADE_AFTER_TICKS = 3;
   const SPECTATOR_LINES = [
     "What a show! Live entertainment is just the best.", "That was brutal!", "I felt that one from here!",
     "We might need to get some ice ready!", "Tetamo!", "Oh gosh...", "Ooh! That's going to hurt!",
-    "Who do you think is going to win?",
+    "Who do you think is going to win?", "Should we stop this? Or is it too entertaining?", "That's going to sting!",
   ];
   /** 9 calls over the 14 hits of 1106's fight; who calls out and when is not fixed. */
   const SPECTATOR_CHANCE = 0.6;
@@ -1481,9 +1489,9 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
     if (Scenes.get(player)?.name === 'doti-accusation') return;
     // Behind a fade the song waits for the light.
     const song = fading.has(player) || stageOf(player) >= STAGE_ADALA_BEATEN ? null : MUSIC_ACCUSATION;
-    const scene = Scenes.open(player, 'doti-accusation', [TOP_FLOOR_BOUNDS], { multi: true, musicTrack: song, canAttack: (attacker, target) => target?.__dotiOwner === player || attacker?.__dotiOwner === player ? null : false });
+    const scene = Scenes.open(player, 'doti-accusation', [TOP_FLOOR_BOUNDS], { multi: true, musicTrack: song, process: (mobile) => mobile === player && syncBar(player), canAttack: (attacker, target) => target?.__dotiOwner === player || attacker?.__dotiOwner === player ? null : false });
     // 1106 tick 6533 (instance E level 2), the same tiles as 1695.
-    for (const [id, x, y] of [[PATZI,1446,2934],[ADALA,1446,2933],[CONSTANTINIUS,1446,2931],[COZYAC,1442,2929],[XOCOTLA,1444,2928],[PAVO,1442,2931],[STRADIUS,1442,2933],[HUTZA,1442,2935]]) {
+    for (const [id, [x, y]] of UPSTAIRS) {
       if (id !== ADALA || stageOf(player) < STAGE_ADALA_GONE) Scenes.actor(scene, id, [x,y,2]);
     }
   }
@@ -1652,14 +1660,17 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
     if (npc) Scenes.removeActor(Scenes.get(player), npc);
   }
 
-  /** The onlookers take their op-less forms for the fight and back (1106 ticks 6639 and 6670). */
+  /** The onlookers take their op-less forms for the fight, four of them a step back, and are as they were after it (rsprox.net 1695 t6661, t6705). */
   function setSpectators(player, watching) {
     // NPC.getId reports the form while transformed, so a watcher is found by either id.
-    const forms = new Set(SPECTATOR_FORMS.values());
+    const names = new Map([...SPECTATOR_FORMS].map(([id, form]) => [form, id]));
     for (const npc of Scenes.get(player)?.actors ?? []) {
-      const id = npc?.getId?.();
-      if (watching && SPECTATOR_FORMS.has(id)) npc.setNpcTransformationId(SPECTATOR_FORMS.get(id));
-      else if (!watching && forms.has(id)) npc.setNpcTransformationId(-1);
+      const id = names.get(npc?.getId?.()) ?? npc?.getId?.();
+      if (!SPECTATOR_FORMS.has(id)) continue;
+      npc.setNpcTransformationId(watching ? SPECTATOR_FORMS.get(id) : -1);
+      const [x, y] = (watching && SPECTATOR_STEPS.get(id)) || UPSTAIRS.get(id);
+      const at = npc.getLocation();
+      if (at.getX() !== x || at.getY() !== y) npc.moveTo(new Location(x, y, TOP_FLOOR_BOUNDS[4]));
     }
   }
 
@@ -1683,32 +1694,60 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
     removeAccusationActor(player, ADALA);
     setSpectators(player, true);
     const npc = spawnTracked(player, "adala-boss", { id: ADALA_BOSS, tile });
-    if (npc) { npc.__dotiOwner = player; npc.getCombat().attack(player); }
+    if (!npc) return;
+    npc.__dotiOwner = player;
+    api.emitCustomEvent("boss-hud:show", { player, npcId: ADALA_BOSS, current: npc.getHitpoints(), maximum: npc.getMaxHitpoints() });
+    npc.getCombat().attack(player);
   }
 
-  /** She yields and stays to be escorted away (1106 ticks 6667-6678); she never dies. */
+  /** Her hitpoints on the bar at the top of the screen, each tick (rsprox.net 1695 t6661-6712). */
+  function syncBar(player) {
+    const boss = trackedNpcs.get(player)?.get("adala-boss");
+    if (boss) api.emitCustomEvent("boss-hud:update", { player, npcId: ADALA_BOSS, current: boss.getHitpoints(), maximum: boss.getMaxHitpoints() });
+  }
+
+  const hideBar = (player, afterTicks) => api.emitCustomEvent("boss-hud:hide", { player, npcId: ADALA_BOSS, afterTicks });
+
+  /** Players whose Adala has given in, for the moment before she says so. */
+  const yielding = new WeakSet();
+
+  /** She yields and stays to be escorted away; she never dies. Beaten, she says so three ticks later (rsprox.net 1695 t6702-6705). */
   function finishFight(player, outcome) {
-    if (!hasFlag(player, "fight.active")) return;
+    if (!hasFlag(player, "fight.active") || yielding.has(player)) return;
+    const fighter = trackedNpcs.get(player)?.get("adala-boss");
+    const tile = fighter?.getLocation?.().clone() ?? BOSS_TILE;
+    if (outcome === FIGHT_WON) syncBar(player);
+    removeTracked(player, "adala-boss");
+    player.getCombat().reset();
+    const scene = Scenes.get(player);
+    if (scene?.name === 'doti-accusation') Scenes.actor(scene, ADALA_NOMASK, [tile.getX(), tile.getY(), tile.getZ()]);
+    if (outcome !== FIGHT_WON || !scene) return endFight(player, outcome);
+    yielding.add(player);
+    Scenes.later(scene, YIELD_TICKS, () => endFight(player, outcome));
+  }
+
+  function endFight(player, outcome) {
+    yielding.delete(player);
     setFlag(player, "fight.active", false);
     setFightOutcome(player, outcome);
     setFlag(player, outcome === FIGHT_WON ? "fight.won" : "fight.lost");
-    const fighter = trackedNpcs.get(player)?.get("adala-boss");
-    const tile = fighter?.getLocation?.().clone() ?? BOSS_TILE;
-    removeTracked(player, "adala-boss");
-    const scene = Scenes.get(player);
-    if (scene?.name === 'doti-accusation' && !accusationActor(player, ADALA)) Scenes.actor(scene, ADALA, [tile.getX(), tile.getY(), tile.getZ()]);
     setSpectators(player, false);
     playSong(player, null);
-    player.getCombat().reset();
+    const scene = Scenes.get(player);
+    if (scene) Scenes.later(scene, BAR_FADE_AFTER_TICKS, () => hideBar(player));
+    else hideBar(player, 0);
     if (stageOf(player) < STAGE_ADALA_BEATEN) quest.setStage(player, STAGE_ADALA_BEATEN);
-    playVariant(player, ADALA_NOMASK, "the-accusation-fighting-adala");
+    // Taken, or at something else: the others upstairs go on with it when asked.
+    if (!Talk.busy(player)) playVariant(player, ADALA_NOMASK, ACCUSATION_AFTERMATH);
   }
 
   /** The fight broken off: neither won nor lost, and Adala can be accused again. */
   function abandonFight(player) {
     if (!hasFlag(player, "fight.active")) return;
+    yielding.delete(player);
     setFlag(player, "fight.active", false);
     removeTracked(player, "adala-boss");
+    hideBar(player, 0);
     setFightOutcome(player, 0);
   }
 
@@ -1730,13 +1769,6 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
     spectatorCall(player);
     if (target?.__dotiOwner && target.getHitpoints() <= ADALA_YIELD_HP) finishFight(player, FIGHT_WON);
     else if (target === player && player.getHitpoints() <= 10) finishFight(player, FIGHT_LOST);
-  }
-
-  function handleNpcDeath(event) {
-    if (event?.npcId !== ADALA_BOSS || !event.killer?.isPlayer?.()) return;
-    const player = event.killer;
-    if (!hasFlag(player, "fight.active")) return;
-    finishFight(player, FIGHT_WON);
   }
 
   function handlePlayerBeforeDeath(event) {
@@ -1920,7 +1952,7 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
         event.box = { statement: true, holdTicks: FADE_BOX_HOLD };
         fadeMove(player, () => {
           removeTracked(player, "adala-boss");
-          removeAccusationActor(player, ADALA);
+          for (const id of [ADALA, ADALA_NOMASK]) removeAccusationActor(player, id);
           if (stageOf(player) < STAGE_ADALA_GONE) quest.setStage(player, STAGE_ADALA_GONE);
         });
         return;
@@ -2643,7 +2675,6 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
   api.onCustomEvent("death-on-the-isle:aldarin-statue", (request) => { request.found = statueActivated(request.player); });
   api.onCustomEvent("npc-dialogue:hook", handleHook);
   api.onCustomEvent("quest:stage-changed", handleStageChanged);
-  api.onNpcDeath(handleNpcDeath);
   api.onNpcBeforeDeath(preventAdalaDeath);
   api.onCombatHitResolved(fightHit);
   // Outranks weapon resolvers (twin weapons, macuahuitl), which load earlier from plugins/combat and plugins/items.

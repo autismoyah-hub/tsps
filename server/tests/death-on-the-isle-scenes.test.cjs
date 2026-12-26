@@ -201,3 +201,78 @@ test("the stage: Time Out from the first tick on it until Bravo!", async (t) => 
   await readUntil(end, "Bravo!");
   assert.equal(song(end), null, "the villa's own");
 });
+
+const where = (f, name) => { const l = X.ownActor(f, name).getLocation(); return [l.getX(), l.getY()]; };
+const forms = (f) => Object.fromEntries([...core.World.getNpcs()].filter((npc) => npc?.getOwner?.() === f.player).map((npc) => [npc.getDefinition().getName(), npc.getId()]));
+/** The player's hit for all she has left, through the engine's own combat. */
+function lastBlow(f) {
+  const { PendingHit, CombatFactory } = core, adala = X.boss(f);
+  adala.setHitpoints(1);
+  CombatFactory.addPendingHit(new PendingHit(f.player, adala, CombatFactory.getMethod(f.player), { delay: 0, damage: 5, rollAccuracy: false }));
+  adala.getCombat().getHitQueue().process(core.World.getProcessCycle() + 1);
+  assert.notEqual(X.boss(f)?.getId(), 13824, "she stops");
+}
+const bar = (f) => [f.player.getPacketSender().getVarp(1683), varbit(f, 6099), varbit(f, 6100), varbit(f, 12401)];
+const STEPS = { Hutza: [[1442, 2935], [1443, 2936]], Pavo: [[1442, 2931], [1441, 2931]], Cozyac: [[1442, 2929], [1442, 2930]], Xocotla: [[1444, 2928], [1444, 2929]] };
+
+// 1695 t6659-6712, f56c6e47712843e9a9e87cd26aec2db0 t1936-2016.
+test("Adala's fight: her bar, the others a step back, and three ticks from her last hitpoint to her words", async (t) => {
+  const f = actor(t, { stage: 28, at: X.TOP, flags: X.ASKED });
+  for (const [name, [before]] of Object.entries(STEPS)) assert.deepEqual(where(f, name), before, name);
+  await X.fightAdala(f);
+  assert.equal(h.stage(f), 30);
+  assert.deepEqual(bar(f), [13824, 60, 60, 1]);
+  for (const [name, [, back]] of Object.entries(STEPS)) assert.deepEqual(where(f, name), back, name);
+  const { Hutza, Patzi } = forms(f);
+  assert.deepEqual([Hutza, Patzi], [13850, 13844]);
+  X.boss(f).setHitpoints(41);
+  tick(f);
+  assert.deepEqual(bar(f), [13824, 41, 60, 1], "the bar follows her");
+  lastBlow(f);
+  assert.notEqual(X.boss(f)?.getId(), 13824, "she stops");
+  assert.deepEqual([h.stage(f), varbit(f, 11229), h.shown(f)], [30, 0, null]);
+  tick(f, 2);
+  assert.deepEqual([h.stage(f), h.shown(f)], [30, null]);
+  assert.deepEqual(bar(f).slice(1), [1, 60, 1], "her last hitpoint stays on the bar");
+  tick(f);
+  assert.equal(h.shown(f)?.text, "Stop! You're too good for me! You win!");
+  assert.deepEqual([h.stage(f), varbit(f, 11229)], [32, 1]);
+  for (const [name, [before]] of Object.entries(STEPS)) assert.deepEqual(where(f, name), before, name);
+  tick(f, 6);
+  assert.equal(varbit(f, 12401), 1);
+  tick(f, 1);
+  assert.deepEqual(bar(f), [-1, 0, 0, 0], "seven ticks after her words");
+});
+
+test("Adala's fight broken off: the bar goes, and she can be accused again", async (t) => {
+  const f = actor(t, { stage: 28, at: X.TOP, flags: X.ASKED });
+  await X.fightAdala(f);
+  step(f, X.VILLA);
+  assert.deepEqual(bar(f), [-1, 0, 0, 0]);
+  assert.deepEqual([h.stage(f), has(f, "fight.active")], [30, false]);
+  step(f, X.TOP);
+  await X.fightAdala(f);
+  assert.deepEqual(bar(f), [13824, 60, 60, 1]);
+});
+
+/** Upstairs, a tick after her last hitpoint. */
+async function beaten(t) {
+  const f = actor(t, { stage: 28, at: X.TOP, flags: X.ASKED });
+  await X.fightAdala(f);
+  lastBlow(f);
+  tick(f);
+  return f;
+}
+// Ours: no public recording leaves the fight. A death in it is safe, and she is beaten already: a teleport is still upstairs when she gives in.
+const STAY = [32, "Stop! You're too good for me! You win!"], WON = [32, undefined], LEFT = [30, undefined];
+const LEAVING = { "a death": STAY, "a spell": WON, "a teleport tab": WON, "a move by the server": LEFT, "a logout": LEFT };
+for (const [exit, leave] of Object.entries({ ...X.AWAY, "a logout": X.logout, ...X.CLICKS })) {
+  const [stage, line] = LEAVING[exit] ?? STAY;
+  test(`Adala's last hitpoint, then ${exit} before her words: ${line ? "they come" : "they do not"}, stage ${stage}`, async (t) => {
+    const f = await beaten(t);
+    await leave(f);
+    tick(f, 6);
+    assert.deepEqual([h.stage(f), has(f, "fight.active"), h.shown(f)?.text], [stage, false, line]);
+    if (line) assert.ok(f.player.getHitpoints() > 0);
+  });
+}
