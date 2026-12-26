@@ -164,7 +164,7 @@ function register(api, common, talk) {
       { wait: 1 },
       { run: () => {
         common.closeOverlay(player, PORTAL.OVERLAY);
-        common.heldBox(player, WELL_TEXT, release);
+        common.mesbox(player, WELL_TEXT, release);
       } },
     ], { keepAnimation: true, onFinish: (completed) => {
       if (completed) return;
@@ -192,7 +192,7 @@ function register(api, common, talk) {
       { wait: 2 },
       { run: () => {
         common.fade(player, FADE.FROM_BLACK);
-        common.heldBox(player, text, () => {
+        common.mesbox(player, text, () => {
           common.closeFade(player);
           release();
         });
@@ -243,8 +243,7 @@ function register(api, common, talk) {
 
   /** The ambush holds the client from Idris on, for as long as it plays: a wait of its own, or its talk being up. */
   function holdAmbush(player, scene) {
-    const talking = () => player.getDialogueManager().getCurrent() != null;
-    scene.release = common.holdBusy(player, () => elves.get(player) === scene && (scene.playing === true || talking()));
+    scene.release = common.holdBusy(player, () => elves.get(player) === scene && (scene.playing === true || common.guard.talking(player)));
   }
 
   /** t1087: two tiles north-east of the player, walking up to the tile north of them; he speaks two ticks on. */
@@ -310,7 +309,6 @@ function register(api, common, talk) {
     const essyllt = spawn(player, NPC.ESSYLLT, [px - 4, py - 3, 0]);
     const morvran = spawn(player, NPC.MORVRAN, [px + 1, py + 5, 0]);
     Object.assign(out, { essyllt, morvran, playing: true });
-    common.closeChat(player);
     if (essyllt) shoot(essyllt, idris, 66);
     if (morvran) shoot(morvran, idris, 71);
     common.later(player, 1, () => {
