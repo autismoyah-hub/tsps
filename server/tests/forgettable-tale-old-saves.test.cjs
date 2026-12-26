@@ -1,6 +1,6 @@
 // Run after `yarn build`: node --test tests/forgettable-tale-old-saves.test.cjs
 //
-// Forgettable Tale...: a save made before the quest's talks were live's goes on from where it was, through the real save, load and
+// Forgettable Tale...: a save made before the quest's talks and patch were live's goes on from where it was, through the real save, load and
 // login, and so does one made in the middle of a talk now. The talks save nothing new.
 const assert = require("node:assert/strict");
 const { before, after, test } = require("node:test");
@@ -10,7 +10,8 @@ const { PlayerSave } = require("../dist/game/entity/impl/player/persistence/Play
 
 const KEY = "quest.forgettable_tale.";
 const AT = [2913, 10221, 0], BESIDE = [2914, 10221, 0];
-const VARBIT = { stage: 822, asked: [829, 830, 831], given: [826, 827, 828] };
+const MINUTE = 60_000;
+const VARBIT = { stage: 822, farming: 823, asked: [829, 830, 831], given: [826, 827, 828] };
 const RED_AXE = "I need to know about the Red Axe...";
 let I, N;
 before(async () => {
@@ -47,6 +48,15 @@ test("one who gave the beer and left before the seed gets the seed", async (t) =
 test("the seeds asked for and given are known from what was saved", (t) => {
   const f = loaded(t, 3, { seeds: 1 | 4, "item-request": I.CABBAGE, "beer-given": true });
   assert.deepEqual([VARBIT.asked.map((id) => varbit(f, id)), VARBIT.given.map((id) => varbit(f, id))], [[1, 1, 0], [0, 1, 0]]);
+});
+
+test("hops planted before are as far as the time since, and harvested ones have their weeds back", (t) => {
+  const growing = loaded(t, 6, { farming: 4, "plant-time": Date.now() - 12 * MINUTE });
+  assert.ok([6, 7].includes(varbit(growing, VARBIT.farming)), `two or three growth ticks in twelve minutes: ${varbit(growing, VARBIT.farming)}`);
+  const grown = loaded(t, 6, { farming: 8, "plant-time": Date.now() - 60 * MINUTE });
+  assert.equal(varbit(grown, VARBIT.farming), 8);
+  const bare = loaded(t, 7, { farming: 3, "plant-time": Date.now() - 60 * MINUTE }, [I.KELDA_HOPS]);
+  assert.equal(varbit(bare, VARBIT.farming), 0);
 });
 
 test("a story heard before stays heard", (t) => {
@@ -137,7 +147,8 @@ test("a seed lost after Rind's leave: the talk broken off gives none, the next o
   assert.equal(held(), 4);
   f.player.moveTo(new h.core.Location(2852, 10203, 0));
   h.ticks(f, 2);
-  for (let i = 0; i < 3; i++) await h.dispatch(f, { type: "object_option", id: 8877, x: 2853, y: 10203, clickType: 1 });
+  await h.dispatch(f, { type: "object_option", id: 8877, x: 2853, y: 10203, clickType: 1 });
+  h.ticks(f, 14);
   const slot = f.player.getInventory().getItems().findIndex((item) => item?.getId() === I.KELDA_SEED);
   await h.dispatch(f, { type: "item_on_object", itemId: I.KELDA_SEED, slot, widgetId: 149 << 16, objectId: 8877, x: 2853, y: 10203 });
   h.ticks(f, 3);
