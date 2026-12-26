@@ -49,6 +49,8 @@ const ANIM = Object.freeze({
 // box, a reset animation and this sound, on the tick after the last catch.
 const FULL_INVENTORY_STATEMENT = "You can't carry any more fish.";
 const FULL_INVENTORY_SOUND = 2277;
+/** lavacast: a line cast into lava. */
+const LAVA_CAST_SOUND = 2602;
 
 // tracking_fish_caught: one per item a catch lands, by its amount (rsprox captures 227/00075 and
 // 1000407: karambwanji +12..+18 a catch; 227/01718 t4253: big net boots and mackerel +1 each; 241/1001563
@@ -151,7 +153,7 @@ class FishingTool {
     id, level, animation, loopAnimation = animation, catchAnimation = null, fish, variants, bait = [], worn = [], quest = null, multi = false,
     unlock = null, unlockMessage = "You need to learn this fishing method before you can fish here.",
     requires = [], interval = FISHING_ACTION_INTERVAL_TICKS, firstRoll = null, animateOnRoll = true, unboostable = false, spot = null,
-    vessel = null, stationary = false, moveTicks = null, startMessage = "You begin to fish..", followMessage = null, missMessage = null,
+    vessel = null, stationary = false, moveTicks = null, startMessage = "You begin to fish..", startSound = null, followMessage = null, missMessage = null,
     noToolStatement = null, noBaitStatement = null, noToolMessage = null, levelStatement = null, table = null, barehand = false, clueBase = null,
     lantern = false, haste = 0,
   }) {
@@ -179,6 +181,7 @@ class FishingTool {
     this.stationary = stationary;
     this.moveTicks = moveTicks;
     this.startMessage = startMessage;
+    this.startSound = startSound;
     this.followMessage = followMessage;
     this.missMessage = missMessage;
     this.noToolStatement = noToolStatement;
@@ -301,7 +304,7 @@ const FISH = Object.freeze({
   // Slimy eels give 80 XP in the caves and 65 in Mort Myre (Wiki: Raw slimy eel).
   SLIMY_EEL: new Fish({ id: ItemIds.RAW_SLIMY_EEL, level: 28, rolls: [[10, 80]], xp: 80, caught: "a raw slimy eel" }),
   SWAMP_SLIMY_EEL: new Fish({ id: ItemIds.RAW_SLIMY_EEL, level: 28, rolls: [[10, 80]], xp: 65, caught: "a raw slimy eel" }),
-  LAVA_EEL: new Fish({ id: ItemIds.RAW_LAVA_EEL, level: 53, rolls: [[16, 96]], xp: 60, caught: "a raw lava eel" }),
+  LAVA_EEL: new Fish({ id: ItemIds.RAW_LAVA_EEL, level: 53, rolls: [[16, 96]], xp: 60, caught: "a lava eel" }),
   INFERNAL_EEL: new Fish({ id: ItemIds.INFERNAL_EEL, level: 80, rolls: [[30, 93]], xp: 95, caught: "an infernal eel", petBase: 165000,
     message: () => "You catch an infernal eel. It hardens as you handle it with your ice gloves.",
   }),
@@ -485,8 +488,11 @@ const TOOLS = Object.freeze({
     variants: FISHING_RODS, bait: [ItemIds.FISHING_BAIT], ...BAIT_ROD,
   }),
   LAVA_EEL_ROD: new FishingTool({
+    // rsprox.com 41b45f22d0cc4629a80c3d544dcaea0c ticks 961-967: lavacast (2602) with the first line, the second a tick
+    // later, and the cast animation again while waiting.
     id: ItemIds.OILY_FISHING_ROD, level: 53, fish: [FISH.LAVA_EEL],
-    variants: OILY_FISHING_RODS, bait: [ItemIds.FISHING_BAIT], ...BAIT_ROD,
+    variants: OILY_FISHING_RODS, bait: [ItemIds.FISHING_BAIT], ...BAIT_ROD, loopAnimation: ANIM.ROD,
+    followMessage: "You attempt to catch an eel.", startSound: LAVA_CAST_SOUND,
   }),
   // rsprox capture 543 only shows the cast animation here, repeated.
   INFERNAL_EEL_ROD: new FishingTool({
@@ -1270,6 +1276,7 @@ function startFishing(player, npc, tool, activeSessions) {
   tool.vessel?.onStart(player);
 
   spam(player, tool.startMessage);
+  if (tool.startSound !== null) player.getPacketSender().sendSoundEffect(tool.startSound, 1, 0, 1);
 
   player.performAnimation(new Animation(variant.animationId ?? tool.animationId));
   return true;

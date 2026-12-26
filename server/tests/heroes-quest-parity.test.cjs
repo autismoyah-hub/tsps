@@ -495,3 +495,32 @@ test("the oil and the rod come in the slots of what they are made of (41b t601-6
     assert.equal(chatbox(f), -1);
   }
 });
+
+test("a lava eel fished: the lines a tick apart, the sound and the cast (41b t961-965)", async (t) => {
+  core.RegionManager.loadMapFiles(2890, 9766);
+  const f = actor(t, { at: [2890, 9767, 0], stage: 1, items: [I.OILY_FISHING_ROD, I.FISHING_BAIT], level: 99 });
+  const spot = h.spawn(f, 4928, [2890, 9766, 0]);
+  settle(f);
+  await f.connection.dispatch([{ type: "npc_option", index: spot.getIndex(), clickType: 1 }]);
+  for (let i = 0; i < 200 && !count(f, I.RAW_LAVA_EEL); i++) together(f);
+  const told = f.messages.filter((m) => /line|eel/.test(m.text)).map((m) => [m.tick, m.text, m.type]);
+  const from = told[0][0], { SPAM } = core.ChatType;
+  assert.deepEqual(told.slice(0, 2), [[from, "You cast out your line...", SPAM], [from + 1, "You attempt to catch an eel.", SPAM]]);
+  assert.deepEqual(told.slice(2).map(([, text]) => text), ["You catch a lava eel."]);
+  assert.deepEqual(f.calls.filter((c) => c.name === "sendSoundEffect" && c.args[0] === 2602).map((c) => c.tick), [from], "lavacast, with the first line");
+  assert.deepEqual([...new Set(f.animations.map((a) => a.id))].filter((id) => id === 622 || id === 623), [622], "the cast alone");
+});
+
+test("a raw lava eel is cooked on a range and nowhere else (41b t999-1002)", async (t) => {
+  core.RegionManager.loadMapFiles(3077, 3495);
+  const f = actor(t, { at: [3077, 3494, 0], stage: 1, items: [I.RAW_LAVA_EEL] });
+  settle(f);
+  const { Skill } = core, xp = () => f.player.getSkillManager().getExperience(Skill.COOKING), before = xp();
+  await f.connection.dispatch([{ type: "inventory_action", widgetId: 149 << 16, slot: 0, itemId: I.RAW_LAVA_EEL, option: "Cook" }]);
+  together(f);
+  assert.deepEqual([count(f, I.RAW_LAVA_EEL), xp() - before], [1, 0], "it has no Cook of its own");
+  await f.connection.dispatch([{ type: "item_on_object", objectId: 12269, x: 3077, y: 3495, itemId: I.RAW_LAVA_EEL, slot: 0, widgetId: 149 << 16 }]);
+  for (let i = 0; i < 10; i++) together(f);
+  assert.deepEqual([count(f, I.LAVA_EEL), xp() - before], [1, 30]);
+  assert.ok(f.messages.some((m) => m.text === "You successfully cook a lava eel."));
+});
