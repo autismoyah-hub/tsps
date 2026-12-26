@@ -58741,60 +58741,268 @@
             "searchHints": [
               "text:Regicide"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "21af8b1b3429750dfe95840f9b86f8ae74816518",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Regicide core flows, refusal/failure states, and logout/recovery edge cases."
+                "Run the Chemist's still twice, adding one coal at a time and waiting for the needle to move before the next.",
+                "Lose the crystal pendant, the Big Book of Bangs and Iorwerth's message, and ask him for each again; ask with a full pack.",
+                "Answer No to King Lathas, and talk to every person of the quest twice.",
+                "Open the quest journal at each stage.",
+                "Walk onto the stick traps at 2295,3214 and 2181,3209 without Pass, from each side.",
+                "Leave the ambush, Arianwyn's talk and the king's last line by a teleport and by walking off."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:8085242c3b824818850ad2ace1237307",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 506",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 328 from 2 at Lathas's Yes (t1200) to 15 (t6214), each stage on its line, box or arrival, and the flags of varp 329 on their lines: the pendant (t2581), stage 8 (t2739), 10 (t2942), 11 with the book (t3256), 12 as the player is back from the tent (t5799), 13 with the scroll (t6003), 14 on Arianwyn's last line (t6149)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8085242c3b824818850ad2ace1237307/?from=1200&to=6214"
+                  },
+                  {
+                    "id": "rsprox.com:bc569379cf424414a50ea90176dae961",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 305",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The start: stage 2 and the start message with \"Very well. Anything else I should know?\" (t2974)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/bc569379cf424414a50ea90176dae961/?from=2929&to=2987"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "The requirements are the Wiki's: no public recording shows a player refused at the start.",
+                  "Script 4871, sent at the start, is not sent.",
+                  "The King's Messenger is the Wiki's; both recordings begin with his message delivered."
+                ],
+                "notes": "The stage is varp 328 (0-15), saved with the bits of varp 329. The trap counters stop at 5 (rsprox.net 2972 t13536). 56 Agility is asked by the dense forest, not at the start (Wiki).",
+                "audit": {
+                  "ref": "docs/quests/regicide/README.md",
+                  "date": "2026-12-26"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:8085242c3b824818850ad2ace1237307",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 506",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk of the quest from Lathas's first line to his last, with its menus, boxes and chat heads, and the talk with Arianwyn going on as she is clicked with the letter open (t6124-6125)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8085242c3b824818850ad2ace1237307/?from=1162&to=6214"
+                  },
+                  {
+                    "id": "rsprox.com:bc569379cf424414a50ea90176dae961",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 305",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Lathas's start, the ambush, Iorwerth's talks to the book and its ingredients and the tracker's, with the same heads (t2929-5344)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/bc569379cf424414a50ea90176dae961/?from=2929&to=5344"
+                  },
+                  {
+                    "id": "rsprox.com:f62310d81d9a4cc683d168777d967000",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 500",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The guard's rabbit, Iorwerth's message, Arianwyn on the road and the hand-in, with the same heads (t2411-3103)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f62310d81d9a4cc683d168777d967000/?from=2411&to=3103"
+                  },
+                  {
+                    "id": "2972",
+                    "visibility": "public",
+                    "revision": 230,
+                    "captureDate": "2025-06-07",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The camp after Song of the Elves: General Hining, the camp guards and the catapult guard on their own pages."
+                    ],
+                    "excerptRef": "https://rsprox.net/download/2972"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "No public recording followed shows: Lathas's No, the talks heard a second time, Iorwerth asked for a lost pendant, book or scroll, or any of them with a full pack. The words are the Wiki's.",
+                  "A talk left by a teleport, a death or a forced move, or covered by another chatbox, a window, a make menu or a prompt, leads to nothing (ours, no public recording). On the king's last line the message is gone by then and Lord Iorwerth has another; walking off or logging out there completes the quest (ours).",
+                  "Iorwerth replaces an item only when none is left in the pack, worn, banked, on the ground, in a grave or at Death's Office; with the pendant still theirs he sends the player back to the tracker (ours).",
+                  "Varbit 12393 (busy) is not sent while an ordinary line or box is open: shared dialogue code."
+                ],
+                "notes": "The conversations are the dump's Regicide page. The chat heads are data/lines.json; they agree with 8085242c, bc569379 and f62310d8.",
+                "audit": {
+                  "ref": "docs/quests/regicide/README.md",
+                  "date": "2026-12-26"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:8085242c3b824818850ad2ace1237307",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 506",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The well (t5492-5498), the cave exit and Idris 33 ticks later (t2138, t2171-2200), pits, sticks, trip wire and dense forest on both trips, the forest guard (t2776-2863), sulphur and tar (t3116), furnace (t3613-3616), grinding (t3619, t3624), the still (t3791-3911), the mixes and the fuse in the first free slot (t3915-3922, t4043), the rabbit (t5735-5749), the shot and the burning tent (t5751-5799), and Arianwyn on the road (t6082-6152)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8085242c3b824818850ad2ace1237307/?from=2138&to=6152"
+                  },
+                  {
+                    "id": "rsprox.com:bc569379cf424414a50ea90176dae961",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 305",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The well (t3978-3984), the cave exit (t4007-4013) and Idris 33 ticks after it (t4011, t4044), the pits, the sticks failed four times and passed once (t4151-4171), the forest crossings and the trip wire (t4697-5034), the furnace and grinding (t5613-5625), the still (t5882-5987) and the mixes and the fuse in the first free slot (t5991-6123)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/bc569379cf424414a50ea90176dae961/?from=3978&to=6123"
+                  },
+                  {
+                    "id": "rsprox.com:f62310d81d9a4cc683d168777d967000",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 500",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The well and the cave exit (t2150-2191), leaves, sticks, forest and a snagged trip wire (t2234-2383), the rabbit (t2411-2421), the shot and the burning tent (t2428-2474)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f62310d81d9a4cc683d168777d967000/?from=2150&to=2474"
+                  },
+                  {
+                    "id": "2968",
+                    "visibility": "public",
+                    "revision": 230,
+                    "captureDate": "2025-06-07",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The way back: the cave entrance and the second well (t2556-2563, t2835-2859, t3976-3979); sulphur, one a click, with no wait (t2009-2134)."
+                    ],
+                    "excerptRef": "https://rsprox.net/download/2968"
+                  },
+                  {
+                    "id": "2969",
+                    "visibility": "public",
+                    "revision": 230,
+                    "captureDate": "2025-06-07",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "A snagged trip wire (t157-161)."
+                    ],
+                    "excerptRef": "https://rsprox.net/download/2969"
+                  },
+                  {
+                    "id": "2972",
+                    "visibility": "public",
+                    "revision": 230,
+                    "captureDate": "2025-06-07",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The stick traps springing under a player who walks onto them, and the end each throws to (t7814-13707, t21921); the counters stopping at 5 (t13536)."
+                    ],
+                    "excerptRef": "https://rsprox.net/download/2972"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "The still's heat differs from 8085242c t3806-3903 and bc569379 t5899-5979: there the bar also fills with the needle a step below ours, only in the three or four updates after a coal, and never as the needle rises. Ours is fitted to an earlier capture, whose second run fills at every update.",
+                  "A trap's hit sound is one of 518 to 521 at random in the recordings; ours is fixed.",
+                  "A second click on the sticks in the tick a failed Pass begins does not cancel it as at 8085242c t2272.",
+                  "The tent opens on the second tick after the move at 8085242c (t5786-5788) and f62310d8 (t2461-2463) and on the first here, as in the capture it was built from. The guard was away 84 and 87 ticks there and is away 86 here.",
+                  "Which end the stick traps at 2295,3214 and 2181,3209 throw to is by analogy; no public recording followed walks onto them.",
+                  "A death, a teleport or a logout during the shot, the ambush or the road meeting: ours, no public recording."
+                ],
+                "notes": "Trap success rates are the Wiki's charts. The Underground Pass's own obstacles belong to that quest's item.",
+                "audit": {
+                  "ref": "docs/quests/regicide/README.md",
+                  "date": "2026-12-26"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:8085242c3b824818850ad2ace1237307",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 506",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The hand-in: the message leaves the pack with the king's last line (t6210), stage 15 as it is continued (t6214)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8085242c3b824818850ad2ace1237307/?from=6185&to=6214"
+                  },
+                  {
+                    "id": "rsprox.com:f62310d81d9a4cc683d168777d967000",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 500",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The hand-in's last two lines (t3096, t3103), the message gone with the last, and the completion scroll at t3109: model 3237 at zoom 400, position 79,127, jingle 154."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f62310d81d9a4cc683d168777d967000/?from=3095&to=3111"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "The journal shows only its start and completion pages; no public recording followed opens it during the quest.",
+                  "Varp 456, sent as the quest completes (8085242c t6214), is not sent by the quest."
+                ],
+                "notes": "3 Quest Points, 13,750 Agility XP, 15,000 coins and access to Tirannwn, in the scroll's order.",
+                "audit": {
+                  "ref": "docs/quests/regicide/README.md",
+                  "date": "2026-12-26"
+                }
               }
             ]
           }
