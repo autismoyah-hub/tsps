@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Underground Pass",
+  "note": "2026-12-26, branch fix/underground-pass-rsprox-parity: busy (varbit 12393) goes up the tick after one of the quest's message boxes, item boxes or menus opens and comes down as it closes, and the box a crossing ends with (the cave entrance, the boulder, the tunnels, the temple doors) keeps busy and the fade up until it closes, by its Continue or by walking off (rsprox.com recordings 8034ff95a06a4edab1d5749a82a9639f t632-637, t1700-1706, t1731-1736, t1767-1774 and c8df92f4cf4b4463ae64a527ce666da5 t2712-2715). A box or menu walked away from no longer leaves busy up, and Koftik in the lair speaks as the arrival box is continued, not four ticks later (8034ff95 t2107-2108). Ours: a death, a teleport or another feature's chatbox ends a box, and its answer then does nothing. Checked by server/tests/underground-pass-boxes.test.cjs.",
+  "implementedIn": [
+    "server/tests/underground-pass-boxes.test.cjs"
+  ]
+}

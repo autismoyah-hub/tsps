@@ -137,13 +137,25 @@ function register(api, common) {
   const addXp = (player, skill, amount) => player.getSkillManager().addExperiences(skill, amount);
   const level = (player, skill) => player.getSkillManager().getCurrentLevel(skill);
   /** A message box without "Click here to continue", as live shows it while a fade plays. */
-  const holdBox = (player, text) => StatementDialogue.send(player, text, false);
-  const closeFade = (player) => ObstacleRunner.closeFade(player);
+  const holdBox = common.heldBox;
+  /** The box a crossing ends with: busy and the fade stay until it closes (rsprox.com 8034ff95 t1731-1736, t1767-1774). */
+  const endingBox = (player, text, then) => {
+    common.fade(player, FADE.FROM_BLACK);
+    common.mesbox(player, text, then, { busyUp: true, closed: common.closeFade });
+  };
   const ownsAnywhere = (player, itemId) => common.has(player, itemId)
     || (player.getEquipment?.().getItems?.() ?? []).some((item) => item?.getId?.() === itemId)
     || (player.getBanks?.() ?? []).some((bank) => (bank?.getAmount?.(itemId) ?? 0) > 0);
   const runSteps = (player, steps, object, options = {}) => ObstacleRunner.run({ player, object }, steps.filter(Boolean),
     { busyVarbit: true, keepAnimation: true, ...options });
+  /** A run that ends with a box, which takes busy over from it. */
+  const runToBox = (player, steps, { onFinish } = {}) => {
+    common.busy(player, true);
+    return runSteps(player, steps, undefined, { busyVarbit: false, onFinish: (completed) => {
+      if (!completed) common.letGo(player);
+      onFinish?.(completed);
+    } });
+  };
 
   // ---- crate ------------------------------------------------------------------------------
   /** t2415: the food is taken once (Wiki: Crate), as two salmon and two meat pies in an objectbox_double. */
@@ -401,7 +413,7 @@ function register(api, common) {
       npc?.setAttribute?.("upass.rolling", false);
       if (completed && player.isLoggingOut?.()) pushed();
     };
-    runSteps(player, [
+    runToBox(player, [
       { anim: SEQ.PICKUP },
       { wait: 1 },
       { run: () => roll(1) },
@@ -421,11 +433,8 @@ function register(api, common) {
         npc?.setAttribute?.("upass.rolling", false);
       } },
       { wait: 2 },
-      { run: () => {
-        common.fade(player, FADE.FROM_BLACK);
-        common.mesbox(player, TEXT.BOULDER_CRASH, closeFade);
-      } },
-    ], undefined, { onFinish: settle });
+      { run: () => endingBox(player, TEXT.BOULDER_CRASH) },
+    ], { onFinish: settle });
   }
 
   /**
@@ -439,17 +448,14 @@ function register(api, common) {
     else landing = TUNNEL_NORTH;
     holdBox(player, TEXT.TUNNEL);
     common.fade(player, FADE.TO_BLACK);
-    runSteps(player, [
+    runToBox(player, [
       { anim: SEQ.LONGCRAWL },
       { sound: SOUND.climbing_loop, loops: 3, delay: 4 },
       { wait: 2 },
       { tele: landing },
       { anim: -1 },
       { wait: 1 },
-      { run: () => {
-        common.fade(player, FADE.FROM_BLACK);
-        common.mesbox(player, TEXT.TUNNEL, closeFade);
-      } },
+      { run: () => endingBox(player, TEXT.TUNNEL) },
     ]);
   }
 
@@ -509,19 +515,20 @@ function register(api, common) {
   /**
    * t3756: locked until the well has all four; t3856-3863: a held box and the fade, two ticks on
    * stage 6, scrape and the lair, a tick later the box with its continue and the fade back. Koftik
-   * speaks four ticks after that (t3863), which the Talk unit hears as "underground-pass:entered-lair".
+   * speaks as that is continued (t3862; rsprox.com 8034ff95 t2107-2108), which the Talk unit hears as
+   * "underground-pass:entered-lair".
    * The lair side's doors take the player back to the pass door's tile (old route data).
    */
   function openDoors(player, location) {
     if ((location.z ?? 0) === 1) {
       holdBox(player, TEXT.DOORS);
       common.fade(player, FADE.TO_BLACK);
-      runSteps(player, [
+      runToBox(player, [
         { wait: 2 },
         { sound: SOUND.scrape },
         { tele: [PASS_DOOR_TILE[0], PASS_DOOR_TILE[1], 0] },
         { wait: 1 },
-        { run: () => { common.fade(player, FADE.FROM_BLACK); common.mesbox(player, TEXT.DOORS, closeFade); } },
+        { run: () => endingBox(player, TEXT.DOORS) },
       ]);
       return;
     }
@@ -529,18 +536,16 @@ function register(api, common) {
     const first = common.stage(player) < STAGE.LAIR;
     holdBox(player, TEXT.DOORS);
     common.fade(player, FADE.TO_BLACK);
-    runSteps(player, [
+    runToBox(player, [
       { wait: 2 },
       { run: () => common.advance(player, STAGE.LAIR) },
       { sound: SOUND.scrape },
       { tele: LAIR_LANDING },
       { wait: 1 },
       { run: () => {
-        common.fade(player, FADE.FROM_BLACK);
-        common.mesbox(player, TEXT.DOORS, closeFade);
-        common.later(player, 4, () => api.emitCustomEvent("underground-pass:entered-lair", { player, first }));
+        endingBox(player, TEXT.DOORS, () => api.emitCustomEvent("underground-pass:entered-lair", { player, first }));
       } },
-    ], undefined, { onFinish: (completed) => { if (completed && common.stage(player) < STAGE.LAIR) common.advance(player, STAGE.LAIR); } });
+    ], { onFinish: (completed) => { if (completed && common.stage(player) < STAGE.LAIR) common.advance(player, STAGE.LAIR); } });
   }
 
   const inPaladinCamp = (location) => location && location.x >= 2400 && location.x <= 2440

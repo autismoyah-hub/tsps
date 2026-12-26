@@ -273,13 +273,22 @@ function register(api, common) {
   api.persistAttribute(GRID_ATTRIBUTE, 0);
 
   // ---- helpers ------------------------------------------------------------------------------------
-  const busy = (player, on) => player.getPacketSender().sendVarbit(BUSY, on ? 1 : 0);
+  const { busy } = common;
   const loc = ([x, y, z = PLANE]) => new Location(x, y, z);
   const level = (player, skill) => player.getSkillManager().getCurrentLevel(skill);
-  const run = (player, steps, options = {}) => ObstacleRunner.run({ player }, steps, options);
+  /** The steps set busy themselves, so a run cut short by a death or a teleport clears what they left up. */
+  const run = (player, steps, options = {}) => ObstacleRunner.run({ player }, steps, { ...options, onFinish: (completed) => {
+    if (!completed) common.letGo(player);
+    options.onFinish?.(completed);
+  } });
   const isBusy = (player) => ObstacleRunner.isBusy(player);
   /** A busy messagebox with no continue (the captured "busy" boxes). */
-  const busyBox = (player, text) => StatementDialogue.send(player, text, false);
+  const busyBox = common.heldBox;
+  /** The box a crossing ends with: busy and the fade stay until it closes (rsprox.com 8034ff95 t632-637, c8df92f4 t2712-2715). */
+  const endingBox = (player, text) => {
+    common.fade(player, FADE.FROM_BLACK);
+    common.mesbox(player, text, undefined, { busyUp: true, closed: common.closeFade });
+  };
 
   /**
    * Busy while a skillmulti (wrap or light) is up. Live clears it as a chatbox closes unanswered, a walk-away
@@ -381,8 +390,7 @@ function register(api, common) {
       { face: [2494, 9716] },
       { anim: -1 },
       { wait: 2 },
-      { run: () => { common.fade(player, FADE.FROM_BLACK, { close: 3 }); common.mesbox(player, TEXT.ENTER); } },
-      { varbit: [BUSY, 0] },
+      { run: () => endingBox(player, TEXT.ENTER) },
     ]);
   }
 
@@ -395,8 +403,7 @@ function register(api, common) {
       { wait: 2 },
       { tele: TILE.OUTSIDE },
       { wait: 2 },
-      { run: () => { common.fade(player, FADE.FROM_BLACK, { close: 3 }); common.mesbox(player, TEXT.LEAVE); } },
-      { varbit: [BUSY, 0] },
+      { run: () => endingBox(player, TEXT.LEAVE) },
     ]);
   }
 
@@ -456,13 +463,8 @@ function register(api, common) {
       { tele: TILE.SWAMP_SURFACE },
       { face: [2482, 9716] },
       { wait: 2 },
-      { run: () => { common.fade(player, FADE.FROM_BLACK); common.mesbox(player, TEXT.ROCK_PILE[1]); } },
+      { run: () => endingBox(player, TEXT.ROCK_PILE[1]) },
     ]);
-    common.later(player, 10, () => {
-      busy(player, false);
-      player.getPacketSender().closeSubInterface((161 << 16) | 1);
-      if (player.getDialogueManager().getCurrent?.()) common.closeChat(player);
-    });
   }
 
   // ---- cloth, fire arrows ----------------------------------------------------------------------------
@@ -478,11 +480,12 @@ function register(api, common) {
         if (count <= 0) return busy(player, false);
         for (let i = 0; i < count; i++) player.getInventory().add(new Item(ITEM.DAMP_CLOTH, 1), false);
         player.getInventory().refreshItems();
-        common.itemBox(player, ITEM.DAMP_CLOTH, count === 1 ? TEXT.CLOTH_ONE : TEXT.CLOTH_MANY, () => busy(player, false));
+        common.itemBox(player, ITEM.DAMP_CLOTH, count === 1 ? TEXT.CLOTH_ONE : TEXT.CLOTH_MANY, undefined, { busyUp: true });
       },
     });
     player.getPacketSender().sendEnterAmountPrompt(TEXT.CLOTH_PROMPT(free));
     busy(player, true);
+    common.whilePrompted(player);
   }
 
   /**
@@ -798,10 +801,9 @@ function register(api, common) {
             { varbit: [BUSY, 0] },
           ], { onFinish: (done) => { if (done) player.getSkillManager().addExperiences(Skill.AGILITY, 3); } });
         }],
-        ["No.", () => busy(player, false)],
+        ["No.", () => {}],
       ]);
     });
-    busy(player, true);
   }
 
   // ---- spear traps and flat rocks ------------------------------------------------------------------------
@@ -863,14 +865,12 @@ function register(api, common) {
           ]);
         }
       }],
-      [TEXT.DISARM_NO, () => busy(player, false)],
+      [TEXT.DISARM_NO, () => {}],
     ]);
-    common.later(player, 1, () => busy(player, true));
   }
 
   function searchFlatRock(player) {
-    common.mesbox(player, TEXT.FLAT_ROCK, () => busy(player, false));
-    common.later(player, 1, () => busy(player, true));
+    common.mesbox(player, TEXT.FLAT_ROCK);
   }
 
   /** t1900-1906: over the rock on the plank, which stays in the pack (Wiki). */
@@ -952,7 +952,6 @@ function register(api, common) {
   /** Ours: the disarm chance is the spear traps' chart (Thieving low 160, high 300); none is published. */
   function searchLogTrap(player) {
     if (common.hasBit(player, BIT.ORB[0]) || common.has(player, ITEM.ORBS[0])) return common.message(player, TEXT.LOG_DONE);
-    common.later(player, 1, () => busy(player, true));
     common.mesbox(player, TEXT.LOG_ROCK, () => {
       common.menu(player, TEXT.LOG_TITLE, [
         [TEXT.DISARM_YES, () => {
@@ -967,16 +966,16 @@ function register(api, common) {
             return;
           }
           run(player, [{ wait: 2 }, { run: () => {
-            if (common.freeSlots(player) <= 0) return common.mesbox(player, TEXT.LOG_OK_FULL, () => busy(player, false));
+            if (common.freeSlots(player) <= 0) return common.mesbox(player, TEXT.LOG_OK_FULL, undefined, { busyUp: true });
             const orb = objectAt(LOC.ORBS[0], TILE.LOG_TRAP);
             if (orb) hideLoc(orb, 3);
             player.getInventory().add(new Item(ITEM.ORBS[0], 1));
             common.sound(player, SFX.LOCKED, 60);
             common.sound(player, SFX.PICK);
-            common.mesbox(player, TEXT.LOG_OK, () => busy(player, false));
+            common.mesbox(player, TEXT.LOG_OK, undefined, { busyUp: true });
           } }]);
         }],
-        [TEXT.DISARM_NO, () => busy(player, false)],
+        [TEXT.DISARM_NO, () => {}],
       ]);
     });
   }
@@ -994,7 +993,7 @@ function register(api, common) {
       common.setBit(player, BIT.ORB[index]);
       player.getInventory().delete(ITEM.ORBS[index], 1);
       player.getInventory().refreshItems();
-      common.later(player, 1, () => common.mesbox(player, TEXT.FURNACE[1], () => busy(player, false)));
+      common.later(player, 1, () => common.mesbox(player, TEXT.FURNACE[1], undefined, { busyUp: true }));
     });
     return true;
   }

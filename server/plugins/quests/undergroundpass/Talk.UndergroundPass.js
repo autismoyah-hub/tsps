@@ -671,7 +671,7 @@ function register(api, common) {
     if (talkTo(player, spawn, npc)) event.handled = true;
   }
 
-  /** t3862: Koftik speaks as the player arrives in the lair (Maze's event, 4 ticks after the box). */
+  /** t3862: Koftik speaks as the player arrives in the lair (Maze's event, on the arrival box's Continue). */
   function enteredLair({ player }) {
     if (!player || common.hasBit(player, BIT.KOFTIK_CHAT) || stage(player) < STAGE.LAIR) return;
     const koftik = nearestNpc(NPC.KOFTIK_TEMPLE, player.getLocation(), 15);

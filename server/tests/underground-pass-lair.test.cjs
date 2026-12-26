@@ -59,7 +59,7 @@ test("the tunnel down to the dwarves: held box and fade, the move, then the box 
   assert.equal(H.shown(f)?.text, "You climb down through the tunnel.");
   assert.deepEqual(fades(f).at(-1), [0, 0, 0, 255, 50]);
   await H.finishChat(f);
-  assert.ok(H.callsNamed(f, "closeSubInterface").some((call) => call.args[0] === ((161 << 16) | 1)), "the fade closes with the box");
+  assert.equal(f.player.getPacketSender().getSubInterfaceAt((161 << 16) | 1), undefined, "the fade closes with the box");
 });
 
 test("a bridge crossed: 4 tiles on, the long jump, and the temple seen the first time (t5617-5641)", async (t) => {

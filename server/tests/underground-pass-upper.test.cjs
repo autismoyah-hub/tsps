@@ -112,7 +112,7 @@ test("the cave entrance: held box, crawl, fade, inside two ticks on, the box aga
   ticks(f, 6);
   assert.deepEqual(at(f), [2495, 9716, 0]);
   assert.equal(H.shown(f)?.text, TEXT.ENTER);
-  assert.deepEqual(busyValues(f), [1, 0]);
+  assert.deepEqual(busyValues(f), [1], "busy until that box closes (underground-pass-boxes.test.cjs)");
 });
 
 test("the swamp always pulls the player below: Gulp!, 11 damage, Aargh! at (2485,9649) (t224-234)", async (t) => {

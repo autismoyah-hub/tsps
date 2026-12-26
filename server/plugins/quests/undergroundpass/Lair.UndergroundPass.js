@@ -96,22 +96,28 @@ function register(api, common) {
   function hold(player) {
     const token = {};
     holds.set(player, token);
+    common.sceneHeld.add(player);
     player.getMovementQueue().reset();
     player.getMovementQueue().setBlockMovement(true);
     player.getPacketSender().sendVarbit(BUSY_VARBIT, 1);
     return token;
   }
-  function release(player, token) {
+  function release(player, token, keepBusy = false) {
     if (token && holds.get(player) !== token) return;
     holds.delete(player);
+    common.sceneHeld.delete(player);
     player.getMovementQueue().setBlockMovement(false);
-    player.getPacketSender().sendVarbit(BUSY_VARBIT, 0);
+    if (!keepBusy) player.getPacketSender().sendVarbit(BUSY_VARBIT, 0);
+  }
+  /** The box a scene ends with: the player is free, and busy (and its fade) stay until it closes. */
+  function endingBox(player, token, text, closed = null) {
+    release(player, token, true);
+    common.mesbox(player, text, undefined, { busyUp: true, closed });
   }
   const held = (player) => holds.has(player);
 
   /** A messagebox the player cannot continue yet: live's held moments. */
-  const heldBox = (player, text) => StatementDialogue.send(player, text, false);
-  const closeFade = (player) => player.getPacketSender().closeSubInterface(ATMOSPHERE_UID);
+  const { heldBox, closeFade } = common;
 
   /** The nearest visible NPC of these ids within `range` tiles of `location`. */
   function nearestNpc(ids, location, range = 12) {
@@ -144,8 +150,7 @@ function register(api, common) {
     common.later(player, 2, () => died(player) || common.moveTo(player, tunnel.to));
     common.later(player, 3, () => {
       common.fade(player, FADE.FROM_BLACK);
-      release(player, token);
-      common.mesbox(player, tunnel.text, closeFade);
+      endingBox(player, token, tunnel.text, closeFade);
     });
   }
 
@@ -232,8 +237,7 @@ function register(api, common) {
     player.getPacketSender().sendCameraMoveTo(2160, 4647, 1100, rates).sendCameraLookAt(2138, 4647, 750, rates);
     common.later(player, 11, () => {
       player.getPacketSender().sendCameraReset();
-      release(player, token);
-      common.mesbox(player, text);
+      endingBox(player, token, text);
     });
   }
 
@@ -328,8 +332,7 @@ function register(api, common) {
       common.setBit(player, BIT.GAVECAT);
     });
     common.later(player, 6, () => {
-      release(player, token);
-      common.mesbox(player, "...the witch takes the cat inside while you hide around the corner.");
+      endingBox(player, token, "...the witch takes the cat inside while you hide around the corner.");
     });
     return true;
   }
@@ -889,8 +892,7 @@ function register(api, common) {
       common.anim(player, SEQ.GETUP);
       common.sound(player, SOUND.fall_land);
       common.fade(player, FADE.FROM_BLACK);
-      release(player, token);
-      common.mesbox(player, "You land in a cave. Iban's staff lands next to you. You pick it up.", closeFade);
+      endingBox(player, token, "You land in a cave. Iban's staff lands next to you. You pick it up.", closeFade);
     });
   }
 

@@ -91,6 +91,12 @@ osrsreboxed-db#192 and #194.
   ticks) and area (the pass's own boxes, clear of the Stronghold Slayer Cave), the start requirement
   message. Kamen's 75-coin meal is the Wiki's meat pie, bread and stew (Wiki: Kamen).
 
+- **Boxes and menus:** busy (varbit 12393) goes up the tick after one opens and comes down as it closes, by Continue or by
+  walking off; the box a crossing ends with (entrance, boulder, tunnels, temple doors) keeps busy and the fade up until then
+  (rsprox.com 8034ff95 t632-637, t1700-1706, t1731-1736, t1767-1774; c8df92f4 t2712-2715). Koftik in the lair speaks as the
+  arrival box is continued (8034ff95 t2107-2108). Ours: a death, a teleport or another feature's chatbox ends a box, a menu or
+  a talk, and its answer then does nothing; the exit's and the rock pile's last boxes close as the entrance's does.
+
 ## Not covered
 
 - The quest journal's in-progress lines (no capture or Wiki text; looked again on 2026-12-23 for #8322). To record: Read
