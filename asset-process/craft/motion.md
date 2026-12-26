@@ -3,7 +3,7 @@
 Read `METHOD.md` and the chapter of your creature first. One client cycle is 20 ms, 30 cycles a game tick, 128 units a tile. A clip is a list of keys (poses), each held for some cycles. Measured: 94 real creatures of two tiles and up, 148 attacks; on two legs 78 blows, 37 deaths; on four 45 deaths, 15 casts. "Found 3 of 8" is explained in `START.md`.
 
 
-> **26 December: every "found N of M" in this chapter has fallen** (`craft/blind.md`, top): the line-up it came from does not see movement. The rules that rest on MEASURING real clips stand (step, bend, holds, turns, what hangs), the choices that rest on counts (which strike, springs, vaults, deaths) are open again. What the way that sees says so far (`archaeology/W11-construction/motion2`): **our hand-made attacks of 22 to 24 December are found 16 times of 16 on any body: they last too long (79 cycles, real 56), lie still too long after the blow (18 cycles, real 6.5; 13 to 24 against 2 to 17), move at half the speed.** Clips made in the evening of the 25th, sixty cycles given and every key looked at from two sides, were not found (6 and 4 of 16). A new movement: one sentence, 60 to 65 cycles, two makers five minutes each, the pair decides. **A sound clip does not save a body:** with the same real clip on both, four bodies of ours were found 14 of 16.
+> **26 December: every "found N of M" in this chapter has fallen** (`craft/blind.md`, top): the line-up it came from does not see movement. The rules that rest on MEASURING real clips stand (step, bend, holds, turns, what hangs), the choices that rest on counts (which strike, springs, vaults, deaths) are open again. What the way that sees says so far (`archaeology/W11-construction/motion2`): **four hand-made attacks of 22 to 24 December were found 16 times of 16 on any body.** Why, was first told wrongly here (from twelve clips: "too long, too much rest, half the speed"). Beside 205 real attacks since 2019 length, longest rest and speed of our old ones are ordinary. What stands out is two things TOGETHER: at rest for most of the clip, and most of the way done in its fastest tenth. `check` calls it IN JERKS: 8 of 100 real attacks, a third of all our hand-made ones, all those four. It is a sign, not the cause. The cure is below, "Mending an old attack". Clips made in the evening of the 25th, sixty cycles given and every key looked at from two sides, were not found (6 and 4 of 16). A new movement: one sentence, 60 to 65 cycles, two makers five minutes each, the pair decides. **A sound clip does not save a body:** with the same real clip on both, four bodies of ours were found 14 of 16.
 
 ## The order of work
 
@@ -45,7 +45,7 @@ R.clip('attack', a.length, {t: attack(t) for t in a.times}, hold=a.hold, ease='h
 ```
 
 **Which strike.** `maul` (Callisto: sinks, heaves up, one paw high, falls on you, lies low) suits most, 5 of 26, and so six beasts had it: keep it for bears. By the animal, found of 6: ram `toss` 1 (the great bull), boar `ram` 2, on two arms `surge` 2 (aquanite) and `flop` 3 (cave lizard), any that rears `paw` 2 (catablepon). A wolf's, which only dips and slides, was found 5 of 6. On one bear, found of 4: `swat`, `gore`, `pounce` 0, `sit`, `ram` 1, `hop` 2, `vault` 3. `stamp` bends too little; `snap`, `charge`, `swipe`, `chop4` 3 to 5 of 8.
-**The body must be able to bend:** a loin joint between hip and chest, `flex=1.5` and more on a barrel.
+**The body must be able to bend:** a loin joint between hip and chest, `flex` is 1 as the real one does it (it was 1.2 until 26 December); 1.5 and more on a barrel. Nine moves were misread and are read anew (`swipe`, `pounce`, `stamp`, `ram`, `paw`, `drake`, `rake`, `chop`, `toss`; the head of `jump`, the hips of `rising`): a left fore leg copied from the right, a dead arm, hips turned over within one key. Not checked, for want of a rig that shows the game's pose: `maul`, `swat`, `gore`, `vault`, `swing`, `bolt`, `thrust`, `stomp`, `quake`, `howl`, `pound`, `breathe`, `smash`, `cast`.
 Two arms and a tail on the floor (Kype, Dredgemaw) go the same way: `names=['FL', 'FR']`, no hind legs. Any body at all: by hand, each part 1 to 6 cycles behind its parent (`trials/2026-12-22-creature-n-cliff-filcher`).
 
 ## Two legs: `blow`
@@ -71,6 +71,17 @@ b = blow(R, s, LEGS, ARMS, 330, 'swing', side=-1, between=['waist'], neck=['neck
 - **Size decides the feet.** One moves in 1 of 5 attacks at one tile, 3 of 4 at two, 9 of 10 from three up: up in the wind-up, down WITH the blow. Man-sized: `step=0, k=.5`.
 - Hips first, then chest, hand last; the face stays on the player; wings, cloak and weapon a little later.
 - `k`: how far the body goes. A deep sink makes a skirted or armoured one a heap: `k=.7`. One bent on its knuckles is better by hand: its face must open upward in the wind-up.
+
+## Mending an old attack
+
+A creature's own idea is worth more than a real move laid on it. Three of ours were given `rake` and `chop` whole: taken 2 of 15 beside their own OLD attacks ("a swing that belongs to another body", "he shows his back", "the hammer never comes down"). `strike` and `blow` suit a body built like the one they come from. What worked (`archaeology/W11-construction/mend/scripts/p5/third.py`; Warden, Knellkeeper, Gravel's master):
+
+1. **Keep his own poses and the pace of the blow.** Cut only the dead time: at most 6 cycles before he moves, 8 to 10 down after the blow. 60 to 64 cycles in all.
+2. **The body does it, not the arm.** Read a real one of the same build and go as far, in shares of the shoulder's height: hips .2 to .3 up and down (sink, rise, drop), .3 forward, a foot lifted .15 to .3 and set down .2 to .35 ahead WITH the blow, chest turned 75 to 95 degrees. Ours had .07, .16, .02 and 55 to 75.
+3. **While he waits, something goes on:** cloth, free arm, ears 2 to 5 cycles behind what carries them, hips one ahead. IN the blow nothing trails, or it goes soft.
+4. **After the hit it swings on:** trunk 7 to 8 degrees down and back within 17 cycles, a load on its chain longer. It lies ON the ground: hands and load keep their height when the hips sink.
+
+Points 1, 3, 4 alone: 0 of 24 beside a real one. With point 2: 24 of 24 beside the old one, 8 of 24 beside the real one. Not blind; better by a long way.
 
 ## A special: `onto`
 

@@ -7,7 +7,8 @@
            --near: only a tile of the room (its own numbers), from four sides close by -> room-near.png
            --beside: a lair of ours over five real boss rooms, our boss and a player in all of them, same cameras -> beside.png
            --stand: a player at eight points of the edge, looking in and out, camera where the game has it -> edge.png;  --big none: no large picture
-  placing FOLDER|X,Y,PLANE[,WIDE,HIGH]                    how things are laid: how many, touching, heaped, turned, how bare, beside 200 real pieces and real cities; what lies past nine real ones in ten is marked
+  placing FOLDER|X,Y,PLANE[,WIDE,HIGH]                    how things are laid: how many, touching, heaped, turned, how bare, beside 200 real pieces and real cities; what lies past nine real ones in ten is marked; --room: only what stands inside the walls of a X,Y or PLACE.json
+  like WORD,WORD [OUTFOLDER] [--room] [--size 24] [--n 2]      two real places since 2020 where such things stand, drawn from six sides without roofs
   rings FOLDER [--out top.png]                             a lair from above, ring by ring outward: light, contrast and faces a tile, beside 22 real boss rooms
   grounds [OUT.png] [RRGGBB]                               the game's ground paints as the client lays them, with numbers and colours ("under" in land.py); RRGGBB: the ten nearest to a colour
   floors [OUT.png]                                         every floor texture of the game with an overlay id that draws it ("over" in land.py, "overlay" in ensemble.json)
@@ -745,7 +746,7 @@ def walls(word='', most=30):
 def main(argv):
     a = list(argv); opt = {}
     from .options import split
-    a, opt = split(a, ('peers', 'views', 'big', 'key', 'out', 'versus', 'view', 'dist', 'n', 'length', *(['near'] if a and a[0] == 'ensemble' else [])), ('film', 'stand', 'beside', *([] if a and a[0] == 'ensemble' else ['near'])))
+    a, opt = split(a, ('peers', 'views', 'big', 'key', 'out', 'versus', 'view', 'dist', 'n', 'length', 'size', 'not', *(['near'] if a and a[0] == 'ensemble' else [])), ('film', 'stand', 'beside', 'room', 'old', *([] if a and a[0] == 'ensemble' else ['near'])))
     if not a or a[0] in ('help', '-h'): print(__doc__); return
     c, a = a[0], a[1:]; views = tuple(opt['views'].split(',')) if 'views' in opt else None
     if c == 'look': look(a[0], opt.get('versus'), **({'views': views} if views else {}), key=int(opt.get('key', 0)), out=opt.get('out'), peers=[int(x) for x in opt['peers'].split(',') if x != 'none'] if 'peers' in opt else None)
@@ -754,7 +755,8 @@ def main(argv):
     elif c == 'ensemble' and 'stand' in opt: stand(a[0], opt.get('out'))
     elif c == 'ensemble' and 'beside' in opt: beside(a[0], opt.get('out'))
     elif c == 'ensemble' and 'near' in opt: near(a[0], [float(v) for v in opt['near'].split(',')], int(opt.get('dist', 650)), opt.get('out'))
-    elif c == 'placing': from .placing import main as go; go(a[0])
+    elif c == 'placing': from .placing import main as go; go(a[0], room='room' in opt)
+    elif c == 'like': from .like import main as go; go(a[0].split(','), a[1] if len(a) > 1 else None, int(opt.get('n', 2)), int(opt['size']) if 'size' in opt else None, 'room' in opt, 'old' in opt, [int(v) for v in opt['not'].split(',')[:2]] if 'not' in opt else None)
     elif c == 'rings': from .lair import rings; rings(a[0], opt.get('out'))
     elif c == 'grounds': grounds(a[0] if a and a[0].endswith('.png') else 'grounds.png', next((x for x in a if not x.endswith('.png')), None))
     elif c == 'floors': floors(a[0] if a else 'floors.png')

@@ -2,7 +2,21 @@
 
 A sheet is one body drawn from several sides, all in one stance. Five makers built one creature from such a sheet by five ways (`Skin` by hand, the same fused, clay, `pull`, Blender), in half an hour to an hour: all came near, the outlines sharing .89 to .92 with the real one from the sides they were shown and .89 to .90 from sides they were not. So do not spend your hour on choosing a way. Spend it on reading. (A sixth, with this page and an exact sheet of another beast: .97 from sides not shown, in 29 minutes; one without the page .96 in 37.)
 
-How a design BEGINS, before there is a sheet: (being tried; to come).
+## How a design BEGINS, before there is a sheet
+**From one good picture, by two makers who do not see each other, and the better body is taken.** Tried on three designs of our own (a troll with turf and a sheep on his back, a pelican with somebody in its bill, a creature under a bell) with 24 bodies, 120 answers of two bodies side by side (`archaeology/W11-construction/origin`; the judges found a spoilt copy 12 times of 12):
+
+| The maker had | Won against the single picture | Minutes | |
+| --- | --- | --- | --- |
+| the single picture | | 17 | back, underside, far side are the maker's own |
+| and four more pictures by the picture tool | 15 of 24 | 15 | they contradict each other (feet above the fists, the rim at two heights, the sheep from the side in every one) |
+| and a sculpt, drawn from many sides, to measure on | 14 of 24 | 15 | cannot contradict itself; brings its own faults (a closed floor under the bell, a slit for an eye, feet in the air) |
+| that sculpt reduced by a machine, to be mended | (9 of 24 against the sculpt as a measure, 10 of 24 against the four pictures) | 12 | |
+
+- **None is told apart from the next.** Two makers with the SAME picture lay further apart than any two ways: one pelican won 7 of 8, its twin 0 of 8. So a second maker buys more than a second drawing: `osrs.py pair A B OUT --same`.
+- **Four pictures only where the one hides most of the body.** On the troll (all back and turf) both makers with four pictures won 11 of 12, both with one picture lost (0 and 2 of 8). On pelican and bell nothing of the kind. *Against:* one design.
+- **A sculpt is a ruler, no body.** Bare and reduced it lost 6 of 6; six makers told to mend it kept 0 to 21 % of its faces (hands, feet, forearms) and drew the rest anew, in more pieces than anybody else. What touches in the painting is one skin in it and smears when it bends; painted once more in an open stance it bends, and both makers threw nearly all of it away all the same.
+- **The picture is right about face, eye and paint; the sculpt about depth, back and where the feet stand.** Write down each place where you overrule one by the other.
+- **One picture stands in perspective:** nothing read off it straight on is true. Nearly every maker who had only it wrote a camera first, from places it shows on both sides (fists, eyes, elbows, toes), and then a pixel and one known number gave the other two. `kit/extra/one_picture.py` does it (`fit`, `at`, `over`, `turn`): on invented cases 2 to 3 units off with marks 1.5 pixels wrong. *Against:* tried on one painting by rough marks, six degrees off; a painting is not quite symmetrical, so mark five pairs and more and look which one it throws out.
 
 ## A good sheet
 Front, side, back and three quarters, all in the same stance, on one plain ground no paint of the body comes near, standing clear of each other, each as tall as the next, seen straight on and not from above. Flat facets, few paints. The arms away from the body: what covers and what is covered cannot both be read. For what the views hide, ask for one more view, not for a prettier one. `osrs.py sheet make ID OUT.png` draws such a sheet of any body of the game: look at one before you order or draw yours.

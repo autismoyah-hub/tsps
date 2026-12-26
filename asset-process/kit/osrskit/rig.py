@@ -466,7 +466,7 @@ def strike(rig, legs, back, kind='maul', length=None, hit=None, pelvis='pelvis',
     legs: as for `gait`. Two arms and a tail on the floor: give the arms, names=['FL', 'FR']. Forelegs that cannot bend (tusks, stilts): legs = the hind ones, names=['HL', 'HR'], pegs=(Pegs(...), {'FL': 'tuskL', 'FR': 'tuskR'}). A body that hangs from its chest: pelvis='chest', chest=None.
     neck, head, tail: names of those joints, they go too. Yours on top with `more`: jaw, load; and what hangs on comes late by itself: more(p, ear=a.drag(t, 'head', period=14)).
     stand: the idle's first pose, from which it starts; stance: where its feet stand then, one (x, up, back) a leg from the rest point. length, hit: cycles, the real keys are stretched to them.
-    k: how far it goes. flex: how much more hips, chest and head turn AGAINST each other than the real one's (1.2; a stiff barrel 1.5 to 1.7, and give it a loin joint): bodies that turn as one block are found.
+    k: how far it goes. flex: how much more hips, chest and head turn AGAINST each other than the real one's (1, as he does it; a stiff barrel 1.5 to 1.7, and give it a loin joint): bodies that turn as one block are found.
     drive: how far the whole beast throws itself forward with the blow, in shares of its back's height, and walks back. side: -1 mirrors it. loose, nod, fold, reach: see Follow.
       a = strike(R, LEGS, 250, 'maul', between=['loin'], stand=idle(0), neck=['neck'], head='head', tail=['tail'])
       R.clip('attack', a.length, {t: more(a(t), jaw=(key(t, (0, 0), (a.top, -25), (a.hit, 0), (a.length, 0)), 0, 0)) for t in a.times}, hold=a.hold, ease='hold', priority=6)
@@ -581,7 +581,8 @@ def blow(rig, skin, legs, arms, back, kind='swing', side=1, both=False, length=N
       swing   across with a step (Vet'ion)      rake   one claw across (Tormented Demon)      rising   ducks, and up from below (Zilyana)      thrust   a long low lunge behind the point (Javelin Colossus)
       stomp   a foot (Ancient Custodian)      throw   (Jal-Xil)      jump   both fists, off the floor (Black demon)
     skin: the Skin with its named labels; legs: as for `gait`, [(joints, foot at rest, None, bend)]; arms: [(upper, fore, hand), (...)] or []; back: height of the shoulders; side +1: the arm (stomp: the foot) at +x strikes. both: the two hands together.
-    stand: the idle's first pose, which it starts from and returns to. k: how far the body goes; step: how far the feet go, 0 = planted. floor: how low a wrist may come. flex, drive, loose, nod: as in `strike`.
+    stand: the idle's first pose, which it starts from and returns to. k: how far the body goes; step: how far the feet go, 0 = planted. floor: how low a wrist may come. flex, drive, loose, nod: as in `strike`. hands, tails: how far the hand turns in the wrist and the tail goes as his do (1.; 0 = as before).
+    A move belongs to a body: three of ours given `rake` and `chop` were taken 2 of 15 beside their own OLD attacks (26 December): the trunk turned too far, he showed his back. b.crease, the degrees each joint of the trunk has to turn: over 45 take another kind, more joints, or turn=.6.
       b = blow(R, s, LEGS, ARMS, 330, 'swing', side=-1, between=['waist'], neck=['neck'], head='head', stand=idle(0))
       R.clip('attack', b.length, {t: more(b(t), jaw=(key(t, (0, 0), (b.top, -20), (b.length, 0)), 0, 0)) for t in b.times}, hold=b.hold, ease='hold', priority=6)
     Then the thing in the hand (`aim`); cloth, tail, chains with b.drag. b.gather, b.top, b.hit, b.held: its moments; b.reach over 1.03: a leg is too short there, lower k or step."""

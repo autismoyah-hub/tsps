@@ -1,6 +1,6 @@
-"""How things are LAID in a place of ours, beside 200 pieces of the real map and real cities. What it can see: too few things, each alone, all turned one way, rings, bare floors, endless walls. What it cannot: whether the place is any good.
+"""How things are LAID in a place of ours, beside 200 pieces of the real map built since 2020 and real cities. What it can see: too few things, each alone, all turned one way, rings, bare floors, endless walls. What it cannot: whether the place is any good.
 
-    osrs.py scenery placing FOLDER|ensemble.json|X,Y,PLANE[,WIDE,HIGH]|PLACE.json      a room or land of ours, a real place, or plain data {"size": [w, h], "tiles": {"x,y": {under, over, shape, turn, high}}, "things": [[id, x, y, shape, rot], ..]}
+    osrs.py scenery placing FOLDER|ensemble.json|X,Y,PLANE[,WIDE,HIGH]|PLACE.json [--room]      a room or land of ours, a real place, or plain data {"size": [w, h], "tiles": {"x,y": {under, over, shape, turn, high}}, "things": [[id, x, y, shape, rot], ..]}
     osrskit.placing.report(P)                                                            a bigplace.Place
 
 A thing is what stands on the ground (shapes 10, 11). Walls, what hangs on them and what lies flat are counted apart. "Touch": no tile between. Where from: archaeology/W11-construction/places (69 judges)."""
@@ -11,7 +11,8 @@ from pathlib import Path
 REF = Path(__file__).with_name('placing.json')
 ROWS = [('things on 100 tiles', 'n100'), ('kinds of thing', 'kinds'), ('% that touch another', 'touch'), ('% in heaps of three or more', 'heap'), ('% within a tile of one of their kind', 'like1'), ('evenness (1 chance, more strewn, less clumped)', 'even'),
         ('% that touch a wall or fence', 'wall0'), ('% turned the commonest way (in pieces of 24)', 'turn'), ('% set at 45 degrees', 'slant'), ('largest empty square, tiles a side', 'hole'), ('longest straight wall, tiles', 'run'),
-        ('% of sharp floor cut along the tile', 'cut'), ('soft ground paints', 'paints'), ('% of tiles with something lying', 'lying')]
+        ('% of sharp floor cut along the tile', 'cut'), ('soft ground paints', 'paints'), ('% of tiles with something lying', 'lying'),
+        ('% of wall pieces that slant (cut corners)', 'diag'), ('% of tiles bare all round', 'bare')]          # these two: places that met all the others still lost to the real ones (trial places2)
 SIDE = ((0, 0, 0, 1), (0, 1, 1, 1), (1, 0, 1, 1), (0, 0, 1, 0)); SKIP = ('sound', 'icon', 'invis', 'blockwalk', 'clickzone')
 def standing(s): return s in (10, 11)
 
@@ -19,9 +20,9 @@ def standing(s): return s in (10, 11)
 def _family(n): return re.sub(r'(_?\d+[a-z]?|_[lr]|_mirror|_offset|_small|_corner|_open|_large)+$', '', n) or n
 
 
-def measure(size, tiles, things, name, foot, piece=24):
-    """things: (id, x, y, shape, rot); name(id) -> its name, foot(id) -> its size unturned. None if fewer than four stand there."""
-    w, h = size; A = {(x, y) for x in range(w) for y in range(h)}; T = tiles; st = [q for q in things if standing(q[3]) and (q[1], q[2]) in A]; n = len(st); m = {}
+def measure(size, tiles, things, name, foot, piece=24, region=None):
+    """things: (id, x, y, shape, rot); name(id) -> its name, foot(id) -> its size unturned. region: count what stands on these tiles only (inside(..): the closed rooms); the last two rows always see the whole piece. None if fewer than four stand there."""
+    w, h = size; A = set(region or ((x, y) for x in range(w) for y in range(h))); T = tiles; st = [q for q in things if standing(q[3]) and (q[1], q[2]) in A]; n = len(st); m = {}
     if n < 4: return None
     z = [foot(q[0])[::1 if q[4] % 2 == 0 else -1] for q in st]; box = [(q[1], q[2], q[1] + a, q[2] + b) for q, (a, b) in zip(st, z)]; gap = lambda a, b: max(0, a[0] - b[2], b[0] - a[2], a[1] - b[3], b[1] - a[3])
     near = defaultdict(list)          # by cells of 8 tiles: a whole city is measured in seconds
@@ -65,7 +66,37 @@ def measure(size, tiles, things, name, foot, piece=24):
             c = 1
             while a - 1 not in v and a + c in v: c += 1
             best = max(best, c)
-    m['run'] = best; return m
+    m['run'] = best; E = [q for q in things if standing(q[3])]; V = [q for q in things if q[3] in (0, 1, 2, 3, 9)]; m['diag'] = 100 * sum(q[3] == 9 for q in V) / len(V) if len(V) >= 12 else None
+    use = {(q[1], q[2]) for q in V} | {(q[1] + i, q[2] + j) for q in E for a, b in [foot(q[0])[::1 if q[4] % 2 == 0 else -1]] for i in range(a) for j in range(b)}; full = {(x + i, y + j) for x, y in use for i in (-1, 0, 1) for j in (-1, 0, 1)}
+    m['bare'] = 100 * sum((x, y) not in full for x in range(w) for y in range(h)) / w / h; return m
+
+
+def inside(size, things):
+    """the closed rooms: every tile that walls shut off from the edge of the piece (a doorway without a door, up to two tiles wide, counts as shut)"""
+    w, h = size; W = {}; side = ((-1, 0), (0, 1), (1, 0), (0, -1)); shut = set()
+    for l, x, y, s, r in things:
+        if s in (0, 2): W.setdefault((x, y), set()).update({r % 4} if s == 0 else {r % 4, (r + 1) % 4})
+        elif s in (1, 3, 9): shut.add((x, y))
+    has = lambda x, y, k: k in W.get((x, y), ()) or (k + 2) % 4 in W.get((x + side[k][0], y + side[k][1]), ())
+    gap = set()          # openings of one or two tiles in a straight wall
+    for x in range(w):
+        for y in range(h):
+            for k in range(4):
+                if has(x, y, k): continue
+                a, b = side[(k + 1) % 4]
+                for n in (1, 2):
+                    for o in range(n):
+                        if has(x - a * (o + 1), y - b * (o + 1), k) and has(x + a * (n - o), y + b * (n - o), k): gap.add((x, y, k))
+    out = {(x, y) for x in range(w) for y in range(h) if (x in (0, w - 1) or y in (0, h - 1)) and (x, y) not in shut}
+    edge = [t for t in out if any(not (0 <= t[0] + side[k][0] < w and 0 <= t[1] + side[k][1] < h) and k not in W.get(t, ()) for k in range(4))]; todo = list(edge); seen = set()
+    while todo:
+        t = todo.pop()
+        if t in seen or t in shut or not (0 <= t[0] < w and 0 <= t[1] < h): continue
+        seen.add(t)
+        for k, (a, b) in enumerate(side):
+            u = t[0] + a, t[1] + b
+            if not has(*t, k) and (*t, k) not in gap and (*u, (k + 2) % 4) not in gap: todo.append(u)
+    return {(x, y) for x in range(w) for y in range(h)} - seen
 
 
 @lru_cache(4)
@@ -112,7 +143,7 @@ def show(m, room=False, title='yours'):
     print(f'{"":46}{title[:12]:>12}' + ''.join(f'{"real " + k + " (1/4, middle, 3/4)":>42}' for k in K) + ('' if room else f'{"cities since 2019":>20}{"older cities":>15}'))
     for t, c in ROWS:
         v = m.get(c); L = [R['kinds'][k][c] for k in K]; far = v is not None and c not in ('kinds',) and all(q[0] is not None and (v < q[0] or v > q[4]) for q in L); side = '' if not far else '  << less than nine real ones in ten' if v < L[0][0] else '  << more than nine real ones in ten'
-        print(f'{t:46}{f(v):>12}' + ''.join(f'{" / ".join(f(x) for x in q[1:4]):>42}' for q in L) + ('' if room else f'{f(R["new"][c]):>20}{f(R["old"][c]):>15}') + side)
+        print(f'{t:46}{f(v):>12}' + ''.join(f'{" / ".join(f(x) for x in q[1:4]):>42}' for q in L) + ('' if room else f'{f(R["new"].get(c)):>20}{f(R["old"].get(c)):>15}') + side)
         if far: odd.append(c)
     print('A guide, not a judgement: real places lie outside too. Look at the picture; ask blind which of two places the game\'s artists laid out (craft/blind.md).'); return odd
 
@@ -130,9 +161,10 @@ def of_place(P):
 def report(P): return show(measure(*of_place(P)))
 
 
-def main(what):
+def main(what, room=False):
     what = str(what)
-    if re.fullmatch(r'\d+,\d+(,\d+)*', what): show(measure(*real(*map(int, what.split(','))), lambda l: _names().get(l) or l, _foot), title='there'); return
+    def go(S, room, title='yours'): I = inside(S[0], S[2]) if room else (); show(measure(*S, region=I if len(I) >= 12 else None), room=room, title=title)
+    if re.fullmatch(r'\d+,\d+(,\d+)*', what): go((*real(*map(int, what.split(','))), lambda l: _names().get(l) or l, _foot), room, 'there'); return
     p = Path(what); p = p / 'ensemble.json' if p.is_dir() else p; d = json.loads(p.read_text(encoding='utf8'))
-    if 'things' in d: show(measure(d['size'], {tuple(map(int, k.split(','))): v for k, v in d.get('tiles', {}).items()}, [tuple(q) for q in d['things']], lambda l: _names().get(l) or l, _foot)); return
-    show(measure(*ours(p)), room=bool(d.get('walls')))
+    if 'things' in d: go((d['size'], {tuple(map(int, k.split(','))): v for k, v in d.get('tiles', {}).items()}, [tuple(q) for q in d['things']], lambda l: _names().get(l) or l, _foot), room); return
+    go(ours(p), bool(d.get('walls')))

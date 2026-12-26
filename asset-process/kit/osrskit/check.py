@@ -334,6 +334,8 @@ def main(folder, whole=False):
     with contextlib.redirect_stdout(b) if not whole else contextlib.nullcontext(): rc = numbers(folder)
     if not whole:
         L = [l for l in b.getvalue().splitlines() if l.startswith('BAD')]; print(); print('THE BUILD' if L else 'The build: no fault found.'); [print(' ', l[4:]) for l in L]
+        from . import pace
+        L = pace.said(Asset(folder)); print(); print('HOW HE MOVES, AND HIS PAINT, beside the game\'s own by measure (osrskit/pace.py: signs, not faults):' if L else 'Movement and paint: inside what nine in ten of the game\'s own show.'); [print(' ', l) for l in L]
         print(); print(len([l for l in b.getvalue().splitlines() if l.strip()]), 'more lines (every clip against the peers, feet, folds, the strike, the joins): --all')
     return int(bool(rc or worst))
 

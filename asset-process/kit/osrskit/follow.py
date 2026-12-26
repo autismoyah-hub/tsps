@@ -25,9 +25,9 @@ def _part(A, B, w): return _mat(_vec(B @ A.T) * w) @ A
 
 class Follow:
     """What `strike` and `blow` return: f(t) is the pose at cycle t. f.length, f.hold, f.times for Rig.clip; f.gather, f.top, f.hit, f.held; f.reach, f.worst; f.drag for whatever hangs on."""
-    def __init__(s, rig, legs, arms, back, kind, side=1, length=None, hit=None, k=1., step=1., turn=1., arm=1., pelvis='pelvis', between=(), chest='chest', neck=(), head=None, tail=(), stand=None, stance=None, skin=None, floor=0., loose=1., nod=1., both=False, reach=1., names=None, flex=1.2, fold=.5, drive=0., pegs=None):
+    def __init__(s, rig, legs, arms, back, kind, side=1, length=None, hit=None, k=1., step=1., turn=1., arm=1., pelvis='pelvis', between=(), chest='chest', neck=(), head=None, tail=(), stand=None, stance=None, skin=None, floor=0., loose=1., nod=1., both=False, reach=1., names=None, flex=1., fold=.5, drive=0., pegs=None, hands=1., tails=1.):
         S = MOVES[kind] if isinstance(kind, str) else kind; k *= S.get('k', 1); s.R, s.S, s.B, s.k, s.step, s.turn, s.arm = rig, S, back, k, step, turn, arm; s.base = dict(stand or {}); s.pelvis, s.chest, s.head, s.tail = pelvis, chest, head, list(tail); s.root = 'pelvis' if chest else 'chest'; s.spine, s.neck = [*between, *([chest] if chest else [])], [*neck, *([head] if head else [])]
-        _known(rig, dict.fromkeys([pelvis, *s.spine, *s.neck, *tail])); s.legs = legs; s.away = stance or [(0, 0, 0)] * len(legs); s.names = names or (corners(legs) if legs else []); s.nod, s.loose, s.both, s.far, s.flex, s.fold, s.drive, s.pegs = nod, loose, both, reach, flex, fold, drive, pegs; 
+        _known(rig, dict.fromkeys([pelvis, *s.spine, *s.neck, *tail])); s.legs = legs; s.away = stance or [(0, 0, 0)] * len(legs); s.names = names or (corners(legs) if legs else []); s.nod, s.loose, s.both, s.far, s.flex, s.fold, s.drive, s.pegs = nod, loose, both, reach, flex, fold, drive, pegs; s.hands, s.tails = hands, tails
         # time: the real keys, stretched before and after the hit so that hit and end fall where they are wanted; a key that got longer than 6 cycles is cut in two
         T0 = sum(S['hold']); h0 = S['at'][2]; T = length or T0; H = round(hit * T) if hit and hit < 1 else hit or round(h0 * T / T0); s.warp = ((0, 0), (H, h0), (T, T0)); e0 = np.cumsum([0] + S['hold']); s.at0 = [float(x) for x in e0]
         to = lambda u: u * H / h0 if u <= h0 else H + (u - h0) * (T - H) / (T0 - h0); E = sorted({round(to(u)) for u in e0}); hold = []
@@ -41,6 +41,7 @@ class Follow:
             for j in [pelvis, *s.spine, *s.neck, *tail]:
                 I = sum((of.get(str(l), []) for l in rig.J[j]['own']), [])
                 if I: (s.hung if j in tail else s.body)[j] = P[I]
+        s.crease = max(float(np.linalg.norm(_vec(rot(*c[-3:]) @ rot(*q[-3:]).T))) for c, q in zip(S['chest'], S['pelvis'])) * k * turn * flex / max(1, len(s.spine)) if 'pelvis' in S and 'chest' in S else 0.          # degrees each joint of the trunk has to turn, at the most
         s.W = _Two(rig, skin, legs, arms, s.base) if S['legs'] == 2 and legs else None; s.sling = {}; s.floor = floor
         if s.W: s.legs = s.W.legs; s.names = ['HL', 'HR']
 
@@ -49,9 +50,14 @@ class Follow:
         a, b = next((p, q) for p, q in zip(s.warp, s.warp[1:]) if t <= q[0] or q is s.warp[-1]); u = a[1] + (min(t, b[0]) - a[0]) * (b[1] - a[1]) / (b[0] - a[0]); n = len(rows); i = max(0, min(n - 1, int(np.searchsorted(s.at0, u, 'right')) - 1)); j = min(n - 1, i + 1)
         w = (u - s.at0[i]) / (s.at0[i + 1] - s.at0[i]); x = np.array(rows[i], float); y = np.array(rows[j], float) if i < n - 1 else np.array(rows[0], float) + 360 * np.round((x - np.array(rows[0], float)) / 360); return x + (y - x) * w
 
+    def _spin(s, rows, t, mirror=None):
+        """The turn (pitch, yaw, roll in the last three of a row) at cycle t as a matrix; between two keys the short way round, not angle by angle: three angles mixed one by one go astray."""
+        m = -1 if (s.mirror if mirror is None else mirror) else 1; M = lambda v: rot(v[-3], v[-2] * m, v[-1] * m); a, b = next((x, y) for x, y in zip(s.warp, s.warp[1:]) if t <= y[0] or y is s.warp[-1]); u = a[1] + (min(t, b[0]) - a[0]) * (b[1] - a[1]) / (b[0] - a[0]); n = len(rows)
+        i = max(0, min(n - 1, int(np.searchsorted(s.at0, u, 'right')) - 1)); w = (u - s.at0[i]) / (s.at0[i + 1] - s.at0[i]); A = M(rows[i]); return A if w <= 0 else _part(A, M(rows[i + 1] if i < n - 1 else rows[0]), w)
+
     def _turn(s, part, t, k):
         """The turn of a part in the world against the stance, as a matrix."""
-        v = s._row(s.S[part], t)[-3:]; m = -1 if s.mirror else 1; return _mat(_vec(rot(v[0], v[1] * m, v[2] * m)) * k)
+        return _mat(_vec(s._spin(s.S[part], t)) * k)
 
     def _set(s, p, j, M): A = s.R.frame(p, s.R.J[j]['parent'])[0]; p[j] = euler(A.T @ M)
 
@@ -140,6 +146,8 @@ class Follow:
                 else:
                     r = R.plant(p, leg, f0, tuple(a), bend, tip=tp)
                     while r > 1. and w < .1 and tp > -50: tp -= 8; r = R.plant(p, leg, f0, tuple(a), bend, tip=tp)      # a foot left behind goes up on its toes
+                if w > 0 and s.hands and 'paws' in S:                                    # a paw in the air turns in the wrist as his does
+                    n0 = n[0] + (flip[n[1]] if s.mirror else n[1]); now = R.frame(p, leg[2])[0]; want = _mat(_vec(s._spin(S['paws'][n0], t)) * s.hands) @ R.frame(s.base, leg[2])[0]; s._set(p, leg[2], _part(now, want, w))
                 if r > s.reach and w < .1: s.reach, s.worst = float(r), (leg[0], t)
         if s.pegs and not s.W:
             for j, (at_, w) in stiff.items(): w_.point(p, j, at_, w, swing[j]); w_.dry(p, j)
@@ -150,9 +158,16 @@ class Follow:
                 if s.both and i == (0 if s.side < 0 else 1): n = flip[n]                # both together: the free hand does what the striking one does
                 A = S['arms'].get(n) or S['arms'].get(flip[n]); mm = np.array((m if not s.both else (1 if (n == 'L') == (i == 0) else -1), 1, 1.))
                 if n not in S['arms']: mm[0] *= -1
-                v, v0 = s._row(A['v'], t) * mm, np.array(A['v'][0]) * mm; w = ease(np.linalg.norm(v - v0) / .4) if t < s.hit else ease(min(np.linalg.norm(v - v0) / .4, (s.length - t) / 8)); h = v + (s.W.hand0[i] - v0) * (1 - w); h = s.W.hand0[i] + (h - s.W.hand0[i]) * s.arm
+                v, v0 = s._row(A['v'], t) * mm, np.array(A['v'][0]) * mm; w = ease(np.linalg.norm(v - v0) / .4) if t < s.hit else ease(min(np.linalg.norm(v - v0) / .4, (s.length - t) / 8)); v = v + s._row(A['s'], t) * mm if 's' in A and s.hands else v; h = v + (s.W.hand0[i] - v0) * (1 - w);          # s: how far his shoulder itself went ahead of the chest; ours stands still in its socket, so the hand goes that much further
+                h = s.W.hand0[i] + (h - s.W.hand0[i]) * s.arm
                 l = np.linalg.norm(h); h = h * min(1, .98 / l); e = _slerp(s.W.elbow0[i], s._row(A['e'], t) * mm, w) if 'e' in A else s.W.elbow0[i]; s.W.hand(p, i, h, e, s.floor)
-        for i, j in enumerate(s.tail):
+                if 'h' in A and s.hands and not s.both:                                # the hand turns in the wrist as his does, not stiff on the forearm
+                    j = s.W.arms[i][2]; M = _mat(_vec(s._spin(A['h'], t, mm[0] < 0)) * s.hands) @ R.frame(s.base, j)[0]; now = R.frame(p, j)[0]; off = _vec(M @ now.T); n_ = float(np.linalg.norm(off)); s._set(p, j, _mat(off * min(1., 75. / max(n_, 1e-6)) * w) @ now)
+        real = S.get('tails') if s.tails else None
+        if real and s.tail:                                                          # the tail goes HIS way: the turn of his at the same share of its length
+            tt = [_vec(s._spin(x, t)) * k * s.tails for x in real]; n_ = len(s.tail)
+            for i, j in enumerate(s.tail): u = (i + .5) / n_ * len(tt) - .5; a = int(max(0, min(len(tt) - 1, math.floor(u)))); b = min(len(tt) - 1, a + 1); g = max(0., min(1., u - a)); s._set(p, j, _mat(tt[a] * (1 - g) + tt[b] * g) @ R.frame(s.base, j)[0])
+        for i, j in enumerate(s.tail if not real else ()):
             d = s.drag(t, s.pelvis, i, 22 + 3 * i, much=.8); x = p.get(j, (0, 0, 0)); p[j] = tuple(a + b for a, b in zip(x, d))
         for i, j in enumerate(s.tail):                                                # a tail that would go into the floor lies on it instead
             rest = s.tail[i:]

@@ -4,6 +4,8 @@
 
 **Use it for a boss or a rich, organic, layered creature.** It gave the owner's gold standard (Kairos, December) and ten of fourteen "Strong" that month. For a plain animal, a small creature, a figure or armour, the hand-built skin is cleaner. You need a sculpt: a `.glb` with a colour texture, from image-to-3D or from a sculpting program. No image maker and no sculpt at hand? Then build by hand.
 
+> **26 December 2026:** a sculpt made from a painting in flat facets survives even the plainest reduction (`archaeology/W11-construction/facet`), and looks like a body two minutes after the painting. Judged side by side it still lost to a body built by hand from the same painting 6 of 6, and those who were told to mend it built it anew (`craft/sheet.md`, the top). For an ordinary creature build from the painting; the building takes 10 to 24 minutes.
+
 ## Two ways to use a sculpt
 
 - **It becomes the mesh** when the creature is mostly bare flesh or thick plates grown into it (Pelagios). Sections 2 to 5.

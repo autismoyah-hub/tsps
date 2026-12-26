@@ -28,8 +28,8 @@ Everything needed to make an original Old School RuneScape style asset and see i
 | A mage's or ranger's set: robe, hood, capelet, cape | `craft/gear.md`, `craft/robe.md` | `examples/gear-robe`: the cloth. `trials/2026-12-24-fresh-mage`: a whole set, the best so far (found 2 of 16) |
 | New movement for a player or townsperson | `craft/player-motion.md` | `examples/weapon-gaolkey/moves.py`, `examples/salt-raker/moves.py` |
 | Object, machine, wall | `craft/object.md` | `examples/scenery-chandlery`: for the code; its machines were found |
-| Room | `craft/object.md`, `craft/room.md` | `examples/room-figurehead`: for the code; the room that passes is `trials/2026-12-22-room-w-yetis-back-room` |
-| Lair, arena | `craft/room.md`, "Lairs" | `examples/lair-ferryman`; the lair that passes is `trials/2026-12-22-kinds/second/last-landing-3` |
+| Room, village, any piece of land | `craft/laying.md` first, then `craft/object.md`, `craft/room.md` | `examples/room-figurehead`: for the code; the room that passes is `trials/2026-12-22-room-w-yetis-back-room` |
+| Lair, arena | `craft/laying.md`, `craft/room.md`, "Lairs" | `examples/lair-ferryman`; the lair that passes is `trials/2026-12-22-kinds/second/last-landing-3` |
 | Interface, boss display | `craft/interface.md` | `examples/ui-tidetown` (window), `examples/ui-lampwatch` (boss bar): for the code, both were found |
 | Projectile, hit, floor mark | `craft/effect.md` | `examples/effect-coronation`: for the code, all its parts were found; those that pass are named in the chapter |
 | Putting any of it into a server | `craft/server.md` | |

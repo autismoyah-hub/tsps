@@ -154,6 +154,8 @@ def motion(folder, clip, peer=None, peer_seq=None, view='side', n=10, zoom=None,
         m, p = (M[i % len(M)] if clip in ('idle', 'walk') else M[min(i, len(M) - 1)]), (P[i % len(P)] if clip in ('idle', 'walk') else P[min(i, len(P) - 1)])
         f = Image.new('RGB', (m.width * 2 + 6, m.height)); f.paste(m, (0, 0)); f.paste(p, (m.width + 6, 0)); fr.append(f)
     stage.film(fr, out.with_suffix(film), step); print('pictures:', out, out.with_suffix(film))
+    from . import pace
+    [print(l) for l in pace.lines(a, clip, True)]
     return out
 
 
