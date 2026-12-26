@@ -543,6 +543,31 @@ function createCommon(api) {
     const sender = player.getPacketSender();
     if (sender.getSubInterfaceAt(ATMOSPHERE_UID)?.groupId === FADE_OVERLAY) sender.closeSubInterface(ATMOSPHERE_UID);
   }
+  /** Player -> { owner, serial }: the chatbox their fade goes with. */
+  const fading = new WeakMap();
+  function lookAtFade(player) {
+    const sender = player.getPacketSender(), box = fading.get(player);
+    if (!box) return;
+    const up = sender.getChatboxGroupId() >= 0 && sender.getChatboxOwner() === box.owner;
+    if (up && !taken(player) && player.getTeleportSerial?.() === box.serial) return;
+    fading.delete(player);
+    closeFade(player);
+  }
+  /**
+   * The fade stays up as long as the chatbox that is up now: down as it closes, or a tick after another takes its place or the
+   * player dies, teleports or is moved.
+   */
+  function fadeWithChat(player) {
+    fading.set(player, { owner: player.getPacketSender().getChatboxOwner(), serial: player.getTeleportSerial?.() });
+    TaskManager.submit(new (class extends Task {
+      constructor() { super(1, fading, false); }
+      execute() {
+        lookAtFade(player);
+        if (!fading.has(player) || player.isRegistered?.() === false) this.stop();
+      }
+    })());
+  }
+  api.onCustomEvent("interface:closed", ({ player }) => lookAtFade(player));
   /** A scene cut short (a death, a teleport): its held box, its fade and its busy go. */
   function letGo(player) {
     player.getPacketSender().closeChatboxFor(HELD);
@@ -593,7 +618,7 @@ function createCommon(api) {
     quest: () => quest,
     stage, advance, bits, hasBit, setBit, koftik, sendBits, orbsDestroyed, badgesThrown, dollElements, login,
     has, freeSlots, replaceInSlot, play, chain, mesbox, itemBox, doubleBox, menu, heldBox, closeChat,
-    busy, whilePrompted, sceneHeld, closeFade, letGo,
+    busy, hurt, whilePrompted, sceneHeld, closeFade, fadeWithChat, letGo,
     later, scene, takeBack, worldLater, onPassTick, onPassAggression, onPassCanAttack, inPass, anim, gfx, sound, message, moveTo, fade, minimap, questComplete, inheritCombat, SHOWN_FORM,
   };
 }

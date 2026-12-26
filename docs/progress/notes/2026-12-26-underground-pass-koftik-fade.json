@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Underground Pass",
+  "note": "2026-12-26, branch fix/underground-pass-rsprox-parity: the fade that ends Koftik's way out stays up until his box closes, by its Continue (rsprox.com recording 8034ff95a06a4edab1d5749a82a9639f t3741-3748), not for a fixed seven ticks. Ours: a walk, a teleport, a death or another chatbox takes it down too. Checked by server/tests/underground-pass-talk.test.cjs."
+}

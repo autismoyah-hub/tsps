@@ -98,7 +98,7 @@ osrsreboxed-db#192 and #194.
 - **Boxes and menus:** busy (varbit 12393) goes up the tick after one opens and comes down as it closes, by Continue or by
   walking off; the box a crossing ends with (entrance, boulder, tunnels, temple doors) keeps busy and the fade up until then
   (rsprox.com 8034ff95 t632-637, t1700-1706, t1731-1736, t1767-1774; c8df92f4 t2712-2715). Koftik in the lair speaks as the
-  arrival box is continued (8034ff95 t2107-2108). Ours: a death, a teleport or another feature's chatbox ends a box, a menu or
+  arrival box is continued (8034ff95 t2107-2108), and the fade of his way out goes with his last box (t3741-3748). Ours: a death, a teleport or another feature's chatbox ends a box, a menu or
   a talk, and its answer then does nothing; the exit's and the rock pile's last boxes close as the entrance's does.
 - **Timed scenes** (Ours; no recording leaves one half-way): a death, a teleport's cast or anything that moves the player stops
   the scene where it is and gives back what it held. The doll thrown into the pit still ends Iban, with the staff
