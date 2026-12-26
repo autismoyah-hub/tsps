@@ -57,30 +57,38 @@ const OBJECTBOX_SET_BUTTONS = 2868;
 
 /**
  * Where Solus has appeared from the scanning player, per mission: one of these each time, in no known order (player tile from the
- * scan sound, Solus's from his npc add). Seen in the private rev 242.1 capture, public recording 8f6aed1f ("B") and, for Canifis,
- * two older rsprox.net ones (229/02617, 231/00365). Missions without a sample put him a tile west (ours).
+ * scan sound, Solus's from his npc add). Seen in the private rev 242.1 capture, in public recordings 8f6aed1f ("B") and ded1bb52
+ * ("D") and, for Canifis, in two older rsprox.net ones (229/02617, 231/00365). A stop no recording shows puts him a tile west (ours).
  */
 const SOLUS_OFFSETS = {
-  1: [[0, -4], [1, -2], [0, 4], [1, 2], [1, 3]], // 3489,3482 -> 3489,3478; B 3484,3478 -> 3485,3476; the older ones
-  2: [[3, -1], [-1, -2]], // 3191,3362 -> 3194,3361; B -> 3190,3360
-  3: [[-1, 1]], // 3317,9611 -> 3316,9612 (the maiden)
+  1: [[0, -4], [1, -2], [0, -3], [0, 4], [1, 2], [1, 3]], // 3489,3482 -> 3489,3478; B 3484,3478; D 3485,3479; the older ones
+  2: [[3, -1], [-1, -2], [1, 0]], // from 3191,3362 each time: 3194,3361; B 3190,3360; D 3192,3362
+  3: [[-1, 1], [0, -1], [-1, -1]], // the maiden: 3317,9611 -> 3316,9612; B 3317,9612 -> 3317,9611; D 3313,9613 -> 3312,9612
+  5: [[-3, 0]], // D 2916,3160 -> 2913,3160
   6: [[-1, 1]], // 3083,3248 -> 3082,3249
   13: [[0, -1], [-4, 0]], // 2797,3163 -> 2797,3162; B 2795,3162 -> 2791,3162
   14: [[1, 0]], // B 2442,3090 -> 2443,3090
   16: [[2, -2]], // B 2662,3500 -> 2664,3498
+  17: [[0, -1]], // D 3429,3535 -> 3429,3534
   18: [[-1, 0]], // 2551,3082 -> 2550,3082
+  19: [[-1, -2]], // D 3221,9552 -> 3220,9550
 };
 const DEFAULT_SOLUS_OFFSET = [-1, 0];
-/** The summoned Black Knight's from the player: Yanille 2551,3082 -> 2553,3081; Castle Wars (B) 2442,3090 -> 2443,3089. */
-const KNIGHT_OFFSETS = [[2, -1], [1, -1]];
-/** Solus's captured tile at the maiden stop; the escape walk below starts beside it. */
-const DORGESHUUN_SOLUS = [3316, 9612];
+/** The summoned Black Knight's from the player, any of them at any stop (ours; each stop has one sample): Yanille 2551,3082 -> 2553,3081; Castle Wars (B) 2442,3090 -> 2443,3089; the Slayer Tower (D) 3429,3535 -> 3428,3536. */
+const KNIGHT_OFFSETS = [[2, -1], [1, -1], [-1, 1]];
 
 const CAMELOT = [2756, 3479, 0];
 const FLAMES_LEAVE = 10;
 const FALADOR_CASTLE = [2971, 3338, 0];
-const DORGESHUUN_ESCAPE = [[3315, 9613], [3308, 9613], [3307, 9614], [3306, 9614], [3306, 9616], [3305, 9616],
-  [3305, 9617], [3304, 9618], [3302, 9618]];
+/**
+ * At the maiden stop Solus walks off from +48, away from the player: each recorded way, a step a tick, from the tile he appeared on,
+ * by where that was from the player. In B, with a wall behind him, he only stepped aside and back. From any other tile he stands still (ours).
+ */
+const DORGESHUUN_ESCAPES = {
+  "-1,1": [[-1, 1], [-8, 1], [-9, 2], [-10, 2], [-10, 4], [-11, 4], [-11, 5], [-12, 6], [-14, 6]],
+  "-1,-1": [[-3, 0], [-4, -1], [-5, -1], [-5, -2], [-7, -4], [-8, -4], [-8, -5], [-9, -6], [-11, -6], [-12, -7], [-14, -7]],
+  "0,-1": [[-1, 0]],
+};
 
 /**
  * One table per chase position. `lines` are the ticks (from the Scan click) of the scene's chat
@@ -140,7 +148,8 @@ const POSITION_SCENES = {
     events: [
       { t: 38, playerAnim: 1156, playerGfx: [245, 0, 124], sound: [2727, 0], solusAnim: -1 },
       { t: 40, transform: SOLUS_DORGESHUUN },
-      { t: 48, escape: DORGESHUUN_ESCAPE },
+      { t: 48, escape: true },
+      { t: 56, escapeBack: true },
       { t: 65, removeSolus: true },
     ],
   },
@@ -432,6 +441,12 @@ module.exports = function createWantedScenes(api, recordedLines, hooks) {
     hooks.clue(player, state.position, state.next);
   }
 
+  function walkNpc(npc, steps) {
+    npc.getMovementQueue().reset();
+    for (const step of steps) npc.getMovementQueue().addSteps(step);
+    if (steps.length) npc.setSpawnPosition?.(steps.at(-1));
+  }
+
   function run(player, state, event) {
     const npc = state.solus;
     const sender = player.getPacketSender();
@@ -456,14 +471,13 @@ module.exports = function createWantedScenes(api, recordedLines, hooks) {
       npc.setPositionToFace(here);
     }
     if (event.escape && npc) {
-      npc.getMovementQueue().reset();
-      // The captured walk, moved with Solus when he appeared off his captured tile.
       const from = npc.getLocation();
-      const dx = from.getX() - DORGESHUUN_SOLUS[0], dy = from.getY() - DORGESHUUN_SOLUS[1];
-      const steps = event.escape.map(([x, y]) => new Location(x + dx, y + dy, here.getZ()));
-      for (const step of steps) npc.getMovementQueue().addSteps(step);
-      npc.setSpawnPosition?.(steps.at(-1));
+      const steps = (DORGESHUUN_ESCAPES[[from.getX() - here.getX(), from.getY() - here.getY()].join()] ?? [])
+        .map(([x, y]) => new Location(from.getX() + x, from.getY() + y, from.getZ()));
+      state.escapedFrom = steps.length === 1 ? from.clone() : null;
+      walkNpc(npc, steps);
     }
+    if (event.escapeBack && npc && state.escapedFrom) walkNpc(npc, [state.escapedFrom]);
     if (event.camReset) sender.sendCameraReset();
     if (event.teleport) player.moveTo(at(event.teleport));
     if (event.removeSolus) {
