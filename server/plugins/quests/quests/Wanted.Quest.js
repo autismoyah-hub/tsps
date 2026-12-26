@@ -370,7 +370,7 @@ module.exports = function registerWantedQuest(api) {
   ];
 
   let quest;
-  const Scenes = require("../wanted/Scenes.Wanted")(api, {
+  const Scenes = require("../wanted/Scenes.Wanted")(api, talks, {
     advance: sceneAdvance,
     clue: sceneClue,
     knight: (player, knight) => {
@@ -1198,6 +1198,7 @@ module.exports = function registerWantedQuest(api) {
       next,
       clueStep: definition?.firstCondition ?? null,
       boxItem: definition?.boxItem ?? definition?.clueItem ?? -1,
+      there: () => inZone(player, MISSION_DEFINITIONS[destination].zone),
     });
   }
 

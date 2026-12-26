@@ -1,0 +1,8 @@
+{
+  "item": "Quests/Wanted!",
+  "note": "2026-12-26, branch fix/wanted-rsprox-parity: a CommOrb scene ends, with nothing more of it, when the player dies, logs out, is teleported or moved, or when another chatbox or a window opens over it; a stop whose trail had not moved on is scanned again. While its cutscene is on, Escape, a walk click, the run orb, an emote and a side tab do nothing. The summoned knight comes only for a player who is still there. The knight's death always hands over the clue and the trail step, whatever is open, unless the player died with him. Solus is removed at the end of the sixth stop's scene, where he had stayed. Ours: no public recording leaves a scene. Tests: wanted-scenes-left.",
+  "implementedIn": [
+    "server/plugins/quests/wanted/Scenes.Wanted.js",
+    "server/plugins/quests/quests/Wanted.Quest.js"
+  ]
+}

@@ -25,10 +25,13 @@
  * at T+116 Solus shouts "YOU DIE NOW!", turns into 4962 and attacks. His death hands over the hat,
  * and 15 ticks later the player is back where they cast from.
  *
+ * Ours, as no public recording shows it: a scene is over when its player dies, logs out, or is teleported or moved out of it, or
+ * when anything else opens over it. Nothing more of it happens then, and a stop whose trail had not moved on is scanned again.
+ *
  * Words are the transcript's (npc-dialogues.json "Wanted!"); heads' animations come from
  * data/chathead-animations.json, which holds this capture's lines.
  */
-const { createQuestScenes } = require("../QuestScenes");
+const { createQuestScenes, holdSceneClicks } = require("../QuestScenes");
 const HEAD_ANIMATIONS = require("../data/chathead-animations.json");
 
 const SAVANT_HEAD = 4931; // wanted_savant
@@ -181,16 +184,34 @@ const FINALE = {
 };
 const FINALE_DONE = { variant: "rune-essence-mine-ending-the-hunt-after-defeating-solus", lines: [2, 9, 13, 23] };
 
-module.exports = function createWantedScenes(api, hooks) {
+module.exports = function createWantedScenes(api, talks, hooks) {
   const {
     ActionDialogue, Animation, DialogueChainBuilder, Graphic, HitDamage, HitMask, Item, ItemOnGroundManager, Location,
-    NpcDialogue, PlayerDialogue, RegionManager, StatementDialogue,
+    NpcDialogue, PlayerDialogue, RegionManager, StatementDialogue, Task, TaskManager,
   } = api.core;
   const { loadTranscripts } = require("../QuestRuntime");
   const { formatPlayerText } = require("../../npcs/NpcDialogues.plugin.js");
   const Scenes = createQuestScenes(api, { onEnd: finaleEnded, recoveryAttribute: "wanted:scene-exit" });
   /** player -> the scene playing. */
   const playing = new Map();
+  // The scene's next step follows from its open line, which these would close.
+  holdSceneClicks(api, (player) => playing.get(player)?.held === true);
+
+  /** What a scene knows of its player as it starts. Its boxes carry the `owner`. */
+  const begun = (player) => ({ owner: {}, serial: talks.serial(player), prompts: talks.promptsOf(player), key: {}, advanced: false, clued: false });
+  const lost = (player, state) => talks.leaving(player) || talks.serial(player) !== state.serial;
+  const displaced = (player, state) => talks.foreign(player, state.owner, state.prompts);
+
+  /** Before each tick's own steps: a scene that has lost its player is over. */
+  function watch(player, state) {
+    TaskManager.submit(new (class extends Task {
+      constructor() { super(1, state.key, false); }
+      execute() {
+        if (playing.get(player) !== state) this.stop();
+        else if (lost(player, state) || displaced(player, state)) drop(player, state);
+      }
+    })());
+  }
 
   function variantSteps(variant) {
     const steps = loadTranscripts(api)?.["Wanted!"]?.variants?.[variant];
@@ -257,6 +278,8 @@ module.exports = function createWantedScenes(api, hooks) {
   function cutscene(player, on) {
     Scenes.controls(player, on, true);
     sendSceneVars(player, on);
+    const state = playing.get(player);
+    if (state) state.held = on;
     if (on) Scenes.hideTabs(player);
     else Scenes.restoreTabs(player);
   }
@@ -267,22 +290,32 @@ module.exports = function createWantedScenes(api, hooks) {
     const speaker = line.player ? "player" : line.speaker;
     const anim = expression(speaker, line.text);
     const chain = new DialogueChainBuilder();
+    // Closing the last line any other way than its continue ends it (`adopt`).
+    const continued = last && { execute() {
+      const alive = state.open();
+      talks.closeOwn(player, state.owner);
+      if (alive) done?.();
+    } };
+    const start = () => {
+      player.getDialogueManager().startDialogues(chain, state.owner);
+      if (last) state.open = talks.adopt(player, state.owner);
+    };
     if (line.box) {
       const itemId = state.boxItem ?? -1;
       if (last) {
         const { ItemStatementDialogue } = api.core;
         chain.add(new ItemStatementDialogue(0, itemId, text));
-        chain.add(new ActionDialogue(1, { execute: () => finishLine(player, done) }));
+        chain.add(new ActionDialogue(1, continued));
       } else {
-        chain.add(new ActionDialogue(0, { execute: () => {
+        chain.add(held(player, state, () => {
           player.getPacketSender()
             .sendChatboxInterface(OBJECTBOX)
             .sendClientScript(OBJECTBOX_SET_BUTTONS, "")
             .sendItemOnInterfaces((OBJECTBOX << 16) | 1, itemId, 400)
             .sendString(text, (OBJECTBOX << 16) | 2);
-        } }, true));
+        }));
       }
-      player.getDialogueManager().startDialogues(chain);
+      start();
       return;
     }
     const entry = line.player
@@ -290,9 +323,9 @@ module.exports = function createWantedScenes(api, hooks) {
       : new NpcDialogue(0, headFor(state, line.speaker), text, line.speaker, anim);
     if (last) {
       chain.add(entry);
-      chain.add(new ActionDialogue(1, { execute: () => finishLine(player, done) }));
+      chain.add(new ActionDialogue(1, continued));
     } else {
-      chain.add(new ActionDialogue(0, { execute: () => {
+      chain.add(held(player, state, () => {
         if (line.player) {
           entry.send(player);
           const continueUid = (PLAYER_GROUP << 16) | 5;
@@ -300,14 +333,14 @@ module.exports = function createWantedScenes(api, hooks) {
         } else {
           entry.sendHeld(player);
         }
-      } }, true));
+      }));
     }
-    player.getDialogueManager().startDialogues(chain);
+    start();
   }
 
-  function finishLine(player, done) {
-    player.getPacketSender().sendInterfaceRemoval();
-    done?.();
+  /** A box of the scene's own that nothing continues. */
+  function held(player, state, present) {
+    return new ActionDialogue(0, { execute: () => player.getPacketSender().withChatboxOwner(state.owner, present) }, true);
   }
 
   function headFor(state, speaker) {
@@ -316,10 +349,8 @@ module.exports = function createWantedScenes(api, hooks) {
     return state.solus?.getNpcTransformationId?.() > 0 ? state.solus.getNpcTransformationId() : state.headId ?? SOLUS_GENERIC;
   }
 
-  function hold(player) {
-    player.getDialogueManager().startDialogues(new DialogueChainBuilder().add(
-      new ActionDialogue(0, { execute: () => StatementDialogue.send(player, "", false) }, true)
-    ));
+  function hold(player, state) {
+    player.getDialogueManager().startDialogues(new DialogueChainBuilder().add(held(player, state, () => StatementDialogue.send(player, "", false))), state.owner);
   }
 
   function at(tile) {
@@ -367,18 +398,22 @@ module.exports = function createWantedScenes(api, hooks) {
 
   /**
    * Plays position `position`'s scene for the destination `mission`. `clueStep` is the Canifis
-   * scan's condition id for the clue to hand over (positions 1, 3, 5); `boxItem` the item box's item.
+   * scan's condition id for the clue to hand over (positions 1, 3, 5); `boxItem` the item box's item; `there` tells whether the
+   * player is still at the stop.
    */
-  function playScan(player, position, { mission, next, clueStep, boxItem }) {
+  function playScan(player, position, { mission, next, clueStep, boxItem, there = () => true }) {
     const table = POSITION_SCENES[position];
     if (!table || playing.has(player)) return false;
     const lines = sceneLines(table.variant, clueStep, table.overhead);
     if (lines.length !== table.lines.length) {
       throw new Error(`Wanted!: position ${position} has ${lines.length} lines, the timeline ${table.lines.length}`);
     }
-    const state = { position, mission, next, lines, table, boxItem, solus: null, headId: null, advanced: false, clued: false, key: {} };
+    const state = { ...begun(player), position, mission, next, lines, table, boxItem, there, solus: null, headId: null };
     playing.set(player, state);
+    watch(player, state);
     Scenes.later(state.key, 2, () => openScene(player, state));
+    // Before the lines: the last of them ends the scene, and Solus goes on its tick at the sixth stop (capture tick 3956).
+    for (const event of table.events) Scenes.later(state.key, event.t, () => playing.get(player) === state && run(player, state, event));
     for (const [index, tick] of table.lines.entries()) {
       Scenes.later(state.key, tick, () => {
         if (playing.get(player) !== state) return;
@@ -397,12 +432,12 @@ module.exports = function createWantedScenes(api, hooks) {
     if (table.advance !== undefined && !table.lines.includes(table.advance)) {
       Scenes.later(state.key, table.advance, () => playing.get(player) === state && advance(player, state));
     }
-    for (const event of table.events) Scenes.later(state.key, event.t, () => playing.get(player) === state && run(player, state, event));
     return true;
   }
 
   function openScene(player, state) {
     if (playing.get(player) !== state) return;
+    if (!state.there()) return drop(player, state); // walked on out of the stop
     const { table, mission } = state;
     cutscene(player, true);
     const tile = solusTile(player, mission);
@@ -430,7 +465,7 @@ module.exports = function createWantedScenes(api, hooks) {
     const npc = state.solus;
     const sender = player.getPacketSender();
     const here = player.getLocation();
-    if (event.hold) hold(player);
+    if (event.hold) hold(player, state);
     if (event.solusAnim !== undefined && npc) npc.performAnimation(new Animation(event.solusAnim));
     // [id, delay, height]: delayed() reads them as given (the constructor read [78, 20, 0]'s 0 as a Priority).
     if (event.solusGfx && npc) npc.performGraphic(Graphic.delayed(...event.solusGfx));
@@ -459,7 +494,10 @@ module.exports = function createWantedScenes(api, hooks) {
       npc.setSpawnPosition?.(steps.at(-1));
     }
     if (event.camReset) sender.sendCameraReset();
-    if (event.teleport) player.moveTo(at(event.teleport));
+    if (event.teleport) {
+      player.moveTo(at(event.teleport));
+      state.serial = talks.serial(player);
+    }
     if (event.removeSolus) {
       removeNpc(npc);
       state.solus = null;
@@ -484,17 +522,16 @@ module.exports = function createWantedScenes(api, hooks) {
   function sceneDone(player, state) {
     if (!state.finished || state.done || playing.has(player)) return;
     state.done = true;
-    api.core.TaskManager.cancelTasks(state.key);
+    TaskManager.cancelTasks(state.key);
     if (state.position === 6) {
       // The knight comes on the continue's next tick (capture ticks 3978-3979).
-      Scenes.later(player, 1, () => summonKnight(player, state));
+      Scenes.later(player, 1, () => { if (!lost(player, state)) summonKnight(player, state); });
       return;
     }
     hooks.ended?.(player, state.position);
   }
 
   function summonKnight(player, state) {
-    if (player.isRegistered?.() === false) return;
     const here = player.getLocation();
     const tile = besidePlayer(player, KNIGHT_OFFSET);
     const knight = spawn(player, BLACK_KNIGHT, tile);
@@ -528,20 +565,23 @@ module.exports = function createWantedScenes(api, hooks) {
     });
   }
 
-  /** The summoned knight's death: the clue box, the mission varbits and Savant's results. */
+  /**
+   * The summoned knight's death: the clue box, the mission varbits and Savant's results. It counts for a player who is casting a
+   * teleport or has something open, but not for one who died with him.
+   */
   function knightDefeated(player, boxItem, next) {
-    if (playing.has(player)) return;
+    if (playing.has(player) || player.getHitpoints?.() <= 0) return;
     player.getPacketSender().sendEntityHintRemoval?.(false);
     const lines = sceneLines(KNIGHT_DEAD.variant);
-    const state = { position: 6, next, lines, boxItem, key: {}, advanced: false, clued: false, tail: true };
+    const state = { ...begun(player), position: 6, next, lines, boxItem };
+    clue(player, state);
+    advance(player, state);
+    if (lost(player, state) || displaced(player, state)) return;
     playing.set(player, state);
+    watch(player, state);
     for (const [index, tick] of KNIGHT_DEAD.lines.entries()) {
       const show = () => {
         if (playing.get(player) !== state) return;
-        if (lines[index].box) {
-          clue(player, state);
-          advance(player, state);
-        }
         const last = index === lines.length - 1;
         if (last) finish(player, state);
         showLine(player, state, lines[index], last, () => hooks.ended?.(player, 6));
@@ -571,7 +611,7 @@ module.exports = function createWantedScenes(api, hooks) {
     if (lines.length !== FINALE.lines.length || says.length !== FINALE.says.length || !steps.length) {
       throw new Error("Wanted!: the essence mine transcript no longer fits its timeline");
     }
-    const state = { position: 7, finale: true, lines, key: null, solus: null, rangers: [], exit, advanced: false };
+    const state = { ...begun(player), position: 7, finale: true, lines, solus: null, rangers: [], exit };
     const scene = Scenes.open(player, "wanted-finale", FINALE.bounds, { musicTrack: FINALE.music, canTeleport: () => false }, {
       instance: { sourceChunk: FINALE.sourceChunk, size: FINALE.size }, at: FINALE.at, exit,
     });
@@ -604,7 +644,7 @@ module.exports = function createWantedScenes(api, hooks) {
       });
     }
     later(53, () => player.getMovementQueue().setBlockMovement(true));
-    for (const [index, tick] of FINALE.lines.entries()) later(tick, () => showLine(player, state, lines[index], false));
+    for (const [index, tick] of FINALE.lines.entries()) later(tick, () => finaleLine(player, state, lines[index]));
     for (const [index, ticks] of FINALE.says.entries()) {
       const parts = sayParts(says[index], FINALE.sayWords[index]);
       ticks.forEach((tick, part) => later(tick, () => state.solus?.forceChat(formatPlayerText(parts[part], player))));
@@ -641,13 +681,14 @@ module.exports = function createWantedScenes(api, hooks) {
       for (const ranger of state.rangers.splice(0)) if (ranger) Scenes.removeActor(scene, ranger);
     });
     later(87, () => {
-      player.getPacketSender().sendInterfaceRemoval();
+      talks.closeOwn(player, state.owner);
       cutscene(player, false);
       player.getPacketSender().sendCameraUnlock(false).sendCameraReset();
       Scenes.camera(player, [2898, 4818, 300], [2900, 4821, 30], FINALE_RATES);
     });
     later(116, () => {
-      player.getPacketSender().sendInterfaceRemoval().sendCameraReset();
+      talks.closeOwn(player, state.owner);
+      player.getPacketSender().sendCameraReset();
       const solus = state.solus;
       if (!solus) return;
       solus.setNpcTransformationId(SOLUS_ATTACKABLE);
@@ -656,6 +697,11 @@ module.exports = function createWantedScenes(api, hooks) {
       hooks.fight?.(player, solus);
       Scenes.later(scene, 1, () => solus.isRegistered?.() && solus.getCombat().attack(player));
     });
+  }
+
+  /** One of the finale's held lines, unless something else is open. The scene goes on without it. */
+  function finaleLine(player, state, line) {
+    if (!talks.leaving(player) && !displaced(player, state)) showLine(player, state, line, false);
   }
 
   function sayParts(text, words) {
@@ -689,17 +735,20 @@ module.exports = function createWantedScenes(api, hooks) {
     });
     for (const [index, tick] of FINALE_DONE.lines.entries()) {
       if (index === lines.length - 1) continue;
-      later(tick, () => showLine(player, state, lines[index], false));
+      later(tick, () => finaleLine(player, state, lines[index]));
     }
     later(13, () => Scenes.fade(player, true));
     later(17, () => {
+      if (talks.leaving(player)) return; // their respawn is the way out (finaleEnded)
       state.leaving = true;
       const exit = state.exit;
       Scenes.end(player, false);
       player.moveTo(at(exit));
+      state.serial = talks.serial(player);
       Scenes.later(player, 5, () => Scenes.fade(player, false));
       Scenes.later(player, 6, () => {
         playing.delete(player);
+        if (lost(player, state) || displaced(player, state)) return;
         showLine(player, state, lines[lines.length - 1], true, () => hooks.ended?.(player, 7));
       });
     });
@@ -714,28 +763,27 @@ module.exports = function createWantedScenes(api, hooks) {
     if (state.won) advance(player, state);
     if (!logout) {
       Scenes.closeFade(player);
-      player.getDialogueManager().reset?.();
-      player.getPacketSender().sendInterfaceRemoval();
+      talks.closeOwn(player, state.owner);
     }
   }
 
-  /** A logout or death mid-scene: whatever the scene had not yet done of its trail work is done now. */
-  function abort(player) {
-    const state = playing.get(player);
-    if (!state) return;
-    // The finale's instance ends itself on a logout or a death (finaleEnded).
-    if (state.finale) return;
+  /** Ends a scene that has lost its player, with nothing more of it. */
+  function drop(player, state) {
+    if (playing.get(player) !== state) return;
     playing.delete(player);
-    api.core.TaskManager.cancelTasks(state.key);
+    TaskManager.cancelTasks(state.key);
     if (state.solus) removeNpc(state.solus);
-    if (state.advanced || state.clued) {
-      clue(player, state);
-      advance(player, state);
-    }
-    if (!state.tail && state.table && player.isRegistered?.() !== false) {
+    if (state.held && player.isRegistered?.() !== false) {
       cutscene(player, false);
       player.getPacketSender().sendCameraReset();
     }
+    talks.closeOwn(player, state.owner);
+  }
+
+  /** A logout or death mid-scene. The finale's instance ends itself (finaleEnded). */
+  function abort(player) {
+    const state = playing.get(player);
+    if (state && !state.finale) drop(player, state);
   }
 
   return {

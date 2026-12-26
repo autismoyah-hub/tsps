@@ -202,6 +202,7 @@ test("a dialogue that replaces a scene's last line ends the scene: the next scan
   // Another dialogue takes the chatbox instead of the continue (Talk-to on a nearby NPC, say).
   player.getDialogueManager().startDialogues(new core.DialogueChainBuilder().add(new core.StatementDialogue(0, "Something else.")));
   tick(2);
+  player.closeInterruptibleInterfaces(); // as the orb's click does
   assert.equal(owned(player, 4959), null, "the knight only comes on the continue");
   scan(player);
   tick(2);
