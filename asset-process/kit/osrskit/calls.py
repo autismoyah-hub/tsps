@@ -1,13 +1,14 @@
 """How to call what a boss is made with, on one page, read out of the code each time, so that it cannot be older than the code.
 
     osrs.py calls            the page: every call with its arguments as they are written, and the first words of what it says of itself (legs, blows, clips: all of it)
-    osrs.py calls motion     a part of it: skin | rig | motion | effect | lair | gear | window | film
+    osrs.py calls motion     a part of it: skin (both ways of making one) | rig | motion | effect | lair | gear | window | film
     osrs.py calls plant      everything one of them says of itself (or all whose name holds the word)"""
 import ast, re, textwrap
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PAGE = [
     ('THE SKIN   from osrskit.sculpt import Skin; s = Skin()   (x, up, back), minus back is the front. Faces are seen from one side, and the kit turns them: give the points either way round, `finish` turns every connected piece outward. Cloth that is seen from both sides: `sheet`', 'sculpt', 'Skin', 'part v tri quad ring cut between opening bridge limb+ leg+ graft+ knit tube fan cap halve spike blade mass slit crack hole teeth hem shag lock sheet grain paint glow pin finish'),
+    ('PULLED OUT OF ONE BLOCK   from osrskit.pull import Skin, ring, rot   (not the Skin above: this one is a single closed skin from the first line to the last, and every step that would tear it is refused with Torn). Half a body on x >= 0, then mirror(); (x, up, back) as above. When this and when the other: craft/sheet.md', 'pull', 'Skin', '__init__+ pull+ limb inset sink tip tuft move add split loop merge weld bridge mirror dye byplane at look pt edge named through save'), ('', 'pull', None, 'ring'),
     ('COLOUR   from osrskit.colour import hsl, lighter', 'colour', None, 'hsl lighter'),
     ('THE SKELETON   from osrskit.rig import Rig; R = Rig("name")   a pose is {joint: (pitch, yaw, roll), "joint.move": (x, up, back)}', 'rig', 'Rig', 'joint pins fade bake plant+ reach+ put aim elbow lay lash hang plumb spare share low follow clip+ longer sampled soften write'),
     ('BETWEEN POSES   from osrskit.rig import key, more, between', 'rig', None, 'key more between'),
@@ -31,7 +32,7 @@ PAGE = [
     ('A MODEL AS IT IS   from osrskit.model import Model', 'model', 'Model', 'load new save combine recolour scaled even copy'),
 ]
 
-PARTS = dict(skin=('THE SKIN', 'COLOUR'), rig=('THE SKELETON', 'BETWEEN'), motion=('BETWEEN', 'PETS', 'WALKS', 'BLOWS', 'A REAL', 'WHAT COMES', 'SPELLS'), effect=('EFFECTS', 'THE STOCK'), lair=('STONES', 'GROUND', 'THE LAIR', 'THE ROOM'), gear=('GEAR',), window=('A DRAWING', 'A MODEL'), film=())
+PARTS = dict(skin=('THE SKIN', 'PULLED', 'COLOUR'), rig=('THE SKELETON', 'BETWEEN'), motion=('BETWEEN', 'PETS', 'WALKS', 'BLOWS', 'A REAL', 'WHAT COMES', 'SPELLS'), effect=('EFFECTS', 'THE STOCK'), lair=('STONES', 'GROUND', 'THE LAIR', 'THE ROOM'), gear=('GEAR',), window=('A DRAWING', 'A MODEL'), film=())
 
 
 def tree(mod): return ast.parse((HERE / f'{mod}.py').read_text(encoding='utf8'))

@@ -38,10 +38,11 @@ kinds with commands of their own (python osrs.py gear | player | scenery | effec
 doctor                                 what this machine has and lacks
 game DEST [--from ZIP]                 the game's own files for a machine that has none: fetched from the public archive, made fit, and named in config.local.json
 tidy                                   frees the scratch folder: only what the kit draws again by itself. Never empty that folder by hand: the game's cache may lie in it (doctor says so)
-calls [PART | NAME]                    ONE PAGE (50 KB; in parts of 1 to 14: skin, rig, motion, effect, lair, gear, window, film): how to call everything a boss is made with: legs, clips, blows, skin, effects, ground, room, and the lines of a film. Made from the code, so it is never old
+calls [PART | NAME]                    ONE PAGE (55 KB; in parts of 1 to 14: skin, rig, motion, effect, lair, gear, window, film): how to call everything a boss is made with: legs, clips, blows, skin, effects, ground, room, and the lines of a film. Made from the code, so it is never old
 export FOLDER DEST [--npc 50200] [--name gaffer-low] [--turned MARK]   the finished asset as files a server can take, checked against its limits
                                        a folder with an ensemble.json (room, lair): all its pieces, and room.json to put it on a map (osrskit/mapout.py); --states: also the forms a plugin swaps in (eyes open, lamps out)
                                        --name: a second form of the same creature (half health), or its rows overwrite the first one's
+sheet read PICTURE | beside ASSET PICTURE | make ASSET|ID OUT     from a drawing of all sides to a body: the sheet cut and gridded in units, where its views contradict each other, ours laid over it (craft/sheet.md; osrskit/sheet.py)
 work begin | check | film | adopt EXPORT       a place where one works (work.json: a thing with its stages, a window, a person, what one earns) from data to a film and a server: osrskit/work.py says the form
 work hands [WORD]                      what the game's own clips put into a player's hands: hands smith
 encounter check | rehearse | film | adopt EXPORT, same A B      a whole fight (fight.json, boss, effects, lair) made ready for a server, tried, and compared with the one that is played: osrskit/encounter.py says the form
@@ -63,6 +64,7 @@ def main(argv=None):
         home.run(a[1:]); return
     if a and a[0] == 'cross': from . import paint; raise SystemExit(paint.main(a[1:]))
     if a and a[0] == 'judge': from . import judge; raise SystemExit(judge.main(a[1:]))
+    if a and a[0] == 'sheet': from . import sheet; raise SystemExit(sheet.main(a[1:]))
     if a and a[0] == 'pet': from . import pets; raise SystemExit(pets.main(a[1:]))
     if a and a[0] == 'health':
         from .options import split

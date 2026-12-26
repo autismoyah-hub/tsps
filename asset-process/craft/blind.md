@@ -4,6 +4,10 @@ Ours among three real ones, no names: same place, light, view, size on the sheet
 
 If you cannot start judges (fresh AI agents that see nothing but the picture), draw the sheets all the same and look at them yourself, and write in your notes that nobody was asked.
 
+> **26 December: this line-up cannot see MOVEMENT.** Four real attacks spoilt so that any player would laugh (one even speed, gliding, one stiff block, run backwards) were found on 5 of 16 sheets, by Opus on none of 8. **Every count of a movement in this kit that came from it has fallen,** low ones and high ones alike (stage 5 below, all "found N of M" in `craft/motion.md`, `craft/player-motion.md` and `trials/` that speak of an attack, walk, death or special). What was measured on real clips stands. Whether it sees faults of STANDING bodies is being asked now.
+> **What sees:** two clips on ONE body, one above the other, sixteen moments each with its cycle under it, "which one was animated by the game's artists?", both ways round, asked of Opus (Fable says "the second" from habit): 14 of 16 found, Opus 8 of 8.
+> **And for every question, also your own: put something plainly spoilt among the sheets. If the judges do not find that, their other answers mean nothing.** Three questions of ours were blind before anybody asked this.
+
 ## The order of work
 
 | Stage | What is asked | Command | Judges | Go on when |
@@ -12,7 +16,7 @@ If you cannot start judges (fresh AI agents that see nothing but the picture), d
 | 2. The best one or two of them | Which of the four is not Jagex's? | `osrs.py lineup A OUT --bare --seed 1` | 8 each | found less than half the time; else draw it once more, then drop it |
 | 3. The finished piece, standing, and again after every round of finishing | the same | `osrs.py lineup A OUT --seed 1` | 8 sheets, each to Opus and to Fable | both kinds of judge find it about as often as a real one in its place |
 | 4. A real one in its place (the control) | the same | `osrs.py lineup A OUT --seed 1 --swap ID` | as many | only the DIFFERENCE between 3 and 4 counts |
-| 5. The attack; for a boss each special too, then walk and death | Whose movement is not by Jagex's? | `osrs.py lineup A OUT --attack` (`--walk`, `--death`, `--special --clip warn,slam`; `--swap turn` for the control) | 8 | as in 3 |
+| ~~5.~~ FALLEN, see above; until the pair is a command look at it yourself (`motion --big`) beside a real one: length, rest after the blow, speed. The attack; for a boss each special too, then walk and death | Whose movement is not by Jagex's? | `osrs.py lineup A OUT --attack` (`--walk`, `--death`, `--special --clip warn,slam`; `--swap turn` for the control) | 8 | as in 3 |
 
 Stage 1: give each version its own paint; four of ours in one scheme "blurred into one" and nobody remembered any. Do not take the bare test for the memory test: it takes eyes and lights away and makes real models ragged, so ideas that live in an eye or a light score alike. For stage 3 use another seed for each sheet: another seed brings other real ones.
 

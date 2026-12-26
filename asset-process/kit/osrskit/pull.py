@@ -117,7 +117,9 @@ class Skin:
         if to is not None:
             to = [A(q) for q in to]; n, m = len(a), len(to); old = A([self.P[i] for i in a]); old = old - old.mean(0)
             def cost(t): t = A(t); t = t - t.mean(0); return sum(np.linalg.norm(old[i] - t[round(i * (m - 1) / max(1, n - 1)) if s else round(i * m / n) % m]) ** 2 for i in range(n))
-            if s: back = to[::-1]; t = to if cost(to) <= cost(back) else back; assert abs(t[0][0]) + abs(t[-1][0]) < 1e-6, 'a ring at the seam begins and ends on x = 0'
+            if s:
+                back = to[::-1]; t = to if cost(to) <= cost(back) else back
+                if abs(t[0][0]) + abs(t[-1][0]) > 1e-6: raise Torn('this face lies on the middle line, and a ring there begins and ends on x = 0. A leg, an arm or a horn beside the middle needs a face of its own: split the face first')
             else: t = min((q[k:] + q[:k] for q in (to, to[::-1]) for k in range(m)), key=cost); t = t[(shift or 0) % m:] + t[:(shift or 0) % m]
             new = [self.point(q) for q in t]; caps = [new]
         else:

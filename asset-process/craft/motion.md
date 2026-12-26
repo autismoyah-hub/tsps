@@ -2,6 +2,9 @@
 
 Read `METHOD.md` and the chapter of your creature first. One client cycle is 20 ms, 30 cycles a game tick, 128 units a tile. A clip is a list of keys (poses), each held for some cycles. Measured: 94 real creatures of two tiles and up, 148 attacks; on two legs 78 blows, 37 deaths; on four 45 deaths, 15 casts. "Found 3 of 8" is explained in `START.md`.
 
+
+> **26 December: every "found N of M" in this chapter has fallen** (`craft/blind.md`, top): the line-up it came from does not see movement. The rules that rest on MEASURING real clips stand (step, bend, holds, turns, what hangs), the choices that rest on counts (which strike, springs, vaults, deaths) are open again. What the way that sees says so far (`archaeology/W11-construction/motion2`): **our hand-made attacks of 22 to 24 December are found 16 times of 16 on any body: they last too long (79 cycles, real 56), lie still too long after the blow (18 cycles, real 6.5; 13 to 24 against 2 to 17), move at half the speed.** Clips made in the evening of the 25th, sixty cycles given and every key looked at from two sides, were not found (6 and 4 of 16). A new movement: one sentence, 60 to 65 cycles, two makers five minutes each, the pair decides. **A sound clip does not save a body:** with the same real clip on both, four bodies of ours were found 14 of 16.
+
 ## The order of work
 
 1. **Which skeleton** (table below), and `osrs.py joints X`: turn every joint alone and look before you animate.

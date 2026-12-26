@@ -338,6 +338,13 @@ def main(folder, whole=False):
     return int(bool(rc or worst))
 
 
+FACETED = ("every face is marked flat (render_types 1): the client then lights each facet by itself, and the body stands apart from the game's (one that was near the real one in form was found 8 of 8 so, 4 of 8 "
+           'with the mark off). render_types None, and the mark only where an edge must be hard')
+
+
+def faceted(m): k = m.solid(); return bool(k.any() and m.flat()[k].all())
+
+
 def numbers(folder):
     a = Asset(folder); m = a.body(); g = game(); bad = []; f = m.facts(a.d['scale'] if a.d['kind'] != 'object' else [128] * 3); N = joint_names(a); called = lambda l: N.get(int(l), f'label {l}')
     print(a.name, {k: f[k] for k in ('tris', 'verts', 'shells', 'shells_1pct', 'open_edges', 'bad_edges')}, 'inward folds', inward(m), 'crossing faces at rest', crossings(m)[0])
@@ -359,6 +366,7 @@ def numbers(folder):
         from .skeleton import seat
         bad += seat(a)
     if f['open_edges'] and a.d['kind'] == 'object' or f['open_edges'] > 1.2 * max([g.body(p).facts()['open_edges'] for p in a.d['peers']] or [0]) + 24: bad.append(f'{f["open_edges"]} open edges: holes, unless they are meant sheets or pieces rooted in the skin')
+    if faceted(m): bad.append(FACETED) if a.d['kind'] == 'creature' else print('LOOK', FACETED)
     if a.d['kind'] == 'object':
         [print('BAD', b) for b in bad]; return int(bool(bad))
     if 'idle' in a.d['clips'] and not a.clip('idle')['weighted']:
