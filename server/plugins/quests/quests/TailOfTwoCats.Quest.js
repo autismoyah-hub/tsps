@@ -1080,12 +1080,14 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
     const manager = player.getDialogueManager();
     const waiting = manager.getCurrent();
     const vial = offeredVial(player);
+    const slot = player.getInventory().getItems().findIndex((item) => item?.getId() === vial);
     const origin = player.getLocation().clone();
     function ready() {
       if (!player.isRegistered() || manager.getCurrent() !== waiting) return false;
       if (!player.busy() && player.getLocation().equals(origin) && npc?.isRegistered() &&
           npc.canBeObservedBy(player) && origin.isWithinDistance(npc.getLocation(), 3) &&
-          quest.getStage(player) === STAGE_APOTHECARY && canCure(player) && held(player, vial)) return true;
+          quest.getStage(player) === STAGE_APOTHECARY && canCure(player) &&
+          player.getInventory().getItems()[slot]?.getId() === vial) return true;
       manager.reset();
       return false;
     }
@@ -1095,7 +1097,7 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
       player.getPacketSender().sendSoundEffect(2401, 1, 0);
       TaskManager.submit(new CountdownTask(player, 3, () => {
         if (!ready()) return;
-        player.getInventory().deleteNumber(vial, 1);
+        player.getInventory().deleteAtSlot(slot, 1);
         quest.setStage(player, STAGE_CURED);
         syncVarbits(player);
         resume();

@@ -103,6 +103,16 @@ for (const lost of ["vial", "hat"]) {
   });
 }
 
+test("only the vial he was given is drunk: with that one gone, the other stays and he is not cured", async t => {
+  const f = await visit(t);
+  await reach(f, "I feel special!");
+  await h.continueLine(f);
+  h.ticks(f, 2);
+  f.player.getInventory().deleteAtSlot(0, 1);
+  h.ticks(f, 4);
+  assert.deepEqual([h.stage(f), water(f), f.player.getDialogueManager().isActive()], [40, 1, false]);
+});
+
 test("starting a fresh conversation while waiting leaves the new chat alone", async t => {
   const f = await visit(t);
   await reach(f, "I feel special!");

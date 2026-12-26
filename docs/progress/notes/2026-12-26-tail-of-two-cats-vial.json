@@ -1,0 +1,8 @@
+{
+  "item": "Quests/A Tail of Two Cats",
+  "note": "2026-12-26, branch review/tail-of-two-cats-r1: Unferth drinks the vial that was in the pack's first slot with one as he was given it: with that vial gone before the drink, another is no longer taken in its place and he is not cured (ours: no public recording shows it). Task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/quests/quests/TailOfTwoCats.Quest.js",
+    "server/tests/tail-of-two-cats-cure.test.cjs"
+  ]
+}
