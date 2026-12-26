@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Regicide",
+  "note": "2026-12-26, branch fix/regicide-rsprox-parity: Each click on a sulphur formation now gives its sulphur and the box at once, so several can be taken in a row. Before, each took three ticks with the interface held."
+}

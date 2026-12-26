@@ -58,7 +58,7 @@ by osrsreboxed-db#198.
   - The trees: Chop down answers nothing (t1136-t1143).
   - Trap success rates are the Wiki's charts. Walking onto the leaves falls into the pit (Wiki: Regicide).
 - **The bomb:**
-  - Tar and sulphur (t2086-t2102).
+  - Tar (t2086-t2095). Sulphur comes at once, one a click (rsprox.net 2968 t2009-t2134).
   - The furnace (t2408-t2412). Any furnace works, including Tyras Camp's small furnace (Wiki: Furnace); gloves
     follow the Wiki's list.
   - Grinding (t2455-t2468), the Chemist (t2562-t2599) and the still (t2611-t2831).

@@ -66,14 +66,28 @@ test("coal tar fills an empty barrel (t2091-t2095); without one it is refused", 
   assert.ok(texts(empty).includes("I need something to hold the coal tar."));
 });
 
-test("the sulphur formation gives sulphur three ticks on (t2099-t2102)", async (t) => {
+test("the sulphur formation gives one at each click, on the tick it is answered (rsprox.net 2968 t2009-t2134)", async (t) => {
   const f = actor(t, "swamp");
   await click(f, LOC.SULPHUR);
-  h.ticks(f, 1);
-  assert.equal(count(f, ITEM.SULPHUR), 0, "not at once");
-  h.ticks(f, 4);
-  assert.equal(count(f, ITEM.SULPHUR), 1);
+  for (let i = 0; i < 6 && f.player.getMovementQueue().hasRoute?.(); i++) h.tick(f);
+  h.tick(f);
+  assert.equal(count(f, ITEM.SULPHUR), 1, "no wait");
   assert.deepEqual(box(f), { item: ITEM.SULPHUR, text: "You break off a piece of the formation." });
+  for (let i = 2; i <= 4; i++) {
+    await f.connection.dispatch([{ type: "object_option", id: LOC.SULPHUR[0], x: LOC.SULPHUR[1], y: LOC.SULPHUR[2], clickType: 1 }]);
+    h.tick(f);
+    assert.equal(count(f, ITEM.SULPHUR), i, `click ${i}`);
+  }
+  assert.deepEqual(f.calls.filter((c) => c.name === "sendVarbit" && c.args[0] === 12393), [], "no busy");
+});
+
+test("sulphur with a full pack is refused, and nothing falls to the ground", async (t) => {
+  const f = actor(t, "swamp", { items: Array(28).fill(ITEM.POT) });
+  await click(f, LOC.SULPHUR);
+  h.ticks(f, 5);
+  assert.equal(count(f, ITEM.SULPHUR), 0);
+  assert.equal(h.shown(f), null);
+  assert.ok(texts(f).includes("You don't have enough inventory space."));
 });
 
 test("limestone in a furnace: quicklime in its slot three ticks on (t2409-t2412); gloves spare the burn", async (t) => {

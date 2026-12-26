@@ -3,7 +3,8 @@
  *
  * - Coal tar (3975) with an empty barrel held: busy, human_pickupfloor, the barrel gone and a barrel of
  *   coal tar in the first free slot, objectbox "You fill the barrel with coal tar." (t2091, t2095).
- * - Sulphur (3962-3964): three ticks on, the sulphur and its objectbox (t2099-t2102).
+ * - Sulphur (3962-3964): the sulphur and its objectbox as the click is answered, one a click (rsprox.net 2968
+ *   t2009-t2134).
  * - Limestone on any furnace, Tyras Camp's "Small furnace" (3994) included (Wiki: Furnace, Locations): "You put the limestone in the furnace.", human_furnace and furnace; three
  *   ticks later "You retrieve a block of quicklime.", human_furnace again, sizzle and the quicklime in the
  *   limestone's slot (t2409-t2412).
@@ -51,13 +52,9 @@ function register(api, common) {
   }
 
   function breakSulphur(player) {
-    common.busy(player, true);
-    common.later(player, 3, () => {
-      common.busy(player, false);
-      if (common.freeSlots(player) < 1) return common.message(player, "You don't have enough inventory space.");
-      common.give(player, ITEM.SULPHUR);
-      common.itemBox(player, ITEM.SULPHUR, "You break off a piece of the formation.");
-    });
+    if (common.freeSlots(player) < 1) return common.message(player, "You don't have enough inventory space.");
+    common.give(player, ITEM.SULPHUR);
+    common.itemBox(player, ITEM.SULPHUR, "You break off a piece of the formation.");
   }
 
   // ---- the furnace ----------------------------------------------------------------------------
