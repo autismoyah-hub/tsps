@@ -5,7 +5,8 @@ const assert = require("node:assert/strict");
 const { before, after, test } = require("node:test");
 const {
   h, send, widget, setup, actor, begin, answer, step, play, varbit, slots, items, progress, TALKS, BIT, UP_TO, AFFECTION,
-  AFFECTION_VARBIT, AUDIENCE, TRUSTED, ASTRID, COURT, FLOWERS, SHORTBOW, GOLD_RING, EMERALD_RING,
+  AFFECTION_VARBIT, AUDIENCE, TRUSTED, VARGAS, ASTRID, COURT, FLOWERS, SHORTBOW, GOLD_RING, EMERALD_RING, IRON_BAR,
+  AWFUL_ANTHEM, GOOD_ANTHEM, TREATY, NIB, PEN,
 } = require("./helpers/throne-of-miscellania.cjs");
 
 before(setup);
@@ -172,3 +173,43 @@ for (const [emote, slot, bits, id, answers] of [
     assert.deepEqual([h.shown(elsewhere), varbit(elsewhere, id)], [null, 0]);
   });
 }
+
+/** f239706f 1759, 2160 and 2257 have the change with its line; 1934 has the treaty as Sigrid's last box closes, ours with that box. */
+for (const [name, line, given, received, stages] of [
+  ["Ghrim, the anthem", "There you go", AWFUL_ANTHEM, GOOD_ANTHEM, [50, 60]],
+  ["Sigrid, the good anthem", "Here is a treaty", GOOD_ANTHEM, TREATY, [60, 70]],
+  ["Derrik, the nib", "Here you go! One giant pen nib!", IRON_BAR, NIB, [80, 80]],
+  ["Vargas, the pen", "Excellent! And now, with a flourish", PEN, null, [80, 90]],
+]) {
+  test(`${name}: it changes hands with "${line}"`, async (t) => {
+    const f = await begin(t, TALKS[name]);
+    const shown = await play(f, (f) => [h.stage(f), f.player.getInventory().getAmount(given), received ? f.player.getInventory().getAmount(received) : 0]);
+    const index = shown.findIndex(({ text }) => text.startsWith(line));
+    assert.ok(index > 0);
+    shown.forEach(({ text, saw }, i) => assert.deepEqual(saw, i < index ? [stages[0], 1, 0] : [stages[1], 0, received ? 1 : 0], text));
+  });
+
+  test(`${name}: without the item any more, nothing changes hands`, async (t) => {
+    const f = await begin(t, TALKS[name]);
+    while (!h.shown(f).text.startsWith(line)) {
+      f.player.getInventory().deleteNumber(given, 1);
+      if (!await step(f)) break;
+    }
+    assert.deepEqual([h.shown(f), h.stage(f), received ? f.player.getInventory().getAmount(received) : 0], [null, stages[0], 0]);
+  });
+}
+
+test("the king's pen writes", async (t) => {
+  const f = await begin(t, TALKS["Vargas, the pen"]), sounds = [], sender = f.player.getPacketSender(), sendSound = sender.sendSound;
+  sender.sendSound = function (id) { sounds.push([id, h.stage(f)]); return sendSound.apply(this, arguments); };
+  await play(f);
+  assert.deepEqual(sounds, [[1856, 90]]);
+});
+
+test("the heirs' menu comes with the click that leaves his last line", async (t) => {
+  const f = await begin(t, { ...VARGAS, stage: 80, attributes: { "throne-of-miscellania:trust": 1 }, picks: [] }), ticks = [];
+  const shown = await play(f, (f) => ticks.push(f.tick));
+  assert.equal(shown.at(-1).who, "menu");
+  assert.equal(shown.at(-1).text, "I think Prince Brand would make the best heir.|Never mind.");
+  assert.equal(ticks.at(-1) - ticks.at(-2), 1, "one click, one tick");
+});

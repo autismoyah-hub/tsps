@@ -358,13 +358,13 @@ test('Throne of Miscellania: anthem, treaty, giant pen, support and one completi
   assert.match(h.variant(N.PRINCE_BRAND, p).variant, /to-ask-for-a-new-anthem$/);
   h.line(p, N.PRINCE_BRAND, "Here's a copy, you can keep it.");
   assert.equal(p.items.get(I.AWFUL_ANTHEM), 1);
-  h.line(p, N.ADVISOR_GHRIM, 'There you go');
+  h.show(p, N.ADVISOR_GHRIM, 'There you go');
   assert.equal(p.items.get(I.AWFUL_ANTHEM), 0);
   assert.equal(p.items.get(I.GOOD_ANTHEM), 1);
   assert.equal(h.quest.getStage(p), 60);
 
   assert.match(h.variant(N.QUEEN_SIGRID, p).variant, /with-the-good-anthem$/);
-  h.line(p, N.QUEEN_SIGRID, 'Here is a treaty declaring');
+  h.show(p, N.QUEEN_SIGRID, 'Here is a treaty declaring');
   assert.equal(p.items.get(I.GOOD_ANTHEM), 0);
   assert.equal(p.items.get(I.TREATY), 1);
   assert.equal(h.quest.getStage(p), 70);
@@ -381,13 +381,14 @@ test('Throne of Miscellania: anthem, treaty, giant pen, support and one completi
   h.line(p, N.DERRIK, 'One giant pen nib');
   assert.equal(p.items.get(I.GIANT_NIB) ?? 0, 0, 'no iron bar, no nib');
   p.items.set(I.IRON_BAR, 1);
-  h.line(p, N.DERRIK, 'One giant pen nib');
+  h.show(p, N.DERRIK, 'One giant pen nib');
   assert.equal(p.items.get(I.IRON_BAR), 0);
   assert.equal(p.items.get(I.GIANT_NIB), 1);
   p.items.set(I.LOGS, 1);
   h.itemOnItem(p, I.GIANT_NIB, I.LOGS);
   assert.equal(p.items.get(I.GIANT_PEN), 1);
   assert.match(h.variant(N.KING_VARGAS, p).variant, /after-getting-the-giant-pen$/);
+  h.show(p, N.KING_VARGAS, 'Excellent! And now, with a flourish, I sign the end of the rivalry between our two proud kingdoms!');
   assert.equal(p.items.get(I.GIANT_PEN), 0);
   assert.equal(h.quest.getStage(p), 90);
 

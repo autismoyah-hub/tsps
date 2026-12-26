@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Throne of Miscellania",
+  "note": "2026-12-26, branch fix/throne-of-miscellania-rsprox-parity: Ghrim's anthem, Sigrid's treaty, Derrik's nib and the king's pen change hands as the line that says so is shown, not as the talk opens; the king's signature has its sound (1856), and the heirs' menu follows his last line at once (rsprox.com recording f239706f20b8484bb5f80e85bd0a026c (rev 243, normal world 459, 2026-12-20), ticks 1759, 1934, 2160, 2257 and 1431). Live swaps the two anthems and the treaty as the talk closes; ours with the line, so a talk left early never leaves the stage without its item. Verified by server/tests/throne-of-miscellania-capture.test.cjs."
+}

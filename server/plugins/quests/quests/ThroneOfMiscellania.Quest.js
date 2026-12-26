@@ -80,6 +80,7 @@ module.exports = function registerThroneOfMiscellaniaQuest(api) {
   const talks = require("../currentaffairs/Talk.CurrentAffairs")(api);
 
   const THRONE_ROOM_DOOR = "Throne Room Door";
+  const WRITING_SOUND = 1856; // "writing", as the king signs the treaty
   /** Synth 46, played as the throne room door lets the player through. */
   const THRONE_ROOM_DOOR_SOUND = 46;
   /** The guard stands beside the south door. */
@@ -775,11 +776,7 @@ module.exports = function registerThroneOfMiscellaniaQuest(api) {
       return { page: PAGE, variant: approval(player) >= APPROVAL_THRESHOLD ? V_VARGAS_SUPPORT_DONE : V_VARGAS_SIGNED };
     }
     if (stage >= STAGE_PEN) {
-      if (held(player, GIANT_PEN_ITEM_ID)) {
-        player.getInventory().deleteNumber(GIANT_PEN_ITEM_ID, 1);
-        advanceStage(player, STAGE_SUPPORT);
-        return { page: PAGE, variant: V_VARGAS_PEN_GIVEN };
-      }
+      if (held(player, GIANT_PEN_ITEM_ID)) return { page: PAGE, variant: V_VARGAS_PEN_GIVEN };
       return { page: PAGE, variant: V_VARGAS_PEN };
     }
     if (stage >= STAGE_TREATY) return { page: PAGE, variant: V_VARGAS_TREATY };
@@ -1190,6 +1187,25 @@ module.exports = function registerThroneOfMiscellaniaQuest(api) {
     return request.name ?? player.getDisplayName?.() ?? "";
   }
 
+  /**
+   * One quest item given up for the next as its line is shown, and the stage that comes with it. Without the item (no
+   * longer held since the talk began) the talk ends there.
+   */
+  function exchange(player, givenId, receivedId, stage) {
+    if (!held(player, givenId)) {
+      player.getPacketSender().sendInterfaceRemoval();
+      return false;
+    }
+    player.getInventory().deleteNumber(givenId, 1);
+    if (receivedId !== undefined && !held(player, receivedId)) player.getInventory().adds(receivedId, 1);
+    if (stage !== undefined) advanceStage(player, stage);
+    return true;
+  }
+
+  function signTreaty(player) {
+    if (exchange(player, GIANT_PEN_ITEM_ID, undefined, STAGE_SUPPORT)) player.getPacketSender().sendSound(WRITING_SOUND, 1, 0);
+  }
+
   function handleDialogueLine(event) {
     const { player, npcId, text } = event;
     if (!player || typeof text !== "string" || !OWN_NPC_IDS.has(npcId)) return;
@@ -1227,9 +1243,12 @@ module.exports = function registerThroneOfMiscellaniaQuest(api) {
         return;
       }
       if (line.includes("One giant pen nib") && hasBar && !hasNib) {
-        player.getInventory().deleteNumber(IRON_BAR_ITEM_ID, 1);
-        player.getInventory().adds(GIANT_NIB_ITEM_ID, 1);
+        event.before = () => exchange(player, IRON_BAR_ITEM_ID, GIANT_NIB_ITEM_ID);
       }
+      return;
+    }
+    if (npcId === KING_VARGAS_NPC_ID && line.startsWith("Excellent! And now, with a flourish")) {
+      event.before = () => signTreaty(player);
       return;
     }
     if ((isBrand(npcId)) && line.includes("Here's a copy, you can keep it")) {
@@ -1240,16 +1259,12 @@ module.exports = function registerThroneOfMiscellaniaQuest(api) {
     }
     if (npcId === ADVISOR_GHRIM_NPC_ID || npcId === NpcIdentifiers.ADVISOR_GHRIM_2) {
       if (line.includes("There you go") && held(player, AWFUL_ANTHEM_ITEM_ID)) {
-        player.getInventory().deleteNumber(AWFUL_ANTHEM_ITEM_ID, 1);
-        player.getInventory().adds(GOOD_ANTHEM_ITEM_ID, 1);
-        advanceStage(player, STAGE_GOOD_ANTHEM);
+        event.before = () => exchange(player, AWFUL_ANTHEM_ITEM_ID, GOOD_ANTHEM_ITEM_ID, STAGE_GOOD_ANTHEM);
       }
       return;
     }
     if (npcId === QUEEN_SIGRID_NPC_ID && line.includes("Here is a treaty declaring")) {
-      if (held(player, GOOD_ANTHEM_ITEM_ID)) player.getInventory().deleteNumber(GOOD_ANTHEM_ITEM_ID, 1);
-      if (!held(player, TREATY_ITEM_ID)) player.getInventory().adds(TREATY_ITEM_ID, 1);
-      advanceStage(player, STAGE_TREATY);
+      event.before = () => exchange(player, GOOD_ANTHEM_ITEM_ID, TREATY_ITEM_ID, STAGE_TREATY);
     }
   }
 
@@ -1289,7 +1304,7 @@ module.exports = function registerThroneOfMiscellaniaQuest(api) {
       event.handled = true;
       event.end = true;
       advanceStage(player, STAGE_SUPPORT);
-      replayNextTick(player, () => playVariant(player, npcId, V_VARGAS_SIGNED));
+      playVariant(player, npcId, V_VARGAS_SIGNED, event.npc);
       return;
     }
     if (
@@ -1309,7 +1324,8 @@ module.exports = function registerThroneOfMiscellaniaQuest(api) {
         advanceStage(player, STAGE_PEN);
       }
       if (stepId === ACTION_VARGAS_SIGNED_TREATY) advanceStage(player, STAGE_SUPPORT);
-      replayNextTick(player, () => playVariant(player, npcId, V_VARGAS_CHANGE_HEIRS));
+      // Live draws the heirs' menu with the click that leaves his last line.
+      playVariant(player, npcId, V_VARGAS_CHANGE_HEIRS, event.npc);
     }
   }
 
