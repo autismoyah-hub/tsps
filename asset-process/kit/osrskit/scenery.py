@@ -7,6 +7,7 @@
            --near: only a tile of the room (its own numbers), from four sides close by -> room-near.png
            --beside: a lair of ours over five real boss rooms, our boss and a player in all of them, same cameras -> beside.png
            --stand: a player at eight points of the edge, looking in and out, camera where the game has it -> edge.png;  --big none: no large picture
+  placing FOLDER|X,Y,PLANE[,WIDE,HIGH]                    how things are laid: how many, touching, heaped, turned, how bare, beside 200 real pieces and real cities; what lies past nine real ones in ten is marked
   rings FOLDER [--out top.png]                             a lair from above, ring by ring outward: light, contrast and faces a tile, beside 22 real boss rooms
   grounds [OUT.png] [RRGGBB]                               the game's ground paints as the client lays them, with numbers and colours ("under" in land.py); RRGGBB: the ten nearest to a colour
   floors [OUT.png]                                         every floor texture of the game with an overlay id that draws it ("over" in land.py, "overlay" in ensemble.json)
@@ -753,6 +754,7 @@ def main(argv):
     elif c == 'ensemble' and 'stand' in opt: stand(a[0], opt.get('out'))
     elif c == 'ensemble' and 'beside' in opt: beside(a[0], opt.get('out'))
     elif c == 'ensemble' and 'near' in opt: near(a[0], [float(v) for v in opt['near'].split(',')], int(opt.get('dist', 650)), opt.get('out'))
+    elif c == 'placing': from .placing import main as go; go(a[0])
     elif c == 'rings': from .lair import rings; rings(a[0], opt.get('out'))
     elif c == 'grounds': grounds(a[0] if a and a[0].endswith('.png') else 'grounds.png', next((x for x in a if not x.endswith('.png')), None))
     elif c == 'floors': floors(a[0] if a else 'floors.png')

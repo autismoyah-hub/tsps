@@ -29,7 +29,7 @@ TRIED = [12465, 14860, 6610, 14779, 14922, 13668,          # company for a boss 
          2215, 5862, 14176, 3129, 12166, 8195, 8713, 7416]          # four and five tiles, upright and other: Graardor picked 3 times on 28 sheets, Cerberus 2 of 24, Araxxor 2 of 23, Yama 3 of 17, K'ril 3 of 16, Duke Sucellus 2 of 10, Bryophyta 1 of 4, Sarachnis 5 of 22, Obor 6 of 24 (trials/2026-12-24-old-leaven, 2026-12-22-whole-toothwalker)
 ROOMS = [(3205, 3417, 0), (3101, 3511, 0), (3316, 3164, 0), (2568, 3083, 0), (3233, 3292, 0), (2716, 3472, 0)]          # inside real furnished rooms whose walls close; they are moved into our field, see field()
 GRID = 40
-SHIELDS = {6503, 12490, 4708, 406, 6604, 1072, 1734, 9258, 15625, 15742, 7409, 11246, 9289, 12817, 15504, 13815, 13004, 13031, 12596, 14147, 12077, 13968, 15430, 14703, 14126, 14707, 11747, 13812}          # real creatures that judges pick 40 to 80% of the time (217 sheets): beside one, ours is hardly looked at and any count flatters
+SHIELDS = {6503, 12490, 4708, 406, 6604, 1072, 1734, 9258, 15625, 15742, 7409, 11246, 9289, 12817, 15504, 13815, 13004, 13031, 12596, 14147, 12077, 13968, 15430, 14703, 14126, 14707, 11747, 13812, 12812, 15759}          # real creatures that judges pick 40 to 80% of the time (217 sheets): beside one, ours is hardly looked at and any count flatters. One may shield before one model only (Opus took the Minotaur 12812 on 20 of 22 sheets, Fable the Impaler deer 15759 on 17 of 22): look, by model, who is picked INSTEAD after the first twenty answers
 SHIELD_ROOMS = [(2594, 3106, 0), (3228, 3291, 0), (2613, 3476, 0)]          # picked 10 times of 13
 
 

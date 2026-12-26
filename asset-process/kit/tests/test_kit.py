@@ -944,7 +944,7 @@ const click = (id) => B[0][1]({ player: p, buttonId: id, action: 1 }), said = ()
         """"looks": "south" in "place": whoever stands where, he faces one way, his outline lies that way, and he follows nobody with his eyes. Without it he turns as ever."""
         import json, subprocess
         js = (Path(__file__).parents[1] / 'extra/Encounter.plugin.js').read_text(encoding='utf8').splitlines(); line = lambda a: next(q for q in js if q.startswith(a))
-        run = 'let tick = 0; const core = { Location: function (x, y) { this.at = [x, y]; } };' + '\n'.join(map(line, ('const loc =', 'const LOOKS', 'function turnTo', 'const WAYS', 'const toMate', 'const wayTo'))) + '''
+        run = 'let tick = 0, storey = 0; const core = { Location: function (x, y) { this.at = [x, y]; } };' + '\n'.join(map(line, ('const loc =', 'const LOOKS', 'function turnTo', 'const WAYS', 'const toMate', 'const wayTo'))) + '''
           const seen = (place, at) => { const out = [], mate = { getLocation: () => ({ getX: () => at[0], getY: () => at[1] }) }, npc = { getLocation: () => ({ getX: () => 10, getY: () => 10 }), forcePositionToFace: (q) => out.push(q), setMobileInteraction: (p) => out.push(p === mate) }, f = { npc, mate, d: { place, boss: { size: 3 } } }; turnTo(f, at); mind(f, mate); const [x, y] = out[0].at; return [Math.sign(x - 10), Math.sign(y - 10), out[1], wayTo(f, {}), askew(f, 0)]; };
           console.log(JSON.stringify([seen({ looks: "south" }, [11, 30]), seen({ looks: "south" }, [30, 11]), seen({}, [11, 30]), seen({ looks: "west" }, [30, 11])]));'''
         a, b, free, west = json.loads(subprocess.run(['node', '-e', run], capture_output=True, text=True, check=True).stdout)

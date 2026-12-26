@@ -25,7 +25,7 @@ THE FORM (fight.json, all of it data; a tick is 30 client cycles, places are wor
                                                                      "graphics" below). What is not named is drawn as ever; an attack that has begun ends in the colours it began in. A "stretch" of "ice" goes for "ice-low" too, unless it has its own
             "clips": {"slam": {"seq": 50205, "cycles": 30}, ..}, "death": "death", "block": "block"},          # a form may flinch in its own way: {"from": .5, "npc": 50201, "block": "block_awake"}
   "place": {"spawn": [x, y], "arrive": [x, y], "leave": [x, y], "stands": [[x, y], ..], "floor": {"middle": [x, y], "radius": 9.45} or [[x, y], ..], "sky": "0b0d11", "lift": 0},
-            spawn and stands: his south-west tile; stands: lair.fair; leave: where the way out stands; floor: where a visitor may fight; lift: how high marks lie over a modelled floor; "walks": true: he goes to whoever he fights, on the stands; "turns": true beside it: after a step he takes two ticks to turn to them before he begins (without it a blow that follows a step at once goes the way he walked); "looks": "south" (west, north, east): he never turns, for he has his back to something (a door he holds shut); an outline lies that way, too
+            spawn and stands: his south-west tile; stands: lair.fair; leave: where the way out stands; floor: where a visitor may fight; lift: how high marks lie over a modelled floor; "plane": 1: the fight stands a storey up, on a roof (left out: on the ground); whoever walks below is not in it; "walks": true: he goes to whoever he fights, on the stands; "turns": true beside it: after a step he takes two ticks to turn to them before he begins (without it a blow that follows a step at once goes the way he walked); "looks": "south" (west, north, east): he never turns, for he has his back to something (a door he holds shut); an outline lies that way, too
   "graphics": {"ring": {"id": 50220}, "shadow": {"id": 50230, "turned": [50230, 50231, 50232, 50233]}, ..},      turned: the same lying south, west, north and east of him (`export --turned mark` makes the four; `begin` writes them)
   "order": ["gather", "cullet", ..], "rest": 2, "late": {"from": 0.5, "rest": 1},                                               ticks between two attacks, and from what share of his health down fewer
             "chance": true: "order" is then no round but a bag: each attack by lot, as often as it is named in it, never the same special twice running (an attack no prayer answers, or one that says "special": true). The game's own bosses choose so. Not for a fight whose attacks belong together in turn
@@ -78,12 +78,27 @@ THE FORM (fight.json, all of it data; a tick is 30 client cycles, places are wor
                                                                                         is: one graphic on each (of several, by turns), none under his body ("under": true: there too, drawn and struck); and {"field": "fall", "of": "T"} is a "where" too, so what is drawn and what is struck are one list
   {"tick": 0, "do": "say", "who": "dabb" | "boss", "text": "Then it jumped.", "clip": "wide"}      over the head of one of the "others" (or his); text or clip may be left out
   {"tick": 0, "do": "scene", "scene": "roar"}                                           a moment of "when"
+
+TWO WHO KNOW OF EACH OTHER ("pair": each has a fight.json of his own with "key": "emrys", both in one place, and names the other; played by two encounters, so each keeps his own health, death and drop)
+  "pair": {"with": "nerys",                                      the other's "key"
+           "duel": {"ticks": 74, "timeline": [ROW, ..]},         what they do to each other for ever while nobody fights either. ONE of the two files has it. Only pictures: no row of it may strike a visitor
+           "first": "arrow",                                     whoever strikes him while they are at each other is answered with this at once, whatever his turn
+           "help": "aid",                                        the attack he makes on his friend for the visitor's sake, by turns, as long as that one is fought alone: {"max": 0, "who": "turn", timeline with a projectile "to": "friend" and {"do": "damage", "where": "friend", "share": .04 of the friend's health, "least": .2: never under that share of it}}
+           "enough": {"from": .25, "ticks": 4, "say": "..", "clip": ".."},      from that share of the friend's health down he helps no more
+           "alone": {"order": [..], "ticks": 5, "say": "..", "clip": ".."},     both were fought and the other has fallen: he takes that long, says that, and from then on uses this order (the friend's moves among them)
+           "kneels": "kneels", "out": "He has laid down his bow.",              the clip of one who is out of it while the other still stands, and what whoever strikes him reads
+           "apart": [3.9, 12],                                   how far apart their middles must be for a "joint" attack
+           "again": 25,                                          ticks before a joint attack may come again, whoever has it in his round (25 when it is not said)
+           "says": {"first": "..", "other": "..", "both": "..", "fallen": ".."}}      over his head: as he is struck first; as the OTHER is struck first; as the visitor turns on him too; as the friend has fallen alone
+  An attack may say "joint": true (both must be free: the other waits up to seven ticks for it, or it is left out) and "stays": true (he takes no step while it runs). Rows may say "by": "friend" (he plays the clip, says the line, throws the thing), "to": "friend" on a projectile, {"tick": 39, "do": "step", "to": [x, y]}: walks there (duel),
+  "at"/"where": {"between": 1.6}: every tile so near to the line between the two; "wave": 6: laid from him to the other, so many cycles a tile; "else": {"share": .05, "least": .1} beside such a "where": if nobody stood there both lose that share, never under that much of it. As one falls the plugin tells the server "encounter:pair" {key, both, last, players}: "both" and "last" together are the harder way, for whatever only that shall give.
+  Tried without a server by `node kit/extra/pair.cjs A.json B.json test` (every mode, right and wrong), drawn by osrskit/pairfilm.py. `rehearse` plays one alone and knows nothing of a friend: give it a copy without "pair", "joint" attacks and "help".
 """
 import hashlib, json, re, shutil, sys
 from collections import Counter
 from pathlib import Path
 FIRST = dict(npc=50280, animation=60000, graphic=60000, model=1195000, loc=64200); SQUARE = (90, 72)
-DO = dict(anim=('clip',), mark=('as',), graphic=('graphic', 'at'), projectile=('graphic', 'up', 'to_up', 'ahead', 'flight'), pray=(), damage=('where',), scene=('scene',), say=('who',))
+DO = dict(anim=('clip',), mark=('as',), graphic=('graphic', 'at'), projectile=('graphic', 'up', 'to_up', 'ahead', 'flight'), pray=(), damage=('where',), scene=('scene',), say=('who',), step=('to',))
 STYLE, PRAY, WHO = ('ranged', 'magic', 'melee', 'typeless'), ('missiles', 'magic', 'melee', None), ('turn', 'one', 'each')
 
 
@@ -142,21 +157,22 @@ def lacks(f):
             if d not in DO: say(w, f'"do": {d!r} is not one of {", ".join(DO)}'); continue
             for k in DO[d]: k in r or say(f'{w}.{k}', f'{d} needs it')
             if d == 'mark': marks.add(r.get('as'))
-            if d == 'anim' and r.get('clip') not in clips: say(f'{w}.clip', f'no clip {r.get("clip")!r}')
+            if r.get('by') == 'friend' and not f.get('pair'): say(w, '"by": "friend" and no "pair"')
+            if d == 'anim' and r.get('by') != 'friend' and r.get('clip') not in clips: say(f'{w}.clip', f'no clip {r.get("clip")!r}')
             many = r.get('graphic') if isinstance(r.get('graphic'), list) else [r.get('graphic')]; spread = lambda v: isinstance(v, dict) and v.get('of') in marks and (all(map(spot, v['field'])) if isinstance(v.get('field'), list) else v.get('field') in f.get('fields', {}))
             q = r.get('where'); O = q.get('outline') if d == 'damage' and isinstance(q, dict) else None; O = O if isinstance(O, list) and len(O) > 2 and all(isinstance(z, (list, tuple)) and len(z) == 2 and all(isinstance(v, (int, float)) for v in z) for z in O) else None; K = [(b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]) for a, b, c in zip(O, O[1:] + O[:1], O[2:] + O[:2])] if O else []
             if K and min(K) < 0: say(f'{w}.where.outline', 'its corners run clockwise: so it strikes nobody. Write them the other way round (x to the east, y to the north)' if max(K) <= 0 else 'it has a dent: only a shape without one is struck as it is written. Two rows, one a part')
             if d in ('graphic', 'projectile') and any(q not in G for q in many): say(f'{w}.graphic', f'no graphic {r.get("graphic")!r}')
-            if d == 'graphic' and 'at' in r and not (isinstance(r['at'], dict) and (spot(r['at'].get('boss')) or num(r['at'].get('before'))) or spread(r['at']) or isinstance(r['at'], str) and r['at'] in {'boss', 'target', 'struck', *marks}): say(f'{w}.at', f'{r["at"]!r}: boss, {"before": tiles}, target, struck or a mark made before')
+            if d == 'graphic' and 'at' in r and not (isinstance(r['at'], dict) and (f.get('pair') and num(r['at'].get('between')) or spot(r['at'].get('boss')) or num(r['at'].get('before'))) or spread(r['at']) or isinstance(r['at'], str) and r['at'] in {'boss', 'target', 'struck', *marks}): say(f'{w}.at', f'{r["at"]!r}: boss, {{"before": tiles}}, target, struck or a mark made before')
             if d == 'say': cast = {**f.get('others', {}), 'boss': b}; r.get('who') in cast or say(f'{w}.who', f'nobody called {r.get("who")!r} in "others"'); r.get('who') in cast and 'clip' in r and r['clip'] not in cast.get(r.get('who'), {}).get('clips', {}) and say(f'{w}.clip', f'{r.get("who")} has no clip {r["clip"]!r}'); 'text' in r or 'clip' in r or say(w, 'neither text nor clip')
             if d == 'scene' and r.get('scene') not in f.get('when', {}): say(f'{w}.scene', f'"when" has no {r.get("scene")!r}')
             if d == 'damage' and 'where' in r:
-                q = r['where']; q == 'target' or isinstance(q, dict) and (num(q.get('beside')) or num(q.get('within')) or num(q.get('beyond')) or q.get('square') in marks and num(q.get('tiles')) or spread(q) or isinstance(q.get('outline'), list) and q.get('of') in {'boss', *marks}) or say(f'{w}.where', f'not data: {q!r}')
+                q = r['where']; q == 'target' or f.get('pair') and q == 'friend' or isinstance(q, dict) and (f.get('pair') and num(q.get('between')) or num(q.get('beside')) or num(q.get('within')) or num(q.get('beyond')) or q.get('square') in marks and num(q.get('tiles')) or spread(q) or isinstance(q.get('outline'), list) and q.get('of') in {'boss', *marks}) or say(f'{w}.where', f'not data: {q!r}')
         return bool(L)
     for n, a in A.items():
         a.get('style') in STYLE or say(f'attacks.{n}.style', ' | '.join(STYLE)); 'pray' in a and a['pray'] in PRAY or say(f'attacks.{n}.pray', 'which prayer answers it, or null'); a.get('who') in WHO or say(f'attacks.{n}.who', ' | '.join(WHO))
         for k in ('max', 'ticks'): num(a.get(k)) or say(f'attacks.{n}.{k}', 'a number is needed')
-        isinstance(a.get('tell'), str) or say(f'attacks.{n}.tell', 'the line a visitor reads when it begins'); rows(f'attacks.{n}.timeline', a.get('timeline')) or say(f'attacks.{n}.timeline', 'empty')
+        isinstance(a.get('tell'), str) or n == (f.get('pair') or {}).get('help') or say(f'attacks.{n}.tell', 'the line a visitor reads when it begins'); rows(f'attacks.{n}.timeline', a.get('timeline')) or say(f'attacks.{n}.timeline', 'empty')
         if num(a.get('ticks')) and any(num(r.get('tick')) and r['tick'] > a['ticks'] for r in a.get('timeline', [])): say(f'attacks.{n}.ticks', 'something happens after its end')
     O = f.get('others', {}); [(num(q.get('npc')) or say(f'others.{n}.npc', 'a number is needed'), spot(q.get('at')) or say(f'others.{n}.at', 'a tile [x, y]'), isinstance(q.get('name'), str) or say(f'others.{n}.name', 'what stands over the chat box')) for n, q in O.items()]
     k = (f.get('asleep') or {}).get('talk')
@@ -164,6 +180,12 @@ def lacks(f):
         k.get('with') in O or say('asleep.talk.with', 'one of the "others"'); k.get('lines') or say('asleep.talk.lines', 'none')
         for i, q in enumerate(k.get('lines', [])):
             q.get('by') in ('you', k.get('with')) and isinstance(q.get('text'), str) or say(f'asleep.talk.lines.{i}', f'by: "you" or {k.get("with")!r}, and a text'); 'scene' in q and q['scene'] not in f.get('when', {}) and say(f'asleep.talk.lines.{i}.scene', f'"when" has no {q["scene"]!r}'); 'clip' in q and q['clip'] not in O.get(k.get('with'), {}).get('clips', {}) and say(f'asleep.talk.lines.{i}.clip', f'no clip {q["clip"]!r}')
+    k = f.get('pair')
+    if k is not None:
+        isinstance(f.get('key'), str) or say('key', 'the name his friend calls him by in "pair"'); isinstance(k.get('with'), str) or say('pair.with', "the friend's key"); [k.get(n) in A or say(f'pair.{n}', f'no attack {k.get(n)!r}') for n in ('first', 'help') if n in k]; k.get('kneels') in clips or say('pair.kneels', f'no clip {k.get("kneels")!r}')
+        for n in ('enough', 'alone'): q = k.get(n); q is None or (num(q.get('ticks')) or say(f'pair.{n}.ticks', 'a number is needed'), q.get('clip') in clips or say(f'pair.{n}.clip', f'no clip {q.get("clip")!r}'))
+        q = (k.get('alone') or {}).get('order'); q is None or all(n in A and not A[n].get('joint') for n in q) or say('pair.alone.order', 'attacks of his own file, none of them joint'); 'duel' in k and (num(k['duel'].get('ticks')) or say('pair.duel.ticks', 'how long the round is'), rows('pair.duel.timeline', k['duel'].get('timeline')) or say('pair.duel.timeline', 'empty'), any(r.get('do') == 'damage' for r in k['duel'].get('timeline', [])) and say('pair.duel', 'it strikes: a duel is only pictures'))
+    [n for n, a in A.items() if a.get('joint') and not k and say(f'attacks.{n}.joint', 'and no "pair"')]
     f.get('asleep') and rows('asleep.timeline', f['asleep'].get('timeline', [])); 'wears' in (f.get('asleep') or {}) and (num(f['asleep']['wears']) and f['asleep']['wears'] <= (f['asleep'].get('ticks') or 0) or say('asleep.wears', 'no later than "ticks": then he strikes')); 'peace' in (f.get('asleep') or {}) and (num(f['asleep']['peace'].get('ticks')) and isinstance(f['asleep']['peace'].get('say'), str) or say('asleep.peace', '{"ticks": so many after he is woken, "say": what whoever strikes him then reads}'))
     h = f.get('half')
     if h is not None:
