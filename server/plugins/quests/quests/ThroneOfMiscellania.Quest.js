@@ -1581,6 +1581,7 @@ module.exports = function registerThroneOfMiscellaniaQuest(api) {
   api.onCustomEvent("npc-dialogue:menu", handleMenu);
   api.onCustomEvent("npc-dialogue:choice", handleChoice);
   api.onCustomEvent("npc-dialogue:line", handleDialogueLine);
+  require("../throneofmiscellania/ChatHeads.ThroneOfMiscellania").attach(api, (player) => quest.getStage(player) < STAGE_COMPLETE);
   api.onCustomEvent("npc-dialogue:action", handleAction);
   api.onCustomEvent("player:emote", handleEmote);
   api.onItemOnNpc(handleItemOnNpc, { noted: false });
