@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Shadow of the Storm",
+  "note": "2026-12-26, branch fix/shadow-of-the-storm-rsprox-parity: Denath calls the ritual by himself 11 ticks after Matthew's \"Thank goodness!\" line (rsprox.com db1de8c79abf40dcbc4a6e81251646b3 t13747-13758; 12 in 6fda120df59944eb819955286a075c63 t3286-3298). Badden, Reen and the golem arrive 20 ticks after they are asked, and not while a talk is open (6fda120d t4338-4418, db1de8c7 t14064-14151); Badden's and Reen's 20 is our choice within the recorded 14 to 22. Their walking copies are gone 3 ticks after the stairs from wherever they set off."
+}

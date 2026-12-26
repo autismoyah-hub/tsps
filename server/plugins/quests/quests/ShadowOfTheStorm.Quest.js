@@ -83,9 +83,9 @@ module.exports = function registerShadowOfTheStormQuest(api) {
   /** Where each walker heads, and how many ticks until it goes (ours: north for Dave, the stairs for the rest). */
   const WALKERS = new Map([
     ["dave", { id: DAVE_WALKING_NPC_ID, to: [2722, 4906, 0], ticks: 9 }],
-    ["badden", { id: BADDEN_WALKING_NPC_ID, to: [3491, 3090, 0], ticks: 8 }],
-    ["reen", { id: REEN_WALKING_NPC_ID, to: [3491, 3090, 0], ticks: 6 }],
-    ["golem", { id: GOLEM_WALKING_NPC_ID, to: [3491, 3090, 0], ticks: 6 }],
+    ["badden", { id: BADDEN_WALKING_NPC_ID, to: [3491, 3090, 0] }],
+    ["reen", { id: REEN_WALKING_NPC_ID, to: [3491, 3090, 0] }],
+    ["golem", { id: GOLEM_WALKING_NPC_ID, to: [3491, 3090, 0] }],
   ]);
 
   // Legacy world spawns (npc-spawns.json) whose transforms resolve to the ids above.
@@ -256,7 +256,7 @@ module.exports = function registerShadowOfTheStormQuest(api) {
    * Ticks from a helper's recruiting line to their varbit reaching 3 (ours: Dave t1889 -> t1904,
    * Badden t1918 -> t1950, Reen t1999 -> t2021, the golem t2021 -> t2041). One sample each.
    */
-  const ARRIVAL_TICKS = new Map([[BIT_DAVE, 15], [BIT_BADDEN, 32], [BIT_REEN, 22], [BIT_GOLEM, 20]]);
+  const ARRIVAL_TICKS = new Map([[BIT_DAVE, 15], [BIT_BADDEN, 20], [BIT_REEN, 20], [BIT_GOLEM, 20]]);
   const ARRIVED_BIT = new Map([
     [BIT_DAVE, BIT_DAVE_ARRIVED], [BIT_BADDEN, BIT_BADDEN_ARRIVED], [BIT_REEN, BIT_REEN_ARRIVED], [BIT_GOLEM, BIT_GOLEM_ARRIVED],
   ]);
@@ -1209,7 +1209,7 @@ module.exports = function registerShadowOfTheStormQuest(api) {
       if (stage >= STAGE_PREPARE && peopleLeft(player) === 0) return "summoning-agrith-naar";
       if (stage >= STAGE_RITUAL_DONE) return "performing-the-ritual-talking-to-matthew-again";
       if (stage >= STAGE_RITUAL) return "performing-the-ritual-talking-to-matthew";
-      // Ours t1625: his readiness question; Denath calls the ritual nine ticks after it (scheduleRitualCall).
+      // Ours t1625: his readiness question, for one Denath has not called to the ritual yet (scheduleRitualCall).
       if (stage >= STAGE_BOOK_SHOWN) return "infiltrating-the-wizards-talking-to-matthew-again-after-showing-him-the-book";
       if (stage >= STAGE_MATTHEW_TOLD) return "infiltrating-the-wizards-returning-to-matthew";
       if (stage >= STAGE_IN_GROUP) return "infiltrating-the-wizards-talking-to-the-dark-wizards-matthew";
@@ -1428,7 +1428,15 @@ module.exports = function registerShadowOfTheStormQuest(api) {
     Scenes.later(player, ARRIVAL_TICKS.get(bit), () => arrive(player, bit));
   }
 
+  /**
+   * Rev 243: an arrival waits for an open talk to close. Badden's comes as Reen's talk ends (6fda120d t4376, db1de8c7 t14098),
+   * Reen's as the golem's does (t4418, t14151).
+   */
   function arrive(player, bit) {
+    if (chatboxOpen(player) && !taken(player)) {
+      Scenes.later(player, 1, () => arrive(player, bit));
+      return;
+    }
     const bits = helperBits(player);
     const arrived = ARRIVED_BIT.get(bit);
     if (!(bits & bit) || bits & arrived) return;
@@ -1458,7 +1466,9 @@ module.exports = function registerShadowOfTheStormQuest(api) {
     if (!mine) walkers.set(player, mine = new Set());
     mine.add(copy);
     copy.getMovementQueue().addCheckpoint?.(new Location(...walker.to));
-    Scenes.later(player, walker.ticks, () => {
+    // Rev 243, 6fda120d t4338-t4468 and db1de8c7 t14064-t14203: gone 3 ticks after reaching the stairs, from wherever they set off.
+    const steps = Math.max(Math.abs(walker.to[0] - from.getX()), Math.abs(walker.to[1] - from.getY()));
+    Scenes.later(player, walker.ticks ?? steps + 3, () => {
       mine.delete(copy);
       if (copy.isRegistered?.() !== false) api.removeNpc(copy);
     });
@@ -2182,7 +2192,7 @@ module.exports = function registerShadowOfTheStormQuest(api) {
       before: (p) => { if (quest.getStage(p) === STAGE_MATTHEW_TOLD) { hideTome(p); setStage(p, STAGE_GOLEM_TOLD); } } },
     { ids: MATTHEW_NPC_IDS, player: true, line: /^Don't worry\. I'm here to kill the demon!/, // t1620
       before: (p) => stageFrom(p, STAGE_GOLEM_TOLD, STAGE_BOOK_SHOWN) },
-    { ids: MATTHEW_NPC_IDS, line: /^Are you prepared for the ritual\?/, // t1625-1636
+    { ids: MATTHEW_NPC_IDS, line: /^(?:Thank goodness! I think Denath is nearly ready|Are you prepared for the ritual\?)/, // t1625-1636
       after: (p) => scheduleRitualCall(p) },
     { ids: GOLEM_NPC_IDS, line: /^I cannot do that\. It is forbidden for a golem to enter the portal/, // t1932
       after: (p) => refuseGolem(p) },
@@ -2399,15 +2409,18 @@ module.exports = function registerShadowOfTheStormQuest(api) {
   }
 
   /**
-   * Ours t1625-t1636: Matthew's "Are you prepared" talk at stage 70, and nine ticks after it Denath
-   * calls the ritual (Quest Helper: "Afterwards Denath should start the ritual. If he doesn't, leave
-   * and re-enter the throne room and talk to Matthew again."). Stage 80, the track, his call; then
-   * Dave comes in and everyone walks to their place (t1642-t1646).
+   * Denath calls the ritual by himself once Matthew has seen the book and said "Thank goodness!" (rev 243: 11 ticks after that
+   * line closes in db1de8c7 t13747-t13758, 12 in 6fda120d t3286-t3298, over the player's "I'll get ready." there). For one who
+   * left the room first, Matthew's "Are you prepared" does it (Quest Helper: "If he doesn't, leave and re-enter the throne room
+   * and talk to Matthew again."). Stage 80, the track, his call; then Dave comes in and everyone walks to their place (t1642-t1646).
    */
   function scheduleRitualCall(player) {
     if (quest.getStage(player) !== STAGE_BOOK_SHOWN || !inThroneRoom(player)) return;
     const scene = roomScene(player);
-    Scenes.later(scene, 9, () => {
+    if (scene.__shadowRitualCall) return;
+    scene.__shadowRitualCall = true;
+    Scenes.later(scene, 11, () => {
+      scene.__shadowRitualCall = false;
       if (quest.getStage(player) !== STAGE_BOOK_SHOWN || !inThroneRoom(player) || taken(player)) return;
       quest.setStage(player, STAGE_RITUAL);
       syncShadowVarbits(player);

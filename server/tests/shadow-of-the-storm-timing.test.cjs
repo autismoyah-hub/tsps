@@ -87,3 +87,62 @@ test("6fda t4209-4222, db1d t13868-13881: Dave leaves on his line, Eric and Tany
     assert.ok(!there(eric) && !there(tanya), "and are gone");
   });
 });
+
+test("db1d t13743-13758, 6fda t3282-3298: Denath calls the ritual by himself 11 ticks after 'Thank goodness!'; asked again meanwhile he calls once", async () => {
+  for (const again of [false, true]) await each(async (t) => {
+    const f = actor(t, { stage: S.GOLEM, at: ROOM, items: () => [I.DEMONIC_TOME, I.SILVERLIGHT_2, I.DEMONIC_SIGIL] });
+    h.PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername(), isNewAccount: false });
+    tick(f, 2);
+    await talkTo("MATTHEW")(f);
+    await readTo(f, "Thank goodness! I think Denath is nearly ready");
+    assert.equal(h.stage(f), S.BOOK);
+    await h.continueLine(f);
+    let ticks = 0;
+    if (again) {
+      await talkTo("MATTHEW")(f);
+      assert.match(speaks(f)?.text ?? "", /^Are you prepared for the ritual\?/);
+      await h.continueLine(f);
+      ticks = 2;
+    }
+    for (; ticks < 14 && h.stage(f) !== S.RITUAL; ticks++) tick(f);
+    assert.equal(h.stage(f), S.RITUAL, `again ${again}`);
+    if (!again) assert.ok(ticks >= 10 && ticks <= 12, `after ${ticks}`);
+    tick(f, 2);
+    assert.equal(speaks(f)?.text, "It is time for the ritual to commence!");
+    await h.continueLine(f);
+    tick(f, 14);
+    assert.equal(f.said.filter((l) => l.text === "It is time for the ritual to commence!").length, 1, "once");
+  });
+});
+
+test("6fda t4338-4418, db1d t14064-14151: a helper's arrival waits for the talk that is open to close", async () => {
+  await each(async (t) => {
+    const f = actor(t, { stage: S.PREPARE, at: UZER, items: () => [I.DEMONIC_SIGIL, I.DEMONIC_SIGIL, I.DEMONIC_SIGIL], helpers: BIT.DENATH | BIT.TANYA | BIT.DAVE | (1 << 8) });
+    await talkTo(NPC.BADDEN)(f);
+    await readTo(f, "You'll need to hold this sigil");
+    await h.continueLine(f);
+    assert.equal(varbit(f, 1381), 2);
+    await talkTo(NPC.GOLEM)(f);
+    assert.ok(speaks(f), "control: another talk");
+    tick(f, 40);
+    assert.equal(varbit(f, 1381), 2, "not while it is open");
+    await X.CLICKS.Escape(f);
+    tick(f, 2);
+    assert.equal(varbit(f, 1381), 3, "as it closes");
+  });
+});
+
+test("6fda t4338-4468, db1d t14064-14203: a helper's walking copy is gone 3 ticks after the stairs, from wherever it set off", async () => {
+  for (const x of [3482, 3488]) await each(async (t) => {
+    const f = actor(t, { stage: S.PREPARE, at: [x, 3089, 0], items: () => [I.DEMONIC_SIGIL], helpers: BIT.DENATH | BIT.TANYA });
+    await talkTo(NPC.BADDEN)(f); // spawned a tile north of the player
+    await readTo(f, "You'll need to hold this sigil");
+    await h.continueLine(f);
+    const copy = own(f, 915), steps = 3491 - x;
+    assert.ok(there(copy), "control: the copy");
+    for (let i = 1; i < steps + 2; i++) tick(f);
+    assert.ok(there(copy), `${steps} steps: still there`);
+    for (let i = 0; i < 3; i++) tick(f);
+    assert.ok(!there(copy), `${steps} steps: gone`);
+  });
+});
