@@ -83,6 +83,7 @@ module.exports = function registerWantedQuest(api) {
   const { afterCompletionScroll, loadTranscripts, refreshQuestList, registerQuest, startTranscript } = require("../QuestRuntime");
   const talks = require("../wanted/Talk.Wanted")(api);
   const lines = require("../wanted/Lines.Wanted")(api);
+  const { ownsAnywhere } = require("../OwnedItems.Quests");
 
   const PAGE = "Wanted!";
   const VARP_WANTED = 571; // "quest_wanted"
@@ -773,9 +774,9 @@ module.exports = function registerWantedQuest(api) {
     if (stage === STAGE_DECLINED) return squireJoke(player) ? V_TIFFY_SQUIRE_FIX : V_TIFFY_CRISIS;
     if (stage === STAGE_CRISIS) return V_TIFFY_BEFORE_AMIK;
     if (stage === STAGE_MISSION) {
-      return hasItem(player, COMMORB_ITEM_ID) ? V_TIFFY_BEFORE_USE : V_TIFFY_MISSION;
+      return ownsAnywhere(api, player, COMMORB_ITEM_ID) ? V_TIFFY_BEFORE_USE : V_TIFFY_MISSION;
     }
-    if (!hasItem(player, COMMORB_ITEM_ID)) return V_TIFFY_ORB_LOST;
+    if (!ownsAnywhere(api, player, COMMORB_ITEM_ID)) return V_TIFFY_ORB_LOST;
     return stage >= STAGE_DEFEATED ? V_TIFFY_DONE : V_TIFFY_BEFORE_USE;
   }
 
@@ -915,7 +916,7 @@ module.exports = function registerWantedQuest(api) {
       return null;
     }
     if (npcId === SAVANT_NPC_ID && stepId === "6G5sML") {
-      return !hasHat(player) && !bankHasHat(player);
+      return !keepsHat(player);
     }
     if (npcId === SAVANT_NPC_ID) {
       // The Current Assignment recap describes the destination being hunted.
@@ -951,7 +952,7 @@ module.exports = function registerWantedQuest(api) {
   /** Gives the orb; false when the bag has no room for it (nothing is taken then), true otherwise. */
   function grantCommorbFromTiffy(player) {
     const stage = quest.getStage(player);
-    if (stage < STAGE_MISSION || quest.isComplete(player) || hasItem(player, COMMORB_ITEM_ID)) return true;
+    if (stage < STAGE_MISSION || quest.isComplete(player) || ownsAnywhere(api, player, COMMORB_ITEM_ID)) return true;
     // The transcript checks for space when Buy One is picked (Pih8D4); should the bag fill after that, paying first
     // would lose the coins. The caller refuses with Tiffy's line from that check. (Taking off worn gear closes the chat.)
     if (!roomForCommorb(player, stage === STAGE_MISSION ? orbPathByPlayer.get(player) : null)) return false;
@@ -971,6 +972,14 @@ module.exports = function registerWantedQuest(api) {
     return true;
   }
 
+  /** Another for a lost one, unless it has turned up or the bag has filled since he was asked: then he hands over none and says no more. */
+  function replaceCommorb(player) {
+    const back = ownsAnywhere(api, player, COMMORB_ITEM_ID);
+    if (!back && grantCommorbFromTiffy(player)) return;
+    if (!back) player.sendMessage(TIFFY_NO_SPACE_TEXT);
+    talks.end(player);
+  }
+
   /** Tiffy's full-inventory line (Pih8D4), after which the transcript ends the chat. */
   function refuseCommorb(player) {
     const { DialogueChainBuilder, NpcDialogue } = api.core;
@@ -979,11 +988,14 @@ module.exports = function registerWantedQuest(api) {
     player.getDialogueManager().startDialogues(chain);
   }
 
+  /** Whether Savant sends no other hat. One dropped is no longer theirs: "To keep a hat for after the quest, drop trick it" (Wiki). */
+  const keepsHat = (player) => ownsAnywhere(api, player, SOLUSS_HAT_ITEM_ID, { ground: false });
+
   function grantLostHat(player) {
-    if (quest.getStage(player) !== STAGE_DEFEATED || hasHat(player) || bankHasHat(player)) return;
+    if (quest.getStage(player) !== STAGE_DEFEATED || keepsHat(player)) return talks.end(player); // back since she was asked: she sends none
     if (player.getInventory().isFull()) {
       player.sendMessage("You need a free inventory slot for Solus's hat.");
-      return;
+      return talks.end(player);
     }
     player.getInventory().adds(SOLUSS_HAT_ITEM_ID, 1);
   }
@@ -1051,8 +1063,8 @@ module.exports = function registerWantedQuest(api) {
     { npcId: VARROCK_MAGE_NPC_ID, stage: STAGE_MAGE_DEAL, text: "Wow, that's some good thinking", run: (player) => { if (magePaid(player)) quest.setStage(player, STAGE_EAST); } },
     { npcId: SAVANT_NPC_ID, stage: STAGE_EAST, text: "So I should try a scan here in Canifis?", run: beginHunt }, // B 167
     { npcId: SAVANT_NPC_ID, text: "I have sent you a duplicate", run: grantLostHat },
-    ...["Here, take this Communications Orb", "Very careless of you, what? Here, take another"].map((text) => (
-      { npcId: SIR_TIFFY_CASHIEN_NPC_ID, text, run: (player) => { if (!grantCommorbFromTiffy(player)) player.sendMessage(TIFFY_NO_SPACE_TEXT); } })),
+    { npcId: SIR_TIFFY_CASHIEN_NPC_ID, text: "Here, take this Communications Orb", run: (player) => { if (!grantCommorbFromTiffy(player)) player.sendMessage(TIFFY_NO_SPACE_TEXT); } },
+    { npcId: SIR_TIFFY_CASHIEN_NPC_ID, text: "Very careless of you, what? Here, take another", run: replaceCommorb },
   ];
   /** What each line does once it is continued. */
   const AFTER_LINES = [

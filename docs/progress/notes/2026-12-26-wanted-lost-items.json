@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Wanted!",
+  "note": "2026-12-26, branch fix/wanted-rsprox-parity: Sir Tiffy replaces the CommOrb, and Savant Solus's hat, only when the player has none carried, worn, banked, in a grave, at Death's Office or with an item retrieval service; an orb on the ground counts as had too. A hat dropped does not, as before: the Wiki's Wanted! page says \"To keep a hat for after the quest, drop trick it before talking to him.\" Before, an orb that was not carried counted as lost, and a hat outside the pack and the bank did. If it turns up or the pack fills before it is handed over, none is, and nobody says so; a full pack keeps either for the next time they are asked. Ours: no public recording loses one. Tests: wanted-lost-items.",
+  "implementedIn": [
+    "server/plugins/quests/quests/Wanted.Quest.js"
+  ]
+}
