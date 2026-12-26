@@ -1,0 +1,247 @@
+"use strict";
+
+/**
+ * The Kelda hops patch in the Keldagrim palace garden, a hops patch of varbit 823 (0-3 weeds to raked, 4-7 growing, 8 grown), as
+ * rsprox.com 3038ef54154c46ea9989051591be23bb and f0da29f3acf84751a16bf9cf54d3e906 have it:
+ *
+ * - Rake: a swing every four ticks, each after the first pulling a weed (varbit 823 a stage up, a weed, 4 Farming XP) and the last
+ *   stopping the animation (f0da29f3 ticks 11497-11509). A swing can come up empty (3038ef54 ticks 2661-2669): not built, as
+ *   Farming's own patches never miss either.
+ * - The four seeds leave the pack with the dibbing; three ticks later they are planted, with a spam line and 9 XP (ticks
+ *   11515-11518, 3038ef54 ticks 2675-2678).
+ * - They grow a stage on each of the player's Farming growth ticks, five minutes apart, and are grown on the fourth: 15 to 20
+ *   minutes, as the Wiki says (f0da29f3 ticks 11518, 11660, 12159, 12659, 13167; 3038ef54 ticks 2678, 2827, 3329, 3832, 4328).
+ * - Harvest: the picking at once, and three ticks later the hops, the bare patch and 10 XP, with no message (f0da29f3 ticks
+ *   13227-13230, 3038ef54 ticks 4556-4559). The weeds come back, one a growth tick (f0da29f3 ticks 13668 and 14169).
+ *
+ * Ours: raked weeds come back before the planting too, as every other patch's do; a full pack still rakes, the weed lost
+ * (Farming's patches); a planting its player leaves is finished, since the seeds are gone; a harvest one leaves is not.
+ */
+const createPlantGrowth = require("../PlantGrowth.Quests");
+const { taken } = require("../../world/Landing");
+
+const VARBIT_FARMING = 823; // forget_farming
+const FARMING_ATTRIBUTE = "quest.forgettable_tale.farming";
+/** When the seeds were planted, or the bare patch was last raked or harvested. */
+const CLOCK_ATTRIBUTE = "quest.forgettable_tale.plant-time";
+
+const PATCH_MULTILOC = 8877; // farming_hops_patch_keldagrim
+const PATCH_TILES = [];
+for (let x = 2853; x <= 2856; x++) for (let y = 10203; y <= 10206; y++) PATCH_TILES.push([x, y]);
+
+const RAKED = 3, PLANTED = 4, GROWN = 8;
+const GROWTH_MS = 5 * 60 * 1000;
+const RAKE_PERIOD = 4, WORK_TICKS = 3;
+const SEEDS = 4;
+const XP = { RAKE: 4, PLANT: 9, HARVEST: 10 };
+const SEQ = { RAKE: 2273, DIB: 2291, PICK: 2292 }; // farming_raking, farming_seed_dibbing, farming_picking
+const SOUND = { RAKE: 2442, DIB: 2432, PICK: 2437 };
+
+/**
+ * `deps`: `mayUse(player)` once Rind has given leave and until the quest is over; `onPlanted(player)`, `onHarvested(player)`;
+ * `roomFor(player, items)`; `inspect(player)` for the grown hops.
+ */
+module.exports = function createPatch(api, deps) {
+  const { Animation, ChatType, CountdownTask, ItemIdentifiers, Location, MapObjects, Skill, TaskManager } = api.core;
+  const TOOLS = { rake: ItemIdentifiers.RAKE, dibber: ItemIdentifiers.SEED_DIBBER };
+  /** Player -> what they are doing at the patch: { at, serial, finish }. */
+  const work = new WeakMap();
+
+  const number = (player, key) => Math.trunc(Number(player.getAttribute(key)) || 0);
+  const farming = (player) => number(player, FARMING_ATTRIBUTE);
+  const since = (player) => Math.max(0, number(player, CLOCK_ATTRIBUTE));
+  const holds = (player, itemId, amount = 1) => player.getInventory().getAmount(itemId) >= amount;
+
+  // ------------------------------------------------------------------ the patch
+
+  /** A varbit alone does not draw a multiloc again. */
+  function redraw(player) {
+    const sender = player.getPacketSender();
+    for (const [x, y] of PATCH_TILES) {
+      const object = MapObjects.get(PATCH_MULTILOC, new Location(x, y, 0), player.getPrivateArea());
+      if (object) sender.sendObjectRemoval(object).sendObject(object);
+    }
+  }
+
+  function send(player) {
+    player.getPacketSender().sendVarbit(VARBIT_FARMING, farming(player));
+  }
+
+  function set(player, value) {
+    player.setAttribute(FARMING_ATTRIBUTE, value);
+    send(player);
+    redraw(player);
+  }
+
+  /** The player's first growth tick after `at` and the time between them, on Farming's clock. Weeds keep its normal speed. */
+  function clock(player, at, weeds) {
+    const request = { player, at, weeds, nextAt: null, period: null };
+    api.emitCustomEvent("farming:growth-clock", request);
+    if (Number.isFinite(request.nextAt) && request.period > 0) return request;
+    return { nextAt: (Math.floor(at / GROWTH_MS) + 1) * GROWTH_MS, period: GROWTH_MS };
+  }
+
+  const growing = (value) => value >= PLANTED && value < GROWN;
+  const weedsReturn = (value) => value > 0 && value <= RAKED;
+
+  /** When the patch next changes; 0 for one that does not. */
+  function dueAt(player) {
+    const value = farming(player), at = since(player);
+    if (!at) return 0;
+    if (growing(value)) {
+      const { nextAt, period } = clock(player, at, false);
+      return nextAt + (value - PLANTED) * period;
+    }
+    return weedsReturn(value) ? clock(player, at, true).nextAt : 0;
+  }
+
+  /** Brings the patch up to now. */
+  function settle(player) {
+    const before = farming(player), now = Date.now();
+    let value = before;
+    for (let due = dueAt(player); due > 0 && due <= now; due = dueAt(player)) {
+      value += growing(value) ? 1 : -1;
+      player.setAttribute(FARMING_ATTRIBUTE, value);
+      // The weeds' next tick counts from this one; the hops count theirs from the planting.
+      if (weedsReturn(value) || value === 0) player.setAttribute(CLOCK_ATTRIBUTE, value ? due : 0);
+    }
+    if (value === before) return;
+    set(player, value);
+    if (value === GROWN) player.sendMessage("Perhaps I should take a look and see if my Kelda hops have grown...");
+  }
+
+  const growth = createPlantGrowth(api.core, { dueAt, grow: refresh });
+
+  function refresh(player) {
+    settle(player);
+    growth.start(player);
+  }
+
+  // ------------------------------------------------------------------ the work
+
+  const later = (ticks, run) => TaskManager.submit(new CountdownTask({}, ticks, run));
+  const award = (player, xp) => player.getSkillManager().addExperiences(Skill.FARMING, xp);
+
+  function act(player, seq, sound) {
+    player.performAnimation(new Animation(seq));
+    player.getPacketSender().sendSound(sound, 1, 0);
+  }
+
+  function begin(player, finish = null) {
+    const job = { at: player.getLocation().clone(), serial: player.getTeleportSerial?.(), finish };
+    work.set(player, job);
+    return job;
+  }
+
+  /** Whether the player is still at it: there, alive, in no forced move, and not at something else since. */
+  function atWork(player, job) {
+    return work.get(player) === job && player.isRegistered?.() !== false && !taken(player) && player.getForceMovement?.() == null
+      && player.getTeleportSerial?.() === job.serial && player.getLocation().equals(job.at);
+  }
+
+  function rake(player) {
+    if (farming(player) >= RAKED) return player.sendMessage("The patch is already clear.");
+    if (!holds(player, TOOLS.rake)) return player.sendMessage("You need a rake to weed a farming patch.");
+    const job = begin(player);
+    later(1, () => swing(player, job));
+  }
+
+  function swing(player, job) {
+    if (!atWork(player, job) || !holds(player, TOOLS.rake)) return;
+    act(player, SEQ.RAKE, SOUND.RAKE);
+    later(RAKE_PERIOD, () => pullWeed(player, job));
+  }
+
+  function pullWeed(player, job) {
+    if (!atWork(player, job) || !holds(player, TOOLS.rake) || farming(player) >= RAKED) return;
+    const value = farming(player) + 1;
+    player.setAttribute(CLOCK_ATTRIBUTE, Date.now());
+    set(player, value);
+    if (!player.getInventory().isFull()) player.getInventory().adds(ItemIdentifiers.WEEDS, 1);
+    award(player, XP.RAKE);
+    growth.start(player);
+    if (value < RAKED) return swing(player, job);
+    work.delete(player);
+    player.performAnimation(Animation.DEFAULT_RESET_ANIMATION);
+  }
+
+  function plant(player) {
+    const value = farming(player);
+    if (value >= PLANTED || work.get(player)?.finish) return;
+    if (value < RAKED) return player.sendMessage("This patch needs weeding first.");
+    if (!holds(player, ItemIdentifiers.KELDA_SEED, SEEDS)) return player.sendMessage(`You need ${SEEDS} seeds to plant this crop.`);
+    if (!holds(player, TOOLS.dibber)) return player.sendMessage("You need a seed dibber to do that.");
+    player.getInventory().deleteNumber(ItemIdentifiers.KELDA_SEED, SEEDS);
+    act(player, SEQ.DIB, SOUND.DIB);
+    const job = begin(player, () => {
+      work.delete(player);
+      player.setAttribute(CLOCK_ATTRIBUTE, Date.now());
+      set(player, PLANTED);
+      deps.onPlanted(player);
+    });
+    later(WORK_TICKS, () => {
+      if (work.get(player) !== job) return; // finished as they logged out
+      job.finish();
+      player.getPacketSender().sendTypedMessage(ChatType.SPAM, `You plant ${SEEDS} seeds in the hops patch.`);
+      award(player, XP.PLANT);
+      growth.start(player);
+    });
+  }
+
+  function harvest(player) {
+    if (work.get(player)?.harvesting) return;
+    const hops = [[ItemIdentifiers.KELDA_HOPS, 1]];
+    if (!deps.roomFor(player, hops)) return;
+    act(player, SEQ.PICK, SOUND.PICK);
+    const job = begin(player);
+    job.harvesting = true;
+    later(WORK_TICKS, () => {
+      const there = atWork(player, job);
+      if (work.get(player) === job) work.delete(player);
+      if (!there || farming(player) !== GROWN || !deps.mayUse(player) || !deps.roomFor(player, hops)) return;
+      player.setAttribute(CLOCK_ATTRIBUTE, Date.now());
+      set(player, RAKED);
+      player.getInventory().adds(ItemIdentifiers.KELDA_HOPS, 1);
+      deps.onHarvested(player);
+      award(player, XP.HARVEST);
+      growth.start(player);
+    });
+  }
+
+  // ------------------------------------------------------------------ what the quest calls
+
+  /** An option of the patch, for a player who may use it. A planting under way goes on. */
+  function interact(player, option) {
+    if (work.get(player)?.finish) return;
+    settle(player);
+    const value = farming(player);
+    if (option === "Rake") return rake(player);
+    if (option === "Harvest") {
+      if (value === GROWN) harvest(player);
+      return;
+    }
+    if (value === GROWN) deps.inspect(player);
+    else player.sendMessage(value >= PLANTED ? "The kelda hops are still growing." : "The patch is empty.");
+  }
+
+  /** "player:world-input": a click elsewhere ends the raking and the picking; the seeds are already in the ground. */
+  function clickedAway({ player, packet }) {
+    if (packet?.objectId === PATCH_MULTILOC || (packet?.type === "object_option" && packet.id === PATCH_MULTILOC)) return;
+    if (!work.get(player)?.finish) work.delete(player);
+  }
+
+  function leave(player) {
+    work.get(player)?.finish?.();
+    work.delete(player);
+    growth.stop(player);
+  }
+
+  /** "agent:advance-time": the patch as `ms` later. */
+  function advance(player, ms) {
+    const at = since(player);
+    if (at > 0) player.setAttribute(CLOCK_ATTRIBUTE, Math.max(1, at - ms));
+    refresh(player);
+  }
+
+  return { farming, send, refresh, interact, rake, plant, clickedAway, leave, advance };
+};

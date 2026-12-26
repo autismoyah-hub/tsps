@@ -42,8 +42,8 @@
  *    (pouring the barrel needs one).
  *  - The King's Axe Inn barman's post-brewing line is not wired (hijacking his normal pub
  *    menu would stop beer sales); the Laughing Miner barmaid's lost-stout replacement is.
- *  - Kelda hops grow and the stout ferments in 15 minutes (the Wiki's 15-20); agent:advance-time
- *    moves both.
+ *  - The stout ferments in 15 minutes (the Wiki's 15-20); agent:advance-time moves it and the hops
+ *    (../forgettabletale/Patch.ForgettableTale.js).
  */
 module.exports = function registerForgettableTaleQuest(api) {
   const { giveReward } = require("../QuestRuntime");
@@ -59,7 +59,7 @@ module.exports = function registerForgettableTaleQuest(api) {
     Skill,
   } = api.core;
   const { registerQuest, loadTranscripts, startTranscript } = require("../QuestRuntime");
-  const createPlantGrowth = require("../PlantGrowth.Quests");
+  const createPatch = require("../forgettabletale/Patch.ForgettableTale");
   const { talkMaySetOff } = require("../../world/LastClick");
 
   const PAGE = "Forgettable Tale...";
@@ -144,7 +144,6 @@ module.exports = function registerForgettableTaleQuest(api) {
   const DWARVEN_STOUT = ItemIdentifiers.DWARVEN_STOUT; // 1913
   const KEBAB = ItemIdentifiers.KEBAB; // 1971
   const RAKE = ItemIdentifiers.RAKE; // 5341
-  const SEED_DIBBER = ItemIdentifiers.SEED_DIBBER; // 5343
   const MARRENTILL_SEED = ItemIdentifiers.MARRENTILL_SEED; // 5292
   const DWARVEN_STOUT_M = ItemIdentifiers.DWARVEN_STOUT_M_; // 5747
   const COMPOST_IDS = new Set([
@@ -205,7 +204,6 @@ module.exports = function registerForgettableTaleQuest(api) {
 
   const VARP_FORGET = 521;
   const VARBIT_STAGE = 822; // forget_quest
-  const VARBIT_FARMING = 823; // forget_farming
   const VARBIT_BOARDING = 825; // forget_boarding_removed
   const VARBIT_SEED2_GIVEN = 826; // rowdy dwarf
   const VARBIT_SEED3_GIVEN = 827; // Gauss
@@ -272,7 +270,7 @@ module.exports = function registerForgettableTaleQuest(api) {
   const LETTER_REWARDED = 3;
 
   const SEEDS_ATTRIBUTE = "quest.forgettable_tale.seeds";
-  const FARMING_ATTRIBUTE = "quest.forgettable_tale.farming";
+  const FARMING_ATTRIBUTE = "quest.forgettable_tale.farming"; // the patch's, as is the next
   const PLANT_TIME_ATTRIBUTE = "quest.forgettable_tale.plant-time";
   // A save from before Brewing kept the Keldagrim vat here; only read to hand it over (migrateBrewing).
   const VAT_ATTRIBUTE = "quest.forgettable_tale.vat";
@@ -293,16 +291,11 @@ module.exports = function registerForgettableTaleQuest(api) {
 const OVERHEARD_ATTRIBUTE = "quest.forgettable_tale.overheard";
 const LISTENING_VARIANT = "exploring-the-closed-tunnel-room-2-listening-in-on-the-red-axe";
 
-  const HOP_GROWTH_MS = 15 * 60 * 1000; // wiki: 15-20 minutes
   const BREW_TIME_MS = 15 * 60 * 1000; // wiki: 15-20 minutes
 
   // Wiki (Forgettable Tale..., revid 15413443): "wait a few minutes and talk to him again for a different request".
   const REQUEST_TIME_MS = 5 * 60 * 1000; // ours: the Wiki gives no number
 
-  const PATCH_TILES = [];
-  for (let x = 2853; x <= 2856; x++) {
-    for (let y = 10203; y <= 10206; y++) PATCH_TILES.push([x, y]);
-  }
   const BOARDING_TILE = [2926, 10158, 0];
   const DWARF_HOUSE_TILE = new Location(2913, 10224, 0);
   const ROOM1_TILE = new Location(1861, 4955, 1);
@@ -420,14 +413,16 @@ const LISTENING_VARIANT = "exploring-the-closed-tunnel-room-2-listening-in-on-th
     return expected > 0 && held < expected;
   }
 
-  function farming(player) {
-    return numberAttribute(player, FARMING_ATTRIBUTE);
-  }
+  const mayFarm = (player) => stageOf(player) >= STAGE_RIND_ASKED && !quest.isComplete(player);
 
-  function setFarming(player, value) {
-    player.setAttribute(FARMING_ATTRIBUTE, value | 0);
-    player.getPacketSender().sendVarbit(VARBIT_FARMING, value | 0);
-  }
+  const Patch = createPatch(api, {
+    mayUse: mayFarm,
+    onPlanted: (player) => { if (stageOf(player) < STAGE_PLANTED) quest.setStage(player, STAGE_PLANTED); },
+    onHarvested: (player) => { if (stageOf(player) < STAGE_HOPS_HARVESTED) quest.setStage(player, STAGE_HOPS_HARVESTED); },
+    roomFor,
+    inspect: (player) => play(player, RIND, "brewing-inspecting-the-fully-grown-kelda-hops"),
+  });
+  const { farming } = Patch;
 
   function boardingRemoved(player) {
     return player.getAttribute(BOARDING_ATTRIBUTE) === true;
@@ -601,43 +596,11 @@ const LISTENING_VARIANT = "exploring-the-closed-tunnel-room-2-listening-in-on-th
     sender.sendObject(object);
   }
 
-  function refreshPatch(player) {
-    for (const [x, y] of PATCH_TILES) refreshObject(player, KELDA_PATCH_MULTILOC, x, y, 0);
-  }
-
-  // ==========================================================================
-  // Growth / brewing timers
-  // ==========================================================================
-
-  /** When the planted hops are grown; 0 with nothing growing. */
-  function hopsDueAt(player) {
-    const value = farming(player);
-    const at = timeAttribute(player, PLANT_TIME_ATTRIBUTE);
-    return value >= 4 && value < 8 && at ? at + HOP_GROWTH_MS : 0;
-  }
-
-  const hopGrowth = createPlantGrowth(api.core, { dueAt: hopsDueAt, grow: settleGrowth });
-
-  function settleGrowth(player) {
-    const at = hopsDueAt(player);
-    if (!at || Date.now() < at) return false;
-    setFarming(player, 8);
-    refreshPatch(player);
-    player.sendMessage("Perhaps I should take a look and see if my Kelda hops have grown...");
-    return true;
-  }
-
-  function handleAdvanceTime(event) {
-    const { player, ms } = event;
+  function handleAdvanceTime({ player, ms }) {
     if (!player || !Number.isFinite(ms) || ms <= 0) return;
-    const shift = (key) => {
-      const value = timeAttribute(player, key);
-      if (value > 0) player.setAttribute(key, Math.max(1, value - ms));
-    };
-    shift(PLANT_TIME_ATTRIBUTE);
-    shift(REQUEST_TIME_ATTRIBUTE);
-    settleGrowth(player);
-    hopGrowth.start(player);
+    const asked = timeAttribute(player, REQUEST_TIME_ATTRIBUTE);
+    if (asked > 0) player.setAttribute(REQUEST_TIME_ATTRIBUTE, Math.max(1, asked - ms));
+    Patch.advance(player, ms);
   }
 
   // ==========================================================================
@@ -646,7 +609,7 @@ const LISTENING_VARIANT = "exploring-the-closed-tunnel-room-2-listening-in-on-th
 
   function syncVarbits(player) {
     const sender = player.getPacketSender();
-    sender.sendVarbit(VARBIT_FARMING, farming(player));
+    Patch.send(player);
     sender.sendVarbit(VARBIT_BOARDING, boardingRemoved(player) ? 1 : 0);
     sender.sendVarbit(VARBIT_SEED2_GIVEN, hasSeed(player, SEED_ROWDY) ? 1 : 0);
     sender.sendVarbit(VARBIT_SEED3_GIVEN, hasSeed(player, SEED_GAUSS) ? 1 : 0);
@@ -684,8 +647,7 @@ const LISTENING_VARIANT = "exploring-the-closed-tunnel-room-2-listening-in-on-th
   }
 
   function handleLogin({ player }) {
-    settleGrowth(player);
-    hopGrowth.start(player);
+    Patch.refresh(player);
     migrateBrewing(player);
     syncVarbits(player);
   }
@@ -1370,79 +1332,6 @@ const LISTENING_VARIANT = "exploring-the-closed-tunnel-room-2-listening-in-on-th
   }
 
   // ==========================================================================
-  // Farming patch
-  // ==========================================================================
-
-  function patchInteraction(event, option) {
-    const { player } = event;
-    if (stageOf(player) < STAGE_RIND_ASKED || quest.isComplete(player)) return;
-    event.handled = true;
-    settleGrowth(player);
-    const value = farming(player);
-    if (option === "Rake") {
-      if (!held(player, RAKE)) {
-        player.sendMessage("You need a rake to do that.");
-        return;
-      }
-      if (value < 3) {
-        setFarming(player, value + 1);
-        refreshPatch(player);
-        player.sendMessage("You rake the weeds from the patch.");
-      } else {
-        player.sendMessage("The patch is already clear.");
-      }
-      return;
-    }
-    if (option === "Harvest") {
-      if (value === 8) {
-        if (!roomFor(player, [[KELDA_HOPS, 1]])) return;
-        setFarming(player, 3);
-        player.getInventory().adds(KELDA_HOPS, 1);
-        refreshPatch(player);
-        if (stageOf(player) < STAGE_HOPS_HARVESTED) quest.setStage(player, STAGE_HOPS_HARVESTED);
-        player.sendMessage("You pick the kelda hops.");
-      } else {
-        player.sendMessage("The kelda hops aren't ready to harvest yet.");
-      }
-      return;
-    }
-    // Inspect.
-    if (value === 8) {
-      play(player, RIND, "brewing-inspecting-the-fully-grown-kelda-hops");
-    } else if (value >= 4) {
-      player.sendMessage("The kelda hops are still growing.");
-    } else {
-      player.sendMessage("The patch is empty.");
-    }
-  }
-
-  function plantSeeds(player) {
-    if (stageOf(player) < STAGE_RIND_ASKED) {
-      play(player, RIND, "brewing-attempting-to-plant-kelda-seeds-before-asking-for-permission");
-      return;
-    }
-    if (farming(player) !== 3) {
-      player.sendMessage("The hops patch needs raking first.");
-      return;
-    }
-    if (!held(player, KELDA_SEED, 4)) {
-      player.sendMessage("You need four kelda seeds to plant the patch.");
-      return;
-    }
-    if (!held(player, SEED_DIBBER)) {
-      player.sendMessage("You need a seed dibber to do that.");
-      return;
-    }
-    player.getInventory().deleteNumber(KELDA_SEED, 4);
-    setFarming(player, 4);
-    player.setAttribute(PLANT_TIME_ATTRIBUTE, Date.now());
-    hopGrowth.start(player);
-    quest.setStage(player, STAGE_PLANTED);
-    refreshPatch(player);
-    player.sendMessage("You plant the kelda seeds in the patch.");
-  }
-
-  // ==========================================================================
   // Brewing
   // ==========================================================================
 
@@ -1498,7 +1387,9 @@ const LISTENING_VARIANT = "exploring-the-closed-tunnel-room-2-listening-in-on-th
     const object = resolvedObject(event);
     const resolvedId = object?.getId?.() ?? objectId;
     if (resolvedId === KELDA_PATCH_MULTILOC || KELDA_PATCH_TRANSFORMS.has(resolvedId)) {
-      return patchInteraction(event, optionOf(event, object));
+      if (!mayFarm(event.player)) return;
+      event.handled = true;
+      return Patch.interact(event.player, optionOf(event, object));
     }
     if (objectId === DWARVEN_MACHINERY) return machineryInteraction(event);
     if (objectId === ROOM_BOX) return roomBoxInteraction(event);
@@ -1526,7 +1417,12 @@ const LISTENING_VARIANT = "exploring-the-closed-tunnel-room-2-listening-in-on-th
     const resolvedId = object?.getId?.() ?? event.objectId;
     if (KELDA_PATCH_TRANSFORMS.has(resolvedId) || event.objectId === KELDA_PATCH_MULTILOC) {
       event.handled = true;
-      if (itemId === KELDA_SEED) return plantSeeds(player);
+      if (itemId === KELDA_SEED) {
+        if (mayFarm(player)) Patch.plant(player);
+        else if (stageOf(player) < STAGE_RIND_ASKED) play(player, RIND, "brewing-attempting-to-plant-kelda-seeds-before-asking-for-permission");
+        return;
+      }
+      if (itemId === RAKE && mayFarm(player)) return Patch.rake(player);
       if (COMPOST_IDS.has(itemId)) {
         player.sendMessage("The soil in this patch is very rich - it's doesn't need compost.");
       }
@@ -1802,6 +1698,7 @@ const LISTENING_VARIANT = "exploring-the-closed-tunnel-room-2-listening-in-on-th
   api.onItemAction(handleItemAction);
   api.onCanUseItem(interceptPubMeal);
   api.onPlayerLogin(handleLogin);
-  api.onPlayerLogout(({ player }) => hopGrowth.stop(player));
+  api.onPlayerLogout(({ player }) => Patch.leave(player));
+  api.onCustomEvent("player:world-input", Patch.clickedAway);
   api.onCustomEvent("player:bootstrap-complete", handleBootstrap);
 };
