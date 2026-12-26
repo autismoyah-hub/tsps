@@ -77,6 +77,9 @@ module.exports = function createTalks(api, page) {
   function over(player, talk) {
     const sender = player.getPacketSender();
     talk.owner ??= player.getDialogueManager().getOwner?.(); // its first line comes before play() has it
+    if (talk.windows !== undefined && player.getInterfaceOpens() !== talk.windows) return true;
+    const current = sender.getSubInterfaceAt(CHATBOX_TARGET);
+    if (talk.mount && current && current !== talk.mount) return true;
     return talk.ended || !talk.here() || windowUp(player)
       || (sender.getChatboxGroupId() >= 0 && sender.getChatboxOwner() !== talk.owner);
   }
@@ -86,6 +89,11 @@ module.exports = function createTalks(api, page) {
     if (!talk || talk.ended) return;
     talk.ended = true;
     if (active.get(player) === talk) active.delete(player);
+    // A paper has just one box. A remount of even the same group belongs to someone else.
+    const sender = player.getPacketSender();
+    if (talk.mount && sender.getSubInterfaceAt(CHATBOX_TARGET) !== talk.mount) {
+      sender.closeChatboxFor(talk.owner, talk.mount);
+    }
     drop(player, talk.owner, talk.cancel);
   }
 
@@ -104,7 +112,7 @@ module.exports = function createTalks(api, page) {
   }
 
   /** Plays a variant of the quest's page with an owner; false when there is none. */
-  function play(player, npcId, variant, { npc = null, select } = {}) {
+  function play(player, npcId, variant, { npc = null, select, singleBox = false } = {}) {
     end(player, active.get(player));
     const talk = { here: here(player), ended: false };
     const request = { player, npcId, npc, variant: { page, variant }, select, exact: true, handled: false };
@@ -116,6 +124,10 @@ module.exports = function createTalks(api, page) {
     if (!request.handled || !talk.cancel || !talk.owner) {
       if (active.get(player) === talk) active.delete(player);
       return request.handled;
+    }
+    if (singleBox) {
+      talk.mount = sender.getSubInterfaceAt(CHATBOX_TARGET);
+      talk.windows = player.getInterfaceOpens();
     }
     watch(player, talk);
     return true;
