@@ -1,0 +1,101 @@
+// Run after `yarn build`: node --test tests/death-on-the-isle-fades.test.cjs
+//
+// Death on the Isle's fades tick by tick, and every way out of them, as two full runs on normal worlds have them: rsprox.net 1695 (world 367) and
+// rsprox.com f56c6e47712843e9a9e87cd26aec2db0 (world 310). Real packets, every plugin, the real transcripts.
+const { before, after, test } = require("node:test");
+require("./helpers/clean-hook-log.cjs");
+const X = require("./helpers/death-on-the-isle.cjs");
+const { h, assert, at, tick, actor, varbit } = X;
+
+let core;
+before(async () => { ({ core } = await X.setup()); });
+after(h.teardown);
+
+/** Ticks on until `done`, and says how many it took. */
+function until(f, done, limit = 20) {
+  for (let i = 0; i <= limit; i++) { if (done()) return i; tick(f); }
+  assert.fail("it never comes");
+}
+
+/** Reads on until the `n`th fade out. */
+async function toFade(f, open, picks, n = 1) {
+  await open(f);
+  const outs = () => f.fades.filter(({ out }) => out).length;
+  for (let i = 0; i < 400 && outs() < n; i++) if (!await X.goOn(f, picks)) tick(f);
+  assert.equal(outs(), n, "it fades out");
+}
+const TALK = (name) => [X.TALKS[name][0], X.TALKS[name][1], X.TALKS[name][2]];
+/** A click on a loc; its fade is read tick by tick. */
+const press = (id, [x, y]) => (f) => X.send(f, { type: "object_option", id, x, y, clickType: 1 });
+const inVilla = async (f) => {
+  await X.readThrough(f, X.TALKS["the head butler"][1], ["I am."]);
+  f.player.moveTo(new core.Location(1427, 2920, 0));
+  f.fades.length = 0;
+  tick(f, 2);
+  await X.talkTo("HEAD_BUTLER")(f);
+};
+/** Fade -> [the player, how it starts, the menus' picks, the stage after it, the tile after it, the ticks to the change, which fade of the talk]. */
+const FADES = {
+  "Adala heads inside": [{ stage: 6, items: X.UNIFORM }, X.talkTo("ADALA"), [], 8, X.PATZI, 3],
+  "into the villa": [...TALK("the head butler"), 14, [1434, 2934, 0], 3],
+  "out by the staff entrance": [TALK("the head butler")[0], inVilla, ["Yes."], 14, [1426, 2919, 0], 3],
+  "the arrest": [...TALK("the man on the floor"), 20, [1438, 2938, 0], 3],
+  "everyone upstairs": [...TALK("the evidence"), 28, null, 3],
+  "onto the stage": [...TALK("the killer named"), 42, X.ON_STAGE, 3],
+  "off the stage": [X.stageStep(3), X.toActor("Naiatli"), [], 49, [1444, 2934, 0], 3],
+  "down to the cellar": [{ stage: 16, at: [1448, 2938, 0] }, press(X.LOC.CELLAR, [1447, 2938]), [], 18, [1446, 9338, 0], 2],
+  "up from the cellar": [{ stage: 22, at: [1446, 9338, 0] }, press(X.LOC.STAIRS, [1447, 9338]), [], 22, [1450, 2938, 0], 2],
+};
+
+for (const [name, [who, open, picks, stage, tile, change, n]] of Object.entries(FADES)) {
+  // 1695 and f56c6e47712843e9a9e87cd26aec2db0: out, the minimap off a tick later, the change, and in a tick after it.
+  test(`${name}: out, the minimap off, the change, and in`, async (t) => {
+    const f = actor(t, who);
+    await toFade(f, open, [...picks], n);
+    const from = f.fades.at(-1).tick, was = [h.stage(f), at(f)];
+    while (f.tick < from + change + 1) {
+      const moved = f.tick - from >= change;
+      assert.equal(varbit(f, 6719), f.tick > from ? 2 : 0, `minimap at T+${f.tick - from}`);
+      if (!moved) assert.deepEqual(at(f), was[1], `the tile at T+${f.tick - from}`);
+      else if (tile) assert.deepEqual(at(f), tile, "the tile after the change");
+      if (moved) assert.equal(h.stage(f), stage, "the stage after the change");
+      tick(f);
+    }
+    assert.equal(varbit(f, 6719), 0);
+    assert.deepEqual(X.fadesSince(f, from), [[0, "out"], [change + 1, "in"]]);
+    assert.equal(f.player.getMovementQueue().isMovementBlocked(), false);
+  });
+
+  // Ours: no public recording breaks off a fade.
+  test(`${name}: taken away in the dark, nothing more of it comes`, async () => {
+    for (const [index, [exit, leave]] of Object.entries({ ...X.AWAY, "a logout": X.logout }).entries()) for (let wait = index % 2; wait <= change; wait += 2) {
+      await X.each(async (t) => {
+        const f = actor(t, who), what = `${exit} at T+${wait}`;
+        await toFade(f, open, [...picks], n);
+        tick(f, wait);
+        const was = X.state(f), fades = f.fades.length;
+        await leave(f);
+        tick(f, 14);
+        assert.deepEqual(X.state(f), was, what);
+        assert.equal(f.fades.length, fades, `${what}: no fade in`);
+        if (exit === "a logout") return;
+        assert.ok(X.near(f, X.LUMBRIDGE), `${what}: at ${at(f)}`);
+        X.free(f, what);
+      });
+    }
+  });
+
+  test(`${name}: a walk, Escape, the run orb, an emote and a side tab do not break it`, async () => {
+    for (const [index, [exit, leave]] of Object.entries(X.CLICKS).entries()) await X.each(async (t) => {
+      const f = actor(t, who), what = `${exit} at T+${index % (change + 1)}`;
+      await toFade(f, open, [...picks], n);
+      const from = f.fades.at(-1).tick;
+      tick(f, index % (change + 1));
+      await leave(f);
+      until(f, () => f.tick >= from + change + 1);
+      assert.equal(h.stage(f), stage, what);
+      if (tile) assert.deepEqual(at(f), tile, what);
+      assert.deepEqual(X.fadesSince(f, from), [[0, "out"], [change + 1, "in"]], what);
+    });
+  });
+}
