@@ -83,6 +83,7 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
   const VARBIT_CHORES_FEEDHUMAN = 1031;
   const VARBIT_CHORES_TIDYHUMAN = 1032;
   const VARBIT_CHORES_TIDYGARDEN = 1033;
+  const VARBIT_GOT_REWARD = 1035; // twocats_gotreward
   const VARBIT_RELDO_BOOK = 1036; // Reldo's multi 6203: 4242, or 4243 with the book
   const VARBIT_BOB_INVISIBLE = 6144; // varp 1687 bit 9
   const VARBIT_NIETE_VISIBLE = 6145; // varp 1687 bit 10
@@ -295,6 +296,7 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
   const MOUSE_TOY_ITEM_ID = ItemIdentifiers.MOUSE_TOY; // 6541
   const ANTIQUE_LAMP_ITEM_ID = ItemIdentifiers.ANTIQUE_LAMP_2; // 6543
   const LAMP_EXPERIENCE = 2500;
+  const STRANGE_PLACE = 470; // the track that comes with the list of chores (f9b30c6f79494ebc8a358e863230864c t944)
 
   // ------------------------------------------------------------------ objects
 
@@ -553,12 +555,19 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
     );
   }
 
+  /** What follows from the stage alone. */
+  function syncStage(player) {
+    const sender = player.getPacketSender();
+    sender.sendVarbit(VARBIT_CHORES_TIDYHUMAN, shownHair(player));
+    sender.sendVarbit(VARBIT_GOT_REWARD, quest.isComplete(player) ? 1 : 0);
+  }
+
   function syncVarbits(player) {
     const sender = player.getPacketSender();
     sender.sendVarbit(VARBIT_CHORES_TIDYHOUSE, tidyHouse(player));
     sender.sendVarbit(VARBIT_CHORES_WARMHUMAN, warmHuman(player));
     sender.sendVarbit(VARBIT_CHORES_FEEDHUMAN, feedHuman(player));
-    sender.sendVarbit(VARBIT_CHORES_TIDYHUMAN, shownHair(player));
+    syncStage(player);
     sender.sendVarbit(VARBIT_CHORES_TIDYGARDEN, tidyGarden(player));
     const stage = quest.getStage(player);
     sender.sendVarbit(VARBIT_BOB_INVISIBLE, stage >= STAGE_CHORES && stage < STAGE_CURED ? 1 : 0);
@@ -1007,7 +1016,10 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
   function startChores(player) {
     if (feedHuman(player) < 1) setFeedHuman(player, 1);
     if (tidyHuman(player) < 4) setTidyHuman(player, 4);
-    if (quest.getStage(player) < STAGE_CHORES) quest.setStage(player, STAGE_CHORES);
+    if (quest.getStage(player) < STAGE_CHORES) {
+      quest.setStage(player, STAGE_CHORES);
+      api.emitCustomEvent("music:unlock-track", { player, trackId: STRANGE_PLACE });
+    }
     syncVarbits(player);
   }
 
@@ -1777,14 +1789,18 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
 
   function openPresent(event) {
     if (event.itemId !== PRESENT_ITEM_ID) return false;
-    const { player } = event;
-    if (player.getInventory().getFreeSlots() + 1 < 3) {
+    const { player, slot } = event, inventory = player.getInventory();
+    if (inventory.get(slot)?.getId() !== PRESENT_ITEM_ID) return true;
+    if (inventory.getFreeSlots() < 2) {
       player.sendMessage("You need more inventory space to open the present.");
       return true;
     }
-    player.getInventory().deleteNumber(PRESENT_ITEM_ID, 1);
-    player.getInventory().adds(ANTIQUE_LAMP_ITEM_ID, 2);
-    player.getInventory().adds(MOUSE_TOY_ITEM_ID, 1);
+    // The toy lies where the present was: rsprox.com 91ccd60ef3f64047adcb3029131b470a t777.
+    inventory.setItem(slot, new api.core.Item(MOUSE_TOY_ITEM_ID, 1));
+    inventory.adds(ANTIQUE_LAMP_ITEM_ID, 2);
+    inventory.refreshItems();
+    Talks.showBox(player, new api.core.DoubleItemStatementDialogue(0, MOUSE_TOY_ITEM_ID, ANTIQUE_LAMP_ITEM_ID,
+      "Inside the present was a mouse toy and two antique<br>lamps."));
     return true;
   }
 
@@ -1810,7 +1826,8 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
     manager.addExperience(skill, LAMP_EXPERIENCE, true);
     if (manager.getExperience(skill) === before) return null;
     player.getInventory().deleteAtSlot(slot, 1);
-    return `You have been awarded ${LAMP_EXPERIENCE} ${name ?? skill.getName()} XP!`;
+    // 91ccd60ef3f64047adcb3029131b470a t819
+    return `<col=0000ff>Your wish has been granted!</col><br>You have been awarded ${LAMP_EXPERIENCE.toLocaleString("en-GB")} ${name ?? skill.getName()} experience!`;
   }
 
   // ==========================================================================
@@ -2008,7 +2025,7 @@ module.exports = function registerTailOfTwoCatsQuest(api) {
   });
 
   api.onCustomEvent("quest:stage-changed", ({ player, key }) => {
-    if (key === "a_tail_of_two_cats") player.getPacketSender().sendVarbit(VARBIT_CHORES_TIDYHUMAN, shownHair(player));
+    if (key === "a_tail_of_two_cats") syncStage(player);
   });
   Talks.register(); // before the handlers below, which leave a talk that is over alone
   api.onCustomEvent("ground-items:take", refuseSecondAmulet);
