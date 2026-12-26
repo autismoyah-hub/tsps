@@ -13,31 +13,54 @@ travel: travel_to
 
 # Death on the Isle
 
-A fresh account played the whole quest headless, from Patzi to the stage and the wrap-up, with the
-rewards, repeat talks and a relog checked. The behaviour follows two local RSProx recordings of full
-runs (1106, revision 237, and 1695, revision 226) and the
-[Wiki](https://oldschool.runescape.wiki/w/Death_on_the_Isle). The recordings play every scene in an
-instance; here the same world tiles are used.
+The earlier headless run checked rewards, repeat talks and a relog. The normal-world recordings
+[F](https://rsprox.com/recordings/f56c6e47712843e9a9e87cd26aec2db0/) (310) and
+[B](https://rsprox.com/recordings/38f9b57f0467402589c594a3266f8584/) (358) use revision 243.
+See also the [Wiki](https://oldschool.runescape.wiki/w/Death_on_the_Isle).
+References below to [1695](https://rsprox.net/download/1695) (226, reported world 367) and 1106
+(237, reported world 741, **Leagues VI**, corroboration only) come from earlier work.
+Their world numbers and decoded ticks were not verified in this round.
+The server uses private actors on world tiles where live uses instances.
 
 ## Findings
 
 - **fixed** Before the quest Adala points the player at Patzi, as [her page](https://oldschool.runescape.wiki/w/Transcript:Adala)
   has it. Constantinius, Cozyac, Xocotla and Pavo have no line there in the Wiki or the recordings and stay silent.
-- **open** Pickpocketing never fails. The Wiki has the failure lines, but neither recording fails, so
-  there is no rate to copy.
-- **open** The window squeeze gives no Agility XP. The recording shows a small amount on each squeeze,
-  but the league multiplier makes the base amount unclear.
-- **open** When the guests call out during Adala's fight is a guess (60% of hits, any watcher). The eight
-  lines are from the recording.
-- **open** The player "loses" Adala's fight at 10 HP or less. Neither recording loses it.
-- **open** The theatre stairs land on 1478,2926. Both recordings land on 1478,2928, which is blocked in
+- **open** Pickpockets always succeed here. B4262–4364 shows four failures in eight attempts at
+  45 Thieving. The first three involve Adala, the fourth Cozyac (“him”, B4323). F1478 is one failure
+  in five attempts at 66. The reported run without failures at 99 in 1695 is unverified. The rate is unknown.
+- **fixed** The squeeze gives 1 Agility XP each way with a chat message (F369/395, B3067/3088).
+  The wardrobe plays 9529 (F384/B3077). Adala’s box stays through the fade (F431–435/B3125–3129).
+- **fixed** The fixture grew from 475 to 485 distinct lines. It attributes 469 to 1695 and 16 to
+  F584–1531 and F2188–2610. F and B together corroborate 484. The Fremennik Isles reply
+  (1695 t6050, animation 611) remains unverified. Five commas follow F2188, 2237, 2471, 2487
+  and 2610. The older punctuation remains unverified.
+- **Inferred interruptions (no public recording).** Displaced talks, squeezes and fades stop, keeping
+  progress already earned and leaving other interfaces alone. Leaving the upstairs scene before
+  resolution allows a refight. After resolution the player keeps the result, the bar clears on exit
+  and only their upstairs actors can resume stages 32–33. Hutza can retry admission to the play.
+  Naiatli and Clodius require admission and the wielded prop sword. A replacement move wins
+  over a rock crossing. Displacing the wine inspection cancels its delayed sound.
+- **fixed** Each guest is noted as met, asked and questioned at the recorded line, not as the talk opens.
+- **fixed** The Head Butler takes the player's things in the dark, with the move; the case file comes with the
+  move out of the room.
+- **fixed** The accusation has its song (810, "A Matter of Intrigue") and the stage its own (242, "Time Out").
+  Song 810 ends at surrender (F2009/B4861). The older report says it continued past 1695 t6705.
+  The secondary 774, busy transitions (12393), the 6230 change at F369 (2949315 to 2949120 and
+  back) and prop sword combat-mode updates are not reproduced in full. Adala changes form here at
+  combat start, later than the recorded “Murder!” line.
+- **fixed** Adala's fight shows her hitpoints in the bar at the top, four guests step back for it, and she
+  gives in three ticks after her last hitpoint.
+- **open** When the guests call out during Adala's fight is a guess (60% of hits, any watcher). The ten
+  lines are from the recordings.
+- **open** The player "loses" Adala's fight at 10 HP or less. No public recording loses it.
+- **open** The theatre stairs land on 1478,2926. The recordings land on 1478,2928, which is blocked in
   our collision map, so the next tile on the recorded path is used.
-- **open** The "A Matter of Intrigue" music unlock, the cupboard line and repeat accusation menus are
-  not done.
+- **open** The cupboard line and the repeat accusation menus are not done.
 - **fixed** Scene changes use the recorded fade timing: a fade started from dialogue moves three ticks
   after the fade out and fades in a tick later; a fade started by clicking a loc moves two ticks
   after it (1106: arrest 6237 → 6240/6241, cellar stairs 6381 → 6383/6384). They land on the recorded tiles: cellar 1446,9338, cellar stairs 1450,2938, backstage
-  1468,9328, and the stage 1472,2929. The case-file step fades without a move, as recorded. Afterwards
+  1468,9328, and the stage 1472,2929. Afterwards
   the arrest-room door lets the player walk out (before, the player was stuck in the room).
 - **fixed** The arrest takes the tray out of the player's hands (1106 tick 6240).
 - **fixed** The window squeeze plays its animation (828) and sound, then moves a tick later. The wine
