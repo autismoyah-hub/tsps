@@ -1,0 +1,1 @@
+{"name": "Old landing", "kind": "object", "build": "build.py", "size": [2, 5], "shape": 10, "ambient": 20, "contrast": 20, "models": ["model.bin"], "peers": [9538, 4403, 1102]}

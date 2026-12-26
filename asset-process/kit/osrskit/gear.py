@@ -1158,7 +1158,9 @@ def main(argv):
     if not a or a[0] == 'help': print(__doc__); return 0
     if '.' in opt.get('zoom', ''): raise SystemExit('gear takes a whole --zoom: 1, 2, 3 ..')
     c, a = a[0], a[1:]; sets = lambda s: [[int(i) for i in t.split('+')] for t in s.split(',')]; z = int(opt.get('zoom', 3)); pick = lambda k: opt[k].split(',') if k in opt else None
-    if c == 'find': [print(*r) for r in find(' '.join(a))]
+    if c == 'find':
+        for w in [q.strip() for q in ' '.join(a).split(',') if q.strip()]:
+            r = find(w); [print(*q) for q in r[:80]]; r or print(f'nothing worn or held is called "{w}"')
     elif c == 'study': study(sets(a[0]), a[1] if len(a) > 1 else 'study.png', wear={k: int(v) for k, v in (t.split('=') for t in pick('wear') or ('hands=7462', 'feet=11836'))}, zoom=z, sexes=opt.get('sexes', 'mf'))
     elif c == 'atlas': atlas(int(a[0]), a[1] if len(a) > 1 else 'atlas.png', opt.get('sex', 'm'))
     elif c == 'new': new(a[0], sets(a[1])[0])

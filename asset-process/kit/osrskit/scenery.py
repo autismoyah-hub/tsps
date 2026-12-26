@@ -426,7 +426,7 @@ class Room:
       "pieces": [{"use": "../wheel", "state": "open", "at": [2, 3], "rot": 0}, {"use": 362, "at": [0, 6]}, {"use": 1902, "at": [0, 3], "shape": 2, "rot": 1}, ...],  at = the piece's south-west tile
                     shape: how the client stands it, for one of the game's that has several (default its first): 0 a wall on one side of the tile, 2 a wall round its corner, 1 the post in a corner, 9 a slanting wall, 5 hung on the wall of its own tile, 4 on the outside of the next tile's, 10 standing
                     free, 22 on the floor. rot turns it: 0 the west side, 1 north, 2 east, 3 south (2: west and north, north and east ..). "NOT DRAWN" names the shapes it has a model for
-      "players": [{"at": [4, 1], "angle": 1024}], "look_at": [4.5, 3.5],
+      "players": [{"at": [4, 1], "angle": 1024, "wear": "../our-spear"}], "look_at": [4.5, 3.5],      wear: a piece of gear of ours, or several, over the plain clothes; "items": "1127,1079,1333" real ones instead; "gender": 1
       "land": "land.py",             in place of "floor": a file with tile(x, y), see Land: height, water, distance
       "actors": [{"use": "../pelagios" or npc id, "at": [2, 3], "angle": 0, "clip": "call" or sequence id, "start": 0}],       creatures, at = south-west tile
       "effects": [{"use": "../pelagios/effects", "part": "lamps", "at": [4, 1], "start": 0, "height": 0}],
@@ -526,13 +526,21 @@ class Room:
                 for y in (y for y in range(h) if (x, y) not in gone): G.tiles[0, X + x, Y + y] = dict({'underlay': u, 'height': 0}, **({'overlay': ov} if ov is not None else {}))
             G.rows = [(lid, 0, X + x, Y + y, sh, r) for lid, x, y, sh, r, _, _ in R]; s = G.scene(); X, Y = G.x + X, G.y + Y
         self.x, self.y = X, Y; self.placed = R
-        for p in d.get('players', []): s.add(f'player {X + p["at"][0]} {Y + p["at"][1]} {p.get("gender", 0)} {p.get("angle", 1024)} {p.get("items", "1127,1079,1333")} stand=808 walk=819')
+        for p in self.dressed: s.add(f'player {X + p["at"][0]} {Y + p["at"][1]} {p.get("gender", 0)} {p.get("angle", 1024)} {p.get("items", "1127,1079,1333")} stand={p.get("stand", 808)} walk={p.get("walk", 819)}')
         for nid, x, y, angle, seq, start in self.actors: s.add(f'npc {nid} {X + x} {Y + y} {angle}' + (f' seq={seq}@{start}' if seq is not None else ''))
         for gid, x, y, up, start in self.effects: s.add(f'spot {gid} {X + x} {Y + y} {up} {start}')
         return s
 
     def cast(self):
-        """Creatures and effects into the overlay, before the scene is made of it."""
+        """Creatures, effects and what our players wear into the overlay, before the scene is made of it."""
+        self.dressed = []
+        for p in self.d.get('players', []):
+            if p.get('wear'):
+                from .gear import Gear, slot_of
+                G = [Gear(self.dir / q) for q in (p['wear'] if isinstance(p['wear'], list) else [p['wear']])]; on = {slot_of(i): i for i in (1127, 1079)}; own = {}
+                for q in G: on.update(q.wear); own.update(q.place(self.o))
+                n = lambda k: next((q.seqs.get(k, q.anims[k]) for q in G if 'weapon' in q.pieces), {'stand': 808, 'walk': 819}[k]); p = {**p, 'items': ','.join(str(v) for v in {**on, **own}.values()), 'stand': n('stand'), 'walk': n('walk')}
+            self.dressed.append(p)
         from . import effects as E
         self.actors, self.effects = [], []; got = {}
         for a in self.d.get('actors', []):

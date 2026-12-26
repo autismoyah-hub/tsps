@@ -21,7 +21,8 @@ PAGE = [
     ('EFFECTS   from osrskit.effects import Fx, curve; f = Fx()   (Fx is also a Piece and a Skin)', 'effects', 'Fx', 'disc mark tongue blob glow done'),
     ('', 'effects', None, 'curve'),
     ('THE STOCK OF EFFECTS   from osrskit.fxstock import *   (f an Fx; each adds one piece under the joint and the fade that part and glow have named)', 'fxstock', None, 'ball soft drop chip star shell puff'),
-    ('STONES AND BOARDS   from osrskit.scenery import Piece', 'scenery', 'Piece', 'solid board beam turned rope coursed'),
+    ('ONE BIG BODY WITH SMALL UNEVEN FACES   from osrskit.mass import Mass; b = Mass(seed=3)   (is a Piece: all of the next line too)', 'mass', 'Mass', 'body lump on patch'),
+    ('STONES AND BOARDS   from osrskit.scenery import Piece; p = Piece(); m = p.finish(); m.crisp().save("model.bin")   (crisp: the planes of a painting stay planes)', 'scenery', 'Piece', 'solid board beam turned rope coursed'),
     ('GROUND AND REAL PLACES   from osrskit import ground', 'ground', None, 'real place show paint bank coast yard+'),
     ('THE LAIR   from osrskit.lair import Lair, at, fair, inside', 'lair', 'Lair', '__init__+ piece flow put state scatter save'),
     ('', 'lair', 'Big', 'plate stone skin'), ('', 'lair', None, 'at fair inside'),
@@ -29,10 +30,10 @@ PAGE = [
     ('A DRAWING IN A WINDOW   from osrskit.drawn import Plate; d = Plate()   x to the right, y down in pixels, z toward you; d.save("arch.bin"), then Drawing("arch.bin", w, h) in the window', 'drawn', 'Plate', 'face block dome ring disc tri save'),
     ('GEAR: A PIECE OF THE GAME CHANGED   from osrskit.gear import Donor; d = Donor(ITEM, "m")   What is painted or moved is chosen by `near`. Its arrays: d.P points (x, up, back) and d.L their labels; d.F faces (three points), d.C their colours, d.pri, d.alpha, d.tag; d.cen middles, d.nrm outward normals', 'gear', 'Donor', '__init__ near paint ramp move scale shave slice band mark hem delete add families save save_inventory'),
     ('GEAR: DRAWN FROM NOTHING   from osrskit.gear import ..   s is a Skin; the outlines of plate and decal are (up, back), not (x, up, back): they lie in the plane x = at', 'gear', None, 'ladder skirt+ plate decal horn grip_of bind_like lay_flat lay'),
-    ('A MODEL AS IT IS   from osrskit.model import Model', 'model', 'Model', 'load new save combine recolour scaled even copy'),
+    ('A MODEL AS IT IS   from osrskit.model import Model', 'model', 'Model', 'load new save combine recolour scaled even crisp copy'),
 ]
 
-PARTS = dict(skin=('THE SKIN', 'PULLED', 'COLOUR'), rig=('THE SKELETON', 'BETWEEN'), motion=('BETWEEN', 'PETS', 'WALKS', 'BLOWS', 'A REAL', 'WHAT COMES', 'SPELLS'), effect=('EFFECTS', 'THE STOCK'), lair=('STONES', 'GROUND', 'THE LAIR', 'THE ROOM'), gear=('GEAR',), window=('A DRAWING', 'A MODEL'), film=())
+PARTS = dict(thing=('ONE BIG BODY', 'STONES', 'A MODEL', 'COLOUR'), skin=('THE SKIN', 'PULLED', 'COLOUR'), rig=('THE SKELETON', 'BETWEEN'), motion=('BETWEEN', 'PETS', 'WALKS', 'BLOWS', 'A REAL', 'WHAT COMES', 'SPELLS'), effect=('EFFECTS', 'THE STOCK'), lair=('STONES', 'GROUND', 'THE LAIR', 'THE ROOM'), gear=('GEAR',), window=('A DRAWING', 'A MODEL'), film=())
 
 
 def tree(mod): return ast.parse((HERE / f'{mod}.py').read_text(encoding='utf8'))
@@ -67,7 +68,7 @@ def page(part=None):
         if head: o += ['', *textwrap.wrap(head, 200, subsequent_indent='      ')]
         for n in names.split():
             whole = n.endswith('+'); n = n.rstrip('+')
-            a, d = F[n]; pre = ({'Skin': 's.', 'Rig': 'R.', 'Fx': 'f.', 'Lair': 'L.', 'Room': 'r.', 'Piece': 'p.', 'Big': 'p.', 'Plate': 'd.', 'Model': 'm.', 'Donor': 'd.'} if n not in whose else {cls: cls + '.'}).get(cls, ''); call = f'{cls}({a})' if n == '__init__' else f'{pre}{n}({a})'
+            a, d = F[n]; pre = ({'Skin': 's.', 'Rig': 'R.', 'Fx': 'f.', 'Lair': 'L.', 'Room': 'r.', 'Piece': 'p.', 'Mass': 'b.', 'Big': 'p.', 'Plate': 'd.', 'Model': 'm.', 'Donor': 'd.'} if n not in whose else {cls: cls + '.'}).get(cls, ''); call = f'{cls}({a})' if n == '__init__' else f'{pre}{n}({a})'
             o += textwrap.wrap(call, 200, initial_indent='  ', subsequent_indent='        ', break_long_words=False); o += [q for l in d.splitlines() for q in textwrap.wrap(l.strip(), 190, initial_indent='      ', subsequent_indent='      ')] if whole else textwrap.wrap(first(d), 190, initial_indent='      ', subsequent_indent='      ')
     from .stage import LINES
     if part not in (None, 'film'): return '\n'.join(o[1:])

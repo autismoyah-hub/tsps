@@ -18,7 +18,7 @@ FOLDER is ONE piece with its `asset.json`. Worked examples in `trials/2026-12-23
 5. **The parts that ARE the idea** (wheel, candles, fire; fish; water), each touching the body. Then stop. Take away whatever only holds, covers, explains or adds a second story: a lid, a door, pegs, a patch, a spill. Never what the idea stands on.
 6. **One paint to a part,** and one bright or pale thing. `scenery look`.
 7. **States, then movement.** A state is another outline. `scenery film`.
-8. `scenery check` (it also prints the parts, beside the peers'), freeze, line-up (`craft/blind.md`), and **ask as well which one they would rather have and which is clearer.** The answers differ.
+8. `scenery check` (it also prints the parts, beside the peers'), then this round against the one before (`craft/blind.md`). It judges the number of faces by the peers YOU named: a pier five tiles long beside a crate is BAD for nothing.
 
 ## The numbers (198 things a player uses and 60 round bosses, of 2021 and later, by lot; a tenth / the middle / nine tenths)
 

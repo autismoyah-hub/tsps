@@ -1,0 +1,1 @@
+{"name": "Patient ferry", "kind": "object", "build": "build.py", "size": [3, 2], "shape": 10, "ambient": 20, "contrast": 20, "models": ["model.bin"], "peers": [9538, 5306, 8926], "clips": {"idle": "clips/idle"}}

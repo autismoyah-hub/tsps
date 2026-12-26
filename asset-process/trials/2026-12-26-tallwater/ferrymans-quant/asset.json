@@ -1,0 +1,35 @@
+{
+ "name": "Ferryman's quant",
+ "kind": "gear",
+ "build": "build.py",
+ "slot": "weapon",
+ "donor": 21649,
+ "male": "weapon-m.bin",
+ "female": "weapon-f.bin",
+ "inventory": "weapon-i.bin",
+ "wear": {},
+ "peers": {
+  "Merfolk trident": 21649,
+  "Dragon halberd": 3204,
+  "Elder maul": 21003
+ },
+ "anims": {
+  "stand": 808,
+  "walk": 819,
+  "run": 824,
+  "attack": 440,
+  "block": 435
+ },
+ "icon": {
+  "zoom": 3080,
+  "angles": [
+   512,
+   1792,
+   0
+  ],
+  "offset": [
+   -3,
+   13
+  ]
+ }
+}

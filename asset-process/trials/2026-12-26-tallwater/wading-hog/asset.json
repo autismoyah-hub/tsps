@@ -1,0 +1,63 @@
+{
+ "name": "Wading hog",
+ "kind": "creature",
+ "size": 2,
+ "ambient": 20,
+ "contrast": 20,
+ "build": "build.py",
+ "models": [
+  "model.bin"
+ ],
+ "peers": [
+  11066,
+  12986,
+  2835
+ ],
+ "clips": {
+  "idle": "clips/idle",
+  "walk": "clips/walk",
+  "attack": "clips/attack"
+ },
+ "feet": [
+  [
+   23,
+   0,
+   -40
+  ],
+  [
+   23,
+   0,
+   -24
+  ],
+  [
+   23,
+   0,
+   52
+  ],
+  [
+   23,
+   0,
+   70
+  ],
+  [
+   -23,
+   0,
+   -40
+  ],
+  [
+   -23,
+   0,
+   -24
+  ],
+  [
+   -23,
+   0,
+   52
+  ],
+  [
+   -23,
+   0,
+   70
+  ]
+ ]
+}

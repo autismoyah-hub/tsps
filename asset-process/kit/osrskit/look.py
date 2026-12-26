@@ -111,6 +111,7 @@ def close(folder, at='head', views=('front34', 'front', 'side', 'front34b', 'rea
         V = m.V[u[big[z[u]] >= .15 * big.max()]] * [1, -1, 1]; h, l = np.ptp(V[:, 1]), np.ptp(V[:, 2]); w = np.ptp(V[:, 0])
         if h > 1.1 * l: f = V[V[:, 1] > V[:, 1].max() - .2 * h]; f = f[abs(f[:, 0] - np.median(f[:, 0])) < .2 * w]
         else: f = V[V[:, 2] < V[:, 2].min() + .16 * l]; f = f[f[:, 1] > f[:, 1].max() - .45 * h]
+        if not len(f): f = V[V[:, 1] > V[:, 1].max() - .25 * h]          # no head found by either rule: the top of the body
         return f.mean(0) * [sc[0] / 128, sc[1] / 128, sc[0] / 128]
     cast = []
     for x in [a] + [Asset(v) for v in versus]:

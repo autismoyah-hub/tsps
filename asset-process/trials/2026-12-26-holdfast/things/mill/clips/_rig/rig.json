@@ -1,0 +1,68 @@
+{
+ "name": "mill",
+ "base_id": 9000,
+ "groups": 6,
+ "joints": {
+  "wheel": {
+   "parent": "stand",
+   "origin": 0,
+   "pivot_labels": [
+    4
+   ],
+   "own_labels": [
+    3,
+    4
+   ],
+   "channels": {
+    "turn": {
+     "group": 1,
+     "kind": "turn",
+     "labels": 2
+    },
+    "move": {
+     "group": 2,
+     "kind": "move",
+     "labels": 2
+    }
+   }
+  },
+  "stand": {
+   "parent": null,
+   "origin": 3,
+   "pivot_labels": [
+    2
+   ],
+   "own_labels": [
+    1,
+    2
+   ],
+   "channels": {
+    "turn": {
+     "group": 4,
+     "kind": "turn",
+     "labels": 4
+    },
+    "move": {
+     "group": 5,
+     "kind": "move",
+     "labels": 4
+    }
+   }
+  }
+ },
+ "labels": {
+  "stand": 1,
+  "@stand": 2,
+  "wheel": 3,
+  "@wheel": 4
+ },
+ "face_labels": {},
+ "order": {
+  "child-first": 1
+ },
+ "kinds": {
+  "origin": 2,
+  "turn": 2,
+  "move": 2
+ }
+}

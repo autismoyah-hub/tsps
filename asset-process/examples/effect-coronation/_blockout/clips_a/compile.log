@@ -1,6 +1,0 @@
-a: base 9000, 5 groups {'origin': 1, 'turn': 1, 'move': 1, 'scale': 1, 'alpha': 1}, 1 joints, 2 named vertex labels, 0 face labels, 21 bytes; joint order {}
-  wall           parent None         origin g0 pivot [2]  turn=g1(2), move=g2(2), scale=g3(2), fade_all=g4(1)
-wrote clips_a\_rig\base_9000.dat and rig.json
-hit: base 9000, sequence id 1, frame group 1, 28 frames (28 distinct files), lengths [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], total 56 cycles = 1.12 s = 1.87 server ticks
-definition: priority 5 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
-wrote clips_a\hit

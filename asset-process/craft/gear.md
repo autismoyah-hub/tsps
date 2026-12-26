@@ -7,7 +7,7 @@ Read `METHOD.md` first. Worked examples with full source: `examples/gear-stagshe
 
 ## The route
 
-In order: choose the donor or the stance, study it, three blockouts, build, look in motion, icon ("Steps"). For a weapon read "Weapons" in place of steps 2 and 4. `gear X` stands for `python kit/osrs.py gear X`.
+In order: choose the donor or the stance, study it, one painting, build, look in motion, icon ("Steps"). For a weapon read "Weapons" in place of steps 2 and 4. `gear X` stands for `python kit/osrs.py gear X`.
 
 - **Armour: start on a real set's meshes. Author the helm and one other thing.** The only set of ours graded Strong was made this way. Own-geometry sets got Mid at best, one, near-black with flat faces, "Unusable". Use full-plate donors (Torva 26382/26384/26386, Justiciar 22326/22327/22328, Oathplate 30750/30753/30756). The donor brings the fit, the labels, the priorities, the seams, and a real female mesh.
 - **Weapons: author from nothing, but choose the design in the hand.** The one that failed never was.
@@ -19,7 +19,7 @@ In order: choose the donor or the stance, study it, three blockouts, build, look
 
 1. `gear find TEXT`, then `gear study SET,SET,SET` (a set is ids joined by +). Look at the front, the rear and the play-size sheet.
 2. `gear atlas ITEM` for each donor. It shows which label and which priority covers what. Edit nothing you have not found on it.
-3. Blockouts: three variants, 200 to 350 faces of new geometry each, in folders of their own. `gear board A --versus B,C --sexes m`. Pick the helm on its own black shape and the body on its own. The best body may carry the worst helm.
+3. The painting (above). Without one three variants, 200 to 350 faces of new geometry each, in folders of their own: `gear board A --versus B,C --sexes m`. Pick the helm on its own black shape and the body on its own.
 4. `gear new FOLDER ids`, name two or three peers in `asset.json`, write `build.py`, `osrs.py build`.
 5. `gear board FOLDER --zoom 6 --peers none` while you work. With the peers every second round.
 6. `gear motion` from round three, both sexes, front34 and rear34; it films walk, run, the slash with one hand and with two. `gear board FOLDER --views other` shows the wearer's right side: no option for a set that is not the same on both. `gear check` before you call a helm good. `gear icon --fit`. Then round again.

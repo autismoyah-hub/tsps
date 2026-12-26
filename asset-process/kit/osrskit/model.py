@@ -105,6 +105,23 @@ class Model:
             self.d['colors'] = new.tolist()
         return self
 
+    def crisp(self, least=32):
+        """KEEP THE PLANES of a painting: at every edge sharper than `least` degrees the two planes get corners of their own, so the light breaks there and runs on softly inside a plane. The form is not touched. -> another Model,
+        for things, stones, houses, creatures; not for worn or held things: the client welds their points again (there flat faces, each quad laid nearly plane)."""
+        V, F = self.V, self.F; n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); n = n / np.maximum(1e-9, np.linalg.norm(n, axis=1))[:, None]; up = list(range(len(F))); own = {}
+        def root(i):
+            while up[i] != i: up[i] = up[up[i]]; i = up[i]
+            return i
+        for i, f in enumerate(F.tolist()):
+            for a, b in ((0, 1), (1, 2), (2, 0)):
+                e = tuple(sorted((f[a], f[b]))); j = own.setdefault(e, i)
+                if j != i and n[i] @ n[j] > np.cos(np.radians(least)): up[root(i)] = root(j)
+        at = {}; G = [[at.setdefault((root(i), v), len(at)) for v in f] for i, f in enumerate(F.tolist())]; m = self.copy(); old = [v for _, v in at]
+        m.d['faces'] = G; m.d['vertices'] = [self.d['vertices'][v] for v in old]
+        for k in ('vertex_skins',):
+            if m.d.get(k): m.d[k] = [self.d[k][v] for v in old]
+        return m
+
     def recolour(self, pairs):
         """[(old paint, new paint), ..] -> another Model. The points of one are m.V (x, DOWN, z), read and written: m.V = m.V @ R.T turns it."""
         m = self.copy()

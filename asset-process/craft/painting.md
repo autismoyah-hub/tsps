@@ -4,6 +4,8 @@
 
 No picture tool? Draw three blockouts (METHOD step 3) and choose; the rest of this page holds all the same.
 
+**Bodies, things, people: yes. A whole PLACE: no,** it is laid by `craft/laying.md`; a painting of it did harm 91 times of 96 (it is good for the idea and for the drawings of its single things).
+
 ## 1. Think, before anybody paints
 
 - **For one area, twenty places in a line each, choose one. For one creature or thing, twenty scenes in a line each, choose one.** That is what made the difference among four ways of beginning, not the prompt.
@@ -15,6 +17,8 @@ No picture tool? Draw three blockouts (METHOD step 3) and choose; the rest of th
 ## 2. The words
 
 What it is, how large, how it stands; then part by part what its form is and which plain paint it has ("dark umber hide, slate-brown quills, dull bone at the tips only"); then what it is NOT ("no cloth, no hood, no cape"), for the tool adds. Sizes as comparisons ("a body's length past the tail"). Six to eight dull paints in big fields.
+
+**The tool paints your comparison, not your meaning** (two newcomers' diaries): "long shallow trough, square ends" for a boat came out as a sink on table legs; "legs as long as a heron's" as a pig in boots. Say the OUTLINE from the side ("a boat's hull, pointed in front, cut off behind"), sizes as shares of the whole ("the legs are half of its height"), and what it must not look like. When two paintings are each half right, do not ask for a third that is both: build from the one with the right outline and take head, paint or planes from the other.
 
 ## 3. The painting
 
@@ -33,7 +37,7 @@ Look at it before it goes to a maker: could you describe it in five words tomorr
 - **The picture is right about face, eye, paint and outline; back, underside and far side are the maker's own,** plainly.
 - **Paints: read them off, then a shade duller** for what stands on real ground.
 - **Look from above and below** before handing over: skin stretched between feet and belly gave an otherwise perfect body away.
-- Keep the planes: smooth light melts laid stones into dough. Flat faces there or a narrow strip along the edge, smooth ones on turf and cloth.
+- Keep the planes: smooth light melts laid stones into dough. `m.crisp()` gives each plane corners of its own (not on worn things: there flat faces), smooth ones on turf and cloth.
 
 **What came of it:** an island where the west wind never stops, ten things and five creatures, each with its painting and its build script: `trials/2026-12-26-holdfast`.
 

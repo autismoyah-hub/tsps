@@ -1,5 +1,0 @@
-faces by part {'body': 166, 'top': 220, 'grub': 110, 'tail': 104, 'stalk': 36, 'leaf': 20, 'burst': 64, 'armL': 99, 'twigL': 18, 'clawL': 54, 'thighL': 59, 'toeL': 30, 'armR': 99, 'twigR': 18, 'clawR': 54, 'thighR': 59, 'toeR': 30, 'shadow': 28}
-FAULT open edges by part (a hole, unless the piece is meant to be an open sheet): {'top': 12, 'grub': 6, 'tail': 8, 'leaf': 4, 'burst': 32, 'armL': 7, 'twigL': 4, 'clawL': 12, 'thighL': 7, 'toeL': 12, 'armR': 7, 'twigR': 4, 'clawR': 12, 'thighR': 7, 'toeR': 12}
-{'clips': ['warn', 'slam'], 'way': 'Black demon', 'top': 23, 'hit': 120, 'end': 168, 'reach': 0.9}
-limbs asked to reach further than they are long (foot or hand stays short of its mark there): {'thighL': 1.69, 'thighR': 1.63}
-rig windfall: 24 joints; clips {'idle': '96 cycles, 24 keys', 'walk': '60 cycles, 20 keys', 'attack': '66 cycles, 22 keys', 'warn': '120 cycles, 40 keys', 'slam': '48 cycles, 16 keys', 'block': '48 cycles, 16 keys', 'death': '180 cycles, 60 keys'}

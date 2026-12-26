@@ -43,7 +43,7 @@ kinds with commands of their own (python osrs.py gear | player | scenery | effec
 doctor                                 what this machine has and lacks
 game DEST [--from ZIP]                 the game's own files for a machine that has none: fetched from the public archive, made fit, and named in config.local.json
 tidy                                   frees the scratch folder: only what the kit draws again by itself. Never empty that folder by hand: the game's cache may lie in it (doctor says so)
-calls [PART | NAME]                    ONE PAGE (55 KB; in parts of 1 to 14: skin, rig, motion, effect, lair, gear, window, film): how to call everything a boss is made with: legs, clips, blows, skin, effects, ground, room, and the lines of a film. Made from the code, so it is never old
+calls [PART | NAME]                    ONE PAGE (55 KB; in parts of 1 to 14: thing, skin, rig, motion, effect, lair, gear, window, film): how to call everything a boss is made with: legs, clips, blows, skin, effects, ground, room, and the lines of a film. Made from the code, so it is never old
 export FOLDER DEST [--npc 50200] [--name gaffer-low] [--turned MARK]   the finished asset as files a server can take, checked against its limits
                                        a folder with an ensemble.json (room, lair): all its pieces, and room.json to put it on a map (osrskit/mapout.py); --states: also the forms a plugin swaps in (eyes open, lamps out)
                                        --name: a second form of the same creature (half health), or its rows overwrite the first one's

@@ -6,17 +6,19 @@ Read `METHOD.md` and `craft/ideas.md` first. Numbers are from real models unless
 
 1. **Idea or plain?** One strange thing in the body itself, or a plain animal, plain all through (METHOD step 1).
 2. **Size, budget, skeleton** ("Decide first").
-3. **Two to four blockouts**, chosen by black shape at play size (METHOD step 3). Copy `examples/first-blockout` (a `build.py` of 30 lines and the `asset.json` that goes with it: a whole four-legged animal that builds and stands on the board) and change its numbers. No clips are needed yet.
+3. **One painting** (`craft/painting.md`), read with `osrs.py sheet read` (`craft/sheet.md`): sizes, places and paints in the game's own numbers. Without a picture tool two to four blockouts, chosen by black shape at play size: copy `examples/first-blockout` (a `build.py` of 30 lines and its `asset.json`) and change its numbers.
 4. **The trunk** in cross-sections, with openings left for the legs. Then **legs** by name (`s.leg`), **neck, arms, tail** (`s.limb`), all out of the same skin. Look at the black outline from every side. From the front and from the play camera (`osrs.py board X` draws both) the face must show over or before the back.
 5. **The idea as the body's own form**, still without paint detail.
 6. **The head**, beside the peers' heads (`osrs.py close X`). It takes the most faces.
 7. **Paint** in few big fields, borders on edges of the form; set `ambient` and `contrast` in `asset.json` before you judge any paint.
 8. **`s.knit`**, then the stance (`R.bake`, `R.pins`), `s.finish`, and try `.even(3)`.
-9. **Motion** (`craft/motion.md`), `osrs.py check X`, then the line-ups (`craft/blind.md`).
+9. **Motion** (`craft/motion.md`), `osrs.py check X`, then each round against the one before: `osrs.py pair OLD NEW OUT` (`craft/blind.md`).
 
 **Where a call is explained:** `osrs.py calls`, one page; `osrs.py calls leg` for all about `s.leg`. Colours are `hsl(hue 0 to 63, saturation 0 to 7, lightness 0 to 127)` from `osrskit.colour`; `study` prints a real animal's paints in the same three numbers. The fields of `asset.json` stand at the top of `kit/osrskit/asset.py`.
 
 Worked examples: `examples/cairnback/build.py` (whole source of a four-legged beast: own skeleton, limbs, paint, a death that fades; its notes say what was wrong at first and why) and `examples/knellkeeper/build.py` (the idea as body; on two legs).
+
+**From a newcomer's diary (26 December):** a paint that must end at one HEIGHT on all legs (a water line, a stocking) cannot be had from `s.leg`: give the leg's rings yourself, starting from the table in `kit/osrskit/legs.py`. Legs longer than the trunk is deep run into each other in a walk of ordinary stride: shorten the stride (44 cycles where the table says 60), set the feet wider, and accept that `check` still names some crossing faces.
 
 ## Decide first
 

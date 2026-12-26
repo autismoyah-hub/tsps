@@ -1,8 +1,0 @@
-faces by part {'body': 168, 'tail': 174, 'neck': 24, 'head': 124, 'eye': 20, 'nostril': 2, 'ear': 24, 'jaw': 46, 'tusk': 36, 'scythe': 108, 'leg': 432, 'mane': 24}
-FAULT open edges by part (a hole, unless the piece is meant to be an open sheet): {'nostril': 6, 'tusk': 8, 'mane': 28}
-old walk reach 1.02
-old strike reach 1.12 ('HL0', 40) hit 45
-death 23 51 65 {'high': 237, 'mean': 74, 'low': 0.0, 'stretch': 0.07, 'torn': 0.25, 'cross': 0.055, 'deep': 36.2, 'cost': 56.9}
-{'clip': 'walk', 'way': 'Drake', 'shift': np.float64(0.67)}
-limbs asked to reach further than they are long (foot or hand stays short of its mark there): {'FL0': 1.07, 'HL0': 1.12, 'FR0': 1.41, 'HR0': 1.44}
-rig quoit: 27 joints; clips {'idle': '120 cycles, 24 keys', 'walk': '50 cycles, 10 keys', 'attack': '84 cycles, 22 keys', 'death': '150 cycles, 33 keys'}
