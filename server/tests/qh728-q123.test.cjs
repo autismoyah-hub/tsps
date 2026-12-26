@@ -476,14 +476,14 @@ test('registered handlers drive every mandatory leg and transmit canonical compl
   // Dorgesh-Kaan -> Castle Wars -> rune essence mine.
   p.setLocation(3485, 3481, 0);
   h.zoneEnter();
-  assert.equal(h.quest.getStage(p), 11);
-  assert.equal(p.attrs.get('quest.wanted.mission'), 1);
+  assert.equal(h.quest.getStage(p), 10);
   assert.equal(h.transcripts.at(-1).variant, 'approaching-canifis');
-  assert.equal(wireValue(p), 9, 'durable stage 11 must stay below native completion 11');
-
-  assert.equal(p.attrs.get('wanted:destination'), MISSION.CANIFIS);
   assert.equal(h.varbit(missionVarbit(MISSION.CANIFIS)), 0, 'the Canifis bit waits for its line');
   h.line(N.SAVANT, 'So I should try a scan here in Canifis?');
+  assert.equal(h.quest.getStage(p), 11);
+  assert.equal(p.attrs.get('quest.wanted.mission'), 1);
+  assert.equal(p.attrs.get('wanted:destination'), MISSION.CANIFIS);
+  assert.equal(wireValue(p), 9, 'durable stage 11 must stay below native completion 11');
   assert.equal(h.varbit(missionVarbit(MISSION.CANIFIS)), 1, 'Canifis mission bit is set (capture tick 2409)');
 
   // Fixture: Rellekka is the first random destination.

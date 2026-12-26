@@ -53,7 +53,8 @@ const tile = (f) => [f.player.getLocation().getX(), f.player.getLocation().getY(
 const walk = (f, dx, dy = 0) => packet(f, { type: "move", worldX: tile(f)[0] + dx, worldY: tile(f)[1] + dy, modifierFlags: 0 });
 
 test("a CommOrb option used on the walk: the player walks on to where they were going, and its box is still up", () => inWorld(async () => {
-  for (const [option, talk] of [["Contact", TALKS["Savant, first"]], ["Scan", TALKS["Savant, a scan of the wrong place"]]]) {
+  for (const [option, talk] of [["Contact", TALKS["Savant, first"]], ["Scan", TALKS["Savant, a scan of the wrong place"]],
+    ["Scan", { stage: S.EAST, at: CANIFIS, items: [COMMORB] }]]) {
     const f = stand(talk), from = tile(f);
     await walk(f, -4);
     h.tick(f);
