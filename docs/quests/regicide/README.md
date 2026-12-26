@@ -57,6 +57,8 @@ by osrsreboxed-db#198.
   - The forest guard (t1696-t1795).
   - The leaves (t1152-t1157, t1501-t1525), the sticks (t1178-t1184, t4272-t4275) and the tripwire
     (t1813-t1822, t4331).
+  - Walking onto the sticks without Pass springs them every time, and each trap throws to one end whichever way it
+    is crossed (rsprox.net 2972 t7814-t13707, t21921). The two traps turned the other way are ours by analogy.
   - The trees: Chop down answers nothing (t1136-t1143).
   - Trap success rates are the Wiki's charts. Walking onto the leaves falls into the pit (Wiki: Regicide).
 - **The bomb:**

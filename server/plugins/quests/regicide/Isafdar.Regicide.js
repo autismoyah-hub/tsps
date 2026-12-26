@@ -25,9 +25,9 @@
  * - Leaves (3923-3925): a jump is one exact move over the pit with agilityarena_dive_player and jump
  *   (t1527); a fall stumbles (t1516), drops the player onto the spikes below (2314,9657,0) with "Ouch!",
  *   the hit and human_getup (t1517); the hand holds (3927) climb back out to where they fell from (t1525).
- * - Sticks (3922): a failure counts regicide_spring_count, steps onto them, is knocked back a tile with
- *   human_stumble_back, the trap's woodspring animation and springtrap, and 8 damage the tick after
- *   (t4272-t4275).
+ * - Sticks (3922): a failure counts regicide_spring_count, steps onto them, is thrown off one end, the same
+ *   whichever way it came, with human_stumble_back, the trap's woodspring animation and springtrap, and 8
+ *   damage the tick after (t4272-t4275). Walking onto them without Pass does it every time (rsprox.net 2972).
  * - Tripwires (3921): a step onto the wire, then human regicide_stepover over it (t1817, t4331); a snag
  *   counts regicide_bow_count, poisons and fires the four arrow traps, 5 and 5 four ticks later
  *   (t1818-t1822); a clean step says so the tick after (t4332).
@@ -546,6 +546,7 @@ function register(api, common, talk) {
    * then bring the player back to the tile they stepped on from.
    */
   const leafZones = new Set();
+  const stickZones = new Set();
   /** Each leaf tile is its own one-tile zone (AGENTS.md rule 7: no hook for every player every tick). */
   function zoneLeaves({ absX, absY }) {
     if (absX + 63 < ISAFDAR.minX || absX > ISAFDAR.maxX || absY + 63 < ISAFDAR.minY || absY > ISAFDAR.maxY) return;
@@ -554,10 +555,24 @@ function register(api, common, talk) {
         const key = `${x},${y}`;
         if (leafZones.has(key)) continue;
         const objects = MapObjects?.mapObjects?.get?.(MapObjects.getHash(x, y, 0)) ?? [];
+        zoneSticks(objects, x, y);
         if (!objects.some((object) => LOC.PITFALL.includes(object.getId?.()))) continue;
         leafZones.add(key);
         api.onZoneEnter({ minX: x, maxX: x, minY: y, maxY: y, levels: [0] }, walkedOntoLeaves);
       }
+    }
+  }
+  /** Each of a stick trap's tiles but the safe one, as the leaves. */
+  function zoneSticks(objects, x, y) {
+    const object = objects.find((entry) => entry.getId() === LOC.WOODSPRING);
+    const at = object?.getLocation();
+    if (!at || at.getX() !== x || at.getY() !== y || stickZones.has(`${x},${y}`)) return;
+    stickZones.add(`${x},${y}`);
+    const sticks = sticksOf(object, { x, y });
+    for (let i = 0; i < sticks.length; i++) {
+      const [tx, ty] = sticks.tile(sticks.near + i);
+      if (tx === sticks.safe[0] && ty === sticks.safe[1]) continue;
+      api.onZoneEnter({ minX: tx, maxX: tx, minY: ty, maxY: ty, levels: [0] }, walkedOntoSticks.bind(null, object, sticks));
     }
   }
   function walkedOntoLeaves({ player }) {
@@ -588,27 +603,72 @@ function register(api, common, talk) {
     ], { busyVarbit: true });
   }
 
+  /**
+   * A stick trap: its three tiles and the end it throws to, the same end whichever way it is crossed (rsprox.net 2972:
+   * rotation 0 east t13605, t13610; rotation 2 west t7816, t8003, t21921). Ours: rotations 1 and 3, not recorded, turn
+   * with the loc. The tile at the other end is safe to stand on (t7995, t13598).
+   */
+  function sticksOf(object, { x, y }) {
+    const definition = object.getDefinition(), face = object.getFace();
+    const length = definition.getSizeX(), alongX = face % 2 === 0;
+    const up = face === 0 || face === 3;
+    const near = alongX ? x : y, across = alongX ? y : x;
+    const tile = (v) => (alongX ? [v, across] : [across, v]);
+    return { alongX, near, length, tile, thrownTo: tile(up ? near + length : near - 1), safe: tile(up ? near : near + length - 1),
+      // Facing the sticks again as they land.
+      dir: alongX ? (up ? "west" : "east") : (up ? "south" : "north") };
+  }
+  /** Ticks from a step onto the sticks to the spring: two on the loc's own corner tile, else one (all of rsprox.net 2972's). */
+  const springDelay = (sticks, [x, y]) => ((sticks.alongX ? x : y) === sticks.near ? 2 : 1);
+  const sameTile = (player, [x, y]) => player.getLocation().getX() === x && player.getLocation().getY() === y;
+
+  /** Sprung underfoot: thrown off the end with human_stumble_back, 8 damage the tick after. No busy (8085 t2266-t2269). */
+  function springSteps(player, trap, sticks) {
+    const z = player.getLocation().getZ();
+    const { thrownTo, dir } = sticks;
+    return [
+      { msg: "You set off the trap as you pass." },
+      { move: [...thrownTo, z], speed: [10, 56], dir, anim: SEQ.STUMBLE_BACK, delay: 10, ticks: 0 },
+      { tele: [...thrownTo, z], preserveForceMovement: true },
+      { run: () => sendLocAnim(player, trap, LOC_ANIM.WOODSPRING) },
+      { sound: SOUND.springtrap },
+      { wait: 1 },
+      { hit: 8 },
+      { sound: SOUND.human_hit_2, delay: 20 },
+    ];
+  }
+
+  /** Pass: the roll, and the count of a failure, as the click is answered; the first step a tick later (8085 t2266-t2273). */
   function passSticks(event) {
-    const { player, location } = event;
+    const { player, location, object } = event;
     const pos = player.getLocation();
-    const [px, py, z] = [pos.getX(), pos.getY(), pos.getZ()];
-    const definition = event.definition ?? event.object?.getDefinition?.();
-    const face = event.object?.getFace?.() ?? 0;
-    const sizeX = definition?.getSizeX?.() ?? 3;
-    const sizeY = definition?.getSizeY?.() ?? 1;
-    const width = face % 2 === 0 ? sizeX : sizeY;
-    const height = face % 2 === 0 ? sizeY : sizeX;
+    const [px, py] = [pos.getX(), pos.getY()], from = [px, py], serial = player.getTeleportSerial();
+    const sticks = sticksOf(object, location);
+    const { alongX, near, length, tile } = sticks;
     // Along the sticks' long side (t4272: three tiles x 2235-2237, crossed from 2238), towards the end further off.
-    const alongX = width >= height;
-    const [near, length, at] = alongX ? [location.x, width, px] : [location.y, height, py];
+    const at = alongX ? px : py;
     const forward = at < near + length - 1;
-    const tile = (v) => (alongX ? [v, py] : [px, v]);
-    const first = tile(forward ? near : near + length - 1);
-    // Trees stand against two of them (2203,3169 and 2278,3163): the crossing ends on the sticks' own last tile there.
-    const past = forward ? near + length : near - 1;
-    const beyond = api.core.RegionManager.blocked(new Location(...tile(past), z), null) ? tile(past + (forward ? -1 : 1)) : tile(past);
-    const dir = alongX ? (forward ? "east" : "west") : (forward ? "north" : "south");
-    if (Math.random() < chance(agility(player), 30, 155)) {
+    const passed = Math.random() < chance(agility(player), 30, 155);
+    if (!passed) common.count(player, "SPRING_COUNT");
+    // The first tile that springs: past the safe one, coming from its side (rsprox.net 2972 t13496-t13498).
+    const first = forward ? near : near + length - 1, own = tile(first);
+    const safe = own[0] === sticks.safe[0] && own[1] === sticks.safe[1];
+    const onto = safe ? [own, tile(first + (forward ? 1 : -1))] : [own];
+    common.later(player, 1, () => {
+      if (ObstacleRunner.isBusy(player) || player.getHitpoints() <= 0
+        || player.getTeleportSerial() !== serial || !sameTile(player, from)) return;
+      if (passed) pass();
+      else common.run(player, [
+        { walk: onto, arrive: true },
+        { wait: springDelay(sticks, onto.at(-1)) },
+        ...springSteps(player, object, sticks),
+      ], { agility: true });
+    });
+    function pass() {
+      const z = pos.getZ();
+      // Trees stand against two of them (2203,3169 and 2278,3163): the crossing ends on the sticks' own last tile there.
+      const past = forward ? near + length : near - 1;
+      const beyond = api.core.RegionManager.blocked(new Location(...tile(past), z), null) ? tile(past + (forward ? -1 : 1)) : tile(past);
       const path = [];
       for (let step = 1, [x, y] = [px, py]; step <= 8 && (x !== beyond[0] || y !== beyond[1]); step++) {
         x += Math.sign(beyond[0] - x); y += Math.sign(beyond[1] - y);
@@ -620,23 +680,27 @@ function register(api, common, talk) {
         // 237/01103 t1152: the league's "Cross a Trap in Isafdar" is awarded with this message.
         { run: () => api.emitCustomEvent("regicide:trap-passed", { player, trap: "pass" }) },
       ], { busyVarbit: true, agility: true });
-      return;
     }
-    common.count(player, "SPRING_COUNT");
-    const trap = event.object;
-    common.run(player, [
-      { walk: [first] },
-      { wait: 1 },
-      { msg: "You set off the trap as you pass." },
-      // t4274: knocked back a tile, still facing the sticks (angle 512 crossing west).
-      { move: [px, py, z], speed: [10, 56], dir, anim: SEQ.STUMBLE_BACK, delay: 10, ticks: 0 },
-      { tele: [px, py, z], preserveForceMovement: true },
-      { run: () => { if (trap) sendLocAnim(player, trap, LOC_ANIM.WOODSPRING); } },
-      { sound: SOUND.springtrap },
-      { wait: 1 },
-      { hit: 8 },
-      { sound: SOUND.human_hit_2, delay: 20 },
-    ], { busyVarbit: true, agility: true });
+  }
+
+  /**
+   * Stepping onto the sticks without Pass springs them for certain, `springDelay` after the step, unless the player is
+   * off them again by then (rsprox.net 2972: thirteen times t7814-t13707; stepped back in time t9422, t9427, t9432).
+   */
+  function walkedOntoSticks(object, sticks, { player }) {
+    if (ObstacleRunner.isBusy(player)) return;
+    player.getMovementQueue().reset();
+    const { alongX, near, length } = sticks;
+    const under = () => {
+      const { x, y } = player.getLocation();
+      const [along, side] = alongX ? [x, y] : [y, x];
+      return along >= near && along < near + length && side === sticks.tile(near)[alongX ? 1 : 0] && !sameTile(player, sticks.safe);
+    };
+    common.later(player, springDelay(sticks, xy(player.getLocation())), () => {
+      if (under() && player.getLocation().getZ() === 0 && player.getHitpoints() > 0 && !ObstacleRunner.isBusy(player)) {
+        common.run(player, springSteps(player, object, sticks), { agility: true });
+      }
+    });
   }
 
   function sendLocAnim(player, object, id) {

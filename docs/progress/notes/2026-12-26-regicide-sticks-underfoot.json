@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Regicide",
+  "note": "2026-12-26, branch fix/regicide-rsprox-parity: Isafdar's stick traps now go off when a player simply walks onto them, not only when Pass fails, and always throw to the same end, so a failure from the far side carries the player across. A failed Pass takes its first step a tick after the click and no longer holds the interface."
+}
