@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Underground Pass",
+  "note": "2026-12-26, branch fix/underground-pass-rsprox-parity: the rockslides can be failed (Wiki, Rockslide (Underground Pass): Agility chart 160-300): the stumble, then \"You slip and hurt yourself.\", \"Ouch!\" and 3 damage on the next tick, the player staying where they are (rsprox.com recordings 8034ff95a06a4edab1d5749a82a9639f t683-685 and bc569379cf424414a50ea90176dae961 t6910-6915). They always succeeded before. Checked by server/tests/underground-pass-upper.test.cjs."
+}
