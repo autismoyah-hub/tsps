@@ -86,6 +86,21 @@ test("taking off a ring between Tiffy's room check and the last Yes keeps the co
   assert.equal(f.quest.getStage(f.p), COMMORB);
 });
 
+test("the orb's price gone before the last Yes: no orb, no stage, and what is left stays", (t) => {
+  const f = actor(t);
+  f.inv.setItem(0, new core.Item(I.COINS, 10_000));
+  choose(f, "I'd like to buy one, please.");
+  choose(f, "Yes.");
+  f.inv.deleteNumber(I.COINS, 1);
+  choose(f, "Yes.");
+  assert.deepEqual([f.inv.getAmount(I.COMMORB), f.inv.getAmount(I.COINS), f.quest.getStage(f.p)], [0, 9_999, MISSION]);
+  const g = actor(t);
+  for (const [slot, id] of [I.LAW_RUNE, I.ENCHANTED_GEM].entries()) g.inv.setItem(slot, new core.Item(id, 1));
+  choose(g, "I'd like to have one made, please.");
+  choose(g, "Yes.");
+  assert.deepEqual([g.inv.getAmount(I.COMMORB), g.inv.getAmount(I.LAW_RUNE), g.inv.getAmount(I.ENCHANTED_GEM), g.quest.getStage(g.p)], [0, 1, 1, MISSION]);
+});
+
 test("the Varrock mage offers Solus and his other topics when Temple of the Eye is complete", async (t) => {
   const f = actor(t);
   const FUR_CLUE = 8;

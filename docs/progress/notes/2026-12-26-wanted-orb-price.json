@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Wanted!",
+  "note": "2026-12-26, branch fix/wanted-rsprox-parity: Sir Tiffy hands over the CommOrb only for what is there at the last Yes: the 10,000 coins, or the law rune, the enchanted gem and the molten glass. When some of it is gone the talk ends, nothing is taken and the quest does not move. Before, the orb came without its price. Ours: no public recording shows one. Tests: wanted-commorb-full-inventory.",
+  "implementedIn": [
+    "server/plugins/quests/quests/Wanted.Quest.js"
+  ]
+}
