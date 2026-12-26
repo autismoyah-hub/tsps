@@ -8,7 +8,7 @@ const h = require("./quest-capture-harness.cjs");
 
 const BITS = "quest.regicide.varp329";
 const REGIONS = [[2008, 4711], [2343, 9622], [2312, 3216], [2268, 3204], [2235, 3181], [2201, 3237], [2238, 3148],
-  [2187, 3163], [2266, 3206], [2314, 9657], [2302, 3214], [2261, 3250], [2277, 3261], [2143, 4648], [2014, 4712], [2209, 3204], [2275, 3163]];
+  [2187, 3163], [2266, 3206], [2314, 9657], [2302, 3214], [2261, 3250], [2277, 3261], [2143, 4648], [2014, 4712], [2209, 3204], [2275, 3163], [2181, 3209], [2295, 3214]];
 let core;
 
 before(async () => {
@@ -233,6 +233,116 @@ test("sticks: passed with the message, or sprung (t1178-t1184)", async (t) => {
   await click(sprung, 3922, 2235, 3181);
   assert.equal((Number(sprung.player.getAttribute(BITS)) >>> 12) & 7, 1, "regicide_spring_count");
   assert.ok(sprung.player.getHitpoints() < 40);
+});
+
+/** One tick with the hits landing in it. */
+function step(f) {
+  h.tick(f);
+  f.player.getCombat().getHitQueue().process(core.World.processCycle);
+}
+const SPRUNG = "You set off the trap as you pass.";
+const countOf = (f, text) => texts(f).filter((line) => line === text).length;
+/** Walks there with a map click. */
+async function walkTo(f, x, y) {
+  await f.connection.dispatch([{ type: "move", worldX: x, worldY: y, modifierFlags: 0, run: false }]);
+}
+// [name, from, first tile onto them, thrown to, ticks to the spring]: rsprox.net 2972 t8031-t8034, t8046-t8048, t13604-t13606, t13609-t13611, and the two unrecorded rotations.
+const STICK_WALKS = [
+  ["rotation 2 from its west end", [2199, 3169], [2200, 3169], [2199, 3169], 2],
+  ["rotation 2 from its east tile", [2202, 3169], [2201, 3169], [2199, 3169]],
+  ["rotation 0 from its west tile", [2235, 3181], [2236, 3181], [2238, 3181]],
+  ["rotation 0 from its east end", [2238, 3181], [2237, 3181], [2238, 3181]],
+  ["rotation 3 (ours)", [2181, 3209], [2181, 3210], [2181, 3212]],
+  ["rotation 1 (ours)", [2295, 3216], [2295, 3215], [2295, 3213]],
+];
+for (const [name, from, onto, thrownTo, wait = 1] of STICK_WALKS) {
+  test(`sticks: walking onto them without Pass springs them every time, ${name}`, async (t) => {
+    t.mock.method(Math, "random", () => 0); // The best roll there is: no roll is made.
+    const f = actor(t, [...from, 0]);
+    step(f);
+    await walkTo(f, ...onto);
+    for (let i = 0; i < 4 && !(tile(f)[0] === onto[0] && tile(f)[1] === onto[1]); i++) step(f);
+    assert.deepEqual(tile(f), [...onto, 0]);
+    assert.equal(countOf(f, SPRUNG), 0, "not on the step itself");
+    if (wait === 2) step(f);
+    assert.equal(countOf(f, SPRUNG), 0);
+    step(f);
+    assert.equal(countOf(f, SPRUNG), 1);
+    assert.deepEqual(tile(f), [...thrownTo, 0]);
+    step(f); step(f);
+    assert.equal(f.player.getHitpoints(), 32);
+    for (let i = 0; i < 4; i++) step(f);
+    assert.equal(countOf(f, SPRUNG), 1, "once");
+    assert.equal(f.player.getMovementQueue().isMovementBlocked(), false);
+  });
+}
+
+test("sticks: the far tile is safe to stand on, and stepping straight off again gets away (rsprox.net 2972 t7995, t9422)", async (t) => {
+  const f = actor(t, [2202, 3168, 0]);
+  step(f);
+  await walkTo(f, 2202, 3169);
+  for (let i = 0; i < 6; i++) step(f);
+  assert.deepEqual(tile(f), [2202, 3169, 0]);
+  assert.equal(countOf(f, SPRUNG), 0);
+  const quick = actor(t, [2199, 3169, 0]);
+  step(quick);
+  await walkTo(quick, 2200, 3169);
+  step(quick);
+  assert.deepEqual(tile(quick), [2200, 3169, 0]);
+  await walkTo(quick, 2199, 3169);
+  for (let i = 0; i < 4; i++) step(quick);
+  assert.equal(countOf(quick, SPRUNG), 0);
+  assert.equal(quick.player.getHitpoints(), 40);
+});
+
+test("sticks: a failed Pass counts, steps on a tick later and is thrown the next, without busy (8085 t2266-t2277)", async (t) => {
+  let roll = 0.999;
+  t.mock.method(Math, "random", () => roll);
+  const f = actor(t, [2238, 3181, 0]);
+  const pass = { type: "object_option", id: 3922, x: 2235, y: 3181, clickType: 1 };
+  const failures = () => (Number(f.player.getAttribute(BITS)) >>> 12) & 7;
+  const busy = () => f.calls.filter((c) => c.name === "sendVarbit" && c.args[0] === 12393).map((c) => c.args[1]);
+  step(f);
+  await f.connection.dispatch([pass]);
+  while (failures() === 0 && f.tick < 10) step(f);
+  assert.deepEqual(tile(f), [2238, 3181, 0], "counted before the step");
+  step(f);
+  assert.deepEqual(tile(f), [2237, 3181, 0]);
+  step(f);
+  assert.deepEqual([tile(f), countOf(f, SPRUNG)], [[2238, 3181, 0], 1]);
+  step(f);
+  step(f);
+  assert.equal(f.player.getHitpoints(), 32);
+  assert.deepEqual(busy(), []);
+  roll = 0;
+  await f.connection.dispatch([pass]);
+  for (let i = 0; i < 9; i++) step(f);
+  assert.equal(countOf(f, "You manage to skillfully pass the trap."), 1);
+  assert.deepEqual(tile(f), [2234, 3181, 0]);
+  assert.deepEqual(busy(), [1, 0], "a clean one does");
+});
+
+test("sticks: a failed Pass from the safe side goes on to the tile that springs and is thrown right across (rsprox.net 2972 t13493-t13499)", async (t) => {
+  t.mock.method(Math, "random", () => 0.999);
+  const f = actor(t, [2202, 3168, 0]);
+  const seen = [];
+  await h.dispatch(f, { type: "object_option", id: 3922, x: 2200, y: 3169, clickType: 1 });
+  for (let i = 0; i < 10; i++) { seen.push(tile(f).slice(0, 2).join(",")); step(f); }
+  assert.deepEqual(seen.filter((at, i) => at !== seen[i - 1]), ["2202,3168", "2202,3169", "2201,3169", "2199,3169"]);
+  assert.equal(countOf(f, SPRUNG), 1);
+});
+
+test("sticks: a teleport in the tick before the step ends the try", async (t) => {
+  t.mock.method(Math, "random", () => 0.999);
+  const f = actor(t, [2238, 3181, 0]);
+  step(f);
+  await f.connection.dispatch([{ type: "object_option", id: 3922, x: 2235, y: 3181, clickType: 1 }]);
+  while (((Number(f.player.getAttribute(BITS)) >>> 12) & 7) === 0 && f.tick < 10) step(f);
+  assert.equal((Number(f.player.getAttribute(BITS)) >>> 12) & 7, 1, "tried");
+  f.player.moveTo(new core.Location(3213, 3424, 0));
+  for (let i = 0; i < 5; i++) step(f);
+  assert.deepEqual(tile(f), [3213, 3424, 0]);
+  assert.equal(countOf(f, SPRUNG), 0);
 });
 
 test("sticks with a tree against one end are crossed there and back, never into the tree", async (t) => {
