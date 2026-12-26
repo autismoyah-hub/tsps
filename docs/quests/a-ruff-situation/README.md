@@ -18,7 +18,67 @@ Fresh route with real dog routes, three puppies and a stuffed dog crafted from d
 ## Findings
 
 - **fixed** Baraek's paid-fur dialogue gave neither fur nor payment; the fix is merged and verified live (100 → 80 coins, +1 fur). [#1238](https://github.com/RSPSApp/tsps/pull/1238)
-- **open (unconfirmed)** After the den route ended, the stray dog walked off her den tile while the player waited. She was reachable again, and her Interact then started the cook route. Not confirmed as a bug; check the den end state if a rerun shows her missing from the den.
+- **open (unconfirmed)** After the den route ended, the stray dog walked off her den tile while the player waited. Since 2026-12-26 she is put back on it as each stage comes on.
+
+## As recorded
+
+Two recordings of the whole quest are public, both revision 243 on normal worlds by accounts that had done Gertrude's Cat:
+[A](https://rsprox.com/recordings/669f0e7b69064cc08e0d278cd38744bd/?from=1971&to=3482#t1971) (2026-12-12, world 566, ticks
+1971 to 3482) and [B](https://rsprox.com/recordings/888015630a794f03acbd58de3a13f651/?from=300&to=1780#t300) (2026-12-22,
+world 426, ticks 300 to 1780). They agree on everything below. The code is
+`server/plugins/quests/quests/ARuffSituation.Quest.js` with `Walk`, `Scenes`, `Fight` and `Talk` in `server/plugins/quests/ruff/`.
+
+**Boxes.** All 252 chat boxes of A, in order, with interface, head, animation, name and words, are in
+`server/tests/helpers/a-ruff-situation-lines.cjs`; a whole run must give exactly those. The same bark has other heads from talk
+to talk, so the dog's lines are looked up by talk (`barks` in the quest's data file).
+
+**The dog's walks** (den: A t2267, B t615; Cooks' Guild: A t2393, B t732; outlaws: A t2974, B t1293). From the tick her stage
+comes on she looks round every third tick. She makes her near sound twice ("Whine" to the den, "Sniff sniff" after), then
+runs a leg. At each stop, a player within 3 tiles gets the near sound and she sets off three ticks later; one further off gets
+"Arf arf!" once, and nothing on the next look. The last stop needs the player within 3 tiles too: the stage follows one tick
+later (two at the Cooks' Guild). `server/tests/helpers/a-ruff-situation-walks.cjs` has all six walks tick by tick. On the way to
+the Cooks' Guild a banker (16525) and a guard (16526) of the player's own mind her: 1, 3 and 7 ticks after her sniff at
+3182,3440, and 1 and 3 after the one at 3165,3463.
+
+**Scenes.** Ticks from the first, dark one.
+
+| Scene | Placed | Camera | Light | First line | Recorded |
+| --- | --- | --- | --- | --- | --- |
+| The first puppy | 2 | 3 | 5 | 6 | A t2521, B t860 |
+| The outlaws | 3 | 3 | 5 | 6 | A t3104, B t1423 |
+| The third puppy | 2 | 2 | 2 | 3 | A t3238, B t1525 |
+| The shelter | 2 | 3 | 5 | 7 | A t3303, B t1591 |
+
+With its actors a scene sets the minimap, cutscene and busy varbits, field of view 4606, draw distance 18141, roofs 17775 and the area
+sounds' varps 5588 and 5589, and puts them back with the real map (busy with the light).
+
+A puppy is in the pack two ticks after its line closes; it is dark two ticks later, the real map two after that, and light with
+the next line two after that. The goblins go four ticks into their dark (A t2940, B t1260). After Chase's last line the
+client has the quest done at once, the real shelter two ticks on, and the reward and scroll six ticks on (A t3473 to t3479).
+
+**The den.** Each thing is one box, and what it shows a second one, which sets its flag (A t2327 to t2360).
+
+**The fight** (A t3164, B t1483). The first outlaw comes for the player. The dog takes on the second, who stays put until the
+player attacks him: she barks every 6 ticks, and 2 ticks after a bark he is hit for 0 to 2, says something and is soon whole
+again.
+
+**Around it.** Talia's introduction sets varbit 15911 as she asks for someone worldly. The dog follows (varps 447 and 448) from
+stage 55 until the goblins are gone at 70, with neither 15897 nor 15898 set. The guard is by the bank at stages 15 to 30 and
+about it from 35 to 100, as the cache's NPCs 16491 and 16492 turn on the quest's varbit.
+
+**Ours, with no public recording:**
+
+- How often she barks for a player who stays away: every 12 ticks.
+- Every way out of a talk or a scene but reading it. A talk or scene ends when its player dies, teleports or is moved, or when
+  another chat or window opens; clicks do not end a scene. The quest is left where its dog takes it up again.
+- A full pack: the puppy stays, and the scene plays again.
+- Which of the outlaws' six lines comes, and how much the dog's bites do (at random). Three of the six were heard in the two fights.
+- The reward comes with the scroll even if the player is taken away after the last line.
+- A dismissed dog waits in her den with varbit 15897 set: the name (`dogq_stray_follower`) and the cache's NPC 16503 suggest it.
+- The words of every refusal, reminder and talk the two runs did not have are the Wiki's.
+
+**Not sent:** clientscripts 5931 and 4871. The scenes play on the real map's tiles, in an area of the player's own, where live plays
+them in a copy of the map.
 
 ## Runs
 

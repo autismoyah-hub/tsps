@@ -1,0 +1,325 @@
+// Run after `yarn build`: node --test tests/a-ruff-situation-scenes.test.cjs
+//
+// The held scenes: each tick against the recordings (docs/quests/a-ruff-situation/README.md), and every way out of one at every
+// tick. Ours: no public recording leaves a scene of this quest.
+const assert = require("node:assert/strict");
+const { before, after, test } = require("node:test");
+require("./helpers/clean-hook-log.cjs");
+const X = require("./helpers/a-ruff-situation.cjs");
+const { h, each, actor, own, owned, spot, at, tick, click, until, says, goOn, proceed, pack, varbit, since, free, logout, text, AWAY, CLICKS, CHATS, WINDOWS, LUMBRIDGE } = X;
+let I;
+
+before(async () => { ({ I } = await X.setup()); });
+after(h.teardown);
+
+const KINDS = ["say", "animation", "synth", "eye", "look", "fade", "camera reset"];
+/** The scene's own events from this tick on, "ticks what", with the player's animations. */
+const seen = (f, from) => [...since(f, from, KINDS), ...f.animations.filter((row) => row.tick >= from).map((row) => `${row.tick - from} me ${row.id}`)]
+  .sort((a, b) => parseInt(a, 10) - parseInt(b, 10) || (a < b ? -1 : 1));
+const sorted = (rows) => rows.sort((a, b) => parseInt(a, 10) - parseInt(b, 10) || (a < b ? -1 : 1));
+const reads = async (f, words) => { await until(f, says(words)); };
+
+const first = async (t, options) => { const f = actor(t, { stage: 40, at: X.COOKS, ...options }); await click(f, 16504, 1, 0); await untilHeld(f); return f; };
+const outlaws = async (t, options) => { const f = actor(t, { stage: 85, at: X.CAMP, ...options }); await click(f, 16504, 1, 0); await untilHeld(f); return f; };
+const rescue = async (t, options) => { const f = actor(t, { stage: 95, at: X.RESCUE, ...options }); await click(f, 16504, 1, 0); await untilHeld(f); return f; };
+const shelter = async (t, options) => {
+  const f = actor(t, { stage: 105, at: X.RESCUE, items: X.PUPPIES(), ...options });
+  await click(f, 16504);
+  await reads(f, "You seem enthusiastic enough.");
+  await goOn(f);
+  return f;
+};
+async function untilHeld(f) {
+  for (let i = 0; i < 12 && varbit(f, X.BUSY) !== 1; i++) tick(f);
+  assert.equal(varbit(f, X.BUSY), 1, "held");
+}
+/** The tick the scene's first fade came on. */
+const start = (f) => f.log.findLast(([, kind, way]) => kind === "fade" && way === "out")[0];
+
+test("the first puppy, tick by tick (669f0e7b t2521-2587, 88801563 t860-925)", async (t) => {
+  const f = await first(t), zero = start(f);
+  tick(f, 6);
+  assert.equal(text(f), "Grrrrr...");
+  assert.deepEqual(seen(f, zero), ["0 fade out 50", "3 eye 3152 3451 400", "3 look 3148 3456 250", "5 fade in 50", "6 synth 12127"]);
+  await reads(f, "What is it, girl?");
+  await goOn(f);
+  let from = f.tick;
+  const where = (id) => spot(owned(f).find((npc) => npc.getId() === id && npc.getPrivateArea?.()));
+  assert.deepEqual(where(16531), [3136, 3451]);
+  tick(f, 6);
+  assert.deepEqual(where(16531), [3137, 3456]);
+  assert.equal(text(f), null, "her bark has no continue");
+  tick(f, 1);
+  assert.equal(text(f), "Hey, is that one of your puppies?");
+  assert.deepEqual(seen(f, from), sorted(["0 animation 16530 4774", "0 eye 3152 3454 400", "0 look 3145 3456 380", "0 synth 12123", "7 say 16531 Yelp!", "7 synth 12136"]));
+  await goOn(f);
+  from = f.tick;
+  const goblin = [], puppy = [];
+  for (let i = 0; i < 14; i++) { goblin.push(where(16534).join()); puppy.push(where(16531).join()); tick(f); }
+  assert.deepEqual(goblin, ["3136,3450", "3136,3451", "3136,3452", "3136,3453", "3136,3454", "3136,3455", "3137,3456", "3137,3456", "3137,3456", "3138,3456", "3139,3456", "3140,3456", "3141,3456", "3141,3456"]);
+  assert.deepEqual(puppy.slice(0, 10), [...Array(10)].map((_, i) => `${3138 + i},3456`));
+  assert.equal(text(f), "Uh oh! Big dog!");
+  assert.deepEqual(seen(f, from), sorted(["0 say 16531 Yelp!", "0 synth 12132", "0 synth 12124", "6 say 16534 Get back 'ere!", "8 say 16530 Grrrr", "8 animation 16530 4774", "8 synth 12127", "14 animation 16534 6183"]));
+  await reads(f, "Picklenose think Picklenose go now.");
+  await goOn(f);
+  from = f.tick;
+  tick(f, 2);
+  assert.equal(text(f), "Hang on, get back here!");
+  tick(f, 6);
+  assert.deepEqual(where(16534), [3136, 3448]);
+  await goOn(f);
+  from = f.tick;
+  tick(f, 2);
+  assert.equal(text(f), "Yes of course, let's get you out of danger first, little guy.");
+  await goOn(f);
+  assert.deepEqual(seen(f, from).slice(0, 3), sorted(["0 animation 16531 6562", "0 say 16531 Yip yip!", "0 synth 12136"]));
+  from = f.tick;
+  tick(f, 1);
+  assert.equal(h.stage(f), 40);
+  tick(f, 1);
+  assert.deepEqual([h.stage(f), pack(f, I.STRAY_PUPPY)], [50, 1]);
+  tick(f, 6);
+  assert.deepEqual(seen(f, from), ["1 me 827", "4 fade out 50", "6 camera reset", "8 fade in 50"]);
+  assert.equal(text(f), "We arrived at the right time.");
+  assert.deepEqual(at(f), [3149, 3456]);
+  free(f, "after it");
+});
+
+test("the outlaws, tick by tick (669f0e7b t3104-3165, 88801563 t1423-1484)", async (t) => {
+  const f = await outlaws(t), zero = start(f);
+  const where = (id) => spot(own(f, id));
+  tick(f, 6);
+  assert.equal(text(f), "Look what we got 'ere.");
+  assert.deepEqual(seen(f, zero), ["0 fade out 50", "3 eye 3132 3470 600", "3 look 3137 3476 600", "5 fade in 50", "6 eye 3128 3476 400"]);
+  assert.deepEqual([at(f), where(16530), where(16535), where(16536)], [[3136, 3465], [3136, 3464], [3134, 3475], [3134, 3477]]);
+  await reads(f, "A little mangy mutt.");
+  await goOn(f);
+  tick(f, 1);
+  assert.equal(text(f)?.startsWith("For now"), true);
+  assert.deepEqual([where(16535), where(16536)], [[3135, 3475], [3135, 3477]]);
+  await reads(f, "What do they use 'em for?");
+  await goOn(f);
+  tick(f, 1);
+  assert.deepEqual([where(16535), where(16536)], [[3136, 3475], [3136, 3477]]);
+  await reads(f, "Oi, leave that puppy alone!");
+  await goOn(f);
+  const from = f.tick, ran = [at(f).join()], dog = [where(16530).join()];
+  for (let i = 0; i < 7; i++) { tick(f); ran.push(at(f).join()); dog.push(where(16530).join()); }
+  assert.deepEqual(ran.slice(0, 4), ["3136,3467", "3136,3469", "3136,3471", "3136,3471"], "the player runs in");
+  assert.deepEqual(dog, ["3136,3465", "3136,3466", "3136,3467", "3136,3468", "3136,3469", "3136,3470", "3135,3471", "3135,3471"]);
+  assert.equal(text(f), "Grrr!");
+  assert.deepEqual(seen(f, from), sorted(["0 eye 3130 3481 700", "0 look 3136 3469 300", "7 animation 16530 4776", "7 synth 12127"]));
+  await reads(f, "We're here to save that puppy.");
+  tick(f, 1);
+  assert.deepEqual(where(16536), [3135, 3475]);
+  await reads(f, "You'll 'av to take 'em from us.");
+  await goOn(f);
+  const last = f.tick;
+  assert.equal(h.stage(f), 85);
+  tick(f, 2);
+  assert.equal(h.stage(f), 90);
+  assert.deepEqual(seen(f, last), ["0 fade out 50", "2 camera reset", "2 fade in 15"]);
+  assert.deepEqual([at(f), where(16527), where(16528)], [[3136, 3471], [3136, 3475], [3135, 3475]]);
+  free(f, "the fight");
+});
+
+test("the third puppy, tick by tick (669f0e7b t3238-3259, 88801563 t1525-1547)", async (t) => {
+  const f = await rescue(t), zero = start(f);
+  tick(f, 3);
+  assert.equal(text(f), "Are you okay, little guy? Did they hurt you?");
+  assert.deepEqual(seen(f, zero), ["0 fade out 50", "2 eye 3131 3476 500", "2 fade in 50", "2 look 3137 3476 600"]);
+  await goOn(f);
+  let from = f.tick;
+  tick(f, 2);
+  assert.equal(text(f), "Looks like you're all in one piece. Let's get you somewhere safe.");
+  assert.deepEqual(seen(f, from), ["0 say 16533 Yip yip!", "0 synth 12136"]);
+  await goOn(f);
+  from = f.tick;
+  tick(f, 2);
+  assert.deepEqual([h.stage(f), pack(f, I.STRAY_PUPPY_3)], [105, 1]);
+  tick(f, 6);
+  assert.deepEqual(seen(f, from), ["1 me 827", "4 fade out 50", "6 camera reset", "8 fade in 50"]);
+  assert.equal(text(f), "Is that all of them?");
+  assert.deepEqual([at(f), spot(own(f, 16504))], [[3136, 3475], [3136, 3477]]);
+});
+
+test("the shelter, tick by tick (669f0e7b t3303-3479, 88801563 t1591-1767)", async (t) => {
+  const f = await shelter(t), zero = start(f);
+  assert.equal(h.stage(f), 110);
+  tick(f, 2);
+  assert.equal(h.stage(f), 115);
+  const walked = [at(f).join()];
+  for (let i = 0; i < 5; i++) { tick(f); walked.push(at(f).join()); }
+  assert.deepEqual(walked, ["3041,3458", "3041,3458", "3040,3458", "3039,3458", "3038,3458", "3038,3458"]);
+  assert.equal(text(f), "Talia, Chase! I have returned.");
+  assert.deepEqual(seen(f, zero), ["0 fade out 50", "3 eye 3044 3461 500", "3 look 3038 3458 350", "5 fade in 50"]);
+  await reads(f, "But we managed to save them all!");
+  await goOn(f);
+  let from = f.tick;
+  tick(f, 7);
+  assert.equal(text(f), "Oh my goodness!");
+  assert.deepEqual(at(f), [3038, 3459]);
+  assert.deepEqual(X.PUPPIES().map((id) => pack(f, id)), [0, 0, 0]);
+  assert.deepEqual([16531, 16532, 16533].map((id) => spot(own(f, id))), [[3039, 3460], [3038, 3460], [3037, 3460]]);
+  assert.deepEqual(seen(f, from).filter((row) => !row.includes("say 16533")), ["0 eye 3044 3455 480", "0 look 3038 3459 330", "1 me 827", "3 me 827", "3 say 16531 Yip!", "3 synth 12131", "5 me 827", "5 say 16532 Yop!", "5 synth 12135", "6 synth 12126"]);
+  await reads(f, "What's the matter, girl?");
+  await goOn(f);
+  tick(f, 4);
+  assert.equal(text(f), "Woof!");
+  assert.deepEqual(spot(own(f, 16530)), [3041, 3457]);
+  await reads(f, "What kind of shelter would we be");
+  await goOn(f);
+  tick(f, 3);
+  assert.equal(text(f), "I might be able to help with that.");
+  assert.deepEqual(spot(own(f, 16539)), [3042, 3457]);
+  await reads(f, "Business is business.");
+  await goOn(f);
+  from = f.tick;
+  assert.equal(varbit(f, X.STAGE), 120);
+  tick(f, 6);
+  assert.deepEqual(seen(f, from), ["0 fade out 50", "2 camera reset", "4 fade in 50"]);
+  assert.deepEqual([h.stage(f), f.player.getInterfaceId(), at(f)], [120, 153, [3039, 3458]]);
+  free(f, "the scroll");
+});
+
+test("each scene sets the player's view as recorded, and puts it back", async () => {
+  // 88801563 t862 and t922, t1426 and t1483, t1527 and t1544, t1593.
+  for (const [open, placed, roofs] of [[first, 2, 2], [outlaws, 3, 1], [rescue, 2, 2], [shelter, 2, 2]]) await each(async (t) => {
+    const f = await open(t), view = () => [6719, 542, 12139, 4606, 18141, 17775].map((id) => varbit(f, id));
+    tick(f, placed - 1);
+    assert.deepEqual(view(), [0, 0, 0, 0, 0, 0]);
+    tick(f, 1);
+    assert.deepEqual(view(), [2, 1, 1, 3, 1, roofs]);
+    assert.deepEqual([5588, 5589].map((id) => f.player.getPacketSender().getVarp(id)), [1, 25]);
+    await until(f, (it) => varbit(it, X.BUSY) === 0);
+    free(f, "after it");
+  });
+});
+
+/** Scene -> [how it opens, the stage it is left at before anything has come of it, the last tick swept]. */
+const HELD = {
+  first: [first, 40, 6], outlaws: [outlaws, 85, 6], rescue: [rescue, 95, 3], shelter: [shelter, 105, 7],
+};
+const LATER = {
+  "first: the goblin's chase": [async (t) => { const f = await first(t); await reads(f, "Hey, is that one"); await goOn(f); return f; }, 40, 13],
+  "first: the pick-up and home": [async (t) => { const f = await first(t); await reads(f, "Yes of course"); await goOn(f); return f; }, [40, 50], 7],
+  "outlaws: the run in": [async (t) => { const f = await outlaws(t); await reads(f, "Oi, leave that"); await goOn(f); return f; }, 85, 6],
+  "outlaws: to the fight": [async (t) => { const f = await outlaws(t); await reads(f, "You'll 'av"); await goOn(f); return f; }, 85, 1],
+  "rescue: the pick-up and home": [async (t) => { const f = await rescue(t); await reads(f, "Looks like you're all"); await goOn(f); return f; }, [95, 105], 7],
+  "shelter: the puppies": [async (t) => { const f = await shelter(t); await reads(f, "But we managed"); await goOn(f); return f; }, 105, 6],
+  "shelter: the last word": [async (t) => { const f = await shelter(t); await reads(f, "Business is business."); await goOn(f); return f; }, 120, 5],
+  goblins: [async (t) => {
+    const f = actor(t, { stage: 65, at: X.GOBLINS, items: [I.STUFFED_DOG] });
+    await click(f, 16523);
+    await reads(f, "Oh, that's very kind of you.");
+    await goOn(f);
+    return f;
+  }, 70, 5],
+};
+const ALL = { ...HELD, ...LATER };
+const allowed = (f, stages) => assert.ok([].concat(stages).includes(h.stage(f)), `stage ${h.stage(f)}`);
+/** No puppy is lost: each is in the pack or in the den, where they wait from the stage that saves them. */
+const puppiesSafe = (f, what) => {
+  if (h.stage(f) !== 105) return;
+  X.PUPPIES().forEach((id, i) => assert.ok(pack(f, id) === 1 || own(f, 16515 + i), `${what}: puppy ${i}`));
+};
+
+for (const [name, [open, stages, ticks]] of Object.entries(ALL)) {
+  test(`${name}: whoever is taken away at any tick is let go, and the quest goes on from there`, async () => {
+    for (const [way, leave] of Object.entries(AWAY)) for (let wait = 0; wait <= ticks; wait++) await each(async (t) => {
+      const f = await open(t), what = `${way} at ${wait}`;
+      tick(f, wait);
+      await leave(f);
+      tick(f, 14);
+      allowed(f, stages);
+      free(f, what);
+      puppiesSafe(f, what);
+      assert.ok(Math.abs(at(f)[0] - LUMBRIDGE[0]) <= 15 && Math.abs(at(f)[1] - LUMBRIDGE[1]) <= 15, `${what}: at ${at(f)}`);
+      assert.equal(text(f), null, `${what}: a line`);
+      assert.equal(owned(f).filter((npc) => npc.getPrivateArea?.()).length, 0, `${what}: an actor`);
+    });
+  });
+
+  test(`${name}: a logout at any tick saves the player on the map and free`, async () => {
+    for (let wait = 0; wait <= ticks; wait++) await each(async (t) => {
+      const f = await open(t);
+      tick(f, wait);
+      logout(f);
+      tick(f, 10);
+      allowed(f, stages);
+      assert.equal(owned(f).length, 0, `at ${wait}: an NPC of theirs`);
+      assert.equal(f.player.getMovementQueue().isMovementBlocked(), false, `at ${wait}: held`);
+    });
+  });
+
+  test(`${name}: no click at any tick ends it or moves the player`, async () => {
+    const whole = async (press, wait) => each(async (t) => {
+      const f = await open(t);
+      for (let i = 0; i <= ticks + 3; i++) { if (i === wait) await press(f); tick(f); }
+      return [h.stage(f), at(f), text(f), X.PUPPIES().map((id) => pack(f, id))];
+    });
+    const undisturbed = await whole(() => {}, 0);
+    for (const [click_, press] of Object.entries(CLICKS)) for (let wait = 0; wait < ticks; wait += 2) {
+      assert.deepEqual(await whole(press, wait), undisturbed, `${click_} at ${wait}`);
+    }
+  });
+
+  test(`${name}: another chat or a window at any tick stays up, and the scene is over`, async () => {
+    for (const [kind, [show, group]] of Object.entries(CHATS)) for (let wait = 0; wait <= ticks; wait++) await each(async (t) => {
+      const f = await open(t), what = `${kind} at ${wait}`;
+      tick(f, wait);
+      show(f);
+      const boxes = f.boxes.length;
+      tick(f, 12);
+      if (h.stage(f) === 120) return; // the quest is theirs: its scroll takes the chat's place
+      assert.equal(f.player.getPacketSender().getChatboxGroupId(), group, what);
+      assert.equal(f.boxes.length, boxes, `${what}: a box over it`);
+      free(f, what);
+      allowed(f, stages);
+      puppiesSafe(f, what);
+    });
+    for (const [kind, [show, up]] of Object.entries(WINDOWS)) for (let wait = 0; wait <= ticks; wait += 2) await each(async (t) => {
+      const f = await open(t), what = `${kind} at ${wait}`;
+      tick(f, wait);
+      show(f);
+      tick(f, 12);
+      if (h.stage(f) === 120) return;
+      assert.ok(up(f), what);
+      free(f, what);
+      allowed(f, stages);
+    });
+  });
+}
+
+test("a full pack leaves the puppy where it is, and the scene plays again from its dog", async () => {
+  for (const [open, words, stage, puppy] of [[first, "Yes of course", 40, "STRAY_PUPPY"], [rescue, "Looks like you're all", 95, "STRAY_PUPPY_3"]]) await each(async (t) => {
+    const f = await open(t, { items: Array(28).fill(I.BRONZE_DAGGER) });
+    await reads(f, words);
+    await until(f, (it) => varbit(it, X.BUSY) === 0);
+    assert.deepEqual([h.stage(f), pack(f, I[puppy])], [stage, 0]);
+    free(f, words);
+    f.player.getInventory().deleteNumber(I.BRONZE_DAGGER, 1);
+    await click(f, 16504, 1, 0);
+    await untilHeld(f);
+    await until(f, (it) => pack(it, I[puppy]) === 1);
+  });
+});
+
+test("the last word is kept: whatever takes the player then, the quest is complete once and rewarded once", async () => {
+  for (const [way, leave] of Object.entries({ ...AWAY, "a logout": logout })) await each(async (t) => {
+    const f = await LATER["shelter: the last word"][0](t);
+    const xp = f.player.getSkillManager().getExperience(h.core.Skill.CRAFTING);
+    tick(f, 1);
+    await leave(f);
+    tick(f, 12);
+    assert.equal(h.stage(f), 120, way);
+    assert.equal(f.player.getSkillManager().getExperience(h.core.Skill.CRAFTING) - xp, 1000, way);
+    assert.equal(f.player.getAttribute("quest.points"), 1, way);
+  });
+});
+
+test("a login during the shelter's scene brings its puppies back and plays it again", async (t) => {
+  const f = actor(t, { stage: 115, at: X.SHELTER });
+  assert.equal(h.stage(f), 105);
+  assert.deepEqual(X.PUPPIES().map((id) => pack(f, id)), [1, 1, 1]);
+});

@@ -1,0 +1,7 @@
+{
+  "item": "Quests/A Ruff Situation",
+  "note": "2026-12-26, branch fix/ruff-situation-rsprox-parity: Every chat box of a whole run is the one two public normal-world recordings have (https://rsprox.com/recordings/669f0e7b69064cc08e0d278cd38744bd/ and https://rsprox.com/recordings/888015630a794f03acbd58de3a13f651/, revision 243): interface, head, animation, name and words. Two lines are Picklenose's, not the player's; the dog's barks have the heads of the talk they are in. Each thing in the den is a box with its Continue, and what it shows a second one. Talia's introduction sets varbit 15911. A talk ends when its player is taken away or another chat or window opens (ours: no public recording). All tasks were already done; no status change.",
+  "implementedIn": [
+    "server/plugins/quests/ruff/Talk.ARuffSituation.js"
+  ]
+}

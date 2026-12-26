@@ -1,0 +1,7 @@
+{
+  "item": "Quests/A Ruff Situation",
+  "note": "2026-12-26, branch fix/ruff-situation-rsprox-parity: The four scenes and the goblins' leaving have the recorded ticks, tiles, camera, animations and sounds, down to the reward and scroll six ticks after Chase's last line. A death, a teleport, a move, a logout, another chat or a window ends a scene with nothing left on the player, and the quest can be taken up again (ours: no public recording). No status change.",
+  "implementedIn": [
+    "server/plugins/quests/ruff/Scenes.ARuffSituation.js"
+  ]
+}

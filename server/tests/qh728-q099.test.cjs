@@ -4,9 +4,9 @@
 // Fixture start: stage 0 unless a test names a later stage; inventory, varbit
 // packets and skills are test doubles. Every transition below is delivered
 // through the plugin's real npc-dialogue hooks, NPC interaction handlers or
-// login hooks, never by calling a local helper. The dialogue runtime itself is
-// replaced with a recorder so these tests prove handler/state contracts only;
-// the existing p2p-varlamore-pair-parity suite owns the scene choreography.
+// login hooks, never by calling a local helper. The named playback the talks ask for
+// ("npc-dialogue:start") is recorded instead of played, so these tests prove handler/state
+// contracts only; the a-ruff-situation-* suites play the talks, walks and scenes.
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { Server } = require('../dist/Server');
@@ -22,18 +22,19 @@ const runtime = require('../plugins/quests/QuestRuntime');
 const core = PluginManager.getCoreApi();
 const I = core.ItemIdentifiers, N = core.NpcIdentifiers;
 const PAGE = { page: 'A Ruff Situation' };
-const VARP_DOGQUEST = 5742, STAGE_VARBIT = 15889, COMPLETION = 120;
+const STAGE_VARBIT = 15889;
 let nextIndex = 1;
 const noop = () => {};
 
 const transcripts = [];
-runtime.startTranscript = (_api, _player, npcId, page, variant) => {
-  transcripts.push({ npcId, page, variant });
-  return true;
-};
+function recordTalk(request) {
+  transcripts.push({ npcId: request.npcId, ...request.variant });
+  request.handled = true;
+  request.cancel = () => true;
+}
 
 function harness() {
-  const hooks = {}, events = {}, tasks = [], areas = [], npcs = [], namedNpcs = new Map();
+  const hooks = {}, events = { 'npc-dialogue:start': [recordTalk] }, tasks = [], areas = [], npcs = [], namedNpcs = new Map();
   const api = new Proxy({
     core: { ...core, TaskManager: {
       submit(task) { task.setRunning(true); tasks.push(task); },
@@ -49,7 +50,7 @@ function harness() {
       let location = new core.Location(definition.x, definition.y, definition.z);
       const npc = { ...definition, getId: () => definition.id, getIndex: () => npc.index, index: nextIndex++,
         getLocation: () => location, moveTo: to => { location = to; }, isNpc: () => true, isPlayer: () => false,
-        getAsNpc: () => npc, isRegistered: () => !npc.removed, setPositionToFace: noop, forceChat: noop,
+        getAsNpc: () => npc, isRegistered: () => !npc.removed, setPositionToFace: noop, forceChat: noop, performAnimation: noop,
         getArea: () => null, setArea: noop,
         getMovementQueue: () => ({ reset() { return this; }, addSteps: to => { npc.walkingTo = to; } }),
         setFollowing: target => { npc.following = target; }, setMobileInteraction: noop, setMovementSteps: noop,
@@ -77,9 +78,10 @@ function harness() {
       h.emit('npc-dialogue:action', event);
       return event;
     },
-    message(p, npcId, text) {
-      const event = { player: p, npcId, text, kind: 'message', pages: [PAGE], handled: false };
+    message(p, npcId, stepId, text) {
+      const event = { player: p, npcId, stepId, text, kind: 'message', pages: [PAGE], handled: false };
       h.emit('npc-dialogue:action', event);
+      event.after?.(); // continued
       return event;
     },
     hook(p, npcId, hook) { h.emit('npc-dialogue:hook', { player: p, npcId, hook }); },
@@ -102,6 +104,8 @@ function player(level = 15) {
     sendConfig(id, value) { configs.set(id, value); return packet; },
     sendVarbit(id, value) { varbits.set(id, value); return packet; },
     sendInterfaceRemoval() { p.manager.reset(); return packet; },
+    getChatboxGroupId: () => -1, getChatboxOwner: () => undefined, hasInputPrompt: () => false, getOpenSubInterfaces: () => [],
+    getSubInterfaceAt: () => undefined, closeChatboxFor: () => false, isBusyModal: () => false,
   }, { get: (target, key) => target[key] ?? ((...args) => packet) });
   const p = {
     full: false, attrs, items, configs, varbits, xp, messages, level, prompt: null,
@@ -119,6 +123,7 @@ function player(level = 15) {
     getArea: () => area, getPrivateArea: () => area, setArea: value => { area = value; },
     isPlayer: () => true, isNpc: () => false, getAsPlayer: () => p, isRegistered: () => true,
     index: nextIndex++, getIndex: () => p.index,
+    getInterfaceId: () => -1, getCreationMenu: () => null,
     getUsername: () => 'qh728-q099', sendMessage: text => messages.push(text), performAnimation: noop,
     getBanks: () => [],
   };
@@ -201,14 +206,13 @@ test('Ruff inspection completion survives a closed conversation and relog: dog I
   assert.equal(h.quest.getStage(p), 35);
   assert.equal(p.varbits.get(STAGE_VARBIT), 35);
   p.moveTo(new core.Location(3197, 3414, 0));
-  h.tick(1);
+  h.tick(9);
   const dog = h.npcs.findLast(npc => !npc.removed && npc.id === N.STRAY_DOG_8);
   assert.ok(dog.walkingTo, 'the Cooks Guild route starts after the recovered line');
   assert.equal(h.hooks.onPlayerProcess, undefined, 'players without a route cost nothing');
-  const running = h.tasks.filter(task => task.isRunning()).length;
   h.hooks.onPlayerLogout.forEach(fn => fn({ player: p }));
-  h.tick(1);
-  assert.equal(h.tasks.filter(task => task.isRunning()).length, running - 1, 'the route task ends with the route');
+  h.tick(12);
+  assert.equal(h.tasks.filter(task => task.isRunning()).length, 0, 'the route task ends with the route');
 });
 
 test('Ruff dog sniff reminder cannot skip the goblin trade; the second-puppy conversation still advances to stage 80', () => {
@@ -221,7 +225,7 @@ test('Ruff dog sniff reminder cannot skip the goblin trade; the second-puppy con
   clean(p);
   h.namedNpcs.get('Stray dog').Interact({ player: p, npcId: N.STRAY_DOG_8 });
   assert.equal(transcripts.at(-1).variant, 'cutscene-interacting-with-the-stray-dog');
-  h.message(p, N.STRAY_DOG_8, 'The stray dog sniffs the air...');
+  h.message(p, N.STRAY_DOG_8, 'gI5-qO', 'The stray dog sniffs the air...');
   h.tick(3);
   assert.equal(h.quest.getStage(p), 60, 'reminder must not jump past the stuffed-dog barter');
   assert.equal(p.varbits.get(STAGE_VARBIT), 60);
@@ -234,40 +238,10 @@ test('Ruff dog sniff reminder cannot skip the goblin trade; the second-puppy con
   clean(q);
   h.namedNpcs.get('Stray dog').Interact({ player: q, npcId: N.STRAY_DOG_8 });
   assert.equal(transcripts.at(-1).variant, 'looking-for-the-third-puppy');
-  h.message(q, N.STRAY_DOG_8, 'The stray dog sniffs the air...');
+  h.message(q, N.STRAY_DOG_8, 'Xte5qy', 'The stray dog sniffs the air...');
   h.tick(3);
   assert.equal(h.quest.getStage(q), 80);
   assert.equal(q.varbits.get(STAGE_VARBIT), 80);
-});
-
-test('Ruff final hand-in consumes the puppies and completes at the cache threshold 120 on varbit 15889, once, then offers post-quest talk', () => {
-  const h = harness(), p = player();
-  for (const id of [I.STRAY_PUPPY, I.STRAY_PUPPY_2, I.STRAY_PUPPY_3]) p.items.set(id, 1);
-  h.quest.setStage(p, 105);
-  h.login(p);
-  clean(p);
-  h.namedNpcs.get('Talia')['Talk-to']({ player: p, npcId: N.TALIA_2 });
-  h.tick(7);
-  assert.equal(h.quest.getStage(p), 115);
-  assert.equal(transcripts.at(-1).variant, 'looking-for-the-third-puppy-back-at-the-shelter');
-  h.action(p, N.TALIA_2, '9JXyoS');
-  assert.equal(p.items.get(I.STRAY_PUPPY), 0);
-  assert.equal(p.items.get(I.STRAY_PUPPY_2), 0);
-  assert.equal(p.items.get(I.STRAY_PUPPY_3), 0);
-  assert.equal(h.quest.isComplete(p), false);
-  h.line(p, N.TALIA_2, 'Business is business.');
-  assert.equal(h.quest.getStage(p), COMPLETION);
-  assert.equal(h.quest.isComplete(p), true);
-  assert.equal(p.varbits.get(STAGE_VARBIT), COMPLETION);
-  assert.equal(p.configs.has(VARP_DOGQUEST), false, 'stage must be written as varbit 15889, not the parent varp');
-  assert.deepEqual(p.xp, [[core.Skill.CRAFTING.getIndex(), 1000]]);
-  assert.equal(p.attrs.get('quest.points'), 1);
-  assert.equal(h.quest.complete(p), false);
-  assert.deepEqual(p.xp, [[core.Skill.CRAFTING.getIndex(), 1000]]);
-  h.tick(2);
-  clean(p);
-  h.namedNpcs.get('Talia')['Talk-to']({ player: p, npcId: N.TALIA_2 });
-  assert.equal(transcripts.at(-1).variant, 'post-quest-dialogue');
 });
 
 test('issue 4383: the quest leaves west Varrock, the Grand Exchange and Barbarian Village to a PvP world', () => {
