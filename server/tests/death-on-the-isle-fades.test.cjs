@@ -84,6 +84,17 @@ for (const loss of ["admission", "sword"]) test(`the final fade rechecks ${loss}
 const TALK = (name) => [X.TALKS[name][0], X.TALKS[name][1], X.TALKS[name][2]];
 /** A click on a loc; its fade is read tick by tick. */
 const press = (id, [x, y]) => (f) => X.send(f, { type: "object_option", id, x, y, clickType: 1 });
+test("the staff exit still needs the held gear when it moves", async t => {
+  const f = actor(t, X.TALKS["the head butler"][0]);
+  await toFade(f, inVilla, ["Yes."]);
+  const tile = at(f);
+  tick(f, 2);
+  f.player.setAttribute("death-on-the-isle:held-gear", null);
+  tick(f, 6);
+  assert.deepEqual(at(f), tile);
+  assert.equal(f.player.getMovementQueue().isMovementBlocked(), false);
+});
+
 const inVilla = async (f) => {
   await X.readThrough(f, X.TALKS["the head butler"][1], ["I am."]);
   f.player.moveTo(new core.Location(1427, 2920, 0));
@@ -97,6 +108,7 @@ const FADES = {
   "into the villa": [...TALK("the head butler"), 14, [1434, 2934, 0], 3],
   "out by the staff entrance": [TALK("the head butler")[0], inVilla, ["Yes."], 14, [1426, 2919, 0], 3],
   "the arrest": [...TALK("the man on the floor"), 20, [1438, 2938, 0], 3],
+  "out of the room": [...TALK("the man on the floor"), 22, [1438, 2940, 0], 3, 2],
   "everyone upstairs": [...TALK("the evidence"), 28, null, 3],
   "Adala escorted away": [{ stage: 32, at: X.TOP, flags: X.ASKED }, X.toActor("Hutza"), [], 33, null, 3],
   "the others leave": [{ stage: 32, at: X.TOP, flags: X.ASKED }, X.toActor("Hutza"), [], 34, null, 3, 2],

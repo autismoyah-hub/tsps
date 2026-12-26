@@ -144,5 +144,7 @@ module.exports = function createTalks(api, page) {
     if (talk?.owner === owner) end(player, talk);
   }
 
-  return { play, carried, cancel, settled, busy, covered, during, here, endsAt, hold, check, windowOpened, answered };
+  // A menu clears the manager before dispatching its choice. The transcript still owns the next line.
+  const owner = player => active.get(player)?.owner;
+  return { play, owner, carried, cancel, settled, busy, covered, during, here, endsAt, hold, check, windowOpened, answered };
 };

@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Death on the Isle",
+  "note": "2026-12-26, branch fix/death-on-the-isle-rsprox-parity: The Head Butler takes the player's things on the tick of the move (rsprox.net 1695 t6036-6040). The case file comes with the move to 1438,2940, out of the room (1695 t6272; rsprox.com f56c6e47712843e9a9e87cd26aec2db0 t1115).",
+  "implementedIn": [
+    "server/plugins/quests/quests/DeathOnTheIsle.Quest.js"
+  ]
+}

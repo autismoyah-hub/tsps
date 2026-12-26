@@ -261,6 +261,7 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
   const WINDOW_OUTSIDE = new Location(1401, 2966, 0);
   const WINDOW_INSIDE = new Location(1401, 2967, 0);
   const INSIDE_PARTY = new Location(1434, 2934, 0);
+  const ROOM_OUTSIDE = new Location(1438, 2940, 0);
   const ROOM_INSIDE = new Location(1438, 2938, 0);
   const TOP_FLOOR = new Location(1444, 2935, 2);
   // Capture 1695: the cellar instance lands at 13781,673; clue locs 55380/55383 and
@@ -614,7 +615,7 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
     letGo(player);
     const current = player.getPacketSender().getSubInterfaceAt(FADE_SLOT);
     if (current?.groupId === FADE_GROUP && current !== clearing.get(player)) return;
-    const scene = { here: Talk.here(player), owner: player.getDialogueManager().getOwner() };
+    const scene = { here: Talk.here(player), owner: Talk.owner(player) ?? player.getDialogueManager().getOwner() };
     const step = (ticks, run) => Scenes.later(player, ticks, () => { if (fading.get(player) === scene && inFade(player)) run(); });
     scene.eligible = eligible;
     scene.stage = stageOf(player);
@@ -628,8 +629,11 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
       scene.hold = player.getMovementQueue().getBlockMovementGeneration();
     });
     step(changeTick, () => {
-      if (move() === false) return letGo(player);
+      // The move itself can consume the admission or held gear and refresh equipment interfaces.
       scene.eligible = null;
+      scene.moving = true;
+      if (move() === false) return letGo(player);
+      scene.moving = false;
       scene.stage = stageOf(player);
       scene.here = Talk.here(player);
       Talk.carried({ player });
@@ -655,7 +659,7 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
   }
 
   function coverFade({ player }) {
-    if (player) inFade(player);
+    if (player && !fading.get(player)?.moving) inFade(player);
   }
 
   /** The player was taken out of a fade, or something else opened over it: nothing more of it comes. */
@@ -1595,20 +1599,24 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
   // Quest NPC hand-outs / teleports
   // ==========================================================================
 
+  /** The Head Butler takes everything and the player goes in, all in the dark (rsprox.net 1695 t6036-6040). */
   function enterVilla(player) {
-    if (stageOf(player) < 12) return;
-    if (!ownGear(player)) {
-      // The Head Butler takes everything: closing a window (Guide prices) puts what it holds back in the inventory.
-      if (player.getInterfaceId?.() > 0) player.getPacketSender().sendInterfaceRemoval();
-      const blank = container => container.getItems().map(() => [-1, 0, null]);
-      const equipment = blank(player.getEquipment());
-      equipment[Equipment.BODY_SLOT] = [UNIFORM_TOP_VILLA, 1, null];
-      equipment[Equipment.LEG_SLOT] = [UNIFORM_BOTTOM_VILLA, 1, null];
-      equipment[Equipment.HEAD_SLOT] = [MASKS[maskAssignment(player) - 1], 1, null];
-      equipment[Equipment.WEAPON_SLOT] = [VILLA_TRAY, 1, null];
-      swapGear(player, GEAR_ATTRIBUTE, VILLA_GEAR_ATTRIBUTE, { inventory: blank(player.getInventory()), equipment });
-    }
-    fadeMove(player, () => { if (stageOf(player) < STAGE_ENTERED) quest.setStage(player, STAGE_ENTERED); player.moveTo(INSIDE_PARTY); });
+    if (stageOf(player) < 12 || Talk.covered(player)) return;
+    fadeMove(player, () => {
+      if (!ownGear(player)) takeGear(player);
+      if (stageOf(player) < STAGE_ENTERED) quest.setStage(player, STAGE_ENTERED);
+      player.moveTo(INSIDE_PARTY);
+    }, null, { eligible: () => stageOf(player) >= STAGE_ENTERED || wearingUniform(player) });
+  }
+
+  function takeGear(player) {
+    const blank = container => container.getItems().map(() => [-1, 0, null]);
+    const equipment = blank(player.getEquipment());
+    equipment[Equipment.BODY_SLOT] = [UNIFORM_TOP_VILLA, 1, null];
+    equipment[Equipment.LEG_SLOT] = [UNIFORM_BOTTOM_VILLA, 1, null];
+    equipment[Equipment.HEAD_SLOT] = [MASKS[maskAssignment(player) - 1], 1, null];
+    equipment[Equipment.WEAPON_SLOT] = [VILLA_TRAY, 1, null];
+    swapGear(player, GEAR_ATTRIBUTE, VILLA_GEAR_ATTRIBUTE, { inventory: blank(player.getInventory()), equipment });
   }
 
   /** The villa and its theatre, and the cellars below both. */
@@ -1666,7 +1674,7 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
       Scenes.end(player, false, { release: false });
       swapGear(player, VILLA_GEAR_ATTRIBUTE, GEAR_ATTRIBUTE);
       player.moveTo(HEAD_BUTLER_TILE);
-    });
+    }, null, { eligible: () => ownGear(player) });
   }
 
   function accusationActor(player, id) {
@@ -1921,11 +1929,12 @@ module.exports = function registerDeathOnTheIsleQuest(api) {
         });
         return;
       case "YgkOvV":
-        // 1106 tick 6296 (1695 tick 6272): the case file comes in a fade that moves only the guards.
+        // The case file comes in a fade, which leaves the player outside the room (rsprox.net 1695 t6272, f56c6e47712843e9a9e87cd26aec2db0 t1115).
         fadeStep(event, () => {
           // Given once: with no room it lies by the player.
           if (!hasItem(player, CASE_FILE)) player.getInventory().forceAdd(player, new api.core.Item(CASE_FILE, 1));
           if (stageOf(player) < STAGE_CELLAR_DONE) quest.setStage(player, STAGE_CELLAR_DONE);
+          player.moveTo(ROOM_OUTSIDE);
         });
         return;
       case "saoG_F":
