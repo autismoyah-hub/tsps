@@ -1,0 +1,228 @@
+// Run after `yarn build`: node --test tests/heroes-quest-parity.test.cjs
+//
+// Heroes' Quest against its public normal-world recordings of revision 243 on rsprox.com, cited by their first three letters.
+// docs/quests/heroes-quest/README.md has the table of them.
+// Real Player, PlayerSession and ClientConnection, plugins, cache and map: clicks are packets, ticks are World.process's.
+require("./helpers/clean-hook-log.cjs");
+const assert = require("node:assert/strict");
+const { before, after, test } = require("node:test");
+const h = require("./quest-capture-harness.cjs");
+
+const PHOENIX = 1, BLACK_ARM = 2, GANG = "shield-of-arrav.gang";
+const FAR = [3222, 3218, 0];
+const MAIN_MODAL = (161 << 16) | 16, CHAT_MODAL = (162 << 16) | 568;
+const NPC = {
+  ACHIETTIES: [4923, [2904, 3511, 0]], STRAVEN: [5212, [3246, 9780, 0]], ALFONSE: [4920, [2793, 3189, 0]], CHARLIE: [4921, [2795, 3191, 0]],
+  GERRANT: [2891, [3014, 3225, 0]], KATRINE: [5210, [3186, 3385, 0]], GRUBOR: [4916, [2812, 3171, 0]], TROBERT: [4917, [2808, 3171, 0]],
+  GARV: [4915, [2776, 3185, 0]], GRIP: [4919, [2774, 3192, 0]],
+};
+
+let I, core;
+before(async () => {
+  h.key = "heroes_quest";
+  await h.setup([[2904, 3511], [3246, 9780], [2793, 3189], [3014, 3225], [3186, 3385], [2812, 3171], [3222, 3218], [2849, 3386]], { definitions: true });
+  core = h.core;
+  I = core.ItemIdentifiers;
+});
+after(() => h.teardown());
+
+const count = (f, id) => f.player.getInventory().getAmount(id);
+const give = (f, id, amount = 1) => f.player.getInventory().add(new core.Item(id, amount), false);
+const slotOf = (f, id) => f.player.getInventory().getSlotForItemId(id);
+const chatbox = (f) => f.player.getPacketSender().getChatboxGroupId();
+const texts = (f) => f.messages.filter((m) => m.type === undefined).map((m) => String(m.text))
+  .filter((text) => !text.startsWith("You have unlocked a new music track") && text !== "Oh dear, you are dead!");
+const clear = (f) => { f.calls.length = 0; f.messages.length = 0; f.animations.length = 0; };
+/** The tile a talk is had from: Straven's is 138 t223's. */
+const beside = ([id, [x, y, z]]) => [x, id === NPC.STRAVEN[0] ? y + 1 : y - 1, z];
+
+function actor(t, { at, stage = 0, gang = PHOENIX, items = [], level = 70, attributes = {} } = {}) {
+  const f = h.actor(t, { at, stage, done: ["shield_of_arrav", "lost_city", "merlins_crystal", "dragon_slayer_i", "druidic_ritual"],
+    attributes: { [GANG]: gang, [h.QuestRuntime.QUEST_POINTS_ATTRIBUTE]: 60, ...attributes } });
+  f.player.setAttribute(GANG, gang);
+  const skills = f.player.getSkillManager(), { Skill } = core;
+  for (const skill of [Skill.COOKING, Skill.FISHING, Skill.MINING, Skill.HERBLORE, Skill.MAGIC, Skill.HITPOINTS]) {
+    skills.setMaxLevels(skill, level);
+    skills.setCurrentLevel(skill, level, false);
+  }
+  for (const id of items) give(f, id);
+  clear(f);
+  return f;
+}
+
+const BLACK_ARMOUR = () => [[core.Equipment.HEAD_SLOT, I.BLACK_FULL_HELM], [core.Equipment.BODY_SLOT, I.BLACK_PLATEBODY], [core.Equipment.LEG_SLOT, I.BLACK_PLATELEGS]];
+const dress = (f) => { for (const [slot, id] of BLACK_ARMOUR()) f.player.getEquipment().setItem(slot, new core.Item(id, 1)); };
+
+// --- A talk its player has left ------------------------------------------------------------------------
+
+/** Every step of a talk that changes something: who, gang, stage, what is carried, the line or menu it hangs on, the menus before it, its own answer. */
+const STEPS = [
+  ["the start", "ACHIETTIES", PHOENIX, 0, [], "The three items required for entrance are", ["Yes."]],
+  ["Straven's password", "STRAVEN", PHOENIX, 1, [], "Use the secret word 'gherkin'"],
+  ["Alfonse's wink", "ALFONSE", PHOENIX, 2, [], "Hmmmm Gherkins eh?", ["Do you sell Gherkins?"]],
+  ["Charlie's side entrance", "CHARLIE", PHOENIX, 3, [], "a little assistance.", ["I'm looking for a gherkin...", "I want to steal Scarface Pete's candlesticks."]],
+  ["the candlestick", "STRAVEN", PHOENIX, 5, ["PETES_CANDLESTICK"], "Aww, go on then."],
+  ["the spare armband", "STRAVEN", PHOENIX, 6, [], "Lucky for you I have a spare."],
+  ["Gerrant's slime", "GERRANT", PHOENIX, 1, [], "Gerrant searches around a bit.", ["I want to find out how to catch a lava eel."]],
+  ["the hand-in", "ACHIETTIES", PHOENIX, 6, ["FIRE_FEATHER", "LAVA_EEL", "THIEVES_ARMBAND"], "Congratulations! You have completed"],
+  ["Katrine's errand", "KATRINE", BLACK_ARM, 1, [], "Is there any way I can get the rank of master thief?", [], "Is there any way I can get the rank of master thief?"],
+  ["Grubor's password", "GRUBOR", BLACK_ARM, 7, [], "Four leaved clover.", [], "Four leaved clover."],
+  ["Trobert's papers", "TROBERT", BLACK_ARM, 8, [], "I volunteer to undertake that mission!", ["So can you help me get Scarface Pete's candlesticks?"], "I volunteer to undertake that mission!"],
+  ["Garv's leave", "GARV", BLACK_ARM, 9, ["ID_PAPERS"], "You'd better come in then."],
+  ["the papers for Grip", "GRIP", BLACK_ARM, 10, ["ID_PAPERS"], "Right here sir!"],
+  ["Grip's key", "GRIP", BLACK_ARM, 10, ["ID_PAPERS"], "Grip hands you a key.", ["So what do my duties involve?", "Anything I can do now?"]],
+  ["Katrine's hand-in", "KATRINE", BLACK_ARM, 12, ["PETES_CANDLESTICK"], "Well, I guess this just about ranks as good enough!"],
+];
+
+/** What the quest keeps of the player: stage, pack, experience, and what it has told them. */
+const SUPPLIES = () => [I.LAW_RUNE, I.AIR_RUNE, I.FIRE_RUNE, I.VARROCK_TELEPORT];
+function kept(f) {
+  return {
+    stage: h.stage(f),
+    pack: f.player.getInventory().getItems().filter((item) => item?.getId() > 0 && !SUPPLIES().includes(item.getId())).map((item) => `${item.getId()}x${item.getAmount()}`).sort(),
+    xp: f.player.getSkillManager().getExperience(core.Skill.ATTACK),
+    told: texts(f),
+  };
+}
+
+/** Plays the talk up to the step's line, box or menu. */
+async function reach(t, [, who, gang, stage, items, at, picks = []]) {
+  const f = actor(t, { at: beside(NPC[who]), gang, stage, items: items.map((name) => I[name]) });
+  if (gang === BLACK_ARM) dress(f);
+  const npc = h.spawn(f, ...NPC[who]), queue = [...picks];
+  await h.talk(f, npc);
+  for (let i = 0; ; i++) {
+    const line = h.shown(f);
+    assert.ok(line && i < 60, `the talk ended before "${at}"`);
+    if (line.text.includes(at)) break;
+    if (line.who === "menu") await h.choose(f, queue.shift());
+    else await h.continueLine(f);
+  }
+  clear(f);
+  return { f, npc };
+}
+const goOn = (f, pick) => (pick ? h.choose(f, pick) : h.continueLine(f));
+
+const WAYS_OUT = {
+  "moved away": (f) => f.player.moveTo(new core.Location(...FAR)),
+  dead: (f) => { f.player.setHitpoints(0); f.player.appendDeath(); },
+  "in a forced move": (f) => {
+    const { ForceMovement, Location } = core;
+    f.player.setForceMovement(new ForceMovement(f.player.getLocation().clone(), new Location(1, 0), 0, 60, 1, 819));
+  },
+  "casting a teleport": async (f) => {
+    for (const [id, amount] of [[I.LAW_RUNE, 1], [I.AIR_RUNE, 3], [I.FIRE_RUNE, 1]]) give(f, id, amount);
+    await f.connection.dispatch([{ type: "widget_action", widgetId: (218 << 16) | 26, groupId: 218, childId: 26, buttonNum: 1 }]);
+    f.connection.processTurnPackets();
+    assert.equal(f.player.isTeleportingReturn(), true, "the cast has begun");
+  },
+  "breaking a teleport tablet": async (f) => {
+    give(f, I.VARROCK_TELEPORT);
+    await f.connection.dispatch([{ type: "inventory_action", widgetId: 149 << 16, slot: slotOf(f, I.VARROCK_TELEPORT), itemId: I.VARROCK_TELEPORT, option: "Break" }]);
+    f.connection.processTurnPackets();
+    assert.equal(f.player.isTeleportingReturn(), true, "the tablet is broken");
+  },
+  "logged out": (f) => {
+    h.PM.emitPlayerLogout({ player: f.player, username: f.player.getUsername() });
+    f.player.setRegistered(false);
+  },
+};
+
+for (const step of STEPS) {
+  test(`a talk left behind: ${step[0]}`, async (t) => {
+    const { f } = await reach(t, step);
+    const was = kept(f);
+    await goOn(f, step[7]);
+    if (!step[7]) for (let i = 0; i < 3 && h.shown(f) && h.shown(f).who !== "menu"; i++) await h.continueLine(f);
+    assert.notDeepEqual(kept(f), was, "the step changes something for a player who is there");
+    for (const [way, leave] of Object.entries(WAYS_OUT)) {
+      const { f: g } = await reach(t, step);
+      const before = kept(g);
+      await leave(g);
+      // The client's click is on its way as the player goes: the box it answers is the one that was up.
+      if (h.shown(g)) await goOn(g, step[7]);
+      assert.deepEqual(kept(g), before, way);
+      assert.equal(h.shown(g), null, `${way}: no line, box or menu comes after it`);
+    }
+  });
+}
+
+/** Another feature's lone box, sent as features send one: over whatever is up, with nothing closed first. */
+const LONE_BOXES = {
+  229: (f) => core.StatementDialogue.send(f.player, "Something else entirely."),
+  193: (f) => core.ItemStatementDialogue.send(f.player, I.BRONZE_DAGGER, "Something else entirely."),
+  231: (f) => new core.NpcDialogue(0, NPC.GERRANT[0], "Something else entirely.").send(f.player),
+  217: (f) => core.PlayerDialogue.send(f.player, "Something else entirely.", 588),
+};
+const mounted = (f, target) => f.player.getPacketSender().getSubInterfaceAt(target)?.groupId;
+/** Windows, opened by the calls features open them with: how, and whether it is still there. */
+const WINDOWS = {
+  "the bank": [(f) => f.player.getBank(0).open(), (f) => f.player.getInterfaceId() === 12 && mounted(f, MAIN_MODAL) === 12],
+  "a main modal": [(f) => f.player.getPacketSender().sendSubInterface(MAIN_MODAL, 259, 0), (f) => mounted(f, MAIN_MODAL) === 259],
+  "a creation menu": [(f) => f.player.getPacketSender().sendCreationMenu(new core.CreationMenu("How many?", [I.BRONZE_DAGGER], { execute() {} })),
+    (f) => mounted(f, CHAT_MODAL) === 270 && f.player.getCreationMenu() !== null],
+  "an amount prompt": [(f) => {
+    f.player.setEnteredAmountAction({ execute() {} });
+    f.player.getPacketSender().sendEnterAmountPrompt("How many?");
+  }, (f) => f.player.getEnteredAmountAction() !== null],
+  "a name prompt": [(f) => {
+    f.player.setEnteredSyntaxAction({ execute() {} });
+    f.player.getPacketSender().sendEnterInputPrompt("What name?");
+  }, (f) => f.player.getEnteredSyntaxAction() !== null],
+};
+
+/** The client's answer to the box or menu that is up now, for whatever is up by then. */
+function answerNow(f, pick) {
+  const group = chatbox(f);
+  const packet = pick
+    ? { type: "dialogue_continue", widgetId: h.MultiChatboxPrompt.OPTIONS_WIDGET_ID, childIndex: h.MultiChatboxPrompt.getPending(f.player).options.indexOf(pick) + 1 }
+    : { type: "dialogue_continue", widgetId: (group << 16) | ([231, 217].includes(group) ? 5 : group === 229 ? 4 : 0), childIndex: -1 };
+  return async (sameTurn) => {
+    await f.connection.dispatch([packet], sameTurn);
+    if (!sameTurn) h.tick(f);
+  };
+}
+
+for (const step of STEPS) {
+  test(`another's box or window over a talk ends it and stays: ${step[0]}`, async (t) => {
+    for (const [group, open] of Object.entries(LONE_BOXES)) {
+      for (const later of [0, 1]) {
+        const { f } = await reach(t, step);
+        const before = kept(f), label = `${group}, ${later} ticks later`;
+        open(f);
+        h.ticks(f, later);
+        assert.equal(chatbox(f), Number(group), `${label}: it is up`);
+        await answerNow(f)(later === 0);
+        assert.deepEqual({ ...kept(f), told: [] }, { ...before, told: [] }, `${label}: nothing comes of it`);
+        assert.equal(h.shown(f), null, `${label}: the talk is over`);
+        assert.deepEqual(f.calls.filter((c) => c.name === "sendInterfaceRemoval"), [], label);
+      }
+    }
+    for (const [window, [open, isUp]] of Object.entries(WINDOWS)) {
+      for (const later of [0, 1]) {
+        const { f } = await reach(t, step);
+        const before = kept(f), label = `${window}, ${later} ticks later`, answer = answerNow(f, step[7]);
+        open(f);
+        h.ticks(f, later);
+        await answer(later === 0);
+        assert.deepEqual({ ...kept(f), told: [] }, { ...before, told: [] }, `${label}: nothing comes of it`);
+        assert.equal(h.shown(f), null, `${label}: the talk is over`);
+        assert.equal(isUp(f), true, `${label}: it is still there`);
+      }
+    }
+  });
+}
+
+test("a shop opened from a talk stays open: Gerrant's and Alfonse's", async (t) => {
+  const { ShopDefinitionLoader } = require("../dist/game/definition/loader/impl/ShopDefinitionLoader");
+  new ShopDefinitionLoader().load();
+  core.ShopManager.initialize();
+  for (const [who, stage, pick] of [["GERRANT", 1, "Let's see what you've got then."], ["ALFONSE", 2, "Yes please."]]) {
+    const { f } = await reach(t, ["", who, PHOENIX, stage, [], pick]);
+    await h.choose(f, pick);
+    for (let i = 0; i < 4 && h.shown(f); i++) await h.continueLine(f);
+    h.ticks(f, 2);
+    assert.ok(f.player.getShop?.() ?? f.player.getInterfaceId() > 0, `${who}'s shop is open`);
+    assert.equal(h.shown(f), null);
+  }
+});
