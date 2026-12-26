@@ -80,7 +80,7 @@ A creature's own idea is worth more than a real move laid on it. Three of ours w
 
 1. **Keep his own poses and the pace of the blow.** Cut only the dead time: at most 6 cycles before he moves, 8 to 10 down after the blow. 60 to 64 cycles in all.
 2. **The body does it, not the arm.** Read a real one of the same build and go as far, in shares of the shoulder's height: hips .2 to .3 up and down (sink, rise, drop), .3 forward, a foot lifted .15 to .3 and set down .2 to .35 ahead WITH the blow, chest turned 75 to 95 degrees. Ours had .07, .16, .02 and 55 to 75.
-3. **While he waits, something goes on:** cloth, free arm, ears 2 to 5 cycles behind what carries them, hips one ahead. IN the blow nothing trails, or it goes soft.
+3. **While he waits, something goes on** (in a short attack; in a warning he stands still, point 10)**:** cloth, free arm, ears 2 to 5 cycles behind what carries them, hips one ahead. IN the blow nothing trails, or it goes soft.
 4. **After the hit it swings on:** trunk 7 to 8 degrees down and back within 17 cycles, a load on its chain longer. It lies ON the ground: hands and load keep their height when the hips sink.
 
 Points 1, 3, 4 alone: 0 of 24 beside a real one. With point 2: 24 of 24 beside the old one, 8 of 24 beside the real one.
@@ -92,6 +92,7 @@ Points 1, 3, 4 alone: 0 of 24 beside a real one. With point 2: 24 of 24 beside t
 7. **On four legs** a step of .45, less lag behind; chest and fore paw carry the blow, a real bear's hips hardly move. **Without legs** what carries the rest draws back and falls in; hands that stand stay, the others land together.
 8. **A death keeps its rests.** The hold at the top of the yawn, the pauses between the slices: taken out, 5 of 8 and 1 of 8. Quicken the falls between them (Gravel's troll: 14 of 16).
 9. **Ask twice before you believe a 7 of 8.** Two of them came back as 3 of 8, the same clip.
+10. **A warning and its blow are one movement, and another one than a short attack.** Measure and make them together: `osrs.py motion X swipe_warn+swipe`, `osrs.py struck X swipe_warn+swipe --out DIR`. While he warns he stands dead still (point 3 does not hold here: creeping, breathing, a foot peeling off: 0 of 9), after the blow he stays down as long as he did; hips, step and turn come in the fall alone, foot and hips go back together. Look with `pair .. --from`, shortly before the blow, or a step looks like a slide. Run `check` over it before you ask: short legs put toes into the floor and no judge said so. Ask every one: of eight made this way four were taken (15, 15, 15 of 16, 12 of 12), four not (3, 4, 5, 5 of 8). If only the joint shows: `--join 24`.
 
 ## A special: `onto`
 

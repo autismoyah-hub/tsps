@@ -108,11 +108,29 @@ class Asset:
 
     # ---- clips, ours or the game's
     def clip(self, name):
-        """-> dict(lengths, frames [(frame, base)], loop, seq) for one clip."""
+        """-> dict(lengths, frames [(frame, base)], loop, seq) for one clip. `warn+hit`: clips played one after the other, as ONE movement (`joints`: the cycles where they meet); `warn:90+hit`: the first is broken off after 90 cycles, as a fight does."""
+        if '+' in name:
+            P = [(n, self.clip(n), int(c or 0)) for n, _, c in (x.partition(':') for x in name.split('+'))]; L, F, at = [], [], [0]
+            for n, c, cut in P:
+                l = list(c['lengths']); f = list(c['frames'])
+                if cut: s = [sum(l[:i]) for i in range(len(l))]; f = [x for x, t in zip(f, s) if t < cut]; l = [min(x, cut - t) for x, t in zip(l, s) if t < cut]; l[-1] += cut - sum(l)          # shorter than its time: he would stand idle; measured as if he waited in his last pose
+                L += l; F += f; at.append(at[-1] + sum(l))
+            return {**P[0][1], 'lengths': L, 'frames': F, 'loop': 0, 'joints': at[1:-1], 'parts': [n for n, *_ in P]}
         if name not in self.d['clips']: raise SystemExit(f'{self.dir}: no clip called {name} in "clips" of asset.json; it names {", ".join(self.d["clips"]) or "none"}' + (lambda L: f'. Compiled in clips/: {", ".join(L)}: "clips": {{"{L[0]}": "clips/{L[0]}", ..}}' if L else '')(sorted(q.parent.name for q in (self.dir / 'clips').glob('*/seq.dat'))))
         c = self.d['clips'][name]
         if not isinstance(c, int) and not (self.dir / c / 'seq.dat').exists(): raise SystemExit(f'{self.dir}: no clip at {c}. Build it, or take it out of asset.json')
         return read_clip(c if isinstance(c, int) else self.dir / c)
+
+
+def plays(clips, name, a=None):
+    """The sequence of a clip for stage.npc: its number, or for `warn+hit` [(number, cycle it starts at)]. clips: what Asset.place gave."""
+    if '+' not in name: return clips[name]
+    return [(clips[n], t) for n, t in zip(a.clip(name)['parts'], [0, *a.clip(name)['joints']])]
+
+
+def chains(a):
+    """The warnings of a piece with their blows, `X_warn+X`; or as asset.json says, "chains": ["warn+slam", "swing_warn+swung"]."""
+    c = a.d['clips']; return list(a.d.get('chains') or [f'{n}+{b}' for n in c for b in [n.removesuffix('_warning').removesuffix('_warn')] if b != n and b in c])
 
 
 def bone_clip(anim, base, s, holds, start=0):

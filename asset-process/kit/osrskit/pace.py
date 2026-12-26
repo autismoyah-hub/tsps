@@ -57,6 +57,7 @@ def table():
 def kind_of(clip):
     """attack, walk, death or special from a clip's name; None for what has no real ones here (idle, block, warnings, the parts of a longer one)."""
     n = clip.lower()
+    if '+' in n: return 'special'          # a warning and its blow: from the stand to the stand, like the 57 real specials
     if any(w in n for w in ('warn', 'idle', 'stand', 'loop', 'block', 'hit', 'recover', 'asleep', 'wake', 'full')): return None
     return next((k for k in ('walk', 'death', 'attack', 'special') if n.startswith(k)), 'walk' if n.startswith('run') else None)
 
@@ -79,7 +80,7 @@ def lines(a, clip, whole=False):
     """What `check` (whole: `motion`) says of one clip of the piece a: a list of lines, empty when it has nothing to say."""
     from .moments import shown
     kind = kind_of(clip)
-    if a.d['kind'] != 'creature' or not kind or clip not in a.d['clips']: return []
+    if a.d['kind'] != 'creature' or not kind or any(n.split(':')[0] not in a.d['clips'] for n in clip.split('+')): return []
     m, c = a.body(), a.clip(clip)
     if len(c['lengths']) < 3: return []
     r = read(m, c, a.d['scale'], a.d.get('feet')); s = shown(m, c); r.update(step=s['step'], bend=s['bend']); b = beside(r, kind, a.d.get('size', 1)); f = lambda k, v: f'{v:.0f}' if k in ('cycles', 'start', 'rest') else f'{v:.3f}' if k in ('speed', 'fastest') else f'{v:.2f}'
@@ -88,7 +89,18 @@ def lines(a, clip, whole=False):
     if b['out']:
         far = f'outside in {len(b["out"])} of {len(b["rows"])}; so are {b["as_odd"]:.0%} of the real ones' + (': RARE, look at it' if b['as_odd'] <= .1 else '')
         out.append('   ' + far if whole else f'{head}, outside nine in ten: ' + '; '.join(map(say, b['out'])) + f' ({far})')
+    if '+' in clip: out = [l for l in out if whole] + seams(a, clip, whole)          # how long a warning lasts and rests is the fight's own: only told when asked
     if kind == 'attack' and b['jerks']: out.append(f'{clip} GOES IN JERKS: at rest for {r["still"]:.0%} of its time, {r["burst"]:.0%} of its way in the fastest tenth; {b["jerky"]:.0%} of real attacks do both, and the old ones of ours that every judge found. Do not spread the time (0 of 12: the blow goes soft): keep his own poses and the pace of the blow, take the dead time out before and after, let hips, step and turn go as far as real ones do (craft/motion.md, `Mending an old attack`)')
+    return out
+
+
+def seams(a, clip, whole=False):
+    """Where the parts of `warn+hit` meet: how far the body jumps from the last pose of the one to the first of the other, beside its largest step from key to key within half a second around it. Shares of the body's spread."""
+    from .check import poses
+    m, c = a.body(), a.clip(clip); u, w = weights(m); K = [np.asarray(p, float)[u] for p in poses(m, c)]; G = math.sqrt(float(w @ ((K[0] - w @ K[0]) ** 2).sum(1))); go = np.array([0.] + [float(w @ np.linalg.norm(b - a_, axis=1)) / G for a_, b in zip(K, K[1:])]); t = np.cumsum([0, *c['lengths'][:-1]]); out = []
+    for j, (x, y) in zip(c['joints'], zip(c['parts'], c['parts'][1:])):
+        i = int(np.searchsorted(t, j)); near = [go[k] for k in range(1, len(go)) if k != i and abs(t[k] - j) <= 25]; jump, most = float(go[i]), max(near or [0.]); bad = jump > .05 and jump > 1.5 * most
+        if bad or whole: out.append(f'{clip}: where {x} ends and {y} begins (cycle {j}) he goes {jump:.2f} of his spread from one key to the next, the largest step near it {most:.2f}' + (': THE JOINT SHOWS, if a fight plays these two one after the other (which it plays: "chains" in asset.json). The last pose of the one is the first of the other: osrs.py struck X a+b --join 24' if bad else ''))
     return out
 
 
@@ -105,4 +117,4 @@ def tones_line(m):
 def said(a):
     """What `check` says of movement and paint."""
     from . import share
-    out = [l for n in a.d['clips'] for l in lines(a, n) + share.lines(a, n)]; t = tones_line(a.body()) if a.d['kind'] == 'creature' else None; return out + ([t] if t else [])
+    from .asset import chains; out = [l for n in [*a.d['clips'], *(chains(a) if a.d['kind'] == 'creature' else [])] for l in lines(a, n) + share.lines(a, n)]; t = tones_line(a.body()) if a.d['kind'] == 'creature' else None; return out + ([t] if t else [])

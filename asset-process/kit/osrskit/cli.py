@@ -22,6 +22,7 @@ look at ours beside the real
   close FOLDER [--at x,up,back] [--zoom 6] [--clip attack --key 3]         one part near by: the heads, ours over the peers', or any point
   motion FOLDER CLIP [PEER SEQ] [--view front34] [--big]                   a clip beside a real one: strip and small film. --big: only the film, large enough to judge by eye (about 640 pixels each), on --spot
   struck FOLDER [CLIP] --out DIR [--hit 34] [--after 32]                    an old attack given a body: his poses, his hit; hips, step and turn as far as real ones go (osrskit/struck.py). Then: pair FOLDER DIR OUT --clip CLIP
+  struck FOLDER swipe_warn+swipe --out DIR [--join 24]                    what a fight plays: a warning and its blow made again as ONE movement, both lengths and the hit untouched; --join: only the joint between them. `motion`, `check` and `pair` take warn+hit too (pair with --from: a little before the blow)
   motion strip NPC SEQ | FOLDER CLIP [OUT.png] [--n 8] [--under SHEET.png]     a clip as its eight telling moments from two sides, with cycles and pace: to work a NEW movement from; --under: those cycles under your painted sheet (craft/motion.md)
   reel FOLDER [CLIP,CLIP] [--views front34,side] [--n 12]                  ours alone: each clip as a strip from each view (reel-CLIP.png), and one small film. reel FOLDER [CLIP,CLIP] --big: one large film from one view (--view), film.webp
   all FOLDER                          everything for a showing: check, both boards, head, reel, walk (some minutes)

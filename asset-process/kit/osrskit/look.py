@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from . import home, stage
-from .asset import Asset, game, read_clip
+from .asset import Asset, game, plays, read_clip
 from .overlay import Overlay
 
 KEYS = ['tris', 'verts', 'inward', 'shells_1pct', 'largest_share', 'open_edges', 'height', 'width', 'length', 'lowest', 'colours', 'colours_90', 'light_p10_50_90',
@@ -137,7 +137,7 @@ def motion(folder, clip, peer=None, peer_seq=None, view='side', n=10, zoom=None,
     peer = peer if peer is not None else first_peer(a); pd = g.npc(peer)
     pseq = peer_seq if peer_seq is not None else pd['animations'][3 if clip == 'walk' else 0]
     mine, his = a.clip(clip), read_clip(pseq); s = stage.Scene(cache)
-    n1, n2 = s.npc(nid, size, clips[clip]), s.npc(peer, pd['size'], pseq)
+    n1, n2 = s.npc(nid, size, plays(clips, clip, a)), s.npc(peer, pd['size'], pseq)
     Tm, Tp = sum(mine['lengths']) or 60, sum(his['lengths']) or 60
     tm = list(range(0, Tm, step)); tp = list(range(0, Tp, step))
     kw = dict(near=size + 3, **(dict(canvas=(640, 600)) if size > 2 else {})); s.shoot('m', view, tm, size, zoom, only=[n1], **kw); s.shoot('p', view, tp, size, zoom, only=[n2], **kw); s.shoot('b', view, [0], size, zoom, only=[], **kw)
@@ -145,7 +145,7 @@ def motion(folder, clip, peer=None, peer_seq=None, view='side', n=10, zoom=None,
     box = stage.union([stage.subject_box(x, bl) for k in 'mp' for x in r[k].values()], 8, bl.size)
     M, P = [r['m'][t].crop(box) for t in tm], [r['p'][t].crop(box) for t in tp]
     pick = lambda X: [X[round(i * (len(X) - 1) / (n - 1))] for i in range(n)] if len(X) >= n else X
-    out = Path(out or home.beside(a.dir, f'motion-{clip}-{view if isinstance(view, str) else "x"}.png'))
+    out = Path(out or home.beside(a.dir, f'motion-{clip.replace("+", "-").replace(":", "-")}-{view if isinstance(view, str) else "x"}.png'))
     lab = [f'OURS\n{clip}\n{Tm} cycles\n{len(mine["lengths"])} keys', f'{pd["name"][:14]}\n{str(g.names("seq").get(pseq, pseq))[:16]}\n{Tp} cycles\n{len(his["lengths"])} keys']; W = max(3, min(n, 2000 // (box[2] - box[0] + 6)))
     M1, P1 = pick(M), pick(P); at = range(0, max(len(M1), len(P1)), W); stage.grid([x for i in at for x in (M1[i:i + W], P1[i:i + W])], out, [x for i in at for x in (lab if i == 0 else ('OURS', pd['name'][:14]))])
     # films side by side on one clock, two loops of the longer
