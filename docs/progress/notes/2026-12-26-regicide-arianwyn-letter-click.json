@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Regicide",
+  "note": "2026-12-26, branch fix/regicide-rsprox-parity: Talk-to on Arianwyn with Lord Iorwerth's message open closes it and goes on with 'I had no idea!', as rsprox.com 8085242c3b824818850ad2ace1237307 shows (t6124-t6125); it used to begin her talk again. The same once the letter has been read and her chat closed (ours)."
+}
