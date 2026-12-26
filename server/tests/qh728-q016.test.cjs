@@ -93,7 +93,8 @@ function player() {
     getAttribute: key => attrs.get(key), setAttribute: (key, value) => attrs.set(key, value), getInventory: () => inventory,
     getEquipment: () => equipment, getPacketSender: () => packet, getDialogueManager: () => manager,
     getSkillManager: () => ({ addExperiences: (skill, amount) => xp.push([skill.getIndex(), amount]), getMaxLevel: () => 99 }),
-    getMovementQueue: () => ({ reset() { return this; }, addSteps(to) { location = to; return this; }, setBlockMovement() { return this; } }),
+    getMovementQueue: () => ({ reset() { return this; }, addSteps(to) { location = to; return this; }, setBlockMovement(value) { p.blocked = value; p.hold = (p.hold ?? 0) + 1; return this; },
+      getBlockMovementGeneration: () => p.hold ?? 0, isMovementBlocked: () => Boolean(p.blocked) }),
     getLocation: () => location, moveTo: to => { location = to; }, getArea: () => area, getPrivateArea: () => area, setArea: value => { area = value; },
     isPlayer: () => true, isNpc: () => false, getAsPlayer: () => p, isRegistered: () => true, getUsername: () => 'q016', getDisplayName: () => 'q016', getIndex: () => p.index,
     setUntargetable: noop, setPositionToFace: noop, performAnimation: noop, sendMessage: value => messages.push(value),
@@ -110,6 +111,14 @@ function player() {
 
 function doti() {
   const h = harness('DeathOnTheIsle'), p = player();
+  const mounts = new Map(), sender = p.getPacketSender();
+  sender.mountSubInterface = (targetUid, groupId, type) => {
+    const mount = { targetUid, groupId, type };
+    mounts.set(targetUid, mount);
+    return mount;
+  };
+  sender.getSubInterfaceAt = uid => mounts.get(uid);
+  sender.closeSubInterfaceMount = mount => mounts.get(mount.targetUid) === mount && mounts.delete(mount.targetUid);
   // The quest starts its talks through the dialogue plugin's own event, so that they have an owner.
   require('../plugins/npcs/NpcDialogues.plugin').register(h.api);
   (h.events['quest:is-complete'] ??= []).push(event => { if (event.key === 'children_of_the_sun') event.complete = true; });
@@ -220,6 +229,7 @@ test('DOTI stage 0 to 50: every captured leg dispatches through the plugin handl
   assert.equal(h.quest.getStage(p), 34, 'theatre transition');
   h.object(p, O.LOOSE_ROCKS_2);
   assert.equal(h.quest.getStage(p), 36, 'cliff path');
+  h.tick(12); // up the rocks
   h.line(p, N.COSTUMER, 'Go ahead.');
   assert.equal(h.quest.getStage(p), 38, 'backstage');
   h.object(p, O.BOOKSHELF_397);

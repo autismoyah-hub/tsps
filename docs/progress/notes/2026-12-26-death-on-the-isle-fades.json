@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Death on the Isle",
+  "note": "2026-12-26, branch fix/death-on-the-isle-rsprox-parity: The quest's fades hold clicks while dark, give the minimap and controls back a tick after the move (rsprox.com f56c6e47712843e9a9e87cd26aec2db0 t1651-1652), and give, move and say nothing to a player who left meanwhile (ours: no public recording leaves one).",
+  "implementedIn": [
+    "server/plugins/quests/quests/DeathOnTheIsle.Quest.js"
+  ]
+}
