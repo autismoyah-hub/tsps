@@ -36,6 +36,11 @@ class Rehearsal(unittest.TestCase):
 
     def far(self, f, tick=9): [q.update(tick=tick) for q in f['attacks']['wide']['timeline'][2:]]; f['attacks']['wide']['ticks'] = tick + 2; f['boss']['clips']['wide_warn'].update(cycles=30 * tick)          # "in close!" said early enough for the farthest tile
 
+    def test_who_was_led_under_him_strikes_on(self):
+        """Found on Desktop-E, 25 December: the answer led under him, the plugin rightly broke off the visitor's own blows, and in the whole fights nobody ever struck again: the attacks of his second half "never came"."""
+        def under(f): self.far(f); f['attacks']['wide']['timeline'][-1]['where'] = dict(beyond=1.6); f['attacks']['late'] = {**copy.deepcopy(f['attacks']['hit']), 'below': .5}; f['order'] = ['wide', 'late', 'run', 'hit']
+        self.assertNotIn('never_came', {r['kind'] for r in self.rows(under)})
+
     def test_a_whole_fight_has_nothing_to_say(self):
         L = self.rows(self.far, w=lambda q: q['spots'].update({'71': 290})); self.assertEqual([r for r in L if R.KIND[r['kind']][0] > 0], []); self.assertIn(('asks_nothing', 'wide'), {(r['kind'], r['attack']) for r in L}); self.assertIn('nothing found', R.table('x', []))
 

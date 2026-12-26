@@ -44,7 +44,7 @@ Copy the first one's layout:
 
 | Folder | In it |
 | --- | --- |
-| `boss/`, `boss/low/` | `build.py`, `clips.py`, `asset.json`, `model.bin`, `clips/`, the boards and reels; `low`: the second form, on the same skeleton and clips |
+| `boss/`, `boss/low/` | `build.py`, `clips.py`, `asset.json`, `model.bin`, `clips/`, the boards and reels; `low`: the second form, on the same skeleton and clips. The fight plays the clips of `boss/`, whichever body he wears, so a clip of the second form is made and listed there too; `check boss` then measures it against the FIRST form's idle and may say "he JUMPS". List it in `low/asset.json` as well, with the second form's idle, and believe `check boss/low` for it |
 | `effects/NAME/` | one folder an attack: `build.py`, `asset.json` with its parts (`warning`, `impact`, `projectile`) |
 | `lair/` | `build.py`, `land.py`, `ensemble.json`, `pieces/`, `room.png` |
 | `drop/`, `pet/` | what he leaves (`craft/gear.md`), the small one (`craft/creature.md`, "Pets") |

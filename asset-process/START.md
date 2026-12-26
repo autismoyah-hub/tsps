@@ -4,7 +4,7 @@
 
 Everything needed to make an original Old School RuneScape style asset and see it in the real game client beside Jagex's own: one method, one chapter per kind of asset, one tool.
 
-1. Needs 64-bit Windows, Python 3.11+, Node.js for fights. Here: `python -m venv ../osrs-venv`, `../osrs-venv/Scripts/activate`, `pip install -r kit/requirements.txt`, `python kit/osrs.py game C:/osrs/cache239` (fetches the game's files, below), then `python kit/osrs.py doctor`.
+1. Needs 64-bit Windows, Python 3.11+, Node.js for fights. Here: `python -m venv ../osrs-venv`, `../osrs-venv/Scripts/activate`, `pip install -r kit/requirements.txt`, `python kit/osrs.py game C:/osrs/cache239` (gets the game's files ready, below), then `python kit/osrs.py doctor`.
 2. Read `METHOD.md`, then the chapters for your kind of asset, in the order of the table below.
 3. Open the worked example, look at its pictures and read its `build.py`. Copy its layout, not its design.
 4. Make a folder of your own outside this one and start at step 1 of the method.
@@ -12,7 +12,7 @@ Everything needed to make an original Old School RuneScape style asset and see i
 **How to read these pages.**
 - `osrs.py X` in a chapter stands for `python kit/osrs.py X`, run from this folder; nothing is written into it (pictures without a whole path go to the scratch folder, `out/`, and it says so), so make yours elsewhere. The chapters for gear, objects, effects and interfaces shorten it further: `gear study` is `python kit/osrs.py gear study`. `python kit/osrs.py help` lists every command; **`osrs.py calls` is one page with the arguments of everything a script of yours may call** (50 KB: `calls skin`, `rig`, `motion`, `effect`, `lair`, `gear`, `window`, `film` are its parts, `calls plant` all about one). A script of your own that imports `osrskit` is started with `osrs.py run SCRIPT.py` and runs in ITS folder.
 - **"Found 3 of 8"** means: of eight judges, each shown four creatures of which one was ours, three picked ours as the one not made by Jagex. Two of eight is chance. The judges are AI models. Their verdict can only say "ready to be shown"; **only the owner accepts an asset**, and so far has accepted none made by this process.
-- `trials/` and `archaeology/` hold the evidence: every test, every verdict of the owner (`W1`), and what was measured of form (`W2`), motion (`W3`), figures and gear (`W4`), scenery, effects and interfaces (`W5`). Open them to check a rule, not to begin. A copy made by `freeze` carries only the trials that a chapter names, without their films and exports; every rule stands in the chapter itself.
+- `trials/` and `archaeology/` hold the evidence: every test, every verdict of the owner (`W1`), and what was measured of form (`W2`), motion (`W3`), figures and gear (`W4`), scenery, effects and interfaces (`W5`). Open them to check a rule, not to begin. `archaeology/` is not in a copy made to be pulled. A copy made by `freeze` carries only the trials that a chapter names, without their films and exports; every rule stands in the chapter itself.
 
 | Kind | Read, in this order | Worked example, and what to take from it |
 | --- | --- | --- |

@@ -43,7 +43,7 @@ README = r"""# Old School RuneScape style assets: how to make them
 One method, a chapter for every kind of asset, worked examples, and one tool that draws your work in the game's own light beside Jagex's.
 {RIGHTS}
 
-You need 64-bit Windows, Python 3.11 or newer, about 2 GB of disk, and Node.js if you make fights. In PowerShell, in this folder (the first line says where the kit draws, for this window; without it that is a folder in your home, one for all copies):
+You need 64-bit Windows, Python 3.11 or newer, about 2 GB of disk, and Node.js if you make fights. If you have just installed one of them, open a new PowerShell window: the old one does not find it. In PowerShell, in this folder (the first line says where the kit draws, for this window; without it that is a folder in your home, one for all copies):
 
     $env:OSRSKIT_SCRATCH = "$PWD/../osrs-scratch"
     python -m venv ../osrs-venv
