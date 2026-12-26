@@ -55,7 +55,7 @@ test("the cave exit: out to Isafdar at (2312,3216) behind the fade, and Idris co
   assert.equal(h.shown(f)?.text, "You exit the cave...");
   for (let i = 0; i < 20 && tile(f)[1] !== 3216; i++) h.tick(f);
   assert.deepEqual(tile(f), [2312, 3216, 0]);
-  for (let i = 0; i < 15 && h.shown(f)?.text !== "Halt human! What are you doing here?"; i++) {
+  for (let i = 0; i < 45 && h.shown(f)?.text !== "Halt human! What are you doing here?"; i++) {
     if (h.shown(f) && h.shown(f).npcId == null) await h.continueLine(f); else h.tick(f);
   }
   assert.equal(h.shown(f)?.text, "Halt human! What are you doing here?");

@@ -36,7 +36,7 @@ const bits = (f) => Number(f.player.getAttribute(BITS)) | 0;
 test("Idris stops the player out of the cave, the rebels shoot him and brief the player (t1087-t1112)", async (t) => {
   const f = actor(t, "exit", { bits: 1 << 1 });
   h.PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername() });
-  for (let i = 0; i < 12 && !h.shown(f); i++) h.tick(f);
+  for (let i = 0; i < 45 && !h.shown(f); i++) h.tick(f);
   assert.equal(h.shown(f)?.text, "Halt human! What are you doing here?");
   assert.equal(near(f, 3414).length, 1, "Idris, owner-spawned");
   await h.continueLine(f);
@@ -62,7 +62,7 @@ test("Idris stops the player out of the cave, the rebels shoot him and brief the
 test("a chat closed mid-ambush: Talk-to on a scout resumes the scene, never another quest's page", async (t) => {
   const f = actor(t, "exit", { bits: 1 << 1 });
   h.PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername() });
-  for (let i = 0; i < 12 && !h.shown(f); i++) h.tick(f);
+  for (let i = 0; i < 45 && !h.shown(f); i++) h.tick(f);
   await h.continueLine(f);
   await h.continueLine(f);
   for (let i = 0; i < 10 && !h.shown(f); i++) h.tick(f);
@@ -91,7 +91,7 @@ for (const [how, leave] of Object.entries(LEAVE)) {
   test(`Idris's challenge never opens after a ${how} in the two ticks before it`, async (t) => {
     const f = actor(t, "exit", { bits: 1 << 1 });
     h.PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername() });
-    for (let i = 0; i < 12 && elvesOf(f).length === 0; i++) h.tick(f);
+    for (let i = 0; i < 45 && elvesOf(f).length === 0; i++) h.tick(f);
     assert.equal(elvesOf(f).length, 1, "Idris has appeared");
     assert.equal(h.shown(f), null, "and has not spoken yet");
     leave(f);
@@ -104,7 +104,7 @@ for (const [how, leave] of Object.entries(LEAVE)) {
   test(`the scouts' part never opens after a ${how} while Idris goes down`, async (t) => {
     const f = actor(t, "exit", { bits: 1 << 1 });
     h.PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername() });
-    for (let i = 0; i < 12 && !h.shown(f); i++) h.tick(f);
+    for (let i = 0; i < 45 && !h.shown(f); i++) h.tick(f);
     await h.continueLine(f);
     await h.continueLine(f);
     assert.equal(h.shown(f), null, "the scouts are shooting");
@@ -119,12 +119,60 @@ for (const [how, leave] of Object.entries(LEAVE)) {
 test("back at the exit after a teleport out of the ambush, Idris comes again", async (t) => {
   const f = actor(t, "exit", { bits: 1 << 1 });
   h.PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername() });
-  for (let i = 0; i < 12 && elvesOf(f).length === 0; i++) h.tick(f);
+  for (let i = 0; i < 45 && elvesOf(f).length === 0; i++) h.tick(f);
   LEAVE.teleport(f);
   h.ticks(f, 6);
   f.player.moveTo(new core.Location(...AT.exit));
-  for (let i = 0; i < 12 && !h.shown(f); i++) h.tick(f);
+  for (let i = 0; i < 45 && !h.shown(f); i++) h.tick(f);
   assert.equal(h.shown(f)?.text, "Halt human! What are you doing here?");
+});
+
+const LEAVE_CAVE = { type: "object_option", id: 4007, x: 2312, y: 9623, clickType: 1 };
+const busy = (f) => f.calls.filter((c) => c.name === "sendVarbit" && c.args[0] === 12393).map((c) => c.args[1]);
+/** Out of the cave at stage 2, up to the tick of the landing. */
+async function comeOut(t) {
+  const f = actor(t, "exit", { bits: 1 << 1 });
+  f.player.moveTo(new core.Location(2314, 9624, 0));
+  h.tick(f);
+  await h.dispatch(f, LEAVE_CAVE);
+  for (let i = 0; i < 10 && tile(f)[1] !== 3216; i++) h.tick(f);
+  assert.deepEqual(tile(f), [2312, 3216]);
+  return f;
+}
+test("Idris comes 33 ticks after the player is out of the cave, and the ambush holds busy to its end (8085 t2138, t2171-t2200)", async (t) => {
+  const f = await comeOut(t);
+  const landed = f.tick;
+  h.ticks(f, 4);
+  await h.continueLine(f);
+  while (elvesOf(f).length === 0 && f.tick < landed + 60) h.tick(f);
+  assert.equal(f.tick - landed, 33);
+  const from = busy(f).length - 1;
+  assert.equal(busy(f).at(-1), 1, "with Idris");
+  for (let i = 0; i < 5 && !h.shown(f); i++) h.tick(f);
+  await h.continueLine(f);
+  await h.continueLine(f);
+  for (let i = 0; i < 10 && !h.shown(f); i++) h.tick(f);
+  for (let i = 0; i < 3; i++) await h.continueLine(f);
+  assert.deepEqual(busy(f).slice(from), [1], "all the way");
+  await h.continueLine(f);
+  assert.deepEqual(busy(f).slice(from), [1, 0], "as the last line is continued");
+  assert.equal(h.stage(f), 3);
+});
+
+test("Idris finds a player who has walked on through Isafdar meanwhile, and nobody who has teleported away", async (t) => {
+  const f = await comeOut(t);
+  h.ticks(f, 6);
+  f.player.setLocation(new core.Location(2290, 3207, 0));
+  for (let i = 0; i < 45 && !h.shown(f)?.npcId; i++) h.tick(f);
+  assert.equal(h.shown(f)?.text, "Halt human! What are you doing here?");
+  const gone = await comeOut(t);
+  h.ticks(gone, 6);
+  await h.continueLine(gone);
+  gone.player.moveTo(new core.Location(3213, 3424, 0));
+  h.ticks(gone, 45);
+  assert.equal(elvesOf(gone).length, 0);
+  assert.equal(h.shown(gone), null);
+  assert.equal(busy(gone).at(-1), 0);
 });
 
 async function stepOver(t, roll) {
