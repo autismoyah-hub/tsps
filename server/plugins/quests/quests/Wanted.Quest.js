@@ -1033,9 +1033,7 @@ module.exports = function registerWantedQuest(api) {
     { npcId: VARROCK_MAGE_NPC_ID, text: "I do indeed. My price for this information is 20 pieces of rune essence.", run: (player) => earnInvestigation(player, MAGE_HINT_ATTRIBUTE, VARBIT_MAGE) },
     { npcId: VARROCK_MAGE_NPC_ID, stage: STAGE_MAGE_DEAL, text: "I have your essences right here", run: (player) => { if (!takeEssencePrice(player)) talks.end(player); } },
     { npcId: VARROCK_MAGE_NPC_ID, stage: STAGE_MAGE_DEAL, text: "Wow, that's some good thinking", run: (player) => { if (magePaid(player)) quest.setStage(player, STAGE_EAST); } },
-    { npcId: SAVANT_NPC_ID, stage: STAGE_HUNT, text: "So I should try a scan here in Canifis?", run: (player) => {
-      if (getPosition(player) === POSITION_CANIFIS) writeVarbit(player, MISSION_VARBIT[MISSION_CANIFIS], 1); // B 167
-    } },
+    { npcId: SAVANT_NPC_ID, stage: STAGE_EAST, text: "So I should try a scan here in Canifis?", run: beginHunt }, // B 167
     { npcId: SAVANT_NPC_ID, text: "I have sent you a duplicate", run: grantLostHat },
     ...["Here, take this Communications Orb", "Very careless of you, what? Here, take another"].map((text) => (
       { npcId: SIR_TIFFY_CASHIEN_NPC_ID, text, run: (player) => { if (!grantCommorbFromTiffy(player)) player.sendMessage(TIFFY_NO_SPACE_TEXT); } })),
@@ -1154,11 +1152,14 @@ module.exports = function registerWantedQuest(api) {
 
   /**
    * Entering Canifis after the mage's lead: Savant's low-level scan call, a tick after the step in
-   * (capture tick 2329, the player on 3457,3484 since tick 2328). The Canifis mission varbit comes
-   * with "So I should try a scan here in Canifis?" (tick 2409; see handleLine).
+   * (capture tick 2329, the player on 3457,3484 since tick 2328).
    */
+  function callFromCanifis(player) {
+    later(player, 1, () => talk(player, SAVANT_NPC_ID, V_SAVANT_CANIFIS_CALL));
+  }
+
+  /** The hunt is on with "So I should try a scan here in Canifis?" (recording 8f6aed1f, tick 167). Left before it, she calls again. */
   function beginHunt(player) {
-    if (quest.getStage(player) !== STAGE_EAST) return;
     quest.setStage(player, STAGE_HUNT);
     setPosition(player, POSITION_CANIFIS);
     setDestination(player, MISSION_CANIFIS);
@@ -1168,7 +1169,7 @@ module.exports = function registerWantedQuest(api) {
       writeVarbit(player, MISSION_VARBIT[mission], 0);
       writeVarbit(player, MISSION_VARBIT[mission] + 1, 0);
     }
-    later(player, 1, () => talk(player, SAVANT_NPC_ID, V_SAVANT_CANIFIS_CALL));
+    writeVarbit(player, MISSION_VARBIT[MISSION_CANIFIS], 1);
   }
 
   /** Unless something has taken or moved the player in the meantime, or is open. */
@@ -1237,7 +1238,7 @@ module.exports = function registerWantedQuest(api) {
     if (Scenes.active(player)) return;
     // Before the hunt the orb only answers (capture ticks 1037-1038 and 2085, wire 8 and 9).
     if (stage === STAGE_EAST && inZone(player, CANIFIS_ZONE)) {
-      beginHunt(player);
+      callFromCanifis(player);
       return;
     }
     if (stage < STAGE_HUNT) {
@@ -1302,9 +1303,7 @@ module.exports = function registerWantedQuest(api) {
       return;
     }
     if (!inZone(player, WHITE_KNIGHTS_CASTLE_ZONE)) {
-      talk(player, SAVANT_NPC_ID, V_SAVANT_PLAYBACK, () => [
-        { type: "call", branch: "gqybR2" },
-      ]);
+      talk(player, SAVANT_NPC_ID, V_SAVANT_PLAYBACK, { select: () => [{ type: "call", branch: "gqybR2" }] });
       return;
     }
     api.sendMultiChatboxPrompt(
@@ -1377,7 +1376,7 @@ module.exports = function registerWantedQuest(api) {
 
   function handleCanifisZoneEnter({ player }) {
     if (!player) return;
-    if (quest.getStage(player) === STAGE_EAST) beginHunt(player);
+    if (quest.getStage(player) === STAGE_EAST) callFromCanifis(player);
   }
 
   function handleLogin({ player }) {

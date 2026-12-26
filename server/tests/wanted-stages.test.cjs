@@ -125,3 +125,55 @@ test("Amik knows nothing of a plan the player has not heard out from Tiffy", asy
   h.ticks(f, 2);
   assert.deepEqual([h.shown(f), h.stage(f)], [null, S.STARTED]);
 });
+
+test("Savant's call from Canifis starts the hunt on its own line; left before it, she calls again", async (t) => {
+  const { CANIFIS, orb, LUMBRIDGE } = require("./helpers/wanted-talks.cjs"), MISSION_CANIFIS = 1065, LINE = "So I should try a scan here in Canifis?";
+  const f = stand({ stage: S.EAST, items: [COMMORB] });
+  t.after(() => f.leave());
+  const enter = () => {
+    f.player.moveTo(new h.core.Location(...LUMBRIDGE));
+    h.ticks(f, 3);
+    f.player.moveTo(new h.core.Location(...CANIFIS));
+    for (let i = 0; i < 6 && !h.shown(f); i++) h.tick(f);
+  };
+  const upTo = async (last) => {
+    for (let i = 0; i < 90; i++) {
+      assert.ok(h.shown(f), "she calls");
+      const { text } = h.shown(f);
+      if (text === last) return;
+      assert.deepEqual([h.stage(f), varbit(f, MISSION_CANIFIS), varbit(f, MAIN)], [S.EAST, 0, 9], text);
+      if (last === null && i === 2) return;
+      await h.continueLine(f);
+    }
+    assert.fail(`never "${last}"`);
+  };
+  enter();
+  await upTo(null);
+  f.player.moveTo(new h.core.Location(...LUMBRIDGE));
+  h.ticks(f, 4);
+  assert.deepEqual([h.shown(f), h.stage(f)], [null, S.EAST]);
+  enter();
+  await upTo(null);
+  f.player.closeInterruptibleInterfaces();
+  h.ticks(f, 3);
+  await orb("Scan")(f);
+  h.ticks(f, 3);
+  await upTo(LINE);
+  assert.deepEqual([h.stage(f), varbit(f, MISSION_CANIFIS), varbit(f, MAIN)], [S.HUNT, 1, 9]);
+  assert.equal(f.player.getAttribute("quest.wanted.mission"), 1);
+});
+
+test("Playback outside the White Knights' Castle: Savant's refusal, and in it the records' menu", async () => {
+  const { orb, CASTLE } = require("./helpers/wanted-talks.cjs");
+  const out = await begin({ stage: S.CONTACTED, items: [COMMORB], start: orb("Playback") });
+  assert.match(h.shown(out).text, /^Our observation records are classified/);
+  await h.continueLine(out);
+  assert.equal(h.shown(out), null);
+  out.leave();
+  const inside = await begin({ stage: S.CONTACTED, at: CASTLE, items: [COMMORB], start: orb("Playback") });
+  assert.equal(h.shown(inside).who, "menu");
+  await h.choose(inside, "Solus Observation Record 1");
+  for (let i = 0; i < 5 && !h.shown(inside); i++) h.tick(inside);
+  assert.equal(h.shown(inside).text, "Lord Daquarius!");
+  inside.leave();
+});
