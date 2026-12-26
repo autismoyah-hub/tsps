@@ -303,6 +303,16 @@ for (const stage of [4, 15]) {
   });
 }
 
+/** The world's tick on which the NPC's death animation plays. */
+function deathBegins(npc, sequence) {
+  const seen = { at: null }, animate = npc.performAnimation.bind(npc);
+  npc.performAnimation = (animation) => {
+    if (animation.getId() === sequence) seen.at ??= core.World.getProcessCycle();
+    return animate(animation);
+  };
+  return seen;
+}
+
 const useOn = (f, item, other) => f.connection.dispatch([{ type: "item_on_player", targetIndex: other.player.getIndex(), itemId: item, slot: slotOf(f, item), widgetId: 149 << 16 }]);
 const floor = (id) => [...core.World.getItems()].filter((item) => item.getItem().getId() === id && !item.isPendingRemoval());
 async function offer(t, id, giver = {}, taker = {}) {
@@ -383,13 +393,13 @@ test("two players play it through: the key, Grip, the keyring, the chest and the
   core.WeaponInterfaceManager.assign(phoenix.player);
   phoenix.player.getSkillManager().setMaxLevels(core.Skill.RANGED, 99).setCurrentLevel(core.Skill.RANGED, 99, false);
   await phoenix.connection.dispatch([{ type: "npc_option", index: grip.getIndex(), clickType: 2 }]);
-  let hit = null, fell = null, ticks = 0;
-  for (; ticks < 90 && fell === null; ticks++) {
+  const dying = deathBegins(grip, 836);
+  let fell = null;
+  for (let i = 0; i < 90 && fell === null; i++) {
     run(1);
-    if (hit === null && grip.getHitpoints() <= 0) hit = ticks;
-    if (keyringOnFloor().length) fell = ticks;
+    if (keyringOnFloor().length) fell = core.World.getProcessCycle();
   }
-  assert.equal(fell - hit, 3, "the keyring three ticks after the last hit (138 t586-589)");
+  assert.equal(fell - dying.at, 2, "the keyring two ticks after his death begins (138 t587-589)");
   assert.equal(h.stage(phoenix), 5, "with stage 5");
   assert.equal(grip.isRegistered(), false, "and he is gone");
   await take(black, keyringOnFloor()[0]); run(4);
@@ -410,4 +420,52 @@ test("two players play it through: the key, Grip, the keyring, the chest and the
   await yes(black, phoenix);
   await take(phoenix, floor(I.PETES_CANDLESTICK)[0]); run(3);
   assert.deepEqual([count(black, I.PETES_CANDLESTICK), count(phoenix, I.PETES_CANDLESTICK)], [1, 1]);
+});
+
+// --- The feather, the gloves and what is heard ----------------------------------------------------------
+
+const equip = (f, bow = true) => {
+  if (bow) {
+    f.player.getEquipment().setItem(core.Equipment.WEAPON_SLOT, new core.Item(I.SHORTBOW, 1));
+    f.player.getEquipment().setItem(core.Equipment.AMMUNITION_SLOT, new core.Item(I.BRONZE_ARROW, 100));
+    core.WeaponInterfaceManager.assign(f.player);
+  }
+  f.player.getSkillManager().setMaxLevels(core.Skill.RANGED, 99).setCurrentLevel(core.Skill.RANGED, 99, false);
+};
+
+for (const [name, id, tile, from, drop, lasts, sequence, deathTicks] of [
+  ["the Entrana firebird's feather (41b t1837-1842)", 4927, [2851, 3377, 0], [2847, 3377, 0], "FIRE_FEATHER", 100, 6812, 5],
+  ["the Ice Queen's gloves (41b t1397-1399, 49e t15936-15938, e97 t19816-19818)", 4922, [2864, 9962, 0], [2860, 9962, 0], "ICE_GLOVES", 200, 836, 2],
+]) {
+  test(`${name}: on the floor that many ticks after the death began, the killer's alone, for ${lasts} ticks`, async (t) => {
+    core.RegionManager.loadMapFiles(tile[0], tile[1]);
+    const f = actor(t, { at: from, stage: 1 });
+    settle(f);
+    equip(f);
+    const npc = h.spawn(f, id, tile);
+    npc.setHitpoints(1);
+    await f.connection.dispatch([{ type: "npc_option", index: npc.getIndex(), clickType: 2 }]);
+    const dying = deathBegins(npc, sequence);
+    let fell = null;
+    for (let i = 0; i < 90 && fell === null; i++) {
+      together(f);
+      if (floor(I[drop]).length) fell = core.World.getProcessCycle();
+    }
+    assert.equal(fell - dying.at, deathTicks);
+    const [item] = floor(I[drop]);
+    assert.deepEqual([item.getOwner(), item.getgoesGlobal(), item.getDespawnDelay()], [f.player.getUsername(), false, lasts]);
+    for (let i = 0; i < 101 && floor(I[drop]).length; i++) together(f);
+    assert.equal(floor(I[drop]).length, lasts === 100 ? 0 : 1);
+    if (lasts > 100) assert.equal(item.getState(), core.GroundItemState.SEEN_BY_PLAYER, "never anyone else's");
+    for (const left of floor(I[drop])) core.ItemOnGroundManager.deregister(left);
+  });
+}
+
+test("what the firebird, the Ice Queen and Grip are heard to do (41b t1339-1397, t1828-1837; 138 t575-587)", () => {
+  const table = require("../data/definitions/npc-combat-sounds.json").npcs;
+  assert.deepEqual([table[4927], table[4922], table[4919]], [
+    { hit: [[834, 0]], attack: [[832, 0]], death: [[833, 0]] },
+    { hit: [[530, 0]], attack: [[2566, 0]], death: [[505, 0]] },
+    { hit: [[22, 0]], death: [[512, 0]] },
+  ]);
 });
