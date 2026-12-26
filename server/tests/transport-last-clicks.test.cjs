@@ -271,6 +271,8 @@ async function click(f, trip, before = () => {}) {
     idle = 0;
     if (before(clicks) === false) return clicks;
     clicks++;
+    // A talk that ends as its player is moved has closed its menu by itself.
+    if (line?.who === "menu" && !h.MultiChatboxPrompt.getPending(f.player)) continue;
     if (!line && picks.length) { await f.connection.dispatch([picks.shift()()]); h.tick(f); continue; }
     if (line?.who !== "menu") { if (line) await h.continueLine(f); else h.tick(f); continue; }
     const wanted = picks.shift();
