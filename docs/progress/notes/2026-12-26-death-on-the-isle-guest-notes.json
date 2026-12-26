@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Death on the Isle",
+  "note": "2026-12-26, branch review/death-on-the-isle-performance-r1: Meeting, asking and questioning the guests, and the body, set their varbits at the recorded line (rsprox.com f56c6e47712843e9a9e87cd26aec2db0 t663 and t1227), not as the talk opens.",
+  "implementedIn": [
+    "server/plugins/quests/quests/DeathOnTheIsle.Quest.js"
+  ]
+}
