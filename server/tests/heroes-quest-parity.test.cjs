@@ -524,3 +524,38 @@ test("a raw lava eel is cooked on a range and nowhere else (41b t999-1002)", asy
   assert.deepEqual([count(f, I.LAVA_EEL), xp() - before], [1, 30]);
   assert.ok(f.messages.some((m) => m.text === "You successfully cook a lava eel."));
 });
+
+/** The chat animation and first words of every chatbox of the recorded talks, in order, read off the recordings' own packets. */
+const RECORDED_TALKS = {
+  "2f8 t152-182": ["ACHIETTIES", 0, [], ["Yes.", "I'll start looking for all those things then."], [
+    [588, "Greetings. Welcome"], [589, "Only the greatest"], [554, "I'm a hero."], [590, "Well, you seem"], [590, "The three items"],
+    [588, "I'll start looking"], [588, "Good luck"]]],
+  "138 t223-244": ["STRAVEN", 1, [], [], [
+    [555, "How would I go"], [588, "Ooh... tricky"], [591, "Well, what some"], [589, "His security"], [589, "Go talk to our man"], [588, "Use the secret word"]]],
+  "138 t366-377": ["ALFONSE", 2, [], ["Do you sell Gherkins?"], [
+    [589, "Welcome to the Shrimp"], [554, "Do you sell Gherkins?"], [568, "Hmmmm Gherkins"]]],
+  "138 t441-487": ["CHARLIE", 3, [], ["I'm looking for a gherkin...", "I want to steal Scarface Pete's candlesticks."], [
+    [614, "Hey! What are you"], [588, "I'm looking for a gherkin"], [568, "Aaaaaah... a fellow"], [588, "I want to steal"], [591, "Ah yes, of course."],
+    [591, "a little assistance."], [591, "Now, at the other side"], [591, "and we can't seem"], [554, "Mind if I check"], [568, "Not at all!"]]],
+  "138 t738-760": ["STRAVEN", 5, ["PETES_CANDLESTICK"], [], [
+    [567, "I have retrieved"], [589, "Hmmm. Not bad"], [554, "So is this enough"], [588, "Hmm..."], [588, "I dunno..."], [589, "Aww, go on then."]]],
+  "41b t567-593": ["GERRANT", 1, [], ["I want to find out how to catch a lava eel."], [
+    [589, "Welcome! You can buy"], [588, "I want to find out"], [557, "Lava eels eh?"], [590, "You know... thinking"], [569, "Aha! Here it is!"]]],
+  "41b t1900-1923": ["ACHIETTIES", 6, ["FIRE_FEATHER", "LAVA_EEL", "THIEVES_ARMBAND"], [], [
+    [588, "Greetings. Welcome"], [588, "How goes thy quest"], [567, "I have all the required"], [590, "I see that you have."], [571, "W-what?"],
+    [590, "I'm sorry, I was just"], [569, "Congratulations! You have"]]],
+};
+for (const [ticks, [who, stage, items, picks, heads]] of Object.entries(RECORDED_TALKS)) {
+  test(`the heads of ${who}'s talk (${ticks})`, async (t) => {
+    const f = actor(t, { at: beside(NPC[who]), stage, items: items.map((name) => I[name]) });
+    const npc = h.spawn(f, ...NPC[who]), sent = [], sender = f.player.getPacketSender();
+    const animate = sender.sendInterfaceAnimation.bind(sender);
+    sender.sendInterfaceAnimation = (widget, id) => {
+      if ([217, 231].includes(widget >>> 16)) sent.push(id);
+      return animate(widget, id);
+    };
+    const said = await h.converse(f, () => h.talk(f, npc), picks);
+    const lines = said.filter((line) => !line.startsWith("MENU") && !/^(Item)?Statement/.test(line)).map((line) => line.slice(line.indexOf(": ") + 2));
+    assert.deepEqual(sent.map((id, i) => [id, (lines[i] ?? "").slice(0, heads[i]?.[1].length)]), heads);
+  });
+}
