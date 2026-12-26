@@ -17,7 +17,7 @@ module.exports = function createTalks(api) {
   const { Task, TaskManager, CountdownTask, ActionDialogue, DialogueChainBuilder, MultiChatboxPrompt } = api.core;
   /** The tile a talk started on, one object for all its events -> the talk. */
   const talks = new WeakMap();
-  /** Player -> their latest talk: { player, serial, owner, cancel, over, left, mount, opens, covered }. */
+  /** Player -> their latest talk: { player, serial, owner, cancel, over, left, closing, mount, opens, covered }. */
   const latest = new WeakMap();
   /** The talk whose first events are being answered: they come before "npc-dialogue:start" returns. */
   let starting = null;
@@ -66,13 +66,17 @@ module.exports = function createTalks(api) {
   function leave(talk) {
     talk.left = true;
     close(talk);
+    talk.closing?.undone();
   }
 
   /** The talk's last box has been continued. */
   function finish(talk) {
     if (talk.over) return;
     if (lost(talk)) leave(talk);
-    else close(talk);
+    else {
+      close(talk);
+      talk.closing?.done();
+    }
   }
 
   /** A pick in the make menu unmounts it without a close event: the old owner goes once the pick could have opened a box of its own. */
@@ -113,6 +117,12 @@ module.exports = function createTalks(api) {
   /** Every line names the tile its talk started on. */
   function noteTalk({ startedOn }) {
     if (starting && startedOn) talks.set(startedOn, starting);
+  }
+
+  /** The transcript's own "end" is a last box continued too. */
+  function finishAtEnd({ startedOn, step }) {
+    const talk = talks.get(startedOn);
+    if (talk && step?.type === "end") finish(talk);
   }
 
   /** A menu's pick reaches its talk before `leaveBeforeContinue` can: the talk ends here, and the pick does nothing. */
@@ -180,9 +190,15 @@ module.exports = function createTalks(api) {
 
   return {
     play,
+    /** What the player's talk brings as its last box is continued (`done`), or once it is left before that (`undone`). */
+    atClose(player, done, undone) {
+      const talk = latest.get(player);
+      if (talk && !talk.over) talk.closing = { done, undone };
+    },
     /** Registered once, before the quest's own listeners, which leave an event with `end` alone. */
     register() {
       for (const name of ["line", "menu", "action"]) api.onCustomEvent(`npc-dialogue:${name}`, noteTalk);
+      api.onCustomEvent("npc-dialogue:action", finishAtEnd);
       api.onCustomEvent("npc-dialogue:hook", refusePick);
       api.onCustomEvent("npc-dialogue:choice", refusePick);
       api.onCustomEvent("interface:opened", leaveUnderWindow);
