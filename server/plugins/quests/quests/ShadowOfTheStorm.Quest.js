@@ -19,7 +19,7 @@
  * where they recorded the same step.
  */
 const CameraShake = require("../../interface/CameraShake.plugin");
-const { died, taken } = require("../../world/Landing");
+const { died, staying, taken } = require("../../world/Landing");
 
 module.exports = function registerShadowOfTheStormQuest(api) {
   const {
@@ -52,7 +52,7 @@ module.exports = function registerShadowOfTheStormQuest(api) {
     TaskManager,
   } = api.core;
   const { registerQuest, refreshQuestList, openBook, questStartMessage } = require("../QuestRuntime");
-  const { createQuestScenes } = require("../QuestScenes");
+  const { createQuestScenes, holdSceneClicks } = require("../QuestScenes");
   const Talks = require("../shadowofthestorm/Talk.ShadowOfTheStorm")(api);
 
   const PAGE = "Shadow of the Storm";
@@ -464,6 +464,8 @@ module.exports = function registerShadowOfTheStormQuest(api) {
   const wizardNpcs = new WeakMap();
   /** player -> their Agrith-Naar. */
   const demonNpcs = new WeakMap();
+  /** Players a cutscene holds: from beginCutscene (the escort's box) until endCutscene, or the scene's end however it comes. */
+  const heldPlayers = new WeakSet();
   /** player -> the owner of the escort's message box. */
   const escortBoxes = new WeakMap();
   /** player -> incantation words picked this run. */
@@ -798,9 +800,18 @@ module.exports = function registerShadowOfTheStormQuest(api) {
       execute: () => sender.withChatboxOwner(owner, () => StatementDialogue.send(player, "Evil Dave escorts you into the demonic throne room.", false)),
     }, true);
     escortBoxes.set(player, owner);
+    heldPlayers.add(player);
+    const there = staying(player);
     player.getDialogueManager().startDialogues(new DialogueChainBuilder().add(box), owner);
     Scenes.fade(player, true, 15);
     Scenes.later(player, 1, () => {
+      // Dead or carried off in between: they are not brought in. The portal takes them from here on (stage 30).
+      if (!there()) {
+        heldPlayers.delete(player);
+        closeEscortBox(player);
+        Scenes.fade(player, false);
+        return;
+      }
       Scenes.place(player, ESCORT_ENTRY);
       const scene = roomScene(player, "escort");
       beginCutscene(player);
@@ -1038,16 +1049,29 @@ module.exports = function registerShadowOfTheStormQuest(api) {
   /** A scene that ended without a successor leaves no owner-only cast or demon behind. */
   function handleSceneEnd(player, scene) {
     if (!scene?.name?.startsWith("shadow-")) return;
-    // Without a continue line, the escort's box would stay up for one taken out of the room.
-    const box = escortBoxes.get(player);
-    escortBoxes.delete(player);
-    if (box) player.getPacketSender().closeChatboxFor(box);
+    heldPlayers.delete(player);
+    closeEscortBox(player);
+    settleRituals(player);
     Scenes.later(player, 1, () => {
       if (player.isRegistered?.() === false) return;
       if (Scenes.get(player)) return;
       removeAllWizards(player);
       removeDemon(player);
     });
+  }
+
+  /** Without a continue line, the escort's box would stay up for one taken out of the room. */
+  function closeEscortBox(player) {
+    const box = escortBoxes.get(player);
+    escortBoxes.delete(player);
+    if (box) player.getPacketSender().closeChatboxFor(box);
+  }
+
+  /** The first ritual takes Denath away and the summoning kills Matthew (t1751, t2212), also for one who left before it showed. */
+  function settleRituals(player) {
+    const stage = quest.getStage(player);
+    const gone = (stage >= STAGE_RITUAL_DONE ? BIT_DENATH : 0) | (stage >= STAGE_SUMMONED ? BIT_MATTHEW : 0);
+    if (gone & ~helperBits(player)) setHelperBits(player, helperBits(player) | gone);
   }
 
   function removeDemon(player) {
@@ -1742,12 +1766,14 @@ module.exports = function registerShadowOfTheStormQuest(api) {
    * t1741-t1743, t2200-t2202): nothing in the inventory can close the chat mid-scene.
    */
   function beginCutscene(player) {
+    heldPlayers.add(player);
     Scenes.controls(player, true, true);
     Scenes.hideTabs(player);
   }
 
   /** And off, the tabs back (t772-t774, t1788-t1790, t2225-t2227) and the camera on the player. */
   function endCutscene(player) {
+    heldPlayers.delete(player);
     Scenes.controls(player, false);
     Scenes.restoreTabs(player);
     player.getPacketSender().sendCameraReset();
@@ -2362,7 +2388,7 @@ module.exports = function registerShadowOfTheStormQuest(api) {
     if (quest.getStage(player) !== STAGE_BOOK_SHOWN || !inThroneRoom(player)) return;
     const scene = roomScene(player);
     Scenes.later(scene, 9, () => {
-      if (quest.getStage(player) !== STAGE_BOOK_SHOWN || !inThroneRoom(player)) return;
+      if (quest.getStage(player) !== STAGE_BOOK_SHOWN || !inThroneRoom(player) || taken(player)) return;
       quest.setStage(player, STAGE_RITUAL);
       syncShadowVarbits(player);
       playTrack(player, MUSIC_INCANTATION);
@@ -2674,12 +2700,13 @@ module.exports = function registerShadowOfTheStormQuest(api) {
 
   /** Falling rocks: spotanim 271, a shake, the collapse sound and a hit of 1 (ours t1901-t1902, t2036-t2037; 3333 t2342). */
   function fallingRocks(player, message) {
+    const there = staying(player);
     if (message) player.sendMessage("You are hit by falling rocks!");
     player.performGraphic(new Graphic(GFX_ROOF_COLLAPSE, 0, GraphicHeight.HIGH));
     shake(player, 10);
     player.getPacketSender().sendSoundEffect(ROOF_COLLAPSE_SOUND, 1, 0);
     Scenes.later(player, 1, () => {
-      if (player.getHitpoints() <= 0) return;
+      if (!there()) return;
       player.getCombat().getHitQueue().addPendingDamage([new api.core.HitDamage(1, api.core.HitMask.RED)]);
       player.getPacketSender().sendSoundEffect(HUMAN_HIT_SOUND, 1, 20);
     });
@@ -2718,7 +2745,7 @@ module.exports = function registerShadowOfTheStormQuest(api) {
       // Ours: 10 ticks after arriving below (t2026 -> t2036); 572 3, 3333 18. The spread is ours, from those three.
       const delay = 3 + Math.floor(Math.random() * 16);
       Scenes.later(player, delay, () => {
-        if (stormRaging(player) && inUnderground(player)) fallingRocks(player, false);
+        if (stormRaging(player) && inUnderground(player) && !taken(player)) fallingRocks(player, false);
       });
     }
     return false;
@@ -2919,7 +2946,10 @@ module.exports = function registerShadowOfTheStormQuest(api) {
     Scenes.end(player);
     removeAllWizards(player);
     player.moveTo(new Location(2721, 4911, 0));
+    const there = staying(player);
     Scenes.later(player, 1, () => {
+      // Dead or carried off in between: the closing portal shows it when they are back.
+      if (!there()) return;
       const scene = Scenes.open(player, "shadow-tanya-death", [[2706, 2738, 4879, 4918, 0]], { canTeleport: () => null, npcAggression: () => null });
       const tanya = Scenes.actor(scene, 919, [2722, 4905, 0], [2722, 4904]);
       const ghosts = [[2721, 4904], [2722, 4904], [2723, 4904]].map(([x, y]) => Scenes.actor(scene, 1989, [x, y, 0], [2722, 4905]));
@@ -3164,9 +3194,7 @@ module.exports = function registerShadowOfTheStormQuest(api) {
     refreshQuestList(player);
     // A helper on their way (or Denath on his) when the player left has arrived (gone).
     settleArrivals(player);
-    if (quest.getStage(player) >= STAGE_RITUAL_DONE) setHelperBits(player, helperBits(player) | BIT_DENATH);
-    // The summoning kills Matthew (t2212); a logout before his line still leaves him dead.
-    if (quest.getStage(player) >= STAGE_SUMMONED) setHelperBits(player, helperBits(player) | BIT_MATTHEW);
+    settleRituals(player);
     syncShadowVarbits(player);
     handleZoneEnter({ player });
     if (quest.getStage(player) === STAGE_RITUAL_DONE && !(helperBits(player) & BIT_TANYA) && inThroneRoom(player)) {
@@ -3378,6 +3406,7 @@ module.exports = function registerShadowOfTheStormQuest(api) {
   api.persistAttribute(REWARD_ATTRIBUTE);
 
   Talks.register();
+  holdSceneClicks(api, (player) => heldPlayers.has(player));
   api.onNpcDialogueVariant(selectVariant);
   api.onNpcDialogueCondition(answerCondition);
   api.onCustomEvent("npc-dialogue:condition", handleConditionEvent);
