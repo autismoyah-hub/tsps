@@ -90978,7 +90978,7 @@
             "searchHints": [
               "npc:7554"
             ],
-            "verifiedCommit": "3994a896bf35357013b85b170e0f9c650de71ee7",
+            "verifiedCommit": "6361e3a4bd345175d3bb1dec564f8a306c4d05dc",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -91009,12 +91009,28 @@
                       "Raid Herblore buchu leaf cleaning, ticks 1950-2058: one herb per click, sounds 3920-3923, spam line (PR #7722; world mode unrecorded, sibling 10004xx captures are Leagues)"
                     ],
                     "excerptRef": "docs/chambers-of-xeric.md"
+                  },
+                  {
+                    "id": "2528",
+                    "visibility": "public",
+                    "revision": 229,
+                    "captureDate": "2025-02-26",
+                    "worldActivity": "-",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The entry a raid is built for, solo (t421-424): at the entrance t421, black over overlay 174 t422, inside with \"Inviting party...\" and sound 1952 t423, the points overlay and party tab t424; the tab's counts (varbits 5424, 9540, 12285) t431",
+                      "16 reloads by a solo leader (t471-686): black with the answer or a tick after its packet, on the new raid's start tile 2 ticks after that with \"Inviting party...\" and no entry sound, never outside; the overlay and tab a tick later; the tab's counts 8 ticks after landing, unless the next reload comes first",
+                      "No line about the raid being constructed in 17 builds"
+                    ],
+                    "excerptRef": "https://rsprox.net/download/2528"
                   }
                 ],
                 "uncovered": [
                   "World mode of local recording 1000495 (rev 227) is unrecorded in docs/chambers-of-xeric.md",
                   "Golpar and noxifer cleaning and below-level refusal are inferred from buchu leaf",
-                  "Logout and login persistence of completion records lacks automated verification"
+                  "Logout and login persistence of completion records lacks automated verification",
+                  "No public normal-world recording of a raid entered by a second player, of what anyone else inside sees at a reload, or of a death, logout or leaving the channel during one: those are ours",
+                  "Recording 2528 also sends varp 1427 (-1 on landing, a new value 4 ticks later), varp 2926 and varbits 13069, 13071 and 4605 on the way in, and the side tabs again after a reload; the server sends none of these there"
                 ]
               },
               {
