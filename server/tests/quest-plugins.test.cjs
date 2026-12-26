@@ -22550,6 +22550,7 @@ test('Uzer Evil Dave 902/1987 resolves Shadow, while Recipe for Disaster keeps E
       getInventory: () => ({ getAmount: () => 0, adds: () => true, getFreeSlots: () => 28, deleteNumber: () => true }),
       getEquipment: () => ({ getItems: () => [], get: () => null }),
       getSkillManager: () => ({ getCurrentLevel: () => 99, getMaxLevel: () => 99, addExperiences() {} }),
+      getTeleportSerial: () => 0,
       getPacketSender: () => new Proxy({}, { get: () => () => {} }),
       sendMessage() {},
     };
