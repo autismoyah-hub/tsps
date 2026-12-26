@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Wanted!",
+  "note": "2026-12-26, branch fix/wanted-rsprox-parity: Sir Amik says nothing under the completion scroll and explains the armoury once the player closes it, on that tick (rsprox.com 8f6aed1f6b034e76b626a22a85691089, ticks 1714-1716).",
+  "implementedIn": [
+    "server/plugins/quests/quests/Wanted.Quest.js"
+  ]
+}
