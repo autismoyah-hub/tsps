@@ -65,7 +65,7 @@ function actor(t, [x, y, z = 0], { position, destination, pending = 0 }) {
   const log = { lines: [], continues: [], varbits: [], messages: [] };
   const sendString = sender.sendString.bind(sender);
   t.mock.method(sender, "sendString", (text, uid) => {
-    if (CHAT_TEXT.has(uid)) log.lines.push({ tick: now, text });
+    if (CHAT_TEXT.has(uid)) log.lines.push({ tick: now, text: text.replace(/<br>/g, " ") });
     if (CONTINUE.has(uid)) log.continues.push({ tick: now, text });
     return sendString(text, uid);
   });
