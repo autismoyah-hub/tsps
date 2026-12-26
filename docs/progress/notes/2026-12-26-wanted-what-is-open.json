@@ -1,0 +1,8 @@
+{
+  "item": "Quests/Wanted!",
+  "note": "2026-12-26, branch fix/wanted-rsprox-parity: Playback's menus and dossiers and Sir Tiffy's refusal at a full pack end as the quest's other talks do: with a death, a teleport or a move nothing is played, and a window or another chatbox over them stays. A Black Knight killed while a chatbox (a level-up) or a window is up counts, and Lord Daquarius says nothing over it; the journal then sends the player to him. Ours: no public recording shows one. Tests: wanted-exits.",
+  "implementedIn": [
+    "server/plugins/quests/quests/Wanted.Quest.js",
+    "server/plugins/quests/wanted/Talk.Wanted.js"
+  ]
+}
