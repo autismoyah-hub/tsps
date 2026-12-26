@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Wanted!",
+  "note": "2026-12-26, branch fix/wanted-rsprox-parity: the hunt (durable stage 11, mission varbit 1065 = 1) starts with \"So I should try a scan here in Canifis?\", the tick public recording 8f6aed1f sets the varbit on (167). Before, it started on entering Canifis, and a call broken off was lost. A call left before that line comes again on entering Canifis, or on a scan there. No saved value changes its meaning. Tests: wanted-stages.",
+  "implementedIn": [
+    "server/plugins/quests/quests/Wanted.Quest.js"
+  ]
+}
