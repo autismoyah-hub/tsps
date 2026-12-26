@@ -23,7 +23,7 @@ def carried(root=ROOT):
 
 def files(root=ROOT):
     yield from sorted(set(carried(root)))
-    for p in sorted(q for d in root.iterdir() if d.name not in ('archaeology', 'trials', 'material', 'showing', '.git', '.pytest_cache') for q in (d.rglob('*') if d.is_dir() else [d])):          # not into the trials: 99,000 files
+    for p in sorted(q for d in root.iterdir() if d.name not in ('archaeology', 'trials', 'material', 'showing', 'game', '.git', '.pytest_cache') for q in (d.rglob('*') if d.is_dir() else [d])):          # not into the trials: 99,000 files
         r = p.relative_to(root).parts
         if p.is_file() and not {'__pycache__', 'rounds'} & set(r) and p.name not in ('VERSION', 'config.local.json') and p.suffix != '.pyc': yield p
 
