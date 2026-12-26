@@ -1,0 +1,4 @@
+{
+  "item": "Raids/Theatre of Blood",
+  "note": "2026-12-25, branch review/theatre-of-blood-scoreboard-r2: a login without a Theatre party sends varp 1740 as -1 (rsprox 231/409 tick 0). TSPS leaves a saved raid return to the raid login hook. Verified by server/tests/raid-panel-after-login.test.cjs. Task statuses unchanged."
+}

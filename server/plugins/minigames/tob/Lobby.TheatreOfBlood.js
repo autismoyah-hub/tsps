@@ -643,6 +643,13 @@ function statementThenOverview(player, text) {
   ));
 }
 
+/** 231/409 t0: no party at login. Raid.returnAfterLogout still has to process a saved return. */
+function syncPartyOnLogin({ player }) {
+  if (!Parties.partyOf(player) && !Raid.raidOf(player) && !player.getAttribute(Raid.ATTR_LOGOUT)) {
+    player.getPacketSender().sendConfig(VARP.HAS_PARTY, -1);
+  }
+}
+
 function syncNoticeBoardFlag({ player }) {
   if (player.getAttribute(USED_NOTICE_BOARD_ATTRIBUTE)) {
     player.getPacketSender().sendVarbit(VARBIT.USED_NOTICE_BOARD, 1);
@@ -818,6 +825,7 @@ module.exports = function registerTheatreLobby(api) {
   api.onCustomEvent("gameframe:ready", showAfterPlay);
   api.onPlayerLogout(logoutFromLobby);
   api.onCustomEvent("tob:let-go", letGo);
+  api.onPlayerLogin(syncPartyOnLogin);
   api.onPlayerLogin(syncNoticeBoardFlag);
   api.onServerStartup(announceActivity);
   Shared.onObject(api, Shared.OBJECT.NOTICE_BOARD, readNoticeBoard);

@@ -17,7 +17,7 @@ const { CachePipeline } = require("../dist/game/cache/CachePipeline");
 const { PluginManager: PM } = require("../dist/plugins/PluginManager");
 const { ClientConnection } = require("../dist/net/NetworkBuilder");
 const { PlayerSession } = require("../dist/net/PlayerSession");
-const { encodeWidgetCloseSub, encodeWidgetOpenSub, encodeWidgetSetRoot } = require("../dist/net/protocol/ClientProtocol");
+const { encodeVarp, encodeWidgetCloseSub, encodeWidgetOpenSub, encodeWidgetSetRoot } = require("../dist/net/protocol/ClientProtocol");
 const { PacketSender } = require("../dist/net/packet/PacketSender");
 const { World } = require("../dist/game/World");
 const { GameConstants } = require("../dist/game/GameConstants");
@@ -56,8 +56,11 @@ const [SET_ROOT, OPEN_SUB, CLOSE_SUB] = [encodeWidgetSetRoot(0), encodeWidgetOpe
 const windows = new WeakMap();
 /** session -> its client's root window: the game's, or the welcome screen. */
 const roots = new WeakMap();
+const noParty = encodeVarp(1740, -1);
+const sentNoParty = new WeakSet();
 const sendClientPacket = PlayerSession.prototype.sendClientPacket;
 PlayerSession.prototype.sendClientPacket = function (frame) {
+  if (frame.equals(noParty)) sentNoParty.add(this);
   if (!windows.has(this)) windows.set(this, new Map());
   const open = windows.get(this);
   if (frame[0] === SET_ROOT) {
@@ -356,6 +359,17 @@ for (const { name, panel, names, outside, tabs, enter, inside, fight, dead, stay
     assert.equal(tabsOf(back), 2);
   });
 }
+
+test("Theatre of Blood: login without a party sends varp 1740 = -1 (409 t0), a raid rejoin does not", async (t) => {
+  const solo = login(`panelb${next++}`);
+  assert.ok(sentNoParty.has(solo.player.getSession()));
+  await logout(solo);
+
+  const { party: [, member] } = await theatre(t, 2);
+  const back = await relog(member);
+  assert.ok(Theatre.raidOf(back.player));
+  assert.equal(sentNoParty.has(back.player.getSession()), false);
+});
 
 test("Theatre of Blood: the return's fade is drawn on the panel, once", async (t) => {
   const { party: [, member] } = await theatre(t, 2);
