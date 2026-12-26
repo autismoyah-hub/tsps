@@ -146,6 +146,9 @@ const ATMOSPHERE_UID = (161 << 16) | 1;
 const MINIMAP_STATE_VARBIT = 6719;
 const BUSY_VARBIT = 12393;
 
+/** Where the failure counters stop. */
+const COUNT_CAP = 5;
+
 const BITS_ATTRIBUTE = "quest.regicide.varp329";
 /** The old plugin's catapult flag; dropped at login (the guard is back by now). */
 const LEGACY_BRIBED_ATTRIBUTE = "quest.regicide.guard_bribed";
@@ -186,8 +189,13 @@ function createCommon(api) {
   }
   const flag = (player, name) => field(player, name) === 1;
   const setFlag = (player, name, on = true) => setField(player, name, on ? 1 : 0);
-  /** A 3-bit failure counter (regicide_bow_count, regicide_spring_count), held at 7. */
-  const count = (player, name) => setField(player, name, Math.min(7, field(player, name) + 1));
+  /**
+   * A failure counter (regicide_bow_count, regicide_spring_count). It stops at 5: rsprox.net 2972 sends 4 -> 5 for a snag
+   * (t13536) and nothing for the four snags and the failed passes after it.
+   */
+  const count = (player, name) => {
+    if (field(player, name) < COUNT_CAP) setField(player, name, field(player, name) + 1);
+  };
 
   function login(player) {
     if (player.getAttribute(LEGACY_BRIBED_ATTRIBUTE) != null) player.setAttribute(LEGACY_BRIBED_ATTRIBUTE, null);
