@@ -1,0 +1,8 @@
+{
+  "item": "Quests/Death on the Isle",
+  "note": "2026-12-26, branch fix/death-on-the-isle-rsprox-parity: every line rsprox.net 1695 (normal world 367, whole quest) sends has its recorded words, rows, head animation and head NPC id: 475 lines; the start of rsprox.com f56c6e47712843e9a9e87cd26aec2db0 agrees on every line it shares. Lines on other branches keep the transcript's words and the default head.",
+  "implementedIn": [
+    "server/plugins/quests/deathontheisle/Lines.DeathOnTheIsle.js",
+    "server/plugins/quests/data/death-on-the-isle-chatheads.json"
+  ]
+}
