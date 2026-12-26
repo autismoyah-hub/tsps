@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Death on the Isle",
+  "note": "2026-12-26, branch fix/death-on-the-isle-rsprox-parity: The guests upstairs (stages 28-33) and the cast on the stage (42-48) stand there again for a player who comes back, not only after a login. From Adala's defeat on, any of the guests goes on with the talk that was cut off. Ours: no public recording leaves either floor.",
+  "implementedIn": [
+    "server/plugins/quests/quests/DeathOnTheIsle.Quest.js"
+  ]
+}

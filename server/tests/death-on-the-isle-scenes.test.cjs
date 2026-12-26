@@ -72,3 +72,49 @@ test("Adala heads inside: her box shows through the fade, and Patzi goes on afte
   await X.proceed(f);
   assert.equal(h.stage(f), 10);
 });
+
+const everyone = (f, names) => { for (const name of names) assert.ok(X.ownActor(f, name), `${name} is there`); };
+const UPSTAIRS = ["Patzi", "Constantinius", "Cozyac", "Xocotla", "Pavo", "Stradius", "Hutza"], CAST = ["Naiatli", "Clodius", "Hutza"];
+const step = (f, tile) => { f.player.moveTo(new core.Location(...tile)); tick(f, 3); };
+
+// Ours: no public recording leaves these floors. Everyone on them is the player's own, so they were empty until the next login.
+test("upstairs: down the stairs and back up, everyone is there again", async (t) => {
+  const f = actor(t, { stage: 28, at: X.TOP });
+  everyone(f, [...UPSTAIRS, "Adala"]);
+  step(f, X.VILLA);
+  assert.ok(!X.ownActor(f, "Hutza"), "they stay upstairs");
+  step(f, X.TOP);
+  everyone(f, [...UPSTAIRS, "Adala"]);
+  assert.equal(h.stage(f), 28);
+});
+
+test("the stage: Hutza lets the player off it, and back on it Naiatli is there", async (t) => {
+  const f = actor(t, { stage: 42, at: X.ON_STAGE, flags: ["on.stage"] });
+  everyone(f, CAST);
+  await X.readThrough(f, X.toActor("Hutza"), ["Yes."]);
+  assert.deepEqual(at(f), [1468, 9328, 0]);
+  step(f, X.THEATRE);
+  await X.readThrough(f, X.toActor("Hutza"), []);
+  assert.equal(has(f, "on.stage"), true);
+  everyone(f, CAST);
+  await X.toActor("Naiatli")(f);
+  await readUntil(f, "At last, the vile villain shows themselves!");
+});
+
+// Ours: cut off after "You win!", the talk goes on from the guards' words with whoever is asked.
+for (const who of ["Hutza", "Patzi", "Cozyac", "Adala"]) test(`Adala beaten and the talk cut off: ${who} takes it up again`, async (t) => {
+  const f = actor(t, { stage: 32, at: X.TOP, flags: X.ASKED }), said = [];
+  await X.readThrough(f, X.toActor(who), [], ({ text }) => said.push(text));
+  assert.match(said[0], /^She may be telling the truth, /);
+  assert.ok(said.includes("Adala is escorted away."));
+  assert.equal(said.at(-1), "The others depart for the theatre.");
+  assert.equal(h.stage(f), 34);
+});
+
+test("Adala gone and the talk cut off: she is not there again, and the play is talked over", async (t) => {
+  const f = actor(t, { stage: 33, at: X.TOP, flags: X.ASKED }), said = [];
+  assert.ok(!X.ownActor(f, "Adala"), "she is gone");
+  await X.readThrough(f, X.toActor("Constantinius"), [], ({ text }) => said.push(text));
+  assert.equal(said[0], "Does this mean we can get on with tonight's play?");
+  assert.equal(h.stage(f), 34);
+});
