@@ -1,0 +1,10 @@
+faces by part {'coat': 176, 'cape': 80, 'lining': 12, 'sleeve': 104, 'hand': 174, 'stilt': 96, 'neck': 12, 'head': 120, 'nose': 23, 'eye': 4, 'ear': 36}
+FAULT open edges by part (a hole, unless the piece is meant to be an open sheet): {'coat': 12, 'cape': 28, 'sleeve': 12, 'hand': 42, 'neck': 12, 'nose': 5, 'eye': 8, 'ear': 8}
+FAULT edge [(3, 254, -17), (20, 247, -19)] is shared by 4 faces
+FAULT edge [(-3, 254, -17), (-20, 247, -19)] is shared by 4 faces
+FAULT face (96, 98, 99) is made twice
+FAULT face (96, 97, 98) is made twice
+FAULT face (100, 101, 102) is made twice
+FAULT face (100, 102, 103) is made twice
+856
+rig stranger: 19 joints; clips {'idle': '150 cycles, 50 keys', 'walk': '48 cycles, 24 keys', 'attack': '62 cycles, 19 keys', 'defend': '48 cycles, 16 keys', 'death': '172 cycles, 56 keys'}

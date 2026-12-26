@@ -15,7 +15,7 @@ while edge:
 stands = [[x, y] for x in range(7, 18) for y in range(8, 18) if all((x + a, y + b) in F for a in range(N) for b in range(N))]
 A = lambda clip, t=0: dict(tick=t, do='anim', clip=clip); G = lambda g, at, t=0, **k: dict(tick=t, do='graphic', graphic=g, at=at, **k)
 f.update(name='Gravel', where='Troll Stronghold, the far end of the cells', idea='The night guard. He has slept through every escape there ever was. Do try to be quiet.',
-         order=['swipe', 'snore', 'topple', 'snore', 'swipe', 'topple', 'swing', 'hurl', 'pound', 'hurl', 'swing', 'pound'], rest=3, late={'from': .5, 'rest': 2}, respawn=16)
+         order=['swipe', 'snore', 'topple', 'snore', 'swipe', 'topple', 'swing', 'hurl', 'pound', 'hurl', 'swing', 'pound'], rest=3, late={'from': .5, 'rest': 2}, respawn=13)
 f['boss'].update(hitpoints=320, level=168, walks=True); f['boss'].pop('beat', None)
 f['place'] = dict(spawn=[12, 12], arrive=[13, 7], leave=[14, 5], stands=stands, floor=sorted(map(list, F)), sky='0b0d11', lift=2, walks=True, turns=True)
 LANE = [[-1.5, -3.2], [-.6, -4.5], [.6, -4.5], [1.5, -3.2], [1.5, 0], [-1.5, 0]]          # three wide, two deep, and his head one tile further: as his shadow is drawn
@@ -35,7 +35,7 @@ f['asleep'] = dict(npc=50202, wears=7, ticks=7,          # he gets up in the bod
                    timeline=[dict(tick=0, do='scene', scene='wake'), A('rise')])
 f['half'] = dict(clip='wake', turns=True, ticks=6, wears=5,          # he shakes himself first, then his eyes are open: the client draws his other body for a second as it was built, and there he stands anyhow
                   tell='Now you have done it. Gravel is awake!', timeline=[])
-f['death'] = dict(ticks=14,          # as long as the clip: then he is found asleep at his old place again, his keys beside him (respawn below). With 16 and 60 the floor lay empty for half a minute
+f['death'] = dict(ticks=11,          # as long as the clip (330 cycles since 26 December, 399 and 14 before): then he is found asleep at his old place again, his keys beside him (respawn below). With 16 and 60 (now 11 and 13) the floor lay empty for half a minute
                   timeline=[], tell='Gravel has had enough of tonight. He lies down again and sleeps.')
 f['sounds'] = {}
 f['when'] = room['when']

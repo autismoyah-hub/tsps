@@ -1,0 +1,19 @@
+hazard: base 9000, 58 groups {'origin': 14, 'turn': 14, 'scale': 13, 'move': 14, 'alpha': 3}, 14 joints, 28 named vertex labels, 0 face labels, 270 bytes; joint order {'child-first': 13}
+  pool           parent floor        origin g0 pivot [4]  turn=g1(2), scale=g2(2), move=g3(2)
+  s0             parent floor        origin g4 pivot [6]  turn=g5(2), scale=g6(2), move=g7(2)
+  s1             parent floor        origin g8 pivot [8]  turn=g9(2), scale=g10(2), move=g11(2)
+  s2             parent floor        origin g12 pivot [10]  turn=g13(2), scale=g14(2), move=g15(2)
+  s3             parent floor        origin g16 pivot [12]  turn=g17(2), scale=g18(2), move=g19(2)
+  s4             parent floor        origin g20 pivot [14]  turn=g21(2), scale=g22(2), move=g23(2)
+  s5             parent floor        origin g24 pivot [16]  turn=g25(2), scale=g26(2), move=g27(2)
+  s6             parent floor        origin g28 pivot [18]  turn=g29(2), scale=g30(2), move=g31(2)
+  s7             parent floor        origin g32 pivot [20]  turn=g33(2), scale=g34(2), move=g35(2)
+  b0             parent floor        origin g36 pivot [22]  turn=g37(2), scale=g38(2), move=g39(2)
+  b1             parent floor        origin g40 pivot [24]  turn=g41(2), scale=g42(2), move=g43(2)
+  b2             parent floor        origin g44 pivot [26]  turn=g45(2), scale=g46(2), move=g47(2)
+  b3             parent floor        origin g48 pivot [28]  turn=g49(2), scale=g50(2), move=g51(2)
+  floor          parent None         origin g52 pivot [2]  turn=g53(28), move=g54(28), fade_pool=g55(1), fade_crust=g56(1), fade_spikes=g57(1)
+wrote clips\hazard\_rig\base_9000.dat and rig.json
+hazard: base 9000, sequence id 1, frame group 1, 60 frames (60 distinct files), lengths [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], total 240 cycles = 4.80 s = 8.00 server ticks
+definition: priority 5 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\hazard\hazard

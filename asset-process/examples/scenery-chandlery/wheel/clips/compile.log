@@ -1,0 +1,13 @@
+wheel: base 9000, 24 groups {'origin': 8, 'turn': 8, 'move': 8}, 8 joints, 16 named vertex labels, 0 face labels, 143 bytes; joint order {'child-first': 7}
+  rod0           parent wheel        origin g0 pivot [6]  turn=g1(2), move=g2(2)
+  rod1           parent wheel        origin g3 pivot [8]  turn=g4(2), move=g5(2)
+  rod2           parent wheel        origin g6 pivot [10]  turn=g7(2), move=g8(2)
+  rod3           parent wheel        origin g9 pivot [12]  turn=g10(2), move=g11(2)
+  rod4           parent wheel        origin g12 pivot [14]  turn=g13(2), move=g14(2)
+  rod5           parent wheel        origin g15 pivot [16]  turn=g16(2), move=g17(2)
+  wheel          parent stand        origin g18 pivot [4]  turn=g19(14), move=g20(14)
+  stand          parent None         origin g21 pivot [2]  turn=g22(16), move=g23(16)
+wrote clips\_rig\base_9000.dat and rig.json
+idle: base 9000, sequence id 1, frame group 1, 32 frames (32 distinct files), lengths [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], total 96 cycles = 1.92 s = 3.20 server ticks
+definition: priority 5 loop_frames 32 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\idle

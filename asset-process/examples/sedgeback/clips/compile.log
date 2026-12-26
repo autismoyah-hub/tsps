@@ -1,0 +1,32 @@
+sedgeback: base 9000, 54 groups {'origin': 18, 'turn': 18, 'move': 18}, 18 joints, 36 named vertex labels, 0 face labels, 389 bytes; joint order {'child-first': 17}
+  head           parent neck         origin g0 pivot [10]  turn=g1(2), move=g2(2)
+  neck           parent chest        origin g3 pivot [8]  turn=g4(4), move=g5(4)
+  FL2            parent FL1          origin g6 pivot [18]  turn=g7(2), move=g8(2)
+  FL1            parent FL0          origin g9 pivot [16]  turn=g10(4), move=g11(4)
+  FL0            parent chest        origin g12 pivot [14]  turn=g13(6), move=g14(6)
+  FR2            parent FR1          origin g15 pivot [30]  turn=g16(2), move=g17(2)
+  FR1            parent FR0          origin g18 pivot [28]  turn=g19(4), move=g20(4)
+  FR0            parent chest        origin g21 pivot [26]  turn=g22(6), move=g23(6)
+  chest          parent loin         origin g24 pivot [6]  turn=g25(18), move=g26(18)
+  loin           parent hip          origin g27 pivot [4]  turn=g28(20), move=g29(20)
+  tail           parent hip          origin g30 pivot [12]  turn=g31(2), move=g32(2)
+  HL2            parent HL1          origin g33 pivot [24]  turn=g34(2), move=g35(2)
+  HL1            parent HL0          origin g36 pivot [22]  turn=g37(4), move=g38(4)
+  HL0            parent hip          origin g39 pivot [20]  turn=g40(6), move=g41(6)
+  HR2            parent HR1          origin g42 pivot [36]  turn=g43(2), move=g44(2)
+  HR1            parent HR0          origin g45 pivot [34]  turn=g46(4), move=g47(4)
+  HR0            parent hip          origin g48 pivot [32]  turn=g49(6), move=g50(6)
+  hip            parent None         origin g51 pivot [2]  turn=g52(36), move=g53(36)
+wrote clips\_rig\base_9000.dat and rig.json
+walk: base 9000, sequence id 1, frame group 1, 16 frames (16 distinct files), lengths [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], total 32 cycles = 0.64 s = 1.07 server ticks
+definition: priority 5 loop_frames 16 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\walk
+idle: base 9000, sequence id 1, frame group 1, 20 frames (20 distinct files), lengths [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], total 120 cycles = 2.40 s = 4.00 server ticks
+definition: priority 5 loop_frames 20 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\idle
+attack: base 9000, sequence id 1, frame group 1, 19 frames (19 distinct files), lengths [4, 3, 4, 3, 4, 4, 4, 3, 3, 4, 4, 3, 2, 3, 3, 2, 2, 2, 3], total 60 cycles = 1.20 s = 2.00 server ticks
+definition: priority 6 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\attack
+death: base 9000, sequence id 1, frame group 1, 36 frames (18 distinct files), lengths [3, 3, 4, 4, 4, 3, 4, 4, 3, 3, 2, 2, 2, 2, 3, 3, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6], total 150 cycles = 3.00 s = 5.00 server ticks
+definition: priority 10 loop_frames 1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\death

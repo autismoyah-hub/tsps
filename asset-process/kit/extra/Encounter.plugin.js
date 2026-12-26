@@ -202,7 +202,7 @@ function change(f, all) {
   return true;
 }
 function die(f) {
-  if (f.down) return; const d = f.d; if (d.pair) falls(f); const D = d.boss.clips[d.boss.death].seq; bus("encounter:over", { key: d.key, players: [...f.struck].filter(([p, t]) => tick - t < 100 && p.isRegistered?.() !== false).map((q) => q[0]) }); f.down = true; f.mate = null; f.scene++; f.npc.performAnimation(new core.Animation(-1));
+  if (f.down) return; const d = f.d; if (d.pair) falls(f); const D = d.boss.clips[d.boss.death].seq; bus("encounter:over", { key: d.key, players: [...f.struck].filter(([p, t]) => tick - t < 100 && p.isRegistered?.() !== false).map((q) => q[0]) }); f.down = true; f.mate = null; f.scene++; const worn = f.npc.getCurrentDefinition?.() ?? f.npc.getDefinition?.(); if (worn) worn.deathAnim = D; f.npc.performAnimation(new core.Animation(-1));          // the form he wears dies with the SAME clip, or the client sees two and begins again a tick later
   after(1, () => { f.npc.performAnimation(new core.Animation(D)); play(f, { all: [], targets: [], marks: new Map(), prayed: new Map(), hit: [], turn: 0, dead: true }, {}, d.death.timeline ?? []); }); after(d.respawn - 1, () => asItWas(f));
 }
 /** He sleeps as part of the place until somebody stands on the floor of the fight. "asleep": {"npc": what stands there meanwhile (nothing to be seen), "ticks", "timeline"}: he takes his own form and

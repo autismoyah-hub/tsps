@@ -1,0 +1,8 @@
+faces by part {'body': 212, 'tail': 60, 'sedge': 15, 'head': 124, 'ear': 24, 'eye': 20, 'tusk': 36, 'FL0': 100, 'HL0': 100, 'FR0': 100, 'HR0': 100, 'shadow': 28}
+FAULT open edges by part (a hole, unless the piece is meant to be an open sheet): {'sedge': 15}
+reach 1.046 half stance 33.408
+attack: hits 36 reach 0.987 ('HL0', 0)
+death 18 39 49 {'high': 96, 'mean': 40, 'low': 0.0, 'stretch': 0.07, 'torn': 0.2, 'cross': 0.005, 'deep': 2.1, 'cost': 39.7}
+{'clip': 'walk', 'way': 'Maxilla beast', 'shift': np.float64(0.92)}
+limbs asked to reach further than they are long (foot or hand stays short of its mark there): {'FR0': 1.5, 'HR0': 1.36}
+rig sedgeback: 18 joints; clips {'walk': '32 cycles, 16 keys', 'idle': '120 cycles, 20 keys', 'attack': '60 cycles, 19 keys', 'death': '150 cycles, 36 keys'}

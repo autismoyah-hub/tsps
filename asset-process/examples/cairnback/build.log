@@ -1,0 +1,9 @@
+knit 0
+faces by part {'body': 172, 'tail': 20, 'neck': 48, 'head': 128, 'eye': 20, 'nostril': 2, 'ear': 40, 'jaw': 32, 'beard': 70, 'lockN': 12, 'lockC': 12, 'lockL': 6, 'lockR': 6, 'horn': 106, 'foreleg': 204, 'hindleg': 204, 'stone1': 44, 'stone2': 44, 'stone3': 44, 'stone4': 36, 'stone5': 44, 'stone6': 44, 'stone7': 44, 'staff': 20, 'rag1': 12, 'rag2': 16, 'shadow': 28}
+FAULT open edges by part (a hole, unless the piece is meant to be an open sheet): {'nostril': 6, 'ear': 8, 'beard': 14}
+walk reach 1.039 half stance 57.6
+attack: gathers 0 top 12 hits 40 reach 0.967 ('FL0', 0)
+death 23 49 61 {'high': 180, 'mean': 85, 'low': 0.0, 'stretch': 0.11, 'torn': 0.37, 'cross': 0.017, 'deep': 31.8, 'cost': 56.5}
+limbs asked to reach further than they are long (foot or hand stays short of its mark there): {'FR0': 1.45, 'HR0': 1.27}
+rig cairnback: 31 joints; clips {'walk': '48 cycles, 16 keys', 'idle': '120 cycles, 30 keys', 'attack': '72 cycles, 20 keys', 'death': '150 cycles, 34 keys'}
+reach {'idle': np.float64(0.977)}

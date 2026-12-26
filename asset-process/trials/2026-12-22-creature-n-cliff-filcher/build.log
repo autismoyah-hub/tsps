@@ -1,0 +1,13 @@
+knit 24
+faces by part {'body': 152, 'neck': 48, 'head': 140, 'eye': 20, 'teeth': 24, 'jaw': 34, 'ear': 104, 'arm': 180, 'fore-hand': 216, 'leg': 208, 'foot': 256, 'tail': 174, 'tailhand': 172, 'loot': 76, 'coins': 60, 'shadow': 28}
+FAULT open edges by part (a hole, unless the piece is meant to be an open sheet): {'teeth': 24, 'loot': 8}
+FAULT 14 vertices belong to no face (a few are normal where skip= leaves an opening; they are dropped)
+walk reach 0.807
+dead: trunk 2 tail 0 head 51
+limbs asked to reach further than they are long (foot or hand stays short of its mark there): {'thighL': 1.06, 'armL': 1.1}
+rig filcher: 31 joints; clips {'idle': '120 cycles, 30 keys', 'walk': '28 cycles, 14 keys', 'attack': '74 cycles, 20 keys', 'filch': '97 cycles, 28 keys', 'death': '156 cycles, 49 keys'}
+reach {'idle': 0.78, 'attack': 1.064, 'filch': 0.835, 'dead': 0.759, 'death': 0.768}
+attack hit palm at [178, 68, -173] muzzle [-185, 142, -103] low 8
+gather palm at [61, 302, 137] muzzle [85, 240, -5] low 67
+filch dart palm at [-149, 9, -140] muzzle [133, 154, -150] low -16
+idle palm at [18, 285, 65] muzzle [0, 190, -168] low 45

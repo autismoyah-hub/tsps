@@ -1,0 +1,7 @@
+faces by part {'body': 160, 'tail': 160, 'neck': 24, 'head': 124, 'eye': 20, 'nostril': 2, 'ear': 24, 'jaw': 46, 'tusk': 36, 'scythe': 48, 'leg': 432}
+FAULT open edges by part (a hole, unless the piece is meant to be an open sheet): {'nostril': 6, 'tusk': 8}
+grown walk reach 1.02
+grown strike reach 0.99 ('HR0', 45) hit 36
+{'clip': 'walk', 'way': 'Strangled Lynx', 'shift': np.float64(0.41)}
+limbs asked to reach further than they are long (foot or hand stays short of its mark there): {'FL0': 1.35, 'FR0': 1.1}
+rig quoit: 27 joints; clips {'idle': '96 cycles, 24 keys', 'walk': '40 cycles, 10 keys', 'attack': '60 cycles, 17 keys', 'death': '156 cycles, 39 keys'}

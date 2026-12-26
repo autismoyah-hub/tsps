@@ -1,0 +1,37 @@
+kype: base 9000, 61 groups {'origin': 20, 'turn': 20, 'move': 20, 'alpha': 1}, 20 joints, 40 named vertex labels, 0 face labels, 482 bytes; joint order {'child-first': 19}
+  jaw            parent head         origin g0 pivot [12]  turn=g1(2), move=g2(2)
+  gillL          parent head         origin g3 pivot [14]  turn=g4(2), move=g5(2)
+  gillR          parent head         origin g6 pivot [16]  turn=g7(2), move=g8(2)
+  head           parent neck         origin g9 pivot [10]  turn=g10(8), move=g11(8)
+  neck           parent chest        origin g12 pivot [8]  turn=g13(10), move=g14(10)
+  dorsal         parent chest        origin g15 pivot [18]  turn=g16(2), move=g17(2)
+  shldL          parent chest        origin g18 pivot [26]  turn=g19(2), move=g20(2)
+  handL          parent foreL        origin g21 pivot [32]  turn=g22(2), move=g23(2)
+  foreL          parent armL         origin g24 pivot [30]  turn=g25(4), move=g26(4)
+  armL           parent chest        origin g27 pivot [28]  turn=g28(6), move=g29(6)
+  shldR          parent chest        origin g30 pivot [34]  turn=g31(2), move=g32(2)
+  handR          parent foreR        origin g33 pivot [40]  turn=g34(2), move=g35(2)
+  foreR          parent armR         origin g36 pivot [38]  turn=g37(4), move=g38(4)
+  armR           parent chest        origin g39 pivot [36]  turn=g40(6), move=g41(6)
+  chest          parent loin         origin g42 pivot [6]  turn=g43(30), move=g44(30)
+  loin           parent hips         origin g45 pivot [4]  turn=g46(32), move=g47(32)
+  tail3          parent tail2        origin g48 pivot [24]  turn=g49(2), move=g50(2)
+  tail2          parent tail1        origin g51 pivot [22]  turn=g52(4), move=g53(4)
+  tail1          parent hips         origin g54 pivot [20]  turn=g55(6), move=g56(6)
+  hips           parent None         origin g57 pivot [2]  turn=g58(40), move=g59(40), fade_body=g60(1)
+wrote clips\_rig\base_9000.dat and rig.json
+idle: base 9000, sequence id 1, frame group 1, 32 frames (32 distinct files), lengths [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], total 128 cycles = 2.56 s = 4.27 server ticks
+definition: priority 5 loop_frames 32 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\idle
+walk: base 9000, sequence id 1, frame group 1, 16 frames (16 distinct files), lengths [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], total 48 cycles = 0.96 s = 1.60 server ticks
+definition: priority 5 loop_frames 16 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\walk
+attack: base 9000, sequence id 1, frame group 1, 19 frames (19 distinct files), lengths [3, 4, 3, 3, 3, 4, 3, 3, 3, 4, 3, 5, 4, 5, 4, 5, 4, 5, 4], total 72 cycles = 1.44 s = 2.40 server ticks
+definition: priority 6 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\attack
+block: base 9000, sequence id 1, frame group 1, 12 frames (12 distinct files), lengths [2, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 4], total 48 cycles = 0.96 s = 1.60 server ticks
+definition: priority 7 loop_frames -1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\block
+death: base 9000, sequence id 1, frame group 1, 35 frames (34 distinct files), lengths [3, 4, 4, 4, 4, 5, 3, 3, 4, 3, 3, 4, 3, 3, 4, 4, 3, 3, 4, 4, 3, 2, 3, 4, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 13], total 150 cycles = 3.00 s = 5.00 server ticks
+definition: priority 10 loop_frames 1 max_loops 99 precedence None priority_moving None restart 2
+wrote clips\death
