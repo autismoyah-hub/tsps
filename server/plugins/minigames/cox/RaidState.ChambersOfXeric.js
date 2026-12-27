@@ -802,6 +802,12 @@ class Raid {
 
   // ---------------------------------------------------------------- leaving
 
+  /** Recover items picked up after removal before releasing the place-bound login marker. */
+  keepRaidItems(player) {
+    this.takeBack(player, player.getLocation().clone());
+    if (!raidOf(player)) player.setAttribute(Shared.ATTR.INSIDE, null);
+  }
+
   /**
    * Out through the steps, or kicked: back to Mount Quidamortem. A death under way finishes first, as
    * the raid's safe death at the floor's respawn, and then the player goes (as a logout waits for one).
@@ -928,7 +934,10 @@ class Raid {
     for (const player of [...this.players]) {
       if (reason === "no-leader") player.sendMessage("As there is no one else eligible to kick players from this channel, the raid has been destroyed.");
       this.removePlayer(player, false);
+      // A shutdown here must still recover the raider and their supplies at login.
+      if (this.map?.contains?.(player.getLocation())) player.setAttribute(Shared.ATTR.INSIDE, true);
       Shared.fadeMove(player, () => {
+        this.keepRaidItems(player);
         movedOut(player);
         if (this.map?.contains?.(player.getLocation())) this.map.leave(player, false);
         player.moveTo(Shared.loc(Shared.OUTSIDE));
