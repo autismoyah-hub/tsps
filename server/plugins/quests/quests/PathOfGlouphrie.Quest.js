@@ -78,6 +78,8 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
   const { createQuestScenes } = require("../QuestScenes");
   const CHATHEADS = require("../data/path-of-glouphrie-chatheads.json");
   const { createTalks } = require("../pathofglouphrie/Talk.PathOfGlouphrie");
+  const { createPathStage } = require("../pathofglouphrie/Stage.PathOfGlouphrie");
+  const { createReveal } = require("../pathofglouphrie/Reveal.PathOfGlouphrie");
   const { createBowl } = require("../pathofglouphrie/Bowl.PathOfGlouphrie");
 
   const PAGE = "The Path of Glouphrie";
@@ -100,6 +102,7 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
   // From the machine to the spirit tree our saved stages run one step behind live's (rsprox 243/970523): 20 with the
   // creature out, 22 with it dead, 24 sent to Gianne jnr., 26 told where Longramble is, 28 with him, 30 after his talk.
   const LIVE_STAGES = new Map([[18, 20], [20, 22], [22, 24], [24, 26], [26, 28], [28, 30], [30, 32], [32, 34]]);
+  const LIVE_MACHINE_STARTED = 18;
   const STAGE_NOT_STARTED = 0;
   const STAGE_STARTED = 2;
   const STAGE_GOLRIE_TOLD = 4;
@@ -315,10 +318,6 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
     [[[2459, 3474, 670], [2462, 3477, 170]]],
     [[[2340, 5412, 600], [2337, 5416, 20]]],
   ];
-  const DUMPLING_CAMERA_TRACKS = [
-    [[2390, 9819, 370], [2390, 9828, 70]],
-    [[2340, 5418, 260], [2335, 5413, 160]],
-  ];
   const TREE_CAMERA_TRACK = [[2339, 3101, 620], [2339, 3114, 260]];
   const FINAL_CAMERA_TRACKS = [
     [[1392, 4381, 420], [1402, 4386, 220]],
@@ -377,6 +376,8 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
   const fightDoorByPlayer = new Map();
   const Scenes = createQuestScenes(api);
   const talks = createTalks(api);
+  const stage = createPathStage(api);
+  const reveal = createReveal(stage, { reveals: showCreatureRevealed });
   const bowl = createBowl(api, talks, { seed: CRYSTAL_CHIME_SEED_ITEM_ID, chime: CRYSTAL_CHIME_ITEM_ID, examined: bowlExamined, made: chimeMade });
   /** Whose ending is playing. */
   const inEnding = new WeakSet();
@@ -1294,12 +1295,17 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
 
   function activateMachine(player) {
     if (quest.getStage(player) < STAGE_CHIME_MADE || hasBit(player, BIT_MACHINE)) return;
-    playCamera(player, DUMPLING_CAMERA_TRACKS, 12);
     quest.setStage(player, STAGE_MACHINE_ACTIVATED);
     setBit(player, BIT_MACHINE);
-    sendWatcher(player);
     revealCreature(player);
-    player.sendMessage("The machine shudders into life and Dumpling is revealed for what it is!");
+    // Saved at once, but shown as live shows it: 18 with the lever, 20 and the watcher's 2 as she is seen (rsprox 1694 t3306, t3326).
+    sendVarbit(player, VARBIT_POG_STAGE, LIVE_MACHINE_STARTED);
+    reveal.play(player);
+  }
+
+  function showCreatureRevealed(player) {
+    sendVarbit(player, VARBIT_POG_STAGE, LIVE_STAGES.get(STAGE_MACHINE_ACTIVATED));
+    sendWatcher(player);
   }
 
   function savedMonolithPositions(player) {

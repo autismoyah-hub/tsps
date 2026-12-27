@@ -64,14 +64,10 @@ test("the machine shows its three discs and starts on one disc and two of their 
   assert.equal(varp(f, 3995), -1, "one disc is in one place");
   await put(f, RED_CIRCLE, 848, 20);
   await put(f, YELLOW_PENTAGON, 848, 21);
-  const cameras = [], sender = f.player.getPacketSender(), move = sender.sendCameraMoveTo.bind(sender);
-  sender.sendCameraMoveTo = (...args) => { cameras.push(args.slice(0, 3)); return move(...args); };
   await click(f, 848, 26);
-  assert.deepEqual(cameras[0], [2390, 9819, 370], "Dumpling's reveal");
   assert.equal(h.quest().getStage(f.player), 18);
   assert.deepEqual([VIOLET_TRIANGLE, RED_CIRCLE, YELLOW_PENTAGON].map((id) => amount(f, id)), [0, 0, 0]);
-  assert.equal(f.player.getPacketSender().getVarbit(15288), 20, "live's stage for the creature found out");
-  assert.equal(f.player.getPacketSender().getVarbit(15294), 2);
+  assert.deepEqual([15288, 15294].map((id) => f.player.getPacketSender().getVarbit(id)), [18, 1], "she is found out in the scene: path-of-glouphrie-reveal.test.cjs");
 });
 
 test("the discs shown are drawn once, always solvable, and stay the player's", (t) => {

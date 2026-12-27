@@ -1,0 +1,8 @@
+{
+  "item": "Quests/The Path of Glouphrie",
+  "note": "2026-12-27, branch review/path-of-glouphrie-part2-r1: Yewnock's machine plays its scene in a private copy of the Tree Gnome Village: Dumpling, the smoke and the creature she really is, with the recorded camera, song, jingle and sound. The quest varbit shows 18 from the lever and 20 as she is found out.",
+  "implementedIn": [
+    "server/plugins/quests/pathofglouphrie/Stage.PathOfGlouphrie.js",
+    "server/plugins/quests/pathofglouphrie/Reveal.PathOfGlouphrie.js"
+  ]
+}
