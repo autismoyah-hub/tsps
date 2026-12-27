@@ -26,7 +26,7 @@ Two recordings of the whole quest are public, both revision 243 on normal worlds
 [A](https://rsprox.com/recordings/669f0e7b69064cc08e0d278cd38744bd/?from=1971&to=3482#t1971) (2026-12-12, world 566, ticks
 1971 to 3482) and [B](https://rsprox.com/recordings/888015630a794f03acbd58de3a13f651/?from=300&to=1780#t300) (2026-12-22,
 world 426, ticks 300 to 1780). Where they differ it says so.
-The code is `server/plugins/quests/quests/ARuffSituation.Quest.js`.
+The code is `server/plugins/quests/quests/ARuffSituation.Quest.js`, with the parts named below in `server/plugins/quests/ruff/`.
 
 **Boxes.** A shows 255 chat boxes with words and B 254, the same but for one line only A's player clicked for (A t2320); three of
 them come twice, so 252 and 251 without the repeats. Each repeat is a talk the player closed and began again: by a click on the dog (A t2587
@@ -47,12 +47,18 @@ that one of them also has, by the same side.
 
 **The den.** Each thing is one box, and what it shows a second one, which sets its flag (A t2327 to t2360, B t666 to t697).
 
+**The dog who follows.** Varps 447 and 448 name her from stage 55 until the goblins are gone at 70 (A t2601 to t2944), with neither 15897
+nor 15898 set. She barks at the bank every six ticks and mutters in her den every ten. The goblins go four ticks into their dark, and the
+talk goes on two ticks after (A t2940 to t2946, B t1260 to t1266). Their puppy is picked up as its line is continued, and is in the pack a tick later.
+
 **Ours, with no public recording:**
 
 - Every way out of a talk but a walk and another click. It ends when its player dies, teleports, is moved or is in a forced move, or when
   another chat or window opens; what is still on screen does nothing then.
 - A craft's menu makes something only of the very grain and fur that were clicked, still in their slots.
 - The words of every refusal, reminder and talk the two runs did not have are the Wiki's.
+- A dismissed dog waits in her den with varbit 15897 set: the name (`dogq_stray_follower`) and the cache's NPC 16503 suggest it.
+- Any way out of a scene. It ends as a talk does; clicks do not end it. The quest is left where its dog takes it up again.
 
 ## Runs
 
