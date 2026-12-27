@@ -60,6 +60,27 @@ the Cooks' Guild a banker (16525) and a guard (16526) of the player's own mind h
 3182,3440, and 1 and 3 after the one at 3165,3463. The guard is by the bank at stages 15 to 30 and about it from 35 to 100, as the
 cache's NPCs 16491 and 16492 turn on the quest's varbit.
 
+**Scenes.** Ticks from the first, dark one.
+
+| Scene | Player moved | Actors | Camera | Light | First line | Recorded |
+| --- | --- | --- | --- | --- | --- | --- |
+| The first puppy | 2 | 2 | 3 | 5 | 6 | A t2521, B t860 |
+
+With its actors a scene sets the minimap, cutscene and busy varbits, field of view 4606, draw distance 18141, roofs 17775 and the area
+sounds' varps 5588 and 5589, and puts them back with the real map (busy with the light).
+
+A puppy is in the pack two ticks after its line closes; it is dark two ticks later and the real map comes two after that.
+
+**Where the recordings differ: the light.** After the real map the light, and the line with it, comes two ticks on in A and three in B:
+
+| After | Real map | Client has built it | Light |
+| --- | --- | --- | --- |
+| the first puppy | A t2585, B t922 | A t2587, B t924 | A t2587, B t925 |
+
+So a puppy's next line is six ticks after it is in the pack in A and seven in B. No light comes before the client reports its map
+built (`map_build_complete`); that it waits for this is our reading of three places in two recordings. This server builds no map
+here, so it lights up after two ticks, the least seen.
+
 **Ours, with no public recording:**
 
 - Every way out of a talk but a walk and another click. It ends when its player dies, teleports, is moved or is in a forced move, or when
@@ -69,6 +90,10 @@ cache's NPCs 16491 and 16492 turn on the quest's varbit.
 - A dismissed dog waits in her den with varbit 15897 set: the name (`dogq_stray_follower`) and the cache's NPC 16503 suggest it.
 - Any way out of a scene. It ends as a talk does; clicks do not end it. The quest is left where its dog takes it up again.
 - How often she barks for a player who stays away: every 12 ticks.
+- A full pack: the puppy stays, and the scene plays again.
+
+**Not sent:** clientscripts 5931 and 4871.
+The scenes play on the real map's tiles, in an area of the player's own, where live plays them in a copy of the map.
 
 ## Runs
 
