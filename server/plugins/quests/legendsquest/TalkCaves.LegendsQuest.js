@@ -22,11 +22,12 @@
  * - Echned Zekin, once the Lower unit has brought him to the player (t5446-5546, t6845-6861): the
  *   messageboxes, the dagger with its game message and stage 20 as "To complete your task..." is continued
  *   (t5541); at stage 20 "You seem filled with determination..." (t6845). Holy force used on him (t6872) is
- *   the Lower unit's cast.
+ *   the Lower unit's cast. The glowing dagger goes on the final Continue when worn (e3c9417b t1356)
+ *   or one tick later from the pack (fa746e61 t7198-7199). Both resolve on Continue here.
  *
  * Wiki (Transcript:Legends' Quest; no capture): which unrecorded messages are boxes (its tbox/mes marks), the
  * holy water thrown on Ungadulu, Confuse/Weaken/Curse cast on him, his later stages, Viyeldi attacked and
- * stabbed with the dark dagger, the dark dagger used on Echned, the glowing dagger handed over, Echned's
+ * stabbed with the dark dagger, the dark dagger used on Echned, Echned's
  * anger without the dagger.
  */
 const Gujuo = require("./TalkGujuo.LegendsQuest");
@@ -103,6 +104,8 @@ const WAIT_STEP = "lq-ungadulu-wrests";
 const SAY_STEP = "lq-overhead";
 const SAY_TICKS = 2;
 const SEEDS = 3;
+
+const { ownsAnywhere } = require("../OwnedItems.Quests");
 
 function register(api, common) {
   const { loadTranscripts } = require("../QuestRuntime");
@@ -444,8 +447,7 @@ function register(api, common) {
   /** The dagger of Echned's the player handed over (the dark one, or the glowing one: Wiki, Holy force). */
   const daggerOf = (player, state) => state.used ?? (common.has(player, ITEM.DARK_DAGGER) ? ITEM.DARK_DAGGER : ITEM.GLOWING_DAGGER);
   function swapDagger(player, state) {
-    const used = daggerOf(player, state);
-    if (!common.replaceInSlot(player, used, ITEM.HOLY_FORCE, 1)) return;
+    if (!common.takeOffered(player, state.offer, ITEM.HOLY_FORCE)) common.closeChat(player);
   }
 
   function ungaduluChoice(choice, state) {
@@ -494,7 +496,7 @@ function register(api, common) {
       [STEP.MORE_SEEDS, { items: [ITEM.YOMMI_SEEDS], run: giveSeeds }],
       [STEP.HEAD_IN_HANDS, statement],
       [STEP.APPROACH, statement],
-      [STEP.DAGGER_PALE, { items: (player, state) => [daggerOf(player, state)] }],
+      [STEP.DAGGER_PALE, { items: (player, state) => [daggerOf(player, state)], run: (player, state) => { state.offer ??= common.offered(player, daggerOf(player, state)); } }],
       // t6361-6363: the swap as the box is continued.
       [STEP.DAGGER_PAPER, { items: [ITEM.HOLY_FORCE], after: swapDagger }],
     ]),
@@ -586,11 +588,11 @@ function register(api, common) {
     return play(player, "ungadulu", V.HOLY_WATER, { npc });
   }
 
-  function daggerOnUngadulu(player, npc, itemId) {
+  function daggerOnUngadulu(player, npc, itemId, slot) {
     const s = stage(player);
     // Wiki (Holy force): "This no longer works after quest completion."
     if (s < STAGE.DAGGER || s >= STAGE.COMPLETE) return false;
-    return play(player, "ungadulu", V.DAGGER, { npc, data: { used: itemId } });
+    return play(player, "ungadulu", V.DAGGER, { npc, data: { used: itemId, offer: common.offered(player, itemId, slot) } });
   }
 
   const CAST_TICKS = 5;
@@ -636,8 +638,8 @@ function register(api, common) {
     boxes: new Map([
       [STEP.WAVERS, statement],
       [STEP.CRUMPLES, { plain: true, run: (player) => viyeldiLeaves(player, { attacked: true }) }],
-      [STEP.STAB_GLOWS, { plain: true, run: (player) => {
-        common.replaceInSlot(player, ITEM.DARK_DAGGER, ITEM.GLOWING_DAGGER, 1);
+      [STEP.STAB_GLOWS, { plain: true, run: (player, state) => {
+        if (!common.takeOffered(player, state.offer, ITEM.GLOWING_DAGGER)) return common.closeChat(player);
         common.setAttr(player, ATTR.VIYELDI, 1);
         viyeldiLeaves(player, { stabbed: true });
       } }],
@@ -649,14 +651,36 @@ function register(api, common) {
       list.findIndex((step) => spoken(step) === VIYELDI_LAST) + 1);
     return play(player, "viyeldi", V.VIYELDI, { npc, select });
   }
-  // Wiki: Transcript, "Trying to attack Viyeldi".
+  // e3c9417b t1174-1188 and fa746e61 t6852-6866. The weapon changes on Attack, before the hit message.
+  const thrust = new Map([
+    [0, "You thrust the dark dagger at Viyeldi..."],
+    [2, "You hit Viyeldi squarely with the dagger."],
+    [11, "You see an ominous light flow from Viyeldi's body into the dagger."],
+    [14, "The dagger glows brightly as Viyeldi crumples to the floor."],
+  ]);
   function attackViyeldi(player, npc) {
+    const equipment = player.getEquipment(), slot = api.core.Equipment.WEAPON_SLOT;
+    const weapon = () => equipment.getItems()[slot];
+    if (stage(player) === STAGE.DAGGER && !common.attr(player, ATTR.VIYELDI) && weapon()?.getId() === ITEM.DARK_DAGGER) {
+      if (common.talks.gone(player) || !player.getLocation().isWithinDistance(npc.getLocation(), 1)) return;
+      common.takeOffered(player, { container: equipment, slot, item: weapon() }, ITEM.GLOWING_DAGGER);
+      common.setAttr(player, ATTR.VIYELDI, 1);
+      viyeldiLeaves(player, { stabbed: true });
+      const glowing = weapon();
+      function describe(tick) {
+        if (weapon() !== glowing || stage(player) !== STAGE.DAGGER) return;
+        if (thrust.has(tick)) common.message(player, thrust.get(tick));
+        if (tick < 14) common.after(player, 1, () => describe(tick + 1));
+      }
+      return describe(0);
+    }
+    // Wiki: Transcript, "Trying to attack Viyeldi".
     return play(player, "viyeldi", V.VIYELDI_ATTACK, { npc });
   }
   // Wiki: Transcript, "Killing Viyeldi (Dark Path)": the dagger glows and the heroes will answer Nezikchened's call.
-  function stabViyeldi(player, npc) {
+  function stabViyeldi(player, npc, slot) {
     if (stage(player) !== STAGE.DAGGER || common.attr(player, ATTR.VIYELDI) === 1) return false;
-    return play(player, "viyeldi", V.VIYELDI_STAB, { npc });
+    return play(player, "viyeldi", V.VIYELDI_STAB, { npc, data: { offer: common.offered(player, ITEM.DARK_DAGGER, slot) } });
   }
 
   // ---- Echned Zekin ----------------------------------------------------------------------------------
@@ -672,10 +696,16 @@ function register(api, common) {
   }
   function takeDagger(player, state) {
     common.advance(player, STAGE.DAGGER);
-    if (common.has(player, ITEM.DARK_DAGGER)) return;
+    if (ownsAnywhere(api, player, ITEM.DARK_DAGGER)) return;
     if (state) state.daggerGiven = true;
     common.message(player, TEXT.TAKE_DAGGER);
     common.give(player, ITEM.DARK_DAGGER);
+  }
+  /** e3c9 t1356, fa74 t7199: the dagger goes as Nezikchened comes, with his opening after "A terrible fear...". */
+  function takesGlowing(player, state) {
+    if (!common.takeOffered(player, state.offer)) return echnedGoes(player);
+    common.message(player, textOf(V.ECHNED_REVEALED, STEP.REVEAL_FEAR));
+    reveal(player, { darkPath: true });
   }
   groups.echned = {
     head: NPC.ECHNED_ZEKIN,
@@ -692,7 +722,7 @@ function register(api, common) {
       // Ours: he goes after each refusal too, so that the boulder brings him back; no source has him stay or go.
       ["Very well, I respect your decision - but I cannot allow you to access the sacred water while my tormentor lives.", (player) => echnedGoes(player)],
       ["Very well, return to me when it is done.", (player) => echnedGoes(player)],
-      ["Ahhhhh, yes... I feel my power returning. Now, to deal with thee...", (player) => reveal(player, { darkPath: true })],
+      ["Ahhhhh, yes... I feel my power returning. Now, to deal with thee...", takesGlowing],
     ]),
     boxes: new Map([
       [STEP.RASPING, statement], [STEP.FAMILIAR, statement], [STEP.HEADLESS, statement], [STEP.CRACKLES, statement],
@@ -702,8 +732,8 @@ function register(api, common) {
       [STEP.FADES, { silent: true, run: (player) => echnedGoes(player, true) }],
       [STEP.ANGER, statement], [STEP.FINGER, statement],
       [STEP.HAND_BACK, statement],
-      [STEP.CHILL, { statement: true, run: (player) => common.take(player, ITEM.DARK_DAGGER, 1) }],
-      [STEP.TAKES_GLOWING, { statement: true, run: (player) => common.take(player, ITEM.GLOWING_DAGGER, 1) }],
+      [STEP.CHILL, { statement: true, run: (player, state) => { if (!common.takeOffered(player, state.offer)) common.closeChat(player); } }],
+      [STEP.TAKES_GLOWING, statement],
       [STEP.REVEAL_FEAR, { plain: true, run: (player) => reveal(player, { darkPath: true }) }],
     ]),
     actions: new Map([
@@ -715,9 +745,9 @@ function register(api, common) {
       }],
     ]),
     answers: new Map([
-      [STEP.NO_DAGGER, (player) => !common.has(player, ITEM.DARK_DAGGER)],
+      [STEP.NO_DAGGER, (player) => !common.carries(player, ITEM.DARK_DAGGER)],
       // t5541: not for the dagger he has just handed over.
-      [STEP.HAS_DAGGER, (player) => common.has(player, ITEM.DARK_DAGGER) && !talking.get(player)?.daggerGiven],
+      [STEP.HAS_DAGGER, (player) => common.carries(player, ITEM.DARK_DAGGER) && !talking.get(player)?.daggerGiven],
     ]),
   };
 
@@ -725,16 +755,17 @@ function register(api, common) {
    * As Echned reaches the player (the push, its box, his arrival, the game message and stage 19 are the Lower
    * unit's): the conversation the stage and the pack call for.
    */
-  function echned(player, npc = common.findSpawn(player, NPC.ECHNED_ZEKIN)) {
+  function echned(player, npc = common.findSpawn(player, NPC.ECHNED_ZEKIN), slot = -1) {
     const s = stage(player);
     if (s < STAGE.ECHNED || s >= STAGE.DEMON_SPRING) return false;
     if (s < STAGE.DAGGER) return play(player, "echned", V.ECHNED, { npc, select: without(1) });
-    // Wiki: the glowing dagger is handed over as he speaks; once he has it he only shows himself.
-    if (common.has(player, ITEM.GLOWING_DAGGER)) {
+    // The glowing dagger is handed over as he speaks, from the pack (fa74 t7199) or as worn (e3c9 t1356); once he has it he only shows himself.
+    const offer = common.offered(player, ITEM.GLOWING_DAGGER, slot);
+    if (offer) {
       const select = (list) => list.slice(1, list.findIndex((step) => String(spoken(step)).startsWith("Ahhhhh, yes")) + 1);
-      return play(player, "echned", V.ECHNED_GLOWING, { npc, select });
+      return play(player, "echned", V.ECHNED_GLOWING, { npc, select, data: { offer } });
     }
-    if (common.has(player, ITEM.DARK_DAGGER)) return play(player, "echned", V.ECHNED_AGAIN, { npc, select: from("Why do you return") });
+    if (common.carries(player, ITEM.DARK_DAGGER)) return play(player, "echned", V.ECHNED_AGAIN, { npc, select: from("Why do you return") });
     if (common.attr(player, ATTR.VIYELDI) === 1) {
       // The Demon unit's opening has the lines from "You feel a terrible sense of loss..." on.
       const select = (list) => list.slice(1, list.findIndex((step) => step.id === STEP.REVEAL_FEAR) + 1);
@@ -747,9 +778,9 @@ function register(api, common) {
 
   /** t6872: the Lower unit's cast (its lines, Echned gone, Nezikchened summoned); the scroll stays. */
   const holyForceOnEchned = (player) => common.units.lower?.holyForce?.(player) === true;
-  function daggerOnEchned(player, npc) {
+  function daggerOnEchned(player, npc, slot) {
     if (stage(player) !== STAGE.DAGGER) return false;
-    return play(player, "echned", V.ECHNED_DAGGER, { npc });
+    return play(player, "echned", V.ECHNED_DAGGER, { npc, data: { offer: common.offered(player, ITEM.DARK_DAGGER, slot) } });
   }
 
   // ---- Gujuo -------------------------------------------------------------------------------------------
@@ -778,7 +809,7 @@ function register(api, common) {
 
   const DAGGERS = [ITEM.DARK_DAGGER, ITEM.GLOWING_DAGGER];
   function itemOnNpc(event) {
-    const { player, target, itemId } = event;
+    const { player, target, itemId, slot } = event;
     if (!player || !target || event.handled) return;
     let used = null;
     switch (realId(target)) {
@@ -790,15 +821,15 @@ function register(api, common) {
       case NPC.UNGADULU:
         if (itemId === ITEM.BINDING_BOOK) used = bookOnUngadulu(player, target);
         else if (itemId === ITEM.HOLY_WATER) used = holyWaterOnUngadulu(player, target);
-        else if (DAGGERS.includes(itemId)) used = daggerOnUngadulu(player, target, itemId);
+        else if (DAGGERS.includes(itemId)) used = daggerOnUngadulu(player, target, itemId, slot);
         break;
       case NPC.VIYELDI:
-        if (itemId === ITEM.DARK_DAGGER) used = stabViyeldi(player, target);
+        if (itemId === ITEM.DARK_DAGGER) used = stabViyeldi(player, target, slot);
         break;
       case NPC.ECHNED_ZEKIN:
         if (itemId === ITEM.HOLY_FORCE) used = holyForceOnEchned(player);
-        else if (itemId === ITEM.GLOWING_DAGGER) used = echned(player, target);
-        else if (itemId === ITEM.DARK_DAGGER) used = daggerOnEchned(player, target);
+        else if (itemId === ITEM.GLOWING_DAGGER) used = echned(player, target, slot);
+        else if (itemId === ITEM.DARK_DAGGER) used = daggerOnEchned(player, target, slot);
         break;
       default: return;
     }
