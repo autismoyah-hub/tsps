@@ -129,8 +129,23 @@ test("a save with a dismissed dog, half the den seen, one outlaw beaten or the u
   assert.equal(X.relog(t, hunt).player.getAttribute(KEYS.hunt), true);
 });
 
+test("a login in the shelter's scene resumes it, and at its last word brings the puppies back for another handover", async (t) => {
+  const f = actor(t, { stage: 110, at: X.SHELTER, items: X.PUPPIES() });
+  await play(f);
+  await settle(f);
+  await until(f, (it) => h.stage(it) === 120);
+  await each(async (t2) => {
+    const g = actor(t2, { stage: 115, at: X.SHELTER });
+    assert.equal(h.stage(g), 105);
+    assert.deepEqual(X.PUPPIES().map((id) => pack(g, id)), [1, 1, 1]);
+    await click(g, 16486, 1, 0);
+    tick(g, 1);
+    await until(g, says("Talia, Chase! I have returned."));
+  });
+});
+
 test("a scene that a login takes up waits for another chat or a window to go", async () => {
-  const scenes = [[40, []], [85, []], [95, []]];
+  const scenes = [[40, []], [85, []], [95, []], [110, X.PUPPIES()]];
   const over = [...Object.entries(X.CHATS).map(([key, [open, group]]) => [key, open, (f) => f.player.getPacketSender().getChatboxGroupId() === group]),
     ...Object.entries(X.WINDOWS).map(([key, [open, still]]) => [key, open, still])];
   for (const [stage, items] of scenes) for (const [kind, show, up] of over) await each(async (t) => {
@@ -175,7 +190,7 @@ test("the two abandoned review flags survive JSON without changing the quest", (
   assert.equal(varbit(again, 15911), 0);
 });
 
-for (const stage of [40, 85, 95]) {
+for (const stage of [40, 85, 95, 110]) {
   test(`stage ${stage}: Play leaves a relocated save alone and a deferred scene cannot follow a move`, async () => {
     for (const away of [true, false]) await each(async (t) => {
       const from = actor(t, { at: away ? X.LUMBRIDGE : recoveryTile(stage), items: stage === 110 ? X.PUPPIES() : [] });
