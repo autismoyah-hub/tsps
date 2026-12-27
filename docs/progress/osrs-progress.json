@@ -32338,60 +32338,218 @@
             "searchHints": [
               "text:The Giant Dwarf"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "bd32a7e6a22f263a70e2829db43164e06a490038",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
-            "wikiConflicts": [],
+            "wikiConflicts": [
+              "Vermundi: the transcript lacks \"Yes, I gave you that book, remember?\" and her answer (598f5cc8 t6859-t6862, and six more).",
+              "The deliveries: neither the page nor the transcript has the coins live pays for each (8017ab22 t2314-t3772); not built yet."
+            ],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising The Giant Dwarf core flows, refusal/failure states, and logout/recovery edge cases."
+                "Pick \"I want to see the meeting.\" and stay to the end.",
+                "Refuse each request once: Veldaban, Blasidar, Vermundi's price, Santiri, each company's task.",
+                "Lose the axe before and after Thurgo has repaired it, the clothes, the book and each boot, and ask again.",
+                "Bring Riki one item, then another.",
+                "Try each boot while Dromund faces it, stands beside it and walks towards it.",
+                "Do the quest without The Knight's Sword: Hugi, Reldo and Thurgo.",
+                "Walk off, teleport or log out during the machine's scene, the repair, the look at the statue and the skipped meeting.",
+                "Take Santiri's axe and the book with a full inventory.",
+                "Let a delivery run out of time, refuse one, and change company with one open.",
+                "Open the journal at each step.",
+                "Ask the director for work after the quest."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:8017ab2242fd47ef8478bff7deebbb86",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 482 from 0 to 50: 5 (t383), 10 (t648), 20 (t847), 30 with 575 cleared (t1948), 40 as the player promises the support (t3872), 50 with 576, 2781 and 2782 cleared and 581 and 582 set (t3997); 572, 573, 577 and 578 (t602, t631, t782), 584 with the book (t1116), 2782 with the pair (t1493), 580 with the pie (t1787), 2781 with the finished axe (t1862), 576 as 1, 3, 7 for boots, clothes, axe (t1891-t1903), 578 as the company joined (t3792)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8017ab2242fd47ef8478bff7deebbb86/?from=376&to=4005"
+                  },
+                  {
+                    "id": "rsprox.com:598f5cc8f41148bda65c723b8fa1995b",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-25",
+                    "worldActivity": "normal world 338",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "584 with the book (t6843), 2782 (t7270), 580 (t7599), 2781 (t7688), and the end's bits (t9076)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/598f5cc8f41148bda65c723b8fa1995b/?from=5440&to=9140"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "A start without the levels or on another spellbook: the refusal's words are ours.",
+                  "The Skip option of the opening is Leagues' and Community worlds' on the Wiki; ours offers it everywhere.",
+                  "Ferrying varbits 310 and 311 are not sent (docs/keldagrim.md)."
+                ],
+                "audit": {
+                  "ref": "docs/quests/giant-dwarf/README.md",
+                  "date": "2026-12-27"
+                }
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:8017ab2242fd47ef8478bff7deebbb86",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The words of every talk of one way through the quest after The Knight's Sword, from Blasidar's commission to the skipped meeting, and the menus up to the companies."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8017ab2242fd47ef8478bff7deebbb86/?from=746&to=3992"
+                  },
+                  {
+                    "id": "rsprox.com:598f5cc8f41148bda65c723b8fa1995b",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-25",
+                    "worldActivity": "normal world 338",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same way through, with the talk broken off once Vermundi has the book and her words the next time (t6843-t6887), and Thurgo asked about the axe before his pie (t7580)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/598f5cc8f41148bda65c723b8fa1995b/?from=5440&to=9071"
+                  },
+                  {
+                    "id": "rsprox.com:17c53fd92ff8439d89be07ff03723de3",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-11",
+                    "worldActivity": "normal world 484",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The talk broken off once Vermundi has the book (t4238)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/17c53fd92ff8439d89be07ff03723de3/?from=4210&to=4260"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Not built: the recorded chat heads. The lines have default ones.",
+                  "Not built: a company's words change with the third ore delivery in all nine recordings (8017ab22 t2887); here they change with the first. The option to join after bars are handed in (t3485) and the secretary's menu coming back (t3251) are missing too.",
+                  "Refusals, lost items, Hugi's and Reldo's talks on the Imcando dwarves and the talks after the quest are the Wiki's words: no public recording shows them.",
+                  "Live's menu at Thurgo also has The Knight's Sword's and another quest's options; ours has this quest's alone.",
+                  "The busy varbit live sends through every talk is not sent.",
+                  "Santiri's talk leaves out \"He actually made a sword for me a while ago.\" for one player who has met Thurgo (34775a8a t3407-t3412); what decides it is not known.",
+                  "A talk continued after its player was moved away, died or opened another window ends there: ours."
+                ],
+                "audit": {
+                  "ref": "docs/quests/giant-dwarf/README.md",
+                  "date": "2026-12-27"
+                }
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:8017ab2242fd47ef8478bff7deebbb86",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The book's box (t1040) and hand-over (t1116), the lighting (t1150-t1170), the clothes on the Continue (t1264-t1267), the pair's box (t1493), the axe (t1635), the sapphires (t1638), the pie taken (t1787), the box before the way back (t1868) and where it ends (t1879), Riki (t1885-t1903), four ores and two bars with their points (t2314-t3772)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8017ab2242fd47ef8478bff7deebbb86/?from=1028&to=3782"
+                  },
+                  {
+                    "id": "rsprox.com:598f5cc8f41148bda65c723b8fa1995b",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-25",
+                    "worldActivity": "normal world 338",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The book (t6736, t6843), the clothes (t6981-t6984), the pair (t7270), the axe (t7485), the sapphires (t7493), the pie taken (t7599), and four ores and two bars (t8065-t8779)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/598f5cc8f41148bda65c723b8fa1995b/?from=6725&to=8790"
+                  }
+                ],
                 "uncovered": [
-                  "Task is marked in-progress in osrs-progress.json; remaining behaviour requires implementation and Wiki/RSProx verification."
-                ]
+                  "Not built: the held scenes. The climb for the book (8017ab22 t1032-t1040), Vermundi reading it (t1116-t1119), the fuel (t1145-t1147), her machine at work (t1204-t1218), Thurgo's three boxes over the pie (t1787-t1796), his repair behind a dark screen (t1857-t1862), the fade on the way back (t1877-t1883) and the half-built statue (t1948-t1970) are instant.",
+                  "Not built: Dromund's round of his tables (t1394-t1493, and in the other eight). He stands still, and whether he sees a boot taken is an even chance.",
+                  "Not built: the coins for each delivery (t2314-t3772, and 54 of 54 in the nine recordings).",
+                  "Fewer than three items brought to Riki, a talk left early, a full inventory, a delivery out of time and one refused: no public recording shows them.",
+                  "The chance of lighting the machine is inferred.",
+                  "The Consortium's meeting is dialogue only; every recorded player takes the minutes.",
+                  "The director's tasks for coins after the quest are not built."
+                ],
+                "audit": {
+                  "ref": "docs/quests/giant-dwarf/README.md",
+                  "date": "2026-12-27"
+                }
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:598f5cc8f41148bda65c723b8fa1995b",
+                    "visibility": "public",
+                    "revision": 241,
+                    "captureDate": "2026-10-25",
+                    "worldActivity": "normal world 338",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The minutes (t9075), and the experience, The Consortium unlocked with the quest complete (t9076)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/598f5cc8f41148bda65c723b8fa1995b/?from=9060&to=9085"
+                  },
+                  {
+                    "id": "rsprox.com:8017ab2242fd47ef8478bff7deebbb86",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 622",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same ending (t3992-t3997)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8017ab2242fd47ef8478bff7deebbb86/?from=3985&to=4005"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Not built: the scroll's item (the dwarf, 5054, at zoom 400 on 74,128), its seven lines, and jingle 152 for 6,325 ms in place of ours (598f5cc8 t9076).",
+                  "Not built: the fade before the minutes and the tick between them and the scroll (t9071-t9076).",
+                  "No recording opens the journal: its lines are Quest Helper's, the RuneScape Wiki's and ours (docs/quests/giant-dwarf/README.md).",
+                  "Scripts 5931, 917 and 4871 are not sent with the scroll."
+                ],
+                "audit": {
+                  "ref": "docs/quests/giant-dwarf/README.md",
+                  "date": "2026-12-27"
+                }
               }
             ]
           }
