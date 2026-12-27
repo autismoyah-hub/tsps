@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Cold War",
+  "note": "2026-12-26, branch fix/cold-war-rsprox-parity: the Penguin Agility Course's crushers go home two ticks after each jump out and sound as they leave (rsprox.com 300c2e36841f43ea9c1ae44288bc0a0e t3278-3289, 93016b8ba75f4a3390e0351f3ffc9e04 t2970-2981, normal worlds). Verified by server/tests/cold-war-recordings.test.cjs. Task statuses unchanged."
+}
