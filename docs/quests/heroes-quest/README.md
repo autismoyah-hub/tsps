@@ -29,6 +29,7 @@ No rsprox.net recording was decoded here.
 | [2f8](https://rsprox.com/recordings/2f8369d7d3394c2cbb5e382fb2dc115c/?from=150&to=186) | 2026-12-16, 358 | the start, ticks 152-185; the rest of it is not the quest |
 | [138](https://rsprox.com/recordings/138051431dec44398b88a3d836df84a0/?from=195&to=789) | 2026-12-16, 531 | the Phoenix route with a Black Arm partner, 221-768: Straven, Alfonse, Charlie, the hand-overs, Grip, the armband. Read: 195-789 |
 | [41b](https://rsprox.com/recordings/41b45f22d0cc4629a80c3d544dcaea0c/?from=566&to=1930) | 2026-12-17, 531 | Gerrant, the oil and the rod, 566-614; the lava eel, 959-1002; the Ice Queen, 1333-1407; the firebird, 1816-1849; the hand-in, 1899-1930 |
+| [15a](https://rsprox.com/recordings/15a777e3384040ec96e4dc50bd78824b/?from=712&to=728), [f3f](https://rsprox.com/recordings/f3fc927e934042eeafca730c6555ffa7/?from=366&to=382) | 2026-12-07, 621; 2026-12-06, 624 | Shield of Arrav: both sides of an item used on a partner |
 | [49e](https://rsprox.com/recordings/49e3bb5272224a03b87b7dd563a9b04e/?from=15900&to=15942), [e97](https://rsprox.com/recordings/e973754166094a3199028c2fd5a8958e/?from=19790&to=19822) | 2026-11-08, 347; 2026-11-08, 320 | the Ice Queen's gloves |
 
 ## Deviations
@@ -39,15 +40,37 @@ No rsprox.net recording was decoded here.
   member, who kills Grip through the arrowslit; the Black Arm member opens the treasure room with
   Grip's keyring and hands one of the two candlesticks to the Phoenix member. The approved solo route lets a Black Arm
   member kill Grip, reach his keyring and take two candlesticks from the chest. A Phoenix killer
-  cannot reach the keyring from the side room. At stages 4 and 5 only, the kill supplies a
-  stand-in candlestick if the killer owns none. A copy carried, worn or banked already counted.
-  The check now also includes personal ground items, a grave, Death's Office and item retrieval.
-  The keyring is still private to the killer. The two-player hand-overs and a completed
-  Phoenix member's helper kill are missing (138 ticks 407-409, 589 and 663-666).
+  cannot reach the keyring from the side room. A solo Phoenix killer at stage 4 or 5
+  receives one candlestick if none is owned. A first paired kill instead leaves the two
+  copies to the deputy's chest. A repeat kill can replace a missing solo item.
   The solo route exists because a partner may be unavailable on a low-population server,
   and Pete's side door
   opens for a Phoenix member at stages 4 and 5 without the misc. key (live: the key from the
   Black Arm partner).
+
+## Playing with a partner
+
+Recording 138 shows a key at tick 407 and a candlestick at 663 on the recipient's tile,
+with sound 2739, reveal 100 and expiry 200. Grip's keyring appears without an owner at
+589 for 199 ticks. It disappears at 593 without identifying the taker. The keyring now
+also drops for a returning Phoenix helper. The question and the giver's line follow
+Shield of Arrav (15a ticks 713-716 and f3f tick 368). The two item labels are inferred.
+
+The [Wiki walkthrough](https://oldschool.runescape.wiki/w/Heroes%27_Quest) says
+“Give one candlestick to your Phoenix Gang partner.” It gives the deputy two from the
+chest and says the chest is empty if one is in the player's inventory or bank.
+
+Local safeguards (no public recording) apply from the item-use click through the walk
+and confirmation. Either player leaving, a displaced item or a covered question cancels
+the offer. A successful hand-over pairs the current sessions. The recipient cannot take
+another donation while owning a copy. Both players' inventory, equipment, bank, personal
+ground, grave, Death's Office and retrieval storage count towards two. A chest search
+with no personal copy replaces only the missing number. A single replacement skips the
+two-item announcement. Two independent solo players who already hold three cannot pair
+through this option until they reduce that total. No existing item is taken away.
+
+The pairing ends on disconnect or a new pairing. It does not track ordinary trades or
+independent players before a hand-over. No partnership is written to a save.
 
 ## Findings
 
