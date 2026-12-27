@@ -57,6 +57,7 @@ const { staying } = require("../../world/Landing");
 module.exports = function registerHeroesQuest(api) {
   const { Area, Boundary, Equipment, HitDamage, HitMask, Skill, Item, ItemIdentifiers, NpcIdentifiers, Location, CacheDefinitions, ItemStatementDialogue, ItemOnGround, GroundItemState } = api.core;
   const { registerQuest, refreshQuestList, QUEST_POINTS_ATTRIBUTE } = require("../QuestRuntime");
+  const { ownsAnywhere } = require("../OwnedItems.Quests");
   const Herblore = require("../../skills/herblore/Common.Herblore");
 
   const PAGE = "Heroes' Quest";
@@ -188,6 +189,12 @@ module.exports = function registerHeroesQuest(api) {
 
   const has = (player, itemId) => player.getInventory().getAmount(itemId) > 0;
   const give = (player, itemId, amount = 1) => player.getInventory().adds(itemId, amount);
+  /** Whether there is a free slot; says so if not. */
+  function hasRoom(player) {
+    if (player.getInventory().getFreeSlots() > 0) return true;
+    player.sendMessage("You don't have enough inventory space.");
+    return false;
+  }
   const PROOFS = [FIRE_FEATHER, COOKED_LAVA_EEL, ARMBAND];
   const hasAllProofs = (player) => PROOFS.every((id) => has(player, id));
 
@@ -272,14 +279,11 @@ module.exports = function registerHeroesQuest(api) {
       // Up to the hand-over to Grip, so a player who loses them on the way to Grip is not stuck.
       if (stage !== STAGE_BLACK_HQ && stage !== STAGE_BLACK_PAPERS && stage !== STAGE_BLACK_MANSION) return;
       if (!has(player, ID_PAPERS)) {
-        player.getInventory().forceAdd(player, new Item(ID_PAPERS, 1));
-        // A full bag takes nothing: stay on the same stage, so asking again with room hands them over. The
-        // recorded generic line (no source covers Trobert with a full inventory); his "Here's the I.D. papers"
-        // line is skipped in handleLine.
-        if (!has(player, ID_PAPERS)) {
-          player.sendMessage("You don't have enough inventory space.");
-          return;
-        }
+        // With no room nothing is handed over and the stage stays, so asking again with room gives them. The recorded
+        // generic line (no source covers Trobert with a full inventory); his "Here's the I.D. papers" line is skipped in
+        // handleLine.
+        if (!hasRoom(player)) return;
+        give(player, ID_PAPERS);
       }
       if (stage === STAGE_BLACK_HQ) quest.setStage(player, STAGE_BLACK_PAPERS);
     }
@@ -317,7 +321,7 @@ module.exports = function registerHeroesQuest(api) {
       // The spare armband (Transcript: "Lucky for you I have a spare"): handed over as he says it.
       if (request.text.startsWith("Lucky for you I have a spare")) {
         request.after = () => {
-          if (!api.core.Bank.owns(player, ARMBAND)) player.getInventory().forceAdd(player, new Item(ARMBAND, 1));
+          if (!ownsAnywhere(api, player, ARMBAND)) player.getInventory().forceAdd(player, new Item(ARMBAND, 1));
         };
       }
       return;
@@ -332,7 +336,10 @@ module.exports = function registerHeroesQuest(api) {
       return;
     }
     if (request.npcId === TROBERT_NPC_ID && request.text.startsWith("Good good. Here's the I.D. papers.")) {
-      if (!has(request.player, ID_PAPERS)) request.skip = true;
+      if (!has(request.player, ID_PAPERS)) {
+        request.skip = true;
+        talks.cancel(request.player);
+      }
       return;
     }
     if (request.npcId !== GARV_NPC_ID) return;
@@ -397,7 +404,7 @@ module.exports = function registerHeroesQuest(api) {
     if (stage < STAGE_STARTED || !isPhoenix(player)) return null;
     if (stage === STAGE_STARTED) return "master-thieves-armband-phoenix-gang-talking-to-straven";
     if (stage >= STAGE_PHOENIX_ARMBAND) {
-      if (!api.core.Bank.owns(player, ARMBAND)) {
+      if (!ownsAnywhere(api, player, ARMBAND)) {
         return "master-thieves-armband-phoenix-gang-talking-to-straven-after-the-quest-without-having-a-master-thief-armband";
       }
       return null;
@@ -436,7 +443,7 @@ module.exports = function registerHeroesQuest(api) {
   function replaceArmband(event) {
     const { player, npcId } = event;
     if (npcId !== KATRINE_NPC_ID || !isBlackArm(player) || quest.getStage(player) < STAGE_BLACK_ARMBAND) return false;
-    if (api.core.Bank.owns(player, ARMBAND)) return false;
+    if (ownsAnywhere(api, player, ARMBAND)) return false;
     event.handled = true;
     player.getInventory().forceAdd(player, new Item(ARMBAND, 1));
     talks.showBox(player, new ItemStatementDialogue(0, ARMBAND, "Katrine gives you a master thief armband."));
@@ -552,11 +559,15 @@ module.exports = function registerHeroesQuest(api) {
     if (!meetsRequirements(player) && quest.getStage(player) === 0) notifyRequirements(player);
   }
 
-  function handleAction({ player, npcId, stepId, kind }) {
+  function handleAction(event) {
+    const { player, npcId, stepId, kind } = event;
     if (kind === "message") return;
     if (stepId === SLIME_ACTION_ID && npcId === GERRANT_NPC_ID) {
       // Pt1: the slime arrives with Gerrant's "Aha!" line, with no chat line of its own.
-      if (!has(player, BLAMISH_SLIME)) give(player, BLAMISH_SLIME);
+      if (has(player, BLAMISH_SLIME)) return;
+      // Ours: with no room he hands nothing over, and stops there.
+      if (hasRoom(player)) give(player, BLAMISH_SLIME);
+      else talks.cancel(player);
       return;
     }
     if (!ACHIETTIES_IDS.has(npcId) || stepId !== COMPLETE_ACTION_ID) return;
@@ -739,7 +750,7 @@ module.exports = function registerHeroesQuest(api) {
     if (at && !api.core.Bank.owns(player, KEYRING)) dropKeyring(at, event.npc?.getPrivateArea?.() ?? null);
     if (!isPhoenix(player) || stage > STAGE_PHOENIX_GRIP) return;
     if (stage === STAGE_PHOENIX_CHARLIE) quest.setStage(player, STAGE_PHOENIX_GRIP);
-    if (!api.core.Bank.owns(player, CANDLESTICK)) {
+    if (!ownsAnywhere(api, player, CANDLESTICK)) {
       player.getInventory().forceAdd(player, new Item(CANDLESTICK, 1));
       // Ours (no capture: live's candlestick comes from the partner by trade), in the words of live's journal.
       player.sendMessage("A rival gang member collects a candlestick from the Treasure Room for you.");
