@@ -19,6 +19,24 @@ Transcript:King Lathas, and the pages of the traps, items and furnaces). Anythin
 marked **Ours** below. Dialogue comes from the "Regicide" page of npc-dialogues.json, aligned with the capture
 by osrsreboxed-db#198.
 
+## Dialogue and handovers
+
+The opening uses heads 589, 590 and 567 (8085242c t1162–1173 and fd12032a t726–736).
+The nine named lines have separate speaker and text checks. Iorwerth's book question uses 589
+(8085242c t3271 and bc569379 t5237), superseding the older 588. Koftik's temple greeting belongs
+to his own page (2968 t3988). Clicking Arianwyn with the letter open continues the conversation
+(8085242c t6124–6125 and bc569379 t8438–8439).
+
+**Ours (no public recording of these interruptions).** Arianwyn rechecks the road and the message
+until she can speak. Leaving the ambush retires its actors. Local Escape allows another Talk-to.
+Closing the still preserves covering menus and prompts. Handovers check the original item and
+slot. Moving that item out and back cancels the offer, including the king's message before payment.
+
+The return journeys, expanded ambush, trap and ingredient changes remain outside this pass.
+The still heat model is unchanged. The tent move, map-ready and projectile ticks are 5786/5787/5788
+in 8085242c, 8087/8093/8094 in bc569379 and 2461/2462/2463 in f62310d8. The server uses a fixed
+delay. It does not follow map readiness.
+
 ## State
 
 - **Stage:** varp 328 (`regicide_quest`), 0 to 15, in the order the capture moves it:
@@ -83,7 +101,7 @@ by osrsreboxed-db#198.
 - A logout while the bribed guard is away gives the rabbit back; he is at his post on login.
 - Where the King's Messenger won't come: instances, the Wilderness and combat. The Wiki's Changes (8 December
   2016) say some places were excluded without naming them. He comes again 50 ticks after his chat is closed early.
-- A shot cut short by death or a teleport: once fired it counts (stage 12), before that the bomb is handed back.
+- A shot cut short by death or a teleport: once fired it counts (stage 12), before that a loaded bomb is returned only if there is no other copy. This can lose a bomb.
 - The king's last line closed by walking off or a logout still completes the quest.
 - A teleport, a death or a forced move takes the player out of any talk, and so does another chatbox, a window, a make
   menu or a prompt over it: what was still open leads to nothing. On the king's last line the letter is gone by then
