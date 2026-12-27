@@ -1,0 +1,7 @@
+# Reproduce the tested 64-bit Windows Python 3.13 environment.
+# The kit's requirements.txt is the alternative for other Python versions.
+numpy==2.5.5
+scipy==1.18.1
+Pillow==13.0.0
+trimesh==5.2.6
+imageio-ffmpeg==0.8.2
