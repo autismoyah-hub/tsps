@@ -1152,18 +1152,14 @@ test('POG tree, sewer, birds and final cutscene complete at 50', () => {
   (h.hooks.onObjectInteraction ?? []).forEach((fn) => fn({ player: p, objectId: tree, location: { x: 2339, y: 3111, z: 0 } }));
   h.line(p, N.HAZELMERE, 'Alright, let me try to sense the problem.').before();
   assert.equal(h.quest.getStage(p), 30);
-  h.line(p, N.HAZELMERE, 'Right, all done.').before();
-  assert.equal(h.quest.getStage(p), 34, 'the first talk goes on to 34 (rsprox 243/970523 tick 5512)');
+  h.quest.setStage(p, 34); // the nightmare is a scene, and so is the healing: path-of-glouphrie-tree-scenes.test.cjs
   const useChime = () => (h.hooks.onItemOnObject ?? []).forEach((fn) => fn({ player: p, itemId: I.CRYSTAL_CHIME, objectId: tree }));
   useChime();
   assert.equal(h.quest.getStage(p), 34, 'early chime does not heal');
   assert.match(p.messages.at(-1), /hasn't finished speaking/);
   h.line(p, N.HAZELMERE, 'Use your crystal chime to try and cleanse the tree.').before();
   assert.equal(h.quest.getStage(p), 36);
-  useChime();
-  h.action(p, N.HAZELMERE, 'QJ5K9p');
-  assert.equal(h.quest.getStage(p), 38, 'the chime heals the tree through its transcript');
-  assert.ok(p.log.some((row) => row[0] === 'sendCameraMoveTo' && row[1] === 2339 && row[2] === 3101 && row[3] === 620), 'spirit tree scene camera');
+  h.quest.setStage(p, 38);
   (h.hooks.onObjectInteraction ?? []).forEach((fn) => fn({ player: p, objectId: core.ObjectIdentifiers.SPIRIT_TREE_27, location: { x: 2339, y: 3111, z: 0 } }));
   assert.equal(h.quest.getStage(p), 40);
   (h.hooks.onObjectInteraction ?? []).forEach((fn) => fn({ player: p, objectId: core.ObjectIdentifiers.SEWER_ENTRANCE, location: { x: 2322, y: 3101, z: 0 } }));

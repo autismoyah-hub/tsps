@@ -41,7 +41,7 @@ async function hear(t, [stage, at, start, picks]) {
   for (const skill of [Skill.STRENGTH, Skill.SLAYER, Skill.THIEVING, Skill.RANGED, Skill.AGILITY]) f.player.getSkillManager().setMaxLevels(skill, 70);
   sender.sendInterfaceAnimation = (uid, animation) => { heads[uid] = animation; return animate(uid, animation); };
   await start(f);
-  for (let i = 0, quiet = 0; i < 400 && quiet < 30; i++) {
+  for (let i = 0, quiet = 0; i < 400 && quiet < 60; i++) {
     const line = h.shown(f), kind = f.player.getDialogueManager().getCurrent?.()?.constructor.name;
     if (!line) { quiet++; h.tick(f); continue; }
     quiet = 0;

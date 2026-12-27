@@ -1,0 +1,7 @@
+{
+  "item": "Quests/The Path of Glouphrie",
+  "note": "2026-12-27, branch review/path-of-glouphrie-part2-r1: The nightmare is a scene within Hazelmere's talk through the spirit tree, and the crystal chime heals the tree in a scene of its own, which is over before the tree gives thanks.",
+  "implementedIn": [
+    "server/plugins/quests/pathofglouphrie/Tree.PathOfGlouphrie.js"
+  ]
+}

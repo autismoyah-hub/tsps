@@ -81,6 +81,7 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
   const { createPathStage } = require("../pathofglouphrie/Stage.PathOfGlouphrie");
   const { createReveal } = require("../pathofglouphrie/Reveal.PathOfGlouphrie");
   const { createDiary } = require("../pathofglouphrie/Diary.PathOfGlouphrie");
+  const { createTree } = require("../pathofglouphrie/Tree.PathOfGlouphrie");
   const { createBowl } = require("../pathofglouphrie/Bowl.PathOfGlouphrie");
 
   const PAGE = "The Path of Glouphrie";
@@ -223,12 +224,13 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
   const FINAL_VARIANT = "the-warped-depths";
   const RESCUED_VARIANT = "the-warped-depths-talking-to-hazelmere-before-finishing-the-quest";
   const CONTINUE_STEP_IDS = new Set([
+    "52qI-4", // tree talk: the nightmare, which is a scene
     "QyHx26", // tree talk: never carried a chime
     "AocdR6", // post-quest lamp hand-out preamble
   ]);
   const COMPLETE_STEP_ID = "Lv5xyo";
   const FINAL_READY_ACTION_IDS = new Set(["05g2kM", "5N6PuB"]);
-  const TREE_CHIME_ACTION_ID = "QJ5K9p";
+  const TREE_NIGHTMARE_LINE = "What's going on?", TREE_WOKEN_LINE = "Right, all done.", TREE_THANKS_LINE = "Thank you, tree whisperer.";
   const TOADS_GIVE_STEP_ID = "fVX5us";
   const LONGRAMBLE_HEARD_LINES = ["Hmm, I'd better have a look myself", "Hello again. Where did you say that outlet was?"];
   // The line each stage comes with, live's 15288 in brackets: rsprox 226/1694 ticks 2825 (2 to 4), 2919 (4 to 6), 3441 (22 to 24)
@@ -243,11 +245,9 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
     { npcIds: new Set([GIANNE_JNR_NPC_ID]), line: "Oh, if you do find Longramble", from: STAGE_SENT_FOR_LONGRAMBLE, to: STAGE_HAS_COORDINATES },
   ];
   const TREE_NPC_IDS = new Set([HAZELMERE_NPC_ID]);
-  // 1694 ticks 3812 (30 to 32), 3828 (32 to 34, as the nightmare before the line ends) and 3854 (34 to 36). Without a chime
-  // Hazelmere says the other line at the same point: ours, both recordings have the chime.
+  // 1694 ticks 3812 (30 to 32) and 3854 (34 to 36). Without a chime Hazelmere says the other line at the same point: ours, no recording has it.
   LINE_STAGES.push(
     { npcIds: TREE_NPC_IDS, line: "Alright, let me try to sense the problem.", from: STAGE_LONGRAMBLE_MET, to: STAGE_TREE_SENSED },
-    { npcIds: TREE_NPC_IDS, line: "Right, all done.", from: STAGE_LONGRAMBLE_MET, to: STAGE_TREE_READY },
     { npcIds: TREE_NPC_IDS, line: "Use your crystal chime to try and cleanse the tree.", from: STAGE_TREE_READY, to: STAGE_TREE_HEALED },
     { npcIds: TREE_NPC_IDS, line: "Bring a crystal chime here", from: STAGE_TREE_READY, to: STAGE_TREE_HEALED },
   );
@@ -303,7 +303,6 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
 
   const LECTERN_INTERFACE = 854;
   const LECTERN_CHAPTER_BUTTONS = [5, 9, 13];
-  const TREE_CAMERA_TRACK = [[2339, 3101, 620], [2339, 3114, 260]];
   const FINAL_CAMERA_TRACKS = [
     [[1392, 4381, 420], [1402, 4386, 220]],
     [[1390, 4383, 700], [1392, 4383, 30]],
@@ -364,6 +363,7 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
   const stage = createPathStage(api);
   const reveal = createReveal(stage, { reveals: showCreatureRevealed });
   const diary = createDiary(stage, { read: chapterRead, closed: openDiary });
+  const tree = createTree(api, stage, { woken: treeSensed, afterNightmare: tellWhatAilsTheTree, healed: treeHealed, afterHealing: thankTheWhisperer });
   const bowl = createBowl(api, talks, { seed: CRYSTAL_CHIME_SEED_ITEM_ID, chime: CRYSTAL_CHIME_ITEM_ID, examined: bowlExamined, made: chimeMade });
   /** Whose ending is playing. */
   const inEnding = new WeakSet();
@@ -728,16 +728,6 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
     player.getPacketSender().sendCameraReset();
   }
 
-  function playCamera(player, tracks, ticks) {
-    Scenes.cancel(player);
-    Scenes.controls(player, true, true);
-    Scenes.camera(player, tracks[0][0], tracks[0][1]);
-    tracks.slice(1).forEach((track, index) => {
-      Scenes.later(player, (index + 1) * 3, () => Scenes.camera(player, track[0], track[1]));
-    });
-    Scenes.later(player, ticks, () => finishCutscene(player));
-  }
-
   function playFinalCutscene(player) {
     Scenes.cancel(player);
     inEnding.add(player);
@@ -769,7 +759,6 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
       setBit(player, BIT_BOLREN_DONE);
       sendVarbit(player, VARBIT_KING_BOLREN_DONE, 1);
     }
-    if (to === STAGE_TREE_READY) setBit(player, BIT_TREE_SPOKEN);
   }
 
   /** Stage transitions only the wiki's prose lines carry (no choice/action step). */
@@ -790,6 +779,10 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
         setBit(player, BIT_LONGRAMBLE_MET);
         sendVarbit(player, VARBIT_LONGRAMBLE_DONE, 1);
       };
+      return;
+    }
+    if (npcId === HAZELMERE_NPC_ID && event.playing?.variant === TREE_FIRST_VARIANT && text === TREE_NIGHTMARE_LINE) {
+      event.before = () => tree.nightmare(player);
       return;
     }
     // The talk itself sends the player on (rsprox 243/970523 tick 5373, 226/01694 tick 3782); the toads' legs are optional. The
@@ -836,11 +829,6 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
       event.handled = true;
       if (held(player, MINT_CAKE_ITEM_ID) || !hasBit(player, BIT_LONGRAMBLE_TRADED)) return;
       grantItem(player, MINT_CAKE_ITEM_ID, 1);
-      return;
-    }
-    if (stepId === TREE_CHIME_ACTION_ID) {
-      event.handled = true;
-      healTree(player);
       return;
     }
     if (stepId === LAMPS_MULTIPLE_MESSAGE_ID || stepId === LAMP_SINGLE_MESSAGE_ID) {
@@ -892,11 +880,28 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
   // Spirit tree, singing bowl and the storeroom
   // ==========================================================================
 
-  function healTree(player) {
-    playCamera(player, [TREE_CAMERA_TRACK], 8);
+  /** The rest of a transcript, from the line that starts with `line`. */
+  function playVariantFrom(player, variant, line) {
+    talks.play(player, HAZELMERE_NPC_ID, { variant: { page: PAGE, variant }, from: line });
+  }
+
+  function treeSensed(player) {
+    if (quest.getStage(player) < STAGE_TREE_READY) quest.setStage(player, STAGE_TREE_READY);
+    setBit(player, BIT_TREE_SPOKEN);
+  }
+
+  function tellWhatAilsTheTree(player) {
+    playVariantFrom(player, TREE_FIRST_VARIANT, TREE_WOKEN_LINE);
+  }
+
+  function treeHealed(player) {
     if (quest.getStage(player) < STAGE_TREE_CHIMED) quest.setStage(player, STAGE_TREE_CHIMED);
     setBit(player, BIT_TREE_HEALED);
     ensureBirds(player);
+  }
+
+  function thankTheWhisperer(player) {
+    playVariantFrom(player, TREE_CHIME_VARIANT, TREE_THANKS_LINE);
   }
 
   function handleTreeTalk(event) {
@@ -932,7 +937,7 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
       player.sendMessage("The spirit tree hasn't finished speaking to you yet.");
       return;
     }
-    playVariant(player, HAZELMERE_NPC_ID, TREE_CHIME_VARIANT);
+    tree.heal(player);
   }
 
   function bowlExamined(player) {

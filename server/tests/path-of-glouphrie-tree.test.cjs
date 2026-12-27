@@ -14,7 +14,12 @@ before(() => h.setup([[2339, 3111]], { definitions: true }));
 after(() => h.teardown());
 
 const beside = (t, stage) => h.actor(t, { stage, at: [2340, 3108, 0], items: [CRYSTAL_CHIME], done: ["tree_gnome_village"] });
-const talk = (f, option = 1) => h.converse(f, () => h.clickObject(f, TREE, TREE_TILE, option));
+/** A talk with the tree to its end, past the quiet ticks of the nightmare. */
+async function talk(f, option = 1) {
+  const said = await h.converse(f, () => h.clickObject(f, TREE, TREE_TILE, option));
+  for (let i = 0; i < 12 && !h.shown(f); i++) h.tick(f);
+  return [...said, ...await h.converse(f, () => {})];
+}
 
 test("a player who has healed the tree does not heal it for the next one", async (t) => {
   beside(t, 40);
@@ -44,7 +49,7 @@ test("the final line after Hazelmere opens the sewer without another tree click"
   const f = beside(t, 36);
   const [x, y] = TREE_TILE;
   await h.dispatch(f, { type: "item_on_object", widgetId: 149 << 16, itemId: CRYSTAL_CHIME, slot: 0, objectId: TREE, x, y });
-  for (let i = 0; i < 15 && !h.shown(f); i++) h.tick(f);
+  for (let i = 0; i < 40 && !h.shown(f)?.text; i++) h.tick(f);
   assert.match(h.shown(f)?.text, /Thank you, tree whisperer/);
   assert.equal(h.stage(f), 38);
   await h.continueLine(f);
@@ -55,7 +60,6 @@ test("the final line after Hazelmere opens the sewer without another tree click"
   assert.equal(h.stage(f), 40);
   await h.continueLine(f);
   assert.ok(!f.messages.some(({ text }) => text === "Nothing interesting happens."));
-  h.ticks(f, 8); // Let the healing camera release control before walking to the sewer.
   f.player.moveTo(new h.core.Location(2321, 3101, 0));
   h.tick(f);
   await h.clickObject(f, 49868, [2322, 3101]);

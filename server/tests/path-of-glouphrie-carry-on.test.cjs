@@ -54,7 +54,7 @@ async function answer(f) {
 /** Goes on until nothing has been up for a while. Returns how many times it went on; stops short after `limit`. */
 async function play(f, limit = Infinity) {
   let count = 0;
-  for (let i = 0, quiet = 0; i < 400 && quiet < 30 && count < limit; i++) {
+  for (let i = 0, quiet = 0; i < 400 && quiet < 60 && count < limit; i++) {
     if (!h.shown(f)) { quiet++; h.tick(f); continue; }
     quiet = 0;
     count++;
@@ -70,8 +70,10 @@ async function start(t, talk) {
   await talk.start(talk.stage)(f);
   return f;
 }
-/** Whatever broke it off is put away as a player would, and nothing holds them. */
+/** A scene plays on to its end. Whatever broke the talk off is then put away as a player would, and nothing holds them. */
 async function putAway(f, what) {
+  for (let i = 0; i < 700 && f.player.getPacketSender().getVarbit(CUTSCENE) !== 0; i++) await (h.shown(f) ? answer(f) : h.tick(f));
+  h.ticks(f, 10); // the ending goes on at home, a little after its scene
   await f.connection.dispatch([{ type: "interface_close" }]);
   h.ticks(f, 25);
   assert.equal(h.shown(f), null, `${what}: nothing is up`);
