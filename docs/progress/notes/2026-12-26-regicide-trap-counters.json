@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Regicide",
+  "note": "2026-12-26, branch fix/regicide-rsprox-parity: The counts of snagged tripwires and sprung sticks that the client is sent now stop at five, as in the recordings, instead of seven."
+}
