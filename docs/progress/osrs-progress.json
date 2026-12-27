@@ -44458,50 +44458,40 @@
             "searchHints": [
               "text:A Tail of Two Cats"
             ],
-            "verifiedCommit": "0ef979c470e7b80a1ef33d0a00a7bddd478b2a3f",
+            "verifiedCommit": "5fc7aef18028299a5f17a1c61f9310cd2a26f204",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising A Tail of Two Cats core flows, refusal/failure states, and logout/recovery edge cases."
+                "Record the Sphinx's hypnosis cutscene in full (choose to watch it).",
+                "Record the cure in the doctor's outfit.",
+                "Record leaving a talk half way (walk, teleport)."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
-                "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
-              },
-              {
-                "id": "implement-dialogue-branches",
-                "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
-                "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
-              },
-              {
-                "id": "implement-objectives-and-world-interactions",
-                "name": "Implement objectives and world interactions",
                 "state": "rsprox-partial",
                 "provenance": "audited",
                 "targetMode": "normal",
-                "audit": {
-                  "ref": "https://github.com/RSPSApp/tsps/pull/10221",
-                  "date": "2026-12-24"
-                },
                 "rsprox": [
+                  {
+                    "id": "rsprox.com:dee90af81a064f0c9aef3eb9bf6127e5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-01",
+                    "worldActivity": "normal world 550",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The start: varbit 1028 to 5 and \"You've started a new quest\" as \"Ok. I'll go speak to her!\" shows (t16701).",
+                      "Varbit 1028 at 10 as Hild asks for the runes (t16767), then with the stages to 28 as Reldo reads (t17794).",
+                      "Unferth's hair, varbit 1032, at 1 (t16767), 2 (t16788) and 3 (t17880)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/dee90af81a064f0c9aef3eb9bf6127e5/?from=16604&to=17882"
+                  },
                   {
                     "id": "rsprox.com:f9b30c6f79494ebc8a358e863230864c",
                     "visibility": "public",
@@ -44510,26 +44500,152 @@
                     "worldActivity": "normal world 551",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Unferth's potatoes finish while the player is online: \"Perhaps I should have a look and see if Unferth's potatoes have grown...\" (t2777), and a tick later the cat's \"Well done, that's all the chores finished!\" (t2778)."
+                      "Varbit 1032 at 4 with the chores (t944)."
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/f9b30c6f79494ebc8a358e863230864c/?from=2776&to=2779"
+                    "excerptRef": "https://rsprox.com/recordings/f9b30c6f79494ebc8a358e863230864c/?from=690&to=3245"
                   }
                 ],
                 "uncovered": [
-                  "Only the potatoes' last growth was compared. The 20 minutes of growth were not counted here.",
-                  "The rest of the quest was not compared with a recording here."
+                  "No public recording shows a refusal for a missing quest or cat, or the quest turned down.",
+                  "Varbit 1036 is sent for Reldo's book, but Reldo is spawned here as his plain form 4242, not the form the varbit changes."
+                ],
+                "audit": {
+                  "ref": "docs/quests/a-tail-of-two-cats/README.md",
+                  "date": "2026-12-27"
+                },
+                "notes": "That Hild has asked is a bit of the quest's saved flags; the 28 and the hair are not saved."
+              },
+              {
+                "id": "implement-dialogue-branches",
+                "name": "Implement dialogue branches",
+                "state": "rsprox-partial",
+                "provenance": "audited",
+                "targetMode": "normal",
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:dee90af81a064f0c9aef3eb9bf6127e5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-01",
+                    "worldActivity": "normal world 550",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The talks with Unferth, Hild, Bob, Gertrude and Reldo: lines, chat heads and line breaks.",
+                      "A cat carried in the pack jumps out as the talks begin and says \"Miaow!\" a tick later (t16604, t16726, t17444, t17579, t17772).",
+                      "Reldo's reading: animation 1350, varbits 1036 and 1028 (t17794-17831)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/dee90af81a064f0c9aef3eb9bf6127e5/?from=16604&to=17882"
+                  },
+                  {
+                    "id": "rsprox.com:f9b30c6f79494ebc8a358e863230864c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-01",
+                    "worldActivity": "normal world 551",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The cat jumps out at Bob, the end of the chores and the Apothecary (t697, t2778, t2798, t2928)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f9b30c6f79494ebc8a358e863230864c/?from=690&to=3245"
+                  },
+                  {
+                    "id": "rsprox.com:91ccd60ef3f64047adcb3029131b470a",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-01",
+                    "worldActivity": "normal world 557",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Bob's last talk up to his holiday and Unferth's, with the player's own cat speaking as itself (t501-508, t738-763)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/91ccd60ef3f64047adcb3029131b470a/?from=501&to=829"
+                  }
+                ],
+                "uncovered": [
+                  "No public recording interrupts a talk: that a talk ends when its player dies, is moved, teleports or opens a window is ours.",
+                  "The refusals and repeat talks have their words from the Wiki transcript and the default heads where no recording shows them."
+                ],
+                "audit": {
+                  "ref": "docs/quests/a-tail-of-two-cats/README.md",
+                  "date": "2026-12-27"
+                }
+              },
+              {
+                "id": "implement-objectives-and-world-interactions",
+                "name": "Implement objectives and world interactions",
+                "state": "rsprox-partial",
+                "provenance": "audited",
+                "targetMode": "normal",
+                "audit": {
+                  "ref": "docs/quests/a-tail-of-two-cats/README.md",
+                  "date": "2026-12-27"
+                },
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:dee90af81a064f0c9aef3eb9bf6127e5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-01",
+                    "worldActivity": "normal world 550",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Hild's enchantment: item boxes, her spell (animation 720, spotanim 154, sound 139), and two ticks later the runes gone and the enchanted amulet in the plain one's slot."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/dee90af81a064f0c9aef3eb9bf6127e5/?from=16767&to=16793"
+                  },
+                  {
+                    "id": "rsprox.com:f9b30c6f79494ebc8a358e863230864c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-01",
+                    "worldActivity": "normal world 551",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The chores' list with the track Strange Place (t944), the potatoes' last growth (t2777) and \"Well done, that's all the chores finished!\" (t2778)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f9b30c6f79494ebc8a358e863230864c/?from=690&to=3245"
+                  }
+                ],
+                "uncovered": [
+                  "Not built: Bob and Neite's holiday, a scene of four parts with its actors, cameras, fades, music and sounds (rsprox.com 91ccd60ef3f64047adcb3029131b470a t508-717). Its lines play as a talk with stage directions in the chat, and the player is then moved to Unferth's house.",
+                  "The Sphinx's long cutscene: every public recording skips it. Here its lines play as a talk with its stage directions in the chat.",
+                  "The doctor's outfit; the recorded player wears the nurse's.",
+                  "The 20 minutes the potatoes take were not counted against a recording.",
+                  "The enchanted amulet's compass opens facing north here; live opens it where it last pointed and plays sounds 339 and 2400 with it.",
+                  "Bob's walks: the box he stays in and how often he sets off are ours."
                 ]
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:91ccd60ef3f64047adcb3029131b470a",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-01",
+                    "worldActivity": "normal world 557",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The end of the quest with varbit 1035 at 1 (t763).",
+                      "The present: the box with the mouse toy and two lamps, the toy in the present's slot (t777).",
+                      "A lamp's \"Your wish has been granted!\" with the experience (t819)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/91ccd60ef3f64047adcb3029131b470a/?from=738&to=829"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "The journal's words were not compared.",
+                  "The scripts live runs at completion are not all sent.",
+                  "The 5 Kudos are not given: the museum's Kudos are not tracked."
+                ],
+                "audit": {
+                  "ref": "docs/quests/a-tail-of-two-cats/README.md",
+                  "date": "2026-12-27"
+                }
               }
             ]
           }
