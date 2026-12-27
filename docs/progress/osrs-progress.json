@@ -24483,28 +24483,76 @@
             "searchHints": [
               "text:Cold War"
             ],
-            "verifiedCommit": "1969c9910eca609a9b8090cd4cdc48f8b52482fd",
+            "verifiedCommit": "18ba047273e8d7a5f2c8ef51eff0c2839ef2c829",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
-            "wikiConflicts": [],
+            "wikiConflicts": [
+              "OSRS Wiki Transcript:Cold War has the suit taken before \"It appears we have a visitor!\"; rsprox.com 300c2e36 (t3993) and 93016b8b (t3716) take it a line later."
+            ],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Cold War core flows, refusal/failure states, and logout/recovery edge cases."
+                "Tell the sheep that Fred is an enemy, then talk to Larry; and warn Fred instead of bullying him.",
+                "Click Talk-to on Larry at the zoo before the first Tuxedo-time, for his story of the shrinking spell.",
+                "Read the Lumbridge and the fake mission reports.",
+                "Lose the KGP id card and a mission report and ask for others; ask Noodle and the bards their other questions.",
+                "Walk out of Larry's reach in the suit in several directions, at the zoo and at Lumbridge.",
+                "Die, log out and teleport during the observation, the bards' song and Pescaling Pax's scene.",
+                "Log out on the iceberg after Larry's teleport, then ask him for another.",
+                "Open the quest journal at every stage.",
+                "Play the debriefing as a female character."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:6ea42b7da4a64bd783eba09f208e19a3",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-25",
+                    "worldActivity": "normal world 343",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbit 3293 from 0 to 45: 5 (t3519), 10 (t3607), 15 (t3663), 20 (t3723), 25 (t3778), 30 (t4764), 35 (t4847), 40 (t4948), 45 (t5014); 3294 at t3592, t3607 and t4764."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6ea42b7da4a64bd783eba09f208e19a3/?from=3470&to=5014"
+                  },
+                  {
+                    "id": "rsprox.com:300c2e36841f43ea9c1ae44288bc0a0e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 334",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbit 3293 from 25 to 135, every stage; 3298 at t1711 and t3232, 3299 at t2902, t3940 and t4174, 3310 at t3691 and t4174."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/300c2e36841f43ea9c1ae44288bc0a0e/?from=1481&to=4174"
+                  },
+                  {
+                    "id": "rsprox.com:93016b8ba75f4a3390e0351f3ffc9e04",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-26",
+                    "worldActivity": "normal world 407",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbit 3293 from stage 45 to 135."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/93016b8ba75f4a3390e0351f3ffc9e04/?from=1533&to=3915"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "A player without the skill levels: no public recording; the refusal is the Wiki's.",
+                  "Not built: varbits 3295, 3303, 3304 and 3309 as recorded (300c2e36 t1623, t2265-2289, t2889; 6ea42b7d t3569, t4851, t4931)."
+                ],
+                "notes": "The stages are set on the recorded lines and steps."
               },
               {
                 "id": "implement-dialogue-branches",
@@ -24528,36 +24576,149 @@
                       "On the iceberg \"That's crazy!\" (t3074) does not end the talk: Larry answers (t3077, t3085) and goes on to the plan to get closer to the penguins and infiltrate them (by t3093)."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/759e19c9f07b42fc8f25efd18449a23f/?from=3065&to=3095"
+                  },
+                  {
+                    "id": "rsprox.com:300c2e36841f43ea9c1ae44288bc0a0e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 334",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Pong, asked about the doors, leaves Ping his own lines."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/300c2e36841f43ea9c1ae44288bc0a0e/?from=3672&to=3745"
+                  },
+                  {
+                    "id": "rsprox.com:93016b8ba75f4a3390e0351f3ffc9e04",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-26",
+                    "worldActivity": "normal world 407",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Ping, asked, says Pong's lines too."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/93016b8ba75f4a3390e0351f3ffc9e04/?from=3387&to=3470"
+                  },
+                  {
+                    "id": "rsprox.com:6ea42b7da4a64bd783eba09f208e19a3",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-25",
+                    "worldActivity": "normal world 343",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Larry's story as the boat leaves the zoo with the suit shown."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6ea42b7da4a64bd783eba09f208e19a3/?from=4768&to=4786"
                   }
                 ],
                 "uncovered": [
-                  "Only this branch of one talk was compared. The quest's other conversations were not.",
-                  "The quest stage change at the end of the talk is not in the ticks read."
-                ]
+                  "Not built: the recorded words of about a dozen lines and the recorded chat heads (300c2e36 t1471-4156, 6ea42b7d t3470-3794); the lines have the Wiki's words and the default head.",
+                  "Not built: Larry's offer to teleport back from the iceberg (300c2e36 t1553-1559, 6ea42b7d t4847-4854), \"Tuxedo-time\" going straight into the suit (300c2e36 t1566) and the end of a greeting five tiles from its penguin (6ea42b7d t5186-5191).",
+                  "Answers no public recording has: Warn Fred, Fred the enemy, missing materials, the lost book, Noodle's other questions and lost items, the Army Commander, the Zanaris cow and the talks between steps.",
+                  "A talk or scene cut short by a move, a death, a logout or another window: no public recording; how it ends is ours.",
+                  "Not sent: varbit 12393 (busy) while a talk is open."
+                ],
+                "notes": "The order of the talks and what each gives follow the recordings; their words and heads were not all compared here."
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:6ea42b7da4a64bd783eba09f208e19a3",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-25",
+                    "worldActivity": "normal world 343",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Larry's teleport to the iceberg, the bird hide (t3585-3607), the observation (t3633-3666) and the boat to Rellekka (t3729-3740)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/6ea42b7da4a64bd783eba09f208e19a3/?from=3568&to=3740"
+                  },
+                  {
+                    "id": "rsprox.com:300c2e36841f43ea9c1ae44288bc0a0e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 334",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The boat from the zoo (t1485-1503), the crushers (t3278-3289), two breaches (t3509-3525, t3755-3771), the bards (t3869-3940), the blast door (t3951-3957), Pescaling Pax (t3978-4010), the pen door (t4048) and the chasm (t4069-4072)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/300c2e36841f43ea9c1ae44288bc0a0e/?from=1485&to=4072"
+                  },
+                  {
+                    "id": "rsprox.com:93016b8ba75f4a3390e0351f3ffc9e04",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-26",
+                    "worldActivity": "normal world 407",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The crushers (t2970-2981), a breach (t3209-3224), the bards (t3588-3663), the blast door (t3674-3680), Pescaling Pax (t3702-3733) and the chasm (t3809-3812)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/93016b8ba75f4a3390e0351f3ffc9e04/?from=2970&to=3812"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "After a load of the map live goes on once the client has sent map_build_complete: one tick after the load in 93016b8b and 6ea42b7d, two in 300c2e36 (the bards, Pescaling Pax, the war plans and their way back, the breach). This server is not told of it and uses one tick: not settled.",
+                  "Pescaling Pax's prisoner lands on 2643,10426 in two public recordings (300c2e36 t4010, 93016b8b t3733). Ours is 2645,10424, unchanged and not settled: the capture it came from is not public.",
+                  "Live has the player on a ship of their own while Larry's boat sails (300c2e36 t1494, 6ea42b7d t3731); ours stays on the quay behind the journey's window. The trip to Rellekka lands ten ticks after the fade in 6ea42b7d (t3729-3739), nine here: not settled.",
+                  "Not built: the spell fading over three held ticks and a logout in the suit (14ba9173 t0-38), and reading the zoo penguin's report (300c2e36 t1721).",
+                  "How far Larry's spell reaches: 14ba9173 loses it 9 tiles south of him, others keep it 16 tiles west in the field; ours is 20 tiles.",
+                  "The Army Commander's shouts at the course (300c2e36 t3263, 93016b8b t2963-3213) are not said.",
+                  "The camera shot on entering the course (300c2e36 t3261-3267, 93016b8b t2954-2959) is not played.",
+                  "The chances of an icicle's fall and a slip are ours.",
+                  "A talk or scene cut short by a move, a death, a logout or another window: no public recording; how it ends is ours.",
+                  "Not sent: varbit 12393 (busy) through the steps and scenes.",
+                  "rsprox.net 91, 1768 and 1858 have the suit but are Leagues V, revision 227, and were not decoded."
+                ],
+                "notes": "As recorded, but for what is listed: the shots, actors, songs, sounds and ticks of each step named above."
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:300c2e36841f43ea9c1ae44288bc0a0e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 334",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The war plans' sweep, the completion on its last shot (t4174) with cue 152 for 6,325 ms, the unwound suit at zoom 400, the reward lines in order, and the way back (t4177)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/300c2e36841f43ea9c1ae44288bc0a0e/?from=4157&to=4182"
+                  },
+                  {
+                    "id": "rsprox.com:93016b8ba75f4a3390e0351f3ffc9e04",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-26",
+                    "worldActivity": "normal world 407",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same, completed at t3915."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/93016b8ba75f4a3390e0351f3ffc9e04/?from=3899&to=3922"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The journal at the stages listed as ours in server/plugins/quests/coldwar/data/journal.json: no public recording opens it.",
+                  "Not sent: scripts 5931 and 4871, and the rating prompt's own steps after the scroll closes."
+                ],
+                "notes": "As recorded: 1 Quest Point, access to the Iceberg, 5,000 Agility, 2,000 Crafting and 1,500 Construction XP; the player is back on the tile they talked to Larry from."
               }
             ]
           }
