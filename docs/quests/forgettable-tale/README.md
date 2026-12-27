@@ -67,16 +67,27 @@ grown on the fourth of the player's five-minute growth ticks (A 2678-4328, B 115
 
 A box, and with its Continue the paper (B 15887-15921, C 1195-1229): the employee records in 8910 at 1904,4967, the letter in 8914 and the
 report in 8915. The crate of lists (8916) is not needed to go on (C 1232).
+
+### The scenes
+
+`Opening` and `Tale.ForgettableTale.js` hold the timelines, `Scenes.ForgettableTale.js` plays them. A test run with
+`FORGETTABLE_TALE_EVERY=1` leaves every talk and scene at every line and tick in every way.
+
+| Scene | Ticks |
+| --- | --- |
+| From Veldaban past the statue to the drunken dwarf's door | A 1497-1565, B 10459-10527, D 1399-1477 |
+| The toast with Gauss | A 2566-2572, B 11415-11420 |
+| The drunken dwarf's tale | A 5948-5995, C 227-273 |
 ## Not as live
 
 - **Still to come**, compared with the recordings and not built yet:
-  - as scenes, which are lines and moves here: the way from Veldaban past the statue to the drunken dwarf's door (A 1497-1565, B
-    10459-10527, D 1399-1477), the toast with Gauss (A 2566-2572, B 11415-11420) and the drunken dwarf's tale (A 5948-5995, C 227-273);
   - as scenes, which are lines and a move here: the Red Axe's meeting (B 16283-16476, C 1527-1718) and the end in the Laughing Miner (B
     16691-16859, C 1936-2102, E 11662-11830).
 - **The patch and the stout:** a swing of the rake that pulls nothing (A 2661-2669) is not there, and the stout's second stage shows
   halfway through its time, not with the first growth tick (A 4835). The archive book's later pages, which no recording opens, are the
   Wiki's words.
+- **The opening plays in a private copy of the map (ours):** live has the real one, and so other players in it. Keldagrim's song starts
+  with the player's line at the dwarf's door, where live waits for it to close (D 1482).
 - **The closed tunnel** between the cart ride in and the last chasm has its junctions, platforms and boxes
   (`Junctions.ForgettableTale.js`), but each ride is a move to its end, the Red Axe's first talk is a talk and not a scene that is
   listened to, and the camera over each chasm is not there. Live refuses a teleport down there ("You cannot teleport from down here,
@@ -87,6 +98,6 @@ report in 8915. The crate of lists (8916) is not needed to go on (C 1232).
   buddy who has not given his seed, Rind's letter and Elstan, lost seeds, hops and stout, the crate of lists and the journal. Those
   lines are the Wiki's, with the default chat head. So do the five directors, the conductors and the second rowdy dwarf and Gauss no
   recording talks to.
-- **Ours:** what an interrupted talk leaves behind (nothing goes on; a tale broken off is told again without another stout until the
+- **Ours:** what an interrupted talk or scene leaves behind (nothing goes on; a tale broken off is told again without another stout until the
   player logs out, and after that the barmaid gives another), the rowdy dwarf's five minutes, and his way of naming the items no
   recording has him ask for.
