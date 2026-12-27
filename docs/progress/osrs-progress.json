@@ -67674,7 +67674,7 @@
             "searchHints": [
               "text:A Ruff Situation"
             ],
-            "verifiedCommit": "cbf69cc8a33ec255870b16189fae6b6d54d86446",
+            "verifiedCommit": "de60dc11c3407a3c72cba97e3a9c6dd93ea16e93",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -67787,7 +67787,8 @@
                     "worldActivity": "normal world 566",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Den Continue t2327-2360, stuffed dog t2837-2848, follower varps 447/448 t2601-2944, goblin fade t2940-2946 and pickup t2948-2956."
+                      "Den Continue t2327-2360, stuffed dog t2837-2848, follower varps 447/448 t2601-2944, goblin fade t2940-2946 and pickup t2948-2956.",
+                      "Walks t2267-2322, 2393-2521, 2974-3104. First scene t2521-2587, outlaws t3104-3165 and rescue t3238-3259."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/669f0e7b69064cc08e0d278cd38744bd/?from=2267&to=3303"
                   },
@@ -67799,7 +67800,8 @@
                     "worldActivity": "normal world 426",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Den Continue t666-697, stuffed dog t1164-1175, goblin fade t1260-1266 and pickup t1269-1276."
+                      "Den Continue t666-697, stuffed dog t1164-1175, goblin fade t1260-1266 and pickup t1269-1276.",
+                      "Walks t615-661, 732-860, 1293-1423. First scene t860-925, outlaws t1423-1484 and rescue t1525-1547."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/888015630a794f03acbd58de3a13f651/?from=558&to=1591"
                   }
@@ -67808,10 +67810,10 @@
                   "Crafting 60, grain in slot 0, fox furs in 1-5, needle and thread. Use grain on slot 5 and select Small meat pouch. Remove slot 5 a tick later and shared Leather Crafting can spend the other four by id. The menu checks identity at selection only. A same-object swap out and back between observations is invisible.",
                   "Neither recording has a pet out while the dog follows. Varps 447 and 448 then stay the pet's, because the client gives a pet its menu only while they name it.",
                   "No public recording for the dismissed dog waiting in the den (15897), full pack recovery or displaced goblin fade. Missing goblin waiting place (15898), waiting puppies at stages 45 and 100, Varrock boundary refusal and ordinary bank dog 16494.",
-                  "Recorded walks, private scene timing, player facings, replacement fade protection outside the goblins and location-aware scene login are not built.",
+                  "The distant bark interval, the interruption recovery and the dog taking a save at exactly stage 100 on to 105 are choices. Live uses map copies. Map completion is always return +2 (A2587/3259, B924/1546). Light is +2 in A and +3 in B. Cause unknown. Fixed +2 here.",
                   "Dog combat, killerless credit, fight departure cleanup, shared shelter residents and Chase adoption protection are not built. Outlaw 16528 still has 13 HP in osrsreboxed-db data instead of 20 (A3193/B1505)."
                 ],
-                "notes": "Continue reveals den finds. The dog follows through the trade. Goblins leave after four ticks and pickup follows Continue by one tick."
+                "notes": "Continue reveals den finds. The dog follows through the trade. Goblins leave after four ticks and pickup follows Continue by one tick. Walk fixtures place the player on recorded tiles. The first, outlaws' and rescue scenes use the real map coordinates. Player views face west on first entry and return (A2523/2585, B862/922), west at outlaw entry (A3106/B1425), north at combat (A3164/B1483) and west at rescue return (A3257/B1544). A login takes those scenes up only on staging or scripted route tiles."
               },
               {
                 "id": "implement-journal-rewards-and-completion",
@@ -67822,7 +67824,7 @@
                 "rsprox": [],
                 "uncovered": [
                   "No public recording for the journal or interrupted handover.",
-                  "Recorded shelter choreography and delayed scroll not built. If the talk after the rescue is left at stage 105, clicking the dog only gives her two reminder lines and Talia starts the walk to the shelter again; the route does not stall."
+                  "Recorded shelter choreography and delayed scroll not built. If the talk after the rescue is left at stage 105, the dog tells it again when clicked and Talia starts the shelter's scene; the route does not stall."
                 ],
                 "notes": "Existing hand-in and reward logic retained."
               }
