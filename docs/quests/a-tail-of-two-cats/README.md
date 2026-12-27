@@ -5,7 +5,7 @@ status: in-progress
 tested: 2026-12-27
 tester: agent
 model: Claude Opus 5.6
-commit: f8fb65add
+commit: 41ac7382c
 cache: osrs-243_2026-12-09
 start: fresh
 travel: not run
@@ -16,9 +16,8 @@ travel: not run
 Three public recordings on rsprox.com (revision 243, normal worlds, 2026-12-01) play the quest from
 start to finish: `dee90af81a064f0c9aef3eb9bf6127e5` (Unferth to Reldo), `f9b30c6f79494ebc8a358e863230864c`
 (Bob's memory to the cure) and `91ccd60ef3f64047adcb3029131b470a` (Bob's holiday, the end and the present).
-The plugin follows them but for Bob's holiday, which is not built; the tests
-`server/tests/tail-of-two-cats-*.test.cjs` name the ticks. The Sphinx's long cutscene is skipped in all
-of them. A full native route was not replayed in a client.
+The plugin follows them; the tests `server/tests/tail-of-two-cats-*.test.cjs` name the ticks. The Sphinx's
+long cutscene is skipped in all of them. A full native route was not replayed in a client.
 
 ## Findings
 
@@ -46,12 +45,11 @@ of them. A full native route was not replayed in a client.
   header says.
 - **accepted difference** The Sphinx's long cutscene plays as a talk with its stage directions in
   the chat: no public recording plays it. The summary is as recorded.
-- **gap** Bob and Neite's holiday (`91ccd60ef3f64047adcb3029131b470a` ticks 508-717: the carpet, the King
-  Black Dragon's lair, the ship) also plays as a talk, which then moves the player to Unferth's house.
 - **checked against the recordings** The start line and message, Hild's enchantment, Reldo's reading,
-  Unferth's hair, the chatheads and line breaks, the scroll, the present and its lamps.
-- **ours** What cuts a talk short (a death, a move, a teleport, a logout, a window): the talk is over
-  and can be had again.
+  Unferth's hair, the chatheads and line breaks, Bob and Neite's holiday, the scroll, the present and
+  its lamps.
+- **ours** What cuts a talk or the holiday short (a death, a move, a teleport, a logout, a window): the
+  talk is over, the holiday ends outside Unferth's house, and Bob tells it again.
 
 ## Capture-search note (rsprox.net archive, 2026-11-03)
 
@@ -71,7 +69,7 @@ Varbit 1028 returns three submissions (3274 revision 234, 1710 revision 227, 114
   changed; the tests play each part, and the quest from start to end, with the client's own packets.
   No client was run.
 - **Not checked:** the doctor's outfit (the recorded player wears the nurse's) and anything that
-  interrupts a talk, which no recording shows.
+  interrupts a talk or the holiday, which no recording shows.
 
 ### 2026-11-03 — source/cache/helper audit
 
