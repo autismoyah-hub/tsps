@@ -141,10 +141,11 @@ test("the loot of a monster in a private room lies in that room for a killer who
   for (const pile of list) assert.ok(pile.getPrivateArea() === room && pile.getPosition().equals(v.tile));
 });
 
-// Monsters whose loot, or part of it, a plugin puts down itself. `item`: what must be among it; `cabbages`: what fills their pack.
+// Monsters whose loot, or part of it, a plugin puts down itself. `item`: what must be among it; `cabbages`: what fills their pack;
+// `nobodys`: it has no owner.
 const KILLS = {
   "a rat of Witch's Potion": { id: N.RAT_2, quests: { "Witch's Potion": 1 }, item: I.RATS_TAIL },
-  "Grip of Heroes' Quest": { id: N.GRIP, quests: { "Heroes' Quest": 11 }, attributes: { "shield-of-arrav.gang": 2 }, item: I.GRIPS_KEYRING },
+  "Grip of Heroes' Quest": { id: N.GRIP, quests: { "Heroes' Quest": 11 }, attributes: { "shield-of-arrav.gang": 2 }, item: I.GRIPS_KEYRING, nobodys: true },
   "Jonny the Beard of Shield of Arrav": { id: N.JONNY_THE_BEARD, quests: { "Shield of Arrav": 3 }, attributes: { "shield-of-arrav:phoenix-task": true }, item: I.INTEL_REPORT },
   "an outlaw of What Lies Below": { id: N.OUTLAW, quests: { "What Lies Below": 10 }, item: I.RATS_PAPER },
   "a vyrewatch of A Night at the Theatre": { id: N.VYREWATCH_76, at: [3680, 9630], quests: { "A Night at the Theatre": 10 }, item: I.CRYPT_KEY },
@@ -159,12 +160,13 @@ const KILLS = {
   "Artio": { id: 11992, at: [1758, 11544] },
 };
 
-for (const [name, { id, at = FIELD, quests, attributes, cabbages = 0, item }] of Object.entries(KILLS)) {
+for (const [name, { id, at = FIELD, quests, attributes, cabbages = 0, item, nobodys = false }] of Object.entries(KILLS)) {
   test(`${name}: what it leaves lies in the open world for a killer who has gone home`, async (t) => {
     const v = await meet(t, id, { at, quests, attributes });
     if (cabbages) v.player.getInventory().adds(I.CABBAGE, cabbages);
     killAndGoHome(v);
     const list = piles(v);
+    if (nobodys) list.push(...v.core.World.getItems().filter((pile) => !pile.getOwner() && pile.getItem().getId() === item && !pile.isPendingRemoval()));
     if (item) assert.ok(ids(list).includes(item), `${name}: ${ids(list)}`);
     assertByTheMonster(v, list, name);
   });

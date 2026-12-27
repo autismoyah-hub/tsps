@@ -114,6 +114,14 @@ module.exports = function createTalks(api, { page }) {
     watch(player, talk);
   }
 
+  /** A menu of its own: a title, then each option and what it does. */
+  function showMenu(player, valid, title, ...options) {
+    const talk = begin(player, valid);
+    talk.owner = Object.freeze({});
+    player.getPacketSender().withChatboxOwner(talk.owner, () => api.sendMultiChatboxPrompt(player, title, ...options));
+    watch(player, talk);
+  }
+
   /**
    * "player:input": every answer to a box or menu comes through here before anything hears of it, a Continue's own packet
    * or a click on the widget; a menu's would otherwise close every window first. With the talk over, an answer to its own
@@ -156,5 +164,5 @@ module.exports = function createTalks(api, { page }) {
     if (talk) end(player, talk);
   }
 
-  return { play, showBox, cancel, register };
+  return { play, showBox, showMenu, cancel, register };
 };

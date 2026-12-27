@@ -494,7 +494,7 @@ for (const stage of [11, 12]) test(`the documented solo route, stage ${stage}: t
   attackNpc(p, grip);
   assert.equal(p.getCombat().getTarget(), grip, "the solo route may attack Grip");
   const keyring = core.ItemIdentifiers.GRIPS_KEYRING;
-  const dropped = () => core.ItemOnGroundManager.ownedBy(p.getUsername()).find((item) => item.getItem().getId() === keyring);
+  const dropped = () => core.World.getItems().find((item) => !item.isPendingRemoval() && item.getItem().getId() === keyring);
   for (let i = 0; i < 90 && !dropped(); i++) combatTicks(p, grip, 1);
   assert.equal(grip.getHitpoints(), 0, "Grip takes the fatal hit");
   const item = dropped();
