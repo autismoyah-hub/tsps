@@ -60871,7 +60871,7 @@
                   "What ends a talk or a box whose player dies, teleports, is moved, or gets another chatbox or a window over it is our choice, and so is the completion scroll waiting for a window opened over King Lathas's last menu.",
                   "The paladins after the first meeting, Kamen, Kardia, the slaves, Niloof and Klank asked again, and King Lathas refused or asked before the quest: no public recording; they follow the Wiki or main's own capture, which is not public."
                 ],
-                "notes": "Dialogue is the npc-dialogues.json page \"Underground Pass\"; the quest's talks and boxes are over when their player is gone (server/plugins/quests/undergroundpass/Chats.UndergroundPass.js, Common.UndergroundPass.js)."
+                "notes": "Dialogue is the npc-dialogues.json page \"Underground Pass\"; the quest's talks and boxes are over when their player is gone (server/plugins/quests/undergroundpass/Chats.UndergroundPass.js, Common.UndergroundPass.js). Talk-to is answered from a distance and over any open chatbox, and a talk opened in the middle of a walk stays up (server/tests/underground-pass-clicks.test.cjs)."
               },
               {
                 "id": "implement-objectives-and-world-interactions",
