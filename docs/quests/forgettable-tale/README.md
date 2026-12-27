@@ -49,7 +49,7 @@ plays it from start to end, each click once.
 | 100 | "Thanks! I'll investigate the tunnel immediately!" to the director, with varbit 825 to 1 | A 6201, B 15078, C 465 |
 | 105, 110 | the first chasm's end; the way out of the Red Axe's room (ours: 110 at the end of their talk) | B 15428, 15556; C 796, 925 |
 | 115, 118 | the archive; the way on from it (ours: 118 once its papers are read, 115 not at all) | B 15827, 15932; C 1184, 1239 |
-| 119, 120 | the last chasm's end, and three ticks later, with varbit 825 back to 0 (ours: 120 with the last line of the Red Axe's meeting, and 825 stays) | B 16283, 16286; C 1527, 1530 |
+| 119, 120 | the last chasm's end, and three ticks later, with varbit 825 back to 0 (ours: 120 alone) | B 16283, 16286; C 1527, 1530 |
 | 130 | "Watch out kebabs, I come for you!" | B 16598, C 1865 |
 | 140 | the reward | B 16859, C 2102, E 11830 |
 
@@ -70,7 +70,7 @@ report in 8915. The crate of lists (8916) is not needed to go on (C 1232).
 
 ### The scenes
 
-`Opening` and `Tale.ForgettableTale.js` hold the timelines, `Scenes.ForgettableTale.js` plays them. A test run with
+`Opening`, `Tale`, `Meeting` and `Pub.ForgettableTale.js` hold the timelines, `Scenes.ForgettableTale.js` plays them. A test run with
 `FORGETTABLE_TALE_EVERY=1` leaves every talk and scene at every line and tick in every way.
 
 | Scene | Ticks |
@@ -78,16 +78,17 @@ report in 8915. The crate of lists (8916) is not needed to go on (C 1232).
 | From Veldaban past the statue to the drunken dwarf's door | A 1497-1565, B 10459-10527, D 1399-1477 |
 | The toast with Gauss | A 2566-2572, B 11415-11420 |
 | The drunken dwarf's tale | A 5948-5995, C 227-273 |
+| The Red Axe's meeting, the chaos dwarves and Grunsh's spell | B 16283-16476, C 1527-1718 |
+| The end in the Laughing Miner | B 16691-16859, C 1936-2102, E 11662-11830 |
 ## Not as live
 
-- **Still to come**, compared with the recordings and not built yet:
-  - as scenes, which are lines and a move here: the Red Axe's meeting (B 16283-16476, C 1527-1718) and the end in the Laughing Miner (B
-    16691-16859, C 1936-2102, E 11662-11830).
 - **The patch and the stout:** a swing of the rake that pulls nothing (A 2661-2669) is not there, and the stout's second stage shows
   halfway through its time, not with the first growth tick (A 4835). The archive book's later pages, which no recording opens, are the
   Wiki's words.
 - **The opening plays in a private copy of the map (ours):** live has the real one, and so other players in it. Keldagrim's song starts
   with the player's line at the dwarf's door, where live waits for it to close (D 1482).
+- **The end in the pub** is a tick or two shorter in the dark in C and E than in B; ours follows B. A kebab ends the quest as a beer does
+  (the Wiki).
 - **The closed tunnel** between the cart ride in and the last chasm has its junctions, platforms and boxes
   (`Junctions.ForgettableTale.js`), but each ride is a move to its end, the Red Axe's first talk is a talk and not a scene that is
   listened to, and the camera over each chasm is not there. Live refuses a teleport down there ("You cannot teleport from down here,
