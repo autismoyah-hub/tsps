@@ -1,0 +1,8 @@
+{
+  "item": "Raids/Tombs of Amascut",
+  "note": "2026-12-26, branch fix/tombs-login-rsprox-parity: logging in after logging out of a challenge alone, with no death invocation on, plays the failure as recorded (rsprox.net 390 ticks 0-9, the login after 389's logout at tick 607): black at once with a dark minimap, the failure line, silence and jingle 90, the lobby with every level at its base, then the fade in, the lobby's music and its party overlay. Death invocations, parties, kicks and escape crystals keep the login they had. Not recorded: the raid's attempts setting, a lost connection, Normal and Expert. Verified by server/tests/tombs-login-failure.test.cjs, not in a client. Task statuses are unchanged.",
+  "implementedIn": [
+    "server/plugins/minigames/toa/LoginFailure.TombsOfAmascut.js",
+    "server/tests/tombs-login-failure.test.cjs"
+  ]
+}

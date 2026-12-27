@@ -74,6 +74,8 @@ const VARBIT = {
   MET_TRADER: 14462,
   /** The client's busy flag, up while a message box or a cinematic holds the player. */
   BUSY: 12393,
+  /** minimap_state: 2 is dark. */
+  MINIMAP_STATE: 6719,
   /** TOA_KICKED_FROM_RAID: 1 from the timer start, 0 at every exit. */
   KICKED_FROM_RAID: 3211,
   /** Smelling salts' time left, in 25-tick steps, and whether liquid adrenaline is working. */
@@ -726,6 +728,7 @@ module.exports = {
   npcSay,
   options,
   confirm,
+  FADE_CYCLES,
   fade,
   fadeMove,
   FADE_MOVE_TICKS,
