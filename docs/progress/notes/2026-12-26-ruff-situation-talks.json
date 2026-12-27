@@ -1,0 +1,7 @@
+{
+  "item": "Quests/A Ruff Situation",
+  "note": "2026-12-26, branch fix/ruff-situation-rsprox-parity: A talk, a menu or a last box of the quest ends when its player is taken away or another chat or window opens, and what is still on screen does nothing then (ours: no public recording). The menu checks the clicked grain and fur at selection. The dog uses those slots. Shared Crafting still takes pouch materials by id two ticks later. No status change.",
+  "implementedIn": [
+    "server/plugins/quests/ruff/Talk.ARuffSituation.js"
+  ]
+}
