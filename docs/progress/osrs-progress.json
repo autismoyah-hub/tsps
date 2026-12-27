@@ -55670,7 +55670,7 @@
             "searchHints": [
               "text:Heroes' Quest"
             ],
-            "verifiedCommit": "787e11500c1ab851d5a579237091a5968954150e",
+            "verifiedCommit": "f99355026ee7a1ecf71a57e865f2f4ece0802e8b",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -55811,14 +55811,41 @@
                     "worldActivity": "normal world 531",
                     "qualifiesForTargetMode": true,
                     "covered": [
+                      "[?from=407&to=409] obj_add_specific misc_key (1586) on the taker's tile, ownership self, reveal 100, despawn 200, with message_game \"... has dropped something for you to take.\" and synth_sound 2739 (t407); taken (t409).",
+                      "[?from=663&to=666] The same fields for petecandlestick (1577) (t663); taken (t666).",
                       "[?from=368&to=370] garvdoor (2627): inviswall (38848) and inactiveposhdoor (1542), and the door back two ticks later. Again at t521-t523 and t651-t653.",
                       "[?from=617&to=619] The same for pete_treasuredoor (2621). Again at t639-t641.",
                       "[?from=432&to=436] The same for herokitchendoor (2628), with synth_sound 62 (t434).",
                       "[?from=516&to=519] The miscellaneous key on pete_sidedoor (2622): the same swap and sound (t517).",
                       "[?from=541&to=545] Grip's \"Stay out of my drinks cabinet!\" and his walk to the searcher.",
-                      "[?from=575&to=581] synth_sound blade3_mail (22) with each hit on Grip (t575, t581; t586)."
+                      "[?from=575&to=581] synth_sound blade3_mail (22) with each hit on Grip (t575, t581; t586).",
+                      "[?from=589&to=589] obj_add_specific grip_keys (1588) with no owner, despawn 199, two ticks after Grip's death animation (t587), with stage 5. Only those fields."
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/138051431dec44398b88a3d836df84a0/?from=368&to=370"
+                    "excerptRef": "https://rsprox.com/recordings/138051431dec44398b88a3d836df84a0/?from=407&to=409"
+                  },
+                  {
+                    "id": "rsprox.com:15a777e3384040ec96e4dc50bd78824b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-07",
+                    "worldActivity": "normal world 621",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "[?from=713&to=719] The giver's side, with a Shield of Arrav certificate: script 58 \"Drop your certificate for ... to take?\" with Yes and No (t713), \"... can now take the item from the ground.\" and synth_sound 2739 (t716)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/15a777e3384040ec96e4dc50bd78824b/?from=713&to=719"
+                  },
+                  {
+                    "id": "rsprox.com:f3fc927e934042eeafca730c6555ffa7",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-06",
+                    "worldActivity": "normal world 624",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "[?from=368&to=373] The giver's line and sound (t368) and the taker's (t373), with the certificate."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f3fc927e934042eeafca730c6555ffa7/?from=368&to=373"
                   },
                   {
                     "id": "rsprox.com:41b45f22d0cc4629a80c3d544dcaea0c",
@@ -55870,10 +55897,10 @@
                   "The Wiki, not built, and in no public recording: Grip's keyring opens the treasure room only for a player who has once had a miscellaneous key, and a Black Arm member who has finished can get another key from Grip to help a partner.",
                   "The Black Arm member's own side of the mansion, who takes the keyring, the keyring used on the treasure room's door, the chest, the hideout, and the feather without ice gloves: no public recording.",
                   "Whether the lava eel's waiting animation is the cast throughout: 41b shows it at t961, t963 and t967, among the player's own clicks.",
-                  "Not built: the partner key and candlestick transfers (138 t407-409 and t663-666), the public 199-tick keyring (t589) and a completed Phoenix helper's kill. The keyring is private. The packets do not identify the t593 taker.",
-                  "Solo exception: at stages 4 and 5 a Phoenix killer with no candlestick gets one. A personal ground copy, grave, Death's Office or retrieval storage also prevents replacement. Black Arm can take two from the chest."
+                  "The giver's question and sound follow Shield of Arrav (15a and f3f). The two item labels, cancellation from click through arrival and refusal when the recipient already owns a candlestick are inferred (no public recording).",
+                  "Local solo exception: stages 4 and 5 can supply a missing Phoenix candlestick. The first paired kill leaves the pair to the chest. The chest accounts for both current partners and tops up to two only when the searcher owns none. One missing copy gives no two-item box. All personal storage and ground copies count. Independent solo runs with three cannot pair through this interaction. Pairing is session-only, without ordinary trade, logout or cross-partner tracking."
                 ],
-                "notes": "Matched the listed door swaps, cabinet response, combat sounds, drops, oil slots and eel packets. The solo route remains available."
+                "notes": "Matched the listed door swaps, cabinet response, combat sounds, drops, oil slots and eel packets. The solo route remains available. The key and candlestick land on the recipient's tile. The public keyring can be picked up by another player. The two-player packet test ends with one candlestick each."
               },
               {
                 "id": "implement-journal-rewards-and-completion",
