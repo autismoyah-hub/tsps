@@ -131,6 +131,8 @@ these on its own two outlaws and on no other NPC: for a maintainer to replace.
   A replacement fade retains its own mount. The delayed pickup checks the talk again before granting the puppy.
 - How often she barks for a player who stays away: every 12 ticks.
 - A full pack: the puppy stays, and the scene plays again.
+- A save at exactly stage 100, which normal play does not write (100 and 105 are set together): the dog takes it on to 105 when she is clicked.
+- A pet picked up while the dog follows: varps 447 and 448 stay at -1 until the next stage change names her again, as before this change. She can still be clicked.
 - A last scene cut short after the last line: the reward at once, and the scroll when nothing else is open.
 
 **Not sent:** clientscripts 5931 and 4871.
