@@ -205,7 +205,7 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
   const SEWER_LADDER_CHILD = "Climb-up";
   const SEWER_LADDER_TOP_CHILD = "Climb-down";
   const SEWER_ZONE = { minX: 1465, maxX: 1540, minY: 4215, maxY: 4300, levels: [0, 1] };
-  const SEWER_EXIT_TILE = new Location(1472, 4238, 0);
+  const SEWER_EXIT_TILE = new Location(1473, 4238, 0);
   const SEWER_OUTSIDE_TILE = new Location(2321, 3101, 0);
   const SEWER_EXIT_OBJECT_IDS = new Set([49753, 49754, 49755, 49756, 49757, 49758]);
 
@@ -328,7 +328,7 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
     [[1387, 4389, 400], [1385, 4381, 300]],
   ];
 
-  const STOREROOM_LANDING = new Location(2789, 4243, 0);
+  const STOREROOM_LANDING = new Location(2789, 4242, 0);
   const TUNNEL_BACK_LANDING = new Location(2544, 9570, 0);
   const GATE_TILE = new Location(2782, 4255, 0);
   const GATE_UNLOCK_SOUND = 2419;
