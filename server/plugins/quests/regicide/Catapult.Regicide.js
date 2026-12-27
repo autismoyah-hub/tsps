@@ -52,17 +52,16 @@ function register(api, common, talk) {
     if (!player || (itemId !== ITEM.COOKED_RABBIT && itemId !== ITEM.ROAST_RABBIT) || (id !== NPC.LAZY_GUARD && event.npcId !== 8762)) return;
     if (stage(player) !== STAGE.BOOK || common.flag(player, "GIVEN_RABBIT")) return;
     event.handled = true;
-    talk.rabbitOnGuard(player, event.target);
+    talk.rabbitOnGuard(player, event.target, { id: itemId, slot: event.slot });
   }
 
   const away = new WeakMap();
-  /** t4405-t4411, raised by Talk as his line is continued. */
-  function bribed({ player }) {
-    const rabbit = common.heldRabbit(player);
-    if (!rabbit) return;
+  /** t4405-t4411, raised by Talk as his line is continued. The rabbit used on him goes, or none; a talk picks none out, so any held. */
+  function bribed({ player, offered }) {
+    const { id: rabbit, slot } = offered ?? { id: common.heldRabbit(player), slot: common.slotOf(player, common.heldRabbit(player)) };
+    if (!common.takeFrom(player, slot, rabbit)) return;
     common.busy(player, true);
     common.fade(player, FADE.TO_BLACK);
-    common.take(player, rabbit);
     common.later(player, 2, () => common.setFlag(player, "GIVEN_RABBIT"));
     common.later(player, 3, () => {
       common.busy(player, false);
@@ -94,11 +93,13 @@ function register(api, common, talk) {
     return path;
   }
 
-  /** Players part-way through the shot: a logout or a server stop settles it (bomb gone, stage 12, back by the catapult). */
-  const firing = new WeakSet();
+  /** Player part-way through the shot -> its phase: a logout or a server stop settles it (bomb gone, stage 12, back by the catapult). */
+  const firing = new WeakMap();
   function settleShot(player) {
+    const phase = firing.get(player);
     if (!firing.delete(player)) return;
-    if (common.has(player, ITEM.BOMB_FUSED)) common.take(player, ITEM.BOMB_FUSED);
+    // The bomb used on it dropped before it was loaded: no shot.
+    if (!phase.loaded && !common.takeFrom(player, phase.slot, ITEM.BOMB_FUSED)) return;
     common.advance(player, STAGE.TYRAS);
     common.moveTo(player, TILE.BACK);
   }
@@ -118,11 +119,11 @@ function register(api, common, talk) {
     } else if (phase.loaded && !common.has(player, ITEM.BOMB_FUSED)) common.give(player, ITEM.BOMB_FUSED);
   }
 
-  function fire(player) {
+  function fire(player, slot) {
     const start = approach(player, [2184, 3188]);
-    const phase = { loaded: false, fired: false };
-    firing.add(player);
-    common.run(player, [
+    const phase = { slot, loaded: false, fired: false };
+    firing.set(player, phase);
+    const shot = common.run(player, [
       start.length ? { walk: start } : null,
       { walk: PATHS.TO_WINCH },
       { face: [2187, 3188] },
@@ -139,8 +140,9 @@ function register(api, common, talk) {
       { wait: 2 },
       { anim: SEQ.PICKUP },
       { run: () => {
+        // Dropped or moved on the way round: there is nothing to load, and the shot ends here.
+        if (!common.takeFrom(player, slot, ITEM.BOMB_FUSED)) return shot.finish(false);
         locAnim(player, CATAPULT.ARM, LOC_ANIM.UNLIT);
-        common.take(player, ITEM.BOMB_FUSED);
         phase.loaded = true;
       } },
       { wait: 1 },
@@ -198,7 +200,7 @@ function register(api, common, talk) {
       return;
     }
     if (!common.has(player, ITEM.TINDERBOX)) return common.message(player, "You need a tinderbox to light the fuse.");
-    fire(player);
+    fire(player, event.itemSlot);
   }
 
   function nearest(player, id, range) {

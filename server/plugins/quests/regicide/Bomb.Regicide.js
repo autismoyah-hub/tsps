@@ -41,11 +41,11 @@ function register(api, common) {
   const spam = (player, text) => player.getPacketSender().sendTypedMessage(ChatType.SPAM, text);
 
   // ---- the swamp and the shore ---------------------------------------------------------------
-  function fillBarrel(player) {
-    if (!common.has(player, ITEM.BARREL)) return common.message(player, "I need something to hold the coal tar.");
+  function fillBarrel(player, slot = common.slotOf(player, ITEM.BARREL)) {
+    if (slot < 0) return common.message(player, "I need something to hold the coal tar.");
     common.busy(player, true);
     common.anim(player, SEQ.PICKUP);
-    common.take(player, ITEM.BARREL);
+    common.takeFrom(player, slot, ITEM.BARREL);
     common.give(player, ITEM.BARREL_TAR);
     common.itemBox(player, ITEM.BARREL_TAR, "You fill the barrel with coal tar.");
     common.later(player, 2, () => common.busy(player, false));
@@ -64,7 +64,7 @@ function register(api, common) {
     const name = String(ItemDefinition.forId(id)?.getName?.() ?? "").toLowerCase();
     return GLOVES.has(name);
   }
-  function burnLimestone(player) {
+  function burnLimestone(player, slot) {
     if (stage(player) < STAGE.BOOK) return common.message(player, "I see no reason to put this in the furnace.");
     common.message(player, "You put the limestone in the furnace.");
     common.anim(player, SEQ.FURNACE);
@@ -72,7 +72,7 @@ function register(api, common) {
     common.later(player, 1, () => common.busy(player, true));
     common.later(player, 3, () => {
       common.busy(player, false);
-      if (!common.replaceInSlot(player, ITEM.LIMESTONE, ITEM.QUICKLIME)) return;
+      if (!common.replaceInSlot(player, ITEM.LIMESTONE, ITEM.QUICKLIME, slot)) return;
       common.message(player, "You retrieve a block of quicklime.");
       common.anim(player, SEQ.FURNACE);
       common.sound(player, SOUND.sizzle);
@@ -82,39 +82,39 @@ function register(api, common) {
 
   // ---- grinding -------------------------------------------------------------------------------
   const grinding = new WeakSet();
-  function grindQuicklime(player) {
+  function grindQuicklime(player, slot) {
     if (!common.has(player, ITEM.POT)) {
       spam(player, "You grind the quicklime to dust and store it in a pot.");
       common.message(player, "You burn yourself on the caustic dust before spilling it on the ground. Maybe you need something to store it in.");
       common.anim(player, SEQ.GRIND);
-      common.take(player, ITEM.QUICKLIME);
+      common.takeFrom(player, slot, ITEM.QUICKLIME);
       const hp = player.getHitpoints?.() ?? player.getSkillManager?.().getCurrentLevel?.(api.core.Skill.HITPOINTS) ?? 10;
       if (hp > SPILL_DAMAGE) common.hurt(player, SPILL_DAMAGE);
       return;
     }
-    common.replaceInSlot(player, ITEM.QUICKLIME, ITEM.QUICKLIME_DUST);
+    common.replaceInSlot(player, ITEM.QUICKLIME, ITEM.QUICKLIME_DUST, slot);
     common.take(player, ITEM.POT);
     spam(player, "You grind the quicklime to dust and store it in a pot.");
     common.anim(player, SEQ.GRIND);
     common.sound(player, SOUND.grind);
   }
-  /** One sulphur every two ticks while any is held (t2466, t2468). */
-  function grindSulphur(player) {
+  /** One sulphur every two ticks while any is held (t2466, t2468), the one the pestle was used on first. */
+  function grindSulphur(player, first) {
     if (grinding.has(player)) return;
     grinding.add(player);
-    const step = () => {
-      if (!common.has(player, ITEM.SULPHUR) || !common.has(player, ITEM.PESTLE) || player.isRegistered?.() === false) {
+    const step = (slot) => {
+      if (!common.inSlot(player, slot, ITEM.SULPHUR) || !common.has(player, ITEM.PESTLE) || player.isRegistered?.() === false) {
         grinding.delete(player);
         return;
       }
-      common.take(player, ITEM.SULPHUR);
+      common.takeFrom(player, slot, ITEM.SULPHUR);
       common.give(player, ITEM.SULPHUR_DUST);
       spam(player, "You grind the sulphur to dust.");
       common.anim(player, SEQ.GRIND);
       common.sound(player, SOUND.grind);
-      common.later(player, 2, step);
+      common.later(player, 2, () => step(common.slotOf(player, ITEM.SULPHUR)));
     };
-    common.later(player, 1, step);
+    common.later(player, 1, () => step(first));
   }
   function stopGrinding(player) { grinding.delete(player); }
 
@@ -129,11 +129,12 @@ function register(api, common) {
     [ITEM.QUICKLIME_DUST, ITEM.MIX_SULPHUR, ITEM.BOMB, ["You mix the quicklime dust into the naphtha and seal the barrel.", ...SEAL]],
     [ITEM.CLOTH, ITEM.BOMB, ITEM.BOMB_FUSED, ["You stuff cloth through a hole in the barrel to make a fuse."]],
   ];
+  /** `a` and `b`: `[id, slot]` of the two items used on each other. */
   function mix(player, a, b) {
     for (const [ingredient, barrel, result, lines] of MIXES) {
-      if (!((a === ingredient && b === barrel) || (b === ingredient && a === barrel))) continue;
-      common.take(player, ingredient);
-      common.take(player, barrel);
+      const pair = [[a, b], [b, a]].find(([x, y]) => x[0] === ingredient && y[0] === barrel);
+      if (!pair) continue;
+      for (const [id, slot] of pair) common.takeFrom(player, slot, id);
       common.give(player, result);
       lines.forEach((line) => common.message(player, line));
       return true;
@@ -162,19 +163,22 @@ function register(api, common) {
   function itemOnObject(event) {
     const { player, itemId, objectId } = event;
     if (!player) return;
-    if (objectId === LOC.TAR && itemId === ITEM.BARREL) { event.handled = true; fillBarrel(player); return; }
+    if (objectId === LOC.TAR && itemId === ITEM.BARREL) { event.handled = true; fillBarrel(player, event.itemSlot); return; }
     if (itemId === ITEM.LIMESTONE && /^(small )?furnace$/i.test(String(ObjectDefinition.forId(objectId)?.getName?.() ?? ""))) {
       event.handled = true;
-      burnLimestone(player);
+      burnLimestone(player, event.itemSlot);
     }
   }
   function itemOnItem(event) {
-    const { player, usedItemId: a, usedWithItemId: b } = event;
+    const { player } = event;
     if (!player) return;
-    const pair = (x, y) => (a === x && b === y) || (a === y && b === x);
-    if (pair(ITEM.PESTLE, ITEM.QUICKLIME)) { event.handled = true; grindQuicklime(player); return; }
-    if (pair(ITEM.PESTLE, ITEM.SULPHUR)) { event.handled = true; grindSulphur(player); return; }
-    if (mix(player, a, b)) event.handled = true;
+    const used = [event.usedItemId, event.usedItemSlot], on = [event.usedWithItemId, event.usedWithItemSlot];
+    /** The slot of the item the pestle was used on, or that was used on it. */
+    const ground = (id) => (used[0] === ITEM.PESTLE && on[0] === id ? on[1] : on[0] === ITEM.PESTLE && used[0] === id ? used[1] : -1);
+    const quicklime = ground(ITEM.QUICKLIME), sulphur = ground(ITEM.SULPHUR);
+    if (quicklime >= 0) { event.handled = true; grindQuicklime(player, quicklime); return; }
+    if (sulphur >= 0) { event.handled = true; grindSulphur(player, sulphur); return; }
+    if (mix(player, used, on)) event.handled = true;
   }
   function itemAction(event) {
     const { player, itemId } = event;

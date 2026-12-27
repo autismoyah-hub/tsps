@@ -95,6 +95,8 @@ by osrsreboxed-db#198.
   closed. Each talk and box closes itself alone.
 - Iorwerth gives another pendant, book or scroll only when the player has none left anywhere: carried, worn, banked,
   on the ground, in a grave or at Death's Office.
+- An item goes from the slot it was used from. Moved or dropped before the step that takes it, no other copy goes and
+  nothing comes of it: no quicklime, no guard led away, no shot.
 - The forest guard's idle time before he leaves (two 50-tick checks out of combat).
 - The naphtha takes the barrel's slot when the pack is full.
 - Arianwyn's chat closed early: she stays for Talk-to, and leaving the road ends the scene so coming back restarts it.

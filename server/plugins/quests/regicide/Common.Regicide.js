@@ -246,12 +246,18 @@ function createCommon(api) {
   }
   const give = (player, id, amount = 1) => giveReward(player, id, amount);
   const take = (player, id, amount = 1) => { inventory(player).delete(id, amount); };
+  const slotOf = (player, id) => inventory(player).getItems().findIndex((item) => item?.getId() === id);
+  const inSlot = (player, slot, id) => inventory(player).getItems()[slot]?.getId() === id;
+  /** Takes the item offered from `slot`; false, and no other copy goes, when it is no longer there. */
+  function takeFrom(player, slot, id) {
+    if (!inSlot(player, slot, id)) return false;
+    inventory(player).deleteAtSlot(slot);
+    return true;
+  }
   /** Swaps an item in its own slot (the capture's objs updates keep the slot). */
-  function replaceInSlot(player, fromId, toId) {
+  function replaceInSlot(player, fromId, toId, slot = slotOf(player, fromId)) {
     const inv = inventory(player);
-    const items = inv.getItems();
-    const slot = items.findIndex((item) => item && item.getId() === fromId);
-    if (slot < 0) return false;
+    if (!inSlot(player, slot, fromId)) return false;
     inv.set(slot, new Item(toId, 1));
     inv.refreshItems();
     return true;
@@ -358,7 +364,7 @@ function createCommon(api) {
     setQuest: (handle) => { quest = handle; },
     quest: () => quest,
     stage, advance, bits, sendBits, field, setField, flag, setFlag, count, login,
-    has, wearing, owns, freeSlots, give, take, takeEverywhere, replaceInSlot, heldRabbit,
+    has, wearing, owns, freeSlots, give, take, takeFrom, slotOf, inSlot, takeEverywhere, replaceInSlot, heldRabbit,
     guard, mesbox, itemBox,
     later, present, anim, gfx, sound, message, busy, holdBusy, closeOverlay, at, moveTo, hurt, fade, closeFade, minimap, run, questComplete, walkNpc,
   };

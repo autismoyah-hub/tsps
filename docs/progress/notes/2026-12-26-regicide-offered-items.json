@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Regicide",
+  "note": "2026-12-26, branch fix/regicide-rsprox-parity: the barrel, tar, limestone, quicklime, sulphur, mixes, rabbit and fused bomb are taken from the slot they were used from. With two held the one used goes, and one moved or dropped before the step that takes it leaves the other alone: no quicklime, no guard led away, no shot, also when the player logs out part-way."
+}

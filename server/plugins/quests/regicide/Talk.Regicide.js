@@ -350,6 +350,9 @@ function register(api, common) {
   }
   api.onPlayerLogout(({ player }) => { if (stillThere(player)) complete(player); });
 
+  /** Player -> the rabbit they used on the catapult guard, `{ id, slot }`, for as long as that talk is their last. */
+  const offered = new WeakMap();
+
   let effects = null;
   function table() {
     if (effects) return effects;
@@ -383,7 +386,7 @@ function register(api, common) {
     // The Chemist: t2599.
     add(SHOWN, lineOf(V.CHEMIST, /^You'll also need plenty of coal/), (player) => common.setFlag(player, "CHEMIST_CHAT"));
     // The catapult guard: t4405 (Catapult's fade).
-    add(AFTER, lineOf(V.BRIBE, /^You cooked me a rabbit!/), (player) => api.emitCustomEvent("regicide:guard-bribed", { player }));
+    add(AFTER, lineOf(V.BRIBE, /^You cooked me a rabbit!/), (player) => api.emitCustomEvent("regicide:guard-bribed", { player, offered: offered.get(player) }));
     // Arianwyn: t4770.
     // Stage 14 as the line shows (t4770); she leaves once it is continued (t4772), or closed any other way.
     add(SHOWN, lineOf(V.ARIANWYN, /^Deliver your message, act normal/), at(STAGE.SCROLL, (player) => {
@@ -606,6 +609,7 @@ function register(api, common) {
   ]);
   /** Plays `{ page, variant }`, or the part of it `select` takes. */
   function converse(player, npcId, own, npc = null, select) {
+    offered.delete(player);
     const [step, scene] = select ? [] : SCENES.get(own.variant) ?? [];
     if (!scene) return guard.play(player, npcId, own, { select, npc });
     const upTo = (list) => list.slice(0, list.findIndex(({ id }) => id === step));
@@ -621,11 +625,13 @@ function register(api, common) {
    * guard"), then his answer and the hand-over as the bribe's rabbit branch has them (t4400-t4405).
    * Ours: joining the two; the Wiki's transcript stops at the player's line.
    */
-  function rabbitOnGuard(player, npc) {
+  function rabbitOnGuard(player, npc, rabbit) {
     const branch = flat(steps(V.BRIBE)).find((entry) => entry.id === STEP.RABBIT)?.steps ?? [];
     const answer = branch.slice(branch.findIndex((entry) => entry.type === "line"));
     const select = () => [...steps(V.RABBIT), ...answer];
-    return play(player, npc?.getId?.() ?? NPC.LAZY_GUARD, V.RABBIT, npc, select);
+    const played = play(player, npc?.getId?.() ?? NPC.LAZY_GUARD, V.RABBIT, npc, select);
+    offered.set(player, rabbit);
+    return played;
   }
   /** The fight's overhead (t1696) as the dump writes it. */
   const guardShout = () => flat(steps(V.GUARD_FIGHT)).find((step) => step.type === "line")?.text;

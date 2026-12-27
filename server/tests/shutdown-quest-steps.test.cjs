@@ -106,7 +106,7 @@ async function enter({ key, stage, at, items = {}, levels = [], attributes = {} 
 }
 
 const useOnLoc = ({ player }, itemId, objectId, [x, y, z = 0]) => PM.emitItemOnObject({
-  player, itemId, itemSlot: 0, item: new core.Item(itemId, 1), objectId,
+  player, itemId, itemSlot: player.getInventory().getSlotForItemId(itemId), item: new core.Item(itemId, 1), objectId,
   object: new core.GameObject(objectId, new core.Location(x, y, z), 10, 0, null), location: { x, y, z }, handled: false,
 });
 const clickLoc = ({ player }, objectId, [x, y, z = 0]) => PM.emitObjectInteraction({
