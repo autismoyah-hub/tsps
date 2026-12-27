@@ -58896,7 +58896,7 @@
                   "Varbit 12393 (busy) is not sent while an ordinary line or box is open: shared dialogue code.",
                   "The road and item rechecks while a window is open and re-reading after closing the letter are local recovery choices."
                 ],
-                "notes": "Named lines match by speaker and template. The book question uses 589 in place of the older 588. The temple greeting is on Koftik’s separate page. Clicking Arianwyn while reading continues the letter.",
+                "notes": "Named lines match by speaker and template. The book question uses 589 in place of the older 588. The temple greeting is on Koftik’s separate page. Clicking Arianwyn while reading continues the letter. Packet tests also cover queued steps under a box, Talk-to over an unrelated box and approaches from two, three and five tiles. These are local checks.",
                 "audit": {
                   "ref": "docs/quests/regicide/README.md",
                   "date": "2026-12-27"
