@@ -29,6 +29,7 @@ No rsprox.net recording was decoded here.
 | [2f8](https://rsprox.com/recordings/2f8369d7d3394c2cbb5e382fb2dc115c/?from=150&to=186) | 2026-12-16, 358 | the start, ticks 152-185; the rest of it is not the quest |
 | [138](https://rsprox.com/recordings/138051431dec44398b88a3d836df84a0/?from=195&to=789) | 2026-12-16, 531 | the Phoenix route with a Black Arm partner, 221-768: Straven, Alfonse, Charlie, the hand-overs, Grip, the armband. Read: 195-789 |
 | [41b](https://rsprox.com/recordings/41b45f22d0cc4629a80c3d544dcaea0c/?from=566&to=1930) | 2026-12-17, 531 | Gerrant, the oil and the rod, 566-614; the lava eel, 959-1002; the Ice Queen, 1333-1407; the firebird, 1816-1849; the hand-in, 1899-1930 |
+| [15a](https://rsprox.com/recordings/15a777e3384040ec96e4dc50bd78824b/?from=712&to=720), [f3f](https://rsprox.com/recordings/f3fc927e934042eeafca730c6555ffa7/?from=366&to=374) | 2026-12-07, 621; 2026-12-06, 624 | Shield of Arrav: the giver's side of an item used on a partner, 713-716 and 368 |
 | [49e](https://rsprox.com/recordings/49e3bb5272224a03b87b7dd563a9b04e/?from=15900&to=15942), [e97](https://rsprox.com/recordings/e973754166094a3199028c2fd5a8958e/?from=19790&to=19822) | 2026-11-08, 347; 2026-11-08, 320 | the Ice Queen's gloves |
 
 ## Deviations
@@ -40,16 +41,67 @@ No rsprox.net recording was decoded here.
   Grip's keyring and hands one of the two candlesticks to the Phoenix member. The approved solo route lets a Black Arm
   member kill Grip, reach his keyring and take two candlesticks from the chest. A Phoenix killer
   cannot reach the keyring from the side room. At stages 4 and 5 only, the kill supplies a
-  stand-in candlestick if the killer owns none. A copy carried, worn or banked already counted.
-  The check now also includes personal ground items, a grave, Death's Office and item retrieval.
-  The keyring is still private to the killer. The two-player hand-overs and a completed
-  Phoenix member's helper kill are missing (138 ticks 407-409, 589 and 663-666).
+  stand-in candlestick if the killer owns none (carried, worn, banked, on the ground as theirs, in a
+  grave, at Death's Office or with an item retrieval service) and has no partner to bring one (below).
+  The Black Arm member's own kill leaves the keyring for the killer alone.
   The solo route exists because a partner may be unavailable on a low-population server,
   and Pete's side door
   opens for a Phoenix member at stages 4 and 5 without the misc. key (live: the key from the
   Black Arm partner).
 
+## With a partner
+
+Recording 138 has a Phoenix member with a Black Arm partner. The partner uses the miscellaneous key
+(tick 407) and later a candlestick (663) on them: it lies on their tile, theirs for 100 ticks and gone
+after 200, with a message and sound 2739. Grip's keyring lies on his tile for anyone, for 199 ticks,
+from tick 589, two after his death began, and is gone at 593. Who took it is not in the packets. No
+other public recording shows these steps, and none has the giver's screen: the question, their
+message and sound are Shield of Arrav's (15a, f3f), and the items' names in the question are ours.
+
+- **Handing over.** The [Wiki](https://oldschool.runescape.wiki/w/Miscellaneous_key) (Changes, 13
+  October 2014) has both items used "on another player to transfer" them, whatever their gang or
+  stage. A trade works as before.
+- **Offer safety (our choice, no public recording).** The giver walks to the recipient. The offer
+  tracks both sessions, the clicked copy and slot, and the opening of this question. Repeated use of
+  the same item type on the same recipient leaves the original slot bound. Changing the recipient
+  or item while the question is up cancels it. Try again on a later turn. The answer packet carries only
+  the common menu widget and option. A disconnect, death, teleport, forced move, trade, new window,
+  prompt or chatbox on either side ends the offer, even a replacement of the same type. The giver
+  walking away also ends it. The recipient may move up to two tiles farther away during approach
+  and must remain within one tile during the question. A box already up on the recipient can stay.
+- **Candlesticks.** The Wiki gives two from the chest and says it is empty if the searcher has
+  one in their inventory or bank. Our extra limits have no public recording. We count the pack,
+  equipment, bank, owned ground items, grave, Death's Office, retrieval storage, open trades and
+  pending window returns. Item use refuses another candle for someone who already has one.
+  The chest gives a searcher with none only what is missing from two across the group.
+- **Partners (our choice).** Picking up the specific hand-over drop or completing a trade of
+  either item joins the players and their previous partners for this count. Forwarding an item
+  or using a different recipient keeps the earlier recipients in the count. A candle awaiting
+  pickup also reserves one for the giver's group. Leaving the world removes that player from
+  the group. Nothing new is saved. After trading both away the chest stays empty while the
+  recipient holds both and stays online. They can return one. Two solo players can already
+  have three when they meet.
+- **Phoenix substitute (our choice).** At stages 4 and 5 a killer who owns a candle gets none.
+  If two are reserved, the killer gets only the message that the partner has them. With fewer
+  than two reserved, only a stage-4 kill with a miscellaneous key owned (pack, worn or banked)
+  and its last accepted key giver still present as a stage-11 or stage-12 Black Arm member
+  defers the substitute and gives retry advice. Otherwise the kill gives one. An untouched
+  key cannot establish that relationship, even if the killer already has a key.
+- **Our four new messages (no public recording)** are listed here with the recipient as a placeholder.
+  - "Recipient already has a candlestick."
+  - "You find a candlestick in the chest."
+  - "Your partner can bring you a candlestick from the Treasure Room. If they don't, kill Grip again."
+  - "Your partner has the candlesticks from the Treasure Room."
+- **Helping after the quest.** A Phoenix member who has finished can kill Grip for a Black Arm member
+  (Wiki, Trivia): the keyring falls as above.
+
 ## Findings
+
+- **fixed** (2026-12-27) The two-player steps: the key and a candlestick used on the partner said
+  "Nothing interesting happens.", and the keyring from a Phoenix member's kill was the killer's alone, out
+  of reach and out of the partner's sight. Both work now ("With a partner", above). A pair was played
+  from the start to both rewards in `server/tests/heroes-quest-playthrough.test.cjs`, as was each gang
+  alone.
 
 - **fixed** (2026-12-26) A talk, box or menu of the quest went on for a player who had been moved
   away, up to a new stage or the reward, and wiped a box or closed a window opened over it. Now it
@@ -126,6 +178,8 @@ No rsprox.net recording was decoded here.
   generic cupboard rows), and a whisky on every unguarded search. Grip still spawns on his recorded
   row (2775,3197) for the solo route; live respawned him at 2774,3192 (930071 tick 238).
   `server/tests/heroes-mansion-grip.test.cjs` covers both halves with the real object packets.
+- **open** (2026-12-27) When two players click one of the mansion's doors a tick apart, the second stays
+  outside and has to click again.
 - **fixed** (2026-12-22) Black Arm route, lost items. Katrine gives another armband to a member who has
   earned one and no longer owns it, during the quest and after it (Wiki, Thieves' armband: "If you speak to your
   gang leader after the quest, they'll provide you with another armband"); before, only Straven did, and the quest

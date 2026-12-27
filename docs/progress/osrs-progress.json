@@ -55975,7 +55975,7 @@
             "searchHints": [
               "text:Heroes' Quest"
             ],
-            "verifiedCommit": "0d79b0b2b0ecc36340f8e4496a464b825c9a5f75",
+            "verifiedCommit": "94b67a82de620155ad206c3a00f20f14162db590",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -56121,7 +56121,10 @@
                       "[?from=432&to=436] The same for herokitchendoor (2628), with synth_sound 62 (t434).",
                       "[?from=516&to=519] The miscellaneous key on pete_sidedoor (2622): the same swap and sound (t517).",
                       "[?from=541&to=545] Grip's \"Stay out of my drinks cabinet!\" and his walk to the searcher.",
-                      "[?from=575&to=581] synth_sound blade3_mail (22) with each hit on Grip (t575, t581; t586)."
+                      "[?from=575&to=581] synth_sound blade3_mail (22) with each hit on Grip (t575, t581; t586).",
+                      "[?from=407&to=409] The key used on the partner: obj_add_specific misc_key (1586) on the taker's tile, ownership self, reveal 100, despawn 200, the message \"... has dropped something for you to take.\" and synth_sound put_down (2739) (t407), and taken (t409).",
+                      "[?from=589&to=593] obj_add_specific grip_keys (1588) on Grip's tile with no owner, despawn 199, with heroquest 4 to 5, two ticks after his death begins (t587); gone at t593. Only those fields.",
+                      "[?from=663&to=666] The same fields as t407-409 for petecandlestick (1577)."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/138051431dec44398b88a3d836df84a0/?from=368&to=370"
                   },
@@ -56141,6 +56144,30 @@
                       "[?from=1842&to=1842] obj_add_specific hot_feather (1583), ownership self, never public, despawn 100, five ticks after the firebird's death animation (t1837). Only those fields."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/41b45f22d0cc4629a80c3d544dcaea0c/?from=603&to=607"
+                  },
+                  {
+                    "id": "rsprox.com:15a777e3384040ec96e4dc50bd78824b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-07",
+                    "worldActivity": "normal world 621",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "[?from=713&to=716] Shield of Arrav's certificate used on a partner, the giver's side: the menu \"Drop your certificate for ... to take?\" with Yes and No (t713), \"... can now take the item from the ground.\", the slot emptied and synth_sound 2739 (t716). The key and the candlestick follow it."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/15a777e3384040ec96e4dc50bd78824b/?from=713&to=716"
+                  },
+                  {
+                    "id": "rsprox.com:f3fc927e934042eeafca730c6555ffa7",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-06",
+                    "worldActivity": "normal world 624",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "[?from=368&to=368] The same message, slot and sound."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f3fc927e934042eeafca730c6555ffa7/?from=368&to=368"
                   },
                   {
                     "id": "rsprox.com:49e3bb5272224a03b87b7dd563a9b04e",
@@ -56175,10 +56202,14 @@
                   "The Wiki, not built, and in no public recording: Grip's keyring opens the treasure room only for a player who has once had a miscellaneous key, and a Black Arm member who has finished can get another key from Grip to help a partner.",
                   "The Black Arm member's own side of the mansion, who takes the keyring, the keyring used on the treasure room's door, the chest, the hideout, and the feather without ice gloves: no public recording.",
                   "Whether the lava eel's waiting animation is the cast throughout: 41b shows it at t961, t963 and t967, among the player's own clicks.",
-                  "Not built: the partner key and candlestick transfers (138 t407-409 and t663-666), the public 199-tick keyring (t589) and a completed Phoenix helper's kill. The keyring is private. The packets do not identify the t593 taker.",
-                  "Solo exception: at stages 4 and 5 a Phoenix killer with no candlestick gets one. A personal ground copy, grave, Death's Office or retrieval storage also prevents replacement. Black Arm can take two from the chest."
+                  "The giver's screen for the key and the candlestick: no public recording. Our choice: the names \"miscellaneous key\" and \"candlestick\" in Shield of Arrav's question.",
+                  "Our choice, no public recording: an offer is over for good once the item leaves its slot, either player is moved, teleports, dies, disconnects, trades or opens a window, prompt or box (even the same type), the giver walks elsewhere or the other goes away. A player who owns a candlestick is not handed another.",
+                  "Our choice: the chest counts up to two across current sessions joined by actual pickup or completed trade, including earlier recipients, outstanding candle drops, trade offers and pending returns. A recipient holding both can leave the chest empty until return or logout. Solo players can already have three when they meet. The Wiki has the chest empty for a player with one in the inventory or bank, and does not say how often one who has handed theirs on may search again.",
+                  "Who took the keyring at t593 is not in the packets. A completed Phoenix member's kill for a Black Arm member follows the Wiki (Trivia), with no public recording.",
+                  "Discrepancy, shared code: client script 7191 (loot tracker) with Grip's drop (https://rsprox.com/recordings/138051431dec44398b88a3d836df84a0/?from=589&to=589), and varbit busy (12393) while the giver's question is up (https://rsprox.com/recordings/15a777e3384040ec96e4dc50bd78824b/?from=714&to=716). Not sent.",
+                  "Solo exception: at stages 4 and 5 a Phoenix killer with no candlestick gets one, unless two are already reserved or, at stage 4 only, they own a key and the last accepted key giver is a Black Arm member at stage 11 or 12 still in the world. An untouched key creates no link. A personal ground copy, grave, Death's Office or retrieval storage also prevents replacement. A Black Arm member's own kill leaves the keyring for them alone."
                 ],
-                "notes": "Matched the listed door swaps, cabinet response, combat sounds, drops, oil slots and eel packets. The solo route remains available."
+                "notes": "Matched the listed door swaps, cabinet response, combat sounds, drops, oil slots and eel packets, the taker's side of the two hand-overs and the keyring for anyone. The solo route remains available."
               },
               {
                 "id": "implement-journal-rewards-and-completion",

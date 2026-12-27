@@ -1,0 +1,5 @@
+{
+  "item": "Quests/Heroes' Quest",
+  "note": "2026-12-27, branch fix/heroes-quest-partner-rsprox-parity: the miscellaneous key or a candlestick used on another player lies on that player's tile, theirs for 100 ticks, gone after 200, and Grip's keyring from a Phoenix member's kill lies there for anyone for 199 (https://rsprox.com/recordings/138051431dec44398b88a3d836df84a0/?from=407&to=409, ticks 589-593 and 663-666; the giver's side from Shield of Arrav, https://rsprox.com/recordings/15a777e3384040ec96e4dc50bd78824b/?from=713&to=716). The items' names in the question, the rules that end an offer, and the chest limit of two across accepted partners, earlier recipients, pending drops, trades and returns are ours, with no public recording. No new state is saved. Players already served separately can have three when they meet. Verified by server/tests/heroes-quest-parity.test.cjs and server/tests/heroes-quest-playthrough.test.cjs. Task statuses unchanged.",
+  "implementedIn": ["server/plugins/quests/quests/Partners.HeroesQuest.js"]
+}
