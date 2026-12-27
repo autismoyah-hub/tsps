@@ -4,7 +4,7 @@
 // cold-war-recordings.test.cjs: no public recording breaks one off. Real players, packets, maps and plugins.
 const assert = require("node:assert/strict");
 const { after, before, test } = require("node:test");
-const { h, SUIT, ZOO, ICEBERG, setup, ready, WINDOWS, force, PLAYED } = require("./helpers/cold-war.cjs");
+const { h, SUIT, ZOO, ICEBERG, setup, ready, WINDOWS, force, play, PLAYED } = require("./helpers/cold-war.cjs");
 const { AWAY, CLICKS, OTHER_BOXES, readyToTeleport, logout, each, box } = require("./helpers/tears-of-guthix-interrupts.cjs");
 
 before(async () => {
@@ -115,6 +115,46 @@ for (const [name, talk] of TALKS) {
     });
   });
 }
+
+/** Stages set inside a talk that goes on: a player broken off there must be able to have the rest of it, with no login. */
+const MIDWAY = { 40: "the zoo greeting", 95: "the debriefing" };
+for (const [midway, name] of Object.entries(MIDWAY)) {
+  test(`${name} broken off at stage ${midway} is had again from there, with no login`, async () => {
+    const talk = PLAYED[name];
+    for (const [how, act] of [["Escape", CLICKS.Escape], ["another talk", OTHER_BOXES["another talk"]], ["the bank", WINDOWS["the bank"][0]]]) {
+      let seen = 0;
+      for (let i = 0, on = true; on; i++) await each(async (t) => {
+        const f = await begin(t, talk);
+        for (let n = 0; on && n < i; n++) on = await step(f);
+        if (!on || progress(f)[0] !== Number(midway)) return;
+        seen++;
+        await act(f);
+        h.ticks(f, 4);
+        f.player.getPacketSender().sendInterfaceRemoval();
+        h.ticks(f, 2);
+        assert.equal(progress(f)[0], Number(midway), `${how}, box ${i + 1}: broken off`);
+        await play(f, talk.start, talk.picks);
+        assert.equal(progress(f)[0], Number(midway) + 5, `${how}, box ${i + 1}: goes on`);
+      });
+      assert.ok(seen > 0, how);
+    }
+  });
+}
+
+test("no other talk sets a stage it goes on from", async () => {
+  const found = new Set();
+  for (const [name, talk] of TALKS) await each(async (t) => {
+    const f = await begin(t, talk), stages = [];
+    for (let on = true; on;) {
+      stages.push(progress(f)[0]);
+      on = h.shown(f)?.who === "menu" && !f.picks.length ? false : await step(f);
+    }
+    h.ticks(f, 4);
+    const last = progress(f)[0];
+    for (const stage of stages) if (stage !== talk.stage && stage !== last) found.add(`${stage} ${name}`);
+  });
+  assert.deepEqual([...found].sort(), Object.entries(MIDWAY).map((entry) => entry.join(" ")).sort());
+});
 
 test("an item gone while its box is up gives nothing and moves nothing on", async () => {
   for (const [name, gone] of [["the phrase", [341]], ["Noodle's trade", [1939]], ["Noodle's trade", [314]], ["the debriefing", [10598]], ["the song, of Ping", [10593]]]) {
