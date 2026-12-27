@@ -89,7 +89,7 @@ test("each mix takes the two items used on each other, whichever way round", asy
       const f = actor(t, "swamp", [ingredient, barrel, ingredient, barrel]);
       await onSlot(f, used, on);
       h.tick(f);
-      assert.deepEqual(pack(f), [ingredient, barrel, 0, result], `${result}, ${used} on ${on}`);
+      assert.deepEqual(pack(f), [ingredient, barrel, result], `${result}, ${used} on ${on}`);
     }
   }
 });
