@@ -58,7 +58,7 @@ const STAY = {
   "Escape": (f) => f.connection.dispatch([{ type: "interface_close" }]),
   "the run orb": (f) => f.connection.dispatch([{ type: "varp_transmit", varpId: 173, value: 1 }]),
   "an emote": (f) => f.connection.dispatch([{ type: "emote", index: 0, loop: false }]),
-  "a side tab": (f) => press(f, (161 << 16) | 59),
+  "a side tab": (f) => press(f, (161 << 16) | 62, slot(f, ITEM.LAW)),
   "a one-tile walk": (f) => { const [x, y] = tile(f); return f.connection.dispatch([{ type: "move", worldX: x + 1, worldY: y, modifierFlags: 0, run: false }]); },
 };
 const forced = (f) => core.TaskManager.submit(new core.ForceMovementTask(f.player, 3,

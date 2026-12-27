@@ -159,3 +159,195 @@ test("a stop called off on each cave crossing tick leaves a usable arrival box a
     free(f, "after the scouts");
   }
 });
+
+// ---- message and item boxes ------------------------------------------------------------------
+const BOXES = {
+  "the coal tar": { text: "You fill the barrel with coal tar.", start: async (t) => {
+    const f = actor(t, "swamp", { items: [ITEM.BARREL] });
+    await click(f, [3975, 2263, 3127]);
+    return f;
+  } },
+  "the sulphur": { text: "You break off a piece of the formation.", start: async (t) => {
+    const f = actor(t, "swamp");
+    await click(f, [3963, 2261, 3130]);
+    return f;
+  } },
+  "the footprints": { text: "You find some fresh tracks", start: async (t) => {
+    const f = actor(t, "footprints", { stage: 6 });
+    const loc = findLoc(2004, AT.footprints);
+    await click(f, loc);
+    return f;
+  } },
+  "the way out of the cave": { text: "You exit the cave...", start: async (t) => {
+    const f = actor(t, "inCave", { stage: 11 });
+    await click(f, [4007, 2312, 9623]);
+    until(f, () => tile(f)[1] < 9000);
+    h.ticks(f, 3);
+    return f;
+  } },
+};
+function findLoc(id, [px, py]) {
+  const { MapObjects, Location } = h.core;
+  for (let x = px - 10; x <= px + 10; x++) for (let y = py - 10; y <= py + 10; y++) if (MapObjects.get(id, new Location(x, y, 0))) return [id, x, y];
+  return assert.fail(`no loc ${id}`);
+}
+for (const [name, box] of Object.entries(BOXES)) {
+  test(`${name}: its box closes itself alone, goes with the player and gives way to whatever opens`, async (t) => {
+    const open = async () => {
+      const f = await box.start(t);
+      until(f, () => h.shown(f));
+      f.group = sender(f).getChatboxGroupId();
+      f.had = JSON.stringify([h.stage(f), bits(f)]);
+      return f;
+    };
+    const f = await open(), from = removals(f);
+    assert.ok(h.shown(f).text.startsWith(box.text) || name === "the footprints", h.shown(f).text);
+    await h.continueLine(f);
+    h.ticks(f, 3);
+    assert.deepEqual([h.shown(f), sender(f).getChatboxGroupId(), removals(f) - from], [null, -1, 0], "its Continue");
+    free(f, "continued");
+    for (const [how, act] of Object.entries({ ...LEAVE, "a forced move": forced, ...STAY, ...COVER })) for (const later of [false, true]) {
+      const g = await open(), [does, up] = [act].flat();
+      await does(g);
+      // Its Continue, on its way as that happened or a little after: a lone box of another's own group takes it for itself.
+      if (later) h.ticks(g, 2);
+      if (how !== "another's box") await goOn(g, g.group);
+      h.ticks(g, 8);
+      if (up) assert.ok(up(g), `${how}: still open`);
+      assert.ok(!g.player.getDialogueManager().isActive() || h.shown(g)?.npcId === DEATH, `${how}: nothing is left behind`);
+      if (how !== "a death") assert.equal(JSON.stringify([h.stage(g), bits(g)]), g.had, how);
+      if (up) sender(g).sendInterfaceRemoval();
+      h.ticks(g, 3);
+      if (how !== "a death") free(g, how);
+    }
+  });
+}
+
+// ---- the book ----------------------------------------------------------------
+test("the Big Book of Bangs lets go however it is closed", async (t) => {
+  const read = async () => {
+    const f = actor(t, "road", { items: [ITEM.BOOK] });
+    await h.dispatch(f, { type: "inventory_action", widgetId: 149 << 16, slot: slot(f, ITEM.BOOK), itemId: ITEM.BOOK, option: "Read" });
+    assert.equal(f.player.getInterfaceId(), INDEXED_BOOK);
+    return f;
+  };
+  for (const [how, act] of Object.entries({ ...LEAVE, "a forced move": forced, ...STAY, ...COVER })) {
+    const f = await read(), [does, up] = [act].flat();
+    await does(f);
+    h.ticks(f, 8);
+    if (up) assert.ok(up(f), `${how}: still open`);
+    if (how === "a death") continue;
+    sender(f).sendInterfaceRemoval();
+    h.ticks(f, 2);
+    free(f, how);
+  }
+});
+
+// ---- the King's Messenger ----------------------------------------------------------------------
+test("the King's Messenger speaks to nobody who has left, and over nothing they have open; he comes again", async (t) => {
+  t.mock.method(Math, "random", () => 0);
+  for (const [how, act] of Object.entries({ ...LEAVE, ...COVER })) {
+    const f = actor(t, "road", { stage: 0 }), [does, up] = [act].flat();
+    login(f);
+    until(f, () => mine(f, NPC.MESSENGER).length, 420);
+    await does(f);
+    h.ticks(f, 6);
+    if (how === "a death") {
+      h.ticks(f, 12);
+      assert.ok(f.said.every(({ npcId }) => npcId === DEATH), `${how}: he says nothing`);
+      continue;
+    }
+    assert.equal(h.shown(f)?.npcId, undefined, `${how}: he says nothing`);
+    if (up) {
+      h.ticks(f, 6);
+      assert.ok(up(f), `${how}: still open`);
+      sender(f).sendInterfaceRemoval();
+    }
+    until(f, () => h.shown(f), 80);
+    for (let i = 0; i < 20 && h.shown(f); i++) await h.continueLine(f);
+    assert.deepEqual([h.stage(f), count(f, ITEM.KINGS_MESSAGE), mine(f, NPC.MESSENGER).length], [1, 1, 0], how);
+  }
+});
+
+test("the King's Messenger's box: left before it, no letter and no stage; he comes again", async (t) => {
+  t.mock.method(Math, "random", () => 0);
+  for (const [how, act] of Object.entries({ ...LEAVE, "a forced move": forced, Escape: STAY.Escape, "a one-tile walk": STAY["a one-tile walk"], ...COVER })) {
+    const f = actor(t, "road", { stage: 0 }), [does, up] = [act].flat();
+    login(f);
+    until(f, () => h.shown(f), 420);
+    await does(f);
+    if (how !== "another's box") await goOn(f, 231);
+    h.ticks(f, 6);
+    assert.deepEqual([h.stage(f), count(f, ITEM.KINGS_MESSAGE)], [0, 0], how);
+    if (up) assert.ok(up(f), `${how}: still open`);
+    if (how === "a death") continue;
+    if (up) sender(f).sendInterfaceRemoval();
+    until(f, () => mine(f, NPC.MESSENGER).length && h.shown(f), 80);
+  }
+});
+
+// ---- the rest of the ways out --------------------------------------------------------------------
+test("a logout with a box, the book or the King's Messenger's talk up: nothing given, nobody left behind", async (t) => {
+  for (const [name, box] of Object.entries(BOXES)) {
+    const f = await box.start(t);
+    until(f, () => h.shown(f));
+    const had = JSON.stringify([h.stage(f), bits(f), f.player.getInventory().getFreeSlots()]);
+    logout(f);
+    assert.equal(JSON.stringify([h.stage(f), bits(f), f.player.getInventory().getFreeSlots()]), had, name);
+    assert.equal(f.player.getMovementQueue().isMovementBlocked(), false, name);
+  }
+  const reader = actor(t, "road", { items: [ITEM.BOOK] });
+  await h.dispatch(reader, { type: "inventory_action", widgetId: 149 << 16, slot: slot(reader, ITEM.BOOK), itemId: ITEM.BOOK, option: "Read" });
+  assert.equal(reader.player.getInterfaceId(), INDEXED_BOOK);
+  logout(reader);
+  assert.deepEqual([count(reader, ITEM.BOOK), reader.player.getMovementQueue().isMovementBlocked()], [1, false]);
+  t.mock.method(Math, "random", () => 0);
+  const f = actor(t, "road", { stage: 0 });
+  login(f);
+  until(f, () => h.shown(f), 420);
+  logout(f);
+  assert.deepEqual([h.stage(f), count(f, ITEM.KINGS_MESSAGE), mine(f, NPC.MESSENGER).length], [0, 0, 0]);
+});
+
+test("the run orb, an emote and a side tab at the King's Messenger's box: no letter without his talk, and he can be heard out", async (t) => {
+  t.mock.method(Math, "random", () => 0);
+  for (const how of ["the run orb", "an emote", "a side tab"]) {
+    const f = actor(t, "road", { stage: 0 });
+    login(f);
+    until(f, () => h.shown(f), 420);
+    const owner = sender(f).getChatboxOwner();
+    if (how === "a side tab") assert.ok(slot(f, ITEM.LAW) >= 0);
+    await STAY[how](f);
+    if (how === "a side tab") {
+      h.tick(f);
+      assert.equal(sender(f).getChatboxOwner(), owner);
+      assert.equal(h.shown(f)?.npcId, NPC.MESSENGER);
+    }
+    h.ticks(f, 3);
+    assert.deepEqual([h.stage(f), count(f, ITEM.KINGS_MESSAGE)], [0, 0], how);
+    until(f, () => h.shown(f), 80);
+    for (let i = 0; i < 20 && h.shown(f); i++) await h.continueLine(f);
+    assert.deepEqual([h.stage(f), count(f, ITEM.KINGS_MESSAGE)], [1, 1], how);
+  }
+});
+
+test("a forced move with Iorwerth's letter open: no stage, and a fresh encounter on returning to the road", async (t) => {
+  const f = actor(t, "road", { stage: 13, items: [ITEM.IORWERTHS_MESSAGE] });
+  h.tick(f);
+  await f.connection.dispatch([{ type: "move", worldX: 2575, worldY: 3297, modifierFlags: 0, run: false }]);
+  until(f, () => h.shown(f));
+  for (let i = 0; i < 20 && f.player.getInterfaceId() !== LETTER; i++) await h.continueLine(f);
+  await forced(f);
+  h.ticks(f, 6);
+  if (f.player.getInterfaceId() === LETTER) await f.connection.dispatch([{ type: "interface_close" }]);
+  h.ticks(f, 3);
+  assert.deepEqual([h.stage(f), count(f, ITEM.IORWERTHS_MESSAGE)], [13, 1]);
+  assert.equal(mine(f, NPC.ARIANWYN).length, 0);
+  move(f, AT.road);
+  h.ticks(f, 2);
+  await f.connection.dispatch([{ type: "move", worldX: 2599, worldY: 3297, modifierFlags: 0, run: false }]);
+  until(f, () => h.shown(f)?.npcId === NPC.ARIANWYN);
+  assert.match(h.shown(f)?.text ?? "", /^Are you the human/);
+  await shut(f);
+  free(f, "forced");
+});
