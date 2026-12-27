@@ -24483,10 +24483,11 @@
             "searchHints": [
               "text:Cold War"
             ],
-            "verifiedCommit": "18ba047273e8d7a5f2c8ef51eff0c2839ef2c829",
+            "verifiedCommit": "7a05a8b53b1a9fd9220b1269673dabbd995596fc",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [
-              "OSRS Wiki Transcript:Cold War has the suit taken before \"It appears we have a visitor!\"; rsprox.com 300c2e36 (t3993) and 93016b8b (t3716) take it a line later."
+              "OSRS Wiki Transcript:Cold War has the suit taken before \"It appears we have a visitor!\"; rsprox.com 300c2e36 (t3993) and 93016b8b (t3716) take it a line later.",
+              "OSRS Wiki Transcript:Cold War words about a dozen lines otherwise (\"the time of the day\", \"roam at your leasure\", \"What are you shouting about?\"); the recorded words are used."
             ],
             "captureRequest": {
               "needed": true,
@@ -24519,7 +24520,8 @@
                     "worldActivity": "normal world 343",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Varbit 3293 from 0 to 45: 5 (t3519), 10 (t3607), 15 (t3663), 20 (t3723), 25 (t3778), 30 (t4764), 35 (t4847), 40 (t4948), 45 (t5014); 3294 at t3592, t3607 and t4764."
+                      "Varbit 3293 from 0 to 45: 5 (t3519), 10 (t3607), 15 (t3663), 20 (t3723), 25 (t3778), 30 (t4764), 35 (t4847), 40 (t4948), 45 (t5014); 3294 at t3592, t3607 and t4764.",
+                      "3303 at t4931, 3304 at t3569, t3607, t4851 and t4948."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/6ea42b7da4a64bd783eba09f208e19a3/?from=3470&to=5014"
                   },
@@ -24531,7 +24533,8 @@
                     "worldActivity": "normal world 334",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Varbit 3293 from 25 to 135, every stage; 3298 at t1711 and t3232, 3299 at t2902, t3940 and t4174, 3310 at t3691 and t4174."
+                      "Varbit 3293 from 25 to 135, every stage; 3298 at t1711 and t3232, 3299 at t2902, t3940 and t4174, 3310 at t3691 and t4174.",
+                      "3295 at t2889, 3303 at t1623, 3309 at t2265-2289."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/300c2e36841f43ea9c1ae44288bc0a0e/?from=1481&to=4174"
                   },
@@ -24550,9 +24553,10 @@
                 ],
                 "uncovered": [
                   "A player without the skill levels: no public recording; the refusal is the Wiki's.",
-                  "Not built: varbits 3295, 3303, 3304 and 3309 as recorded (300c2e36 t1623, t2265-2289, t2889; 6ea42b7d t3569, t4851, t4931)."
+                  "Varbit 3295 for a player who called Fred an enemy: no public recording; 0 is sent.",
+                  "Varbit 3304 is not saved: after a login Larry offers his teleport again (ours; no recording has a login between)."
                 ],
-                "notes": "The stages are set on the recorded lines and steps."
+                "notes": "As recorded: stages in steps of five, each set on the recorded line or step. 3303 stays 1 from the first greeting on."
               },
               {
                 "id": "implement-dialogue-branches",
@@ -24585,9 +24589,9 @@
                     "worldActivity": "normal world 334",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Pong, asked about the doors, leaves Ping his own lines."
+                      "Every talk from the finished suit to the end, by box, words and head: Larry, the zoo penguin, the sheep, Fred (bullied), the entrance guard, Noodle, the debriefing, the instructor, the booth guard, Pong, the song and Pescaling Pax."
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/300c2e36841f43ea9c1ae44288bc0a0e/?from=3672&to=3745"
+                    "excerptRef": "https://rsprox.com/recordings/300c2e36841f43ea9c1ae44288bc0a0e/?from=1471&to=4156"
                   },
                   {
                     "id": "rsprox.com:93016b8ba75f4a3390e0351f3ffc9e04",
@@ -24597,9 +24601,9 @@
                     "worldActivity": "normal world 407",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Ping, asked, says Pong's lines too."
+                      "The same talks; the bards asked through Ping, who says Pong's lines too (t3387-3468)."
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/93016b8ba75f4a3390e0351f3ffc9e04/?from=3387&to=3470"
+                    "excerptRef": "https://rsprox.com/recordings/93016b8ba75f4a3390e0351f3ffc9e04/?from=1486&to=3894"
                   },
                   {
                     "id": "rsprox.com:6ea42b7da4a64bd783eba09f208e19a3",
@@ -24609,19 +24613,54 @@
                     "worldActivity": "normal world 343",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Larry's story as the boat leaves the zoo with the suit shown."
+                      "The start, the materials, the observation and \"That's crazy!\" with the plan."
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/6ea42b7da4a64bd783eba09f208e19a3/?from=4768&to=4786"
+                    "excerptRef": "https://rsprox.com/recordings/6ea42b7da4a64bd783eba09f208e19a3/?from=3470&to=3794"
+                  },
+                  {
+                    "id": "rsprox.com:cbfedddaedcd4addad12a6a7c154649a",
+                    "visibility": "public",
+                    "revision": 242,
+                    "captureDate": "2026-11-13",
+                    "worldActivity": "normal world 311",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The plan at Rellekka and the clockwork book, whole."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/cbfedddaedcd4addad12a6a7c154649a/?from=3968&to=4053"
+                  },
+                  {
+                    "id": "rsprox.com:1944bd989e1e4edc8bfbdd29ed807a3b",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-05",
+                    "worldActivity": "normal world 408",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The zoo penguin's refusals of a wrong greeting, and the next try from \"I better try and get this greeting right.\""
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/1944bd989e1e4edc8bfbdd29ed807a3b/?from=171&to=330"
+                  },
+                  {
+                    "id": "rsprox.com:8e5832df435540ae96b9aac79453524e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 501",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "\"I don't think it was the penguins.\" and Larry's answer."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8e5832df435540ae96b9aac79453524e/?from=32&to=92"
                   }
                 ],
                 "uncovered": [
-                  "Not built: the recorded words of about a dozen lines and the recorded chat heads (300c2e36 t1471-4156, 6ea42b7d t3470-3794); the lines have the Wiki's words and the default head.",
-                  "Not built: Larry's offer to teleport back from the iceberg (300c2e36 t1553-1559, 6ea42b7d t4847-4854), \"Tuxedo-time\" going straight into the suit (300c2e36 t1566) and the end of a greeting five tiles from its penguin (6ea42b7d t5186-5191).",
-                  "Answers no public recording has: Warn Fred, Fred the enemy, missing materials, the lost book, Noodle's other questions and lost items, the Army Commander, the Zanaris cow and the talks between steps.",
+                  "Answers no public recording has keep the Wiki's words and the default head: Warn Fred, Fred the enemy, Larry's story of the spell, missing materials, the lost book, Noodle's other questions and lost items, the Army Commander, the Zanaris cow and the talks between steps.",
+                  "A female player's debriefing: no public recording.",
                   "A talk or scene cut short by a move, a death, a logout or another window: no public recording; how it ends is ours.",
                   "Not sent: varbit 12393 (busy) while a talk is open."
                 ],
-                "notes": "The order of the talks and what each gives follow the recordings; their words and heads were not all compared here."
+                "notes": "As recorded: words, boxes and chat heads, from server/plugins/quests/coldwar/data/lines.json; twenty-nine recorded talks are replayed box by box by server/tests/cold-war-talks.test.cjs."
               },
               {
                 "id": "implement-objectives-and-world-interactions",
@@ -24650,7 +24689,8 @@
                     "worldActivity": "normal world 334",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "The boat from the zoo (t1485-1503), the crushers (t3278-3289), two breaches (t3509-3525, t3755-3771), the bards (t3869-3940), the blast door (t3951-3957), Pescaling Pax (t3978-4010), the pen door (t4048) and the chasm (t4069-4072)."
+                      "The boat from the zoo (t1485-1503), the crushers (t3278-3289), two breaches (t3509-3525, t3755-3771), the bards (t3869-3940), the blast door (t3951-3957), Pescaling Pax (t3978-4010), the pen door (t4048) and the chasm (t4069-4072).",
+                      "The suit (t1566-1577), the greetings and the zoo penguin's report read (t1721)."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/300c2e36841f43ea9c1ae44288bc0a0e/?from=1485&to=4072"
                   },
@@ -24665,13 +24705,24 @@
                       "The crushers (t2970-2981), a breach (t3209-3224), the bards (t3588-3663), the blast door (t3674-3680), Pescaling Pax (t3702-3733) and the chasm (t3809-3812)."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/93016b8ba75f4a3390e0351f3ffc9e04/?from=2970&to=3812"
+                  },
+                  {
+                    "id": "rsprox.com:14ba9173e24f45968c4b0b0e266bf08c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-25",
+                    "worldActivity": "normal world 343",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "A login in the suit beside the Lumbridge farm, and the spell fading out of Larry's reach (t35-38)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/14ba9173e24f45968c4b0b0e266bf08c/?from=0&to=38"
                   }
                 ],
                 "uncovered": [
                   "After a load of the map live goes on once the client has sent map_build_complete: one tick after the load in 93016b8b and 6ea42b7d, two in 300c2e36 (the bards, Pescaling Pax, the war plans and their way back, the breach). This server is not told of it and uses one tick: not settled.",
                   "Pescaling Pax's prisoner lands on 2643,10426 in two public recordings (300c2e36 t4010, 93016b8b t3733). Ours is 2645,10424, unchanged and not settled: the capture it came from is not public.",
                   "Live has the player on a ship of their own while Larry's boat sails (300c2e36 t1494, 6ea42b7d t3731); ours stays on the quay behind the journey's window. The trip to Rellekka lands ten ticks after the fade in 6ea42b7d (t3729-3739), nine here: not settled.",
-                  "Not built: the spell fading over three held ticks and a logout in the suit (14ba9173 t0-38), and reading the zoo penguin's report (300c2e36 t1721).",
                   "How far Larry's spell reaches: 14ba9173 loses it 9 tiles south of him, others keep it 16 tiles west in the field; ours is 20 tiles.",
                   "The Army Commander's shouts at the course (300c2e36 t3263, 93016b8b t2963-3213) are not said.",
                   "The camera shot on entering the course (300c2e36 t3261-3267, 93016b8b t2954-2959) is not played.",
