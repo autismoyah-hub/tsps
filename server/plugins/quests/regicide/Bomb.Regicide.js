@@ -24,6 +24,7 @@
  * spill's damage (1) and its timing; the gloveless 8 lands with the quicklime, without a message; quicklime
  * is ground one at a time, as each pot allows.
  */
+const { staying } = require("../../world/Landing");
 const BOOK = require("./data/book.json");
 const GLOVES = new Set(require("./data/gloves.json").names.map((name) => name.toLowerCase()));
 
@@ -69,10 +70,12 @@ function register(api, common) {
     common.message(player, "You put the limestone in the furnace.");
     common.anim(player, SEQ.FURNACE);
     common.sound(player, SOUND.furnace);
-    common.later(player, 1, () => common.busy(player, true));
+    const here = staying(player);
+    let release;
+    common.later(player, 1, () => { if (here()) release = common.holdBusy(player, here); });
     common.later(player, 3, () => {
-      common.busy(player, false);
-      if (!stone.valid() || !common.replaceInSlot(player, ITEM.LIMESTONE, ITEM.QUICKLIME, stone.slot)) return;
+      release?.();
+      if (!here() || !stone.valid() || !common.replaceInSlot(player, ITEM.LIMESTONE, ITEM.QUICKLIME, stone.slot)) return;
       common.message(player, "You retrieve a block of quicklime.");
       common.anim(player, SEQ.FURNACE);
       common.sound(player, SOUND.sizzle);
@@ -102,8 +105,9 @@ function register(api, common) {
   function grindSulphur(player, first) {
     if (grinding.has(player)) return;
     grinding.add(player);
+    const here = staying(player);
     const step = (slot) => {
-      if (!common.inSlot(player, slot, ITEM.SULPHUR) || !common.has(player, ITEM.PESTLE) || player.isRegistered?.() === false) {
+      if (!common.inSlot(player, slot, ITEM.SULPHUR) || !common.has(player, ITEM.PESTLE) || !here() || !grinding.has(player)) {
         grinding.delete(player);
         return;
       }

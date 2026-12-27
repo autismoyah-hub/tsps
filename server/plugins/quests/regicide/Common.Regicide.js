@@ -406,7 +406,7 @@ function createCommon(api) {
   }
 
   return {
-    PAGE, KEY, STAGE, FIELD, NPC, ITEM, LOC, SEQ, SOUND, FADE, BUSY_VARBIT,
+    PAGE, KEY, STAGE, FIELD, NPC, ITEM, LOC, SEQ, SOUND, FADE, BUSY_VARBIT, ATMOSPHERE_UID,
     setQuest: (handle) => { quest = handle; },
     quest: () => quest,
     stage, advance, bits, sendBits, field, setField, flag, setFlag, count, login,
