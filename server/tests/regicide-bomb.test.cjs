@@ -132,7 +132,7 @@ test("grinding: quicklime into a pot, sulphur one every two ticks (t2458-t2468);
   assert.ok(texts(spill).some((text) => text.startsWith("You burn yourself on the caustic dust")));
 });
 
-test("mixing in either order keeps the barrel's slot, then the cloth fuse (t2818, t2822, t3217)", async (t) => {
+test("mixing in either order, then the cloth fuse (t2818, t2822, t3217)", async (t) => {
   const f = actor(t, "swamp", { items: [ITEM.NAPHTHA, ITEM.QUICKLIME_DUST, ITEM.SULPHUR_DUST, ITEM.CLOTH] });
   const at = slot(f, ITEM.NAPHTHA);
   await useOnItem(f, ITEM.QUICKLIME_DUST, ITEM.NAPHTHA);
@@ -150,6 +150,29 @@ test("mixing in either order keeps the barrel's slot, then the cloth fuse (t2818
   await useOnItem(other, ITEM.QUICKLIME_DUST, ITEM.MIX_SULPHUR);
   assert.equal(count(other, ITEM.BOMB), 1);
   assert.equal(texts(other).at(-2), "You mix the quicklime dust into the naphtha and seal the barrel.");
+});
+
+test("each mix takes both slots and lands in the first free one (rsprox.com 8085 t3916, t3922)", async (t) => {
+  const f = actor(t, "swamp");
+  const inventory = f.player.getInventory();
+  const put = (at, id) => inventory.set(at, new core.Item(id, 1));
+  for (let i = 0; i < 12; i++) if (i !== 5) put(i, ITEM.COAL);
+  put(8, ITEM.QUICKLIME_DUST);
+  put(9, ITEM.SULPHUR_DUST);
+  put(11, ITEM.NAPHTHA);
+  await useOnItem(f, ITEM.QUICKLIME_DUST, ITEM.NAPHTHA);
+  assert.equal(slot(f, ITEM.MIX_QUICKLIME), 5);
+  assert.deepEqual([8, 11].map((at) => inventory.getItems()[at]?.getId?.() ?? -1), [-1, -1]);
+  await useOnItem(f, ITEM.SULPHUR_DUST, ITEM.MIX_QUICKLIME);
+  assert.equal(slot(f, ITEM.BOMB), 5);
+  assert.equal(inventory.getItems()[9]?.getId?.() ?? -1, -1);
+  assert.equal(count(f, ITEM.POT), 0);
+});
+
+test("mixing with a full pack keeps the bomb in it", async (t) => {
+  const f = actor(t, "swamp", { items: [ITEM.NAPHTHA, ITEM.QUICKLIME_DUST, ...Array(26).fill(ITEM.POT)] });
+  await useOnItem(f, ITEM.QUICKLIME_DUST, ITEM.NAPHTHA);
+  assert.equal(count(f, ITEM.MIX_QUICKLIME), 1);
 });
 
 test("Read on the Big Book of Bangs sets regicide_read_book and opens the book (t2248)", async (t) => {

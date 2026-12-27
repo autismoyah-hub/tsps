@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Regicide",
+  "note": "2026-12-26, branch fix/regicide-rsprox-parity: each step of the barrel bomb takes the ingredient and the barrel out of the pack and puts the result in the first free slot, as rsprox.com 8085242c3b824818850ad2ace1237307 shows at t3916 (slots 8 and 11 become 5) and t3922 (5 and 9 become 5); it used to land in the barrel's slot."
+}
