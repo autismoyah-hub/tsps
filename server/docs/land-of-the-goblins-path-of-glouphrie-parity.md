@@ -58,16 +58,16 @@ relog restoration are implemented and covered by the focused test.
 | 0 -> 2 | Start with King Bolren | start hook: Eyes of Glouphrie, Waterfall, Tree Gnome Village, 60 Strength / 56 Slayer / 56 Thieving / 47 Ranged / 45 Agility |
 | 2 -> 4 -> 6 | Bolren again, Golrie's device, storeroom | each stage comes with its recorded line of the talk |
 | 6 -> 8 -> 10 -> 12 | Tunnel, monolith pushes | tunnel object, owned monolith NPCs with Push/Reset |
-| 12 -> 14 | Unlock the strongroom gate, read the diary | gate key/pass, lectern chapters with captured diary-vision camera tracks |
+| 12 -> 14 | Unlock the strongroom gate, read the diary | gate key/pass, lectern chapters as scenes (`pathofglouphrie/Diary.PathOfGlouphrie.js`) |
 | 14 -> 16 | Sing the crystal chime, machine ready | bowl objects, seed/chime, three diary chapters |
-| 16 -> 18 -> 20 | Solve Yewnock's machine, reveal and kill Dumpling | machine 848 and exchanger 849 with the disc side panel 852, as recorded (rsprox 243/970523), Dumpling reveal camera tracks, owned creature |
+| 16 -> 18 -> 20 | Solve Yewnock's machine, reveal and kill Dumpling | machine 848 and exchanger 849 with the disc side panel 852, as recorded (rsprox 243/970523), reveal scene (`Reveal.PathOfGlouphrie.js`), owned creature |
 | 20 -> 22 -> 24 | Bolren, then Gianne jnr. | Gianne gives the coordinates at stage 24 (varbit 15288 = 26). The player's client then shows the single world spawn (12505) as Longramble (12466). |
 | 24 -> 26 -> 28 | Meet Longramble and hear him out | Dialogue advances the quest to stage 28. Trading tangled toad's legs for mint cake is optional. |
-| 26 -> 30 -> 32 -> 34 -> 36 | Spirit tree conversations | one talk with the dying tree, each stage with its line; the chime works after it |
-| 36 -> 38 | Use the crystal chime on Incomitatus | `QJ5K9p`, capture camera track, tree object swap |
+| 26 -> 30 -> 32 -> 34 -> 36 | Spirit tree conversations | one talk with the nightmare scene in it (`Tree.PathOfGlouphrie.js`), each stage with its line |
+| 36 -> 38 | Use the crystal chime on Incomitatus | healing scene in a copy of the grove, then the tree's thanks |
 | 38 -> 40 -> 42 | Thank the tree, enter the Poison Waste sewer | tree object, sewer entrance |
 | 42 -> 44 -> 46 | Sewer ladders, metal gate, Warped Depths, defeat three terrorbirds | real 49700/49701 ladders, pass-through gate 49889, owned terrorbirds, heavy door install |
-| 46 -> 48 -> 50 | Peek through the heavy door, final cutscene, Hazelmere, complete | heavy door, captured multi-move camera/fade track, actions `5N6PuB`/`Lv5xyo`, four lamps |
+| 46 -> 48 -> 50 | Guards, trap and rescue, Hazelmere, complete | scene on the last terrorbird's death, or through the heavy door for whoever missed its end (`Rescue.PathOfGlouphrie.js`), action `Lv5xyo`, four lamps |
 
 Checks: monolith pushes/reset, one-time chests, disc conversion, strongroom gate,
 owned NPC recovery on relog and missing/unspent lamp recovery from Hazelmere are implemented.
@@ -79,6 +79,10 @@ completion/reward-once.
 The quest's talks, questions and boxes go through `pathofglouphrie/Talk.PathOfGlouphrie.js`: one ends when its player is taken
 out of it or another box or window opens over it, and can then be had again. `path-of-glouphrie-exits.test.cjs` leaves each in
 every way.
+
+The five scenes play on The Eyes of Glouphrie's stage (`eyesofglouphrie/Stage.EyesOfGlouphrie.js`) in private copies of the map.
+A teleport, a death or a logout ends one and frees the player; it can then be played again, except Dumpling's reveal, which counts
+as seen. rsprox.com 2325d95e and rsprox.net 1694 time them the same.
 
 ## Shared world objects
 
@@ -117,5 +121,5 @@ migrations, including completed old saves.
   no damage without the crystal chime in the inventory (Wiki), and the final action arrives at
   Hazelmere's house. The creatures living in the sewer are ordinary spawns (docs/slayer.md,
   "Warped creatures").
-- Recorded camera/fade/minimap tracks play for the captured cutscenes; walk-in follower
+- Land of the Goblins: recorded camera/fade/minimap tracks play for the captured cutscenes; walk-in follower
   movement and non-captured actor animations remain transcript/stage driven.
