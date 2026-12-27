@@ -75,13 +75,13 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
     TaskManager,
   } = api.core;
   const { registerQuest, refreshQuestList } = require("../QuestRuntime");
-  const { createQuestScenes } = require("../QuestScenes");
   const CHATHEADS = require("../data/path-of-glouphrie-chatheads.json");
-  const { createTalks } = require("../pathofglouphrie/Talk.PathOfGlouphrie");
+  const { createTalks, gone } = require("../pathofglouphrie/Talk.PathOfGlouphrie");
   const { createPathStage } = require("../pathofglouphrie/Stage.PathOfGlouphrie");
   const { createReveal } = require("../pathofglouphrie/Reveal.PathOfGlouphrie");
   const { createDiary } = require("../pathofglouphrie/Diary.PathOfGlouphrie");
   const { createTree } = require("../pathofglouphrie/Tree.PathOfGlouphrie");
+  const { createRescue } = require("../pathofglouphrie/Rescue.PathOfGlouphrie");
   const { createBowl } = require("../pathofglouphrie/Bowl.PathOfGlouphrie");
 
   const PAGE = "The Path of Glouphrie";
@@ -202,7 +202,6 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
   // The form without options (pog_hatch_open_door_noop) that live puts there for the terrorbird fight.
   const HEAVY_DOOR_FIGHT_OBJECT_ID = ObjectIdentifiers.HEAVY_DOOR_11; // 49601
   const HEAVY_DOOR_TILE = new Location(1521, 4319, 1);
-  const HAZELMERE_HOUSE_TILE = new Location(2678, 3086, 1);
   const SEWER_ENTRANCE_OBJECT_ID = ObjectIdentifiers.SEWER_ENTRANCE; // 49868
   const SEWER_LADDER_UP_OBJECT_ID = 49700; // pog_sewer_pipe_side_ladder
   const SEWER_LADDER_DOWN_OBJECT_ID = 49701; // pog_sewer_ladder_top
@@ -221,7 +220,6 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
   const HAZELMERE_LAMPS_VARIANT =
     "post-quest-talking-to-hazelmere-to-receive-unused-lamps-if-the-player-has-sufficient-inventory-space";
   const HAZELMERE_POST_VARIANT = "post-quest-talking-to-hazelmere-after-the-quest";
-  const FINAL_VARIANT = "the-warped-depths";
   const RESCUED_VARIANT = "the-warped-depths-talking-to-hazelmere-before-finishing-the-quest";
   const CONTINUE_STEP_IDS = new Set([
     "52qI-4", // tree talk: the nightmare, which is a scene
@@ -229,7 +227,6 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
     "AocdR6", // post-quest lamp hand-out preamble
   ]);
   const COMPLETE_STEP_ID = "Lv5xyo";
-  const FINAL_READY_ACTION_IDS = new Set(["05g2kM", "5N6PuB"]);
   const TREE_NIGHTMARE_LINE = "What's going on?", TREE_WOKEN_LINE = "Right, all done.", TREE_THANKS_LINE = "Thank you, tree whisperer.";
   const TOADS_GIVE_STEP_ID = "fVX5us";
   const LONGRAMBLE_HEARD_LINES = ["Hmm, I'd better have a look myself", "Hello again. Where did you say that outlet was?"];
@@ -303,14 +300,6 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
 
   const LECTERN_INTERFACE = 854;
   const LECTERN_CHAPTER_BUTTONS = [5, 9, 13];
-  const FINAL_CAMERA_TRACKS = [
-    [[1392, 4381, 420], [1402, 4386, 220]],
-    [[1390, 4383, 700], [1392, 4383, 30]],
-    [[1395, 4383, 500], [1378, 4383, 300]],
-    [[1389, 4389, 300], [1395, 4389, 275]],
-    [[1387, 4389, 400], [1385, 4381, 300]],
-  ];
-
   const STOREROOM_LANDING = new Location(2789, 4242, 0);
   const TUNNEL_BACK_LANDING = new Location(2544, 9570, 0);
   const GATE_TILE = new Location(2782, 4255, 0);
@@ -358,15 +347,13 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
   const monolithSafeTiles = new WeakMap();
   const birdsByPlayer = new Map();
   const fightDoorByPlayer = new Map();
-  const Scenes = createQuestScenes(api);
   const talks = createTalks(api);
   const stage = createPathStage(api);
   const reveal = createReveal(stage, { reveals: showCreatureRevealed });
   const diary = createDiary(stage, { read: chapterRead, closed: openDiary });
   const tree = createTree(api, stage, { woken: treeSensed, afterNightmare: tellWhatAilsTheTree, healed: treeHealed, afterHealing: thankTheWhisperer });
+  const rescue = createRescue(api, stage, { rescued, home: talkInHisHouse });
   const bowl = createBowl(api, talks, { seed: CRYSTAL_CHIME_SEED_ITEM_ID, chime: CRYSTAL_CHIME_ITEM_ID, examined: bowlExamined, made: chimeMade });
-  /** Whose ending is playing. */
-  const inEnding = new WeakSet();
   const discs = require("../glouphrie/Discs.EyesOfGlouphrie")(api);
   const machine = require("../pathofglouphrie/Machine.PathOfGlouphrie")(api, { discs, mayOperate: mayOperateMachine, onSolved: activateMachine });
   const MACHINE_MIGRATION_ATTRIBUTE = "the-path-of-glouphrie:migration";
@@ -446,8 +433,8 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
     );
   }
 
-  function playVariant(player, npcId, variant, ended) {
-    talks.play(player, npcId, { variant: { page: PAGE, variant }, ended });
+  function playVariant(player, npcId, variant) {
+    talks.play(player, npcId, { variant: { page: PAGE, variant } });
   }
 
   function grantItem(player, itemId, amount = 1) {
@@ -720,26 +707,6 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
     return null;
   }
 
-  function finishCutscene(player) {
-    inEnding.delete(player);
-    Scenes.cancel(player);
-    Scenes.closeFade(player);
-    Scenes.controls(player, false);
-    player.getPacketSender().sendCameraReset();
-  }
-
-  function playFinalCutscene(player) {
-    Scenes.cancel(player);
-    inEnding.add(player);
-    Scenes.controls(player, true, true);
-    Scenes.fade(player, true);
-    Scenes.camera(player, FINAL_CAMERA_TRACKS[0][0], FINAL_CAMERA_TRACKS[0][1]);
-    FINAL_CAMERA_TRACKS.slice(1).forEach((track, index) => {
-      Scenes.later(player, (index + 1) * 4, () => Scenes.camera(player, track[0], track[1]));
-    });
-    Scenes.later(player, 4, () => Scenes.fade(player, false));
-  }
-
   function handleStartHook({ player, npcId, hook, end }) {
     if (end) return;
     if (npcId !== KING_BOLREN_NPC_ID || hook !== START_HOOK) return;
@@ -836,17 +803,9 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
       grantLamps(player);
       return;
     }
-    if (FINAL_READY_ACTION_IDS.has(stepId)) {
-      event.handled = true;
-      finishCutscene(player);
-      talks.moveTo(player, HAZELMERE_HOUSE_TILE);
-      if (quest.getStage(player) < STAGE_FINAL_CUTSCENE) quest.setStage(player, STAGE_FINAL_CUTSCENE);
-      return;
-    }
     if (stepId === COMPLETE_STEP_ID) {
       event.handled = true;
       event.end = true;
-      finishCutscene(player);
       if (!quest.isComplete(player) && quest.getStage(player) >= STAGE_FINAL_CUTSCENE) quest.complete(player);
     }
   }
@@ -871,8 +830,11 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
       }
       return true;
     }
-    // Whoever left after he brought them home hears the rest from him.
-    playVariant(player, npcId, stage >= STAGE_FINAL_CUTSCENE ? RESCUED_VARIANT : HAZELMERE_HOUSE_VARIANT);
+    if (stage >= STAGE_FINAL_CUTSCENE) {
+      talkInHisHouse(player);
+      return true;
+    }
+    playVariant(player, npcId, HAZELMERE_HOUSE_VARIANT);
     return true;
   }
 
@@ -1683,11 +1645,22 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
       player.sendMessage("You can hear muffled squawking beyond the heavy door.");
       return true;
     }
-    if (!quest.isComplete(player)) {
-      playFinalCutscene(player);
-      playVariant(player, HAZELMERE_NPC_ID, FINAL_VARIANT, () => { if (inEnding.has(player)) finishCutscene(player); });
-    }
+    if (!quest.isComplete(player)) rescue.play(player);
     return true;
+  }
+
+  function rescued(player) {
+    if (quest.getStage(player) < STAGE_FINAL_CUTSCENE) quest.setStage(player, STAGE_FINAL_CUTSCENE);
+  }
+
+  /** His talk after the rescue ends the quest; whoever left in the middle of it hears it again from him. */
+  function talkInHisHouse(player) {
+    playVariant(player, HAZELMERE_NPC_ID, RESCUED_VARIANT);
+  }
+
+  function inWarpedDepths(player) {
+    const at = player.getLocation(), { minX, maxX, minY, maxY, levels } = WARPED_DEPTHS_ZONE;
+    return at.getX() >= minX && at.getX() <= maxX && at.getY() >= minY && at.getY() <= maxY && levels.includes(at.getZ());
   }
 
   // The monoliths are owner NPCs, so their blocking must stay owner-local too. Players in
@@ -1759,9 +1732,11 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
     const count = birdKillCount(owner);
     if (count >= TERRORBIRD_TILES.length) {
       const stage = quest.getStage(owner);
-      if (stage >= STAGE_TREE_CHIMED && stage < STAGE_COMPLETE) quest.setStage(owner, STAGE_BIRDS_DEAD);
       removeFightDoor(owner);
-      owner.sendMessage("The last terrorbird falls. The heavy door to the east is unguarded.");
+      if (stage < STAGE_TREE_CHIMED || stage >= STAGE_BIRDS_DEAD) return;
+      quest.setStage(owner, STAGE_BIRDS_DEAD);
+      // The guards are seen at once (rsprox 1694 t4255); whoever is not there any more, or misses the end of it, has the door to look through.
+      if (inWarpedDepths(owner)) rescue.play(owner);
     }
   }
 
@@ -1859,7 +1834,6 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
   }
 
   function handleLogout({ player }) {
-    finishCutscene(player);
     despawnQuestNpcs(player);
   }
 

@@ -18,7 +18,7 @@ const gone = (player) => player.isRegistered() === false || taken(player) || pla
 
 function createTalks(api) {
   const { ActionDialogue, DialogueChainBuilder, MultiChatboxPrompt, Task, TaskManager } = api.core;
-  /** Player -> { owner, serial, cancel, ended, startedOn, opens }: `opens` counts the interfaces opened as the talk's last menu came up. */
+  /** Player -> { owner, serial, cancel, startedOn, opens }: `opens` counts the interfaces opened as the talk's last menu came up. */
   const talks = new WeakMap();
   /** Every owner a talk has had. */
   const owners = new WeakSet();
@@ -52,9 +52,6 @@ function createTalks(api) {
       sender.closeChatboxFor(talk.owner);
       if (dialogues.getOwner() === talk.owner) dialogues.reset();
     }
-    const { ended } = talk;
-    talk.ended = null;
-    ended?.();
   }
 
   function begin(player, owner) {
@@ -79,11 +76,10 @@ function createTalks(api) {
 
   /**
    * Plays a talk with an NPC: the one Talk-to picks, or a `variant` ({ page, variant }), `from` the line that starts so on.
-   * `ended()` is called once it is over, whichever way. False when there is none.
+   * False when there is none.
    */
-  function play(player, npcId, { npc = null, variant, from, ended } = {}) {
+  function play(player, npcId, { npc = null, variant, from } = {}) {
     const talk = begin(player);
-    talk.ended = ended;
     // The last step ends the talk itself: the transcript's own end would close every interface the player has open.
     const finish = { type: "play", play: () => { end(player, talk); return []; } };
     const start = (steps) => (from ? steps.findIndex((step) => String(step.player ?? step.text ?? "").startsWith(from)) : 0);
@@ -174,13 +170,6 @@ function createTalks(api) {
     end(player, talk);
   }
 
-  /** The quest's own move of a player in a talk that goes on where they land. */
-  function moveTo(player, tile) {
-    player.moveTo(tile);
-    const talk = talks.get(player);
-    if (talk) talk.serial = player.getTeleportSerial();
-  }
-
   /** Before the quest's own listeners of the same events. */
   function register() {
     api.onInterfaceActionClick(checkContinue);
@@ -194,7 +183,7 @@ function createTalks(api) {
   /** Whether nothing is up that a box of the quest's would take the place of. */
   const free = (player) => !player.getDialogueManager().isActive() && player.getPacketSender().getChatboxGroupId() < 0 && !covered(player);
 
-  return { play, showBox, ask, free, moveTo, register };
+  return { play, showBox, ask, free, register };
 }
 
 module.exports = { createTalks, gone };

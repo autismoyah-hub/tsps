@@ -1143,7 +1143,7 @@ test('POG machine, creature and Longramble route uses the real stage values', ()
   assert.equal(h.quest.getStage(p), 28);
 });
 
-test('POG tree, sewer, birds and final cutscene complete at 50', () => {
+test('POG tree, sewer, birds and Hazelmere\'s last word complete at 50', () => {
   const h = harness('PathOfGlouphrie');
   const p = player();
   p.items.set(I.CRYSTAL_CHIME, 1);
@@ -1177,17 +1177,12 @@ test('POG tree, sewer, birds and final cutscene complete at 50', () => {
   h.zone(p);
   assert.deepEqual([p.getLocation().getX(), p.getLocation().getY(), p.getLocation().getZ()], [1507, 4319, 1], 'nothing moves the player on');
   assert.equal(h.quest.getStage(p), 44);
+  p.moveTo(new core.Location(3222, 3218, 0)); // out of the depths the last death plays no scene: path-of-glouphrie-rescue.test.cjs has it
   for (const npc of h.npcs.filter((entry) => entry.owner === p && [N.WARPED_TERRORBIRD_9, N.WARPED_TERRORBIRD_10, N.WARPED_TERRORBIRD_11].includes(entry.getId?.()))) {
     (h.hooks.onNpcDeath ?? []).forEach((fn) => fn({ npc, killer: p }));
   }
   assert.equal(h.quest.getStage(p), 46);
-  (h.hooks.onObjectInteraction ?? []).forEach((fn) => fn({ player: p, objectId: core.ObjectIdentifiers.HEAVY_DOOR_10, location: { x: 1521, y: 4319, z: 1 } }));
-  assert.equal(h.quest.getStage(p), 46);
-  assert.ok(p.log.some((row) => row[0] === 'sendCameraMoveTo' && row[1] === 1392 && row[2] === 4381 && row[3] === 420), 'final cutscene camera');
-  h.action(p, N.HAZELMERE, '5N6PuB');
-  assert.equal(h.quest.getStage(p), 48);
-  assert.deepEqual([p.getLocation().getX(), p.getLocation().getY(), p.getLocation().getZ()], [2678, 3086, 1], 'final action arrives at Hazelmere');
-  assert.ok(p.log.some((row) => row[0] === 'sendCameraReset'), 'final cutscene camera reset');
+  h.quest.setStage(p, 48);
   h.action(p, N.HAZELMERE, 'Lv5xyo');
   assert.equal(h.quest.getStage(p), 50);
   assert.equal(h.quest.isComplete(p), true);
@@ -1418,26 +1413,6 @@ test('black mushrooms dispatch to LOTG only inside its cave and leave other plac
   h.object(p, 6311, 3495, 3088, 1, ['Pick']);
   assert.equal(p.items.get(I.BLACK_MUSHROOM), 1);
   assertPickBox(pick.take());
-});
-
-
-test('POG final cutscene logout clears camera, controls and pending timer work', () => {
-  const h = harness('PathOfGlouphrie');
-  const p = player();
-  h.quest.setStage(p, 46);
-  (h.hooks.onObjectInteraction ?? []).forEach((fn) => fn({ player: p, objectId: core.ObjectIdentifiers.HEAVY_DOOR_10, location: { x: 1521, y: 4319, z: 1 } }));
-  assert.ok(p.log.some((row) => row[0] === 'sendCameraMoveTo' && row[1] === 1392 && row[2] === 4381));
-  assert.equal(p.blocked, true);
-  for (const fn of h.hooks.onPlayerLogout ?? []) fn({ player: p });
-  assert.equal(p.blocked, false);
-  assert.ok(p.log.some((row) => row[0] === 'sendCameraReset'));
-  const before = p.log.length;
-  h.tick(12);
-  assert.equal(p.log.length, before, 'final cutscene timers stop on logout');
-  // Progress survives the relog and the scene can be started again.
-  h.quest.setStage(p, 46);
-  h.login(p);
-  assert.equal(h.quest.getStage(p), 46);
 });
 
 

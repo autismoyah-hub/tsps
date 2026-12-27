@@ -175,7 +175,7 @@ test("the whole quest, each step at the first try", async (t) => {
   assert.equal(own(f, [12499, 12500, 12501]).length, 3);
   for (const bird of own(f, [12499, 12500, 12501])) kill(f, bird);
   stage(f, 46, "the terrorbirds are dead");
-  await hear(f, () => click(f, 49909, [1521, 4319, 1], 1, [1520, 4319]), "Now, I'm sure you have more important matters");
+  await hear(f, () => {}, "Now, I'm sure you have more important matters");
   stage(f, 50, "complete");
   assert.deepEqual(at(f)[2], 1, "in Hazelmere's house");
 

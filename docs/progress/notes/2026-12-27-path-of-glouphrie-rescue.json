@@ -1,0 +1,7 @@
+{
+  "item": "Quests/The Path of Glouphrie",
+  "note": "2026-12-27, branch review/path-of-glouphrie-part2-r1: The last warped terrorbird's death plays the whole ending: the two guards, the trap, Hazelmere's voice and his rescue, then his talk at home, which gives the lamps and completes the quest. A player who misses the end looks through the heavy door for it again.",
+  "implementedIn": [
+    "server/plugins/quests/pathofglouphrie/Rescue.PathOfGlouphrie.js"
+  ]
+}
