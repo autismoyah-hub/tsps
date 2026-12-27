@@ -58350,7 +58350,7 @@
             "searchHints": [
               "text:The Path of Glouphrie"
             ],
-            "verifiedCommit": "51135d31d449d9d74d41a7691476bdd28fd887e8",
+            "verifiedCommit": "364f26834ae38700314994b39ef9a33a54973b7c",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -58405,10 +58405,9 @@
                 "uncovered": [
                   "10 with the key chest (t3864) and 12 with the golden chest (t3899): ours come with the monoliths and the tunnel.",
                   "28 on landing from the grapple (t5234): ours comes with Longramble's first line.",
-                  "The start without a requirement: no public recording found.",
-                  "18 with the machine's lever (t4493): ours shows 20 at once; the scene between them is not built."
+                  "The start without a requirement: no public recording found."
                 ],
-                "notes": "Each talk moves varbit 15288 with the line that does it in both recordings. The requirements are the Wiki's."
+                "notes": "Each talk moves varbit 15288 with the line that does it in both recordings; 18 comes with the machine's lever and 20 as Dumpling is found out. The requirements are the Wiki's."
               },
               {
                 "id": "implement-dialogue-branches",
@@ -58429,7 +58428,7 @@
                     "worldActivity": "normal world 394",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Every talk from the start to the end by the shortest answers: lines, order and chat heads; the spirit tree's talk goes on to the chime in one conversation (t5470-t5637)."
+                      "Every talk from the start to the end by the shortest answers: lines, order and chat heads; the spirit tree's talk through the nightmare to the chime is one conversation (t5470-t5637)."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/2325d95e5ef64b31aebeca3c6ba4ca78/?from=3439&to=6603"
                   },
@@ -58447,8 +58446,7 @@
                 ],
                 "uncovered": [
                   "Golrie's other questions, second visits to Bolren, Golrie and Gianne jnr. and every talk without the chime: no public recording found. Which of Golrie's later talks comes before stage 18 and which after may be the wrong way round.",
-                  "Lines whose words differ from both recordings in the generated transcript: Bolren on Yewnock's device, Gianne jnr. on the coordinates, two answers of the player.",
-                  "The heads of the lines within the nightmare, the diary and the ending: those are scenes on live, not built."
+                  "Lines whose words differ from both recordings in the generated transcript: Bolren on Yewnock's device, Gianne jnr. on the coordinates, two answers of the player."
                 ],
                 "notes": "180 lines have their recorded chat head. The heads of telepathic lines changed between the recordings, one for one: 579, 4587, 4588 and 4590 in revision 226, 13967, 13982, 13983 and 13985 in revision 243, which is used. A talk whose player is taken out of it ends there; no public recording shows that."
               },
@@ -58488,13 +58486,12 @@
                   }
                 ],
                 "uncovered": [
-                  "The five scenes (machine t4493-t4517, diary t3954-t4250, nightmare t5496-t5512, healing t5655-t5689, guards, trap and rescue t6285-t6489) are not built: ours are camera shots over a chat, or words alone.",
-                  "The ending starts with the last terrorbird's death (t6285); ours with a click on the heavy door.",
                   "The storeroom's pushes and chests have none of their recorded animations, sounds, boxes and open chests yet, and it is not a private copy as on live.",
                   "The chests' discs: three at random in the recordings, a fixed set in ours.",
-                  "'Strange Voice: So alone...' on the way to the tree is not said."
+                  "'Strange Voice: So alone...' on the way to the tree is not said.",
+                  "What a scene that is cut short leaves behind: no public recording found."
                 ],
-                "notes": "The singing bowl's description, question, animation, sound and closing box are as recorded, and the storeroom's tunnel and the sewer land on the recorded tiles. The rest of what is cited is not built."
+                "notes": "The five scenes have the recorded cast, steps, cameras, overlays, songs, jingle, sounds and ticks; the two recordings time them the same."
               },
               {
                 "id": "implement-journal-rewards-and-completion",
