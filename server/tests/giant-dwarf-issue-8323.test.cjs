@@ -47,6 +47,8 @@ test("maple logs fuel the spinning machine", () => {
   p.getInventory().adds(453, 1);
   p.getInventory().adds(1517, 1);
   PM.emitItemOnObject({ player: p, itemId: 453, objectId: 6080, object: new core.GameObject(6080, new core.Location(2885, 10188, 0), 10, 0, null), slot: 0, location: { x: 2885, y: 10188, z: 0 }, handled: false });
+  // Live fills it for two ticks before the fuel is gone.
+  for (let i = 0; i < 3; i++) core.TaskManager.process();
   assert.equal(count(p, 1517), 0);
   assert.equal(count(p, 453), 0);
 });

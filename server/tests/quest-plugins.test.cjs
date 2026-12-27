@@ -24393,6 +24393,8 @@ test('Giant Dwarf machine accepts coal or logs as the first used item without co
     assert.equal(player.getAttribute('quest.giant_dwarf.machine'), 0);
     player.getInventory().adds(core.ItemIdentifiers.COAL, 2);
     assert.equal(use(first).handled, true);
+    // The fuel goes in over two ticks.
+    for (let i = 0; i < 3; i++) core.TaskManager.process();
     assert.equal(player.getAttribute('quest.giant_dwarf.machine'), 1);
     use(first);
     assert.equal(player.getInventory().getAmount(core.ItemIdentifiers.COAL), 1);

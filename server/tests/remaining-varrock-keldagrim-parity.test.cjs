@@ -264,6 +264,7 @@ test('Giant Dwarf clothes chain requires the book, fuel and 200 coins without ea
   assert.equal(p.attrs.get('quest.giant_dwarf.machine'), undefined, 'coal without logs must not fuel the machine');
   p.items.set(I.LOGS, 1);
   machine(I.COAL);
+  h.tick(2);
   assert.equal(p.attrs.get('quest.giant_dwarf.machine'), 1);
   t.mock.method(Math, 'random', () => 0);
   p.levels.set(core.Skill.FIREMAKING.getIndex(), 15);
@@ -413,7 +414,11 @@ test('Giant Dwarf axe needs sapphires, iron and the full model hand-in', () => {
   p.items.set(I.IRON_BAR, 1);
   assert.equal(h.action(p, N.THURGO, 'zNGGt4').end, true, 'no repair before his pie');
   p.attrs.set('quest.giant_dwarf.pie', true);
-  h.action(p, N.THURGO, 'zNGGt4');
+  let resumed = false;
+  h.action(p, N.THURGO, 'zNGGt4').wait(() => { resumed = true; });
+  assert.equal(p.items.get(I.IRON_BAR), 1, 'not until the screen has gone dark');
+  h.tick(5);
+  assert.equal(resumed, true);
   assert.equal(p.items.get(I.DWARVEN_BATTLEAXE_4), 1);
   assert.equal(p.items.get(I.IRON_BAR), 0);
   for (const [step, item] of [['n9xSMg', I.EXQUISITE_CLOTHES], ['LnIhkv', I.EXQUISITE_BOOTS], ['JeBfp-', I.DWARVEN_BATTLEAXE_4]]) {

@@ -211,4 +211,4 @@ function createTalks(api, page) {
   };
 }
 
-module.exports = { createTalks };
+module.exports = { createTalks, gone };

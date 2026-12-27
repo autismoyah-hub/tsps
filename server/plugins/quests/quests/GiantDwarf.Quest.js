@@ -64,6 +64,7 @@ module.exports = function registerGiantDwarfQuest(api) {
   const { ownsAnywhere } = require("../OwnedItems.Quests");
   const { createOpening } = require("../giantdwarf/Opening.GiantDwarf");
   const { createTalks } = require("../giantdwarf/Talk.GiantDwarf");
+  const createScenes = require("../giantdwarf/Scenes.GiantDwarf");
   const { maySetOff, talkMaySetOff, placeOf } = require("../../world/LastClick");
   const { aboard } = require("../../world/Landing");
   const { journal } = require("../giantdwarf/Journal.GiantDwarf");
@@ -406,9 +407,19 @@ const AXE_PICKUP_VARIANT = "an-axe-fit-for-a-king-talking-to-santiri-again-tryin
 
   const BLACK_GUARD_HQ_TILE = new Location(2827, 10214, 0);
   const BLASIDAR_HOUSE_TILE = new Location(2906, 10202, 0); // 8017ab22 t1879
+  const SPINNING_MACHINE_TILE = new Location(2885, 10188, 0);
   const THE_CONSORTIUM_TRACK = 405;
   const NO_ROOM_MESSAGE = "You don't have enough inventory space.";
+  /** From handing Vermundi the book to her next words (8017ab22 t1116-t1119, 598f5cc8 t6843-t6846). */
+  const BOOK_READ_TICKS = 3;
   const PAIR_BOX_STEP = "giant-dwarf:pair-box";
+  const PIE_BOX_STEP = "giant-dwarf:pie-box-";
+  /** Thurgo's meal as live boxes it, and the ticks each box stays when it goes on by itself. */
+  const PIE_BOXES = [
+    { text: "You hand over the pie.<br> <br> ", holdTicks: 3 },
+    { text: "You hand over the pie.<br>Thurgo eats the pie.<br> ", holdTicks: 6, sound: 2393 },
+    { text: "You hand over the pie.<br>Thurgo eats the pie.<br>Thurgo pats his stomach." },
+  ];
 
   const BETWEEN_A_ROCK = "between_a_rock";
   const KNIGHTS_SWORD = "the_knights_sword";
@@ -498,6 +509,7 @@ const AXE_PICKUP_VARIANT = "an-axe-fit-for-a-king-talking-to-santiri-again-tryin
   });
 
   const talks = createTalks(api, PAGE);
+  const scenes = createScenes(api);
 
   /** Plays one of the page's talks, which ends when its player is taken out of it. One of chat lines alone opens nothing. */
   function play(player, npcId, variant, select = null, npc = null) {
@@ -1458,19 +1470,27 @@ const AXE_PICKUP_VARIANT = "an-axe-fit-for-a-king-talking-to-santiri-again-tryin
   const canRepair = (player) => flag(player, PIE_ATTRIBUTE) && hasItem(player, IRON_BAR_ITEM)
     && (hasItem(player, AXE_SAPPHIRES_ITEM) || hasItem(player, AXE_ITEM));
 
-  /** What Thurgo needs may be gone by now: then the talk ends. */
+  /** What Thurgo needs may be gone by now, as he starts and as he has finished: then the talk ends. */
   function thurgoRepairs(event) {
-    const { player } = event;
-    event.handled = true;
+    const { player } = event, going = talks.going(event);
     if (!canRepair(player)) {
+      event.handled = true;
       event.end = true;
       return;
     }
-    repairAxe(player);
-    syncVarbits(player);
+    event.wait = (resume) => {
+      const done = () => {
+        if (!going()) return;
+        if (!canRepair(player)) return talks.end(player);
+        repairAxe(player);
+        syncVarbits(player);
+        resume();
+      };
+      if (!scenes.repair(player, done)) talks.end(player);
+    };
   }
 
-  /** Thurgo takes the pie if the player still has it; otherwise the talk ends there. */
+  /** The three boxes while Thurgo eats his pie (8017ab22 t1787, t1790, t1796): the first two go on by themselves. */
   function givePie(event) {
     const { player } = event;
     if (!hasItem(player, REDBERRY_PIE_ITEM)) {
@@ -1480,6 +1500,13 @@ const AXE_PICKUP_VARIANT = "an-axe-fit-for-a-king-talking-to-santiri-again-tryin
     player.getInventory().deleteNumber(REDBERRY_PIE_ITEM, 1);
     player.setAttribute(PIE_ATTRIBUTE, true);
     syncVarbits(player);
+    event.steps = PIE_BOXES.map(({ text }, box) => ({ type: "message", text, id: `${PIE_BOX_STEP}${box}` }));
+  }
+
+  function showPieBox(event, box) {
+    const { holdTicks, sound } = PIE_BOXES[box];
+    event.box = { items: [REDBERRY_PIE_ITEM], ...(holdTicks && { holdTicks, advance: true }) };
+    if (sound) event.player.getPacketSender().sendSound(sound, 1, 0);
   }
 
   function giveMinutes(player) {
@@ -1505,11 +1532,16 @@ const AXE_PICKUP_VARIANT = "an-axe-fit-for-a-king-talking-to-santiri-again-tryin
     return false;
   }
 
-  /** The clothes change hands as her next line is continued, not before (8017ab22 t1264-t1267). */
-  function mayStartSpinning(event) {
-    if (mayBuyClothes(event.player)) return;
-    event.handled = true;
-    event.end = true;
+  /** The clothes are spun first, and change hands as her next line is continued (8017ab22 t1264-t1267). */
+  function spinClothes(event) {
+    const { player } = event;
+    if (!mayBuyClothes(player)) {
+      event.handled = true;
+      event.end = true;
+      return;
+    }
+    const machine = api.core.MapObjects?.get(SPINNING_MACHINE_OBJECT, SPINNING_MACHINE_TILE, null);
+    event.wait = (resume) => { if (!scenes.spin(player, machine, resume)) talks.end(player); };
   }
 
   function buyClothes(event) {
@@ -1623,13 +1655,14 @@ const AXE_PICKUP_VARIANT = "an-axe-fit-for-a-king-talking-to-santiri-again-tryin
         player.getInventory().deleteNumber(BOOK_ITEM, 1);
         player.setAttribute(BOOK_GIVEN_ATTRIBUTE, true);
         syncVarbits(player);
+        event.wait = (resume) => { if (!scenes.pause(player, BOOK_READ_TICKS, resume)) talks.end(player); };
         return;
       case "23dies":
         // message step: keep the prose, just mark the machine lit
         setMachineState(player, MACHINE_LIT);
         return;
       case "JjmVg0":
-        mayStartSpinning(event);
+        spinClothes(event);
         return;
       case "xcf363":
         buyClothes(event);
@@ -1651,11 +1684,12 @@ const AXE_PICKUP_VARIANT = "an-axe-fit-for-a-king-talking-to-santiri-again-tryin
           skipReturnState.delete(player);
           return;
         }
-        if (talkMaySetOff(event)) player.moveTo(BLASIDAR_HOUSE_TILE.clone());
+        if (talkMaySetOff(event)) scenes.returnTo(player, BLASIDAR_HOUSE_TILE);
         return;
       case "hd3pA-":
         event.handled = true;
         setStage(player, STAGE_CONSORTIUM);
+        scenes.showStatue(player);
         return;
       case "hp1hc7":
         // message step: keep the "visit Veldaban" line, mark the support promised
@@ -1675,12 +1709,11 @@ const AXE_PICKUP_VARIANT = "an-axe-fit-for-a-king-talking-to-santiri-again-tryin
         meetingCompany.delete(player);
         finishQuest(player);
         return;
-      case "IZ752f":
+      case "OWj1i-":
         event.handled = true;
         event.end = true;
         meetingCompany.delete(player);
-        giveMinutes(player);
-        finishQuest(player);
+        scenes.skipMeeting(player, { back: giveMinutes, over: finishQuest });
         return;
       case "n9xSMg":
       case "vjghj9":
@@ -1694,6 +1727,7 @@ const AXE_PICKUP_VARIANT = "an-axe-fit-for-a-king-talking-to-santiri-again-tryin
         giveRiki(event, AXE_RESTORED_ITEM, MODEL_AXE);
         return;
       default:
+        if (stepId?.startsWith?.(PIE_BOX_STEP)) showPieBox(event, Number(stepId.slice(PIE_BOX_STEP.length)));
         return;
     }
   }
@@ -2022,14 +2056,22 @@ const AXE_PICKUP_VARIANT = "an-axe-fit-for-a-king-talking-to-santiri-again-tryin
         return;
       }
       const logs = LOG_ITEMS.includes(itemId) ? itemId : LOG_ITEMS.find((id) => hasItem(player, id));
+      const other = itemId === COAL_ITEM ? logs : COAL_ITEM;
       if (!hasItem(player, COAL_ITEM) || !logs || !hasItem(player, logs)) {
         player.sendMessage("You need both some coal and some logs to fuel the spinning machine.");
         return;
       }
-      player.getInventory().deleteNumber(COAL_ITEM, 1);
-      player.getInventory().deleteNumber(logs, 1);
-      setMachineState(player, MACHINE_LOADED);
-      player.sendMessage("You load the spinning machine with coal and logs.");
+      scenes.fillMachine(player, () => {
+        const pack = player.getInventory();
+        // The one that was used goes from its own slot, and only if it is still there.
+        if (event.slot >= 0 && pack.getItems()[event.slot]?.getId() !== itemId) return;
+        if (!hasItem(player, itemId) || !hasItem(player, other)) return;
+        if (event.slot >= 0) pack.deleteAtSlot(event.slot, 1);
+        else pack.deleteNumber(itemId, 1);
+        pack.deleteNumber(other, 1);
+        setMachineState(player, MACHINE_LOADED);
+        player.sendMessage("You load the spinning machine with coal and logs.");
+      });
       return;
     }
     if (itemId === TINDERBOX_ITEM) {
@@ -2251,9 +2293,13 @@ const AXE_PICKUP_VARIANT = "an-axe-fit-for-a-king-talking-to-santiri-again-tryin
     const stage = stageOf(player);
     if (stage < STAGE_BLASIDAR || stage >= STAGE_CONSORTIUM) return;
     event.handled = true;
+    const ladder = event.location;
     const finds = flag(player, LIBRARIAN_ATTRIBUTE) && !hasItem(player, BOOK_ITEM) && player.getCarriedWeightGrams() <= UNDER_WEIGHT_LIMIT;
-    if (!finds) play(player, LIBRARIAN_NPC_ID, BOOK_VARIANT);
-    else if (giveItem(player, BOOK_ITEM)) play(player, LIBRARIAN_NPC_ID, BOOK_VARIANT, (steps) => steps.find((step) => step.id === "QoVouj")?.steps);
+    if (!finds) return void play(player, LIBRARIAN_NPC_ID, BOOK_VARIANT);
+    scenes.climbForBook(player, new Location(ladder.x, ladder.y, ladder.z ?? 0), {
+      find: () => !hasItem(player, BOOK_ITEM) && giveItem(player, BOOK_ITEM),
+      read: () => play(player, LIBRARIAN_NPC_ID, BOOK_VARIANT, (steps) => steps.find((step) => step.id === "QoVouj")?.steps),
+    });
   }
 
   // ==========================================================================
@@ -2391,6 +2437,7 @@ const AXE_PICKUP_VARIANT = "an-axe-fit-for-a-king-talking-to-santiri-again-tryin
   talks.listen("npc-dialogue:choice", handleChoice);
   talks.listen("npc-dialogue:line", handleLine);
   talks.holdAll();
+  scenes.register();
   api.onCustomEvent("keldagrim-tasks:giver-held", keldagrimGiverHeld);
   api.onNpcsInteraction(SECRETARY_NAMES, { "Talk-to": handleConsortiumNpc });
   api.onNpcsInteraction(DIRECTOR_NAMES, { "Talk-to": handleConsortiumNpc });
