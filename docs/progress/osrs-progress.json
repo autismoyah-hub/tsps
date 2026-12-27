@@ -66982,7 +66982,7 @@
             "searchHints": [
               "text:A Ruff Situation"
             ],
-            "verifiedCommit": "bb2471335127593c67e4004da1807ca18bba0d15",
+            "verifiedCommit": "58b031f628c598cf602246b5a6fa5be57a4c5750",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -67033,7 +67033,7 @@
                 ],
                 "uncovered": [
                   "No public recording found of the requirement's refusal, of a declined start or of a start without Gertrude's Cat: the Wiki's words are used.",
-                  "The recent list follows the saved stage. Live removes the in-progress entry at A3473/B1757. Here the reward also comes on the last line.",
+                  "The recent list follows the saved stage. Live removes the in-progress entry at A3473/B1757. Normally the saved completion comes later with the reward. An interruption after the final line can award it early.",
                   "Clientscripts 5931 and 4871 are not sent, nor 917, which comes with the scroll (t3479, t1764)."
                 ],
                 "notes": "The introduction and den flags follow the dialogue. The trade and departure are separate stages."
@@ -67095,7 +67095,8 @@
                     "worldActivity": "normal world 566",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Den Continue t2327-2360, stuffed dog t2837-2848, follower varps 447/448 t2601-2944, goblin fade t2940-2946 and pickup t2948-2956."
+                      "Den Continue t2327-2360, stuffed dog t2837-2848, follower varps 447/448 t2601-2944, goblin fade t2940-2946 and pickup t2948-2956.",
+                      "Walks t2267-2322, 2393-2521, 2974-3104. First scene t2521-2587, outlaws t3104-3165 and rescue t3238-3259."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/669f0e7b69064cc08e0d278cd38744bd/?from=2267&to=3303"
                   },
@@ -67107,7 +67108,8 @@
                     "worldActivity": "normal world 426",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Den Continue t666-697, stuffed dog t1164-1175, goblin fade t1260-1266 and pickup t1269-1276."
+                      "Den Continue t666-697, stuffed dog t1164-1175, goblin fade t1260-1266 and pickup t1269-1276.",
+                      "Walks t615-661, 732-860, 1293-1423. First scene t860-925, outlaws t1423-1484 and rescue t1525-1547."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/888015630a794f03acbd58de3a13f651/?from=558&to=1591"
                   }
@@ -67115,23 +67117,48 @@
                 "uncovered": [
                   "Grain in slot 0, fox furs in 1-5, needle and thread. Use grain on slot 5 and select Small meat pouch. Remove slot 5 a tick later and shared Leather Crafting can spend the other four by id. The menu checks identity at selection only. A same-object swap out and back between observations is invisible.",
                   "No public recording for the dismissed dog waiting in the den (15897), full pack recovery or displaced goblin fade. Missing goblin waiting place (15898), waiting puppies at stages 45 and 100, Varrock boundary refusal and ordinary bank dog 16494.",
-                  "Recorded walks, private scene timing, player facings, replacement fade protection outside the goblins and location-aware scene login are not built.",
+                  "The distant bark interval and interruption recovery are choices. Live uses map copies. Map completion is always return +2 (A2587/3259/3477, B924/1546/1761). Light is +2 in A and +3 in B. Cause unknown. Fixed +2 here.",
                   "Dog combat, killerless credit, fight departure cleanup, shared shelter residents and Chase adoption protection are not built. Outlaw 16528 still has 13 HP in osrsreboxed-db data instead of 20 (A3193/B1505)."
                 ],
-                "notes": "Continue reveals den finds. The dog follows through the trade. Goblins leave after four ticks and pickup follows Continue by one tick."
+                "notes": "Continue reveals den finds. The dog follows through the trade. Goblins leave after four ticks and pickup follows Continue by one tick. Walk fixtures place the player on recorded tiles. Private scenes use the real map coordinates. Player views face west on first entry and return (A2523/2585, B862/922), west at outlaw entry (A3106/B1425), north at combat (A3164/B1483), west at rescue return (A3257/B1544) and west at shelter entry and return (A3305/3475, B1593/1759). Login only resumes on staging or scripted route tiles."
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:669f0e7b69064cc08e0d278cd38744bd",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-12",
+                    "worldActivity": "normal world 566",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The shelter's scene (t3303-3472). Stage 120 as it goes dark (t3473), the real shelter with Talia, Chase, Sky, Blaze, Vinny and Rumi (t3475), then the reward of 1 quest point and 1,000 Crafting XP, jingle 154 for 5,869 ms and the scroll with item 34602 at zoom 400, position (78, 128), with \"Access to puppies\" (t3479)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/669f0e7b69064cc08e0d278cd38744bd/?from=3303&to=3482"
+                  },
+                  {
+                    "id": "rsprox.com:888015630a794f03acbd58de3a13f651",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-22",
+                    "worldActivity": "normal world 426",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same scene and scroll, t1591 to t1764."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/888015630a794f03acbd58de3a13f651/?from=1591&to=1780"
+                  }
+                ],
                 "uncovered": [
                   "No public recording for the journal or interrupted handover.",
-                  "Recorded shelter choreography and delayed scroll not built. The stage 105 interruption can stall after clicking the dog again."
+                  "Interruption after the last line can award early. A deferred scroll is session-only and lost on logout."
                 ],
-                "notes": "Existing hand-in and reward logic retained."
+                "notes": "Normally the reward and scroll follow light by two ticks (A3479/B1764). Busy lasts to the scroll."
               }
             ]
           }
