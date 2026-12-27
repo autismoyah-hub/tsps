@@ -58350,64 +58350,192 @@
             "searchHints": [
               "text:The Path of Glouphrie"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "51135d31d449d9d74d41a7691476bdd28fd887e8",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising The Path of Glouphrie core flows, refusal/failure states, and logout/recovery edge cases."
+                "Talk to King Bolren without a requirement, and to Bolren, Golrie, Gianne jnr. and Longramble again at each stage.",
+                "Talk to the spirit tree without the crystal chime, before the chime was made and after losing it.",
+                "Teleport out of, or log out in, the diary, the nightmare, the healing and the rescue; come back and go on.",
+                "Search the storeroom's chests again after they were opened, with and without what was in them, and open the first and second one twice on two accounts to show how the discs are drawn.",
+                "Push a monolith against a wall, and use its Reset.",
+                "Rub each lamp and answer No; lose one lamp and ask Hazelmere for it.",
+                "Read the journal at every stage."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "audit": {
+                  "ref": "docs/quests/the-path-of-glouphrie/README.md",
+                  "date": "2026-12-27"
+                },
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:2325d95e5ef64b31aebeca3c6ba4ca78",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-18",
+                    "worldActivity": "normal world 394",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbit 15288: 2 (t3439), 4 (t3482), 6 (t3674), 8 (t3740), 10 (t3864), 12 (t3899), 14 (t3941), 16 (t4250), 18 (t4493), 20 (t4513), 22 (t4624), 24 (t4723), 26 (t4921), 28 (t5234), 30 (t5373), 32 (t5493), 34 (t5512), 36 (t5637), 38 (t5683), 40 (t5700), 42 (t5732), 44 (t6003), 46 (t6285), 48 (t6481), 50 (t6603)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2325d95e5ef64b31aebeca3c6ba4ca78/?from=3439&to=6603"
+                  },
+                  {
+                    "id": "1694",
+                    "visibility": "public",
+                    "revision": 226,
+                    "captureDate": "2024-10-31",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same changes at the same steps, 2 to 50."
+                    ]
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "10 with the key chest (t3864) and 12 with the golden chest (t3899): ours come with the monoliths and the tunnel.",
+                  "28 on landing from the grapple (t5234): ours comes with Longramble's first line.",
+                  "The start without a requirement: no public recording found.",
+                  "18 with the machine's lever (t4493): ours shows 20 at once; the scene between them is not built."
+                ],
+                "notes": "Each talk moves varbit 15288 with the line that does it in both recordings. The requirements are the Wiki's."
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "audit": {
+                  "ref": "docs/quests/the-path-of-glouphrie/README.md",
+                  "date": "2026-12-27"
+                },
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:2325d95e5ef64b31aebeca3c6ba4ca78",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-18",
+                    "worldActivity": "normal world 394",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk from the start to the end by the shortest answers: lines, order and chat heads; the spirit tree's talk goes on to the chime in one conversation (t5470-t5637)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2325d95e5ef64b31aebeca3c6ba4ca78/?from=3439&to=6603"
+                  },
+                  {
+                    "id": "1694",
+                    "visibility": "public",
+                    "revision": 226,
+                    "captureDate": "2024-10-31",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same talks, with Bolren's pet and Golrie's first questions, which the other recording's player had heard (t2788-t2805, t2882-t2890)."
+                    ]
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "Golrie's other questions, second visits to Bolren, Golrie and Gianne jnr. and every talk without the chime: no public recording found. Which of Golrie's later talks comes before stage 18 and which after may be the wrong way round.",
+                  "Lines whose words differ from both recordings in the generated transcript: Bolren on Yewnock's device, Gianne jnr. on the coordinates, two answers of the player.",
+                  "The heads of the lines within the nightmare, the diary and the ending: those are scenes on live, not built."
+                ],
+                "notes": "180 lines have their recorded chat head. The heads of telepathic lines changed between the recordings, one for one: 579, 4587, 4588 and 4590 in revision 226, 13967, 13982, 13983 and 13985 in revision 243, which is used. A talk whose player is taken out of it ends there; no public recording shows that."
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "audit": {
+                  "ref": "docs/quests/the-path-of-glouphrie/README.md",
+                  "date": "2026-12-27"
+                },
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:2325d95e5ef64b31aebeca3c6ba4ca78",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-18",
+                    "worldActivity": "normal world 394",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The storeroom's tunnel, pushes, chests and bowl (t3740-t3941); the diary's three chapters (t3954-t4250); the machine's scene (t4493-t4517); the nightmare and the healing (t5496-t5512, t5655-t5689); the sewer (t5732); the guards, the trap and the rescue (t6285-t6489)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2325d95e5ef64b31aebeca3c6ba4ca78/?from=3740&to=6489"
+                  },
+                  {
+                    "id": "1694",
+                    "visibility": "public",
+                    "revision": 226,
+                    "captureDate": "2024-10-31",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same: storeroom t2952-t3058, diary t3059-t3245, machine t3306-t3330, nightmare and healing t3812-t3896, sewer t3918, ending t4255-t4374."
+                    ]
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The five scenes (machine t4493-t4517, diary t3954-t4250, nightmare t5496-t5512, healing t5655-t5689, guards, trap and rescue t6285-t6489) are not built: ours are camera shots over a chat, or words alone.",
+                  "The ending starts with the last terrorbird's death (t6285); ours with a click on the heavy door.",
+                  "The storeroom's pushes and chests have none of their recorded animations, sounds, boxes and open chests yet, and it is not a private copy as on live.",
+                  "The chests' discs: three at random in the recordings, a fixed set in ours.",
+                  "'Strange Voice: So alone...' on the way to the tree is not said."
+                ],
+                "notes": "The singing bowl's description, question, animation, sound and closing box are as recorded, and the storeroom's tunnel and the sewer land on the recorded tiles. The rest of what is cited is not built."
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "audit": {
+                  "ref": "docs/quests/the-path-of-glouphrie/README.md",
+                  "date": "2026-12-27"
+                },
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:2325d95e5ef64b31aebeca3c6ba4ca78",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-18",
+                    "worldActivity": "normal world 394",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Hazelmere's last talk, completion and the four lamps handed out (t6603); lamp varbits 15305 to 15308 stay 0."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2325d95e5ef64b31aebeca3c6ba4ca78/?from=6481&to=6603"
+                  },
+                  {
+                    "id": "1694",
+                    "visibility": "public",
+                    "revision": 226,
+                    "captureDate": "2024-10-31",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (t4374-t4399), and the four lamps used (t4405-t4414): question, message box, sound 2655 and varbits 15306, 15305, 15307 and 15308."
+                    ]
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The journal's text: no public recording opens it.",
+                  "Lost lamps and answering No: no public recording found."
+                ],
+                "notes": "The lamps ask before use and their varbits show the ones used."
               }
             ]
           }
