@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Cold War",
+  "note": "2026-12-26, branch fix/cold-war-rsprox-parity: the observation, the bards, Pescaling Pax, the war plans, the bird hide, the KGP's breach, the blast door, the pen door and the chasm keep the recorded ticks, shots, actors and sounds (rsprox.com 300c2e36841f43ea9c1ae44288bc0a0e, 93016b8ba75f4a3390e0351f3ffc9e04, 6ea42b7da4a64bd783eba09f208e19a3, normal worlds). A talk or scene lets go of a player who is moved, dies, logs out or has another window opened over it (no public recording); Escape and other clicks no longer strand one in a scene. Verified by server/tests/cold-war-recordings.test.cjs. Task statuses unchanged."
+}
