@@ -44,7 +44,8 @@
  *    from the inventory and bank; the machinery counts no more stones than the chasm's searched boxes gave.
  *  - Once the director has the boarding removed, the station's southern cart rides into the tunnel
  *    as recorded.
- *  - Cutscenes play their transcript lines and move the player; no camera/interface effects.
+ *  - The opening and the drunken dwarf's tale play as recorded (../forgettabletale/Scenes.ForgettableTale.js). The tunnel's
+ *    scenes and the end in the pub play their transcript lines and move the player.
  *  - The Keldagrim pot and rake ground spawns are the world's; a beer glass must be brought
  *    (pouring the barrel needs one).
  *  - The King's Axe Inn barman's and the Laughing Miner barmaid's after-brewing talks are this quest's page, so
@@ -55,6 +56,7 @@
 module.exports = function registerForgettableTaleQuest(api) {
   const { giveReward } = require("../QuestRuntime");
   const {
+    Animation,
     Equipment,
     ItemIdentifiers,
     ItemDefinition,
@@ -71,6 +73,9 @@ module.exports = function registerForgettableTaleQuest(api) {
   const createTalks = require("../forgettabletale/Talk.ForgettableTale");
   const createLines = require("../forgettabletale/Lines.ForgettableTale");
   const { readRecords, readLetter, readReport, bookInput } = require("../forgettabletale/Papers.ForgettableTale");
+  const createDirector = require("../forgettabletale/Scenes.ForgettableTale");
+  const openingScene = require("../forgettabletale/Opening.ForgettableTale");
+  const taleScene = require("../forgettabletale/Tale.ForgettableTale");
   const createPatch = require("../forgettabletale/Patch.ForgettableTale");
   const { talkMaySetOff } = require("../../world/LastClick");
 
@@ -362,6 +367,8 @@ const DEEPER_VARIANT = "exploring-the-closed-tunnel-room-4-entering-the-next-roo
 
   const BREW_GROWTH_TICKS = [3, 4]; // the growth ticks the stout can be done on (questBrew); the odds are ours
   const BREW_TIME_MS = 15 * 60 * 1000; // for a stout begun before Brewing had the vat
+
+  const TOAST = { PLAYER_SEQ: 2343, GAUSS_SEQ: 2342, SOUND: 1115, DELAY: 30, TICKS: 3 };
 
   const BOARDING_TILE = [2926, 10158, 0];
   const DWARF_HOUSE_TILE = new Location(2913, 10224, 0);
@@ -700,6 +707,7 @@ const DEEPER_VARIANT = "exploring-the-closed-tunnel-room-4-entering-the-next-roo
   }
 
   const Lines = createLines(api.core);
+  const Director = createDirector(api, Talks);
 
   /** A talk of the quest's page, which is over once its player is taken out of it. */
   function play(player, npcId, variant, { npc = null, select } = {}) {
@@ -1266,8 +1274,19 @@ const DEEPER_VARIANT = "exploring-the-closed-tunnel-room-4-entering-the-next-roo
           quest.setStage(player, STAGE_STARTED);
           player.sendMessage(questStartMessage(player, quest.name));
         }
-        player.moveTo(DWARF_HOUSE_TILE);
+        if (!Director.play(player, openingScene(atTheHouse))) player.moveTo(DWARF_HOUSE_TILE);
         return;
+      case "qTvuBx": {
+        event.handled = true;
+        toast(event);
+        return;
+      }
+      case "EiE0uM": {
+        event.handled = true;
+        const { npc, npcId } = event;
+        Director.play(player, taleScene(npcId, () => play(player, npcId, TALE_VARIANT, { npc, select: () => continuationSteps(TALE_VARIANT, "...and I don't really remember") })));
+        return;
+      }
       case "7E9t4X":
         event.handled = true;
         // The stage waits for the seed (A t1625, t1685): a player who leaves before it need not bring another beer (ours).
@@ -1365,11 +1384,27 @@ const DEEPER_VARIANT = "exploring-the-closed-tunnel-room-4-entering-the-next-roo
   }
 
   // ==========================================================================
-  // Drunken dwarf
+  // Drunken dwarf, the toast and the scenes
   // ==========================================================================
 
+  const OFFER_VARIANT = "starting-out-talking-to-commander-veldaban";
+  const TALE_VARIANT = "brewing-talking-to-the-drunken-dwarf-after-collecting-the-kelda-stout";
+
+  function atTheHouse(player) {
+    play(player, COMMANDER_VELDABAN_2, OFFER_VARIANT, { select: () => continuationSteps(OFFER_VARIANT, "Well, here I am...") });
+  }
+
+  /** Both drink, and the seed comes with Gauss's next line, three ticks on (A t2569-2572, B t11417-11420). */
+  function toast(event) {
+    const { player, npc } = event;
+    player.performAnimation(new Animation(TOAST.PLAYER_SEQ, TOAST.DELAY));
+    npc?.performAnimation(new Animation(TOAST.GAUSS_SEQ, TOAST.DELAY));
+    player.getPacketSender().sendSoundEffect(TOAST.SOUND, 1, TOAST.DELAY, 1);
+    event.wait = (resume) => Talks.later(event, TOAST.TICKS, resume);
+  }
+
   /** The rest of his tale, for a player who has given him the stout and left before its end (ours). */
-  const restOfTale = () => continuationSteps("brewing-talking-to-the-drunken-dwarf-after-collecting-the-kelda-stout", "The Red Axe? You want to know about them");
+  const restOfTale = () => continuationSteps(TALE_VARIANT, "The Red Axe? You want to know about them");
 
   function talkDrunkenDwarf(event) {
     const { player, npc, npcId } = event;
@@ -2079,6 +2114,7 @@ const DEEPER_VARIANT = "exploring-the-closed-tunnel-room-4-entering-the-next-roo
   api.onItemOnObject(handleItemOnObject, { noted: false });
   api.onItemAction(handleItemAction);
   api.onCanUseItem(interceptPubMeal);
+  api.onPlayerLogout(Director.loggedOut);
   api.onPlayerLogin(handleLogin);
   api.onPlayerLogout(handleLogout);
   settleAtShutdown(api, Patch.settlePlanting);

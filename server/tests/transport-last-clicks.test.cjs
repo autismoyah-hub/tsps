@@ -145,7 +145,9 @@ const TRIPS = {
   // The talk sets the player down in Kingstown as its cutscene opens (rsprox 832babad tick 2043); the scene then plays to the house
   // (akd-cutscenes.test.cjs).
   "Councillor Hughes' house": { npc: [10922, 1614, 3668, 0], at: [1614, 3667, 0], op: "Talk-to", stages: { a_kingdom_divided: 1 }, picks: ["Let's get going."], to: [1668, 3673, 0] },
-  "the drunken dwarf's house": { npc: [6045, 2826, 10215, 0], at: [2826, 10214, 0], op: "Talk-to", stages: { forgettable_tale: 0 }, with: able, picks: ["Very interested!", "No.", "Yes."] },
+  "the drunken dwarf's house": { npc: [6045, 2826, 10215, 0], at: [2826, 10214, 0], op: "Talk-to", stages: { forgettable_tale: 0 }, with: able, picks: ["Very interested!", "No.", "Yes."], to: [2913, 10218, 0], ticks: 80,
+    // From tick 4 the scene is a copy of the map, which a death leaves for the dwarf's door: forgettable-tale-scenes.
+    deaths: [1, 2, 3] },
   "Keldagrim, The Giant Dwarf": { npc: [2432, 2842, 10129, 0], at: [2842, 10128, 0], op: "Talk-to", stages: { giant_dwarf: 0 }, with: able, once: true, picks: [/deal/, "Yes.", /^Play/], to: [2827, 10216, 0], ticks: 230,
     // From tick 5 the scene is a copy of the map, which a death leaves for the headquarters: quest-scene-return-state.
     deaths: [1, 2, 3, 4] },

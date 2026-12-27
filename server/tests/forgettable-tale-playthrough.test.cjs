@@ -134,7 +134,8 @@ for (const [name, breaks] of [["the quest from start to end, each click once", n
   assert.ok(veldaban.isRegistered(), "Veldaban has a world slot");
   await talk(f, veldaban, ["Very interested!", "No.", "Yes."]);
   stage(1);
-  assert.ok(Math.abs(at(f)[0] - 2913) <= 1 && at(f)[1] > 10215, `at the drunken dwarf's door: ${at(f)}`);
+  // An opening broken off before the screen is dark leaves the player with Veldaban, on foot to the same dwarf.
+  if (!breaks) assert.ok(Math.abs(at(f)[0] - 2913) <= 1 && at(f)[1] > 10215, `at the drunken dwarf's door: ${at(f)}`);
 
   const RED_AXE = "I need to know about the Red Axe...";
   goTo(f, [2913, 10221, 0]);
