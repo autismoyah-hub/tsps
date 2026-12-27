@@ -67,6 +67,7 @@ cache's NPCs 16491 and 16492 turn on the quest's varbit.
 | The first puppy | 2 | 2 | 3 | 5 | 6 | A t2521, B t860 |
 | The outlaws | 2 | 3 | 3 | 5 | 6 | A t3104, B t1423 |
 | The third puppy | 2 | 2 | 2 | 2 | 3 | A t3238, B t1525 |
+| The shelter | 2 | 2 | 3 | 5 | 7 | A t3303, B t1591 |
 
 Busy begins at dark. On normal completion it clears at the scroll. An interruption after the last line awards early and defers the scroll for this session only. Logout loses that presentation.
 
@@ -79,8 +80,13 @@ From the third puppy the player is put at 3136,3475 (A t3257, B t1544) and takes
 | --- | --- | --- | --- |
 | the first puppy | A t2585, B t922 | A t2587, B t924 | A t2587, B t925 |
 | the third puppy | A t3257, B t1544 | A t3259, B t1546 | A t3259, B t1547 |
+| the last word | A t3475, B t1759 | A t3477, B t1761 | A t3477, B t1762 |
 
 So a puppy's next line is six ticks after it is in the pack in A and seven in B. Both clients report their map at +2. The reason for the extra tick in B is unknown. The server keeps a fixed +2 fallback and reads no map completion event.
+
+On an uninterrupted run after Chase's last line the client has the quest done at once, and the reward and scroll come two ticks after the light: six ticks after the
+line in A (t3473 to t3479), seven in B (t1757 to t1764). Live takes the quest off the list of recent quests in progress with that
+first varbit (A t3473, B t1757); here `Recent.QuestRuntime` sees the saved stage, which changes with the reward.
 
 **Limits of this part.** Combat credit and the public shelter are still main's.
 The uninterrupted route test credits both kills directly.
@@ -88,7 +94,7 @@ The goblin waiting spot (15898), waiting puppies at 45 and 100, the Varrock limi
 The second outlaw has 13 HP in osrsreboxed-db instead of the recorded 20 (A3193, B1505).
 The generated dialogue also inherits the spelling “apprencticeship”. Both data corrections belong in osrsreboxed-db.
 
-The player faces west on entry (A3106/B1425), north at combat (A3164/B1483) and west on rescue return (A3257/B1544).
+The first scene and shelter each face west on entry and return (A2523/2585/3305/3475 and B862/922/1593/1759). The player faces west on outlaw entry (A3106/B1425), north at combat (A3164/B1483) and west on rescue return (A3257/B1544).
 Login only resumes on scene staging or route tiles. Elsewhere the player returns to the dog or shelter independently.
 
 **Ours, with no public recording:**
@@ -103,8 +109,10 @@ Login only resumes on scene staging or route tiles. Elsewhere the player returns
   A replacement fade retains its own mount. The delayed pickup checks the talk again before granting the puppy.
 - How often she barks for a player who stays away: every 12 ticks.
 - A full pack: the puppy stays, and the scene plays again.
+- A last scene cut short after the last line: the reward at once, and the scroll when nothing else is open.
 
 **Not sent:** clientscripts 5931 and 4871.
+Nor 917, which comes with the scroll (A t3479, B t1764).
 The scenes play on the real map's tiles, in an area of the player's own, where live plays them in a copy of the map.
 
 ## Runs
