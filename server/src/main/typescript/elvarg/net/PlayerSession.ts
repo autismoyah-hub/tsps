@@ -200,6 +200,21 @@ export class PlayerSession {
   /** The area tracks last unlocked while `silenceMusic` kept them from playing. */
   private tracksUnlockedInSilence: readonly number[] = NO_TRACKS;
 
+  /** Independent of the shared boolean so an overlapping scene can neither steal nor release this hold. */
+  private areaMusicHolds?: Set<symbol>;
+
+  /** Call the returned release on every exit. A forgotten hold lasts for the rest of this session. */
+  public holdAreaMusic(): () => void {
+    const token = Symbol();
+    const holds = this.areaMusicHolds ??= new Set();
+    holds.add(token);
+    return () => { holds.delete(token); };
+  }
+
+  public isAreaMusicHeld(): boolean {
+    return !!this.areaMusicHolds?.size || this.player?.getAttribute?.(PlayerSession.MUSIC_HOLD_ATTRIBUTE) === true;
+  }
+
   /** The selected track last started, or -1: what a jingle resumes. */
   public getCurrentMusicTrack(): number {
     return this.lastMusicTrack;
@@ -620,7 +635,7 @@ export class PlayerSession {
       const timed = musicMode === Music.AREA_MODE || musicMode === Music.SHUFFLE_MODE;
       // A plugin holds the area music back (attribute "music:hold") while it stages a scene, as the Maggot King's
       // entry and exit do: live sends the new area's song a tick after the rebuild. Released, the change is seen as usual.
-      const musicHeld = player.getAttribute?.(PlayerSession.MUSIC_HOLD_ATTRIBUTE) === true;
+      const musicHeld = this.isAreaMusicHeld();
       const silenced = this.silencedSquare >= 0;
       const silenceOver = silenced && mapSquare(sceneLocation) !== this.silencedSquare;
       const waiting = silenced && (player.getInterfaceId() >= 0 || player.getPacketSender().getChatboxGroupId() >= 0);

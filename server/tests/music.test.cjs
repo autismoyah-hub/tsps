@@ -11,6 +11,33 @@ const Progress = require('../plugins/world/Progress.Music');
 const QuestUnlocks = require('../plugins/world/QuestUnlocks.Music');
 const MusicPlugin = require('../plugins/world/Music.plugin');
 
+test('area music holds belong to their session and release independently', () => {
+  const channel = { isOpen: true };
+  const session = new PlayerSession(channel);
+  let flag;
+  session.setPlayer({ getAttribute: key => key === PlayerSession.MUSIC_HOLD_ATTRIBUTE && flag });
+  for (flag of [undefined, null, false, 1, true]) assert.equal(session.isAreaMusicHeld(), flag === true);
+  flag = false;
+  const first = session.holdAreaMusic();
+  assert.equal(session.isAreaMusicHeld(), true);
+  const second = session.holdAreaMusic();
+  first();
+  first();
+  assert.equal(session.isAreaMusicHeld(), true);
+  second();
+  assert.equal(session.isAreaMusicHeld(), false);
+
+  const late = session.holdAreaMusic();
+  channel.isOpen = false;
+  const replacement = new PlayerSession({ isOpen: true });
+  assert.equal(replacement.isAreaMusicHeld(), false);
+  const release = replacement.holdAreaMusic();
+  late();
+  assert.equal(session.isAreaMusicHeld(), false);
+  assert.equal(replacement.isAreaMusicHeld(), true);
+  release();
+});
+
 const handlers = new Map();
 const loginHandlers = [];
 let questAnswer;
