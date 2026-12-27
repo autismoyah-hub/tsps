@@ -121,6 +121,10 @@ const CATSPEAK = [4677, 6544];
 const REGICIDE_HOOK = "quest:regicide:start";
 const KLANK_PRICE = 5000;
 const KAMEN_PRICE = 75;
+/** King Lathas's offer. */
+const START_PROMPT = "Start the Underground Pass quest?";
+/** Wiki (Underground Pass, Details): recommended, not required. */
+const RECOMMENDED = Object.freeze({ COMBAT: 60, AGILITY: 50, THIEVING: 50 });
 /** Fitted: 49 lines from t653 to t5675 (mean gap ~104 ticks). */
 const VOICE_CHANCE = 1 / 100;
 
@@ -187,6 +191,22 @@ function register(api, common) {
   }
   // Wiki (Regicide, Requirements): 56 Agility is "not required to start"; only Crafting is checked here.
   const regicideReady = (player) => level(player, Skill.CRAFTING) >= 10;
+
+  /**
+   * The box before Lathas's offer. Recorded for a low skill alone (rsprox.com 8034ff95 t419: Thieving 42, combat 90).
+   * Ours: the combat sentences, other quests' wording (Dragon Slayer I, Fairytale I).
+   */
+  function startWarning(player) {
+    const lowSkill = level(player, Skill.AGILITY) < RECOMMENDED.AGILITY || level(player, Skill.THIEVING) < RECOMMENDED.THIEVING;
+    if (player.getSkillManager().getCombatLevel() >= RECOMMENDED.COMBAT) {
+      return lowSkill ? "Before starting this quest, be aware that one or more of your skill levels are lower than recommended." : null;
+    }
+    return `Before starting this quest, be aware that your combat level is lower than the recommended level of ${RECOMMENDED.COMBAT}.`
+      + (lowSkill ? " One or more of your skill levels are also lower than recommended." : "");
+  }
+  function handleMenu(notice) {
+    if (notice.playing?.page === PAGE && notice.prompt === START_PROMPT) notice.warning = startWarning(notice.player);
+  }
 
   // ---- variants -------------------------------------------------------------------------------
   function koftikVariant(player, spawn) {
@@ -724,6 +744,7 @@ function register(api, common) {
     handleAction(event);
     chats.finishAction(event);
   });
+  api.onCustomEvent("npc-dialogue:menu", handleMenu);
   api.onCustomEvent("underground-pass:entered-lair", enteredLair);
   api.onCustomEvent("underground-pass:entrance", entrance);
   common.onPassTick(voice);
