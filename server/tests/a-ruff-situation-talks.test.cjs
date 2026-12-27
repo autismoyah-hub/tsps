@@ -1,0 +1,158 @@
+// Run after `yarn build`: node --test tests/a-ruff-situation-talks.test.cjs
+//
+// Every talk of the quest, left at its lines and menus by a death, a teleport, a move or another chat, with the client's answer to
+// what is still shown sent after it: nothing more comes of it. And the clicks around the talks: the den, the dog who follows, the
+// goblins' puppy, the stuffed dog and the shelter.
+const assert = require("node:assert/strict");
+const { before, after, test } = require("node:test");
+require("./helpers/clean-hook-log.cjs");
+const X = require("./helpers/a-ruff-situation.cjs");
+const { h, each, actor, own, owned, spot, at, tick, click, clickLoc, combine, choose, until, says, goOn, pack, varbit, text, go, AWAY, CHATS, WINDOWS, BUSY } = X;
+let I, core;
+
+before(async () => { ({ I, core } = await X.setup()); });
+after(h.teardown);
+
+const npc = (id) => (f) => click(f, id);
+const near = (id) => async (f) => { await click(f, h.spawn(f, id, [at(f)[0], at(f)[1] + 1, 0])); };
+const DOGS = () => X.PUPPIES();
+/** Talk -> [the player, how it opens, the menus' picks]. */
+const TALKS = {
+  Talia: [{}, npc(16486), ["Yes."]],
+  "Talia, turned down": [{}, npc(16486), ["No."]],
+  "Talia, too low a level": [{ crafting: 14 }, npc(16486), []],
+  "Talia, told already": [{ attributes: { "quest.a_ruff_situation.talia-offered": true } }, npc(16486), ["Yes."]],
+  "Chase, before": [{}, npc(16487), []],
+  "Chase, since": [{ stage: 10 }, npc(16487), []],
+  "Talia, since": [{ stage: 10 }, npc(16486), []],
+  Gertrude: [{ stage: 10, at: X.GERTRUDE }, near(3500), ["Ask about lost dogs."]],
+  "Gertrude again": [{ stage: 15, at: X.GERTRUDE }, near(3500), ["Ask about lost dogs."]],
+  "Talia, after Gertrude": [{ stage: 15 }, npc(16486), []],
+  "the guard and the dog": [{ stage: 15, at: X.BANK }, npc(16504), []],
+  "the dog in her den": [{ stage: 25, at: X.DEN }, npc(16504), []],
+  "the den, seen": [{ stage: 30, at: X.DEN }, npc(16504), []],
+  "after the first puppy": [{ stage: 50, at: X.COOKS, items: () => [DOGS()[0]] }, npc(16504), []],
+  goblins: [{ stage: 55, at: X.GOBLINS }, npc(16523), []],
+  "the goblins, empty-handed": [{ stage: 60, at: X.GOBLINS }, npc(16524), []],
+  "Talia, after two": [{ stage: 75 }, npc(16486), []],
+  "Talia, long after": [{ stage: 60 }, npc(16486), []],
+  "Talia, after the quest": [{ stage: 120 }, npc(16486), []],
+};
+const start = async (t, [who, open]) => {
+  const f = actor(t, { ...who, items: who.items?.() ?? [] });
+  await open(f);
+  assert.ok(h.shown(f), "it opens");
+  return f;
+};
+const state = (f) => JSON.stringify([h.stage(f), [...DOGS(), I.STUFFED_DOG].map((id) => pack(f, id)), f.player.getAttribute("quest.a_ruff_situation.talia-offered") === true]);
+/** The answer to what is on screen: its Continue, or the first of the picks it has. */
+const answerFor = (f, picks) => {
+  const menu = h.MultiChatboxPrompt.getPending(f.player);
+  if (menu) return { type: "dialogue_continue", widgetId: h.MultiChatboxPrompt.OPTIONS_WIDGET_ID, childIndex: Math.max(0, menu.options.findIndex((option) => picks.includes(option))) + 1 };
+  const group = f.player.getPacketSender().getChatboxGroupId();
+  return { type: "dialogue_continue", widgetId: (group << 16) | ([231, 217].includes(group) ? 5 : group === 229 ? 4 : 0), childIndex: -1 };
+};
+const goOnWith = async (f, picks) => { await X.send(f, answerFor(f, picks)); tick(f); };
+
+for (const [name, talk] of Object.entries(TALKS)) {
+  test(`${name}: taken away at any line, its answer does nothing`, async () => {
+    let lines = 0;
+    await each(async (t) => {
+      const f = await start(t, talk);
+      while (h.shown(f) && varbit(f, X.BUSY) !== 1 && lines < 60) { lines++; await goOnWith(f, talk[2]); }
+    });
+    assert.ok(lines > 0);
+    const ways = { ...AWAY, "another chat": CHATS["another dialogue"][0], "a lone item box": CHATS["a lone item box"][0], "a bank": WINDOWS.bank[0] };
+    // Every line for a move, and the ends of the talk for the slower ways.
+    for (const [way, leave] of Object.entries(ways)) for (let line = 0; line < lines; line++) {
+      if (way !== "a move by the server" && line > 1 && line < lines - 2) continue;
+      await each(async (t) => {
+        const f = await start(t, talk);
+        for (let i = 0; i < line; i++) await goOnWith(f, talk[2]);
+        const answer = answerFor(f, talk[2]), before = state(f), what = `${way} at ${line}`;
+        await leave(f);
+        const boxes = f.boxes.length;
+        await X.send(f, answer);
+        tick(f, 6);
+        assert.equal(state(f), before, what);
+        // A walk of hers that has begun goes on; no line of the talk does.
+        assert.deepEqual(f.boxes.slice(boxes).filter(([, , , , words]) => words && !/^Something else/.test(words) && words !== "Oh dear, you are dead!"), [], what);
+        if (way === "a bank") assert.equal(f.player.getInterfaceId(), 12, what);
+        assert.equal(varbit(f, BUSY), way === "a bank" ? 1 : 0, what);
+      });
+    }
+  });
+}
+
+test("a click elsewhere at a talk's first two lines either leaves it up, to go on, or closes it for good; a logout ends it", async () => {
+  const closes = {};
+  for (const [name, talk] of Object.entries(TALKS)) for (const [way, press] of Object.entries({ ...X.CLICKS, "a logout": X.logout })) for (const line of [0, 1]) await each(async (t) => {
+    const f = await start(t, talk), what = `${name}, ${way} at ${line}`;
+    if (line) await goOnWith(f, talk[2]);
+    if (!h.shown(f) || varbit(f, BUSY) === 1) return;
+    const answer = answerFor(f, talk[2]), before = state(f), words = text(f);
+    await press(f);
+    tick(f, 2);
+    const up = h.shown(f) !== null;
+    assert.equal(closes[way] ??= !up, !up, `${what}: as at every other line`);
+    if (up) assert.equal(text(f), words, what);
+    else {
+      const boxes = f.boxes.length;
+      if (way !== "a logout") await X.send(f, answer);
+      tick(f, 4);
+      assert.deepEqual([state(f), f.boxes.length], [before, boxes], what);
+    }
+    X.free(f, what);
+  });
+  assert.deepEqual(closes, { "a one-tile walk": true, Escape: true, "the run orb": true, "an emote": true, "a side tab": false, "a logout": true });
+});
+
+test("the stuffed dog is made with its recorded sound, and the needle and thread are kept", async (t) => {
+  const f = actor(t, { stage: 60, at: X.GOBLINS, items: [I.GRAIN, I.BEAR_FUR, I.NEEDLE, I.THREAD] });
+  await combine(f, I.GRAIN, I.BEAR_FUR);
+  await choose(f, "Yes.");
+  assert.deepEqual([h.stage(f), ...[I.STUFFED_DOG, I.NEEDLE, I.THREAD, I.GRAIN, I.BEAR_FUR].map((id) => pack(f, id))], [65, 1, 1, 1, 0, 0]);
+  assert.ok(f.log.some(([, kind, id]) => kind === "synth" && id === 2592));
+});
+
+/** At the menu of a craft: grain on this fur, with whatever else is carried. */
+const craft = async (t, fur, more = []) => {
+  const f = actor(t, { stage: 60, at: X.GOBLINS, items: [I.GRAIN, fur, I.NEEDLE, I.THREAD, ...more] });
+  await combine(f, I.GRAIN, fur);
+  assert.ok(h.MultiChatboxPrompt.getPending(f.player), "its menu");
+  return f;
+};
+const items = (f) => f.player.getInventory().getItems().map((item) => item?.getId() ?? -1).join();
+
+test("a craft's menu that is over makes nothing: both menus, each pick, whatever ended it", async () => {
+  const menus = [["BEAR_FUR", ["Yes.", "No."]], ["FOX_FUR", ["Stuffed dog.", "Small meat pouch."]]];
+  const ways = { ...AWAY, ...Object.fromEntries([...Object.entries(CHATS), ...Object.entries(WINDOWS)].map(([kind, [show]]) => [kind, show])) };
+  for (const [fur, picks] of menus) for (const pick of picks) for (const [way, leave] of Object.entries(ways)) for (const wait of [0, 4]) await each(async (t) => {
+    const f = await craft(t, I[fur]), stale = answerFor(f, [pick]), what = `${fur} "${pick}" ${way}, ${wait} ticks on`;
+    await leave(f);
+    tick(f, wait); // 4: a forced move has landed. A death takes some of the pack
+    const before = items(f);
+    await X.send(f, stale);
+    tick(f, 4);
+    if (way !== "a death") assert.equal(items(f), before, what);
+    assert.deepEqual([I.STUFFED_DOG, I.SMALL_MEAT_POUCH].map((id) => pack(f, id)), [0, 0], what);
+    assert.equal(h.stage(f), 60, what);
+  });
+});
+
+test("a craft uses the very grain and fur that were clicked, or nothing", async () => {
+  // The bear's fur went while its menu was up; an ordinary one is carried too.
+  for (const gone of ["BEAR_FUR", "GRAIN"]) await each(async (t) => {
+    const f = await craft(t, I.BEAR_FUR, [I.FUR, I.GRAIN]);
+    f.player.getInventory().deleteAtSlot(gone === "GRAIN" ? 0 : 1, 1);
+    const before = items(f);
+    await choose(f, "Yes.");
+    assert.equal(items(f), before, gone);
+    assert.equal(h.stage(f), 60);
+  });
+  await each(async (t) => {
+    const f = await craft(t, I.BEAR_FUR, [I.FUR, I.GRAIN]);
+    await choose(f, "Yes.");
+    assert.deepEqual([I.STUFFED_DOG, I.BEAR_FUR, I.FUR, I.GRAIN].map((id) => pack(f, id)), [1, 0, 1, 1]);
+  });
+});

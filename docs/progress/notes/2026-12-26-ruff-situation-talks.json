@@ -1,0 +1,7 @@
+{
+  "item": "Quests/A Ruff Situation",
+  "note": "2026-12-26, branch review/ruff-situation-r2: A talk, a menu or a last box of the quest ends when its player is taken away or another chat or window opens, and what is still on screen does nothing then (ours: no public recording). The stuffed dog and the fox fur pouch are made of the very items that were clicked, or not at all. No status change.",
+  "implementedIn": [
+    "server/plugins/quests/ruff/Talk.ARuffSituation.js"
+  ]
+}
