@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Cold War",
+  "note": "2026-12-26, branch fix/cold-war-rsprox-parity: Larry's boat sails as recorded, both ways: the ship at sea with song 147, jingle 171 and its moving model, and from the zoo as well once the suit is shown, after one of his stories (rsprox.com 300c2e36841f43ea9c1ae44288bc0a0e t1485-1503, 6ea42b7da4a64bd783eba09f208e19a3 t3729-3740 and t4768-4786, normal worlds). A passenger who dies on it leaves their grave on the quay (ours). Verified by server/tests/cold-war-recordings.test.cjs and transport-last-clicks.test.cjs. Task statuses unchanged.",
+  "implementedIn": [
+    "server/tests/cold-war-recordings.test.cjs"
+  ]
+}

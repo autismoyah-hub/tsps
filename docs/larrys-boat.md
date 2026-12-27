@@ -29,9 +29,20 @@ route plays this in the `larry_weiss` style, with its own message, direction and
 `"sounds": false`. The trip does not depend on the game mode; no recording of it from a normal world,
 or from a later revision, was found.
 
+The Iceberg trips are recorded in normal worlds, both ways (rsprox.com `300c2e36841f43ea9c1ae44288bc0a0e` t1492-1503 and
+`6ea42b7da4a64bd783eba09f208e19a3` t3729-3740, revision 243). Counted from the fade out:
+
+- +2: the temporary ship, song 147 (Silence), jingle 171 for 4,200 ms and `peng_ship_journey` with its model playing
+  `peng_map_interface_outward` to the Iceberg or `peng_map_interface_return` to Rellekka;
+- +9 (+10 in one): the landing;
+- a tick or two later: the fade in.
+
+The routes are `larry-iceberg` and `iceberg-rellekka`, in the `larry_iceberg` style. Cold War sends its own crossings through them.
+
 A death on the way, in either direction, ends the trip: the overlay and message box close, the side tabs
 and controls come back, and the respawn decides where the player is. The other ferries do the same. This
-is ours: no recording shows a death on a ferry.
+is ours: no recording shows a death on a ferry. On the Iceberg trips the grave is left on the quay the passenger set off from, and
+one moved off the ship by something else stays where that put them.
 
 The [Rellekka Wiki page](https://oldschool.runescape.wiki/w/Rellekka) describes this boat below
 Weiss as a route to the dock north-east of Rellekka. The return handoff is independent of Cold
@@ -39,4 +50,5 @@ War progression and goes through `ferries:travel`, including its travel guards a
 
 The [Rellekka Wiki page](https://oldschool.runescape.wiki/w/Rellekka) also identifies the boat
 east of the village as the route to the Iceberg. Before the multi-loc changes, its Travel option
-uses the existing Iceberg landing. No normal-world recording of this particular option was found.
+uses the existing Iceberg landing. No normal-world recording of this particular option was found; it has the recorded trip's
+song, jingle and model as well.

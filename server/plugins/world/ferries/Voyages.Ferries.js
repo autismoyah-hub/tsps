@@ -49,6 +49,8 @@ const LARRY_ROW_SOUND = 2841;
 const LARRY_WEISS_SONG = 203;
 const SEA_SONG = 147;
 const SEA_JINGLE = 171;
+/** The jingle's length as recorded with Larry's boat. */
+const LARRY_JINGLE_MS = 4200;
 const MINIMAP_STATE_VARBIT = "minimap_state";
 const MINIMAP_OFF = 2;
 const BUSY_VARBIT = "busy";
@@ -79,7 +81,8 @@ function shipClass() {
     postLeave(mobile, logout) {
       if (mobile === this.owner) {
         TaskManager.cancelTasks(this);
-        if (Common.travelling(mobile)) this.land(logout);
+        // Moved off a ship that has a `quay` by something else, they stay where that put them.
+        if (Common.travelling(mobile)) !logout && this.quay ? Common.trips.get(mobile).abandon() : this.land(logout);
       }
       super.postLeave(mobile, logout);
     }
@@ -197,6 +200,12 @@ function abandon(player, pending, restore) {
   restore?.();
 }
 
+/** A passenger who dies on a ship that has a `quay` leaves their grave there: the ship is gone once they are. */
+function graveAtQuay(request) {
+  const quay = ShipAtSea && request.player?.getPrivateArea?.() instanceof ShipAtSea ? request.player.getPrivateArea().quay : null;
+  if (quay) request.tile = { x: quay.getX(), y: quay.getY(), z: quay.getZ() };
+}
+
 /** Puts the player on the ship at sea with a modal over it; `land` brings them ashore. `onEnd` runs however it ends. */
 function boardShip(player, trip, modal, onLand, onEnd) {
   const Ship = shipClass();
@@ -215,9 +224,11 @@ function boardShip(player, trip, modal, onLand, onEnd) {
     onLand?.();
   };
   const ship = new Ship(player, land);
+  ship.quay = trip.quay ?? null;
   player.getDialogueManager().reset();
   hold(player, true);
-  player.moveTo(ship.tile(0, 0, 0));
+  const deck = ship.tile(0, 0, 0);
+  player.moveTo(deck);
   ship.enter(player);
   modal();
   closeShipTabs(player);
@@ -230,6 +241,7 @@ function boardShip(player, trip, modal, onLand, onEnd) {
   }) };
   Common.begin(player, pending);
   Common.core.TaskManager.submit(new Common.core.CountdownTask(ship, trip.ticks, () => {
+    if (ship.quay && !player.getLocation().equals(deck)) return pending.abandon();
     land(false);
     ship.leave(player, false);
   }));
@@ -429,13 +441,18 @@ function larryVoyage(player, trip, weiss) {
   }
   Common.later(player, 2, () => {
     if (!isCurrent(player, pending)) return;
+    if (trip.quay && !player.getLocation().equals(trip.quay)) return pending.abandon();
     boardShip(player, trip, () => {
       if (weiss) {
         if (journeyVarp != null) out.sendConfig(journeyVarp, trip.journey ?? -1);
         out.sendSubInterface(OVERLAY_ATMOSPHERE_UID, CacheDefinitions.getInterfaceId("my2arm_boatride"), 1);
       } else {
+        // Both ways at sea in silence but for the short jingle, the boat moving over the map (rsprox.com 300c2e36 t1494,
+        // 6ea42b7d t3731 and t4778).
+        out.sendSong(SEA_SONG).sendJingle(SEA_JINGLE, LARRY_JINGLE_MS);
         out.sendInterfaceScript(MAIN_MODAL_OPEN, [0, 0]);
         out.sendInterface(CacheDefinitions.getInterfaceId("peng_ship_journey"));
+        out.sendInterfaceAnimation(CacheDefinitions.getComponentId("peng_ship_journey:misc_shipmodel"), CacheDefinitions.getSeqId(trip.seq));
       }
     }, () => {
       Common.later(player, 1, () => {
@@ -445,7 +462,9 @@ function larryVoyage(player, trip, weiss) {
           closeOverlay(player);
           return;
         }
-        fade(player, false);
+        const lifted = fade(player, false);
+        // Gone two ticks on (rsprox.com 300c2e36 t1503-1505, 6ea42b7d t3740-3742).
+        if (!weiss) Common.later(player, 2, () => out.closeSubInterfaceMount(lifted));
         if (weiss) player.getDialogueManager().startDialogues(new DialogueChainBuilder()
           .add(new StatementDialogue(0, voyageText)));
       });
@@ -457,7 +476,7 @@ function larryVoyage(player, trip, weiss) {
 }
 
 function larryWeiss(player, trip) { larryVoyage(player, trip, true); }
-function larryIceberg(player, trip) { larryVoyage(player, trip, false); }
+function larryIceberg(player, trip) { larryVoyage(player, { ...trip, quay: player.getLocation().clone() }, false); }
 
 const STYLES = { larry_weiss: larryWeiss, larry_iceberg: larryIceberg, ship_journey: shipJourney, longship, galleon, fade: fadeTrip, rowing };
 
@@ -504,4 +523,4 @@ function landEveryone() {
   for (const [player, trip] of [...Common.trips]) trip.land?.(true);
 }
 
-module.exports = { travel, canGo, landNow, abandonNow, landEveryone, STYLES };
+module.exports = { travel, canGo, graveAtQuay, landNow, abandonNow, landEveryone, STYLES };

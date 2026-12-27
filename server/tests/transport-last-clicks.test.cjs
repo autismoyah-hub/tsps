@@ -100,8 +100,8 @@ const TRIPS = {
   "Goblin Village": { npc: [11398, 2704, 5364, 0], at: [2704, 5363, 0], op: "Talk-to", stages: { another_slice_of_ham: 4, land_of_the_goblins: 0 }, with: zanik, picks: [], to: [2960, 3502, 0] },
   "Goblin Village again": { npc: [11398, 2704, 5364, 0], at: [2704, 5363, 0], op: "Talk-to", stages: { another_slice_of_ham: 5, land_of_the_goblins: 0 }, with: zanik, picks: [], to: [2960, 3502, 0] },
   "Betty's shop": { npc: [881, 2588, 3087, 0], at: [2588, 3086, 0], op: "Talk-to", stages: { hand_in_the_sand: 70 }, items: [VIAL, MAGICAL_ORB], picks: [/sandy problem/, "Can you help me more?", /^Yes/], item: [VIAL, 1], to: [3014, 3259, 0] },
-  "iceberg": { npc: [828, 2707, 3734, 0], at: [2707, 3733, 0], op: "Talk-to", picks: [/iceberg/] },
-  "Rellekka from the iceberg": { npc: [829, 2661, 3990, 1], at: [2661, 3989, 1], op: "Talk-to", picks: [/Rellekka/] },
+  "iceberg": { ship: true, npc: [828, 2707, 3734, 0], at: [2707, 3733, 0], op: "Talk-to", picks: [/iceberg/] },
+  "Rellekka from the iceberg": { ship: true, npc: [829, 2661, 3990, 1], at: [2661, 3989, 1], op: "Talk-to", picks: [/Rellekka/] },
   "iceberg from the zoo": { npc: [827, 2597, 3266, 0], at: [2597, 3265, 0], op: "Talk-to", stages: { cold_war: 5 }, items: [...Array(10).fill(OAK_PLANK), HAMMER], with: (f) => f.player.getInventory().adds(STEEL_NAILS, 10), picks: [/^Yes, I have/, "Yes"] },
   "Crash Island": { npc: [1446, 2649, 4517, 0], at: [2649, 4516, 0], op: "Talk-to", picks: [/^Yes/], to: [2893, 2727, 0] },
   "stronghold from Crash Island": { npc: [1446, 2893, 2728, 0], at: [2893, 2727, 0], op: "Talk-to", picks: [/return|kingdom/], to: [2395, 3500, 0] },
@@ -129,7 +129,7 @@ const TRIPS = {
   "Gujuo": { npc: [3956, 2862, 2927, 0], at: [2862, 2926, 0], op: "Talk-to", stages: { legends_quest: 4 }, picks: [/attract/, /lost/, /^Yes/], to: [2865, 2941, 0] },
   "Eluned": { npc: [7780, 2289, 3146, 0], at: [2289, 3147, 0], op: "Talk-to", stages: { mournings_end_part_i: 0 }, with: skilled, picks: ["I'm ready.", "Yes."], to: [2352, 3170, 0] },
   "zoo from the farm": { npc: [1980, 3212, 3263, 0], at: [3212, 3262, 0], op: "Talk-to", stages: { cold_war: 50 }, picks: ["Yes"], to: [2595, 3266, 0] },
-  "iceberg, the hide unfinished": { npc: [828, 2707, 3734, 0], at: [2707, 3733, 0], op: "Talk-to", stages: { cold_war: 5 }, attributes: { "cold-war:hide": 1 }, picks: ["Yes"] },
+  "iceberg, the hide unfinished": { ship: true, npc: [828, 2707, 3734, 0], at: [2707, 3733, 0], op: "Talk-to", stages: { cold_war: 5 }, attributes: { "cold-war:hide": 1 }, picks: ["Yes"] },
   "Fishing Colony": { npc: [1783, 2991, 3269, 0], at: [2991, 3268, 0], op: "Talk-to", stages: { swan_song: 120 }, items: [POT, POT_LID],
     attributes: { "quest.swan_song.bones-given": 7, "quest.swan_song.crafter-told": 1 }, picks: [/spoken to the master crafter/], once: true },
   "Lletya from the valley": { npc: [8897, 3051, 4486, 0], at: [3051, 4485, 0], op: "Talk-to", stages: { song_of_the_elves: 120 }, attributes: { "quest.song_of_the_elves.valley-figure": true }, picks: ["Beautiful."], to: [2353, 3172, 0] },
@@ -180,7 +180,7 @@ const ONE_CLICK = {
   "Ferryman Nathwood": { npc: [10611, 3148, 2843, 0], at: [3148, 2842, 0], op: "Ferry" },
   "Sorceress's apprentice, Teleport": { npc: [1808, 3321, 3139, 0], at: [3321, 3138, 0], op: "Teleport", attributes: { "sorceress-s-garden:teleported": true } },
   "Cyreg Paddlehorn": { npc: [5046, 3521, 3284, 0], at: [3521, 3283, 0], op: "Travel" },
-  "Larry, to the iceberg": { npc: [828, 2706, 3734, 0], at: [2706, 3733, 0], op: "Travel" },
+  "Larry, to the iceberg": { ship: true, npc: [828, 2706, 3734, 0], at: [2706, 3733, 0], op: "Travel" },
   "Bill Teach, Travel": { npc: [4016, 3683, 2948, 1], at: [3683, 2947, 1], op: "Travel" },
   "Bill Teach, Return-Home": { npc: [4014, 1816, 4833, 1], at: [1815, 4833, 1], op: "Return-Home", stages: { cabin_fever: 3 }, picks: [/back now/] },
   "Elkoy, Follow": { npc: [4968, 2514, 3159, 0], at: [2514, 3160, 0], op: "Follow" },
@@ -264,6 +264,7 @@ async function click(f, trip, before = () => {}) {
     if (!line && !showing(f)) { idle++; h.tick(f); continue; }
     idle = 0;
     if (before(clicks) === false) return clicks;
+    if (!showing(f)) return clicks; // the talk ended by itself as its player was moved from it
     clicks++;
     if (!line && picks.length) { await f.connection.dispatch([picks.shift()()]); h.tick(f); continue; }
     if (line?.who !== "menu") { if (line) await h.continueLine(f); else h.tick(f); continue; }
@@ -339,6 +340,8 @@ for (const [name, trip] of Object.entries(TRIPS)) {
 // A player who dies on the way stays where they fell: the trip neither lands nor pulls them back later.
 const VALUABLES = [1127, 1079, 1163, 1201, 1333];
 const RESPAWN_TICKS = 60;
+/** Private copies of the map lie from this x on. */
+const COPY_X = 6400;
 
 /** Whether all the death left, in a grave or on the ground, is where the player fell, or as near as there is room for a grave. */
 function leftWhere(f, [x, y, z]) {
@@ -379,6 +382,7 @@ for (const [name, trip] of Object.entries({ ...TRIPS, ...ONE_CLICK })) {
     const plain = traveller(t, trip);
     plain.lastClick = clicks;
     let was = place(plain).join(), landed = 0;
+    const quay = place(plain);
     await ride(plain, trip, (n) => {
       if (place(plain).join() !== was) [was, landed] = [place(plain).join(), n];
     });
@@ -402,7 +406,8 @@ for (const [name, trip] of Object.entries({ ...TRIPS, ...ONE_CLICK })) {
         } else if (fell && !respawned && !f.player.isDyingReturn()) respawned = place(f).join();
         else if (fell && place(f).join() !== (respawned ?? fell)) moves.push([n, place(f).join()]);
       });
-      const there = leftWhere(f, fell.split(",").map(Number));
+      // A `ship` is the passenger's alone and goes with them: the grave is on the quay they left.
+      const there = leftWhere(f, trip.ship && Number(fell.split(",")[0]) >= COPY_X ? quay : fell.split(",").map(Number));
       if (!respawned || moves.length || !there) failed.push(`${death}: fell ${fell}, ${moves.length ? "moved " + moves[0].join(" ") : "stayed"}, respawned ${respawned}${there ? "" : ", items elsewhere"}`);
     }
     assert.deepEqual(failed, []);

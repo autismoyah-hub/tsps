@@ -4,9 +4,7 @@
  *
  * - Larry's teleports (zoo to iceberg t272-283, Lumbridge to zoo, iceberg to zoo is refused live): fade out, the move
  *   three ticks later, fade in.
- * - The boats (21175 on the iceberg t519, 21177 and Larry's "Do you want to use the boat?" at Rellekka t340): fade
- *   out, two ticks later the ship journey (505 peng_ship_journey) over the black screen, seven ticks later the landing
- *   (iceberg 2660,3989,1; Rellekka 2706,3735,0), fade in three ticks after.
+ * - The boats (21175 on the iceberg, 21177 and Larry at Rellekka and the zoo): the ferries' voyage with Larry's boat.
  * - The observation (t397-433, replayed at t448-473): fade out, three ticks later a copy of the iceberg with the player
  *   on 2667,3989,1 and the two cutscene penguins (832) walking in from 2672,3996 and 2660,3996 to meet at
  *   2667,3996 and 2665,3996; the camera at 2666,3992 (height 275, rates 90) looking at 2666,4007 (225); the
@@ -27,6 +25,7 @@
  */
 const { createQuestScenes } = require("../QuestScenes");
 const { aboard, onTheWay } = require("../../world/Landing");
+const { tileOf } = require("../../world/LastClick");
 
 const EXIT_ATTRIBUTE = "cold-war:scene-exit";
 const FADE_TICKS = 3;
@@ -135,24 +134,9 @@ module.exports = function createColdWarScenes(api, ids) {
     }, { after: () => landed && after?.() });
   }
 
-  /** A boat (t340-354, t519-536): the ship journey over the black screen for seven ticks. */
-  function sail(player, toIceberg, after) {
-    const stillAboard = aboard(player);
-    Scenes.controls(player, true);
-    Scenes.fade(player, true);
-    Scenes.later(player, 2, () => {
-      player.getPacketSender().sendInterface(IF.SHIP_JOURNEY);
-      Scenes.later(player, 7, () => {
-        player.getPacketSender().sendInterfaceRemoval();
-        const landed = stillAboard();
-        if (landed) player.moveTo(toLocation(toIceberg ? ICEBERG : RELLEKKA));
-        Scenes.later(player, FADE_TICKS, () => {
-          Scenes.fade(player, false);
-          Scenes.controls(player, false);
-          if (landed) after?.();
-        });
-      });
-    });
+  /** A boat, by the ferries' own voyage (Voyages.Ferries.js). */
+  function sail(player, toIceberg) {
+    api.emitCustomEvent("ferries:travel", { player, from: tileOf(player), route: toIceberg ? "larry-iceberg" : "iceberg-rellekka", handled: false });
   }
 
   function cinematic(scene, player, [move, look, rates, lookRates]) {

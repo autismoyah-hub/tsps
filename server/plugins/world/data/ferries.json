@@ -3,7 +3,8 @@
   "routes": {
     "larry-weiss": { "style": "larry_weiss", "ticks": 9, "to": [2849, 3968, 0] },
     "larry-rellekka": { "style": "larry_weiss", "ticks": 9, "to": [2706, 3735, 0], "message": "You navigate Larry's boat back to Rellekka...", "journey": -2, "sounds": false },
-    "larry-iceberg": { "style": "larry_iceberg", "ticks": 7, "to": [2660, 3989, 1] },
+    "larry-iceberg": { "style": "larry_iceberg", "ticks": 7, "seq": "peng_map_interface_outward", "to": [2660, 3989, 1] },
+    "iceberg-rellekka": { "style": "larry_iceberg", "ticks": 7, "seq": "peng_map_interface_return", "to": [2706, 3735, 0] },
     "barnaby-ardougne": { "style": "fade", "teleport": 3, "fadeIn": 4, "close": 7, "sea": true, "message": { "at": 3, "text": "You board the ship and sail to Ardougne." }, "to": [2683, 3263, 1] },
     "barnaby-brimhaven": { "style": "fade", "teleport": 3, "fadeIn": 4, "close": 7, "sea": true, "message": { "at": 3, "text": "You board the ship and sail to Brimhaven." }, "to": [2775, 3233, 1] },
     "barnaby-rimmington": { "style": "fade", "teleport": 3, "fadeIn": 4, "close": 7, "sea": true, "message": { "at": 3, "text": "You board the ship and sail to Rimmington." }, "to": [2916, 3225, 0] },

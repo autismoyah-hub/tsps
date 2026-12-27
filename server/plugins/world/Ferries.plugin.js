@@ -43,6 +43,7 @@ module.exports = {
     api.onPlayerLogout(Voyages.landNow);
     api.onServerShutdown(Voyages.landEveryone);
     api.onCustomEvent("player:death-began", Voyages.abandonNow);
+    api.onCustomEvent("gravestones:grave-location", Voyages.graveAtQuay);
     Routes.attach(api);
     Andras.attach(api);
     Kathy.attach(api);
