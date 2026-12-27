@@ -47,8 +47,8 @@ house."), and a Hespori fight A Thorn in My Side while it lasts. A world area: D
 In Between once Between a Rock... is done.
 
 Area changes and their unlocks wait while `music:hold` is true or any `PlayerSession.holdAreaMusic()` token remains outstanding.
-Only tokens also defer Area and Shuffle expiry and queued starts, and suppress the current-track resend before a jingle.
-The jingle itself and explicit songs still play. Each caller must run its own idempotent release on every exit.
+Tokens also defer Area and Shuffle expiry, queued starts, volume restarts and jingle resumes.
+The server still sends jingles and explicit songs. Each caller must run its own idempotent release on every exit.
 
 Content in an instance or private area gives its music through `getMusicTrack`, not `sendSong`.
 On entry, the session plays the music area of the tile under the player (the copied tile in an
@@ -207,11 +207,12 @@ do so too. Fades a plugin names are kept.
 
 Live sends silence with all four fades 0 on the same tick before a jingle (40,277 of 40,282), and the
 song again later, without fades: 235/04294 has both at tick 17595 and the song back at 17602. Ours, a
-known difference: `sendJingle(id)` sends the session's current track
-(`PlayerSession.getCurrentMusicTrack()`) with zero fades before the jingle. The client cuts the track,
-plays the jingle and resumes the track itself when the jingle ends; a song packet that arrives meanwhile
-is the track to resume. After a plugin's own silence the next song still starts without fades. The jingle
-packet's 24-bit length field is left as the old callers pass it; the client no longer reads it.
+known difference, normally sends the current selection with zero fades before the jingle when one exists.
+With a token, we chose to send zero-fade silence instead and queue the selection for the first flush
+after the last release. A replacement song, explicit silence or expiry supersedes it. A resume uses
+zero fades and keeps the original end tick. With no current selection only the jingle goes out.
+After a plugin's own silence the next ordinary song still starts without fades on the unheld path.
+The jingle packet keeps the caller's 24-bit length field.
 
 When the music volume varp (168) rises from 0, live sends track 147 (silence) with zero fades on that
 tick and the area track with zero fades on the next (17 captured sessions), so the track starts over;

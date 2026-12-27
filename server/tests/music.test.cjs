@@ -598,7 +598,8 @@ test('only an accepted unheld jingle prelude is accounted for, including under t
   const release = session.holdAreaMusic();
   session.channel.isOpen = () => true;
   player.getPacketSender().sendJingle(90);
-  assert.deepEqual(await songs(101), []);
+  assert.deepEqual(await songs(101), [[147, 0, 0, 0, 0]]);
+  assert.deepEqual(notes.mock.calls.map(call => call.arguments), [[track], [147, track]]);
   release();
 });
 
@@ -1396,8 +1397,8 @@ for (const [mode, name] of [[0, 'Area'], [1, 'Shuffle']]) {
       const release = session.holdAreaMusic();
       if (!queued) {
         player.getPacketSender().sendJingle(90);
-        assert.deepEqual(session.pendingPackets.map(packet => packet[0]), [132]);
-        assert.deepEqual(await songs(end), []);
+        assert.deepEqual(session.pendingPackets.map(packet => packet[0]), [133, 132]);
+        assert.deepEqual(await songs(end), [147]);
       }
       assert.deepEqual(await songs(end + 2), []);
       release();
@@ -1408,6 +1409,54 @@ for (const [mode, name] of [[0, 'Area'], [1, 'Shuffle']]) {
       assert.ok(Progress.isUnlocked(player, next[0]));
     });
   }
+}
+
+test('a held jingle sends silence, then resumes the unchanged track once without moving its end', async t => {
+  const { player, session, songs } = await musicSession(t, 'heldjingle', new Location(1310, 10205, 0));
+  const [track] = await songs(100);
+  const end = session.musicTrackEndsAt;
+  const first = session.holdAreaMusic();
+  const last = session.holdAreaMusic();
+  player.getPacketSender().sendJingle(90, 4718);
+  const { encodePlaySong, encodePlayJingle, SONG_NO_FADES } = require('../dist/net/protocol/ClientProtocol');
+  assert.deepEqual(session.pendingPackets, [encodePlaySong(147, SONG_NO_FADES), encodePlayJingle(90, 4718)]);
+  await Promise.resolve();
+  for (let tick = 101; tick <= 112; tick++) assert.deepEqual(await songs(tick), []);
+  first();
+  first();
+  assert.deepEqual(await songs(113), []);
+  last();
+  assert.deepEqual(await songs(114), [track]);
+  assert.equal(session.musicTrackEndsAt, end);
+  for (let tick = 115; tick <= 134; tick++) assert.deepEqual(await songs(tick), []);
+});
+
+for (const change of ['area', 'song', 'silence', 'expiry']) {
+  test('a held jingle yields to ' + change, async t => {
+    const { player, session, songs, core } = await musicSession(t, 'j' + change, new Location(1310, 10205, 0));
+    const [track] = await songs(100);
+    const end = session.musicTrackEndsAt;
+    const release = session.holdAreaMusic();
+    player.getPacketSender().sendJingle(90);
+    assert.deepEqual(await songs(101), [147]);
+    if (change === 'area') player.setLocation(new Location(3222, 3218, 0));
+    if (change === 'song') player.getPacketSender().sendSong(750);
+    if (change === 'silence') session.silenceMusic();
+    const tick = change === 'expiry' ? end : 102;
+    assert.deepEqual(await songs(tick), change === 'song' ? [750] : change === 'silence' ? [147] : []);
+    release();
+    const next = await songs(tick + 1);
+    if (change === 'area') {
+      assert.equal(next.length, 1);
+      assert.ok(core.Music.tracksAt(3222, 3218, 0).includes(next[0]));
+    } else {
+      assert.deepEqual(next, change === 'expiry' ? [147] : []);
+    }
+    assert.deepEqual(await songs(tick + 2), []);
+    const after = await songs(tick + 3);
+    assert.equal(after.length, change === 'expiry' ? 1 : 0);
+    assert.ok(!after.includes(track));
+  });
 }
 
 test('a token delays the area change and its unlocks until the last release', async t => {

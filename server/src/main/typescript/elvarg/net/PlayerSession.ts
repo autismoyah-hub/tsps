@@ -220,6 +220,7 @@ export class PlayerSession {
     return !!this.areaMusicHolds?.size || (scope === "area" && this.player?.getAttribute?.(PlayerSession.MUSIC_HOLD_ATTRIBUTE) === true);
   }
 
+  private pendingJingleTrack = -1;
   private pendingVolumeRestart?: () => void;
 
   /** A due restart waits for the first free flush, after any new area has selected its song. */
@@ -301,7 +302,8 @@ export class PlayerSession {
    * silence, does not undo it, as the song after such a jingle starts at once (rsprox 227/01858 ticks 13440 and 13474).
    * When the track ends does not change.
    */
-  public noteJingleTrack(track: number): void {
+  public noteJingleTrack(track: number, resume = -1): void {
+    this.pendingJingleTrack = resume === Music.SILENCE_TRACK ? -1 : resume;
     if (track === Music.SILENCE_TRACK) this.lastSongSent = track;
   }
 
@@ -310,6 +312,7 @@ export class PlayerSession {
    * next area change; the area track sent again from its start (the volume restart) runs anew.
    */
   public noteSongSent(track: number): void {
+    this.pendingJingleTrack = -1;
     this.pendingVolumeRestart = undefined;
     this.lastSongSent = track;
     if (this.startingAreaTrack) return;
@@ -731,6 +734,17 @@ export class PlayerSession {
         const restart = this.pendingVolumeRestart;
         this.pendingVolumeRestart = undefined;
         restart();
+      }
+      // Selection, explicit songs and expiry take priority. A jingle never resets the area's deadline.
+      if (this.pendingJingleTrack >= 0 && !this.isAreaMusicHeld("jingle")) {
+        const track = this.pendingJingleTrack;
+        const expired = timed && this.musicTrackEndsAt >= 0 && tick >= this.musicTrackEndsAt;
+        if (expired || track !== this.lastMusicTrack || player.getSession() !== this) {
+          this.pendingJingleTrack = -1;
+        } else if (this.sendClientPacket(encodePlaySong(track, SONG_NO_FADES))) {
+          this.lastSongSent = track;
+          this.pendingJingleTrack = -1;
+        }
       }
     });
     if (!this.isBinaryChannelOpen()) return;
