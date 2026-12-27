@@ -67,6 +67,7 @@ cache's NPCs 16491 and 16492 turn on the quest's varbit.
 | The first puppy | 2 | 2 | 3 | 5 | 6 | A t2521, B t860 |
 | The outlaws | 2 | 3 | 3 | 5 | 6 | A t3104, B t1423 |
 | The third puppy | 2 | 2 | 2 | 2 | 3 | A t3238, B t1525 |
+| The shelter | 2 | 2 | 3 | 5 | 7 | A t3303, B t1591 |
 
 With its actors a scene sets the minimap, cutscene and busy varbits, field of view 4606, draw distance 18141, roofs 17775 and the area
 sounds' varps 5588 and 5589, and puts them back with the real map (busy with the light).
@@ -80,10 +81,15 @@ From the third puppy the player is put at 3136,3475 (A t3257, B t1544) and takes
 | --- | --- | --- | --- |
 | the first puppy | A t2585, B t922 | A t2587, B t924 | A t2587, B t925 |
 | the third puppy | A t3257, B t1544 | A t3259, B t1546 | A t3259, B t1547 |
+| the last word | A t3475, B t1759 | A t3477, B t1761 | A t3477, B t1762 |
 
 So a puppy's next line is six ticks after it is in the pack in A and seven in B. No light comes before the client reports its map
 built (`map_build_complete`); that it waits for this is our reading of three places in two recordings. This server builds no map
 here, so it lights up after two ticks, the least seen.
+
+After Chase's last line the client has the quest done at once, and the reward and scroll come two ticks after the light: six ticks after the
+line in A (t3473 to t3479), seven in B (t1757 to t1764). Live takes the quest off the list of recent quests in progress with that
+first varbit (A t3473, B t1757); here `Recent.QuestRuntime` sees the saved stage, which changes with the reward.
 
 **Ours, with no public recording:**
 
@@ -95,8 +101,10 @@ here, so it lights up after two ticks, the least seen.
 - Any way out of a scene. It ends as a talk does; clicks do not end it. The quest is left where its dog takes it up again.
 - How often she barks for a player who stays away: every 12 ticks.
 - A full pack: the puppy stays, and the scene plays again.
+- A last scene cut short after the last line: the reward at once, and the scroll when nothing else is open.
 
 **Not sent:** clientscripts 5931 and 4871.
+Nor 917, which comes with the scroll (A t3479, B t1764).
 The scenes play on the real map's tiles, in an area of the player's own, where live plays them in a copy of the map.
 
 ## Runs

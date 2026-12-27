@@ -1,0 +1,5 @@
+{
+  "item": "Quests/A Ruff Situation",
+  "note": "2026-12-26, branch review/ruff-situation-r2: The shelter's scene has the recorded ticks, tiles, camera, animations and sounds, and the reward and scroll come after the light. Cut short after the last line, the reward comes at once and the scroll when nothing else is open (ours). No status change.",
+  "implementedIn": []
+}
