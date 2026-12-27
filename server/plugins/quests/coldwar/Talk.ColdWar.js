@@ -10,6 +10,7 @@
 const { questStartMessage } = require("../QuestRuntime");
 const { STAGE, ATTRIBUTE } = require("./State.ColdWar");
 const { talkMaySetOff } = require("../../world/LastClick");
+const { ownsAnywhere } = require("../OwnedItems.Quests");
 
 const PAGE = "Cold War";
 const LARRY_PAGE = "Larry";
@@ -84,7 +85,10 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
   const { Equipment, Skill } = api.core;
   const { NPC, ITEM, LOC } = ids;
   const { Scenes } = scenes;
-  /** Players who heard a greeting's opening once (the capture's second try starts at "I better try..."). */
+  /**
+   * Players who got a greeting wrong: the capture's next try starts at "I better try...". One who only walked off from it hears
+   * the opening again (rsprox.com 6ea42b7d t5191-5202).
+   */
   const heardIntro = { zoo: new WeakSet(), sheep: new WeakSet(), kgp: new WeakSet() };
 
   const stage = (player) => state.getStage(player);
@@ -97,8 +101,8 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
     for (const [id, amount] of wanted) take(player, id, amount);
     return true;
   }
-  /** Carried, worn or in any bank tab. */
-  const owns = (player, id) => api.core.Bank.owns(player, id);
+  /** Carried, worn, banked, in a grave or on the ground as theirs. */
+  const owns = (player, id) => ownsAnywhere(api, player, id);
   const npcIdOf = (event) => event.npc?.getId?.() ?? event.npcId;
   const at = (event) => event.npc?.getLocation?.() ?? event.player.getLocation();
   const onIceberg = (location) => location.getZ() === 1 && location.getY() >= 3960 && location.getY() < 4100;
@@ -131,7 +135,7 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
   /** The way to the iceberg from where Larry stands: a teleport from the zoo and Lumbridge, the boat from Rellekka. */
   function toIceberg(event) {
     if (larryPlace(event) === "rellekka") scenes.sail(event.player, true);
-    else scenes.teleport(event.player, scenes.ICEBERG);
+    else larryTeleports(event.player, scenes.ICEBERG);
   }
 
   /** What Larry says as they board, one of his stories (rsprox.com 300c2e36 t1488, 6ea42b7d t4772). */
@@ -312,6 +316,24 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
     return talkLarryAway(event, value, place), true;
   }
 
+  /**
+   * Larry's teleport to the zoo, offered to a player who came by boat (peng_teleport_check 0: rsprox.com 300c2e36 t1553-1559,
+   * 6ea42b7d t4847-4854); after one of his teleports he is too tired for another (1: t1089).
+   */
+  function backToZoo(player) {
+    const tired = npcSays("I'm too tired to teleport again. You'll have to get back to the Zoo on your own.");
+    if (state.teleported(player)) return [tired];
+    return [menu("Are you ready to go to the Zoo?", [
+      { text: "Yes", steps: [trip(() => larryTeleports(player, scenes.ZOO))] },
+      { text: "No", steps: [tired] },
+    ])];
+  }
+
+  function larryTeleports(player, tile) {
+    state.setTeleported(player, true);
+    scenes.teleport(player, tile);
+  }
+
   function talkLarryIceberg(event, value) {
     const { player } = event;
     const hide = state.hide(player);
@@ -333,17 +355,15 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
     if (value === STAGE.PLAN) return play(event, "first-trip-to-the-iceberg-after-observing-the-penguins-speaking-to-larry-again-without-leaving");
     if (value === STAGE.BOOK) return suitCheck(event, false);
     if (value === STAGE.SUIT_SHOWN) {
-      // t1063-1089: no Yes/No live (the Wiki has one): the stage, then Larry is too tired to teleport.
       return play(event, "planning-the-infiltration-second-iceberg-visit", (steps) => {
         const index = steps.findIndex((step) => step?.type === "choice" && step.options?.[0]?.text === "Yes.");
-        return [...steps.slice(0, index), run(() => state.advance(player, STAGE.SUIT_SHOWN, STAGE.ZOO_TEST)),
-          npcSays("I'm too tired to teleport again. You'll have to get back to the Zoo on your own.")];
+        return [...steps.slice(0, index), run(() => state.advance(player, STAGE.SUIT_SHOWN, STAGE.ZOO_TEST)), ...backToZoo(player)];
       });
     }
     if (value < STAGE.OUTPOST_KNOWN) {
       // t1091: the Wiki's repeat line, then the capture's.
-      return play(event, "planning-the-infiltration-second-iceberg-visit-speaking-to-larry-again-without-leaving", (steps) => [...steps,
-        npcSays("I'm too tired to teleport again. You'll have to get back to the Zoo on your own.")]);
+      return play(event, "planning-the-infiltration-second-iceberg-visit-speaking-to-larry-again-without-leaving",
+        (steps) => [...steps, ...backToZoo(player)]);
     }
     if (value < STAGE.ID_NEEDED) return play(event, "entering-the-outpost-speaking-to-larry");
     if (value < STAGE.ENTRY) return play(event, "entering-the-outpost-asking-larry-about-an-id");
@@ -447,7 +467,7 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
           ? playerSays("The Lumbridge penguins won't talk to me without some stupid secret phrase. These penguins are crazy!") : step));
         if (atZoo) return lead;
         return [...lead, ...steps.slice(3), menu("Are you ready to go to the Zoo?", [
-          { text: "Yes", steps: [trip(() => scenes.teleport(player, scenes.ZOO))] },
+          { text: "Yes", steps: [trip(() => larryTeleports(player, scenes.ZOO))] },
           { text: "No", steps: [playerSays("No.")] },
         ])];
       });
@@ -484,9 +504,7 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
     if (scenes.inScene(player)) return true;
     if (suit.inSuit(player)) return growBack(event), true;
     if (value < STAGE.ZOO_TEST) return notNow(event), true;
-    if (larryPlace(event) === "zoo" && (value === STAGE.ZOO_TEST || value === STAGE.ZOO_GREETED) && !state.suitTold(player)) {
-      return zooStory(event), true;
-    }
+    // Straight into the suit, his story heard or not (300c2e36 t1566, 6ea42b7d t4863).
     return penguinTime(event), true;
   }
 
@@ -527,7 +545,6 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
       // A second try: the zoo opens at "I better try and get this greeting right." (t1262), the others at the tab.
       if (intro) lead = kind === "zoo" ? lead.slice(-1) : [];
       return [...lead, run(() => {
-        heardIntro[kind].add(player);
         listen(event, kind, lineSelect);
       }), END];
     }, PAGE, info.npc);
@@ -537,12 +554,16 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
     const { player } = event;
     const info = GREETINGS[kind];
     const branchOf = (id) => (steps) => branch(steps, id);
-    suit.beginGreeting(player, {
+    suit.beginGreeting(player, event.npc ?? null, {
       onRight: (progress) => play(event, info.variant, branchOf(progress === 1 ? info.first : info.second), PAGE, info.npc),
-      onWrong: () => play(event, info.variant, (steps) => (branch(steps, info.fail) ?? []).filter((step) => step?.type !== "message"), PAGE, info.npc),
+      onWrong: () => {
+        heardIntro[kind].add(player);
+        play(event, info.variant, (steps) => (branch(steps, info.fail) ?? []).filter((step) => step?.type !== "message"), PAGE, info.npc);
+      },
       onDone: () => {
         const [fromStage, toStage] = GREETING_STAGES[kind];
         state.advance(player, fromStage, toStage);
+        if (kind !== "sheep") state.setTeleported(player, false); // 300c2e36 t1647 and t3032, not t1901
         play(event, info.variant, (steps) => success(branch(steps, info.success) ?? []), PAGE, info.npc);
       },
     });
@@ -587,7 +608,6 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
     }
     if (value === STAGE.SHEEP_GREETED) {
       // t1749-1795: the phrase.
-      state.setPhraseAsked(player, true);
       play(event, "finding-the-outpost-asking-the-zoo-penguin-the-phrase", (steps) => [comrade, ...mapSteps(steps, (step) => {
         if (step.text === "Is it Rumpelstiltskin?") return undefined;
         if (step.player === "That was very careless of you, comrade. But it is your problem, not mine.") return [say("Penguin", step.player)];
@@ -599,7 +619,9 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
           state.advance(player, STAGE.SHEEP_GREETED, STAGE.PHRASE);
         })];
         if (step.type === "choice") {
-          return [{ ...step, options: step.options.map((option) => (option.text === "Is it Rumpelstiltskin?"
+          // Asked for the phrase as the menu comes up (300c2e36 t2265): Larry has something to say about it from here.
+          const asked = step.options.some((option) => option.text === "Is it Rumpelstiltskin?") ? [run(() => state.setPhraseAsked(player, true))] : [];
+          return [...asked, { ...step, options: step.options.map((option) => (option.text === "Is it Rumpelstiltskin?"
             ? { ...option, steps: [playerSays("Is it Rumpelstiltskin?"), ...option.steps] }
             : option.text === "Where is the outpost?" ? { ...option, steps: [playerSays("Where is the outpost?"), ...option.steps] } : option)) }];
         }

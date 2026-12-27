@@ -26,6 +26,7 @@ after(() => h.teardown());
 const at = (f) => { const l = f.player.getLocation(); return [l.getX(), l.getY(), l.getZ()]; };
 const quests = (f) => h.stage(f);
 const carried = (f, id) => f.player.getInventory().getAmount(id);
+const worn = (f) => f.player.getEquipment().getItems()[core.Equipment.CAPE_SLOT]?.getId() ?? -1;
 const inCopy = (f) => f.player.getPrivateArea() !== null;
 const blocked = (f) => f.player.getMovementQueue().isMovementBlocked();
 const CUTSCENE = 542;
@@ -343,6 +344,68 @@ test("a crusher sounds as it leaves its row and is back in silence two ticks lat
   const moves = seen.filter(([now, sounds], i) => i === 0 || now !== seen[i - 1][0] || sounds);
   const OUT = ["4054,4055,4055,4054", "2631,4053 2632,4056 2633,4053 2634,4056"], HOME = ["4053,4056,4056,4053", ""];
   assert.deepEqual(moves.slice(-3).map((move) => move.join("|")).sort(), [OUT, HOME, OUT].map((move) => move.join("|")).sort());
+});
+
+test("the zoo penguin's mission report opens as a scroll", (t) => {
+  // A t1721, B t1372, C t5016.
+  const f = actor(t, { stage: 45, tile: ZOO, carry: [[10597, 1]] });
+  h.PM.emitItemAction({ player: f.player, itemId: 10597, item: new core.Item(10597, 1), slot: 1, option: "Read", clickType: 1, handled: false });
+  assert.equal(f.player.getInterfaceId(), 220);
+  const line = (n) => core.CacheDefinitions.getComponentId(`messagescroll:messcroll${n}`);
+  const sent = new Map(f.calls.filter(({ name }) => name === "sendString").map(({ args: [text, component] }) => [component, text]));
+  assert.equal(sent.get(line(6)), "<col=000000>Codename:<col=800000> Pop");
+  assert.equal(sent.get(line(10)), "<col=000000>suggested.");
+  assert.equal(sent.get(line(11)), "");
+});
+
+// ------------------------------------------------------------------------------------------------- the greeting
+
+const GREETING_ON = 3308, EMOTE_CHAT = 3303;
+const varbit = (f, id) => f.player.getPacketSender().getVarbit(id);
+
+test("a greeting ends once the sheep is five tiles off, and the opening is said again", async (t) => {
+  // C t5182-5203.
+  const f = actor(t, { stage: 45, tile: [3197, 3264, 0], carry: [[SUIT, 1]] });
+  const farmer = h.spawn(f, LARRY.FARM, [3198, 3263, 0]);
+  await h.talk(f, farmer, 3);
+  await until(f, () => f.player.getNpcTransformationId() === PENGUIN);
+  const sheep = h.spawn(f, 731, [3198, 3265, 0]);
+  const opening = "I should probably do the secret handshake";
+  await h.talk(f, sheep, 3);
+  assert.ok(says(f, opening)());
+  await h.continueLine(f);
+  assert.equal(varbit(f, GREETING_ON), 1);
+  sheep.moveTo(f.player.getLocation().clone().add(4, 0));
+  h.ticks(f, 2);
+  assert.equal(varbit(f, GREETING_ON), 1);
+  sheep.moveTo(f.player.getLocation().clone().add(5, 0));
+  h.ticks(f, 2);
+  assert.equal(varbit(f, GREETING_ON), 0);
+  assert.equal(varbit(f, EMOTE_CHAT), 1, "kept, as live keeps it");
+  sheep.moveTo(f.player.getLocation().clone().add(1, 0));
+  await h.talk(f, sheep, 3);
+  assert.ok(says(f, opening)());
+});
+
+test("the spell fades over three held ticks, and a logout beside Larry keeps the suit on", async (t) => {
+  // rsprox.com 14ba9173e24f45968c4b0b0e266bf08c t35-38; C t5212 and 14ba9173 t0.
+  const f = actor(t, { stage: 45, tile: [3211, 3263, 0], carry: [[SUIT, 1]] });
+  await h.talk(f, h.spawn(f, LARRY.FARM, [3212, 3263, 0]), 3);
+  await until(f, () => f.player.getNpcTransformationId() === PENGUIN);
+  h.PM.emitPlayerLogout({ player: f.player, username: f.player.getUsername() });
+  assert.equal(worn(f), SUIT);
+  h.PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername(), isNewAccount: false });
+  assert.equal(f.player.getNpcTransformationId(), PENGUIN);
+  const from = f.tick;
+  f.player.moveTo(new core.Location(3211, 3230, 0));
+  assert.equal(blocked(f), true);
+  assert.equal(varbit(f, 3306), 0);
+  h.ticks(f, 2);
+  assert.equal(f.player.getNpcTransformationId(), PENGUIN);
+  h.tick(f);
+  assert.equal(h.shown(f).text, "The spell fades and you quickly climb out of the penguin suit.");
+  assert.deepEqual([f.player.getNpcTransformationId(), carried(f, SUIT), blocked(f)], [-1, 1, false]);
+  assert.deepEqual(since(f, from, "sound", "graphic"), [[0, "sound", 3372, 10]]);
 });
 
 // ------------------------------------------------------------------------------------------------- ways out

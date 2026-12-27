@@ -11,18 +11,19 @@
  * Out of it: Larry's "Tuxedo-time" in the suit, or taking the worn suit off (t3062), plays peng_detransmogrify (1016)
  * and its seq (5716) at once (Larry casts too when it is his), and three ticks later "The spell wears off as you climb
  * out of the suit, growing back to normal size.", the suit back in the inventory and the tabs back. Walking out of
- * Larry's reach away from the iceberg (t1663-1666): a smokepuff and the message box "The spell fades and you quickly
- * climb out of the penguin suit." The iceberg and the outpost have no reach ("The ice magnifies this spell").
+ * Larry's reach away from the iceberg (t1663-1666; rsprox.com 14ba9173e24f45968c4b0b0e266bf08c t35-38): the same three
+ * ticks, the player held, and the message box "The spell fades and you quickly climb out of the penguin suit." The iceberg and the outpost have no reach ("The ice magnifies this spell").
  *
  * The greeting (t1450-1480, t1709-1715, t2574-2591): once the player says "I better try and get this greeting right."
  * (or its sheep and guard lines), peng_emote_chat (3303) = 1 and peng_doing_greeting (3308) = 1. Every penguin emote
  * plays its seq; a right move counts peng_emote_check (3307) up, with the player's "*Whew...*" and "*I just need...*"
  * thoughts; a wrong one ends it: "That is not the right greeting." and the penguin's refusal. The third right move
- * clears both varbits and the penguin talks.
+ * clears 3308 and the penguin talks.
  */
 const SUIT_REACH = 20; // ours: no capture measured it; the spell broke 28 tiles from Larry at Lumbridge (t1663)
 const TRANSFORM_TICKS = 7;
 const DETRANSFORM_TICKS = 3;
+const GREETING_REACH = 4; // still on at 4 tiles, off at 5
 
 module.exports = function createSuit(api, ids, state, hooks = {}) {
   const { Animation, Equipment, Flag, Graphic, Item } = api.core;
@@ -32,6 +33,8 @@ module.exports = function createSuit(api, ids, state, hooks = {}) {
   const suited = new Map();
   /** player -> { context, onRight(progress), onWrong(), onDone() } */
   const greetings = new Map();
+
+  const LARRYS = new Set([NPC.LARRY_ZOO, NPC.LARRY_RELLEKKA, NPC.LARRY_ICEBERG, NPC.LARRY_FARM]);
 
   const inSuit = (player) => suited.has(player);
   const transformed = (player) => suited.get(player)?.ready === true;
@@ -160,17 +163,10 @@ module.exports = function createSuit(api, ids, state, hooks = {}) {
       then?.();
       return;
     }
-    if (how === "reach") {
-      player.getPacketSender().sendGlobalGraphic(Graphic.atHeight(GFX.SMOKEPUFF, 124), player.getLocation().clone());
-      clear(player);
-      const { DialogueChainBuilder, StatementDialogue } = api.core;
-      player.getDialogueManager().startDialogues(new DialogueChainBuilder().add(
-        new StatementDialogue(0, "The spell fades and you quickly climb out of the penguin suit.")
-      ));
-      then?.();
-      return;
-    }
-    if (!hasRoom(player)) {
+    const entry = suited.get(player);
+    if (entry.leaving) return;
+    const faded = how === "reach";
+    if (!faded && !hasRoom(player)) {
       player.sendMessage("You don't have enough inventory space.");
       return;
     }
@@ -178,12 +174,24 @@ module.exports = function createSuit(api, ids, state, hooks = {}) {
     player.performGraphic(new Graphic(GFX.DETRANSMOGRIFY));
     player.performAnimation(new Animation(SEQ.DETRANSMOGRIFY));
     player.getPacketSender().sendSoundEffect(SYNTH.INTO_HUMAN, 1, 10);
-    if (how === "larry") (larry ?? suited.get(player)?.larry)?.performAnimation?.(new Animation(SEQ.LARRY_CAST));
-    const entry = suited.get(player);
-    if (entry) entry.leaving = true;
+    if (how === "larry") (larry ?? entry.larry)?.performAnimation?.(new Animation(SEQ.LARRY_CAST));
+    entry.leaving = true;
+    // Out of Larry's reach live holds the player still for it (rsprox.com 14ba9173 t35-38: their walk clicks do nothing).
+    const queue = player.getMovementQueue();
+    if (faded) queue.reset().setBlockMovement(true);
+    const held = queue.getBlockMovementGeneration();
     later(player, DETRANSFORM_TICKS, () => {
-      if (!inSuit(player)) return;
+      if (faded && queue.getBlockMovementGeneration() === held) queue.setBlockMovement(false);
+      if (suited.get(player) !== entry) return;
       clear(player);
+      if (faded) {
+        const { DialogueChainBuilder, StatementDialogue } = api.core;
+        player.getDialogueManager().startDialogues(new DialogueChainBuilder().add(
+          new StatementDialogue(0, "The spell fades and you quickly climb out of the penguin suit.")
+        ));
+        then?.();
+        return;
+      }
       player.sendMessage("The spell wears off as you climb out of the suit, growing back to normal size.");
       hooks.onDetransformed?.(player, how);
       then?.();
@@ -201,23 +209,31 @@ module.exports = function createSuit(api, ids, state, hooks = {}) {
       && location.getY() >= y1 && location.getY() <= y2);
   }
 
-  /** A logout there keeps the suit worn (ours: no recording logs out in it), so the next login is still a penguin. */
+  /** Larry, near enough to a player for his spell; none in his reach. */
+  function larryNear(player) {
+    const at = player.getLocation();
+    return [...api.core.World.getNpcs()].find((npc) => npc && LARRYS.has(npc.getId()) && npc.getLocation().getZ() === at.getZ()
+      && Math.max(Math.abs(npc.getLocation().getX() - at.getX()), Math.abs(npc.getLocation().getY() - at.getY())) <= SUIT_REACH) ?? null;
+  }
+
+  /**
+   * A logout keeps the suit worn, so the next login is still a penguin (rsprox.com 6ea42b7d t5212 in the sheep's field, and
+   * 14ba9173 t0 in the same place).
+   */
   function loggedOut({ player }) {
-    if (suited.get(player)?.ready && unlimited(player.getLocation())) {
-      dropStance(player, suited.get(player));
-      suited.delete(player);
-      cancelGreeting(player);
-      return;
-    }
-    drop(player);
+    if (!suited.get(player)?.ready || suited.get(player).leaving) return drop(player);
+    dropStance(player, suited.get(player));
+    suited.delete(player);
+    cancelGreeting(player);
   }
 
   function loggedIn({ player }) {
     const worn = player.getEquipment().getItems()[Equipment.CAPE_SLOT]?.getId();
     if (worn !== ITEM.SUIT && worn !== ITEM.SUIT_WOUND) return;
-    // A suit left worn anywhere else (a server stop) comes back into the inventory.
-    if (!unlimited(player.getLocation())) return clear(player);
-    suited.set(player, { larry: null, ready: true });
+    // Where the spell doesn't hold it comes back into the inventory.
+    const larry = larryNear(player);
+    if (!larry && !unlimited(player.getLocation())) return clear(player);
+    suited.set(player, { larry, ready: true });
     state.varbit(player, VARBIT.TRANSMOG, 1);
     player.setNpcTransformationId(NPC.PLAYER_PENGUIN);
     player.getUpdateFlag().flag(Flag.APPEARANCE);
@@ -227,10 +243,26 @@ module.exports = function createSuit(api, ids, state, hooks = {}) {
 
   // ---------------------------------------------------------------------- the greeting
 
-  /** Starts listening to the emote tab. `handlers`: { onRight(progress), onWrong(), onDone() }. */
-  function beginGreeting(player, handlers) {
+  /**
+   * Starts listening to the emote tab. `handlers`: { onRight(progress), onWrong(), onDone() }; `npc`: whom it is for. It is off
+   * once they are more than GREETING_REACH tiles apart (rsprox.com 6ea42b7d t5186-5191, 93016b8b t1490-1495).
+   */
+  function beginGreeting(player, npc, handlers) {
     state.ensureGreeting(player);
-    greetings.set(player, { ...handlers, progress: 0 });
+    const greeting = { ...handlers, progress: 0 };
+    const from = player.getLocation().clone(), serial = player.getTeleportSerial();
+    greetings.set(player, greeting);
+    const task = new api.core.Task(1, greeting, false);
+    task.execute = () => {
+      if (greetings.get(player) !== greeting) return task.stop();
+      const at = player.getLocation(), to = npc?.isRegistered?.() ? npc.getLocation() : from;
+      if (player.isRegistered() !== false && player.getTeleportSerial() === serial && at.getZ() === to.getZ()
+        && Math.max(Math.abs(at.getX() - to.getX()), Math.abs(at.getY() - to.getY())) <= GREETING_REACH) return;
+      cancelGreeting(player);
+      task.stop();
+    };
+    api.core.TaskManager.submit(task);
+    // Kept from the first greeting on (300c2e36 t1623, 6ea42b7d t4931): State.ColdWar.js sends it at a login.
     state.varbit(player, VARBIT.EMOTE_CHAT, 1);
     state.varbit(player, VARBIT.DOING_GREETING, 1);
     state.varbit(player, VARBIT.EMOTE_CHECK, 0);
@@ -239,7 +271,6 @@ module.exports = function createSuit(api, ids, state, hooks = {}) {
   function cancelGreeting(player) {
     if (!greetings.has(player)) return;
     greetings.delete(player);
-    state.varbit(player, VARBIT.EMOTE_CHAT, 0);
     state.varbit(player, VARBIT.DOING_GREETING, 0);
     state.varbit(player, VARBIT.EMOTE_CHECK, 0);
   }

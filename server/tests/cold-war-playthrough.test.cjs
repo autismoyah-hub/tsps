@@ -35,7 +35,7 @@ test("the whole quest, start to finish, with no talk had twice", async (t) => {
   const held = () => player.getMovementQueue().isMovementBlocked();
   const go = (x, y, z) => {
     player.moveTo(new Location(x, y, z));
-    h.ticks(f, 2);
+    h.ticks(f, 5); // away from Larry the suit takes three to come off
   };
   const wait = (done, what, limit = 60) => {
     for (let i = 0; i < limit; i++) {
@@ -98,8 +98,8 @@ test("the whole quest, start to finish, with no talk had twice", async (t) => {
   go(2595, 3266, 0);
   await talk(827, 30, ["Yes, I have it.", "Yes"]);
   assert.deepEqual(at(), [2660, 3989, 1], "by boat from the zoo");
-  await talk(829, 35, ["I don't think it was the penguins."]);
-  go(2595, 3266, 0);
+  await talk(829, 35, ["I don't think it was the penguins.", "Yes"]);
+  assert.deepEqual(at(), [2595, 3266, 0], "by Larry's teleport");
   await talk(827, 35);
   assert.equal(player.getNpcTransformationId(), PENGUIN, "in the suit after Larry's story");
   await talk(845, 45);

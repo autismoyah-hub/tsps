@@ -68,7 +68,7 @@ const PLAYED = {
   "the plan": { stage: 15, tile: ICEBERG, start: npc(829, ICEBERG), picks: ["That's crazy!"] },
   "the book": { stage: 20, tile: [2706, 3734, 0], start: npc(828, [2706, 3734, 0]) },
   "the suit shown": { stage: 25, tile: ZOO, carry: [[SUIT, 1]], start: npc(827, ZOO), picks: ["Yes, I have it.", "Yes"] },
-  "the destroyed hide": { stage: 30, tile: ICEBERG, start: npc(829, ICEBERG), picks: ["It looks like a warning message to keep us away."] },
+  "the destroyed hide": { stage: 30, tile: ICEBERG, start: npc(829, ICEBERG), picks: ["It looks like a warning message to keep us away.", "Yes"] },
   "the zoo greeting": { stage: 35, tile: ZOO, suit: true, start: npc(845, ZOO) },
   "Larry's warning": { stage: 45, tile: ZOO, suit: true, start: npc(827, ZOO) },
   "the zoo's report": { stage: 45, tile: ZOO, start: npc(827, ZOO) },

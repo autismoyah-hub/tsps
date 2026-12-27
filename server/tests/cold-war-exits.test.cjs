@@ -197,6 +197,11 @@ const STEPS = {
   "the pen door": { stage: 130, tile: [2640, 10424, 0], start: object(21167, 2639, 10424, 0), ticks: 3 },
   "the chasm": { stage: 130, tile: [2656, 10423, 0], start: object(21035, 2657, 10423, 0), ticks: 3 },
   "the boat": { stage: 25, tile: ICEBERG, start: object(21175, 2654, 3985, 1), ticks: 10 },
+  "into the suit": { stage: 105, tile: ICEBERG, carry: [[SUIT, 1]], ticks: 7, start: async (f) => {
+    await h.talk(f, h.spawn(f, 829, [2667, 3985, 1]), 3);
+    await h.continueLine(f);
+  } },
+  "out of the suit": { stage: 105, tile: ICEBERG, suit: true, ticks: 3, start: (f) => h.PM.emitCanUnequip(f.player, h.core.Equipment.CAPE_SLOT, f.player.getEquipment().getItems()[h.core.Equipment.CAPE_SLOT]) },
   "Larry's teleport": { stage: 5, tile: ZOO, carry: [[8778, 10], [1539, 10], [2347, 1]], ticks: 3, start: async (f) => {
     await h.talk(f, h.spawn(f, 827, [2596, 3266, 0]));
     for (let i = 0; i < 12 && !blocked(f); i++) h.shown(f)?.who === "menu" ? await h.choose(f, h.shown(f).text.startsWith("Yes, I have") ? "Yes, I have all the materials." : "Yes") : await h.continueLine(f);

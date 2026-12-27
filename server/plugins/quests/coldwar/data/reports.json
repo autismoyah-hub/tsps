@@ -1,0 +1,13 @@
+{
+  "$comment": "What a mission report's Read shows, by item id: the lines of messagescroll (220), as rsprox.com 300c2e36841f43ea9c1ae44288bc0a0e t1721, 6ea42b7da4a64bd783eba09f208e19a3 t5016 and 93016b8ba75f4a3390e0351f3ffc9e04 t1372 send them.",
+  "reports": {
+    "10597": [
+      "", "", "", "", "",
+      "<col=000000>Codename:<col=800000> Pop",
+      "<col=800000>Day 420: <col=000000>A strange penguin has arrived at the enclosure. He",
+      "<col=000000>looks like he's been in some sort of horrible accident. But he",
+      "<col=000000>has revealed to me that he can fly! Further investigation is",
+      "<col=000000>suggested."
+    ]
+  }
+}

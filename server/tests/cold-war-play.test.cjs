@@ -340,7 +340,7 @@ test("a full inventory never costs the suit", (t) => {
     const f = character(t, { stage: 105, at: [2650, 4039, 1], suit: true });
     fill(f);
     end(f);
-    f.turn(2);
+    f.turn(4);
     assert.deepEqual([f.worn(CAPE_SLOT), carried(f), f.player.getNpcTransformationId()], [SUIT, 0, -1], how);
   }
 
