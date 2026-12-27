@@ -80,9 +80,13 @@ function register(api, common, talk) {
     common.walkNpc(npc, [at.getX() + 1, at.getY()]);
     common.later(player, MESSENGER_SPEAKS, () => {
       if (messengers.get(player) !== npc || stage(player) !== STAGE.NOT_STARTED) return;
-      if (!common.guard.clear(player)) {
-        // Busy with something else: he waits and tries again.
-        common.later(player, MESSENGER_SPEAKS, () => { removeMessenger({ player }); sendMessenger(player); });
+      if (!common.guard.clear(player) || !common.present(player, npc)) {
+        // Wait until the player is free and present before sending another messenger.
+        common.later(player, MESSENGER_SPEAKS, () => {
+          if (messengers.get(player) !== npc) return;
+          removeMessenger({ player });
+          sendMessenger(player);
+        });
         return;
       }
       npc.setPositionToFace?.(player.getLocation());

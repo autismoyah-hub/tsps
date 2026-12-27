@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Regicide",
+  "note": "2026-12-27, branch fix/regicide-rsprox-parity: a messenger that loses the player before speaking retries instead of talking from a distance. His retry cannot remove a newer messenger."
+}
