@@ -66982,7 +66982,7 @@
             "searchHints": [
               "text:A Ruff Situation"
             ],
-            "verifiedCommit": "58b031f628c598cf602246b5a6fa5be57a4c5750",
+            "verifiedCommit": "48fbb9ad2e8350fea5d4909dcf8ce7b1bf6b7d4c",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -67074,11 +67074,11 @@
                   "No public recording found of any other talk: the talks between the steps, the refusals and reminders, the dismissed dog, the missing puppies, Talia and Chase after the quest. They have the Wiki's words and the default presentation, or the one the same whole sentence has in the recordings by the same side.",
                   "Talia's eight lines after the quest keep the animations main had, from captures that are not public (docs/p2p-varlamore-pair-parity.md); their ticks were not noted, so they are unverified.",
                   "Two lines the recordings give Picklenose (\"It bigger before.\", \"Picklenose not lie! Dog bigger before.\") are the player's in the Wiki's transcript and so in npc-dialogues.json. The quest corrects those two steps; the home of the correction is osrsreboxed-db.",
-                  "No public recording for the tested bank, death or teleport interruptions. Scoped cancellation covers quest talks and craft choices. Pet release and adoption have separate handlers.",
+                  "No public recording for the tested bank, death or teleport interruptions. Scoped cancellation covers quest talks and craft choices. The later purchase and release questions have separate handlers.",
                   "Busy (12393) is sent for the scenes, not for each talk.",
                   "The cat ears' and the catspeak amulet's lines are not built."
                 ],
-                "notes": "The dog uses the recorded variant. Picklenose speaks his own two lines. Individual talk tests collapse adjacent repeats."
+                "notes": "The dog uses the recorded variant. Picklenose speaks his own two lines. The final replay compares the 255 nonempty boxes in A, including three reopenings."
               },
               {
                 "id": "implement-objectives-and-world-interactions",
@@ -67096,7 +67096,8 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "Den Continue t2327-2360, stuffed dog t2837-2848, follower varps 447/448 t2601-2944, goblin fade t2940-2946 and pickup t2948-2956.",
-                      "Walks t2267-2322, 2393-2521, 2974-3104. First scene t2521-2587, outlaws t3104-3165 and rescue t3238-3259."
+                      "Walks t2267-2322, 2393-2521, 2974-3104. First scene t2521-2587, outlaws t3104-3165 and rescue t3238-3259.",
+                      "Fight t3164-3238, bites t3172/3178/3184, second target 20 HP t3193."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/669f0e7b69064cc08e0d278cd38744bd/?from=2267&to=3303"
                   },
@@ -67109,7 +67110,8 @@
                     "qualifiesForTargetMode": true,
                     "covered": [
                       "Den Continue t666-697, stuffed dog t1164-1175, goblin fade t1260-1266 and pickup t1269-1276.",
-                      "Walks t615-661, 732-860, 1293-1423. First scene t860-925, outlaws t1423-1484 and rescue t1525-1547."
+                      "Walks t615-661, 732-860, 1293-1423. First scene t860-925, outlaws t1423-1484 and rescue t1525-1547.",
+                      "Fight t1483-1525, bites t1491/1497, second target 20 HP t1505."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/888015630a794f03acbd58de3a13f651/?from=558&to=1591"
                   }
@@ -67118,9 +67120,9 @@
                   "Grain in slot 0, fox furs in 1-5, needle and thread. Use grain on slot 5 and select Small meat pouch. Remove slot 5 a tick later and shared Leather Crafting can spend the other four by id. The menu checks identity at selection only. A same-object swap out and back between observations is invisible.",
                   "No public recording for the dismissed dog waiting in the den (15897), full pack recovery or displaced goblin fade. Missing goblin waiting place (15898), waiting puppies at stages 45 and 100, Varrock boundary refusal and ordinary bank dog 16494.",
                   "The distant bark interval and interruption recovery are choices. Live uses map copies. Map completion is always return +2 (A2587/3259/3477, B924/1546/1761). Light is +2 in A and +3 in B. Cause unknown. Fixed +2 here.",
-                  "Dog combat, killerless credit, fight departure cleanup, shared shelter residents and Chase adoption protection are not built. Outlaw 16528 still has 13 HP in osrsreboxed-db data instead of 20 (A3193/B1505)."
+                  "Five observed bites of 0 or 1 and four pleas. Uniform draws, two more pleas and a 15-tile camp radius are choices. Outlaw 16528 has 13 HP in osrsreboxed-db, corrected only on the quest actors."
                 ],
-                "notes": "Continue reveals den finds. The dog follows through the trade. Goblins leave after four ticks and pickup follows Continue by one tick. Walk fixtures place the player on recorded tiles. Private scenes use the real map coordinates. Player views face west on first entry and return (A2523/2585, B862/922), west at outlaw entry (A3106/B1425), north at combat (A3164/B1483), west at rescue return (A3257/B1544) and west at shelter entry and return (A3305/3475, B1593/1759). Login only resumes on staging or scripted route tiles."
+                "notes": "Continue reveals den finds. The dog follows through the trade. Goblins leave after four ticks and pickup follows Continue by one tick. Walk fixtures place the player on recorded tiles. Private scenes use the real map coordinates. Player views face west on first entry and return (A2523/2585, B862/922), west at outlaw entry (A3106/B1425), north at combat (A3164/B1483), west at rescue return (A3257/B1544) and west at shelter entry and return (A3305/3475, B1593/1759). Login only resumes on staging or scripted route tiles. Dog barks during combat and owner credit survives a killerless death. Shared shelter residents use viewer transforms. After the last kill, a player saved away from the camp can return to its dog. The adoption opening checks ownership, proximity and a free interface after Continue."
               },
               {
                 "id": "implement-journal-rewards-and-completion",
@@ -67156,7 +67158,8 @@
                 ],
                 "uncovered": [
                   "No public recording for the journal or interrupted handover.",
-                  "Interruption after the last line can award early. A deferred scroll is session-only and lost on logout."
+                  "Interruption after the last line can award early. A deferred scroll is session-only and lost on logout.",
+                  "Wander bounds and interrupted adoption are choices. Sky uses Wiki text."
                 ],
                 "notes": "Normally the reward and scroll follow light by two ticks (A3479/B1764). Busy lasts to the scroll."
               }
