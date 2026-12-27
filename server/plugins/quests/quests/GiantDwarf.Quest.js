@@ -40,9 +40,7 @@
  * A declined Veldaban task can be re-offered.
  *
  * Gaps / approximations:
- *  - Dromund is static, so both boot pickups use a 50% "he is not looking" roll.
- *    The probability is an inference: the transcript and Quest Helper show both
- *    outcomes but no capture establishes the chance. The right boot supports the
+ *  - What Dromund sees as he walks his round is ours (../giantdwarf/Dromund.GiantDwarf.js). The right boot supports the
  *    real Telekinetic Grab event; rejected grabs restore the ground item so it
  *    stays reclaimable. Picking it up by hand plays the cat branch (6GAow8).
  *  - The consortium loop tracks one task at a time; +20 per ore delivery, +12 per bar
@@ -65,6 +63,7 @@ module.exports = function registerGiantDwarfQuest(api) {
   const { createOpening } = require("../giantdwarf/Opening.GiantDwarf");
   const { createTalks } = require("../giantdwarf/Talk.GiantDwarf");
   const createScenes = require("../giantdwarf/Scenes.GiantDwarf");
+  const createDromund = require("../giantdwarf/Dromund.GiantDwarf");
   const { maySetOff, talkMaySetOff, placeOf } = require("../../world/LastClick");
   const { aboard } = require("../../world/Landing");
   const { journal } = require("../giantdwarf/Journal.GiantDwarf");
@@ -510,6 +509,7 @@ const AXE_PICKUP_VARIANT = "an-axe-fit-for-a-king-talking-to-santiri-again-tryin
 
   const talks = createTalks(api, PAGE);
   const scenes = createScenes(api);
+  const dromund = createDromund(api);
 
   /** Plays one of the page's talks, which ends when its player is taken out of it. One of chat lines alone opens nothing. */
   function play(player, npcId, variant, select = null, npc = null) {
@@ -2202,7 +2202,7 @@ const AXE_PICKUP_VARIANT = "an-axe-fit-for-a-king-talking-to-santiri-again-tryin
         player.sendMessage(`You need a Thieving level of ${BOOT_THIEVING_LEVEL} to steal this boot.`);
         return;
       }
-      const watching = Math.random() < 0.5;
+      const watching = dromund.sees(at);
       watchState.set(player, watching);
       if (watching) event.handled = true;
       play(player, DROMUND_NPC_ID, LEFT_BOOT_VARIANT);
@@ -2251,8 +2251,6 @@ const AXE_PICKUP_VARIANT = "an-axe-fit-for-a-king-talking-to-santiri-again-tryin
    * Telekinetic Grab deregisters the ground item and awards it before this
    * event fires. A grab that is too early, duplicated or spotted by Dromund
    * must hand the boot back and restore the ground item so it stays retryable.
-   * The 50% "spotted" roll is an inference: the capture and Quest Helper show
-   * the two outcomes but do not expose the probability.
    */
   function handleTelekineticGrab(event) {
     const { player, itemId } = event;
@@ -2274,7 +2272,7 @@ const AXE_PICKUP_VARIANT = "an-axe-fit-for-a-king-talking-to-santiri-again-tryin
     if (player.getInventory().getAmount(RIGHT_BOOT_ITEM) > 1) {
       return reject(SIMILAR_BOOT_VARIANT);
     }
-    const watching = Math.random() < 0.5;
+    const watching = dromund.sees({ x: RIGHT_BOOT_TILE.getX(), y: RIGHT_BOOT_TILE.getY() });
     bootCase.set(player, watching ? "los" : "clear");
     if (watching) {
       return reject(RIGHT_BOOT_VARIANT, "Dromund spots you and snatches the boot back.");
@@ -2437,6 +2435,7 @@ const AXE_PICKUP_VARIANT = "an-axe-fit-for-a-king-talking-to-santiri-again-tryin
   talks.listen("npc-dialogue:choice", handleChoice);
   talks.listen("npc-dialogue:line", handleLine);
   talks.holdAll();
+  api.onServerStartup(dromund.start);
   scenes.register();
   api.onCustomEvent("keldagrim-tasks:giver-held", keldagrimGiverHeld);
   api.onNpcsInteraction(SECRETARY_NAMES, { "Talk-to": handleConsortiumNpc });
