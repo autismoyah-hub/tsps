@@ -230,6 +230,26 @@ test("sticks: a teleport in the tick before the step ends the try", async (t) =>
   assert.equal(countOf(f, SPRUNG), 0);
 });
 
+test("failed stick passes reach five and stop (bc569379 t7900–7911)", async (t) => {
+  t.mock.method(Math, "random", () => 0.999);
+  const f = actor(t, [2238, 3181, 0], { bits: 4 << 12 });
+  for (let i = 1; i <= 2; i++) {
+    await click(f, 3922, 2235, 3181);
+    assert.equal(texts(f).filter((text) => text.startsWith("You set off the trap")).length, i);
+    assert.equal((Number(f.player.getAttribute(BITS)) >>> 12) & 7, 5);
+  }
+});
+
+test("two real tripwire snags raise four to five and keep five (2972 t13536)", async (t) => {
+  t.mock.method(Math, "random", () => 0.999);
+  const f = actor(t, [2220, 3152, 0], { bits: 4 << 6 });
+  for (let i = 1; i <= 2; i++) {
+    await click(f, 3921, 2220, 3153);
+    assert.equal(texts(f).filter((text) => text.startsWith("You snag the trip wire")).length, i);
+    assert.equal((Number(f.player.getAttribute(BITS)) >>> 6) & 7, 5);
+  }
+});
+
 test("sticks with a tree against one end are crossed there and back, never into the tree", async (t) => {
   t.mock.method(Math, "random", () => 0);
   for (const [sticks, west, east] of [[[2200, 3169], [2199, 3169, 0], [2202, 3169, 0]], [[2275, 3163], [2274, 3163, 0], [2277, 3163, 0]]]) {
