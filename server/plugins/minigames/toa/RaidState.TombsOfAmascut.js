@@ -22,6 +22,11 @@ const roomTypes = new Map();
 const raids = new Set();
 /** Username -> the raid they logged out of, for rejoining it. */
 const absentees = new Map();
+/**
+ * Usernames whose logout button ended an Entry raid they were alone in, mid-challenge and with no death invocation: they log in to its
+ * failure (LoginFailure). Kept only while the server runs; without it the login goes straight to the lobby.
+ */
+const failedAlone = new Set();
 let AreaClass = null;
 
 /**
@@ -1207,6 +1212,10 @@ class Raid {
     if (encounter && !crystal && !member.ghost) this.countDeath(player, member, room);
     if (crystal) room?.onPlayerLeave(player);
     else room?.onPlayerOut(player);
+    if (death && player.getDisconnectSource() === "logout" && this.settings.mode === "Entry"
+        && this.permittedTeamDeaths === -1 && this.original.size === 1 && this.departed.length === 0) {
+      failedAlone.add(username);
+    }
     this.players = this.players.filter((other) => other !== player);
     if (crystal) {
       this.departedPoints += this.lootPoints(player);
@@ -1994,6 +2003,8 @@ module.exports = {
   begin,
   raids,
   absentees,
+  failedAlone,
+  restoreStats,
   ATTR_LOGOUT,
   tombsDeaths,
   diedAway,
