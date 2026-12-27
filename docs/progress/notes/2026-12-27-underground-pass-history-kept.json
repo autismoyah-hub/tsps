@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Underground Pass",
+  "note": "2026-12-27, branch review/underground-pass-part2-r1: King Lathas's hand-in leaves the history of Iban (item 1494) in the inventory; before, it was removed with the other quest items. Both public hand-ins take only the railing (rsprox.com recordings 8034ff95a06a4edab1d5749a82a9639f t3852, c8df92f4cf4b4463ae64a527ce666da5 t5875). The other quest items are still removed (Wiki). Checked by server/tests/underground-pass-talk.test.cjs."
+}
