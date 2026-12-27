@@ -91,6 +91,10 @@ After Chase's last line the client has the quest done at once, and the reward an
 line in A (t3473 to t3479), seven in B (t1757 to t1764). Live takes the quest off the list of recent quests in progress with that
 first varbit (A t3473, B t1757); here `Recent.QuestRuntime` sees the saved stage, which changes with the reward.
 
+**The outlaws.** Both have 20 Hitpoints, attack with 390 and parry with 388; hit 3533, attack 2500, death 3532. `monsters-complete.json` gives
+16528 13 Hitpoints and neither animation; its home is osrsreboxed-db (live: 20, A t3193, B t1505). Until it is mended there the quest sets
+these on its own two outlaws and on no other NPC: for a maintainer to replace.
+
 **Ours, with no public recording:**
 
 - Every way out of a talk but a walk and another click. It ends when its player dies, teleports, is moved or is in a forced move, or when
