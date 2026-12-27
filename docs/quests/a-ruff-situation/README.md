@@ -65,17 +65,21 @@ cache's NPCs 16491 and 16492 turn on the quest's varbit.
 | Scene | Player moved | Actors | Camera | Light | First line | Recorded |
 | --- | --- | --- | --- | --- | --- | --- |
 | The first puppy | 2 | 2 | 3 | 5 | 6 | A t2521, B t860 |
+| The outlaws | 2 | 3 | 3 | 5 | 6 | A t3104, B t1423 |
+| The third puppy | 2 | 2 | 2 | 2 | 3 | A t3238, B t1525 |
 
 With its actors a scene sets the minimap, cutscene and busy varbits, field of view 4606, draw distance 18141, roofs 17775 and the area
 sounds' varps 5588 and 5589, and puts them back with the real map (busy with the light).
 
 A puppy is in the pack two ticks after its line closes; it is dark two ticks later and the real map comes two after that.
+From the third puppy the player is put at 3136,3475 (A t3257, B t1544) and takes a step north to 3136,3476 with "Is that all of them?" (A t3259, B t1547).
 
 **Where the recordings differ: the light.** After the real map the light, and the line with it, comes two ticks on in A and three in B:
 
 | After | Real map | Client has built it | Light |
 | --- | --- | --- | --- |
 | the first puppy | A t2585, B t922 | A t2587, B t924 | A t2587, B t925 |
+| the third puppy | A t3257, B t1544 | A t3259, B t1546 | A t3259, B t1547 |
 
 So a puppy's next line is six ticks after it is in the pack in A and seven in B. No light comes before the client reports its map
 built (`map_build_complete`); that it waits for this is our reading of three places in two recordings. This server builds no map

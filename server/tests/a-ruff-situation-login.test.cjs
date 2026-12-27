@@ -24,7 +24,7 @@ test("an old completed save is complete, and not rewarded again", (t) => {
 });
 
 /** Stage -> what is taken up at the login: the scene's first line, or the dog walking. */
-const RESUMED = { 40: "Grrrrr..." };
+const RESUMED = { 40: "Grrrrr...", 85: "Look what we got 'ere.", 95: "Are you okay, little guy?" };
 for (const [stage, words] of Object.entries(RESUMED)) {
   test(`stage ${stage}: the scene waits for the welcome screen's Play, then plays from its start`, async (t) => {
     const f = actor(t, { stage: Number(stage), at: X.CAMP });
@@ -38,6 +38,24 @@ for (const [stage, words] of Object.entries(RESUMED)) {
     await until(f, says(words));
   });
 }
+
+test("a mobile client has no welcome screen, and a logout first leaves nothing to take up", async () => {
+  await each(async (t) => {
+    const f = actor(t, { stage: 85, at: X.CAMP, attributes: { "mobile-client": true } });
+    bootstrap(f);
+    await settle(f);
+    await until(f, says(RESUMED[85]));
+  });
+  await each(async (t) => {
+    const f = actor(t, { stage: 85, at: X.CAMP, attributes: { "mobile-client": true } });
+    bootstrap(f);
+    logout(f);
+    await Promise.resolve();
+    tick(f, 10);
+    assert.equal(varbit(f, X.BUSY), 0);
+    free(f, "logged out");
+  });
+});
 
 test("a walk goes on from its start after a login", async (t) => {
   for (const [stage, tile, at] of [[20, [3180, 3419], X.BANK], [35, [3198, 3421], X.DEN], [80, [3129, 3441], X.GOBLINS]]) {
@@ -108,4 +126,25 @@ test("a save with a dismissed dog, half the den seen, one outlaw beaten or the u
   assert.deepEqual([16527, 16528].map((id) => Boolean(own(camp, id))), [false, true]);
   const hunt = load(75, { [KEYS.hunt]: true });
   assert.equal(X.relog(t, hunt).player.getAttribute(KEYS.hunt), true);
+});
+
+test("a scene that a login takes up waits for another chat or a window to go", async () => {
+  const scenes = [[40, []], [85, []], [95, []]];
+  const over = [...Object.entries(X.CHATS).map(([key, [open, group]]) => [key, open, (f) => f.player.getPacketSender().getChatboxGroupId() === group]),
+    ...Object.entries(X.WINDOWS).map(([key, [open, still]]) => [key, open, still])];
+  for (const [stage, items] of scenes) for (const [kind, show, up] of over) await each(async (t) => {
+    const f = actor(t, { stage, at: X.CAMP, items, attributes: { "mobile-client": true } }), what = `stage ${stage}, ${kind}`;
+    bootstrap(f);
+    show(f); // before the scene is taken up
+    const boxes = f.boxes.length, from = f.log.length;
+    await settle(f);
+    tick(f, 10);
+    assert.ok(up(f), what);
+    assert.deepEqual([h.stage(f), f.boxes.length, f.log.slice(from).filter(([, it]) => it === "fade")], [stage, boxes, []], what);
+    f.player.getPacketSender().sendInterfaceRemoval();
+    f.player.getDialogueManager().reset();
+    f.player.setEnteredAmountAction(null);
+    tick(f, 2);
+    assert.equal(f.log.slice(from).filter(([, it]) => it === "fade").length > 0, true, `${what}: once it has gone`);
+  });
 });
