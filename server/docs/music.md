@@ -216,5 +216,6 @@ packet's 24-bit length field is left as the old callers pass it; the client no l
 When the music volume varp (168) rises from 0, live sends track 147 (silence) with zero fades on that
 tick and the area track with zero fades on the next (17 captured sessions), so the track starts over;
 `restartMusicAfterVolumeRaised` in `Music.plugin.js` does the same from the `audio:setting-changed`
-event that `Player.applyAudioSettingFromClient` announces. Dropping the volume to 0 sends nothing; the
+event that `Player.applyAudioSettingFromClient` announces. A token defers the second packet until
+a free flush and only the latest restart for the same session and Area track with volume up can run. Dropping the volume to 0 sends nothing; the
 client keeps the track it was asked for while silent and starts it when volume comes back.

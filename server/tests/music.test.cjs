@@ -1262,6 +1262,81 @@ async function musicSession(t, name, location) {
   return { core, session, player, messages, songs };
 }
 
+async function volumeSession(t, name) {
+  // Other cases register their own Music plugins. Give each client rise exactly one listener.
+  const hooks = PluginManager.customEventHooks;
+  const previous = hooks.get('audio:setting-changed');
+  hooks.delete('audio:setting-changed');
+  t.after(() => {
+    if (previous) hooks.set('audio:setting-changed', previous);
+    else hooks.delete('audio:setting-changed');
+  });
+  return musicSession(t, name, new Location(1310, 10205, 0));
+}
+
+for (const before of [true, false]) {
+  test('volume restart waits for a token acquired ' + (before ? 'before' : 'after') + ' the rise', async t => {
+    const { core, player, session, songs } = await volumeSession(t, 'rise' + before);
+    const [track] = await songs(100);
+    if (before) player.setAttribute(PlayerSession.MUSIC_HOLD_ATTRIBUTE, true);
+    let release;
+    if (before) release = session.holdAreaMusic();
+    player.applyAudioSettingFromClient(168, 0);
+    player.applyAudioSettingFromClient(168, 5);
+    if (!before) release = session.holdAreaMusic();
+    assert.deepEqual(await songs(101), [147]);
+    for (let tick = 102; tick <= 104; tick++) {
+      core.TaskManager.process();
+      assert.deepEqual(await songs(tick), []);
+    }
+    release();
+    assert.deepEqual(await songs(105), [track]);
+    core.TaskManager.process();
+    assert.deepEqual(await songs(106), []);
+  });
+}
+
+test('a deferred volume restart rechecks the selection, mode, volume, generation and session', async t => {
+  const { core, player, session, songs } = await volumeSession(t, 'stalerise');
+  const [track] = await songs(100);
+  const sentToReplacement = [];
+  let tick = 100;
+  const rise = () => {
+    player.applyAudioSettingFromClient(168, 0);
+    player.applyAudioSettingFromClient(168, 5);
+  };
+  for (const change of ['volume', 'track', 'generation', 'mode', 'session']) {
+    const release = session.holdAreaMusic();
+    rise();
+    await songs(++tick);
+    core.TaskManager.process();
+    assert.deepEqual(await songs(++tick), [], change);
+    if (change === 'volume') player.applyAudioSettingFromClient(168, 0);
+    if (change === 'track') session.setCurrentMusicTrack(999);
+    if (change === 'generation') rise();
+    if (change === 'mode') player.applyAudioSettingFromClient(18, 2);
+    if (change === 'session') {
+      const other = new PlayerSession({ isOpen: () => true, send: () => true });
+      other.setCurrentMusicTrack(track);
+      other.addFrameTap(frame => sentToReplacement.push(frame[0]));
+      player.setSession(other);
+    }
+    release();
+    assert.deepEqual(await songs(++tick), change === 'generation' ? [147] : [], change);
+    if (change === 'session') {
+      assert.ok(!sentToReplacement.includes(133));
+      player.setSession(session);
+    }
+    if (change === 'generation') {
+      core.TaskManager.process();
+      assert.deepEqual(await songs(++tick), [track]);
+    }
+    session.setCurrentMusicTrack(track);
+    player.applyAudioSettingFromClient(18, 0);
+    await songs(++tick);
+  }
+});
+
 test('the music settings varp: the client sets its bits, the server keeps its own, and both survive a save', async t => {
   const { core, player } = await musicSession(t, 'musicsettings', new Location(3222, 3218, 0));
   const sender = player.getPacketSender();

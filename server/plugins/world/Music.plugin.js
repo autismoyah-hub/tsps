@@ -654,21 +654,32 @@ function restartStillWanted(player, track) {
 function restartMusicAfterVolumeRaised({ player, varpId, previous, value }) {
   if (varpId !== MUSIC_VOLUME_VARP || previous !== 0 || !(value > 0)) return;
   if ((player.getAudioSettings?.()?.[MUSIC_MODE_VARP] ?? 0) !== 0) return;
-  const track = player.getSession?.()?.getCurrentMusicTrack?.() ?? -1;
+  const session = player.getSession?.();
+  const track = session?.getCurrentMusicTrack?.() ?? -1;
   if (track < 0) return;
   const generation = (restartGeneration.get(player) ?? 0) + 1;
   restartGeneration.set(player, generation);
   player.getPacketSender().sendSong(SILENCE_TRACK, NO_FADES);
+  const restart = () => {
+    if (restartGeneration.get(player) !== generation || !restartStillWanted(player, track)) return;
+    player.getPacketSender().sendSong(track, NO_FADES);
+  };
   core.TaskManager.submit(new (class extends core.Task {
     constructor() {
       super(1, player, false);
     }
     execute() {
       this.stop();
-      // A region change, a later rise, manual mode or volume 0 since then: the session already
-      // sent what is current, so this restart must not put an older track back.
-      if (restartGeneration.get(player) !== generation || !restartStillWanted(player, track)) return;
-      player.getPacketSender().sendSong(track, NO_FADES);
+      if (restartGeneration.get(player) !== generation) return;
+      const current = player.getSession?.();
+      if (current !== session && (current?.isAreaMusicHeld?.("rotation") || session.isAreaMusicHeld?.("rotation"))) return;
+      if (session.isAreaMusicHeld?.("rotation")) {
+        session.deferVolumeRestart(() => {
+          if (player.getSession() === session) restart();
+        });
+      } else {
+        restart();
+      }
     }
   })());
 }

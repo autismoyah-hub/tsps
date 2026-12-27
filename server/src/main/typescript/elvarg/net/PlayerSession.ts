@@ -220,6 +220,13 @@ export class PlayerSession {
     return !!this.areaMusicHolds?.size || (scope === "area" && this.player?.getAttribute?.(PlayerSession.MUSIC_HOLD_ATTRIBUTE) === true);
   }
 
+  private pendingVolumeRestart?: () => void;
+
+  /** A due restart waits for the first free flush, after any new area has selected its song. */
+  public deferVolumeRestart(restart: () => void): void {
+    this.pendingVolumeRestart = restart;
+  }
+
   /** The selected track last started, or -1: what a jingle resumes. */
   public getCurrentMusicTrack(): number {
     return this.lastMusicTrack;
@@ -303,6 +310,7 @@ export class PlayerSession {
    * next area change; the area track sent again from its start (the volume restart) runs anew.
    */
   public noteSongSent(track: number): void {
+    this.pendingVolumeRestart = undefined;
     this.lastSongSent = track;
     if (this.startingAreaTrack) return;
     this.silencedSquare = -1;
@@ -718,6 +726,11 @@ export class PlayerSession {
         this.sendClientPacket(encodePlaySong(Music.SILENCE_TRACK, MUSIC_END_FADES));
         this.lastSongSent = Music.SILENCE_TRACK;
         player.getPacketSender().sendConfig(Music.CURRENT_TRACK_VARP, -1);
+      }
+      if (this.pendingVolumeRestart && !this.isAreaMusicHeld("rotation")) {
+        const restart = this.pendingVolumeRestart;
+        this.pendingVolumeRestart = undefined;
+        restart();
       }
     });
     if (!this.isBinaryChannelOpen()) return;
