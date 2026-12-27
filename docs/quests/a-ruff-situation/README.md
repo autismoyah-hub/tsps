@@ -33,6 +33,7 @@ them come twice, so 252 and 251 without the repeats. Each repeat is a talk the p
 and t2589, B t925 and t927), by a walk and a click on the goblins' puppy (A t2946 and t2948, B t1266 and t1269), and by a walk and a click
 on the dog (A t3259 and t3271, B t1547 and t1560). All of A's, in order, are in `server/tests/helpers/a-ruff-situation-lines.cjs`
 with interface, head, animation, name and words.
+`server/tests/a-ruff-situation-lines.test.cjs` plays the whole quest, those three interruptions too, and must give exactly those.
 The same bark has other heads from talk to talk, so the dog's lines are looked up by talk (`barks` in the quest's data file). Talia's
 introduction sets varbit 15911 as she asks for someone worldly (A t2043).
 
