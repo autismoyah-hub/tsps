@@ -44,8 +44,9 @@
  *    from the inventory and bank; the machinery counts no more stones than the chasm's searched boxes gave.
  *  - Once the director has the boarding removed, the station's southern cart rides into the tunnel
  *    as recorded.
- *  - The opening and the drunken dwarf's tale play as recorded (../forgettabletale/Scenes.ForgettableTale.js). The tunnel's
- *    scenes and the end in the pub play their transcript lines and move the player.
+ *  - The opening, the drunken dwarf's tale, the Red Axe's meeting and the end play as recorded
+ *    (../forgettabletale/Scenes.ForgettableTale.js). The tunnel's other scenes play their transcript lines and move
+ *    the player.
  *  - The Keldagrim pot and rake ground spawns are the world's; a beer glass must be brought
  *    (pouring the barrel needs one).
  *  - The King's Axe Inn barman's and the Laughing Miner barmaid's after-brewing talks are this quest's page, so
@@ -76,6 +77,8 @@ module.exports = function registerForgettableTaleQuest(api) {
   const createDirector = require("../forgettabletale/Scenes.ForgettableTale");
   const openingScene = require("../forgettabletale/Opening.ForgettableTale");
   const taleScene = require("../forgettabletale/Tale.ForgettableTale");
+  const meetingScene = require("../forgettabletale/Meeting.ForgettableTale");
+  const pubScene = require("../forgettabletale/Pub.ForgettableTale");
   const createPatch = require("../forgettabletale/Patch.ForgettableTale");
   const { talkMaySetOff } = require("../../world/LastClick");
 
@@ -375,7 +378,6 @@ const DEEPER_VARIANT = "exploring-the-closed-tunnel-room-4-entering-the-next-roo
   const STATION_CART_TILE = new Location(1863, 4956, 1); // off the station's cart (rsprox 242/911712 ticks 6302-6305)
   const LISTENING_TILE = new Location(1888, 4982, 2); // floor beside the 8884 hole at 1889,4982
   const LIBRARY_TILE = new Location(1899, 4965, 2); // off the cart into the archive (rsprox.com 327b24a2 line 17134)
-  const KELDAGRIM_RETURN_TILE = new Location(2922, 10161, 0);
   const EAST_PUB = { x1: 2905, y1: 10185, x2: 2932, y2: 10200 };
   const TUNNEL = { x1: 1856, y1: 4928, x2: 1919, y2: 4991 }; // the chasms' map square
   // The archive (plane 2): its bookcases, crates and exits as the map places them, 1897,4958 to 1914,4972.
@@ -531,8 +533,9 @@ const DEEPER_VARIANT = "exploring-the-closed-tunnel-room-4-entering-the-next-roo
 
   const taleBegun = (player) => player.getAttribute(TALE_ATTRIBUTE) === true;
 
+  /** The tunnel is boarded up again from the Red Axe's meeting on, which a save from before does not have. */
   function boardingRemoved(player) {
-    return player.getAttribute(BOARDING_ATTRIBUTE) === true;
+    return player.getAttribute(BOARDING_ATTRIBUTE) === true && stageOf(player) < STAGE_WITNESSED;
   }
 
   function setBoardingRemoved(player) {
@@ -768,7 +771,7 @@ const DEEPER_VARIANT = "exploring-the-closed-tunnel-room-4-entering-the-next-roo
     sender.sendVarbit(VARBIT_ROOM_BOOKCASE, (library(player) & LIB_BOOK) !== 0 ? 1 : 0);
     sender.sendVarbit(VARBIT_ROOM_PAPER1, (library(player) & LIB_LETTER) !== 0 ? 1 : 0);
     sender.sendVarbit(VARBIT_ROOM_PAPER2, (library(player) & LIB_REPORT) !== 0 ? 1 : 0);
-    sender.sendVarbit(VARBIT_REGION_STATUS, stageOf(player) >= STAGE_TUNNEL_ENTERED ? 1 : 0);
+    sender.sendVarbit(VARBIT_REGION_STATUS, stageOf(player) >= STAGE_TUNNEL_ENTERED && stageOf(player) < STAGE_WITNESSED ? 1 : 0);
     sender.sendVarbit(VARBIT_BEER_GIVEN, beerGiven(player) ? 1 : 0);
     const boxes = boxesSearched(player);
     for (let bit = 0; bit < 3; bit++) sender.sendVarbit(VARBIT_START_EMPTIED + bit, (boxes >> bit) & 1);
@@ -1354,15 +1357,6 @@ const DEEPER_VARIANT = "exploring-the-closed-tunnel-room-4-entering-the-next-roo
         player.setAttribute(TALE_ATTRIBUTE, true);
         player.getPacketSender().sendVarbit(VARBIT_STAGE, nativeProgress(stageOf(player), player)); // 65: C t191, A t5906
         return;
-      case "YiJ1SP":
-        event.handled = true;
-        quest.setStage(player, STAGE_WITNESSED);
-        player.moveTo(KELDAGRIM_RETURN_TILE);
-        return;
-      case "Y-itLl":
-        event.handled = true;
-        if (!quest.isComplete(player)) quest.complete(player);
-        return;
       default:
         return;
     }
@@ -1576,7 +1570,7 @@ const DEEPER_VARIANT = "exploring-the-closed-tunnel-room-4-entering-the-next-roo
     const room = tunnelRoom(player);
     // Again for a player who left the last conversation before its end: only that moves the quest on.
     if (room === ROOM_DONE && stageOf(player) < STAGE_WITNESSED) {
-      play(player, RED_AXE_DIRECTOR_CUTSCENE, "exploring-the-closed-tunnel-room-6");
+      Director.play(player, meetingScene(witness, backAtTheStation));
       return;
     }
     const chasm = CHASM_OF_ROOM.get(room);
@@ -1623,7 +1617,18 @@ const DEEPER_VARIANT = "exploring-the-closed-tunnel-room-4-entering-the-next-roo
       return;
     }
     enterRoom(player, ROOM_DONE);
-    play(player, RED_AXE_DIRECTOR_CUTSCENE, "exploring-the-closed-tunnel-room-6");
+    Director.play(player, meetingScene(witness, backAtTheStation));
+  }
+
+  /** The Red Axe's meeting is behind the last chasm; their tunnel is boarded up again (C t1530). */
+  function witness(player) {
+    quest.setStage(player, STAGE_WITNESSED);
+    player.setAttribute(BOARDING_ATTRIBUTE, false);
+    player.getPacketSender().sendVarbit(VARBIT_BOARDING, 0);
+  }
+
+  function backAtTheStation(player) {
+    player.getPacketSender().sendVarbit(VARBIT_REGION_STATUS, 0); // C t1718
   }
 
   /** The archive's papers: a box, and with its Continue the paper itself and its varbit. By the box's step. */
@@ -1817,25 +1822,13 @@ const DEEPER_VARIANT = "exploring-the-closed-tunnel-room-4-entering-the-next-roo
     }
   }
 
-  // Food and Potions swallow first-click Eat/Drink in onItemFirstAction (and close any open
-  // interface), so the final pub cutscene is claimed at the can-use gate that runs before
-  // them; the bite/drink is consumed here to keep it a real one.
-  function interceptPubMeal(event) {
-    const { player, itemId, option } = event;
-    if (event.action !== "action" || (option !== "Eat" && option !== "Drink")) return;
+  /** "potions:drunk" and "food:eaten": his beer or kebab in the Laughing Miner is the end of it (B t16691). */
+  function enjoyMeal({ player, itemId }) {
     if (itemId !== KEBAB && itemId !== BEER && itemId !== BEER_2) return;
     if (stageOf(player) !== STAGE_REPORTED) return;
-    const location = player.getLocation();
-    if (
-      location.getX() < EAST_PUB.x1 || location.getX() > EAST_PUB.x2 ||
-      location.getY() < EAST_PUB.y1 || location.getY() > EAST_PUB.y2
-    ) {
-      return;
-    }
-    event.allow = false;
-    player.getInventory().deleteNumber(itemId, 1);
-    if (itemId === BEER || itemId === BEER_2) player.getInventory().adds(BEER_GLASS, 1);
-    play(player, DRUNKEN_DWARF_4, "finishing-up-final-cutscene");
+    const { x1, y1, x2, y2 } = EAST_PUB, at = player.getLocation();
+    if (at.getX() < x1 || at.getX() > x2 || at.getY() < y1 || at.getY() > y2) return;
+    Director.play(player, pubScene(() => { if (!quest.isComplete(player)) quest.complete(player); }));
   }
 
   // ==========================================================================
@@ -2080,7 +2073,8 @@ const DEEPER_VARIANT = "exploring-the-closed-tunnel-room-4-entering-the-next-roo
   api.onCustomEvent("minecarts:closed-tunnel", rideIntoTunnel);
   api.onItemOnObject(handleItemOnObject, { noted: false });
   api.onItemAction(handleItemAction);
-  api.onCanUseItem(interceptPubMeal);
+  api.onCustomEvent("food:eaten", enjoyMeal);
+  api.onCustomEvent("potions:drunk", enjoyMeal);
   api.onPlayerLogout(Director.loggedOut);
   api.onPlayerLogin(handleLogin);
   api.onPlayerLogout(handleLogout);

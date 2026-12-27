@@ -70,7 +70,7 @@ test("a player who left the tunnel rides back to where they were in it", (t) => 
   }
 });
 
-test("a player who left the last conversation before its end rides back in and has it again, once", async (t) => {
+test("a player who leaves before the Red Axe's meeting rides back in and has it, once", async (t) => {
   const ROOM = "quest.forgettable_tale.tunnel-room";
   const f = onBoard(t, { stage: LIBRARY_SEARCHED, puzzle: 6 });
   const inner = () => {
@@ -81,19 +81,22 @@ test("a player who left the last conversation before its end rides back in and h
     });
   };
   inner();
-  assert.match(h.shown(f)?.text ?? "", /There's the Red Axe director again!/);
-  f.player.getDialogueManager().reset();
-  assert.deepEqual([h.stage(f), f.player.getAttribute(ROOM)], [LIBRARY_SEARCHED, 6], "past the last chasm");
+  h.ticks(f, 2); // the quest moves on in the dark, a tick later (rsprox.com 327b24a21c014aa1ae5d4efdccc117b8 tick 1530)
   f.player.moveTo(new h.core.Location(2919, 10165, 0));
+  h.ticks(f, 3);
+  assert.deepEqual([h.stage(f), f.player.getAttribute(ROOM)], [LIBRARY_SEARCHED, 6]);
   ride(f);
   h.ticks(f, 31);
   assert.deepEqual(xyz(f), LANDING);
-  const said = await h.converse(f, inner);
-  assert.match(said[0], /How did the experiment go\?/, "from its start (the opening line was the last one said, so it is not listed twice)");
-  assert.equal(h.stage(f), WITNESSED, JSON.stringify(said));
-  assert.deepEqual(xyz(f), [2922, 10161, 0], "back at the tunnel's mouth");
-  const again = await h.converse(f, inner);
-  assert.ok(!again.some((line) => line.includes("There's the Red Axe director again!")), JSON.stringify(again));
+  inner();
+  h.ticks(f, 3);
+  assert.equal(h.stage(f), WITNESSED);
+  h.ticks(f, 188);
+  assert.deepEqual(xyz(f), [2917, 10163, 0], "at the station (tick 1701)");
+  f.player.moveTo(new h.core.Location(2919, 10165, 0));
+  ride(f);
+  h.ticks(f, 3);
+  assert.ok(f.messages.some(({ text }) => text === "That tunnel is inaccessible."), "boarded up again (tick 1530)");
 });
 
 test("a player who logs out on the way is saved inside the tunnel with the quest moved on", (t) => {

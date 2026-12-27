@@ -1,16 +1,16 @@
 "use strict";
 
 /**
- * Plays Forgettable Tale...'s held scenes from their recorded timelines: the opening and the drunken dwarf's tale (rsprox.com
- * A 3038ef54154c46ea9989051591be23bb, B f0da29f3acf84751a16bf9cf54d3e906, C 327b24a21c014aa1ae5d4efdccc117b8). Each script
- * counts its ticks from the first fade.
+ * Plays Forgettable Tale...'s held scenes from their recorded timelines: the opening, the drunken dwarf's tale, the Red Axe's
+ * meeting and the end in the pub (rsprox.com A 3038ef54154c46ea9989051591be23bb, B f0da29f3acf84751a16bf9cf54d3e906,
+ * C 327b24a21c014aa1ae5d4efdccc117b8). Each script counts its ticks from the first fade.
  *
  * - No line of a scene has a "Click here to continue": each stays up until the next, or until an empty box takes its place, and
  *   the scene never waits for the player. A speaker's words also come over their head, in the recorded pieces, three ticks apart.
  * - The player is held, and a click, a tab or Escape does nothing.
  *
- * Ours: live plays the opening on the real map; here a scene with a camera plays in a private copy of it, as The Giant Dwarf's
- * does, so that nobody sees or meets the player where the camera needs them. A scene is over at once for a player who dies, logs out
+ * Ours: live plays the opening on the real map; here every scene with a camera plays in a private copy of it, as live's other two
+ * do, so that nobody sees or meets the player where the camera needs them. A scene is over at once for a player who dies, logs out
  * or is moved out of it, and when something else takes their screen or chatbox; they are then where its script leaves them, and
  * what took its place stays.
  */

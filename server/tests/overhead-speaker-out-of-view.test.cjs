@@ -127,31 +127,8 @@ async function play(f, packet, choices = []) {
 // The Hand in the Sand's "My sand! My lovely sand!" is no longer a world Bert's line: the sandpit cutscene places its
 // own Bert, who cries it (tests/hand-in-the-sand-capture.test.cjs).
 
-test("Forgettable Tale: the pub's final cutscene completes the quest though Gunslik and Nolar are out of view", async (t) => {
-  const I = core.ItemIdentifiers;
-  const key = "forgettable_tale";
-  const entry = quest(key);
-  assert.ok(entry, "the quest is registered");
-  // Inside the file's EAST_PUB bounds, on the first open tile.
-  let at = null;
-  for (let x = 2918; x <= 2932 && !at; x++) {
-    for (let y = 10192; y <= 10200 && !at; y++) {
-      core.RegionManager.loadMapFiles(x, y);
-      if (!core.RegionManager.blocked(new core.Location(x, y, 0), null)) at = [x, y];
-    }
-  }
-  assert.ok(at, "the pub has an open tile");
-  const f = actor(t, at[0], at[1]);
-  entry.setStage(f.p, 17);
-  f.p.getInventory().setItem(0, new core.Item(I.BEER, 1));
-  const gunslik = spawnAll(f, "Gunslik");
-  spawnAll(f, "Nolar");
-  spawnAll(f, "Factory Worker");
-  t.diagnostic(`player ${at}, Gunslik ${gunslik[0].getLocation().getX()},${gunslik[0].getLocation().getY()}`);
-  await play(f, { type: "inventory_action", slot: 0, itemId: I.BEER, widgetId: 149 << 16, option: "Drink" });
-  assert.equal(f.p.getLocalNpcs().includes(gunslik[0]), false, "the world doesn't show Gunslik from the pub");
-  assert.equal(entry.getStage(f.p) >= entry.completionValue, true, `the quest completes, at stage ${entry.getStage(f.p)}: ${f.messages}`);
-});
+// Forgettable Tale's end in the pub is no longer spoken by the world's Gunslik and Nolar: the scene places its own
+// (tests/forgettable-tale-scenes.test.cjs).
 
 test("A Tail of Two Cats: Bob's cutscene brings the player back though R4ng3rNo0b889 is nowhere", async (t) => {
   const key = "a_tail_of_two_cats";

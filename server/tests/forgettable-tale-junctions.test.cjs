@@ -12,6 +12,7 @@ const h = require("./quest-capture-harness.cjs");
 const TUNNEL_ENTERED = 13;
 const EAVESDROPPED = 14;
 const LIBRARY_SEARCHED = 15;
+const WITNESSED = 16;
 const STOUT_COLLECTED = 9;
 const START = [1863, 4956, 1];
 const MACHINERY = 8878;
@@ -211,7 +212,9 @@ test("Rooms 3 and 5: the hole, the recorded settings to each platform, the top c
   assert.match(searchBox(f, [1898, 4986, 3]) ?? "", /you know what to do with those by now/);
   backToStart(f);
   await setJunctions(f, "forget_puzzle3", { a: 1, b: 1, d: 2, f: 1, h: 2, k: 1, n: 2, q: 2 });
-  assert.equal(ride(f), "There's the Red Axe director again!");
+  clickOnly(f, CART, [1864, 4957, 1], ["Ride", "Return"]);
+  h.ticks(f, 4);
+  assert.equal(h.stage(f), WITNESSED, "the Red Axe's meeting (forgettable-tale-scenes.test.cjs)");
 });
 
 /** Clicks a loc by packet, so the player walks to it over the map's collision first; returns the line it shows. */

@@ -11,7 +11,7 @@ const { PlayerSave } = require("../dist/game/entity/impl/player/persistence/Play
 const KEY = "quest.forgettable_tale.";
 const AT = [2913, 10221, 0], BESIDE = [2914, 10221, 0];
 const MINUTE = 60_000;
-const VARBIT = { stage: 822, farming: 823, asked: [829, 830, 831], given: [826, 827, 828] };
+const VARBIT = { stage: 822, farming: 823, boarding: 825, region: 837, asked: [829, 830, 831], given: [826, 827, 828] };
 const RED_AXE = "I need to know about the Red Axe...";
 let I, N;
 before(async () => {
@@ -57,6 +57,13 @@ test("hops planted before are as far as the time since, and harvested ones have 
   assert.equal(varbit(grown, VARBIT.farming), 8);
   const bare = loaded(t, 7, { farming: 3, "plant-time": Date.now() - 60 * MINUTE }, [I.KELDA_HOPS]);
   assert.equal(varbit(bare, VARBIT.farming), 0);
+});
+
+test("the tunnel is open until the meeting has been seen, and boarded up after it", (t) => {
+  for (const [stage, value, open, region] of [[12, 100, 1, 0], [15, 118, 1, 1], [16, 120, 0, 0], [17, 130, 0, 0], [18, 140, 0, 0]]) {
+    const f = loaded(t, stage, { boarding: true, conductor: true, library: 15, puzzle: 7 });
+    assert.deepEqual([varbit(f, VARBIT.stage), varbit(f, VARBIT.boarding), varbit(f, VARBIT.region)], [value, open, region], `stage ${stage}`);
+  }
 });
 
 test("a story heard before stays heard", (t) => {

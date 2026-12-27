@@ -1,8 +1,9 @@
 // Run after `yarn build`: node --test tests/forgettable-tale-scenes.test.cjs
 //
 // Forgettable Tale...'s held scenes on their recorded ticks: the opening (rsprox.com A 3038ef54154c46ea9989051591be23bb from t1497,
-// B f0da29f3acf84751a16bf9cf54d3e906 from t10459), the toast (A t2566, B t11415), and the drunken dwarf's tale (A t5950,
-// C 327b24a21c014aa1ae5d4efdccc117b8 t228). Then each left in every way at every few ticks. Real packets, every plugin, the client's messages read as it gets them.
+// B f0da29f3acf84751a16bf9cf54d3e906 from t10459), the toast (A t2566, B t11415), the drunken dwarf's tale (A t5950, C
+// 327b24a21c014aa1ae5d4efdccc117b8 t228), the Red Axe's meeting (C t1527) and the end in the pub (B t16691). Then each left in
+// every way at every few ticks. Real packets, every plugin, the client's messages read as it gets them.
 const assert = require("node:assert/strict");
 const { before, after, test } = require("node:test");
 require("./helpers/clean-hook-log.cjs");
@@ -108,6 +109,23 @@ async function tellTale(t) {
   await until(f, "First of all...", [RED_AXE]);
   return f;
 }
+const CART = 8924, BY_CART = [1861, 4955, 1], STATION = [2917, 10163, 0];
+const rideOut = (f) => h.PM.emitObjectInteraction({
+  player: f.player, objectId: CART, object: new core.GameObject(CART, new core.Location(1861, 4956, 1), 10, 0, null),
+  definition: { getActions: () => ["Ride", "Return"], getName: () => "Train cart" }, location: { x: 1861, y: 4956, z: 1 }, clickType: 1, handled: false,
+});
+async function meet(t) {
+  return actor(t, { stage: 15, tile: BY_CART, attributes: { "tunnel-room": 5, junctions: "1102010200100200200", boarding: true } });
+}
+const TABLE = [2914, 10193, 0], SEAT = [2916, 10191, 0];
+async function drink(t) {
+  const f = actor(t, { stage: 17, tile: TABLE, items: () => [I.BEER] });
+  f.beer = f.player.getInventory().getItems().findIndex((item) => item?.getId() === I.BEER);
+  return f;
+}
+
+const sipOf = (f) => ({ type: "inventory_action", slot: f.beer, itemId: I.BEER, widgetId: 149 << 16, option: "Drink" });
+
 test("the opening is the recorded one, and ends at the drunken dwarf's door (A t1497-1565, B t10459-10527)", async (t) => {
   const f = await startQuest(t);
   await reply(f);
@@ -182,10 +200,126 @@ test("the tale comes in three glimpses, and goes on with a Continue (A t5950-599
   assert.equal(varbit(f, STAGE), 70);
 });
 
+test("the Red Axe's meeting plays as recorded (C t1527-1718, B t16283-16476)", async (t) => {
+  const f = await meet(t);
+  rideOut(f);
+  const zero = first(f, "dark");
+  tick(f, 2);
+  assert.deepEqual([h.stage(f), varbit(f, BOARDING)], [15, 1]);
+  tick(f);
+  assert.deepEqual([h.stage(f), varbit(f, STAGE), varbit(f, BOARDING)], [16, 120, 0], "t1530");
+  tick(f, 8);
+  assert.deepEqual(cast(f), [[2410, 1878, 4945], [2415, 1878, 4947], [2420, 1872, 4949], [2421, 1871, 4948], [2422, 1871, 4950]]);
+  const mine = () => { const spot = f.player.getPrivateArea().toSource(f.player.getLocation()); return [spot.getX(), spot.getY()]; };
+  tick(f, 13);
+  assert.deepEqual(mine(), [1872, 4935], "along the ledge by t1548");
+  tick(f, 74);
+  assert.deepEqual(mine(), [1884, 4935], "t1625");
+  tick(f, 11);
+  const rows = (x, y) => cast(f).filter(([id, cx, cy]) => id === 2423 && cx === x && cy === y).length;
+  for (const y of [4943, 4944, 4945, 4946, 4947]) assert.deepEqual([rows(1889, y), rows(1890, y)], [1, 1], `t1636, y ${y}`);
+  assert.deepEqual(cast(f).filter(([id]) => id < 2421).map(([id, x, y]) => [id, x, y]), [[2410, 1881, 4945], [2415, 1880, 4947], [2420, 1880, 4949]]);
+  tick(f, 8);
+  for (const y of [4943, 4944, 4945, 4946, 4947]) assert.deepEqual([rows(1883, y), rows(1884, y)], [1, 1], `t1644, y ${y}`);
+  tick(f, 33);
+  assert.deepEqual(cast(f).find(([id]) => id === 2419), [2419, 1889, 4934], "Grunsh, by t1676");
+  tick(f, 30);
+  assert.deepEqual([at(f), f.player.getPrivateArea(), varbit(f, CUTSCENE)], [STATION, null, 0]);
+  assert.equal(varbit(f, REGION), 1);
+  tick(f, 11);
+  assert.deepEqual([varbit(f, REGION), h.shown(f), f.player.getPacketSender().getChatboxGroupId(), f.player.getMovementQueue().isMovementBlocked()], [0, null, -1, false]);
+  assert.deepEqual(since(f, zero, "dark", "light"), [[0, "dark"], [10, "light"], [164, "dark"], [175, "light"]]);
+  assert.deepEqual(since(f, zero, "line"), [
+    [14, "line", "There's the Red Axe director again!"], [26, "line", "How did the experiment go?"],
+    [36, "line", "The test subjects are still alive, director. They will suffice as soldiers."], [49, "line", "Excellent! We are improving. Laneel!"],
+    [63, "line", "Return to Arposandra and tell your superiors we've had a partial success."],
+    [76, "line", "I will tell them, but I'd like to see some of your test subjects first, if I may."], [89, "line", "Look, here comes the first group!"],
+    [119, "line", "Behold the power of Zamorak!"], [133, "line", "Chaos dwarves!!!"], [141, "line", "I must tell Veldaban!!!"],
+    [151, "line", "Lookings likes we's finding da spying creatures'ies!"], [161, "line", "Nooooooo!"],
+    [179, "line", "Er, what? Where am I? Errrrr... I must tell Veldaban... something. Yes... ehm. I don't remember what though. Errr..."],
+  ]);
+  assert.deepEqual(since(f, zero, "head").map(([when, , head]) => [when, head]),
+    [[14, 588], [26, 555], [36, 569], [49, 568], [63, 590], [76, 590], [89, 589], [119, 615], [133, 571], [141, 571], [151, 568], [161, 571], [179, 590]]);
+  assert.deepEqual(since(f, zero, "blank").map(([when]) => when), [7, 20, 59, 102, 132, 168]);
+  assert.deepEqual(since(f, zero, "sound").filter(([, , id]) => id >= 1114 && id <= 1117), [[103, "sound", 1114, 10, 0], [110, "sound", 1114, 7, 10], [161, "sound", 1117, 1, 0]]);
+  assert.deepEqual(since(f, zero, "move", "look"), [
+    [10, "move", 1883, 4945, 1000, 232, 232], [10, "look", 1867, 4934, 500, 232, 232], [18, "move", 1885, 4945, 450, 3, 3], [18, "look", 1867, 4950, 300, 3, 3],
+    [98, "move", 1881, 4938, 800, 5, 5], [98, "look", 1884, 4941, 675, 5, 5], [112, "look", 1882, 4941, 675, 1, 1],
+    [133, "move", 1887, 4946, 1000, 232, 232], [133, "look", 1887, 4935, 500, 232, 232],
+  ]);
+  assert.deepEqual(since(f, zero, "bolt"), [[161, "bolt", 174, 36, 31]], "Grunsh's spell");
+  assert.deepEqual(since(f, zero, "jingle"), [[6, "jingle", 105, 102070]]);
+  assert.deepEqual(since(f, zero, "song").map(([when]) => when), [6, 191], "silence, and Keldagrim's music as he comes to");
+  assert.deepEqual(since(f, zero, "shout").map(([when, , words]) => [when, words]), [[133, "Chaos dwarves!!!"], [141, "I must tell Veldaban!!!"], [161, "Nooooooo!"]]);
+});
+
+const PIECES = [
+  [12, "I knew it were you matey!"], [15, "'Ere, have some of the"], [18, "good stuff!"], [67, "Right, these kebabsh, right?"], [70, "*hic* A whole g-g-group of"],
+  [73, "kebabs came marching in!"], [76, "I'm telling you! Marching"], [79, "in line!"], [92, "And then, I'll tell you..."], [95, "Then! Ehm..."],
+  [101, "Then I'll have another"], [104, "drink!"],
+];
+test("the end in the pub plays as recorded from the beer, and then the quest is over (B t16691-16859)", async (t) => {
+  const f = await drink(t);
+  await reply(f, sipOf(f));
+  const zero = first(f, "dark"), name = f.player.getDisplayName();
+  assert.ok(zero !== undefined, JSON.stringify(f.messages));
+  assert.equal(f.player.getInventory().getAmount(I.BEER_GLASS), 1);
+  assert.ok(f.messages.some(({ text }) => text === "You drink the beer. You feel slightly reinvigorated..."), "a real beer");
+  tick(f, 12);
+  assert.deepEqual(cast(f), [[2424, 2914, 10192], [2425, 2917, 10191], [2426, 2916, 10192], [2427, 2915, 10193], [2428, 2914, 10189], [2429, 2915, 10191], [2431, 2913, 10190]]);
+  assert.equal(f.player.getRenderAnimations()?.[0], 2339, "seated");
+  tick(f, 115);
+  assert.deepEqual(cast(f).find(([id]) => id === 2415), [2415, 2914, 10198], "outside, t16818");
+  tick(f, 22);
+  assert.deepEqual(cast(f).find(([id]) => id === 2416), [2416, 2914, 10205], "gone north, t16838");
+  tick(f, 18);
+  assert.equal(h.stage(f), 17);
+  assert.deepEqual([at(f), f.player.getPrivateArea(), varbit(f, CUTSCENE)], [SEAT, null, 0]);
+  tick(f, 1);
+  assert.deepEqual([h.stage(f), varbit(f, STAGE), f.player.getInterfaceId()], [18, 140, 153]);
+  assert.equal(f.player.getInventory().getAmount(I.DWARVEN_STOUT_M_), 2);
+  assert.equal(f.player.getRenderAnimations(), null);
+  assert.deepEqual(since(f, zero, "dark", "light"), [[0, "dark"], [10, "light"], [157, "dark"], [164, "light"]]);
+  assert.deepEqual(since(f, zero, "line").map(([when, , words]) => [when, words]), [
+    [12, "I knew it were you matey! 'Ere, have some of the good stuff!"], [27, `Very kind of you, ${name}!`], [39, `Tell us another tale, ${name}!`],
+    [49, "Tell us more about your kebabs!"], [59, "Haha, kebabs!"],
+    [67, "Right, these kebabsh, right? *hic* A whole g-g-group of kebabs came marching in! I'm telling you! Marching in line!"],
+    [92, "And then, I'll tell you... Then! Ehm..."], [101, "Then I'll have another drink!"],
+    [127, "Ha, the spell has worked its magic again."], [141, "No one will believe that drunken fool now!"],
+  ]);
+  assert.deepEqual(since(f, zero, "head").slice(0, 10).map(([when, , head]) => [when, head]),
+    [[12, 602], [27, 601], [39, 568], [49, 568], [59, 605], [67, 603], [92, 601], [101, 601], [127, 589], [141, 606]]);
+  assert.deepEqual(since(f, zero, "blank").map(([when]) => when), [4, 91, 112, 136, 151]);
+  assert.deepEqual(since(f, zero, "shout").map(([when, , words]) => [when, words]), PIECES);
+  assert.deepEqual(since(f, zero, "move", "look"), [
+    [7, "move", 2919, 10185, 330, 232, 232], [7, "look", 2915, 10189, 230, 232, 232], [12, "move", 2914, 10185, 330, 1, 0],
+    [114, "move", 2913, 10201, 300, 232, 232], [114, "look", 2915, 10192, 175, 232, 232], [115, "move", 2913, 10204, 450, 1, 0], [139, "move", 2913, 10207, 450, 1, 0],
+  ]);
+  assert.deepEqual(since(f, zero, "sound").filter(([when]) => when > 0),
+    [[7, "sound", 70, 1, 0], [110, "sound", 1110, 1, 30], [120, "sound", 71, 1, 0], [137, "sound", 2234, 1, 0], [156, "sound", 70, 1, 0]]);
+  assert.deepEqual(since(f, zero, "jingle"), [[10, "jingle", 104, 95689], [168, "jingle", 152, 6325]]);
+});
+
+test("a kebab does as well, and a beer elsewhere or another day is only a beer", async (t) => {
+  const kebab = actor(t, { stage: 17, tile: TABLE, items: () => [I.KEBAB] });
+  const eat = (f, item, option) => reply(f, { type: "inventory_action", slot: f.player.getInventory().getItems().findIndex((entry) => entry?.getId() === item), itemId: item, widgetId: 149 << 16, option });
+  await eat(kebab, I.KEBAB, "Eat");
+  assert.ok(first(kebab, "dark") !== undefined);
+  for (const [stage, tile] of [[17, [2826, 10214, 0]], [16, TABLE], [18, TABLE]]) {
+    const f = actor(t, { stage, tile, items: () => [I.BEER] });
+    await eat(f, I.BEER, "Drink");
+    tick(f, 5);
+    assert.equal(first(f, "dark"), undefined);
+    assert.equal(f.player.getInventory().getAmount(I.BEER), 0);
+  }
+});
+
 /** Scene -> [how it is reached, how it starts, its length, the stage once it is cut short from tick `from` on, where it leaves them]. */
 const SCENES = {
   "the opening": [startQuest, (f) => reply(f), 68, () => 1, HOUSE, 4],
   "the tale": [tellTale, (f) => reply(f), 45, () => 9, null, 99],
+  "the meeting": [meet, rideOut, 191, (when) => (when >= 3 ? 16 : 15), STATION, 8],
+  "the pub": [drink, (f) => reply(f, sipOf(f)), 168, () => 17, SEAT, 5],
 };
 /** Nothing of a scene is left on its player. */
 function letGo(f, what) {
@@ -235,7 +369,7 @@ for (const [name, [reach, start, length, stageAt, exit, copied]] of Object.entri
         tick(f, Math.min(5, length - when));
       }
       const done = { "the opening": () => /^Well, here I am/.test(h.shown(f)?.text), "the tale": () => /^\.\.\.and I don't really/.test(h.shown(f)?.text),
-      }[name];
+        "the meeting": () => varbit(f, REGION) === 0, "the pub": () => h.stage(f) === 18 }[name];
       assert.ok(done(), `${out}: it is played to its end`);
     });
   });
@@ -274,7 +408,7 @@ test("two players in the opening: one leaves, the other's goes on to its end", a
   letGo(goes, "the one who goes");
 });
 
-test("a tale cut short is told again without another stout", async (t) => {
+test("a tale cut short is told again without another stout, and the end waits for the next beer or kebab", async (t) => {
   const f = await tellTale(t);
   await reply(f);
   tick(f, 10);
@@ -284,4 +418,19 @@ test("a tale cut short is told again without another stout", async (t) => {
   tick(f, 2);
   await h.talk(f, f.dwarf);
   assert.match(h.shown(f)?.text ?? "", /^The Red Axe\? You want to know about them/);
+
+  const g = await drink(t);
+  g.player.getInventory().add(new core.Item(I.KEBAB, 1), false);
+  await reply(g, sipOf(g));
+  tick(g, 20);
+  g.player.moveTo(new core.Location(...TABLE));
+  for (let i = 0; i < 3; i++) {
+    tick(g);
+    g.player.getTimers().process(); // the time before the next bite, which this harness does not count
+  }
+  assert.equal(h.stage(g), 17);
+  const slot = g.player.getInventory().getItems().findIndex((item) => item?.getId() === I.KEBAB);
+  await reply(g, { type: "inventory_action", slot, itemId: I.KEBAB, widgetId: 149 << 16, option: "Eat" });
+  tick(g, 168);
+  assert.equal(h.stage(g), 18);
 });
