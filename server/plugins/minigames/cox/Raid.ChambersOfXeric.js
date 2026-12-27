@@ -380,7 +380,15 @@ function showPointsAfterPlay({ player }) {
   if (raid?.map.contains(player.getLocation())) raid.showPoints(player);
 }
 
+// Tasks run before area processing. Cancel a Guardian push at relocation, even during an exit fade.
+function stopRaidShove({ player, location }) {
+  if (!player.getForceMovement?.()) return;
+  const raid = Raid.leaving.get(player) ?? Raid.raidOf(player);
+  if (raid?.map && !raid.map.contains(location)) raid.stopMovement(player);
+}
+
 module.exports = function registerCoxRaid(api) {
+  api.onPlayerLocationChange(stopRaidShove);
   Shared.bind(api);
   api.persistAttribute(Shared.ATTR.INSIDE, undefined, { boundToPlace: true });
   api.onInterfaceActionButton(uid(TAB.REFRESH), refreshTab);
