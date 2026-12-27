@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Regicide",
+  "note": "2026-12-27, branch fix/regicide-rsprox-parity: Arianwyn waits for a window to clear and rechecks the road and the message before speaking. A cancelled approach can start again. No public recording of interruption."
+}
