@@ -25,6 +25,7 @@
  * is ground one at a time, as each pot allows.
  */
 const BOOK = require("./data/book.json");
+const { staying } = require("../../world/Landing");
 const GLOVES = new Set(require("./data/gloves.json").names.map((name) => name.toLowerCase()));
 
 /** Index entry -> spread (t2248's contents). */
@@ -64,14 +65,17 @@ function register(api, common) {
     const name = String(ItemDefinition.forId(id)?.getName?.() ?? "").toLowerCase();
     return GLOVES.has(name);
   }
+  /** Ours: a player teleported or killed before it is done gets nothing out, and keeps the limestone. */
   function burnLimestone(player, slot) {
     if (stage(player) < STAGE.BOOK) return common.message(player, "I see no reason to put this in the furnace.");
     common.message(player, "You put the limestone in the furnace.");
     common.anim(player, SEQ.FURNACE);
     common.sound(player, SOUND.furnace);
-    common.later(player, 1, () => common.busy(player, true));
+    const here = staying(player);
+    common.later(player, 1, () => { if (here()) common.busy(player, true); });
     common.later(player, 3, () => {
       common.busy(player, false);
+      if (!here()) return;
       if (!common.replaceInSlot(player, ITEM.LIMESTONE, ITEM.QUICKLIME, slot)) return;
       common.message(player, "You retrieve a block of quicklime.");
       common.anim(player, SEQ.FURNACE);
@@ -98,12 +102,13 @@ function register(api, common) {
     common.anim(player, SEQ.GRIND);
     common.sound(player, SOUND.grind);
   }
-  /** One sulphur every two ticks while any is held (t2466, t2468), the one the pestle was used on first. */
+  /** One sulphur every two ticks while any is held (t2466, t2468), the one the pestle was used on first. Ours: a teleport or a death ends it. */
   function grindSulphur(player, first) {
     if (grinding.has(player)) return;
     grinding.add(player);
+    const here = staying(player);
     const step = (slot) => {
-      if (!common.inSlot(player, slot, ITEM.SULPHUR) || !common.has(player, ITEM.PESTLE) || player.isRegistered?.() === false) {
+      if (!common.inSlot(player, slot, ITEM.SULPHUR) || !common.has(player, ITEM.PESTLE) || !here()) {
         grinding.delete(player);
         return;
       }

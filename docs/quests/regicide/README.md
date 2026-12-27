@@ -97,6 +97,10 @@ by osrsreboxed-db#198.
   on the ground, in a grave or at Death's Office.
 - An item goes from the slot it was used from. Moved or dropped before the step that takes it, no other copy goes and
   nothing comes of it: no quicklime, no guard led away, no shot.
+- After a teleport or a death nothing the quest was waiting to do is done: no quicklime (the limestone is kept), no more
+  sulphur ground, no forest guard, no King's Messenger. Idris, the scouts and Arianwyn wait with their lines until what the
+  player has opened is closed. The still closes with a player moved away from it, or when a window takes its place.
+  Through the well or the cave with something open on arrival, the last box is left out and the player is let go.
 - The forest guard's idle time before he leaves (two 50-tick checks out of combat).
 - The naphtha takes the barrel's slot when the pack is full.
 - Arianwyn's chat closed early: she stays for Talk-to, and leaving the road ends the scene so coming back restarts it.

@@ -29,6 +29,8 @@
  * coal ("You don't have any coal."), closing early keeping the tar in the still (Operate reopens it) and
  * losing the progress, and progress kept nowhere across a logout.
  */
+const { staying } = require("../../world/Landing");
+
 const GROUP = 286;
 const VARP_SETTINGS = 331;
 const VARP_TOTAL = 330;
@@ -89,6 +91,16 @@ function register(api, common, { random = Math.random } = {}) {
       if (!still.done || still.total < DONE) common.later(player, UPDATE_TICKS, tick);
     };
     common.later(player, UPDATE_TICKS, tick);
+    // Ours: a player moved away from it with the window up has it closed, and a window put in its place without a word to it
+    // closes it as well.
+    const here = staying(player);
+    const watch = () => common.later(player, 1, () => {
+      if (!still.open || still.token !== token) return;
+      if (!player.getPacketSender().isSubInterfaceOpen(GROUP)) return leave(player, still, false);
+      if (here()) return watch();
+      player.getPacketSender().closeInterface(GROUP);
+    });
+    watch();
   }
 
   function fail(player, still) {
@@ -167,7 +179,10 @@ function register(api, common, { random = Math.random } = {}) {
   function closed({ player, interfaceId }) {
     if (!player || interfaceId !== GROUP) return;
     const still = stills.get(player);
-    if (!still?.open) return;
+    if (still?.open) leave(player, still);
+  }
+  /** `box`: whether the naphtha's may come, with nothing in the window's place. */
+  function leave(player, still, box = true) {
     still.open = false;
     // A full bar counts even in the tick or two before the run marks itself done (t2785: full; closed at t2804).
     if (!still.done && still.total < DONE) {
@@ -186,7 +201,7 @@ function register(api, common, { random = Math.random } = {}) {
       common.take(player, ITEM.BARREL);
     }
     common.sound(player, SOUND.pressure_off);
-    common.itemBox(player, ITEM.BARREL_NAPHTHA, "You get a barrel of naphtha from the still.");
+    if (box) common.itemBox(player, ITEM.BARREL_NAPHTHA, "You get a barrel of naphtha from the still.");
   }
 
   function fill(player, slot) {

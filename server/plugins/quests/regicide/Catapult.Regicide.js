@@ -65,7 +65,8 @@ function register(api, common, talk) {
     common.later(player, 2, () => common.setFlag(player, "GIVEN_RABBIT"));
     common.later(player, 3, () => {
       common.busy(player, false);
-      common.fade(player, FADE.FROM_BLACK, { close: 2 });
+      // Another scene's overlay in its place since (a teleport's, say) stays.
+      if (common.fading(player)) common.fade(player, FADE.FROM_BLACK, { close: 2 });
     });
     const token = { rabbit };
     away.set(player, token);

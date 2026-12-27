@@ -45,6 +45,7 @@
  */
 const agilityWaived = require("../../skills/AgilityWaiver");
 const ObstacleRunner = require("../../skills/agility/ObstacleRunner.Agility");
+const { taken } = require("../../world/Landing");
 
 const TILE = Object.freeze({
   WELL_LANDING: [2343, 9622, 0], // t1031
@@ -117,12 +118,21 @@ function register(api, common, talk) {
   const stage = (player) => common.stage(player);
   const agility = (player) => player.getSkillManager().getCurrentLevel(Skill.AGILITY);
   const xy = (location) => [location.x ?? location.getX(), location.y ?? location.getY(), location.z ?? location.getZ?.() ?? 0];
-  /** The box of a scene under way, with no continue; `close` takes down that box alone. */
+  /**
+   * The box of a scene under way, with no continue. `close` takes down that box alone; `settle` puts the box with a continue in
+   * its place, or goes straight on to `done` when the player has something else open by then.
+   */
   function heldStatement(player) {
     const sender = player.getPacketSender(), owner = Object.freeze({});
     return {
       show: (text) => sender.withChatboxOwner(owner, () => StatementDialogue.send(player, text, false)),
-      close: () => sender.closeChatboxFor(owner),
+      close: () => common.guard.close(player, owner),
+      settle: (text, done) => {
+        if (common.guard.room(player, owner)) return common.mesbox(player, text, done);
+        common.guard.close(player, owner);
+        // The scene's own end is still to come in this tick, and busy goes only after it.
+        common.later(player, 1, () => done(player));
+      },
     };
   }
   const areaSound = (id, [x, y, z], radius = 5) => api.core.Sounds?.playAreaSound?.({ soundId: id, x, y, level: z, radius });
@@ -164,7 +174,7 @@ function register(api, common, talk) {
       { wait: 1 },
       { run: () => {
         common.closeOverlay(player, PORTAL.OVERLAY);
-        common.mesbox(player, WELL_TEXT, release);
+        journey.settle(WELL_TEXT, release);
       } },
     ], { keepAnimation: true, onFinish: (completed) => {
       if (completed) return;
@@ -192,7 +202,7 @@ function register(api, common, talk) {
       { wait: 2 },
       { run: () => {
         common.fade(player, FADE.FROM_BLACK);
-        common.mesbox(player, text, () => {
+        journey.settle(text, () => {
           common.closeFade(player);
           release();
         });
@@ -243,7 +253,9 @@ function register(api, common, talk) {
 
   /** The ambush holds the client from Idris on, for as long as it plays: a wait of its own, or its talk being up. */
   function holdAmbush(player, scene) {
-    scene.release = common.holdBusy(player, () => elves.get(player) === scene && (scene.playing === true || common.guard.talking(player)));
+    if (scene.held) return;
+    scene.held = true;
+    scene.release = common.holdBusy(player, () => (scene.held = elves.get(player) === scene && (scene.playing === true || common.guard.talking(player))));
   }
 
   /** t1087: two tiles north-east of the player, walking up to the tile north of them; he speaks two ticks on. */
@@ -259,11 +271,16 @@ function register(api, common, talk) {
     common.walkNpc(idris, [at.getX(), at.getY() + 1]);
     common.later(player, 2, () => {
       scene.playing = false;
-      if (elves.get(player)?.idris !== idris || stage(player) !== STAGE.STARTED) return;
-      // Died or teleported in the wait: the scene is dropped, and coming back to the exit starts it again.
-      if (!common.present(player, idris)) return removeElves(player);
-      idris.setPositionToFace?.(player.getLocation());
-      talk.play(player, NPC.IDRIS, talk.V.ELVES, idris);
+      common.whenClear(player, idris, {
+        on: () => elves.get(player)?.idris === idris && stage(player) === STAGE.STARTED,
+        // Died or teleported in the wait: the scene is dropped, and coming back to the exit starts it again.
+        gone: () => removeElves(player),
+        speak: () => {
+          idris.setPositionToFace?.(player.getLocation());
+          talk.play(player, NPC.IDRIS, talk.V.ELVES, idris);
+          holdAmbush(player, scene);
+        },
+      });
     });
   }
 
@@ -324,12 +341,17 @@ function register(api, common, talk) {
     });
     common.later(player, 5, () => {
       out.playing = false;
-      if (stage(player) !== STAGE.STARTED || elves.get(player) !== out) return;
-      if (!common.present(player, morvran ?? essyllt)) return removeElves(player);
-      for (const npc of [essyllt, morvran]) npc?.setPositionToFace?.(player.getLocation());
-      talk.play(player, NPC.MORVRAN, talk.V.ELVES, morvran, (list) => {
-        const index = list.findIndex((step) => step.id === talk.STEP.IDRIS_KILLED);
-        return index >= 0 ? list.slice(index + 1) : list;
+      common.whenClear(player, morvran ?? essyllt, {
+        on: () => elves.get(player) === out && stage(player) === STAGE.STARTED,
+        gone: () => removeElves(player),
+        speak: () => {
+          for (const npc of [essyllt, morvran]) npc?.setPositionToFace?.(player.getLocation());
+          talk.play(player, NPC.MORVRAN, talk.V.ELVES, morvran, (list) => {
+            const index = list.findIndex((step) => step.id === talk.STEP.IDRIS_KILLED);
+            return index >= 0 ? list.slice(index + 1) : list;
+          });
+          holdAmbush(player, out);
+        },
       });
     });
   }
@@ -405,7 +427,8 @@ function register(api, common, talk) {
 
   /** t1696: the guard at (2229,3146), his shout and regicide_seen_guard, then the fight. */
   function guardAppears(player) {
-    if (stage(player) !== STAGE.FOREST || guards.has(player)) return;
+    // Dead or gone from the forest in the wait: he comes at the next crossing.
+    if (stage(player) !== STAGE.FOREST || guards.has(player) || !common.present(player, { getLocation: () => common.at(TILE.GUARD) })) return;
     const guard = spawn(player, NPC.OLD_CAMP_GUARD, TILE.GUARD);
     if (!guard) return;
     guards.set(player, guard);
@@ -653,7 +676,7 @@ function register(api, common, talk) {
     const safe = own[0] === sticks.safe[0] && own[1] === sticks.safe[1];
     const onto = safe ? [own, tile(first + (forward ? 1 : -1))] : [own];
     common.later(player, 1, () => {
-      if (ObstacleRunner.isBusy(player) || player.getHitpoints() <= 0
+      if (ObstacleRunner.isBusy(player) || taken(player)
         || player.getTeleportSerial() !== serial || !sameTile(player, from)) return;
       if (passed) pass();
       else common.run(player, [
@@ -695,7 +718,7 @@ function register(api, common, talk) {
       return along >= near && along < near + length && side === sticks.tile(near)[alongX ? 1 : 0] && !sameTile(player, sticks.safe);
     };
     common.later(player, springDelay(sticks, xy(player.getLocation())), () => {
-      if (under() && player.getLocation().getZ() === 0 && player.getHitpoints() > 0 && !ObstacleRunner.isBusy(player)) {
+      if (under() && player.getLocation().getZ() === 0 && !taken(player) && !ObstacleRunner.isBusy(player)) {
         common.run(player, springSteps(player, object, sticks), { agility: true });
       }
     });

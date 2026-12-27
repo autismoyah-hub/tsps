@@ -80,8 +80,8 @@ function register(api, common, talk) {
     common.walkNpc(npc, [at.getX() + 1, at.getY()]);
     common.later(player, MESSENGER_SPEAKS, () => {
       if (messengers.get(player) !== npc || stage(player) !== STAGE.NOT_STARTED) return;
-      if (!common.guard.clear(player)) {
-        // Busy with something else: he waits and tries again.
+      if (!common.guard.clear(player) || !common.present(player, npc)) {
+        // Busy with something else, dead or gone from him: he waits and tries again.
         common.later(player, MESSENGER_SPEAKS, () => { removeMessenger({ player }); sendMessenger(player); });
         return;
       }
@@ -123,11 +123,16 @@ function register(api, common, talk) {
     // t4687-t4688: south-west, then west, beside the player.
     common.walkNpc(npc, [at.getX() + 2, at.getY() - 1], [at.getX() + 1, at.getY() - 1]);
     common.later(player, ARIANWYN_SPEAKS, () => {
-      if (arianwyns.get(player) !== npc || stage(player) !== STAGE.SCROLL) return;
       // Died or teleported while held: no chat at the respawn or in Varrock; the road brings her again.
-      if (!common.present(player, npc) || !onRoad(player.getLocation())) return removeArianwyn({ player });
-      npc.setPositionToFace?.(player.getLocation());
-      talk.play(player, NPC.ARIANWYN, talk.V.ARIANWYN, npc);
+      if (arianwyns.get(player) === npc && !onRoad(player.getLocation())) return removeArianwyn({ player });
+      common.whenClear(player, npc, {
+        on: () => arianwyns.get(player) === npc && stage(player) === STAGE.SCROLL,
+        gone: () => removeArianwyn({ player }),
+        speak: () => {
+          npc.setPositionToFace?.(player.getLocation());
+          talk.play(player, NPC.ARIANWYN, talk.V.ARIANWYN, npc);
+        },
+      });
     });
   }
   /** Her chat over (t4772): east along the road from the next tick (t4773), gone at t4781. */

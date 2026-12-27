@@ -33,6 +33,12 @@ module.exports = function createGuard(api) {
   /** Whether nothing at all is open that a talk, a letter or a scroll would take the place of. */
   const clear = (player) => player.getPacketSender().getChatboxGroupId() < 0 && !player.getDialogueManager().isActive() && !covered(player);
 
+  /** Whether a box may open in the place of `owner`'s: no window is up, and no chatbox but that one. */
+  function room(player, owner) {
+    const sender = player.getPacketSender();
+    return !covered(player) && (sender.getChatboxGroupId() < 0 || sender.getChatboxOwner() === owner);
+  }
+
   /** Whether the player has died, left or been moved since, or a chatbox that is not the talk's or a window is up. */
   function over(player, talk) {
     const sender = player.getPacketSender();
@@ -124,6 +130,9 @@ module.exports = function createGuard(api) {
     watch(player, talk);
   }
 
+  /** Whether the quest's own message or item box is what is up. */
+  const ownBox = (player) => talking(player) && !talks.get(player).cancel && !over(player, talks.get(player));
+
   /** Whether one of the quest's own talks or boxes is up. */
   function talking(player) {
     const talk = talks.get(player);
@@ -156,5 +165,5 @@ module.exports = function createGuard(api) {
   api.onCustomEvent("interface:opened", windowOpened);
   api.onCustomEvent("player:input", answered);
 
-  return { play, showBox, talking, clear };
+  return { play, showBox, talking, ownBox, clear, room, close: (player, owner) => shut(player, { owner }) };
 };

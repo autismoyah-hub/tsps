@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Regicide",
+  "note": "2026-12-26, branch fix/regicide-rsprox-parity: a wait of the quest no longer outlasts its player's being there. After a teleport or a death the furnace gives no quicklime and keeps the limestone, the sulphur stops being ground, the forest guard and the King's Messenger do not come to somebody far away, and no line opens on one who is teleporting. Idris, the scouts and Arianwyn say nothing over a window, a make menu, a prompt or another's box; they speak once it is closed. The still closes with a player moved away from it or a window put in its place, with its naphtha paid out if the bar was full. The well and the cave leave out their last box when the player has something open on arrival, and let go of them. Ours: no public recording leaves one of these part-way."
+}
