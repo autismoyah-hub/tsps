@@ -11,6 +11,7 @@ const Raid = require("./RaidState.TombsOfAmascut");
 const CombatAchievements = require("./CombatAchievements.TombsOfAmascut");
 const Retrieval = require("./Retrieval.TombsOfAmascut");
 const Supplies = require("./Supplies.TombsOfAmascut");
+const LoginFailure = require("./LoginFailure.TombsOfAmascut");
 const Potions = require("../../items/Potions.plugin");
 
 /** TOA_DAMAGE_DONE and _TAKEN hold 16 bits (cache). */
@@ -157,6 +158,8 @@ function loggedIn(event) {
   const away = Shared.api().displacedAttribute(player, Raid.ATTR_LOGOUT);
   if (raid && !away && raid.rejoin(player)) return;
   raid?.forget(player.getUsername());
+  const fails = failsAlone(player);
+  Raid.failedAlone.delete(player.getUsername());
   // Not back in the raid, so as for a wipe below.
   if (away?.death && away.attempts) Raid.diedAway(player, away);
   if (noted) {
@@ -167,11 +170,22 @@ function loggedIn(event) {
     player.getPacketSender().closeSubInterface(Shared.OVERLAY_ATMOSPHERE_UID);
     player.getPacketSender().sendVarbit(Shared.VARBIT.PARTY_STATUS, 0);
     player.moveTo(Shared.loc(Shared.LOBBY_RETURN));
+    if (fails) LoginFailure.begin(player);
     // A wipe is a death; an eject (no death invocation, no encounter, an escape crystal) is safe.
     if (noted.death && noted.attempts) Raid.diedAway(player, noted);
     return;
   }
   recoverMissingRaid(event);
+}
+
+/** Whether this login is to the failure of a raid the player was alone in, whose note holds where they are. */
+function failsAlone(player) {
+  return Raid.failedAlone.has(player.getUsername()) && player.getAttribute(Raid.ATTR_LOGOUT)?.death === true;
+}
+
+/** "welcome-screen:skip": that login goes straight into the game (231/00390 tick 0), whichever plugin hears of it first. */
+function skipWelcomeScreen(request) {
+  if (failsAlone(request.player) || LoginFailure.holds(request.player)) request.skip = true;
 }
 
 /** "player:bootstrap-complete" and "gameframe:ready" (Play on the welcome screen): a login's game window is up. */
@@ -474,6 +488,8 @@ module.exports = function registerTombsRaid(api) {
   Shared.bind(api);
   api.persistAttribute(Raid.ATTR_LOGOUT, undefined, { boundToPlace: true });
   api.onPlayerLogin(loggedIn);
+  api.onCustomEvent("welcome-screen:skip", skipWelcomeScreen);
+  LoginFailure(api);
   api.onCustomEvent("player:bootstrap-complete", showRaidAfterLogin);
   api.onCustomEvent("gameframe:ready", showRaidAfterLogin);
   api.onCustomEvent("combat-special:cost", specialCost);
