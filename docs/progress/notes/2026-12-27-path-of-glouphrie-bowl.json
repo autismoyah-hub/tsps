@@ -1,0 +1,7 @@
+{
+  "item": "Quests/The Path of Glouphrie",
+  "note": "2026-12-27, branch review/path-of-glouphrie-r1: Golrie's singing bowl shows its description, asks whether to make the crystal chime, and the song has its animation, sound and closing box; before, it was three chat lines of our own.",
+  "implementedIn": [
+    "server/plugins/quests/pathofglouphrie/Bowl.PathOfGlouphrie.js"
+  ]
+}

@@ -76,6 +76,7 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
   const { registerQuest, refreshQuestList } = require("../QuestRuntime");
   const { createQuestScenes } = require("../QuestScenes");
   const { createTalks } = require("../pathofglouphrie/Talk.PathOfGlouphrie");
+  const { createBowl } = require("../pathofglouphrie/Bowl.PathOfGlouphrie");
 
   const PAGE = "The Path of Glouphrie";
   const GOLRIE_PAGE = "Golrie";
@@ -372,6 +373,7 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
   const fightDoorByPlayer = new Map();
   const Scenes = createQuestScenes(api);
   const talks = createTalks(api);
+  const bowl = createBowl(api, talks, { seed: CRYSTAL_CHIME_SEED_ITEM_ID, chime: CRYSTAL_CHIME_ITEM_ID, examined: bowlExamined, made: chimeMade });
   /** Whose ending is playing. */
   const inEnding = new WeakSet();
   const discs = require("../glouphrie/Discs.EyesOfGlouphrie")(api);
@@ -922,31 +924,27 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
     playVariant(player, HAZELMERE_NPC_ID, TREE_CHIME_VARIANT);
   }
 
-  function handleBowlInspect(event) {
-    if (event.objectId !== SINGING_BOWL_PARENT_OBJECT_ID) return false;
-    const { player } = event;
+  function bowlExamined(player) {
     setBit(player, BIT_BOWL_EXAMINED);
     sendVarbit(player, VARBIT_BOWL_EXAMINED, 1);
-    player.sendMessage("The singing bowl hums faintly. Perhaps a crystal seed could be sung into it.");
-    return true;
   }
 
-  function makeChime(player) {
-    if (!held(player, CRYSTAL_CHIME_SEED_ITEM_ID)) {
-      player.sendMessage("You have nothing to sing into the bowl.");
-      return;
-    }
-    player.getInventory().deleteNumber(CRYSTAL_CHIME_SEED_ITEM_ID, 1);
-    player.getInventory().adds(CRYSTAL_CHIME_ITEM_ID, 1);
+  function chimeMade(player) {
     setBit(player, BIT_CHIME);
     sendVarbit(player, VARBIT_BOWL_CHIME, 1);
     advanceToMachineReady(player);
-    player.sendMessage("You sing to the crystal seed and it forms into a crystal chime.");
   }
 
+  function handleBowlInspect(event) {
+    if (event.objectId !== SINGING_BOWL_PARENT_OBJECT_ID) return false;
+    bowl.inspect(event.player);
+    return true;
+  }
+
+  /** The bowl's option once it has been looked at asks at once: ours, both recordings go on from the look itself. */
   function handleBowlSing(event) {
     if (event.objectId !== SINGING_BOWL_PARENT_OBJECT_ID) return false;
-    makeChime(event.player);
+    bowl.ask(event.player);
     return true;
   }
 
@@ -1201,7 +1199,7 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
     if (objectId === SINGING_BOWL_PARENT_OBJECT_ID) {
       if (itemId !== CRYSTAL_CHIME_SEED_ITEM_ID) return;
       event.handled = true;
-      makeChime(player);
+      bowl.sing(player, event.itemSlot);
       return;
     }
     if (SPIRIT_TREE_OBJECT_IDS.has(objectId)) {
