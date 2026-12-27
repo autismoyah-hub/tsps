@@ -39,6 +39,12 @@ const SCENES = {
     assert.equal(sender(f).getSubInterfaceAt(ATMOSPHERE)?.groupId, 174);
     return f;
   } },
+  "the forest guard's coming": { ticks: 10, done: (f) => mine(f, NPC.FOREST_GUARD).length === 1, start: async (t) => {
+    const f = actor(t, "forest", { stage: 8 });
+    await click(f, [3937, 2232, 3148]);
+    until(f, () => tile(f)[0] < 2232);
+    return f;
+  } },
   "Idris walking up": { ticks: 6, chat: true, done: (f) => f.said.some(({ text }) => text.startsWith("Halt human!")), start: async (t) => {
     const f = actor(t, "cave", { stage: 2, bits: DOWN_WELL });
     login(f);
