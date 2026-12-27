@@ -57,6 +57,17 @@ test("a second click while Idris dies cannot summon another pair of scouts", asy
   }
 });
 
+test("teleporting within the cave exit replaces the ambush even inside sight range", async (t) => {
+  const f = await challenge(t), [first] = elves(f);
+  move(f, [2313, 3216, 0]);
+  h.ticks(f, 3);
+  assert.equal(elves(f).length, 0);
+  until(f, () => h.shown(f)?.npcId === NPC.IDRIS, 50);
+  assert.notEqual(elves(f)[0], first);
+  logout(f);
+  assert.equal(elves(f).length, 0);
+});
+
 test("removing a scout retires the pair and its dialogue", async (t) => {
   const f = await challenge(t);
   await h.continueLine(f);

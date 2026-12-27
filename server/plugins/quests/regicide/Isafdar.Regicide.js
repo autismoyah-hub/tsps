@@ -36,8 +36,9 @@
  * Wiki: the traps' success charts (Leaves 180-255, Sticks and Tripwire 30-155, out of 256), the leaves'
  * "up to 18" damage, Sticks' 8, the tripwire's poison; dense forest needs 56 Agility.
  *
- * Ours (no capture, no Wiki): Idris appears five ticks after a stage-2 player comes out of the cave or
- * logs in near it (the capture waits 33 ticks, the player standing still); the guard comes back if the
+ * Ours (no capture, no Wiki): Idris comes just as long after a stage-2 player logs in near the cave or walks
+ * back to it, and wherever in Isafdar they have walked to since (both recorded players stood still); the guard
+ * comes back if the
  * player crosses 3937 again at stage 8 with no guard out; a fall's way back is the tile fallen from (the
  * well's exit if the server restarted meanwhile); the Arandar gate's and the forest's refusals (the old
  * plugin's words); the second log balance's ends.
@@ -95,7 +96,10 @@ const LOG_BALANCES = Object.freeze({
   3932: { y: 3250, ends: [2264, 2258] },
 });
 const ARANDAR_GATES = new Set([3944, 3945]);
-const IDRIS_DELAY = 5;
+/** From coming out of the cave to Idris (landing t1054, spawn t1087; rsprox.com 8085 t2138, t2171). */
+const IDRIS_DELAY = 33;
+/** To y 3270: the northern pit's leaves are at y 3261-3263 (cache; the Wiki's map of the pits). */
+const ISAFDAR = Object.freeze({ minX: 2180, maxX: 2330, minY: 3130, maxY: 3270 });
 /** regicide_tree_large, _large2, _large3, _small. */
 const ISAFDAR_TREES = new Set([3879, 3881, 3882, 3883]);
 const ELVES_LEAVE_TICKS = 9;
@@ -225,6 +229,9 @@ function register(api, common, talk) {
   const inExitArea = (location) => location.getZ() === 0
     && location.getX() >= EXIT_AREA.minX && location.getX() <= EXIT_AREA.maxX
     && location.getY() >= EXIT_AREA.minY && location.getY() <= EXIT_AREA.maxY;
+  const inIsafdar = (location) => location.getZ() === 0
+    && location.getX() >= ISAFDAR.minX && location.getX() <= ISAFDAR.maxX
+    && location.getY() >= ISAFDAR.minY && location.getY() <= ISAFDAR.maxY;
   function spawn(player, id, [x, y, z = 0]) {
     return api.spawnNpc({ id, x, y, z, wanderRadius: 0, owner: player, ownerOnly: true });
   }
@@ -232,38 +239,66 @@ function register(api, common, talk) {
     const out = elves.get(player);
     if (!out) return;
     elves.delete(player);
-    common.guard.retire(player, Object.values(out));
-    for (const npc of Object.values(out)) if (npc?.isRegistered()) api.removeNpc(npc);
+    const actors = [out.idris, out.essyllt, out.morvran];
+    common.guard.retire(player, actors);
+    for (const npc of actors) if (npc?.isRegistered()) api.removeNpc(npc);
+    out.release?.();
   }
 
-  /** t1087: two tiles north-east of the player, walking up to the tile north of them; he speaks two ticks on. */
+  /** Players Idris is on his way to. */
+  const awaited = new WeakSet();
+  function awaitIdris(player) {
+    if (awaited.has(player) || elves.has(player)) return;
+    awaited.add(player);
+    const serial = player.getTeleportSerial();
+    common.later(player, IDRIS_DELAY, () => {
+      awaited.delete(player);
+      // Gone and back by other means: the wait starts over where they are, if that is the cave's mouth.
+      if (player.getTeleportSerial() === serial) meetIdris(player, inIsafdar(player.getLocation()));
+      else if (inExitArea(player.getLocation())) awaitIdris(player);
+    });
+  }
+
+  /** The ambush holds the client from Idris on, for as long as it plays: a wait of its own, or its talk being up. */
+  function holdAmbush(player, scene) {
+    if (scene.held) return;
+    scene.held = true;
+    scene.release = common.holdBusy(player, () => (scene.held = elves.get(player) === scene && (scene.playing === true || common.guard.talking(player))));
+  }
+
+  // Both recordings end west of the player three ticks after spawning. Keep the earlier
+  // spawn offset because the two start tiles differ (8085242c t2171, bc569379 t4044).
   function meetIdris(player, anywhere = false) {
     if (stage(player) !== STAGE.STARTED || elves.has(player) || player.isDyingReturn?.() || player.getHitpoints() <= 0) return;
     const at = player.getLocation();
     if (!anywhere && !inExitArea(at)) return;
     const idris = spawn(player, NPC.IDRIS, [at.getX() + 2, at.getY() + 2, 0]);
     if (!idris) return;
-    const scene = { idris }, serial = player.getTeleportSerial();
+    const serial = player.getTeleportSerial();
+    const scene = { idris, playing: true };
     elves.set(player, scene);
+    holdAmbush(player, scene);
     const watch = () => {
       if (elves.get(player) !== scene || stage(player) !== STAGE.STARTED) return;
       if (player.getTeleportSerial() !== serial) {
         removeElves(player);
-        if (inExitArea(player.getLocation())) login({ player });
+        if (inExitArea(player.getLocation())) awaitIdris(player);
         return;
       }
-      if (!Object.values(scene).every((npc) => !npc || common.present(player, npc))) return removeElves(player);
+      if (![scene.idris, scene.morvran, scene.essyllt].every((npc) => !npc || common.present(player, npc))) return removeElves(player);
       common.later(player, 1, watch);
     };
     common.later(player, 1, watch);
-    common.walkNpc(idris, [at.getX(), at.getY() + 1]);
-    common.later(player, 2, () => {
+    common.walkNpc(idris, [at.getX() - 1, at.getY()]);
+    common.later(player, 3, () => {
+      scene.playing = false;
       common.whenClear(player, idris, {
         on: () => elves.get(player) === scene && !scene.essyllt && stage(player) === STAGE.STARTED,
         gone: () => removeElves(player),
         speak: () => {
           idris.setPositionToFace?.(player.getLocation());
           talk.play(player, NPC.IDRIS, talk.V.ELVES, idris);
+          holdAmbush(player, scene);
         },
       });
     });
@@ -280,12 +315,13 @@ function register(api, common, talk) {
 
   /**
    * Talk-to on one of the ambush's elves at stage 2 (raised by Talk). A closed chat leaves the scene where it stood:
-   * Idris still up replays his challenge, the scouts after his death replay their part; with no scene left it starts
-   * again around the player. Ours: live has no recorded Talk-to here (the elves have the Wiki's lines only in the scene).
+   * Idris still up replays his challenge, the scouts after his death replay their part.
+   * A click during the shots does not replay it (bc569379 t4056).
    */
   function elvesTalk({ player, npc }) {
     const out = elves.get(player);
-    if (!out || !Object.values(out).includes(npc) || (out.idris && out.essyllt)) return;
+    if (!out || ![out.idris, out.essyllt, out.morvran].includes(npc) || out.playing) return;
+    holdAmbush(player, out);
     if (out.idris) {
       talk.play(player, NPC.IDRIS, talk.V.ELVES, out.idris);
       return;
@@ -308,7 +344,7 @@ function register(api, common, talk) {
     const [px, py] = [at.getX(), at.getY()];
     const essyllt = spawn(player, NPC.ESSYLLT, [px - 4, py - 3, 0]);
     const morvran = spawn(player, NPC.MORVRAN, [px + 1, py + 5, 0]);
-    Object.assign(out, { essyllt, morvran });
+    Object.assign(out, { essyllt, morvran, playing: true });
     if (!essyllt || !morvran) return removeElves(player);
     shoot(essyllt, idris, 66);
     shoot(morvran, idris, 71);
@@ -326,6 +362,7 @@ function register(api, common, talk) {
       out.idris = null;
     });
     common.later(player, 5, () => {
+      out.playing = false;
       common.whenClear(player, morvran, {
         on: () => elves.get(player) === out && stage(player) === STAGE.STARTED,
         gone: () => removeElves(player),
@@ -341,6 +378,7 @@ function register(api, common, talk) {
   function elvesBriefed({ player }) {
     const out = elves.get(player);
     if (!out) return;
+    out.release();
     // t1113-t1120: each from where they stand, south-west and then west along the path; gone at t1121.
     const from = (npc, ...deltas) => {
       if (!npc) return;
@@ -545,8 +583,6 @@ function register(api, common, talk) {
    * leaf tile instead of jumping falls the same way (the leaves do not block movement in the cache); the hand holds
    * then bring the player back to the tile they stepped on from.
    */
-  // To y 3270: the northern pit's leaves are at y 3261-3263 (cache; the Wiki's map of the pits).
-  const ISAFDAR = { minX: 2180, maxX: 2330, minY: 3130, maxY: 3270 };
   const leafZones = new Set();
   /** Each leaf tile is its own one-tile zone (AGENTS.md rule 7: no hook for every player every tick). */
   function zoneLeaves({ absX, absY }) {
@@ -836,7 +872,7 @@ function register(api, common, talk) {
   }
 
   function login({ player }) {
-    if (stage(player) === STAGE.STARTED && common.flag(player, "DOWN_WELL")) common.later(player, IDRIS_DELAY, () => meetIdris(player));
+    if (stage(player) === STAGE.STARTED && common.flag(player, "DOWN_WELL")) awaitIdris(player);
   }
   function logout({ player }) {
     removeElves(player);
@@ -856,7 +892,7 @@ function register(api, common, talk) {
   // A player who walked off before Idris came meets him on coming back (the well's delay starts it otherwise).
   api.onZoneEnter({ ...EXIT_AREA, levels: [0] }, ({ player }) => {
     if (stage(player) === STAGE.STARTED && common.flag(player, "DOWN_WELL") && !elves.has(player)) {
-      common.later(player, IDRIS_DELAY, () => meetIdris(player));
+      awaitIdris(player);
     }
   });
   api.onCustomEvent("regicide:elves-briefed", elvesBriefed);

@@ -126,7 +126,7 @@ test("Idris waits for Continue on the cave exit box (8085242c t2140-2143)", asyn
   const f = actor(t, "inCave", { stage: 2, bits: DOWN_WELL });
   await click(f, [4007, 2312, 9623]);
   until(f, () => h.shown(f)?.text === "You exit the cave...");
-  h.ticks(f, 30);
+  h.ticks(f, 38);
   assert.equal(sender(f).getChatboxGroupId(), 229);
   assert.equal(h.shown(f)?.text, "You exit the cave...");
   assert.equal(mine(f, NPC.IDRIS).length, 1);
