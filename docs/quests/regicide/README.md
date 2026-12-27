@@ -38,7 +38,9 @@ Closing the still preserves covering menus and prompts. Handovers check the orig
 slot. Moving that item out and back cancels the offer, including the king's message before payment.
 Rearranging bank items or sending a rejected drag leaves an untouched offer valid.
 
-The return journeys, expanded ambush, trap and ingredient changes remain outside this pass.
+The return journeys play both ways. Mixing uses the first free slot (8085242c t3916).
+Furnace and grinding work stop on departure but continue behind windows. A covered arrival skips
+its final box. The forest guard and messenger check the player is still present before appearing or speaking.
 The still heat model is unchanged. The tent move, map-ready and projectile ticks are 5786/5787/5788
 in 8085242c, 8087/8093/8094 in bc569379 and 2461/2462/2463 in f62310d8. The server uses a fixed
 delay. It does not follow map readiness.
@@ -116,7 +118,7 @@ delay. It does not follow map readiness.
 - A logout while the bribed guard is away gives the rabbit back; he is at his post on login.
 - Where the King's Messenger won't come: instances, the Wilderness and combat. The Wiki's Changes (8 December
   2016) say some places were excluded without naming them. He comes again 50 ticks after his chat is closed early.
-- A shot cut short by death or a teleport: once fired it counts (stage 12), before that a loaded bomb is returned only if there is no other copy. This can lose a bomb.
+- A shot cut short by death or a teleport: once fired it counts (stage 12), before firing, return the one loaded bomb regardless of other copies.
 - The king's last line closed by walking off or a logout still completes the quest.
 - A teleport, a death or a forced move takes the player out of any talk, and so does another chatbox, a window, a make
   menu or a prompt over it: what was still open leads to nothing. On the king's last line the letter is gone by then
