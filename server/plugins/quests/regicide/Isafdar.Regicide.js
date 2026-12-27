@@ -446,7 +446,7 @@ function register(api, common, talk) {
 
   /** t1696: the guard at (2229,3146), his shout and regicide_seen_guard, then the fight. */
   function guardAppears(player) {
-    if (stage(player) !== STAGE.FOREST || guards.has(player)) return;
+    if (stage(player) !== STAGE.FOREST || guards.has(player) || !common.present(player, { getLocation: () => common.at(TILE.GUARD) })) return;
     const guard = spawn(player, NPC.OLD_CAMP_GUARD, TILE.GUARD);
     if (!guard) return;
     guards.set(player, guard);
