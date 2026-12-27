@@ -231,14 +231,18 @@ module.exports = function registerHeroesQuest(api) {
 
   /** What the partners use on each other. The names in the question are ours (no public recording has the giver's screen). */
   const partners = require("./Partners.HeroesQuest")(api, {
-    talks, names: new Map([[MISC_KEY, "miscellaneous key"], [CANDLESTICK, "candlestick"]]), refuse: secondCandlestick,
+    talks, key: MISC_KEY, candle: CANDLESTICK, names: new Map([[MISC_KEY, "miscellaneous key"], [CANDLESTICK, "candlestick"]]), refuse: secondCandlestick,
   });
   /** What the chest holds (Transcript: "You find two candlesticks in the chest."), and the most two partners get between them. */
   const CANDLESTICKS = 2;
-  const heldBy = (player) => (player ? amountAnywhere(api, player, CANDLESTICK) : 0);
+  function heldBy(player) {
+    const waiting = player.getAttribute(api.core.Player.WINDOW_ITEMS_ATTRIBUTE) ?? [];
+    return amountAnywhere(api, player, CANDLESTICK) + player.getTrading().getContainer().getAmount(CANDLESTICK)
+      + waiting.reduce((sum, item) => sum + (item.id === CANDLESTICK ? item.amount : 0), 0);
+  }
   /** The chest is empty for a player who has one (Wiki), so a second one handed over could leave the giver without. Ours. */
   function secondCandlestick({ taker, itemId }) {
-    return itemId === CANDLESTICK && ownsAnywhere(api, taker, CANDLESTICK) ? `${taker.getDisplayName()} already has a candlestick.` : null;
+    return itemId === CANDLESTICK && heldBy(taker) > 0 ? `${taker.getDisplayName()} already has a candlestick.` : null;
   }
   /** How long Grip's keyring lies there (138 tick 589). */
   const KEYRING_TICKS = 199;
@@ -772,9 +776,9 @@ module.exports = function registerHeroesQuest(api) {
    * has taken a partner's key gets theirs from the chest, by the partner's hand. If the partner goes, the next kill gives it.
    */
   function standInCandlestick(player, stage) {
-    if (ownsAnywhere(api, player, CANDLESTICK)) return;
+    if (heldBy(player) > 0) return;
     const partner = api.core.Bank.owns(player, MISC_KEY) ? partners.giverTo(player) : null;
-    if (heldBy(partner) >= CANDLESTICKS) {
+    if (partners.reserved(player, heldBy) >= CANDLESTICKS) {
       player.sendMessage("Your partner has the candlesticks from the Treasure Room.");
       return;
     }
@@ -907,7 +911,7 @@ module.exports = function registerHeroesQuest(api) {
    * empty if a candlestick is already in the inventory or bank; Transcript: "You find two candlesticks in the
    * chest."). A Black Arm member who reported to Grip, or a Phoenix member past Grip, finds them; Black Arm moves to
    * stage 12. Anyone else, or with a candlestick owned, finds nothing (Chests.plugin.js's line). Ours: one owned is one owned
-   * anywhere, and what the one they last handed the key or a candlestick to has counts towards the chest's two, so that handing them on
+   * anywhere, and all accepted partners and outstanding drops count towards the chest's two, so that handing them on
    * and searching again makes no more.
    */
   function searchCandlestickChest(event) {
@@ -916,8 +920,8 @@ module.exports = function registerHeroesQuest(api) {
     const stage = quest.getStage(player);
     const eligible = (isBlackArm(player) && (stage === STAGE_BLACK_GRIP || stage === STAGE_BLACK_CANDLESTICK))
       || (isPhoenix(player) && stage === STAGE_PHOENIX_GRIP);
-    const amount = CANDLESTICKS - heldBy(partners.takerFrom(player));
-    if (!eligible || amount <= 0 || ownsAnywhere(api, player, CANDLESTICK)) {
+    const amount = CANDLESTICKS - partners.reserved(player, heldBy);
+    if (!eligible || amount <= 0 || heldBy(player) > 0) {
       player.sendMessage("You search the chest but find nothing.");
       return true;
     }

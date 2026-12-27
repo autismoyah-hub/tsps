@@ -1698,3 +1698,94 @@ test("the giver's side tab (and, on the walk, Escape, the run orb and an emote),
     core.ItemOnGroundManager.deregister(floor(id)[0]);
   }
 });
+
+test("handovers: a second target cannot inherit the first question's Yes", async (t) => {
+  for (const name of HANDED) for (const form of FORMS) {
+    const id = I[name], { f, g } = await offer(t, id);
+    const other = actor(t, { at: [2777, 3185, 0] });
+    settle(f, g, other);
+    const stale = answerNow(f, "Yes", form);
+    await useOn(f, id, other);
+    together(f, g, other);
+    await stale(true);
+    together(f, g, other);
+    assert.deepEqual([count(f, id), floor(id).length], [1, 0]);
+    await useOn(f, id, other);
+    together(f, g, other);
+    await answerNow(f, "Yes", form)(true);
+    together(f, g, other);
+    assert.deepEqual(floor(id).map((item) => item.getOwner()), [other.player.getUsername()]);
+    core.ItemOnGroundManager.deregister(floor(id)[0]);
+  }
+});
+
+test("handovers: a pending trade and its cancellation reserve the offered candle", async (t) => {
+  const id = I.PETES_CANDLESTICK, { f, g } = await offer(t, id, { stage: 12 });
+  const other = actor(t, { at: [2779, 3186, 0] });
+  const run = (n) => { for (let i = 0; i < n; i++) together(f, g, other); };
+  await yes(f, g);
+  await take(g, floor(id)[0]); run(4);
+  await new Promise((resolve) => setTimeout(resolve, 2100));
+  for (const [one, two] of [[g, other], [other, g]]) {
+    await one.connection.dispatch([{ type: "player_option", index: two.player.getIndex(), option: 2 }]); run(2);
+  }
+  await g.connection.dispatch([{ type: "trade_action", action: "offer", itemId: id, slot: slotOf(g, id), quantity: 1 }]); run(2);
+  assert.equal(g.player.getTrading().getContainer().getAmount(id), 1);
+  await search(f, run);
+  await other.connection.dispatch([{ type: "trade_action", action: "decline" }]); run(2);
+  assert.deepEqual([count(f, id), count(g, id), count(other, id), floor(id).length], [1, 1, 0, 0]);
+});
+
+test("handovers: an untouched key beside a solo killer's own key cannot defer the stand-in", async (t) => {
+  const id = I.PETES_CANDLESTICK, key = I.MISCELLANEOUS_KEY;
+  const { f, g, run } = apart(t, key, 1, { stage: 12, items: [key, id, id] }, { items: [key] });
+  await useOn(f, key, g); run(1);
+  await yes(f, g);
+  await shoot(t, g, run);
+  assert.deepEqual([count(g, key), floor(key).length, count(g, id), h.stage(g)], [1, 1, 1, 5]);
+});
+
+test("handovers: socket close in combat on either side ends the walk and queued answer", async (t) => {
+  for (const name of HANDED) for (const giver of [false, true]) for (let offset = 0; offset <= 6; offset++) {
+    const id = I[name], { f, g, run } = apart(t, id, 5);
+    await useOn(f, id, g); run(offset);
+    const who = giver ? f : g;
+    who.player.getCombat().setUnderAttack((giver ? g : f).player);
+    who.connection.cleanup("socket_close");
+    run(1);
+    assert.ok(who.player.isRegistered() && who.player.isQueuedToLeave());
+    run(5);
+    await yes(f, g);
+    assert.deepEqual([count(f, id), floor(id).length], [1, 0], [name, giver, offset].join(", "));
+    who.player.getCombat().setUnderAttack(null); run(2);
+  }
+});
+
+test("handovers: a fresh box of the same group displaces the offer", async (t) => {
+  for (const name of HANDED) for (const [group, open] of Object.entries(LONE_BOXES)) for (const tiles of [1, 5]) {
+    const id = I[name], { f, g, run } = apart(t, id, tiles);
+    open(g);
+    await useOn(f, id, g); run(1);
+    assert.equal(h.shown(f)?.who === "menu", tiles === 1);
+    open(g);
+    if (tiles > 1) run(6);
+    await yes(f, g);
+    assert.deepEqual([count(f, id), floor(id).length, chatbox(g)], [1, 0, Number(group)]);
+  }
+});
+
+test("handovers: successive recipients reserve both candles before and after pickup", async (t) => {
+  const id = I.PETES_CANDLESTICK, { f, g } = await offer(t, id, { stage: 12, items: [id, id] });
+  const other = actor(t, { at: [2777, 3185, 0] });
+  const run = (n) => { for (let i = 0; i < n; i++) together(f, g, other); };
+  await yes(f, g);
+  await take(g, floor(id)[0]); run(3);
+  await useOn(f, id, other); run(1);
+  await yes(f, other);
+  assert.deepEqual([count(f, id), count(g, id), floor(id).length], [0, 1, 1]);
+  await search(f, run);
+  assert.equal(count(f, id), 0);
+  await take(other, floor(id)[0]); run(3);
+  await search(f, run);
+  assert.deepEqual([count(f, id), count(g, id), count(other, id), floor(id).length], [0, 1, 1, 0]);
+});

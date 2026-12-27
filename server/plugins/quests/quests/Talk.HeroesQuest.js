@@ -67,16 +67,6 @@ module.exports = function createTalks(api, { page }) {
       || sender.getOpenSubInterfaces().some(({ groupId, type }) => groupId !== chatbox && MODAL_TYPES.has(type));
   }
 
-  /** What is up on the player's screen that takes their clicks, one token each: a chatbox (by its owner, if it has one), windows, a prompt. */
-  function windows(player) {
-    const sender = player.getPacketSender(), chatbox = sender.getChatboxGroupId(), up = [];
-    if (chatbox >= 0) up.push(sender.getChatboxOwner() ?? `chatbox ${chatbox}`);
-    if (player.getInterfaceId() > 0) up.push(`window ${player.getInterfaceId()}`);
-    if (sender.hasInputPrompt()) up.push("prompt");
-    for (const { groupId, type } of sender.getOpenSubInterfaces()) if (groupId !== chatbox && MODAL_TYPES.has(type)) up.push(`window ${groupId}`);
-    return up;
-  }
-
   /** Whether the chatbox last opened is still there. A make menu takes its place without a word to it. */
   function mounted(sender) {
     return sender.getSubInterfaceAt(CHATBOX_TARGET)?.groupId === sender.getChatboxGroupId();
@@ -214,5 +204,5 @@ module.exports = function createTalks(api, { page }) {
     if (talk) end(player, talk);
   }
 
-  return { play, showBox, showMenu, isOpen, windows, cancel, register };
+  return { play, showBox, showMenu, isOpen, cancel, register };
 };
