@@ -90,6 +90,10 @@ osrsreboxed-db#192 and #194.
   ticks) and area (the pass's own boxes, clear of the Stronghold Slayer Cave), the start requirement
   message. Kamen's 75-coin meal is the Wiki's meat pie, bread and stew (Wiki: Kamen).
 
+- **What ends a talk** (Ours; `undergroundpass/Chats.UndergroundPass.js`): a death, a teleport from its cast on, any other move, a
+  forced movement, another feature's chatbox, or a window over it (a main interface, a make menu, an amount prompt). Its answer
+  then does nothing, and what came in its place stays open. The completion scroll waits for such a window to close.
+
 ## Not covered
 
 - The quest journal's in-progress lines (no capture or Wiki text; looked again on 2026-12-23 for #8322). To record: Read
