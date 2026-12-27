@@ -14,6 +14,7 @@ const Groups = require("./Groups.TombsOfAmascut");
 const Invocations = require("./Invocations.TombsOfAmascut");
 const Raid = require("./RaidState.TombsOfAmascut");
 const Rewards = require("./Loot.TombsOfAmascut");
+const LoginFailure = require("./LoginFailure.TombsOfAmascut");
 const { died } = require("../../world/Landing");
 const Entering = require("../../combat/EnteringInCombat");
 
@@ -372,14 +373,19 @@ function inspectObelisk({ player, option }) {
 // ------------------------------------------------------------------ lobby zone
 
 function enterLobby({ player }) {
+  // Someone logged in to a failed raid sees the lobby once that is over.
+  if (LoginFailure.holds(player)) return;
   player.getPacketSender().sendSubInterface(Shared.OVERLAY_HUD_UID, INTERFACE.PARTY_OVERLAY, 1);
   const party = Parties.currentParty(player);
   if (party) party.broadcastMembers();
   else Parties.sendEmptyPartyOverlay(player);
 }
 
-/** "gameframe:ready": Play on the welcome screen sent the game window again, without the party overlay. */
-function showAfterPlay({ player }) {
+/**
+ * "gameframe:ready": Play on the welcome screen sent the game window again, without the party overlay.
+ * "toa:login-failure-over": a login's failure scene is done, wherever the player is by now.
+ */
+function showInLobby({ player }) {
   if (Shared.inLobby(player.getLocation())) enterLobby({ player });
 }
 
@@ -1016,7 +1022,8 @@ module.exports = function registerTombsLobby(api) {
   api.persistAttribute(Raid.ATTR_STATS);
   api.onZoneEnter(Shared.LOBBY, enterLobby);
   api.onZoneExit(Shared.LOBBY, leaveLobby);
-  api.onCustomEvent("gameframe:ready", showAfterPlay);
+  api.onCustomEvent("gameframe:ready", showInLobby);
+  api.onCustomEvent("toa:login-failure-over", showInLobby);
   api.onPlayerLogout(forgetOnLogout);
   api.onPlayerLogin(sendPresetsOnLogin);
   api.onInterfaceActionButton(OVERVIEW_BUTTONS_UID, clickOverviewButton);
