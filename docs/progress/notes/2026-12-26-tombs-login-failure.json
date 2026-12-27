@@ -1,0 +1,8 @@
+{
+  "item": "Raids/Tombs of Amascut",
+  "note": "2026-12-26, branch fix/tombs-login-rsprox-parity: after Logout during a solo Entry challenge with unlimited attempts, return under black with a dark minimap, hear the failure and jingle, recover levels and see the lobby overlay (rsprox.net 390 t0-9). Recording 389 t121 shows zero invocations, t130 Entry and t604-607 Logout. Continuity is inferred. Disconnects, Normal, Expert, limited attempts, parties, kicks and escape crystals retain existing behavior. The lobby tile under black keeps saves and overflow reachable. Tested in server/tests/tombs-login-failure.test.cjs. Task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/minigames/toa/LoginFailure.TombsOfAmascut.js",
+    "server/tests/tombs-login-failure.test.cjs"
+  ]
+}
