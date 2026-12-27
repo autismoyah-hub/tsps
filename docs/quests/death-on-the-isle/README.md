@@ -23,26 +23,32 @@ The historical run log below describes its original build.
 
 ## Dialogue and movement
 
-- The first 475 speaker and text keys grew to 485. The prior comparison matched 484
-  against F or B. The Fremennik reply attributed to 1695 remains unverified. The two-row
-  window reply uses animation 589 (F416/B3110). Five commas follow F2188, 2237, 2471,
-  2487 and 2610. Unrecorded branches retain default heads.
-- F369/395 and B3067/3088 give 1 Agility XP per squeeze with chat only. The wardrobe plays 9529 (F384/B3077). The statement remains through the fade (F431-435/B3125-3129). Eleven routes hold clicks and release controls one tick after moving (F1651-1652, F2207-2210 and F2406-2409).
-- A displaced talk cannot spend an item or pay a reward through an old reply. Interruption policy (no public recording) cancels a displaced squeeze or fade and preserves a newer mount. Rock landings require stage 34 and stop for pending travel, relocation or another force.
-  Cancellation after another feature opens a window is also a local choice.
-- The existing completion fields include jingle 154 for 5869 ms (F2667/B5568).
+- F (f56c6e47) and B (38f9b57f) show the quest through completion. The squeeze pays on landing (F369/395, B3067/3088). The server checks the departure stage again before awarding that progress. Guest flags now follow the relevant lines (F663 and F1227), as does the body inspection.
+- The first commit covers 475 distinct speaker and text keys. The final fixture has 485. The packet comparison matched 484 against F or B. Five commas follow revision 243 at F2188, 2237, 2471, 2487 and 2610. F416 and B3110 show the window reply. Scoped playback rejects stale replies and preserves a replacement interface. Once the final blow is recorded, reopening resumes on the unanswered farewell. Continue triggers the fall (F2605, B5494-5495). The Fremennik response attributed to 1695 remains unverified.
+- F369/395 and B3067/3088 give 1 Agility XP per squeeze with chat only. The wardrobe plays 9529 (F384/B3077). The statement remains through the fade (F431-435/B3125-3129). Fourteen routes hold clicks and release controls one tick after moving (F1651-1652, F2207-2210 and F2406-2409). The Butler swaps gear on entry (F568/B3275). The case file comes with the move (F1115). Upstairs uses 810 from the light until surrender (F1652-2009/B4497-4861). Adala’s HUD, watcher steps, calls and three-tick yield follow F1941-2016/B4800-4868. Admission equips 29911 and selects 242 at 1472,2929,0 (F2494/B5380). Bravo ends it (F2607/B5497).
+- The last guard line pays the reward once. F2667 and B5568 show jingle 154 for 5869 ms.
 
-## Open differences
+## Resuming the performance
 
-- Guest and body flags can still advance when a conversation opens. Matching the individual lines at F663 and F1227 remains open.
-- Returning private cast, aftermath at 32-33, retryable stage admission, prop ownership across the Butler stores, delayed sword checks and the wine stage recheck and the final Continue before the fall are outstanding. F2590-2607 and B5491-5497 show the final exchange.
-- The Butler swap and case handover still need to coincide with the moves (F568/B3275 and F1115). Protection for Guide prices and checks for a lost uniform or held gear remain open.
-- Missing song overrides for the upstairs accusation (F1652-2009/B4497-4861) and admitted performance (F2494-2607/B5380-5497). The fight still lacks the recorded HUD, watcher movement and two calls, delayed surrender and its interruption handling (F1941-2016/B4800-4868).
+F2590–2592 shows the final blow and a closed farewell. F2601 reopens directly on that line.
+F2605 shows the accepted answer and fall. B5491–5497 shows the answer at 5494 and fall
+at 5495. Both put the fall before Bravo. The existing final-fight value 5 resumes the
+farewell, while 6 resumes at Bravo. Holding, closing or replacing the line cannot trigger the fall.
+The stage song follows admission, the equipped prop and the player's position. The villa,
+the theatre entrance and the previous line use area music.
+
+## Open differences and inferences
+
 - Pickpockets always succeed here. The observed failures do not establish a rate. The reported level 99 run without failures in 1695 is unverified.
 - When the watchers call out in Adala's fight is a guess. No public recording loses the fight.
 - The theatre stairs land on 1478,2926, live on 1478,2928, which our collision map blocks.
 - Not sent: the second song (774) under 810, Adala's form 13824 already at "Murder!" (ours at the fight's first tick), and the combat-mode varps with the prop sword.
 - The scenes use the world's own tiles in a private area; live uses an instance.
+- Interruption policy (no public recording) cancels a displaced squeeze or fade and preserves a newer mount. Rock landings require stage 34 and stop for pending travel, relocation or another force.
+- Local recovery (no public recording) restores the returning private cast, limits aftermath at 32-33 to the player’s upstairs actors and lets Hutza retry admission. One stored prop can transfer from either Butler container. A full pack with another weapon keeps the stored sword until there is room. No migration consolidates old duplicates.
+- The Wiki says the prop cannot be unequipped. Here removal is possible and stops the play. The exact stage perimeter, retry after interruption, loss of delayed eligibility and handling of a replacement Guide prices window are inferences. F2605 and B5494-5495 differ by one tick from answer to effect. The server acts on the accepted answer.
+- Travel or lost eligibility cancels a pending surrender. Leaving after resolution preserves progress and clears Adala’s bar. No public recording verifies those exits. The reported older end of 810 in 1695 remains unverified.
+- No independent decode of rsprox.net 1695, 1106 or 2246. The reported older ticks are unverified. Leagues VI recording 1106 is excluded from normal-world evidence.
 - The quest does not reproduce every busy (12393) change or the temporary varp 6230 transition at F369 (2949315 to 2949120 and back). Shared recent-quest updates still run.
 
 ## Runs
