@@ -156,6 +156,7 @@ const STEPS = {
   "the blast door": { stage: 120, tile: ICEBERG, suit: true, move: [2655, 10408, 0], attributes: { "cold-war:kgp": 2 }, start: object(21055, 2655, 10407, 0), ticks: 7 },
   "the pen door": { stage: 130, tile: [2640, 10424, 0], start: object(21167, 2639, 10424, 0), ticks: 3 },
   "the chasm": { stage: 130, tile: [2656, 10423, 0], start: object(21035, 2657, 10423, 0), ticks: 3 },
+  "the boat": { stage: 25, tile: ICEBERG, start: object(21175, 2654, 3985, 1), ticks: 10 },
   "Larry's teleport": { stage: 5, tile: ZOO, carry: [[8778, 10], [1539, 10], [2347, 1]], ticks: 3, start: async (f) => {
     await h.talk(f, h.spawn(f, 827, [2596, 3266, 0]));
     for (let i = 0; i < 12 && !blocked(f); i++) h.shown(f)?.who === "menu" ? await h.choose(f, h.shown(f).text.startsWith("Yes, I have") ? "Yes, I have all the materials." : "Yes") : await h.continueLine(f);

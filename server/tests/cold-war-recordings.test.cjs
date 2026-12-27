@@ -102,6 +102,36 @@ const larry = (f, id, tile) => h.talk(f, h.spawn(f, id, tile));
 const click = (f, id, x, y) => h.dispatch(f, { type: "object_option", id, x, y, clickType: 1 });
 const npcsAt = (f, id) => own(f, id).map((npc) => [npc.getLocation().getX() - f.player.getLocation().getX(), npc.getLocation().getY() - f.player.getLocation().getY()]);
 
+// ------------------------------------------------------------------------------------------------- the boats
+
+for (const [name, from, landing, seq, start] of [
+  // A t1485-1503, C t4768-4786: from the zoo as well, with one of Larry's stories first; the landing nine ticks after the fade.
+  ["Larry at the zoo, with the suit", ZOO, ICEBERG, 5735, async (f) => {
+    items(f, [[SUIT, 1]]);
+    await larry(f, LARRY.ZOO, [2596, 3266, 0]);
+    await until(f, says(f, "On the way I'll tell you"), ["Yes, I have it.", "Yes"]);
+    await h.continueLine(f);
+  }],
+  // C t3729-3740, where the landing is on the tenth tick; the older capture's ninth is kept.
+  ["the boat on the iceberg", [2659, 3988, 1], RELLEKKA, 5736, (f) => click(f, 21175, 2654, 3985)],
+]) {
+  test(`${name}: the ship, its song and jingle, and the landing`, async (t) => {
+    const f = actor(t, { stage: 25, tile: from });
+    await start(f);
+    await until(f, () => f.log.some(([, kind]) => kind === "out"));
+    const left = f.log.find(([, kind]) => kind === "out")[0];
+    h.ticks(f, 14);
+    const model = core.CacheDefinitions.getComponentId("peng_ship_journey:misc_shipmodel");
+    assert.deepEqual(since(f, left, "song", "jingle", "window", "window seq").slice(0, 4), [
+      [2, "song", 147], [2, "jingle", 171, 4200], [2, "window", SHIP], [2, "window seq", model, seq],
+    ]);
+    assert.equal(first(f, left, "moved", landing[0], landing[1]), 9);
+    assert.equal(first(f, left, "in"), 10);
+    assert.deepEqual(at(f), landing);
+    assert.equal(blocked(f), false);
+  });
+}
+
 test("Larry's teleport lands with the fade in, three ticks after the fade out", async (t) => {
   // A t1556-1559, C t3569-3572.
   const f = actor(t, { stage: 5, tile: ZOO, carry: [[8778, 10], [1539, 10], [2347, 1]] });

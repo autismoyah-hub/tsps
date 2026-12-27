@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Cold War",
+  "note": "2026-12-27, branch review/cold-war-r1: Larry's boat has its recorded song, jingle and moving model both ways, and sails from the zoo as well once the suit is shown, after one of his stories (rsprox.com 300c2e36841f43ea9c1ae44288bc0a0e t1485-1503, 6ea42b7da4a64bd783eba09f208e19a3 t3729-3740 and t4768-4786, normal worlds). The quest's own file plays it; the shared ferries are not changed. Task statuses unchanged.",
+  "implementedIn": [
+    "server/tests/cold-war-recordings.test.cjs"
+  ]
+}
