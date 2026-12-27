@@ -105,6 +105,8 @@ const ITEM = Object.freeze({
 
 const LOC = Object.freeze({
   WELL: 4004, // regicide_voyage_temple_well1 (2008,4711,1)
+  WELL_BACK: 4005, // regicide_voyage_temple_well2 (2341,9622,0)
+  CAVE_ENTRANCE: 4006, // regicide_voyage_temple_entrance (2313,3215,0)
   CAVE_EXIT: 4007, // regicide_voyage_temple_exit (2312,9623,0)
   FOOTPRINTS: 2004, // regicide_old_camp_footprints
   CROSS_OVER: [3937, 3938, 3939], // regicide_cross_over1-3
@@ -331,6 +333,36 @@ function createCommon(api) {
   const sound = (player, id, delay = 0, loops = 1) => player.getPacketSender().sendSoundEffect(id, loops, delay, 255);
   const message = (player, text) => player.sendMessage(text);
   const busy = (player, on) => player.getPacketSender().sendVarbit(BUSY_VARBIT, on ? 1 : 0);
+  const foreignBusy = (player) => player.getPacketSender().isBusyModal() || player.getInterfaceId() === 12
+    || (api.core.PlayerStatus && player.getStatus() === api.core.PlayerStatus.BANKING) || player.isTeleportingReturn();
+  /** The quest's overlapping holds on the client's busy flag. */
+  const busyHolds = new WeakMap();
+  /**
+   * Holds the client's busy flag for as long as `holding()` is true, looked at every tick, or until the returned
+   * function is called. The flag goes once no hold of this quest is left and no obstacle is being crossed.
+   */
+  function holdBusy(player, holding) {
+    let holds = busyHolds.get(player);
+    if (!holds) {
+      // A flag already set by another activity is theirs to clear.
+      if (foreignBusy(player) || player.getPacketSender().getVarbit(BUSY_VARBIT) > 0) return () => {};
+      holds = new Set();
+    }
+    busyHolds.set(player, holds.add(holding));
+    busy(player, true);
+    const release = () => {
+      if (!holds.delete(holding) || holds.size > 0) return;
+      busyHolds.delete(player);
+      if (!ObstacleRunner.isBusy(player) && !foreignBusy(player)) busy(player, false);
+    };
+    const watch = () => later(player, 1, () => {
+      if (!holds.has(holding)) return;
+      if (holding()) watch();
+      else release();
+    });
+    watch();
+    return release;
+  }
   const at = ([x, y, z = 0]) => new Location(x, y, z);
   const moveTo = (player, tile) => player.moveTo(at(tile));
   function hurt(player, amount) {
@@ -372,7 +404,7 @@ function createCommon(api) {
     stage, advance, bits, sendBits, field, setField, flag, setFlag, count, login,
     has, wearing, owns, freeSlots, give, take, takeFrom, slotOf, inSlot, offer, clicked, takeEverywhere, replaceInSlot, heldRabbit,
     guard, mesbox, itemBox,
-    later, present, whenClear, anim, gfx, sound, message, busy, at, moveTo, hurt, fade, minimap, run, questComplete, walkNpc,
+    later, present, whenClear, anim, gfx, sound, message, busy, holdBusy, at, moveTo, hurt, fade, minimap, run, questComplete, walkNpc,
   };
 }
 
