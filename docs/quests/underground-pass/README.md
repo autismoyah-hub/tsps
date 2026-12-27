@@ -96,10 +96,10 @@ osrsreboxed-db#192 and #194.
   message. Kamen's 75-coin meal is the Wiki's meat pie, bread and stew (Wiki: Kamen).
 
 - **Boxes and menus:** busy (varbit 12393) goes up the tick after one opens and comes down as it closes, by Continue or by
-  walking off; the box a crossing ends with (entrance, boulder, tunnels, temple doors) keeps busy and the fade
-  up until then (rsprox.com 8034ff95 t632-637, t1700-1706, t1731-1736, t1767-1774; c8df92f4 t2712-2715). Koftik in the lair
-  speaks as the arrival box is continued (8034ff95 t2107-2108). The exit's and the rock pile's last boxes close as the
-  entrance's does (ours).
+  walking off; the box a crossing ends with (entrance, boulder, tunnels, temple doors) keeps busy and the fade up until then
+  (rsprox.com 8034ff95 t632-637, t1700-1706, t1731-1736, t1767-1774; c8df92f4 t2712-2715). Koftik in the lair speaks as the
+  arrival box is continued (8034ff95 t2107-2108), and the fade of his way out goes with his last box (t3741-3748). The exit's and
+  the rock pile's last boxes close as the entrance's does (ours).
 - **What ends a talk or a box** (Ours; `undergroundpass/Chats.UndergroundPass.js`): a death, a teleport from its cast on, any
   other move, a forced movement, another feature's chatbox, or a window over it (a main interface, a make menu, an amount
   prompt). Its answer then does nothing, and what came in its place stays open. The completion scroll waits for such a window

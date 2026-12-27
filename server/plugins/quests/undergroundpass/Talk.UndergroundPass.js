@@ -562,7 +562,10 @@ function register(api, common) {
     [STEP.KOFTIK_LEADS, { statement: true, holdTicks: 4, run: (player) => leadOut(player) }],
   ]);
 
-  /** t5827-5838: fade to black, Koftik hidden and the player at the entrance on t5830, fade back on t5831. */
+  /**
+   * t5827-5838: fade to black, Koftik hidden and the player at the entrance on t5830, fade back on t5831. The fade goes with the
+   * box, by its Continue (rsprox.com 8034ff95 t3741-3748) or however else it closes.
+   */
   function leadOut(player) {
     const token = common.hold(player, { quiet: true });
     common.fade(player, FADE.TO_BLACK);
@@ -573,7 +576,8 @@ function register(api, common) {
         chats.carry(player);
       }],
       [4, () => {
-        common.fade(player, FADE.FROM_BLACK, { close: 7 });
+        common.fade(player, FADE.FROM_BLACK);
+        common.fadeWithChat(player);
         common.release(player, token, true);
       }],
     ], () => {
