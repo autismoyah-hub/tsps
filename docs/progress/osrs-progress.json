@@ -29674,12 +29674,13 @@
             "searchHints": [
               "text:Forgettable Tale..."
             ],
-            "verifiedCommit": "a97b2054f14089fd6d12c659ec89814756ecc5e1",
+            "verifiedCommit": "be2d40281e792f037721b69dd3a8f6f8e0626da0",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "docs": [
               "docs/quests/forgettable-tale/README.md"
             ],
             "wikiConflicts": [
+              "OSRS Wiki Forgettable Tale... (revid 15413443) gives the Kelda stout 15 to 20 minutes; it was done on the player's third five-minute growth tick, 11.5 and 12.9 minutes on (rsprox.com 3038ef54 t4677-5829, f0da29f3 t13369-14659).",
               "OSRS Wiki Transcript:Forgettable Tale... (revid 15278851) has the company director open with the statue; he greets as he always does (rsprox.com 3038ef54 t6167, f0da29f3 t15048, 327b24a2 t429).",
               "OSRS Wiki Transcript:Forgettable Tale... (revid 15278851) has Gauss call the player \"a sociable chap\"; he says \"a sociable human\" (rsprox.com 3038ef54 t2572, f0da29f3 t11420, 462c4b27 t3522)."
             ],
@@ -29762,7 +29763,7 @@
                   "No public recording has a player without the requirements; the refusals are the Wiki's requirements in our words.",
                   "Busy (varbit 12393) with each talk, box and scene, and client script 4871 at the start, are shared by all quests and not sent."
                 ],
-                "notes": "Each step comes with its recorded line, and none before. Nothing new is saved: that Khorvak or Gauss has been asked, and a tale broken off, are kept until the player logs out."
+                "notes": "Each step comes with its recorded line, and none before. Nothing new is saved: that Khorvak or Gauss has been asked, and a tale broken off, are kept until the player logs out. Hops from before grow on the growth ticks since their planting."
               },
               {
                 "id": "implement-dialogue-branches",
@@ -29864,10 +29865,9 @@
                     "worldActivity": "normal world 547",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "The Kelda hops finish while the player is online: varbit 823 goes to 8 with \"Perhaps I should take a look and see if my Kelda hops have grown...\" (t4328).",
-                      "The southern cart of Keldagrim's station: the click (t6275), the fade (t6286), the track \"Right on Track\" (t6304), the landing at 1863,4956 (t6302) and the player's line (t6308)."
+                      "The patch: raked (t2653-2669), planted (t2675-2678), grown on four growth ticks (t2827, t3329, t3832, t4328), picked (t4556-4559), its weeds back (t4835, t5332, t5829). The stout: yeast (t4677), done on the third (t5829). The southern cart: the click (t6275), the fade (t6286), the track \"Right on Track\" (t6304), the landing at 1863,4956 (t6302), the player's line (t6308)."
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/3038ef54154c46ea9989051591be23bb/?from=4327&to=6309"
+                    "excerptRef": "https://rsprox.com/recordings/3038ef54154c46ea9989051591be23bb/?from=2653&to=6308"
                   },
                   {
                     "id": "rsprox.com:f0da29f3acf84751a16bf9cf54d3e906",
@@ -29877,9 +29877,21 @@
                     "worldActivity": "normal world 377",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "The same line on the hops (t13167)."
+                      "The patch (t11497-11518, t11660-13167, t13227-13230, t13668-14169), the stout (t13369-14659), the archive's papers (t15887-15932)."
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/f0da29f3acf84751a16bf9cf54d3e906/?from=13166&to=13168"
+                    "excerptRef": "https://rsprox.com/recordings/f0da29f3acf84751a16bf9cf54d3e906/?from=11497&to=15932"
+                  },
+                  {
+                    "id": "rsprox.com:327b24a21c014aa1ae5d4efdccc117b8",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-24",
+                    "worldActivity": "normal world 311",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The archive's book, letter and report and the way on without the crate of lists (t1195-1239)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/327b24a21c014aa1ae5d4efdccc117b8/?from=1195&to=1239"
                   },
                   {
                     "id": "rsprox.com:174c8983604340598e46167e0051fae1",
@@ -29889,22 +29901,22 @@
                     "worldActivity": "normal world 351",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "The station's southern cart back into the archive, to 1899,4965,2 (t9613-9635)."
+                      "The station's southern cart back into the archive, to 1899,4965,2 (t9613-9635), and its report."
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/174c8983604340598e46167e0051fae1/?from=9613&to=9635"
+                    "excerptRef": "https://rsprox.com/recordings/174c8983604340598e46167e0051fae1/?from=9613&to=9786"
                   }
                 ],
                 "uncovered": [
                   "Compared and not built: the Red Axe's meeting (rsprox.com f0da29f3 t16283-16476, 327b24a2 t1527-1718) and the end in the pub (f0da29f3 t16691-16855, 327b24a2 t1936-2098, 179baf67 t11662-11826) as scenes; they are lines and a move.",
                   "Compared and not built: the opening (rsprox.com 3038ef54 t1497-1565, f0da29f3 t10459-10527, 138051431 t1399-1477), the toast (3038ef54 t2566-2572) and the drunken dwarf's tale (3038ef54 t5948-5995, 327b24a2 t227-273) as scenes; they are lines and a move.",
-                  "Compared and not built: the patch's raking, planting and picking over their ticks with sounds and XP and its growth on the player's growth ticks (rsprox.com 3038ef54 t2653-4559, f0da29f3 t11490-13230); it is instant, and grown at 15 minutes.",
-                  "Compared and not built: the stout done on the third growth tick (rsprox.com 3038ef54 t4677-5829, f0da29f3 t13369-14659); it takes 15 minutes.",
-                  "Compared and not built: the archive's three papers to read, from the crates live has them in, and the way on without the crate of lists (rsprox.com f0da29f3 t15887-15932, 327b24a2 t1195-1239).",
                   "Live refuses a teleport in the closed tunnel, \"You cannot teleport from down here, you need to go back up to Keldagrim first.\" (rsprox.com 3038ef54 t7136, 174c8983 t9783); allowed here, where a teleport is the only way out before the end.",
                   "Each ride in the closed tunnel is a move to its end, without the glide along the track, the junctions turning and the camera (rsprox.com 327b24a2 t564-1516), and the Red Axe's first talk is played as a talk, without its people, its Listen-to and their overhead words (t799-903).",
-                  "The camera over the first chasm as the player comes in (rsprox.com 327b24a2 t564-583, varbit 839) is not built."
+                  "The camera over the first chasm as the player comes in (rsprox.com 327b24a2 t564-583, varbit 839) is not built.",
+                  "The archive's book past its first two pages, which both recordings close, is the Wiki's words with our line breaks.",
+                  "A swing of the rake that pulls nothing (rsprox.com 3038ef54 t2661-2669) is not built.",
+                  "The stout's second stage shows halfway through its time, where live has it with the first growth tick (rsprox.com 3038ef54 t4835)."
                 ],
-                "notes": "The hops' last growth, the cart ride and the way back into the archive are as recorded. The rest was compared and is listed as not built."
+                "notes": "The patch, the stout and the papers have their recorded ticks, sounds, XP, boxes and words."
               },
               {
                 "id": "implement-journal-rewards-and-completion",
