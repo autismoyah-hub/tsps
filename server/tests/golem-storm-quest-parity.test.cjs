@@ -96,7 +96,8 @@ function setup(register, options = {}) {
         setPositionToFace: at => { npc.face = at; },
         performAnimation(animation) { npc.lastAnimation = animation; (npc.animations ??= []).push(animation); },
         performGraphic(graphic) { npc.lastGraphic = graphic; (npc.graphics ??= []).push(graphic); },
-        getMovementQueue: () => ({ setBlockMovement() { return this; }, reset() { return this; } }),
+        getMovementQueue: () => ({ setBlockMovement() { return this; }, reset() { return this; } }), getHitpoints: () => 60,
+        getCombat: () => ({ reset() {}, attack() {}, stepOffDirection: () => null }),
         getSize: () => def.size ?? 1,
         calculateDistance(target) {
           const other = target.getLocation();
