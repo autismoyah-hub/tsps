@@ -296,6 +296,10 @@ test("a logout or a dropped socket during the entry cutscene closes the session 
 test("the entry and exit hold the area music a tick, the boss has the wide bar", () => {
   const hold = "music:hold";
   const owner = player(20, true);
+  const { PlayerSession } = require("../dist/net/PlayerSession");
+  const music = new PlayerSession({ isOpen: true });
+  music.setPlayer(owner);
+  const release = music.holdAreaMusic();
   assert.equal(Instance.enter(owner), true);
   advance(2);
   assert.notEqual(owner.getAttribute(hold), true, "nothing held before the rebuild");
@@ -304,6 +308,9 @@ test("the entry and exit hold the area music a tick, the boss has the wide bar",
   assert.deepEqual(owner.songs, []);
   advance(1);
   assert.equal(owner.getAttribute(hold), false, "released on the boss's tick, the engine sends the song with it");
+  assert.equal(music.isAreaMusicHeld(), true, "the rebuild released only its own flag");
+  release();
+  assert.equal(music.isAreaMusicHeld(), false);
   assert.deepEqual(owner.songs, [Instance.MUSIC_TRACK], "one explicit send beside the engine's: two on that tick, as live");
   const session = Instance.sessionOf(owner);
   assert.deepEqual(session.boss.healthBar, { id: 20, width: 120 }, "headbar 20, 120 wide (live: 1,207 of 1,207)");

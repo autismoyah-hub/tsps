@@ -46,6 +46,10 @@ rooms sit at allocated tiles outside every map area, plays Home Sweet Home ("ins
 house."), and a Hespori fight A Thorn in My Side while it lasts. A world area: Dondakan's mine plays
 In Between once Between a Rock... is done.
 
+Area changes and their unlocks wait while `music:hold` is true or any `PlayerSession.holdAreaMusic()` token remains outstanding.
+Only tokens also defer Area and Shuffle expiry and queued starts, and suppress the current-track resend before a jingle.
+The jingle itself and explicit songs still play. Each caller must run its own idempotent release on every exit.
+
 Content in an instance or private area gives its music through `getMusicTrack`, not `sendSong`.
 On entry, the session plays the music area of the tile under the player (the copied tile in an
 instance), and that replaces any song a plugin sent the same tick. Only a tile with no music area

@@ -238,11 +238,17 @@ test('the scoreboard clicked with the menu open: the menu ends busy, the board s
 
 test('in Shuffle mode, the recorded one: silence at the pick, the Inferno track at 17, the city track outside', async (t) => {
   const f = await enter(t, { mode: SHUFFLE });
+  const session = f.player.getSession();
+  const release = session.holdAreaMusic();
+  release();
+  release();
+  assert.equal(session.isAreaMusicHeld(), true, 'the challenge still owns the silence');
   f.songs = f.songs.filter(([tick]) => tick >= f.pick);
   to(f, 13);
   await click(f, 2);
   for (let i = 0; i < 30 && Challenge.challengeOf(f.player); i++) h.tick(f);
   h.ticks(f, 10);
+  assert.equal(session.isAreaMusicHeld(), false);
   assert.deepEqual(songs(f), [[0, SILENCE, 0, 50, 0, 0], [17, INFERNO, 0, 0, 0, 0], [outsideAt(f), MOR_UL_REK, 0, 60, 60, 0]]);
   assert.equal(f.player.getAttribute(h.core.PlayerSession.MUSIC_HOLD_ATTRIBUTE), false);
 });

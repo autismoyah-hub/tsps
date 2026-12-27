@@ -300,7 +300,9 @@ export class PacketSender {
   sendJingle(id: number, delay = 0): this {
     const session = this.player.getSession();
     const track = session.getCurrentMusicTrack?.() ?? -1;
-    if (track >= 0 && session.sendClientPacket(encodePlaySong(track, SONG_NO_FADES))) session.noteJingleTrack?.(track);
+    if (track >= 0 && !session.isAreaMusicHeld?.("jingle") && session.sendClientPacket(encodePlaySong(track, SONG_NO_FADES))) {
+      session.noteJingleTrack?.(track);
+    }
     session.sendClientPacket(encodePlayJingle(id, delay));
     return this;
   }
