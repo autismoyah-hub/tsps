@@ -1,0 +1,7 @@
+{
+  "item": "Quests/The Giant Dwarf",
+  "note": "2026-12-27, branch fix/giant-dwarf-rsprox-parity: Riki wears what he was handed: his varbit counts the boots as 1 and the clothes as 2 (rsprox.com 8017ab22 t1891-t1903, and the cache's forms of him), where the two were swapped. He also takes the boots alone or two items at once, which he refused (ours). The saved attribute is unchanged. Verified by server/tests/giant-dwarf-riki.test.cjs. Task statuses unchanged. Not tried in a live client.",
+  "implementedIn": [
+    "server/tests/giant-dwarf-riki.test.cjs"
+  ]
+}
