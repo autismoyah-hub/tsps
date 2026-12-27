@@ -26,7 +26,7 @@ Two recordings of the whole quest are public, both revision 243 on normal worlds
 [A](https://rsprox.com/recordings/669f0e7b69064cc08e0d278cd38744bd/?from=1971&to=3482#t1971) (2026-12-12, world 566, ticks
 1971 to 3482) and [B](https://rsprox.com/recordings/888015630a794f03acbd58de3a13f651/?from=300&to=1780#t300) (2026-12-22,
 world 426, ticks 300 to 1780). Where they differ it says so.
-The code is `server/plugins/quests/quests/ARuffSituation.Quest.js`, with the parts named below in `server/plugins/quests/ruff/`.
+The code is `server/plugins/quests/quests/ARuffSituation.Quest.js` with `Talk`, `Walk`, `Scenes` and `Fight` in `server/plugins/quests/ruff/`.
 
 **Boxes.** A shows 255 chat boxes with words and B 254, the same but for one line only A's player clicked for (A t2320); three of
 them come twice, so 252 and 251 without the repeats. Each repeat is a talk the player closed and began again: by a click on the dog (A t2587
@@ -95,6 +95,11 @@ first varbit (A t3473, B t1757); here `Recent.QuestRuntime` sees the saved stage
 16528 13 Hitpoints and neither animation; its home is osrsreboxed-db (live: 20, A t3193, B t1505). Until it is mended there the quest sets
 these on its own two outlaws and on no other NPC: for a maintainer to replace.
 
+**The fight** (A t3164, B t1483). The first outlaw comes for the player. The dog takes on the second, who stays put until the
+player attacks him: she barks every 6 ticks, and 2 ticks after a bark he is hit, says something and is soon whole again. Five bites
+were seen, of 0 or 1: "Come on, I don't want to attack a dog." with 0 twice (A t3172, t3178), "Can I get a hand over here?" with 1 (A t3184), "Why did
+I give up my firemaking apprenticeship for this!" with 1 (B t1491) and "Leave me alone!" with 0 (B t1497): four of the Wiki's six lines.
+
 **Ours, with no public recording:**
 
 - Every way out of a talk but a walk and another click. It ends when its player dies, teleports, is moved or is in a forced move, or when
@@ -106,6 +111,9 @@ these on its own two outlaws and on no other NPC: for a maintainer to replace.
 - How often she barks for a player who stays away: every 12 ticks.
 - A full pack: the puppy stays, and the scene plays again.
 - A last scene cut short after the last line: the reward at once, and the scroll when nothing else is open.
+- Which of the outlaws' six lines comes, and whether a bite does 0 or 1: at random, each as likely.
+- The fight is there while its player is alive within 15 tiles of the camp, and gone while they are not; an outlaw beaten stays beaten.
+  One who dies or leaves as the last falls has the third puppy's scene from the dog at the camp.
 
 **Not sent:** clientscripts 5931 and 4871.
 Nor 917, which comes with the scroll (A t3479, B t1764).
