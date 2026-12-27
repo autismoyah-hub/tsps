@@ -24,6 +24,8 @@ const sorted = (rows) => rows.sort((a, b) => parseInt(a, 10) - parseInt(b, 10) |
 const reads = async (f, words) => { await until(f, says(words)); };
 
 const first = async (t, options) => { const f = actor(t, { stage: 40, at: X.COOKS, ...options }); await click(f, 16504, 1, 0); await untilHeld(f); return f; };
+const outlaws = async (t, options) => { const f = actor(t, { stage: 85, at: X.CAMP, ...options }); await click(f, 16504, 1, 0); await untilHeld(f); return f; };
+const rescue = async (t, options) => { const f = actor(t, { stage: 95, at: X.RESCUE, ...options }); await click(f, 16504, 1, 0); await untilHeld(f); return f; };
 async function untilHeld(f) {
   for (let i = 0; i < 12 && varbit(f, X.BUSY) !== 1; i++) tick(f);
   assert.equal(varbit(f, X.BUSY), 1, "held");
@@ -85,11 +87,90 @@ test("the first puppy, tick by tick (669f0e7b t2521-2587, 88801563 t860-925)", a
   free(f, "after it");
 });
 
+test("the outlaws, tick by tick (669f0e7b t3104-3165, 88801563 t1423-1484)", async (t) => {
+  const f = await outlaws(t), zero = start(f);
+  const where = (id) => spot(own(f, id));
+  tick(f, 1);
+  assert.notDeepEqual(at(f), [3136, 3465]);
+  tick(f, 1);
+  assert.deepEqual(at(f), [3136, 3465], "moved two ticks in (t3106, t1425)");
+  facing(f, 512, [3135, 3465]);
+  assert.ok(!own(f, 16535));
+  tick(f, 1);
+  assert.ok(own(f, 16535), "the actors a tick later (t3107, t1426)");
+  tick(f, 3);
+  assert.equal(text(f), "Look what we got 'ere.");
+  assert.deepEqual(seen(f, zero), ["0 fade out 50", "3 eye 3132 3470 600", "3 look 3137 3476 600", "5 fade in 50", "6 eye 3128 3476 400"]);
+  assert.deepEqual([at(f), where(16530), where(16535), where(16536)], [[3136, 3465], [3136, 3464], [3134, 3475], [3134, 3477]]);
+  await reads(f, "A little mangy mutt.");
+  await goOn(f);
+  tick(f, 1);
+  assert.equal(text(f)?.startsWith("For now"), true);
+  assert.deepEqual([where(16535), where(16536)], [[3135, 3475], [3135, 3477]]);
+  await reads(f, "What do they use 'em for?");
+  await goOn(f);
+  tick(f, 1);
+  assert.deepEqual([where(16535), where(16536)], [[3136, 3475], [3136, 3477]]);
+  await reads(f, "Oi, leave that puppy alone!");
+  await goOn(f);
+  const from = f.tick, ran = [at(f).join()], dog = [where(16530).join()];
+  for (let i = 0; i < 7; i++) { tick(f); ran.push(at(f).join()); dog.push(where(16530).join()); }
+  assert.deepEqual(ran.slice(0, 4), ["3136,3467", "3136,3469", "3136,3471", "3136,3471"], "the player runs in");
+  assert.deepEqual(dog, ["3136,3465", "3136,3466", "3136,3467", "3136,3468", "3136,3469", "3136,3470", "3135,3471", "3135,3471"]);
+  assert.equal(text(f), "Grrr!");
+  assert.deepEqual(seen(f, from), sorted(["0 eye 3130 3481 700", "0 look 3136 3469 300", "7 animation 16530 4776", "7 synth 12127"]));
+  await reads(f, "We're here to save that puppy.");
+  tick(f, 1);
+  assert.deepEqual(where(16536), [3135, 3475]);
+  await reads(f, "You'll 'av to take 'em from us.");
+  await goOn(f);
+  const last = f.tick;
+  assert.equal(h.stage(f), 85);
+  tick(f, 2);
+  assert.equal(h.stage(f), 90);
+  assert.deepEqual(seen(f, last), ["0 fade out 50", "2 camera reset", "2 fade in 15"]);
+  assert.deepEqual([at(f), where(16527), where(16528)], [[3136, 3471], [3136, 3475], [3135, 3475]]);
+  facing(f, 1024, [3136, 3472]);
+  free(f, "the fight");
+});
+
+test("the third puppy, tick by tick (669f0e7b t3238-3259, 88801563 t1525-1547)", async (t) => {
+  const f = await rescue(t), zero = start(f);
+  tick(f, 3);
+  assert.equal(text(f), "Are you okay, little guy? Did they hurt you?");
+  assert.deepEqual(seen(f, zero), ["0 fade out 50", "2 eye 3131 3476 500", "2 fade in 50", "2 look 3137 3476 600"]);
+  await goOn(f);
+  let from = f.tick;
+  tick(f, 2);
+  assert.equal(text(f), "Looks like you're all in one piece. Let's get you somewhere safe.");
+  assert.deepEqual(seen(f, from), ["0 say 16533 Yip yip!", "0 synth 12136"]);
+  await goOn(f);
+  from = f.tick;
+  tick(f, 2);
+  assert.deepEqual([h.stage(f), pack(f, I.STRAY_PUPPY_3)], [105, 1]);
+  tick(f, 4);
+  facing(f, 512, [3135, 3475]);
+  assert.deepEqual(at(f), [3136, 3475], "home (t3257, t1544)");
+  tick(f, 1);
+  assert.deepEqual(at(f), [3136, 3475]);
+  tick(f, 1);
+  assert.deepEqual(seen(f, from), ["1 me 827", "4 fade out 50", "6 camera reset", "8 fade in 50"]);
+  assert.equal(text(f), "Is that all of them?");
+  assert.deepEqual([at(f), spot(own(f, 16504))], [[3136, 3476], [3136, 3477]], "a step north with the line (t3259, t1547)");
+  tick(f, 5);
+  assert.equal(text(f), "Is that all of them?", "which the step does not close");
+});
+
 /** Scene -> [how it opens, the stage at its end, every camera packet of it with its rates, height mode, cycles and easing]. */
 const quick = { heightRelative: false, rate: 232, rate2: 100 }, slow = { heightRelative: false, rate: 3, rate2: 30 };
 const pan = (cycles, easing) => ({ heightRelative: false, cycles, easing, ignoreTerrain: true });
 const CAMERAS = {
   first: [first, 50, [["eye", 3152, 3451, 400, quick], ["look", 3148, 3456, 250, quick], ["eye", 3152, 3454, 400, slow], ["look", 3145, 3456, 380, slow]]],
+  outlaws: [outlaws, 90, [
+    ["eye", 3132, 3470, 600, quick], ["look", 3137, 3476, 600, quick], ["eye", 3128, 3476, 400, pan(210, "ease_in_out_sine")],
+    ["eye", 3129, 3476, 450, pan(60, "ease_out_cubic")], ["eye", 3131, 3476, 500, pan(90, "ease_out_cubic")], ["eye", 3130, 3481, 700, pan(90, "ease_out_cubic")],
+    ["look", 3136, 3469, 300, { heightRelative: false, cycles: 150, easing: "ease_out_cubic", trackTarget: false }]]],
+  rescue: [rescue, 105, [["eye", 3131, 3476, 500, quick], ["look", 3137, 3476, 600, quick]]],
 };
 for (const [name, [open, end, cameras]] of Object.entries(CAMERAS)) {
   test(`${name}: every camera, with its rates, cycles and easing`, async (t) => {
@@ -101,7 +182,7 @@ for (const [name, [open, end, cameras]] of Object.entries(CAMERAS)) {
 
 test("each scene sets the player's view as recorded, and puts it back", async () => {
   // 88801563 t862 and t922, t1426 and t1483, t1527 and t1544, t1593.
-  const views = [[first, 2, 2]];
+  const views = [[first, 2, 2], [outlaws, 3, 1], [rescue, 2, 2]];
   for (const [open, placed, roofs] of views) await each(async (t) => {
     const f = await open(t), view = () => [6719, 542, 12139, 4606, 18141, 17775].map((id) => varbit(f, id));
     tick(f, placed - 1);
@@ -117,10 +198,15 @@ test("each scene sets the player's view as recorded, and puts it back", async ()
 /** Scene -> [how it opens, the stage it is left at before anything has come of it, the last tick swept]. */
 const HELD = {
   first: [first, 40, 6],
+  outlaws: [outlaws, 85, 6],
+  rescue: [rescue, 95, 3],
 };
 const LATER = {
   "first: the goblin's chase": [async (t) => { const f = await first(t); await reads(f, "Hey, is that one"); await goOn(f); return f; }, 40, 13],
   "first: the pick-up and home": [async (t) => { const f = await first(t); await reads(f, "Yes of course"); await goOn(f); return f; }, [40, 50], 7],
+  "outlaws: the run in": [async (t) => { const f = await outlaws(t); await reads(f, "Oi, leave that"); await goOn(f); return f; }, 85, 6],
+  "outlaws: to the fight": [async (t) => { const f = await outlaws(t); await reads(f, "You'll 'av"); await goOn(f); return f; }, 85, 1],
+  "rescue: the pick-up and home": [async (t) => { const f = await rescue(t); await reads(f, "Looks like you're all"); await goOn(f); return f; }, [95, 105], 7],
   goblins: [async (t) => {
     const f = actor(t, { stage: 65, at: X.GOBLINS, items: [I.STUFFED_DOG] });
     await click(f, 16523);
@@ -223,7 +309,7 @@ for (const [name, [open, stages, ticks]] of Object.entries(ALL)) {
 }
 
 test("a full pack leaves the puppy where it is, and the scene plays again from its dog", async () => {
-  const full = [[first, "Yes of course", 40, "STRAY_PUPPY"]];
+  const full = [[first, "Yes of course", 40, "STRAY_PUPPY"], [rescue, "Looks like you're all", 95, "STRAY_PUPPY_3"]];
   for (const [open, words, stage, puppy] of full) await each(async (t) => {
     const f = await open(t, { items: Array(28).fill(I.BRONZE_DAGGER) });
     await reads(f, words);
