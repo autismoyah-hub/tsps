@@ -265,7 +265,7 @@ function register(api, common) {
   const { core } = api;
   const {
     Location, Animation, Graphic, GameObject, ObjectManager, MapObjects, Item, ItemDefinition,
-    Equipment, Skill, CreationMenu, Sounds, Task, TaskManager, World,
+    Equipment, Skill, Sounds, Task, TaskManager, World,
   } = core;
   const { STAGE, BIT, ITEM, FADE } = common;
 
@@ -460,18 +460,13 @@ function register(api, common) {
     if (common.stage(player) < STAGE.KOFTIK) return common.mesbox(player, TEXT.CLOTH_NO_REASON);
     const free = common.freeSlots(player);
     if (free <= 0) return common.mesbox(player, TEXT.CLOTH_FULL);
-    player.setEnteredAmountAction({
-      acceptsZero: true,
-      execute: (amount) => {
-        const count = Math.min(common.freeSlots(player), Math.max(0, Math.trunc(Number(amount)) || 0));
-        if (count <= 0) return busy(player, false);
-        for (let i = 0; i < count; i++) player.getInventory().add(new Item(ITEM.DAMP_CLOTH, 1), false);
-        player.getInventory().refreshItems();
-        common.itemBox(player, ITEM.DAMP_CLOTH, count === 1 ? TEXT.CLOTH_ONE : TEXT.CLOTH_MANY, undefined, { busyUp: true });
-      },
+    common.askAmount(player, TEXT.CLOTH_PROMPT(free), (amount) => {
+      const count = Math.min(common.freeSlots(player), amount);
+      if (count <= 0) return common.free(player);
+      for (let i = 0; i < count; i++) player.getInventory().add(new Item(ITEM.DAMP_CLOTH, 1), false);
+      player.getInventory().refreshItems();
+      common.itemBox(player, ITEM.DAMP_CLOTH, count === 1 ? TEXT.CLOTH_ONE : TEXT.CLOTH_MANY, undefined, { busyUp: true });
     });
-    player.getPacketSender().sendEnterAmountPrompt(TEXT.CLOTH_PROMPT(free));
-    busy(player, true);
   }
 
   /**
@@ -497,19 +492,15 @@ function register(api, common) {
     const unlit = ARROWS.get(arrowId);
     const max = Math.min(player.getInventory().getAmount(arrowId), player.getInventory().getAmount(ITEM.DAMP_CLOTH));
     if (max <= 0) return;
-    const release = menuBusy(player);
-    const menu = new CreationMenu(TEXT.WRAP_TITLE, [unlit], {
-      execute: (_item, amount) => {
-        release();
-        const count = Math.min(amount, player.getInventory().getAmount(arrowId), player.getInventory().getAmount(ITEM.DAMP_CLOTH));
-        if (count <= 0) return;
-        // The cloth (one per slot) goes first, so the wrapped arrows always have room.
-        player.getInventory().delete(ITEM.DAMP_CLOTH, count);
-        convert(player, arrowId, unlit, count);
-        common.message(player, TEXT.WRAP);
-      },
-    }, { mode: 0, maxAmount: max, onClose: release });
-    player.getPacketSender().sendCreationMenu(menu);
+    const wrap = (amount) => {
+      const count = Math.min(amount, player.getInventory().getAmount(arrowId), player.getInventory().getAmount(ITEM.DAMP_CLOTH));
+      if (count <= 0) return;
+      // The cloth (one per slot) goes first, so the wrapped arrows always have room.
+      player.getInventory().delete(ITEM.DAMP_CLOTH, count);
+      convert(player, arrowId, unlit, count);
+      common.message(player, TEXT.WRAP);
+    };
+    common.makeMenu(player, TEXT.WRAP_TITLE, unlit, { mode: 0, maxAmount: max, onClose: menuBusy(player) }, wrap);
   }
 
   /** Skillmulti mode 21, as live sends it for lighting (t581). */
@@ -517,18 +508,14 @@ function register(api, common) {
     const lit = LIT.get(unlit);
     const max = player.getInventory().getAmount(unlit);
     if (max <= 0) return;
-    const release = menuBusy(player);
-    const menu = new CreationMenu(TEXT.LIGHT_TITLE, [lit], {
-      execute: (_item, amount) => {
-        release();
-        const count = Math.min(amount, player.getInventory().getAmount(unlit));
-        if (count <= 0) return;
-        if (!convert(player, unlit, lit, count)) return;
-        common.message(player, TEXT.LIGHT);
-        common.sound(player, SFX.FIRE_LIT);
-      },
-    }, { mode: 21, maxAmount: max, onClose: release });
-    player.getPacketSender().sendCreationMenu(menu);
+    const light = (amount) => {
+      const count = Math.min(amount, player.getInventory().getAmount(unlit));
+      if (count <= 0) return;
+      if (!convert(player, unlit, lit, count)) return;
+      common.message(player, TEXT.LIGHT);
+      common.sound(player, SFX.FIRE_LIT);
+    };
+    common.makeMenu(player, TEXT.LIGHT_TITLE, lit, { mode: 21, maxAmount: max, onClose: menuBusy(player) }, light);
   }
 
   // ---- the bridge ------------------------------------------------------------------------------------

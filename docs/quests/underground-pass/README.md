@@ -91,28 +91,27 @@ osrsreboxed-db#192 and #194.
   message. Kamen's 75-coin meal is the Wiki's meat pie, bread and stew (Wiki: Kamen).
 
 - **Boxes and menus:** busy (varbit 12393) goes up the tick after one opens and comes down as it closes, by Continue or by
-  walking off; the box a crossing ends with (entrance, boulder, the unicorn room's tunnel, temple doors) keeps busy and the fade
+  walking off; the box a crossing ends with (entrance, boulder, tunnels, temple doors) keeps busy and the fade
   up until then (rsprox.com 8034ff95 t632-637, t1700-1706, t1731-1736, t1767-1774; c8df92f4 t2712-2715). Koftik in the lair
   speaks as the arrival box is continued (8034ff95 t2107-2108). The exit's and the rock pile's last boxes close as the
   entrance's does (ours).
 - **What ends a talk or a box** (Ours; `undergroundpass/Chats.UndergroundPass.js`): a death, a teleport from its cast on, any
   other move, a forced movement, another feature's chatbox, or a window over it (a main interface, a make menu, an amount
   prompt). Its answer then does nothing, and what came in its place stays open. The completion scroll waits for such a window
-  to close.
-- **Timed scenes and obstacles down to the temple's doors, and Koftik's way out** (Ours; no recording leaves one half-way): a
-  death, a teleport's cast or anything that moves the player stops one where it is and gives back what it held; one that plays
-  under a box stops for a window or another chatbox over that box too. The player's own clicks (walking, Escape, the run orb,
-  emotes, items, spells) do nothing while one has them. A logout finishes a crossing, as on every obstacle. The rope, an orb and
-  the blood well's offerings are taken from the slot they were used from; gone from there by the step that takes them, nothing
-  advances. Tests: `underground-pass-stale-lines`, `-boxes`, `-scene-exits`, `-scene-exits-lower` and `-playthrough`.
+  to close. The same ends the wrap and light menus and the cloths' prompt.
+- **Timed scenes and obstacles** (Ours; no recording leaves one half-way): a death, a teleport's cast or anything that moves the
+  player stops one where it is and gives back what it held; one that plays under a box stops for a window or another chatbox
+  over that box too. The player's own clicks (walking, Escape, the run orb, emotes, items, spells) do nothing while one has
+  them. Iban's speech alone leaves the clicks to the player, as live does. A logout finishes a crossing, as on every
+  obstacle. The doll thrown into the pit still ends Iban, with the staff. An item is taken from the slot it was used from; gone
+  from there by the step that takes it, nothing advances. Tests: `underground-pass-stale-lines`, `-boxes`, `-scene-exits`,
+  `-scene-exits-lower` and `-playthrough`.
 - **Clicks that must go through:** every option the quest answers works from two, three and five tiles away as from beside it,
   Talk-to over any open chatbox, and a talk or menu opened in the middle of a walk stays up as the walk ends. Test:
   `underground-pass-clicks`.
 
 ## Not covered
 
-- Iban's lair (its tunnels, bridges, the witch's cat, the tomb, the doll, the temple), the cloths' prompt and the wrap and
-  light menus still play on after a death, a teleport or a move.
 - The quest journal's in-progress lines (no capture or Wiki text; looked again on 2026-12-23 for #8322). To record: Read
   journal on an account that has finished the quest shows every step struck through; one part-way shows the current step.
 - The brew refused before the history of Iban is opened is the Wiki's ("You have no reason to do that."); opening it

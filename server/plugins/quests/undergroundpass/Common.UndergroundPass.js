@@ -154,7 +154,7 @@ const ATMOSPHERE_UID = (161 << 16) | 1; // toplevel overlay_atmosphere, as Quest
 const MINIMAP_STATE_VARBIT = 6719;
 /** Live's busy: 1 while the player is held, and while a chatbox is up. Shared with the obstacles and scenes. */
 const BUSY_VARBIT = 12393;
-const BANK_GROUP = 12;
+const BANK_GROUP = 12, MAKE_MENU_GROUP = 270;
 
 const BITS_ATTRIBUTE = "quest.underground_pass.ibanmulti";
 /** Saves written by the old LostCity-shaped plugin (stage 0-10 and its own bit layout) are moved once. */
@@ -224,7 +224,7 @@ function inPass(location) {
 function createCommon(api) {
   const {
     DialogueChainBuilder, StatementDialogue, ItemStatementDialogue, DoubleItemStatementDialogue, NpcDialogue,
-    PlayerDialogue, ActionDialogue, Task, TaskManager, CountdownTask, Animation, Graphic, Location, Item, HitDamage, HitMask,
+    PlayerDialogue, ActionDialogue, Task, TaskManager, CountdownTask, Animation, Graphic, Location, Item, HitDamage, HitMask, CreationMenu,
   } = api.core;
 
   let quest = null;
@@ -304,11 +304,10 @@ function createCommon(api) {
     return true;
   }
   /** Swaps an item in its own slot. */
-  function replaceInSlot(player, fromId, toId, amount) {
+  function replaceInSlot(player, fromId, toId, amount, slot = slotOf(player, fromId)) {
     const inv = inventory(player);
     const items = inv.getItems();
-    const slot = items.findIndex((item) => item && item.getId() === fromId);
-    if (slot < 0) return false;
+    if (items[slot]?.getId?.() !== fromId) return false;
     inv.set(slot, new Item(toId, amount ?? items[slot].getAmount?.() ?? 1));
     inv.refreshItems();
     return true;
@@ -430,7 +429,64 @@ function createCommon(api) {
     box.opens = sender.getInterruptibleInterfaceOpens();
     return box;
   }
-  const closeChat = (player) => player.getPacketSender().sendInterfaceRemoval();
+  /**
+   * A make menu: `make(amount)` on its answer, unless another window is over it by then. It is up for as long as its player is
+   * still where they are now: a death, a teleport or a move takes it down.
+   */
+  function makeMenu(player, title, item, { onClose, ...options }, make) {
+    const there = here(player), sender = player.getPacketSender();
+    const menu = new CreationMenu(title, [item], { execute: (_item, amount) => {
+      const covered = chats.windowed(player, MAKE_MENU_GROUP) || sender.hasInputPrompt();
+      onClose();
+      if (there() && !covered) make(amount);
+    } }, { ...options, onClose });
+    sender.sendCreationMenu(menu);
+    TaskManager.submit(new (class extends Task {
+      constructor() { super(1, menu, false); }
+      execute() {
+        if (player.getCreationMenu() !== menu) return this.stop();
+        if (there()) return;
+        this.stop();
+        for (const { groupId, targetUid } of sender.getOpenSubInterfaces()) if (groupId === MAKE_MENU_GROUP) sender.closeSubInterface(targetUid);
+        if (player.getCreationMenu() === menu) player.setCreationMenu(null);
+      }
+    })());
+  }
+  /** Whether the player is still where they are now, for an answer that comes later. */
+  function here(player) {
+    const serial = player.getTeleportSerial?.();
+    return () => !chats.away(player) && player.getTeleportSerial?.() === serial;
+  }
+  /**
+   * An amount prompt with busy up until it is answered or gone. It is over, with no answer, when its player is out of it or a
+   * chatbox or a window comes over it; only its own action is dropped, so another prompt keeps its answer.
+   */
+  function askAmount(player, title, answer) {
+    const sender = player.getPacketSender(), there = here(player);
+    const covered = () => sender.getChatboxGroupId() >= 0 || chats.windowed(player);
+    const action = {
+      acceptsZero: true,
+      execute: (amount) => { if (there() && !covered()) answer(Math.max(0, Math.trunc(Number(amount)) || 0)); },
+    };
+    player.setEnteredAmountAction(action);
+    sender.sendEnterAmountPrompt(title);
+    busy(player, true);
+    TaskManager.submit(new (class extends Task {
+      constructor() { super(1, action, false); }
+      execute() {
+        if (player.isRegistered?.() === false) return this.stop();
+        const asking = player.getEnteredAmountAction() === action;
+        if (asking && there() && !covered()) return;
+        if (asking) {
+          if (player.getEnteredSyntaxAction?.()) player.setEnteredAmountAction(null);
+          else sender.abortInputPrompt();
+        }
+        this.stop();
+        const chat = chats.current(player);
+        if (!(chat?.box && !chat.over) && !sceneHeld.has(player)) free(player);
+      }
+    })());
+  }
 
   // ---- timing and effects -------------------------------------------------------------------
   /**
@@ -655,8 +711,8 @@ function createCommon(api) {
     setQuest: (handle) => { quest = handle; },
     quest: () => quest,
     stage, advance, bits, hasBit, setBit, koftik, sendBits, orbsDestroyed, badgesThrown, dollElements, login,
-    has, freeSlots, replaceInSlot, chain, mesbox, itemBox, doubleBox, menu, closeChat, heldBox, closeHeldBox,
-    chats, HELD, slotOf, takeFrom, busy, free, hurt, closeFade, letGo,
+    has, freeSlots, replaceInSlot, chain, mesbox, itemBox, doubleBox, menu, heldBox, closeHeldBox,
+    chats, HELD, here, makeMenu, askAmount, slotOf, takeFrom, busy, free, hurt, closeFade, letGo,
     hold, release, held, cutShort, runObstacle,
     later, scene, takeBack, worldLater, onPassTick, onPassAggression, onPassCanAttack, inPass, anim, gfx, sound, message, moveTo, fade, minimap, questComplete, inheritCombat, SHOWN_FORM,
   };
