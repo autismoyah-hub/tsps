@@ -1,0 +1,7 @@
+{
+  "item": "Quests/The Path of Glouphrie",
+  "note": "2026-12-27, branch review/path-of-glouphrie-r1: 180 lines of the quest's talks have the chat head the recordings give them, Hazelmere's telepathy and the spirit tree among them. The telepathic heads are those of revision 243; revision 226 had others, one for one.",
+  "implementedIn": [
+    "server/plugins/quests/data/path-of-glouphrie-chatheads.json"
+  ]
+}
