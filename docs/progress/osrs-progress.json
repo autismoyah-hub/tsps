@@ -92142,6 +92142,45 @@
                 ]
               },
               {
+                "id": "login-after-challenge-logout",
+                "name": "Logging in after a logout in the middle of a challenge",
+                "state": "rsprox-partial",
+                "provenance": "seeded-from-docs",
+                "targetMode": "normal",
+                "rsprox": [
+                  {
+                    "id": "390",
+                    "visibility": "public",
+                    "revision": 231,
+                    "captureDate": "2025-06-28",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Login without welcome on world 367. Dark minimap before HUD 481 and black fade 174 (t0), failure line, silence and jingle 90 for 4,718 ms (t3), lobby (3358, 9113) facing north with restored levels and damage taken 0 (t6), lit minimap before fade-in and song 734 (t7), close fade and show eight dashes on 773 (t9). Items carried, no retrieval message."
+                    ],
+                    "excerptRef": "https://rsprox.net/download/390"
+                  },
+                  {
+                    "id": "389",
+                    "visibility": "public",
+                    "revision": 231,
+                    "captureDate": "2025-06-27",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Solo board, script 6729 at t121 with active count, level and all three invocation words zero (unlimited attempts), Entry t130, Crondis challenge t170, damage taken 15 by t247, logout button t604, answer t606 and logout t607."
+                    ],
+                    "excerptRef": "https://rsprox.net/download/389"
+                  }
+                ],
+                "uncovered": [
+                  "World 367 and damage taken 15 suggest continuity. Applying 389's settings to 390 is an inference. Only solo Entry button logouts with unlimited attempts qualify. Disconnects, Normal, Expert, parties, limited attempts, kicks and crystals keep their previous paths.",
+                  "Our choices without a public recording of interruptions: hold world clicks but allow inventory before t6, keep items for an in-place killing blow only until t6, release on displacement or teleport, settle levels on logout. The marker is process-local. Restart before return gives ordinary login, and a mid-scene snapshot retains the levels at that tick.",
+                  "Live starts at (3375, 5152, 2). We use the lobby under black to keep saves and inventory overflow reachable. Bootstrap sends two atmosphere closes and minimap 0 before the scene.",
+                  "Missing initial damage 15, minimap_toggle at t0/4/7, dedicated t6 sanity, disease, camera and tab resets, and the t10 repeat of song 734."
+                ]
+              },
+              {
                 "id": "first-raid-gods-and-corruption-tint",
                 "name": "First-raid freed/captured gods and per-viewer corruption tint",
                 "state": "unimplemented",
