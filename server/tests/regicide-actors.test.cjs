@@ -37,11 +37,12 @@ for (const lines of [0, 2]) test(`leaving the ambush after ${lines} lines retire
 test("a second click while Idris dies cannot summon another pair of scouts", async (t) => {
   for (const complete of [true, false]) {
     const f = await challenge(t), [idris] = elves(f);
+    for (let i = 0; i < 3; i++) idris.process();
     await h.continueLine(f);
     await h.continueLine(f);
     h.tick(f);
     await f.connection.dispatch([{ type: "npc_option", index: idris.getIndex(), clickType: 1 }]);
-    h.tick(f);
+    h.ticks(f, 2);
     assert.notEqual(h.shown(f)?.npcId, NPC.IDRIS, "no second challenge on the dying actor");
     h.ticks(f, 9);
     assert.equal(elves(f).length, 2);
@@ -54,6 +55,17 @@ test("a second click while Idris dies cannot summon another pair of scouts", asy
     } else logout(f);
     assert.equal(elves(f).length, 0);
   }
+});
+
+test("teleporting within the cave exit replaces the ambush even inside sight range", async (t) => {
+  const f = await challenge(t), [first] = elves(f);
+  move(f, [2313, 3216, 0]);
+  h.ticks(f, 3);
+  assert.equal(elves(f).length, 0);
+  until(f, () => h.shown(f)?.npcId === NPC.IDRIS, 50);
+  assert.notEqual(elves(f)[0], first);
+  logout(f);
+  assert.equal(elves(f).length, 0);
 });
 
 test("removing a scout retires the pair and its dialogue", async (t) => {
