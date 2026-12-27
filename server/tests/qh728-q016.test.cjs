@@ -29,7 +29,7 @@ function harness(name) {
     registerArea: area => areas.push(area),
     registerCombatMethodResolver: resolver => combatResolvers.push(resolver),
     getObjectManager: () => objectManager,
-    getItemOnGroundManager: () => ({ registerLocation: (...args) => ground.push(args) }),
+    getItemOnGroundManager: () => ({ registerLocation: (...args) => ground.push(args), ownedBy: () => [] }),
     onCustomEvent: (key, fn) => (events[key] ??= []).push(fn),
     emitCustomEvent: (key, event) => (events[key] ?? []).forEach(fn => fn(event)),
     persistAttribute: noop,
@@ -37,7 +37,7 @@ function harness(name) {
       let location = new core.Location(definition.x, definition.y, definition.z), area = null;
       const npc = { ...definition, getId: () => (npc.transformed ?? -1) !== -1 ? npc.transformed : definition.id, index: nextIndex++, getLocation: () => location, moveTo: to => { location = to; },
         getArea: () => area, setArea: value => { area = value; }, isRegistered: () => !npc.removed, setPositionToFace: noop,
-        performAnimation: noop, showHitsplat: noop, getMovementQueue: () => ({ addSteps: to => { npc.walkingTo = to; } }),
+        setEnabledOps: mask => { npc.ops = mask; }, performAnimation: noop, showHitsplat: noop, setMovementSteps: noop, getMovementQueue: () => ({ reset: noop, size: () => 0, addSteps: to => { npc.walkingTo = to; } }),
         setNpcTransformationId: id => { npc.transformed = id; }, forceChat: text => { npc.said = text; },
         getOwner: () => definition.owner, getCombat: () => ({ attack: player => { npc.target = player; }, reset: noop }), getHitpoints: () => npc.hitpoints ?? 60, getMaxHitpoints: () => 60 };
       npcs.push(npc); return npc;
@@ -91,7 +91,7 @@ function player() {
   }, { get: (t, key) => t[key] ?? ((...args) => { log.push([key, ...args]); return packet; }) });
   const p = { attrs, configs, varbits, log, xp, messages, inventory, equipment, index: nextIndex++,
     getAttribute: key => attrs.get(key), setAttribute: (key, value) => attrs.set(key, value), getInventory: () => inventory,
-    getEquipment: () => equipment, getPacketSender: () => packet, getDialogueManager: () => manager,
+    getBanks: () => [], getEquipment: () => equipment, getPacketSender: () => packet, getDialogueManager: () => manager,
     getSkillManager: () => ({ addExperiences: (skill, amount) => xp.push([skill.getIndex(), amount]), getMaxLevel: () => 99 }),
     getMovementQueue: () => ({ reset() { return this; }, addSteps(to) { location = to; return this; }, setBlockMovement(value) { p.blocked = value; p.hold = (p.hold ?? 0) + 1; return this; },
       getBlockMovementGeneration: () => p.hold ?? 0, isMovementBlocked: () => Boolean(p.blocked) }),
@@ -266,6 +266,7 @@ test('DOTI stage 0 to 50: every captured leg dispatches through the plugin handl
   h.line(p, N.CLODIUS, 'Aha, villain! This is where you fall!');
   assert.equal(p.varbits.get(11258), 2, 'trap');
   h.action(p, N.CLODIUS, '-7LlHY');
+  assert.deepEqual([naiatli.ops, clodius.ops], [0, 0], 'neither actor accepts clicks during the swing');
   h.action(p, N.NAIATLI, 'Ek_VQn');
   h.action(p, N.NAIATLI, 'SWcdkt');
   h.line(p, N.CONSTANTINIUS, 'Bravo!');
@@ -286,7 +287,7 @@ test('DOTI stage 0 to 50: every captured leg dispatches through the plugin handl
 
 test('DOTI case close with a held slot taken: the Head Butler keeps everything until asked (1106 ticks 6955-7067)', () => {
   const { h, p } = doti();
-  h.quest.setStage(p, 48);
+  onStage(h, p);
   const slots = (size, filled) => Array.from({ length: size }, (_, slot) => filled[slot] ?? [-1, 0, null]);
   p.attrs.set('death-on-the-isle:held-gear', {
     inventory: slots(28, { 0: [995, 500, null], 1: [1275, 1, null] }),
@@ -320,15 +321,28 @@ test('DOTI case close with a held slot taken: the Head Butler keeps everything u
   assert.equal(p.equipment.getItems()[core.Equipment.BODY_SLOT].getId(), I.BUTLERS_UNIFORM_3);
 });
 
+/** On stage with the prop sword, unless something else is worn in its place. */
+function onStage(h, p) {
+  h.quest.setStage(p, 48);
+  p.attrs.set('quest.death_on_the_isle.on.stage', true);
+  p.equipment.setItem(core.Equipment.WEAPON_SLOT, new core.Item(I.PROP_SWORD_3, 1));
+}
+
 /** A case close with `held` kept by the Head Butler and the player carrying/wearing `carried`. */
 function closeCaseHolding(held, carried) {
   const { h, p } = doti();
-  h.quest.setStage(p, 48);
+  onStage(h, p);
   const slots = (size, filled) => Array.from({ length: size }, (_, slot) => filled[slot] ?? [-1, 0, null]);
   p.attrs.set('death-on-the-isle:held-gear', { inventory: slots(28, held.inventory ?? {}), equipment: slots(14, held.equipment ?? {}) });
   p.varbits.set(14283, 5);
   for (const [slot, [id, amount]] of Object.entries(carried.inventory ?? {})) p.inventory.setItem(Number(slot), new core.Item(id, amount));
   for (const [slot, [id, amount]] of Object.entries(carried.equipment ?? {})) p.equipment.setItem(Number(slot), new core.Item(id, amount));
+  if (carried.equipment?.[core.Equipment.WEAPON_SLOT]) {
+    // The play closes with the prop sword in hand, so another weapon meets the Head Butler's offer afterwards.
+    h.quest.setStage(p, 49);
+    claim(h, p);
+    return { h, p };
+  }
   h.fade(p, N.NAIATLI, 'wdaiPu', 3);
   assert.equal(h.quest.getStage(p), 49, 'case closed');
   return { h, p };
