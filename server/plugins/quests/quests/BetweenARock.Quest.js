@@ -70,7 +70,7 @@ module.exports = function registerBetweenARockQuest(api) {
     ObjectIdentifiers,
     Skill,
   } = api.core;
-  const { registerQuest, startTranscript, openBook, bookPagesFromSpreads, loadTranscripts } = require("../QuestRuntime");
+  const { registerQuest, startTranscript, openBook, bookPagesFromSpreads, loadTranscripts, questDefenceWaived } = require("../QuestRuntime");
   const { createQuestScenes } = require("../QuestScenes");
   const { formatPlayerText } = require("../../npcs/NpcDialogues.plugin.js");
   const DATA = require("../data/between-a-rock.json");
@@ -208,6 +208,7 @@ module.exports = function registerBetweenARockQuest(api) {
   const DWARVEN_MINE_BOUNDS = new Boundary(2960, 3070, 9690, 9860, 0);
   // Dondakan's mine ends before map square 38: that square holds the Recruitment Drive rooms.
   const ARZINIAN_MINE_BOUNDS = new Boundary(2300, 2431, 4920, 5010, 0);
+  const IN_BETWEEN = 370; // music track
 
   /** The Arzinian Avatar spawned for one player. */
   const activeAvatars = new WeakMap();
@@ -646,7 +647,8 @@ module.exports = function registerBetweenARockQuest(api) {
 
   function missingSkillRequirements(player) {
     const skills = player.getSkillManager();
-    return REQUIRED_SKILLS.filter((requirement) => skills.getMaxLevel(requirement.skill) < requirement.level);
+    return REQUIRED_SKILLS.filter(({ skill, level }) => skills.getMaxLevel(skill) < level
+      && !(skill === Skill.DEFENCE && questDefenceWaived(api, player)));
   }
 
   function meetsSkillRequirements(player) {
@@ -1429,6 +1431,12 @@ module.exports = function registerBetweenARockQuest(api) {
         // Wiki (Arzinian Avatar): its strength follows the gold ore carried, at any time.
         updateAvatar(player);
       }
+
+      /**
+       * In Between unlocks on a visit after the quest (its cache hint; Wiki). Live's later visits are to a second copy
+       * of the mine, 192 tiles east, which the Wiki maps for the track; ours are to the quest's own.
+       */
+      getMusicTrack(player) { return quest.isComplete(player) ? IN_BETWEEN : null; }
 
       /** However a visit ends (a teleport, a death), its time and Avatar end with it. */
       postLeave(mobile, logout) {
