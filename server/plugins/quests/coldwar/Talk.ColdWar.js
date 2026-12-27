@@ -578,8 +578,8 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
     if (npcIdOf(event) !== NPC.ZOO_PENGUIN) return false;
     if (!suit.transformed(player)) return human(event), true;
     const value = stage(player);
-    if (value === STAGE.ZOO_TEST) {
-      greet(event, "zoo", (steps) => mapSteps(steps, (step) => {
+    if (value === STAGE.ZOO_TEST || value === STAGE.ZOO_GREETED) {
+      const news = (steps) => mapSteps(steps, (step) => {
         if (step.id === "QokytE") return [run(() => {
           if (!has(player, ITEM.REPORT_ZOO)) give(player, ITEM.REPORT_ZOO);
           if (questComplete(player, "between_a_rock")) state.addFlight(player, 1);
@@ -587,7 +587,10 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
           state.advance(player, STAGE.ZOO_GREETED, STAGE.ZOO_REPORT);
         })];
         return undefined;
-      }));
+      });
+      if (value === STAGE.ZOO_TEST) greet(event, "zoo", news);
+      // Greeted, then broken off before the report: from "Welcome comrade" again (ours).
+      else play(event, GREETINGS.zoo.variant, (steps) => news(branch(steps, GREETINGS.zoo.success) ?? []), PAGE, NPC.ZOO_PENGUIN);
       return true;
     }
     const comrade = say("Penguin", "Yes, comrade?");
@@ -782,9 +785,10 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
       ], NPC.KGP_AGENT);
       return true;
     }
-    if (value === STAGE.ENTRY) {
-      // t2820-2864.
-      play(event, "inside-the-outpost-debriefing", (steps) => mapSteps(steps, (step) => {
+    if (value === STAGE.ENTRY || value === STAGE.DEBRIEFED) {
+      // t2820-2864. Broken off with the reports handed in, it goes on from "Hmm, these reports are" (ours).
+      const left = (steps) => (value === STAGE.ENTRY ? steps : steps.slice(steps.findIndex((step) => step?.id === "HeyQcq") + 1));
+      play(event, "inside-the-outpost-debriefing", (steps) => mapSteps(left(steps), (step) => {
         if (textOf(step).startsWith("Peach? But")) return [say("KGP Agent", "Peach?")];
         if (step.id === "HeyQcq") {
           if (!REPORTS().every((id) => has(player, id))) return [playerSays("Uh, I seem to have misplaced them."), END]; // ours

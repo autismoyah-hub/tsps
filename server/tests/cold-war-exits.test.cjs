@@ -4,7 +4,7 @@
 // cold-war-recordings.test.cjs: no public recording breaks one off. Real players, packets, maps and plugins.
 const assert = require("node:assert/strict");
 const { after, before, test } = require("node:test");
-const { h, SUIT, ZOO, ICEBERG, setup, ready, WINDOWS, force, PLAYED } = require("./helpers/cold-war.cjs");
+const { h, SUIT, ZOO, ICEBERG, setup, ready, WINDOWS, force, play, PLAYED } = require("./helpers/cold-war.cjs");
 const { AWAY, CLICKS, OTHER_BOXES, readyToTeleport, logout, each, box } = require("./helpers/tears-of-guthix-interrupts.cjs");
 
 before(async () => {
@@ -115,6 +115,36 @@ for (const [name, talk] of TALKS) {
     });
   });
 }
+
+test("a talk broken off between two of its stages is had again from there, with no login", async () => {
+  const found = new Set();
+  for (const [name, talk] of TALKS) {
+    let last;
+    await each(async (t) => {
+      const f = await ready(t, talk);
+      await play(f, talk.start, talk.picks);
+      last = progress(f)[0];
+    });
+    for (const [how, act] of [["Escape", CLICKS.Escape], ["another talk", OTHER_BOXES["another talk"]], ["the bank", WINDOWS["the bank"][0]]]) {
+      assert.equal(typeof act, "function", how);
+      for (let i = 0, on = true; on; i++) await each(async (t) => {
+        const f = await begin(t, talk);
+        for (let n = 0; on && n < i; n++) on = h.shown(f)?.who === "menu" && !f.picks.length ? false : await step(f);
+        const now = progress(f)[0];
+        if (!on || now === talk.stage || now === last) return;
+        found.add(`${name} ${now}`);
+        await act(f);
+        h.ticks(f, 4);
+        f.player.getPacketSender().sendInterfaceRemoval();
+        h.ticks(f, 2);
+        assert.equal(progress(f)[0], now, `${name}, ${how}, box ${i + 1}: broken off`);
+        await play(f, talk.start, talk.picks);
+        assert.equal(progress(f)[0], last, `${name}, ${how}, box ${i + 1}: goes on from ${now}`);
+      });
+    }
+  }
+  assert.deepEqual([...found].sort(), ["the debriefing 95", "the zoo greeting 40"]);
+});
 
 test("an item gone while its box is up gives nothing and moves nothing on", async () => {
   for (const [name, gone] of [["the phrase", [341]], ["Noodle's trade", [1939]], ["Noodle's trade", [314]], ["the debriefing", [10598]], ["the song, of Ping", [10593]]]) {

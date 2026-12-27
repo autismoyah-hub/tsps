@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Cold War",
+  "note": "2026-12-27, branch fix/cold-war-rsprox-parity: a talk broken off after the zoo penguin's greeting (stage 40) or after the three reports are handed in (stage 95) is had again from there; both left the player with nobody to go on with, also after a login. Ours: no public recording breaks these talks off. Verified by server/tests/cold-war-exits.test.cjs, which looks for such a stage in every recorded talk. Task statuses unchanged.",
+  "implementedIn": [
+    "server/tests/cold-war-exits.test.cjs"
+  ]
+}
