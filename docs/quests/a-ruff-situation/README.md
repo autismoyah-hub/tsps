@@ -96,6 +96,15 @@ On an uninterrupted run after Chase's last line the client has the quest done at
 line in A (t3473 to t3479), seven in B (t1757 to t1764). Live takes the quest off the list of recent quests in progress with that
 first varbit (A t3473, B t1757); here `Recent.QuestRuntime` sees the saved stage, which changes with the reward.
 
+**The fight** (A t3164, B t1483). The first outlaw comes for the player. The dog takes on the second, who stays put until the
+player attacks him: she barks every 6 ticks, and 2 ticks after a bark he is hit, says something and is soon whole again. Five bites
+were seen, of 0 or 1: "Come on, I don't want to attack a dog." with 0 twice (A t3172, t3178), "Can I get a hand over here?" with 1 (A t3184), "Why did
+I give up my firemaking apprenticeship for this!" with 1 (B t1491) and "Leave me alone!" with 0 (B t1497): four of the Wiki's six lines.
+
+The server chooses uniformly from the six pleas and damage 0 or 1. The camp radius of 15 tiles is a server choice.
+A kill counts for the owner even without a credited attacker. After death or departure the camp dog can resume the rescue.
+A saved character outside the staging tiles stays where they logged out.
+
 **Remaining differences.**
 The uninterrupted route test credits both kills directly.
 The goblin waiting spot (15898), waiting puppies at 45 and 100, the Varrock limit, ordinary bank dog 16494 and cat equipment dialogue remain open.
