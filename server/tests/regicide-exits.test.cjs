@@ -11,6 +11,87 @@ const { setup, AT, NPC, ITEM, GIVEN_RABBIT, DOWN_WELL, DEATH, ATMOSPHERE, actor,
 
 before(setup);
 after(() => h.teardown());
+
+/**
+ * The scenes. `start` ends in the tick the scene is running; `done(f)` is whether it has given what it gives, `ticks` how long
+ * that may take. `stays`: what a death or a teleport cannot undo any more. `ownChat`: it opens a chatbox itself when done.
+ */
+const SCENES = {
+  "the furnace": { ticks: 6, done: (f) => said(f, "You retrieve a block of quicklime.") === 1, start: async (t) => {
+    const f = actor(t, "furnace", { items: [ITEM.LIMESTONE] });
+    await useOnLoc(f, ITEM.LIMESTONE, [24009, 2976, 3368]);
+    until(f, () => said(f, "You put the limestone"));
+    return f;
+  } },
+  "grinding": { ticks: 10, done: (f) => said(f, "You grind the sulphur") === 3, start: async (t) => {
+    const f = actor(t, "swamp", { items: [ITEM.PESTLE, ITEM.SULPHUR, ITEM.SULPHUR, ITEM.SULPHUR] });
+    await h.dispatch(f, { type: "inventory_use_on", slot: 0, itemId: ITEM.PESTLE, target: { kind: "inventory", slot: 1 } });
+    until(f, () => said(f, "You grind the sulphur"));
+    return f;
+  } },
+  "the rabbit's fade": { ticks: 8, stays: true, done: (f) => count(f, ITEM.RABBIT) === 0 && (bits(f) & GIVEN_RABBIT) !== 0, start: async (t) => {
+    const f = actor(t, "catapult", { items: [ITEM.RABBIT] });
+    const guard = h.spawn(f, NPC.LAZY_GUARD, [2182, 3188, 0]);
+    await h.dispatch(f, { type: "inventory_use_on", slot: slot(f, ITEM.RABBIT), itemId: ITEM.RABBIT, target: { kind: "npc", id: guard.getIndex() } });
+    until(f, () => h.shown(f));
+    await h.continueLine(f);
+    await h.continueLine(f);
+    assert.equal(sender(f).getSubInterfaceAt(ATMOSPHERE)?.groupId, 174);
+    return f;
+  } },
+  "Idris walking up": { ticks: 6, chat: true, done: (f) => f.said.some(({ text }) => text.startsWith("Halt human!")), start: async (t) => {
+    const f = actor(t, "cave", { stage: 2, bits: DOWN_WELL });
+    login(f);
+    until(f, () => mine(f, NPC.IDRIS).length, 45);
+    return f;
+  } },
+  "Idris's death": { ticks: 10, chat: true, done: (f) => f.said.some(({ text }) => text.startsWith("Are you the human")), start: async (t) => {
+    const f = actor(t, "cave", { stage: 2, bits: DOWN_WELL });
+    login(f);
+    until(f, () => h.shown(f), 45);
+    await h.continueLine(f);
+    await h.continueLine(f);
+    assert.equal(mine(f, NPC.MORVRAN).length, 1);
+    return f;
+  } },
+  "Arianwyn walking up": { ticks: 8, chat: true, done: (f) => f.said.some(({ text }) => text.startsWith("Are you the human")), start: async (t) => {
+    const f = actor(t, "road", { stage: 13, items: [ITEM.IORWERTHS_MESSAGE] });
+    h.tick(f);
+    await f.connection.dispatch([{ type: "move", worldX: 2575, worldY: 3297, modifierFlags: 0, run: false }]);
+    until(f, () => mine(f, NPC.ARIANWYN).length);
+    return f;
+  } },
+  "the catapult being wound": { ticks: 60, done: (f) => h.stage(f) === 12, start: (t) => shot(t, atOnce) },
+  "the catapult loaded": { ticks: 60, done: (f) => h.stage(f) === 12, start: (t) => shot(t, (f) => count(f, ITEM.FUSED) === 0) },
+  "the barrel in the air": { ticks: 40, stays: true, done: (f) => h.stage(f) === 12, start: (t) => shot(t, (f) => f.calls.some(({ name, args }) => name === "sendSoundEffect" && args[0] === 1343)) },
+  "the tent on fire": { ticks: 20, stays: true, done: (f) => h.stage(f) === 12, start: (t) => shot(t, (f) => tile(f)[1] === 4550) },
+  "a jump over the leaves": { ticks: 8, done: (f) => said(f, "You safely jump across.") === 1, start: (t) => obstacle(t, "leaves", [3923, 2268, 3204], 0) },
+  "a fall into the pit": { ticks: 8, done: (f) => said(f, "You fall through") === 1, start: (t) => obstacle(t, "leaves", [3923, 2268, 3204], 0.999) },
+  "the climb out": { ticks: 5, done: (f) => said(f, "You climb out of the pit.") === 1, start: (t) => obstacle(t, "pit", [3927, 2314, 9657], 0) },
+  "the sticks passed": { ticks: 10, done: (f) => said(f, "You manage to skillfully pass") === 1, start: (t) => obstacle(t, "sticks", [3922, 2235, 3181], 0) },
+  "the sticks sprung": { ticks: 10, done: (f) => said(f, "You set off the trap") === 1, start: (t) => obstacle(t, "sticks", [3922, 2235, 3181], 0.999) },
+  "the trip wire": { ticks: 12, done: (f) => said(f, "You successfully step over") === 1, start: (t) => obstacle(t, "wire", [3921, 2220, 3153], 0) },
+  "the trip wire snagged": { ticks: 14, done: (f) => said(f, "You snag the trip wire") === 1, start: (t) => obstacle(t, "wire", [3921, 2220, 3153], 0.999) },
+  "the log": { ticks: 14, done: (f) => tile(f)[0] <= 2196, start: (t) => obstacle(t, "log", [3931, 2201, 3237], 0) },
+};
+const atOnce = () => false;
+async function shot(t, reached) {
+  const f = actor(t, "catapult", { bits: GIVEN_RABBIT, items: [ITEM.FUSED, ITEM.TINDERBOX] });
+  await useOnLoc(f, ITEM.FUSED, [3978, 2184, 3183]);
+  h.ticks(f, 2);
+  for (let i = 0; i < 60 && !reached(f) && reached !== atOnce; i++) h.tick(f);
+  return f;
+}
+async function obstacle(t, where, loc, roll) {
+  const f = actor(t, where, { stage: 9 });
+  f.roll = roll;
+  const random = Math.random;
+  Math.random = () => roll;
+  t.after(() => { Math.random = random; });
+  await click(f, loc);
+  until(f, () => f.player.getMovementQueue().isMovementBlocked() || said(f, "You set off") || said(f, "You climb"), 12);
+  return f;
+}
 // The four trips: the box with a continue comes on arrival, and only with nothing else open.
 const TRIPS = { "down the well": ["up", [4004, 2008, 4711]], "up the other well": ["down", [4005, 2341, 9622]], "into the cave": ["cave", [4006, 2313, 3215]], "out of the cave": ["inCave", [4007, 2312, 9623]] };
 for (const [name, [where, loc]] of Object.entries(TRIPS)) {
@@ -85,3 +166,74 @@ for (const [name, [where, loc]] of Object.entries(TRIPS)) {
     }
   });
 }
+
+for (const [name, scene] of Object.entries(SCENES)) {
+  test(`${name}: taken from it, the player gets nothing more of it and is free`, async (t) => {
+    for (const [how, leave] of Object.entries(LEAVE)) {
+      const f = await scene.start(t), had = scene.done(f), grounds = said(f, "You grind");
+      await leave(f);
+      h.ticks(f, scene.ticks + 10);
+      // A scene that holds the player's feet and hands may refuse the cast and go on to its end.
+      const refused = how.startsWith("a teleport") && tile(f)[1] !== 3424 && Math.abs(tile(f)[0] - 3213) > 8;
+      assert.equal(scene.done(f), refused || scene.stays || had, `${how}: ${refused ? "refused, so it goes on" : "nothing more"}`);
+      if (!refused) assert.equal(said(f, "You grind"), grounds, how);
+      if (!(refused && scene.chat)) {
+        // Death has a first talk of their own (9855) with whoever respawns.
+        if (h.shown(f)?.npcId === DEATH) continue;
+        assert.equal(h.shown(f), null, `${how}: no box`);
+        free(f, how);
+      }
+      if (how === "moved far") assert.deepEqual(tile(f), AT.varrock, "not pulled back");
+    }
+  });
+
+  test(`${name}: what the player does or opens meanwhile leaves it to end as it should`, async (t) => {
+    for (const [how, act] of Object.entries({ ...STAY, ...COVER })) {
+      const f = await scene.start(t), [does, up] = [act].flat();
+      await does(f);
+      const serial = f.player.getTeleportSerial();
+      if (how === "a make menu") assert.ok(up(f));
+      h.ticks(f, scene.ticks);
+      if (how === "a make menu" && serial !== f.player.getTeleportSerial()) {
+        // Mobile.moveTo closes unanswered questions, including make-X.
+        assert.equal(f.player.getCreationMenu(), null);
+        assert.equal(sender(f).isSubInterfaceOpen(270), false);
+      } else if (up) {
+        assert.ok(up(f), `${how}: still open`);
+        // The line that ends a scene waits for what they opened, and comes once that is closed.
+        if (scene.chat) assert.ok(!scene.done(f), `${how}: nothing is said over it`);
+        sender(f).sendInterfaceRemoval();
+        h.ticks(f, 2);
+      }
+      assert.ok(scene.done(f), `${how}: it is done`);
+      if (scene.chat) { if (h.shown(f)) await f.connection.dispatch([{ type: "interface_close" }]); h.ticks(f, 3); }
+      free(f, how);
+    }
+  });
+
+  test(`${name}: a forced move or a logout part-way strands nobody`, async (t) => {
+    const f = await scene.start(t);
+    await forced(f);
+    h.ticks(f, scene.ticks + 6);
+    if (scene.chat && h.shown(f)) { await f.connection.dispatch([{ type: "interface_close" }]); h.ticks(f, 3); }
+    free(f, "forced");
+    const out = await scene.start(t);
+    logout(out);
+    assert.equal(out.player.getMovementQueue().isMovementBlocked(), false, "logout");
+    assert.equal(mine(out, NPC.IDRIS, NPC.MORVRAN, NPC.ESSYLLT, NPC.ARIANWYN, NPC.FOREST_GUARD).length, 0, "nobody is left behind");
+    assert.notEqual(tile(out)[1], 4550, "not left at the tent");
+  });
+}
+
+test("the bribe leaves a new fade or HUD and the bank's busy flag alone", async (t) => {
+  for (const group of [174, 303]) {
+    const f = await SCENES["the rabbit's fade"].start(t);
+    f.player.getBank(0).open();
+    const other = sender(f).mountSubInterface(ATMOSPHERE, group, 1);
+    h.ticks(f, 8);
+    assert.equal(sender(f).getSubInterfaceAt(ATMOSPHERE), other);
+    assert.equal(sender(f).getVarbit(12393), 1);
+    sender(f).sendInterfaceRemoval();
+    assert.equal(sender(f).getVarbit(12393), 0);
+  }
+});

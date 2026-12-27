@@ -62,12 +62,13 @@ function register(api, common, talk) {
     if (!offered?.valid()) return;
     const { id: rabbit, slot } = offered;
     if (!common.takeFrom(player, slot, rabbit)) return;
-    common.busy(player, true);
-    common.fade(player, FADE.TO_BLACK);
+    const release = common.holdBusy(player, () => true);
+    const sender = player.getPacketSender();
+    const mount = !sender.getSubInterfaceAt(common.ATMOSPHERE_UID) && common.fade(player, FADE.TO_BLACK);
     common.later(player, 2, () => common.setFlag(player, "GIVEN_RABBIT"));
     common.later(player, 3, () => {
-      common.busy(player, false);
-      common.fade(player, FADE.FROM_BLACK, { close: 2 });
+      release();
+      if (mount && sender.getSubInterfaceAt(mount.targetUid) === mount) common.fade(player, FADE.FROM_BLACK, { close: 2 });
     });
     const token = { rabbit };
     away.set(player, token);

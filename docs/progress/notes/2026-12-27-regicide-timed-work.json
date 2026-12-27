@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Regicide",
+  "note": "2026-12-27, branch fix/regicide-rsprox-parity: furnace and grinding stop on death or relocation and continue under a window. The rabbit fade leaves a replacement overlay alone. Local interruption policy."
+}
