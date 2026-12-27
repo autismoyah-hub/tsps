@@ -80,6 +80,7 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
   const { createTalks } = require("../pathofglouphrie/Talk.PathOfGlouphrie");
   const { createPathStage } = require("../pathofglouphrie/Stage.PathOfGlouphrie");
   const { createReveal } = require("../pathofglouphrie/Reveal.PathOfGlouphrie");
+  const { createDiary } = require("../pathofglouphrie/Diary.PathOfGlouphrie");
   const { createBowl } = require("../pathofglouphrie/Bowl.PathOfGlouphrie");
 
   const PAGE = "The Path of Glouphrie";
@@ -141,7 +142,6 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
   const LONGRAMBLE_NPC_ID = NpcIdentifiers.LONGRAMBLE; // 12466
   const HAZELMERE_NPC_ID = NpcIdentifiers.HAZELMERE; // 1422
   const HAZELMERE_NPC_IDS = new Set([NpcIdentifiers.HAZELMERE, NpcIdentifiers.HAZELMERE_2]); // 1422, 4647
-  const KING_BOLRIE_NPC_ID = NpcIdentifiers.KING_BOLRIE; // 12471
   const CUTE_CREATURE_NPC_ID = NpcIdentifiers.CUTE_CREATURE_7; // 12476
   const EVIL_CREATURE_NPC_ID = NpcIdentifiers.EVIL_CREATURE_7; // 12477
   const BIG_MONOLITH_NPC_ID = NpcIdentifiers.COL_00FFFF_BIG_MONOLITH_COL; // 12486
@@ -222,17 +222,7 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
   const HAZELMERE_POST_VARIANT = "post-quest-talking-to-hazelmere-after-the-quest";
   const FINAL_VARIANT = "the-warped-depths";
   const RESCUED_VARIANT = "the-warped-depths-talking-to-hazelmere-before-finishing-the-quest";
-  const DIARY_VARIANTS = [
-    "yewnock-s-legacy-bolrie-s-diary-chapter-1-bad-advice",
-    "yewnock-s-legacy-bolrie-s-diary-chapter-2-the-king-is-dead",
-    "yewnock-s-legacy-bolrie-s-diary-chapter-3-eyes-opened",
-  ];
-
   const CONTINUE_STEP_IDS = new Set([
-    "5lkTkp", // diary chapter 1 seen marker
-    "0wqCOz", // diary chapter 2 seen marker
-    "UoUSjz", // diary chapter 3 seen markers
-    "GcmILY",
     "QyHx26", // tree talk: never carried a chime
     "AocdR6", // post-quest lamp hand-out preamble
   ]);
@@ -313,11 +303,6 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
 
   const LECTERN_INTERFACE = 854;
   const LECTERN_CHAPTER_BUTTONS = [5, 9, 13];
-  const DIARY_CAMERA_TRACKS = [
-    [[[2528, 3166, 480], [2538, 3166, 300]]],
-    [[[2459, 3474, 670], [2462, 3477, 170]]],
-    [[[2340, 5412, 600], [2337, 5416, 20]]],
-  ];
   const TREE_CAMERA_TRACK = [[2339, 3101, 620], [2339, 3114, 260]];
   const FINAL_CAMERA_TRACKS = [
     [[1392, 4381, 420], [1402, 4386, 220]],
@@ -378,6 +363,7 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
   const talks = createTalks(api);
   const stage = createPathStage(api);
   const reveal = createReveal(stage, { reveals: showCreatureRevealed });
+  const diary = createDiary(stage, { read: chapterRead, closed: openDiary });
   const bowl = createBowl(api, talks, { seed: CRYSTAL_CHIME_SEED_ITEM_ID, chime: CRYSTAL_CHIME_ITEM_ID, examined: bowlExamined, made: chimeMade });
   /** Whose ending is playing. */
   const inEnding = new WeakSet();
@@ -1128,9 +1114,21 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
       player.sendMessage("You have already read Bolrie's diary.");
       return true;
     }
-    // Quest Helper clicks Chapter 1, 2 then 3 on interface 854 (widgets 5/9/13).
-    player.getPacketSender().sendInterface(LECTERN_INTERFACE);
+    openDiary(player);
     return true;
+  }
+
+  /** The three chapters to choose from; it opens again after each (rsprox 1694 ticks 3110, 3143, 3245). */
+  function openDiary(player) {
+    player.getPacketSender().sendInterface(LECTERN_INTERFACE);
+  }
+
+  /** A chapter counts once it has been seen through: one that was cut short can be read again. */
+  function chapterRead(player, chapter) {
+    setBit(player, DIARY_BITS[chapter]);
+    sendVarbit(player, VARBIT_DIARY_1 + chapter, 1);
+    if (quest.getStage(player) < STAGE_DIARY_READ) quest.setStage(player, STAGE_DIARY_READ);
+    advanceToMachineReady(player);
   }
 
   function handleLecternChapter(event) {
@@ -1151,14 +1149,8 @@ module.exports = function registerPathOfGlouphrieQuest(api) {
       player.sendMessage("You have already read that chapter.");
       return;
     }
-    setBit(player, DIARY_BITS[chapter]);
-    sendVarbit(player, VARBIT_DIARY_1 + chapter, 1);
-    if (quest.getStage(player) < STAGE_DIARY_READ) quest.setStage(player, STAGE_DIARY_READ);
-    advanceToMachineReady(player);
-    // The diary would count as a window opened over the chapter's talk.
     player.getPacketSender().closeInterface(LECTERN_INTERFACE);
-    playCamera(player, DIARY_CAMERA_TRACKS[chapter], 8);
-    playVariant(player, KING_BOLRIE_NPC_ID, DIARY_VARIANTS[chapter]);
+    diary.play(player, chapter);
   }
 
   function handleTunnelEnter(event) {

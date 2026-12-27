@@ -1,0 +1,7 @@
+{
+  "item": "Quests/The Path of Glouphrie",
+  "note": "2026-12-27, branch review/path-of-glouphrie-part2-r1: The three chapters of Bolrie's diary play as scenes in copies of the throne room, the Grand Tree, the hall and Yewnock's workshop, with their cast, overlays, cameras and sounds. A chapter counts once it is seen through and the lectern opens again after each.",
+  "implementedIn": [
+    "server/plugins/quests/pathofglouphrie/Diary.PathOfGlouphrie.js"
+  ]
+}

@@ -939,7 +939,7 @@ function pushQuestSequence(h, p) {
   return monoliths;
 }
 
-test('POG starts at stage 2 and the storeroom puzzle reaches the machine-ready stage', () => {
+test('POG starts at stage 2 and the storeroom puzzle leads to the diary', () => {
   const h = harness('PathOfGlouphrie');
   const p = player();
   ['the_eyes_of_glouphrie', 'waterfall_quest', 'tree_gnome_village'].forEach((key) => h.complete(key));
@@ -980,18 +980,7 @@ test('POG starts at stage 2 and the storeroom puzzle reaches the machine-ready s
   chapter(9);
   assert.equal(h.quest.getStage(p), 12, 'chapter 2 is rejected before chapter 1');
   assert.match(p.messages.at(-1), /earlier chapters/);
-  chapter(5);
-  assert.equal(h.quest.getStage(p), 14);
-  assert.equal(p.varbits.get(15291), 1);
-  assert.ok(p.log.some((row) => row[0] === 'sendCameraMoveTo' && row[1] === 2528 && row[2] === 3166 && row[3] === 480), 'diary vision camera');
-  chapter(5);
-  assert.match(p.messages.at(-1), /already read/);
-  chapter(9);
-  assert.equal(p.varbits.get(15292), 1);
-  assert.equal(h.quest.getStage(p), 14, 'chime is ready but the third chapter is still missing');
-  chapter(13);
-  assert.equal(p.varbits.get(15293), 1);
-  assert.equal(h.quest.getStage(p), 16, 'machine-ready only after all three chapters');
+  // The chapters themselves are scenes: path-of-glouphrie-diary.test.cjs.
 
   openShapes(h, p, 2791, 4249);
   assert.equal(p.items.get(I.RED_SQUARE), 1);
