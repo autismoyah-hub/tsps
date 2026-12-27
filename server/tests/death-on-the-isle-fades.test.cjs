@@ -60,6 +60,17 @@ for (const [who, open, flag] of [
 const TALK = (name) => [X.TALKS[name][0], X.TALKS[name][1], X.TALKS[name][2]];
 /** A click on a loc; its fade is read tick by tick. */
 const press = (id, [x, y]) => (f) => X.send(f, { type: "object_option", id, x, y, clickType: 1 });
+test("the staff exit still needs the held gear when it moves", async t => {
+  const f = actor(t, X.TALKS["the head butler"][0]);
+  await toFade(f, inVilla, ["Yes."]);
+  const tile = at(f);
+  tick(f, 2);
+  f.player.setAttribute("death-on-the-isle:held-gear", null);
+  tick(f, 6);
+  assert.deepEqual(at(f), tile);
+  assert.equal(f.player.getMovementQueue().isMovementBlocked(), false);
+});
+
 // Start with a real Butler swap. Skip the intervening investigation for the exit matrix.
 const withGear = (name) => async f => {
   const [who, open] = X.TALKS[name];
@@ -92,6 +103,7 @@ const FADES = {
   "into the villa": [...TALK("the head butler"), 14, [1434, 2934, 0], 3],
   "out by the staff entrance": [TALK("the head butler")[0], inVilla, ["Yes."], 14, [1426, 2919, 0], 3],
   "the arrest": [TALK("the head butler")[0], withGear("the man on the floor"), [], 20, [1438, 2938, 0], 3],
+  "out of the room": [...TALK("the man on the floor"), 22, [1438, 2940, 0], 3, 2],
   "everyone upstairs": [...TALK("the evidence"), 28, null, 3],
   "onto the stage": [...TALK("the killer named"), 42, X.ON_STAGE, 3],
   "off the stage": [TALK("the head butler")[0], withGear("Naiatli, the last stand"), [], 49, [1444, 2934, 0], 3],
