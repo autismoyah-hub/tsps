@@ -100,6 +100,8 @@ player attacks him: she barks every 6 ticks, and 2 ticks after a bark he is hit,
 were seen, of 0 or 1: "Come on, I don't want to attack a dog." with 0 twice (A t3172, t3178), "Can I get a hand over here?" with 1 (A t3184), "Why did
 I give up my firemaking apprenticeship for this!" with 1 (B t1491) and "Leave me alone!" with 0 (B t1497): four of the Wiki's six lines.
 
+**The shelter.** Talia, Chase and Sky wander it for everyone; Blaze, Vinny and Rumi show there from stage 120, and Chase has Adopt then.
+
 **Ours, with no public recording:**
 
 - Every way out of a talk but a walk and another click. It ends when its player dies, teleports, is moved or is in a forced move, or when

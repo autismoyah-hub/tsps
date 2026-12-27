@@ -128,6 +128,28 @@ test("a save with a dismissed dog, half the den seen, one outlaw beaten or the u
   assert.equal(X.relog(t, hunt).player.getAttribute(KEYS.hunt), true);
 });
 
+test("the shelter: two players at once, one before the quest and one after, each with what their client draws", async (t) => {
+  const before_ = actor(t, { at: X.SHELTER }), done = actor(t, { at: X.SHELTER, stage: 0 });
+  const residents = (f) => X.seen(f).filter(([, x, y, npc]) => !npc.getOwner?.() && [16486, 16487, 16490, 16512, 16513, 16514].includes(npc.getRealId?.() ?? npc.getId()));
+  const drawn = (f) => residents(f).map(([id]) => id).filter((id) => id >= 0).sort();
+  const which = (f) => residents(f).map(([, , , npc]) => npc.getIndex());
+  const shared = which(before_);
+  assert.equal(shared.length, 6, "one of each");
+  assert.deepEqual(which(done), shared, "the same six for both");
+  const early = drawn(before_);
+  assert.equal(early.length, 3, "Talia, Chase and Sky");
+  h.quest().complete(done.player);
+  tick(done, 2);
+  assert.deepEqual(drawn(before_), early, "still, for the other");
+  assert.equal(drawn(done).length, 6, "and the three puppies");
+  const chase = residents(done).find(([, , , npc]) => (npc.getRealId?.() ?? npc.getId()) === 16487)[0];
+  assert.ok(core.CacheDefinitions.getNpc(chase).actions.includes("Adopt"));
+  const again = X.relog(t, done);
+  assert.deepEqual(drawn(again), drawn(done));
+  assert.deepEqual(which(again), shared);
+  assert.deepEqual(owned(again).map((npc) => npc.getId()).filter((id) => id >= 16486 && id <= 16538), [], "none of a player's own");
+});
+
 test("a login in the shelter's scene resumes it, and at its last word brings the puppies back for another handover", async (t) => {
   const f = actor(t, { stage: 110, at: X.SHELTER, items: X.PUPPIES() });
   await play(f);
