@@ -1,0 +1,8 @@
+{
+  "item": "Quests/Cold War",
+  "note": "2026-12-26, branch fix/cold-war-rsprox-parity: Larry offers his teleport from the iceberg to a player who came by boat, Tuxedo-time goes straight into the suit, the fading spell takes three held ticks, a logout beside Larry keeps the suit on, a greeting ends five tiles from its penguin and the zoo penguin's mission report can be read (rsprox.com 300c2e36841f43ea9c1ae44288bc0a0e, 93016b8ba75f4a3390e0351f3ffc9e04, 6ea42b7da4a64bd783eba09f208e19a3, 14ba9173e24f45968c4b0b0e266bf08c, normal worlds). Verified by server/tests/cold-war-recordings.test.cjs and cold-war-exits.test.cjs, which breaks every talk and timed step off in each way. Task statuses unchanged.",
+  "implementedIn": [
+    "server/tests/cold-war-exits.test.cjs",
+    "server/tests/cold-war-scene-exits.test.cjs"
+  ]
+}

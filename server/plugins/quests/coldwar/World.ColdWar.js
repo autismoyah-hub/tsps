@@ -20,6 +20,8 @@ const ObstacleRunner = require("../../skills/agility/ObstacleRunner.Agility");
 const Crafting = require("../../skills/crafting/Shared.Crafting");
 const { tileOf } = require("../../world/LastClick");
 const { STAGE, ATTRIBUTE } = require("./State.ColdWar");
+const MessageScrolls = require("../../objects/MessageScrolls.plugin");
+const REPORTS = require("./data/reports.json").reports;
 
 const HALL = [2658, 10371, 0];
 const OUTSIDE_AVALANCHE = [2638, 4010, 1];
@@ -117,6 +119,7 @@ module.exports = function createWorld(api, ids, state, suit, scenes, talk, cours
       player.getPacketSender().sendSoundEffect(SYNTH.DIG, 1, 0);
     }], [6, () => {
       state.setHide(player, 2);
+      state.setTeleported(player, false);
       state.advance(player, STAGE.STARTED, STAGE.HIDE_BUILT);
       player.sendMessage("You finish the bird hide.");
       scenes.release(player);
@@ -328,6 +331,12 @@ module.exports = function createWorld(api, ids, state, suit, scenes, talk, cours
     if (itemId === ITEM.BOOK && event.option === "Read") {
       event.handled = true;
       player.getPacketSender().sendInterface(IF.BOOK);
+      return;
+    }
+    const report = event.option === "Read" && REPORTS[itemId];
+    if (report) {
+      event.handled = true;
+      MessageScrolls.open(api.core, player, report);
       return;
     }
     if (instruments.isInstrument(itemId) && event.option === "Play") {

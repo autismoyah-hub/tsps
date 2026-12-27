@@ -4,19 +4,22 @@
  *
  * The other varbits (cache varbit definitions, gamevals from the capture):
  *   3294 peng_multi_hide       the bird hide: 0 snow patch, 1 structure (t304), 2 covered (t387), 3 destroyed (t1124)
- *   3295 peng_farmer           Fred: set when the player told the sheep he is an enemy (ours: the capture warned him)
+ *   3295 peng_farmer           Fred: 1 when the player told the sheep he is harmless (rsprox.com 300c2e36 t2889); no recording
+ *                              shows it for an enemy
  *   3296 peng_dwarf_fly        the zoo penguin heard about the cannon (Between a Rock..., t1480)
  *   3297 peng_balloon_fly      ... and the balloon (Enlightened Journey, t1482)
  *   3298 peng_multi_larry      Larry stands at the Lumbridge sheep field: 1 from stage 45 (t1490) to 100 (t2675)
  *   3299 peng_multi_kgp        the outpost guards: 1 from stage 70 (t2237), 2 after the bards (t3410), 0 at the end
  *   3300-3302 peng_emote_1-3   the greeting's three moves, as penguin emote buttons 1-8 (t420)
- *   3303 peng_emote_chat       the emote tab answers a penguin (t1450)
- *   3304 peng_teleport_check   Larry's teleports (not read here)
+ *   3303 peng_emote_chat       the emote tab answers a penguin (t1450): 1 from the first greeting on
+ *   3304 peng_teleport_check   Larry has teleported the player: he is too tired to do it again from the iceberg. Off as the hide
+ *                              is done and as the zoo penguin and the outpost's guard are greeted. Not saved (ours): after a
+ *                              login he offers it again
  *   3305 peng_agility_state    the Penguin Agility lap: 0-3 (Course.ColdWar.js)
  *   3306 peng_transmog         in the penguin suit
  *   3307 peng_emote_check      greeting moves right so far, 0-3
  *   3308 peng_doing_greeting   a greeting is under way
- *   3309 peng_chat_check       Larry's suit story told (t1345), and the Charos ring's persuasion (t1885)
+ *   3309 peng_chat_check       Larry's suit story told (t1345); then the phrase asked for, until the penguin tells it (t2265-2289 of 300c2e36)
  *   3310 peng_pong_chat        Ping and Pong asked for the instruments (t3199), 0 at the end
  */
 const STAGE = Object.freeze({
@@ -136,7 +139,7 @@ function createState(api, quest) {
   function farmer(player) { return number(player, ATTRIBUTE.FARMER); }
   function setFarmer(player, value) {
     player.setAttribute(ATTRIBUTE.FARMER, value | 0);
-    varbit(player, VARBIT.FARMER, value === 2 ? 1 : 0);
+    varbit(player, VARBIT.FARMER, value === 1 ? 1 : 0);
   }
 
   function flights(player) { return number(player, ATTRIBUTE.FLIGHTS); }
@@ -149,12 +152,26 @@ function createState(api, quest) {
     player.setAttribute(key, on ? 1 : 0);
     if (id != null) varbit(player, id, on ? 1 : 0);
   }
+  /** 3309 has two uses, one after the other. */
+  const chatCheck = (player) => {
+    const stage = getStage(player);
+    return stage < STAGE.ZOO_REPORT ? suitTold(player) : stage === STAGE.SHEEP_GREETED && phraseAsked(player);
+  };
   const suitTold = (player) => number(player, ATTRIBUTE.SUIT_TOLD) === 1;
   const setSuitTold = (player, on) => flag(player, ATTRIBUTE.SUIT_TOLD, VARBIT.CHAT_CHECK, on);
   const pongChat = (player) => number(player, ATTRIBUTE.PONG_CHAT) === 1;
   const setPongChat = (player, on) => flag(player, ATTRIBUTE.PONG_CHAT, VARBIT.PONG_CHAT, on);
   const phraseAsked = (player) => number(player, ATTRIBUTE.PHRASE_ASKED) === 1;
-  const setPhraseAsked = (player, on) => flag(player, ATTRIBUTE.PHRASE_ASKED, null, on);
+  const setPhraseAsked = (player, on) => flag(player, ATTRIBUTE.PHRASE_ASKED, VARBIT.CHAT_CHECK, on);
+
+  /** Players Larry has teleported (3304). */
+  const teleportees = new WeakSet();
+  const teleported = (player) => teleportees.has(player);
+  function setTeleported(player, on) {
+    if (on) teleportees.add(player);
+    else teleportees.delete(player);
+    varbit(player, VARBIT.TELEPORT_CHECK, on ? 1 : 0);
+  }
 
   /** The greeting's three emote button ids, made once (live sets them as the observation scene's penguins meet). */
   function greeting(player) {
@@ -184,7 +201,7 @@ function createState(api, quest) {
   function sync(player) {
     const stage = getStage(player);
     varbit(player, VARBIT.HIDE, hide(player));
-    varbit(player, VARBIT.FARMER, farmer(player) === 2 ? 1 : 0);
+    varbit(player, VARBIT.FARMER, farmer(player) === 1 ? 1 : 0);
     varbit(player, VARBIT.DWARF_FLY, flights(player) & 1);
     varbit(player, VARBIT.BALLOON_FLY, (flights(player) >> 1) & 1);
     varbit(player, VARBIT.LARRY, larryAtFarm(stage) ? 1 : 0);
@@ -193,7 +210,9 @@ function createState(api, quest) {
     varbit(player, VARBIT.EMOTE_1, moves[0]);
     varbit(player, VARBIT.EMOTE_2, moves[1]);
     varbit(player, VARBIT.EMOTE_3, moves[2]);
-    varbit(player, VARBIT.CHAT_CHECK, suitTold(player) ? 1 : 0);
+    varbit(player, VARBIT.TELEPORT_CHECK, teleported(player) ? 1 : 0);
+    varbit(player, VARBIT.EMOTE_CHAT, stage >= STAGE.ZOO_GREETED ? 1 : 0);
+    varbit(player, VARBIT.CHAT_CHECK, chatCheck(player) ? 1 : 0);
     varbit(player, VARBIT.PONG_CHAT, pongChat(player) ? 1 : 0);
   }
 
@@ -247,7 +266,7 @@ function createState(api, quest) {
 
   return {
     getStage, setStage, setting: () => setting, advance, varbit, hide, setHide, kgp, setKgp, farmer, setFarmer, flights, addFlight,
-    suitTold, setSuitTold, pongChat, setPongChat, phraseAsked, setPhraseAsked, greeting, ensureGreeting,
+    suitTold, setSuitTold, teleported, setTeleported, pongChat, setPongChat, phraseAsked, setPhraseAsked, greeting, ensureGreeting,
     guardGone, larryAtFarm, sync, implied, migrate,
   };
 }
