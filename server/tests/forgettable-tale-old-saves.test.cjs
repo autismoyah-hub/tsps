@@ -1,6 +1,6 @@
 // Run after `yarn build`: node --test tests/forgettable-tale-old-saves.test.cjs
 //
-// Forgettable Tale...: a save made before the quest's talks and patch were live's goes on from where it was, through the real save, load and
+// Forgettable Tale...: a save made before the quest's talks and patch and scenes were live's goes on from where it was, through the real save, load and
 // login, and so does one made in the middle of a talk now. The talks save nothing new.
 const assert = require("node:assert/strict");
 const { before, after, test } = require("node:test");
@@ -90,4 +90,14 @@ test("one who has asked Khorvak and Gauss is told of it again after a login, and
   f.player.getInventory().add(new h.core.Item(I.DWARVEN_STOUT, 1), false);
   await h.converse(f, () => h.talk(f, h.spawn(f, N.KHORVAK_A_DWARVEN_ENGINEER, BESIDE)), ["What if I offer you a drink?"]);
   assert.equal(f.player.getAttribute(KEY + "seeds"), 9);
+});
+
+test("a save made inside a scene's copy, as when the server stops there, comes back at the scene's way out", (t) => {
+  const old = loaded(t, 1);
+  old.player.setAttribute(KEY + "scene-exit", [2913, 10218, 0]);
+  const save = PlayerSave.fromPlayer(old.player), f = h.actor(t, { at: [3200, 3200, 0], stage: 0, done: [] });
+  save.applyToPlayer(f.player);
+  h.PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername(), isNewAccount: false });
+  const at = f.player.getLocation();
+  assert.deepEqual([at.getX(), at.getY(), at.getZ(), f.player.getAttribute(KEY + "scene-exit") ?? null], [2913, 10218, 0, null]);
 });
