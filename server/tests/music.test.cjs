@@ -11,6 +11,33 @@ const Progress = require('../plugins/world/Progress.Music');
 const QuestUnlocks = require('../plugins/world/QuestUnlocks.Music');
 const MusicPlugin = require('../plugins/world/Music.plugin');
 
+test('area music holds belong to their session and release independently', () => {
+  const channel = { isOpen: true };
+  const session = new PlayerSession(channel);
+  let flag;
+  session.setPlayer({ getAttribute: key => key === PlayerSession.MUSIC_HOLD_ATTRIBUTE && flag });
+  for (flag of [undefined, null, false, 1, true]) assert.equal(session.isAreaMusicHeld(), flag === true);
+  flag = false;
+  const first = session.holdAreaMusic();
+  assert.equal(session.isAreaMusicHeld(), true);
+  const second = session.holdAreaMusic();
+  first();
+  first();
+  assert.equal(session.isAreaMusicHeld(), true);
+  second();
+  assert.equal(session.isAreaMusicHeld(), false);
+
+  const late = session.holdAreaMusic();
+  channel.isOpen = false;
+  const replacement = new PlayerSession({ isOpen: true });
+  assert.equal(replacement.isAreaMusicHeld(), false);
+  const release = replacement.holdAreaMusic();
+  late();
+  assert.equal(session.isAreaMusicHeld(), false);
+  assert.equal(replacement.isAreaMusicHeld(), true);
+  release();
+});
+
 const handlers = new Map();
 const loginHandlers = [];
 let questAnswer;
@@ -1259,6 +1286,50 @@ test('the unlock message is left out when the music unlock message setting is of
   player.getAudioSettings = () => ({ 19: 1 });
   MusicPlugin._test.unlockTrack({ player, trackId: second });
   assert.equal(player.messages.length, 1, 'on, the message is shown');
+});
+
+for (const [mode, name] of [[0, 'Area'], [1, 'Shuffle']]) {
+  for (const queued of [false, true]) {
+    test(name + ': a token defers ' + (queued ? 'the queued successor' : 'expiry and the next track'), async t => {
+      const { core, session, player, songs } = await musicSession(t, 'hold' + mode + Number(queued), new Location(1310, 10205, 0));
+      t.mock.method(Math, 'random', () => 0);
+      const [first] = await songs(100);
+      assert.equal(first, 635);
+      player.setLocation(new Location(1240, 10150, 0));
+      player.applyAudioSettingFromClient(18, mode);
+      const end = 101 + core.Music.lengthTicks(first);
+      assert.deepEqual(await songs(end - 1), []);
+      if (queued) assert.deepEqual(await songs(end), [147]);
+      const release = session.holdAreaMusic();
+      if (!queued) {
+        player.getPacketSender().sendJingle(90);
+        assert.deepEqual(session.pendingPackets.map(packet => packet[0]), [132]);
+        assert.deepEqual(await songs(end), []);
+      }
+      assert.deepEqual(await songs(end + 2), []);
+      release();
+      if (!queued) assert.deepEqual(await songs(end + 3), [147]);
+      const next = await songs(end + (queued ? 3 : 5));
+      assert.equal(next.length, 1);
+      assert.notEqual(next[0], first);
+      assert.ok(Progress.isUnlocked(player, next[0]));
+    });
+  }
+}
+
+test('a token delays the area change and its unlocks until the last release', async t => {
+  const { core, session, player, songs } = await musicSession(t, 'holdunlock', new Location(3222, 3218, 0));
+  await songs(100);
+  const release = session.holdAreaMusic();
+  const last = session.holdAreaMusic();
+  player.setLocation(new Location(1310, 10205, 0));
+  const tracks = core.Music.tracksAt(1310, 10205, 0);
+  release();
+  assert.deepEqual(await songs(101), []);
+  assert.ok(tracks.some(id => !Progress.isUnlocked(player, id)));
+  last();
+  assert.ok(tracks.includes((await songs(102))[0]));
+  assert.ok(tracks.every(id => Progress.isUnlocked(player, id)));
 });
 
 test('Shuffle: a finished track gives way to a random unlocked one, never the one that ended', async t => {

@@ -1,0 +1,4 @@
+{
+  "item": "World, NPCs & transport/Music regions",
+  "note": "2026-12-27, branch fix/area-music-hold: PlayerSession lets overlapping scenes hold automatic area music independently. Releasing a token leaves other tokens and the existing music:hold flag untouched. Music, Ket-Rak and Maggot King tests cover both release orders. No task status or live parity claim changes."
+}
