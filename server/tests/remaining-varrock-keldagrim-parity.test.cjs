@@ -83,6 +83,7 @@ function harness(name) {
     getItemOnGroundManager: () => ({
       registerLocation: (p, item, position) => registerGround(p, item, position),
       registerNonGlobals: (p, item, position) => { registerGround(p, item, position); },
+      ownedBy: (name) => worldItems.filter((object) => !object.removed && object.getOwner() === name),
       deregister: (object) => {
         const index = worldItems.indexOf(object);
         if (index >= 0) worldItems.splice(index, 1);
@@ -195,7 +196,7 @@ function player() {
     getInventory: () => inv,
     getBanks: () => [{ getAmount: id => p.bank?.get(id) ?? 0 }],
     getCarriedWeightGrams: () => inv.getItems().reduce((sum, item) => sum + core.ItemDefinition.forId(item.getId()).getWeight() * item.getAmount(), 0),
-    getEquipment: () => ({ getItems: () => [], get: () => null, refreshItems: noop }),
+    getEquipment: () => ({ getItems: () => [], get: () => null, getAmount: () => 0, refreshItems: noop }),
     getPacketSender: () => packet, getDialogueManager: () => p.manager,
     getSkillManager: () => ({
       addExperiences: (skill, amount) => xp.push([skill.getIndex(), amount]),
@@ -251,11 +252,11 @@ test('Giant Dwarf clothes chain requires the book, fuel and 200 coins without ea
   h.emit('npc-dialogue:choice', { player: p, npcId: N.LIBRARIAN, option: "Do you know anything about King Alvis' clothes?" });
   const shelf = h.object(p, O.BOOKCASE_19, 'Climb');
   assert.equal(shelf.handled, true);
-  h.action(p, N.LIBRARIAN, '3nitJs');
   assert.equal(p.items.get(I.BOOK_ON_COSTUMES), 1);
   h.action(p, N.VERMUNDI, 'pJyVnt');
   assert.equal(p.items.get(I.BOOK_ON_COSTUMES), 0);
   assert.equal(p.varbits.get(584), 1);
+  h.line(p, N.VERMUNDI, "I only have one small problem, you see... I've run out of fuel for my spinning machine.").after();
   const machine = id => (h.hooks.onItemOnObject ?? []).forEach(fn => fn({ player: p, itemId: id, objectId: O.SPINNING_MACHINE }));
   p.items.set(I.COAL, 1);
   p.items.set(I.TINDERBOX, 1);
@@ -340,6 +341,7 @@ test('Giant Dwarf boots need Thieving, support Telekinetic Grab and combine once
     p.items.set(I.RIGHT_BOOT, 1);
     const grab = { player: p, itemId: I.RIGHT_BOOT };
     h.emit('magic:telekinetic-grab', grab);
+    h.tick(1); // the pair is made on the tick after the grab
   } finally { Math.random = originalRandom; }
   // Wiki (Left boot): with both boots they turn into the pair by themselves.
   assert.equal(p.items.get(I.LEFT_BOOT), 0);
@@ -393,6 +395,8 @@ test('Giant Dwarf axe needs sapphires, iron and the full model hand-in', () => {
   const h = harness('GiantDwarf'), p = player();
   h.quest.setStage(p, 20);
   h.line(p, N.SANTIRI, "I will entrust you with King Alvis' battleaxe.");
+  assert.equal(p.items.get(I.DWARVEN_BATTLEAXE), undefined, 'not before his talk is over');
+  h.line(p, N.SANTIRI, 'Thank you. I will not disappoint you.').after();
   assert.equal(p.items.get(I.DWARVEN_BATTLEAXE), 1);
   const useSapphires = () => (h.hooks.onItemOnItem ?? []).forEach(fn => fn({ player: p, usedItemId: I.SAPPHIRE, usedWithItemId: I.DWARVEN_BATTLEAXE }));
   p.levels.set(core.Skill.CRAFTING.getIndex(), 11);
@@ -407,6 +411,8 @@ test('Giant Dwarf axe needs sapphires, iron and the full model hand-in', () => {
   assert.equal(p.items.get(I.DWARVEN_BATTLEAXE_3), 1);
   assert.equal(p.items.get(I.SAPPHIRE), 0);
   p.items.set(I.IRON_BAR, 1);
+  assert.equal(h.action(p, N.THURGO, 'zNGGt4').end, true, 'no repair before his pie');
+  p.attrs.set('quest.giant_dwarf.pie', true);
   h.action(p, N.THURGO, 'zNGGt4');
   assert.equal(p.items.get(I.DWARVEN_BATTLEAXE_4), 1);
   assert.equal(p.items.get(I.IRON_BAR), 0);
