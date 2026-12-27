@@ -61,6 +61,121 @@ test("the cave exit: out to Isafdar at (2312,3216) behind the fade, and Idris co
   assert.equal(h.shown(f)?.text, "Halt human! What are you doing here?");
 });
 
+/** The boxes, overlays and flags a trip sends, by tick from its first. */
+function trip(f) {
+  const seen = [];
+  const sender = f.player.getPacketSender();
+  const note = (what) => seen.push({ tick: f.tick, what });
+  for (const [name, say] of [
+    ["sendVarbit", (id, value) => ({ 12393: `busy ${value}`, 6719: `minimap ${value}` })[id]],
+    ["mountSubInterface", (uid, group) => (uid === ATMOSPHERE ? `overlay ${group}` : null)],
+    ["closeSubInterface", (uid) => (uid === ATMOSPHERE ? "overlay closed" : null)],
+    ["sendInterfaceFlagsRange", (uid, from, to, flags) => (uid >>> 16 === 229 ? `box ${flags ? "with" : "without"} continue` : null)],
+  ]) {
+    const original = sender[name];
+    sender[name] = function (...args) {
+      const what = say(...args);
+      if (what) note(what);
+      return original.apply(this, args);
+    };
+  }
+  const move = f.player.moveTo.bind(f.player);
+  f.player.moveTo = (to) => { note(`at ${to.getX()},${to.getY()},${to.getZ()}`); return move(to); };
+  return () => seen.map(({ tick, what }) => `${tick - seen[0].tick} ${what}`);
+}
+const ATMOSPHERE = (161 << 16) | 1;
+const TRIPS = {
+  "up the well again (4005) to the temple of the Well of Voyage": { from: [2340, 9622, 0], loc: [4005, 2341, 9622], to: [2010, 4712, 1],
+    box: "You journey through the Well of Voyage.",
+    events: ["0 minimap 2", "0 box without continue", "0 overlay 634", "1 busy 1", "1 at 2010,4712,1", "2 minimap 0", "3 overlay closed", "3 box with continue"], gone: ["4 busy 0"] },
+  "down the well (4004)": { from: [2009, 4713, 1], loc: [4004, 2008, 4711], to: [2343, 9622, 0], box: "You journey through the Well of Voyage.",
+    events: ["0 minimap 2", "0 box without continue", "0 overlay 634", "1 busy 1", "1 at 2343,9622,0", "2 minimap 0", "3 overlay closed", "3 box with continue"], gone: ["4 busy 0"] },
+  "into the cave (4006)": { from: [2312, 3216, 0], loc: [4006, 2313, 3215], to: [2314, 9624, 0], box: "You enter the cave...",
+    events: ["0 busy 1", "0 box without continue", "0 overlay 174", "2 at 2314,9624,0", "4 overlay 174", "4 box with continue"], gone: ["5 overlay closed", "5 busy 0"] },
+  "out of the cave (4007)": { from: [2314, 9624, 0], loc: [4007, 2312, 9623], to: [2312, 3216, 0], box: "You exit the cave...",
+    events: ["0 busy 1", "0 box without continue", "0 overlay 174", "2 at 2312,3216,0", "4 overlay 174", "4 box with continue"], gone: ["5 overlay closed", "5 busy 0"] },
+};
+async function setOff(f, { loc: [id, x, y] }) {
+  const seen = trip(f);
+  await h.dispatch(f, { type: "object_option", id, x, y, clickType: 1 });
+  for (let i = 0; i < 10 && !seen().some((what) => /without/.test(what)); i++) h.tick(f);
+  return seen;
+}
+for (const [name, way] of Object.entries(TRIPS)) {
+  test(`${name}: each step on its tick, busy until the box is continued (rsprox.net 2968, rsprox.com 8085)`, async (t) => {
+    const f = actor(t, way.from, { stage: 15 });
+    const seen = await setOff(f, way);
+    h.ticks(f, 4);
+    if (!seen().some((what) => /with continue/.test(what))) h.tick(f);
+    assert.deepEqual(seen(), way.events);
+    assert.deepEqual(tile(f), way.to);
+    assert.equal(h.shown(f)?.text, way.box);
+    h.ticks(f, 3);
+    assert.deepEqual(seen(), way.events, "still held by the box");
+    const from = seen().length;
+    await h.continueLine(f);
+    h.ticks(f, 2);
+    assert.deepEqual(seen().slice(from).map((what) => what.replace(/^\d+ /, "")), way.gone.map((what) => what.replace(/^\d+ /, "")));
+    assert.equal(h.shown(f), null);
+  });
+
+  test(`${name}: walking off from the box lets go as well`, async (t) => {
+    const f = actor(t, way.from, { stage: 15 });
+    const seen = await setOff(f, way);
+    h.ticks(f, 5);
+    const from = seen().length;
+    await f.connection.dispatch([{ type: "interface_close" }]);
+    h.ticks(f, 2);
+    assert.deepEqual(seen().slice(from).map((what) => what.replace(/^\d+ /, "")), way.gone.map((what) => what.replace(/^\d+ /, "")));
+  });
+
+  for (const [how, leave, there] of [
+    ["a teleport", (f) => f.player.moveTo(new core.Location(3213, 3424, 0)), [3213, 3424, 0]],
+    ["a death", (f) => { f.player.setHitpoints(0); f.player.appendDeath(); }, null],
+  ]) {
+    test(`${name}: ${how} before the landing ends the trip and leaves nothing on the screen`, async (t) => {
+      const f = actor(t, way.from, { stage: 15 });
+      const seen = await setOff(f, way);
+      leave(f);
+      h.ticks(f, 3);
+      const sender = f.player.getPacketSender();
+      assert.equal(sender.getSubInterfaceAt(ATMOSPHERE), undefined, "no overlay");
+      assert.equal(sender.getChatboxGroupId(), -1, "no box without a continue");
+      if (there) assert.deepEqual(tile(f), there); else assert.notDeepEqual(tile(f), way.to);
+      const last = (what) => seen().filter((entry) => entry.includes(what)).at(-1);
+      if (last("busy")) assert.match(last("busy"), /busy 0/);
+      if (last("minimap")) assert.match(last("minimap"), /minimap 0/);
+      if (there) assert.equal(f.player.getMovementQueue().isMovementBlocked(), false);
+    });
+  }
+
+  test(`${name}: Escape, the run orb, an emote or a click on the ground part-way strands nobody`, async (t) => {
+    for (const packet of [{ type: "interface_close" }, { type: "varp_transmit", varpId: 173, value: 1 }, { type: "emote", index: 0, loop: false },
+      { type: "move", worldX: way.from[0] - 1, worldY: way.from[1], modifierFlags: 0, run: false }]) {
+      const f = actor(t, way.from, { stage: 15 });
+      const seen = await setOff(f, way);
+      for (let i = 0; i < 4; i++) { await f.connection.dispatch([packet]); h.tick(f); }
+      h.ticks(f, 3);
+      assert.deepEqual(tile(f), way.to, `${packet.type}: arrives`);
+      if (h.shown(f)) await h.continueLine(f);
+      h.ticks(f, 2);
+      const last = (what) => seen().filter((entry) => entry.includes(what)).at(-1);
+      assert.match(last("busy"), /busy 0/, packet.type);
+      if (last("minimap")) assert.match(last("minimap"), /minimap 0/, packet.type);
+      assert.equal(f.player.getPacketSender().getSubInterfaceAt(ATMOSPHERE), undefined, `${packet.type}: no overlay`);
+      assert.equal(h.shown(f), null, packet.type);
+      assert.equal(f.player.getMovementQueue().isMovementBlocked(), false, packet.type);
+    }
+  });
+
+  test(`${name}: a logout part-way lands the player at the other end`, async (t) => {
+    const f = actor(t, way.from, { stage: 15 });
+    await setOff(f, way);
+    h.PM.emitPlayerLogout({ player: f.player, username: f.player.getUsername() });
+    assert.deepEqual(tile(f), way.to);
+  });
+}
+
 test("the dense forest: a 3-tile squeeze at stage 8, refused before, and below 56 Agility on the way in only (t1676-t1684)", async (t) => {
   const early = actor(t, [2240, 3149, 0], { stage: 7 });
   await click(early, 3939, 2238, 3148);
