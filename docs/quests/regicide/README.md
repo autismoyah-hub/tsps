@@ -87,6 +87,7 @@ delay. It does not follow map readiness.
   - Walking onto the sticks can spring them unless on the safe tile or stepping back in time.
     No counter increment on a walk is inferred. Each trap throws to one end whichever way it
     is crossed (rsprox.net 2972 t7814-t13707, t21921). The two traps turned the other way are ours by analogy.
+  - Repeated snags and failed passes stop raising their counters at five (2972 t13536 and bc569379 t7900–7911).
   - The trees: Chop down answers nothing (t1136-t1143).
   - Trap success rates are the Wiki's charts. Walking onto the leaves falls into the pit (Wiki: Regicide).
 - **The bomb:**
