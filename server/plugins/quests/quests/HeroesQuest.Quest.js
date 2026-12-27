@@ -40,20 +40,21 @@
  * follows the Wiki's walkthrough (OSRS Wiki, Heroes' Quest) and the transcript's Black Arm variants, with the same
  * door and box handling as the Phoenix side.
  *
- * Solo stand-ins (the deviation above):
+ * Two players can do it as live has it (138): the key and a candlestick change hands (Partners.HeroesQuest.js), and the
+ * partner takes the keyring Grip leaves. Solo stand-ins (the deviation above):
  * - Phoenix: the side room behind door 2622 is walled off from the rest of the mansion, so the keyring Grip drops
  *   there (Pt2 tick 189, on his tile) is out of reach; live's Black Arm partner picks it up and brings a
  *   candlestick. Live's own journal says so at the kill ("A rival gang member collected a candlestick for me after
- *   I killed Grip"), so the killer who owns no candlestick is handed one there. The keyring still drops, for a Black
- *   Arm player who is there. The side door, locked in live without the misc. key, opens for a Phoenix member at
+ *   I killed Grip"), so the killer who owns no candlestick and has no partner to bring one is handed one there. The
+ *   keyring still drops, for a Black Arm player who is there. The side door, locked in live without the misc. key, opens for a Phoenix member at
  *   stage 4 or 5, who has no Black Arm partner to get the key from.
  * - Black Arm: the player kills Grip (stage 11, or 12 to replace a lost keyring) and picks up his keyring from the floor.
  */
 
 module.exports = function registerHeroesQuest(api) {
-  const { Area, Boundary, Equipment, HitDamage, HitMask, Skill, Item, ItemIdentifiers, NpcIdentifiers, Location, CacheDefinitions, ItemStatementDialogue } = api.core;
+  const { Area, Boundary, Equipment, HitDamage, HitMask, Skill, Item, ItemIdentifiers, NpcIdentifiers, Location, CacheDefinitions, ItemStatementDialogue, ItemOnGround, GroundItemState } = api.core;
   const { registerQuest, refreshQuestList, QUEST_POINTS_ATTRIBUTE } = require("../QuestRuntime");
-  const { ownsAnywhere } = require("../OwnedItems.Quests");
+  const { ownsAnywhere, amountAnywhere } = require("../OwnedItems.Quests");
   const Herblore = require("../../skills/herblore/Common.Herblore");
 
   const PAGE = "Heroes' Quest";
@@ -227,6 +228,21 @@ module.exports = function registerHeroesQuest(api) {
 
   const BLACK_ARMOUR = [ItemIdentifiers.BLACK_FULL_HELM, ItemIdentifiers.BLACK_PLATEBODY, ItemIdentifiers.BLACK_PLATELEGS];
   const wearingBlackArmour = (player) => BLACK_ARMOUR.every((id) => player.getEquipment().contains(id));
+
+  /** What the partners use on each other. The names in the question are ours (no public recording has the giver's screen). */
+  const partners = require("./Partners.HeroesQuest")(api, {
+    talks, names: new Map([[MISC_KEY, "miscellaneous key"], [CANDLESTICK, "candlestick"]]), refuse: secondCandlestick,
+  });
+  /** What the chest holds (Transcript: "You find two candlesticks in the chest."), and the most two partners get between them. */
+  const CANDLESTICKS = 2;
+  const heldBy = (player) => (player ? amountAnywhere(api, player, CANDLESTICK) : 0);
+  /** The chest is empty for a player who has one (Wiki), so a second one handed over could leave the giver without. Ours. */
+  function secondCandlestick({ taker, itemId }) {
+    return itemId === CANDLESTICK && ownsAnywhere(api, taker, CANDLESTICK) ? `${taker.getDisplayName()} already has a candlestick.` : null;
+  }
+  /** How long Grip's keyring lies there (138 tick 589). */
+  const KEYRING_TICKS = 199;
+
   /** Grip's "You hand the ID papers over to Grip." message step. */
   const PAPERS_HANDED_OVER_ID = "7k6mux";
 
@@ -720,33 +736,55 @@ module.exports = function registerHeroesQuest(api) {
   const mayKillGrip = (player) => isBlackArm(player)
     && (quest.getStage(player) === STAGE_BLACK_GRIP || quest.getStage(player) === STAGE_BLACK_CANDLESTICK);
 
+  /** The Phoenix member's kill leaves the keyring for the partner: it is nobody's own, as an owner's would stay out of others' sight. */
+  function dropKeyring(at, area) {
+    const keyring = new ItemOnGround(GroundItemState.SEEN_BY_EVERYONE, undefined, at, new Item(KEYRING, 1), false, -1, area);
+    keyring.setDespawnDelay(KEYRING_TICKS);
+    api.getItemOnGroundManager().register(keyring);
+  }
+
   /**
-   * Grip's death. Pt2 tick 189: the Phoenix member's kill (stage 4, through the side room's arrowslit) writes stage 5
-   * and Grip's keyring falls on his tile for the killer, where live's Black Arm partner picks it up. The Black Arm
-   * member's own kill (stages 11 and 12, the solo deviation) drops it the same way, in reach. The Phoenix member who owns no
-   * candlestick is handed one (the solo stand-in for the partner's candlestick, see the header).
+   * Grip's death. 138 ticks 587-593: the Phoenix member's kill (stage 4, through the side room's arrowslit) writes stage 5 and
+   * Grip's keyring lies on his tile for anyone to take, as it does for a Phoenix member who is back to help (Wiki, Trivia).
+   * The Black Arm member's own kill (stages 11 and 12, the solo deviation) drops it for the killer alone.
    */
   function handleNpcDeath(event) {
     const player = event.killer ?? event.player;
     const { npcId } = event;
     if (!player || npcId !== GRIP_NPC_ID) return;
     const stage = quest.getStage(player);
-    const phoenix = isPhoenix(player) && (stage === STAGE_PHOENIX_CHARLIE || stage === STAGE_PHOENIX_GRIP);
-    const blackArm = mayKillGrip(player);
-    if (!phoenix && !blackArm) return;
+    const phoenix = isPhoenix(player) && stage >= STAGE_PHOENIX_CHARLIE;
+    if (!phoenix && !mayKillGrip(player)) return;
     const at = event.location
       ? new Location(event.location.x, event.location.y, event.location.z)
       : event.npc?.getLocation?.()?.clone?.();
-    if (at && !api.core.Bank.owns(player, KEYRING)) {
+    if (at && phoenix) dropKeyring(at, event.npc?.getPrivateArea?.() ?? null);
+    else if (at && !api.core.Bank.owns(player, KEYRING)) {
       api.getItemOnGroundManager().registerLocation(player, new Item(KEYRING, 1), at, event.npc?.getPrivateArea?.());
     }
-    if (!phoenix) return;
+    if (!phoenix || stage > STAGE_PHOENIX_GRIP) return;
     if (stage === STAGE_PHOENIX_CHARLIE) quest.setStage(player, STAGE_PHOENIX_GRIP);
-    if (!ownsAnywhere(api, player, CANDLESTICK)) {
-      player.getInventory().forceAdd(player, new Item(CANDLESTICK, 1));
-      // Ours (no capture: live's candlestick comes from the partner by trade), in the words of live's journal.
-      player.sendMessage("A rival gang member collects a candlestick from the Treasure Room for you.");
+    standInCandlestick(player, stage);
+  }
+
+  /**
+   * The solo Phoenix member who owns no candlestick is handed one (the stand-in for the partner's, see the header). One who
+   * has taken a partner's key gets theirs from the chest, by the partner's hand. If the partner goes, the next kill gives it.
+   */
+  function standInCandlestick(player, stage) {
+    if (ownsAnywhere(api, player, CANDLESTICK)) return;
+    const partner = api.core.Bank.owns(player, MISC_KEY) ? partners.giverTo(player) : null;
+    if (heldBy(partner) >= CANDLESTICKS) {
+      player.sendMessage("Your partner has the candlesticks from the Treasure Room.");
+      return;
     }
+    if (partner && mayKillGrip(partner) && stage === STAGE_PHOENIX_CHARLIE) {
+      player.sendMessage("Your partner can bring you a candlestick from the Treasure Room. If they don't, kill Grip again.");
+      return;
+    }
+    player.getInventory().forceAdd(player, new Item(CANDLESTICK, 1));
+    // Ours (no capture: live's candlestick comes from the partner), in the words of live's journal.
+    player.sendMessage("A rival gang member collects a candlestick from the Treasure Room for you.");
   }
 
   // Reporting in has a success box before the receive action. Pay once, when the box opens,
@@ -868,7 +906,9 @@ module.exports = function registerHeroesQuest(api) {
    * Search on the treasure room's open chest (Wiki: "Search the chest to obtain two candlesticks", and the chest is
    * empty if a candlestick is already in the inventory or bank; Transcript: "You find two candlesticks in the
    * chest."). A Black Arm member who reported to Grip, or a Phoenix member past Grip, finds them; Black Arm moves to
-   * stage 12. Anyone else, or with a candlestick owned, finds nothing (Chests.plugin.js's line).
+   * stage 12. Anyone else, or with a candlestick owned, finds nothing (Chests.plugin.js's line). Ours: one owned is one owned
+   * anywhere, and what the one they last handed the key or a candlestick to has counts towards the chest's two, so that handing them on
+   * and searching again makes no more.
    */
   function searchCandlestickChest(event) {
     if (event.objectId !== CANDLESTICK_CHEST_OPEN) return false;
@@ -876,17 +916,19 @@ module.exports = function registerHeroesQuest(api) {
     const stage = quest.getStage(player);
     const eligible = (isBlackArm(player) && (stage === STAGE_BLACK_GRIP || stage === STAGE_BLACK_CANDLESTICK))
       || (isPhoenix(player) && stage === STAGE_PHOENIX_GRIP);
-    if (!eligible || api.core.Bank.owns(player, CANDLESTICK)) {
+    const amount = CANDLESTICKS - heldBy(partners.takerFrom(player));
+    if (!eligible || amount <= 0 || ownsAnywhere(api, player, CANDLESTICK)) {
       player.sendMessage("You search the chest but find nothing.");
       return true;
     }
-    if (player.getInventory().getFreeSlots() < 2) {
+    if (player.getInventory().getFreeSlots() < amount) {
       player.getInventory().full();
       return true;
     }
-    give(player, CANDLESTICK, 2);
+    give(player, CANDLESTICK, amount);
     if (stage === STAGE_BLACK_GRIP) quest.setStage(player, STAGE_BLACK_CANDLESTICK);
-    talks.play(player, GRIP_NPC_ID, "master-thieves-armband-black-arm-gang-searching-the-chest-with-the-candlesticks");
+    if (amount === CANDLESTICKS) talks.play(player, GRIP_NPC_ID, "master-thieves-armband-black-arm-gang-searching-the-chest-with-the-candlesticks");
+    else talks.showBox(player, new ItemStatementDialogue(0, CANDLESTICK, "You find a candlestick in the chest."));
     return true;
   }
 
@@ -1170,6 +1212,7 @@ module.exports = function registerHeroesQuest(api) {
   });
 
   talks.register();
+  partners.register();
   api.onNpcDialogueVariant(selectVariant);
   api.onNpcDialogueCondition(answerCondition);
   api.onCustomEvent("npc-dialogue:hook", handleStartHook);

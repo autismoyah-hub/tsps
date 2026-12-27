@@ -67,6 +67,16 @@ module.exports = function createTalks(api, { page }) {
       || sender.getOpenSubInterfaces().some(({ groupId, type }) => groupId !== chatbox && MODAL_TYPES.has(type));
   }
 
+  /** What is up on the player's screen that takes their clicks, one token each: a chatbox (by its owner, if it has one), windows, a prompt. */
+  function windows(player) {
+    const sender = player.getPacketSender(), chatbox = sender.getChatboxGroupId(), up = [];
+    if (chatbox >= 0) up.push(sender.getChatboxOwner() ?? `chatbox ${chatbox}`);
+    if (player.getInterfaceId() > 0) up.push(`window ${player.getInterfaceId()}`);
+    if (sender.hasInputPrompt()) up.push("prompt");
+    for (const { groupId, type } of sender.getOpenSubInterfaces()) if (groupId !== chatbox && MODAL_TYPES.has(type)) up.push(`window ${groupId}`);
+    return up;
+  }
+
   /** Whether the chatbox last opened is still there. A make menu takes its place without a word to it. */
   function mounted(sender) {
     return sender.getSubInterfaceAt(CHATBOX_TARGET)?.groupId === sender.getChatboxGroupId();
@@ -149,6 +159,18 @@ module.exports = function createTalks(api, { page }) {
     watch(player, talk);
   }
 
+  /** A menu of its own: a title, then each option and what it does. It ends once it is not `valid`. Returns its talk. */
+  function showMenu(player, valid, title, ...options) {
+    const talk = begin(player, valid);
+    talk.owner = Object.freeze({});
+    player.getPacketSender().withChatboxOwner(talk.owner, () => api.sendMultiChatboxPrompt(player, title, ...options));
+    watch(player, talk);
+    return talk;
+  }
+
+  /** Whether that talk is the player's still. */
+  const isOpen = (player, talk) => talks.get(player) === talk;
+
   /**
    * "player:input": every answer to a box or menu comes through here before anything hears of it, a Continue's own packet
    * or a click on the widget; a menu's would otherwise close every window first. With the talk over, an answer to its own
@@ -192,5 +214,5 @@ module.exports = function createTalks(api, { page }) {
     if (talk) end(player, talk);
   }
 
-  return { play, showBox, cancel, register };
+  return { play, showBox, showMenu, isOpen, windows, cancel, register };
 };

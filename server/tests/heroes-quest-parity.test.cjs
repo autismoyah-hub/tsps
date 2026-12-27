@@ -273,6 +273,14 @@ const LONE = {
   "Achietties after the quest": [[2904, 3510, 0], PHOENIX, 15, [], async (f) => h.talk(f, h.spawn(f, ...NPC.ACHIETTIES))],
   "Katrine's other armband": [[3186, 3384, 0], BLACK_ARM, 13, [], async (f) => h.talk(f, h.spawn(f, ...NPC.KATRINE))],
   "the chest's candlesticks": [[2766, 3198, 0], BLACK_ARM, 11, [], openThen([2632, 2766, 3199], 2633)],
+  "the chest's one candlestick, for a partner with the other": [[2766, 3198, 0], BLACK_ARM, 11, ["MISCELLANEOUS_KEY"], async (f) => {
+    const g = actor(f.t, { at: [2767, 3198, 0], stage: 5, items: [I.PETES_CANDLESTICK] });
+    settle(f, g);
+    await useOn(f, I.MISCELLANEOUS_KEY, g); together(f, g);
+    await yes(f, g);
+    for (const item of floor(I.MISCELLANEOUS_KEY)) core.ItemOnGroundManager.deregister(item);
+    await openThen([2632, 2766, 3199], 2633)(f);
+  }],
   "Grip's cabinet, guarded": [[2776, 3197, 0], BLACK_ARM, 11, [], async (f) => {
     h.spawn(f, NPC.GRIP[0], [2774, 3192, 0]);
     h.spawn(f, core.NpcIdentifiers.PIRATE_GUARD, [2777, 3199, 0]);
@@ -912,5 +920,781 @@ test("with a full pack Gerrant and Trobert hand nothing over, on the floor neith
     f.player.getInventory().deleteAtSlot(0, 1);
     await h.converse(f, () => h.talk(f, npc), picks);
     assert.deepEqual([count(f, I[item]), h.stage(f)], [1, after], who);
+  }
+});
+
+// --- Two players ----------------------------------------------------------------------------------------
+
+const keyringOnFloor = () => [...core.World.getItems()].filter((item) => item.getItem().getId() === I.GRIPS_KEYRING && !item.isPendingRemoval());
+const take = (f, item) => f.connection.dispatch([{ type: "ground_item_action", itemId: item.getItem().getId(), x: item.getPosition().getX(), y: item.getPosition().getY(), optionIndex: 3 }]);
+
+for (const stage of [4, 15]) {
+  test(`a Phoenix member's kill at stage ${stage}: the keyring lies in the partner's sight at once, for 199 ticks, and the partner takes it (138 t587-593)`, async (t) => {
+    const shooter = actor(t, { at: [2780, 3198, 0], stage });
+    const partner = actor(t, { at: [2776, 3197, 0], gang: BLACK_ARM, stage: 11 });
+    settle(shooter, partner);
+    for (const lasts of [true, false]) {
+      const grip = h.spawn(shooter, NPC.GRIP[0], [2774, 3197, 0]);
+      h.PM.emitNpcDeath({ killer: shooter.player, player: shooter.player, npc: grip, npcId: NPC.GRIP[0], location: { x: 2774, y: 3197, z: 0 } });
+      const [keyring, ...more] = keyringOnFloor();
+      assert.equal(more.length, 0);
+      assert.deepEqual([keyring.getPosition().getX(), keyring.getPosition().getY()], [2774, 3197]);
+      if (lasts) {
+        assert.equal(keyring.getDespawnDelay(), 199);
+        for (let i = 0; i < 196; i++) together(shooter, partner);
+        assert.equal(keyringOnFloor().length, 1, "still there");
+        for (let i = 0; i < 3; i++) together(shooter, partner);
+        assert.equal(keyringOnFloor().length, 0, "gone by then");
+        continue;
+      }
+      await take(partner, keyring);
+      for (let i = 0; i < 12; i++) together(shooter, partner);
+      assert.equal(count(partner, I.GRIPS_KEYRING), 1);
+      assert.equal(keyringOnFloor().length, 0);
+    }
+    assert.equal(count(shooter, I.PETES_CANDLESTICK), stage === 4 ? 1 : 0);
+    assert.equal(h.stage(shooter), stage === 4 ? 5 : 15);
+    assert.equal(h.stage(partner), 11, "the partner's own stage waits for the chest");
+  });
+}
+
+const useOn = (f, item, other, slot = slotOf(f, item)) => f.connection.dispatch([{ type: "item_on_player", targetIndex: other.player.getIndex(), itemId: item, slot, widgetId: 149 << 16 }]);
+async function offer(t, id, giver = {}, taker = {}, slot) {
+  const f = actor(t, { at: [2777, 3186, 0], gang: BLACK_ARM, stage: 11, items: [id], ...giver });
+  const g = actor(t, { at: [2778, 3186, 0], stage: 4, ...taker });
+  settle(f, g);
+  await useOn(f, id, g, slot);
+  for (let i = 0; i < 4 && !h.shown(f); i++) together(f, g);
+  t.after(() => { for (const item of floor(id)) core.ItemOnGroundManager.deregister(item); });
+  return { f, g };
+}
+/** The deputy at the treasure room's chest: it is opened if it is shut, and searched. */
+async function search(f, run) {
+  f.player.moveTo(new core.Location(2766, 3198, 0)); run(2);
+  if (locsAt(2766, 3199).some(([loc]) => loc === 2632)) { await clickLoc(f, 2632, 2766, 3199); run(4); }
+  await clickLoc(f, 2633, 2766, 3199); run(4);
+}
+/** The Phoenix member shoots Grip through the arrowslit; his keyring is cleared away. */
+async function shoot(t, g, run) {
+  g.player.moveTo(new core.Location(2780, 3198, 0)); run(2);
+  const grip = h.spawn(g, NPC.GRIP[0], [2774, 3197, 0]);
+  grip.setHitpoints(1);
+  equip(g);
+  await g.connection.dispatch([{ type: "npc_option", index: grip.getIndex(), clickType: 2 }]);
+  for (let i = 0; i < 90 && grip.isRegistered(); i++) run(1);
+  assert.equal(grip.isRegistered(), false, "Grip is dead");
+  assert.equal(keyringOnFloor().length, 1);
+  core.ItemOnGroundManager.deregister(keyringOnFloor()[0]);
+}
+const yes = async (f, g) => {
+  await f.connection.dispatch([{ type: "dialogue_continue", widgetId: h.MultiChatboxPrompt.OPTIONS_WIDGET_ID, childIndex: 1 }]);
+  together(f, g);
+};
+
+for (const [name, label] of [["MISCELLANEOUS_KEY", "miscellaneous key"], ["PETES_CANDLESTICK", "candlestick"]]) {
+  test(`the ${label} used on the partner lies on the partner's tile, theirs, for 200 ticks (138 t407-409, t663-666; 15a t713-719)`, async (t) => {
+    const { f, g } = await offer(t, I[name]);
+    assert.deepEqual(h.shown(f), { who: "menu", text: "Yes|No", title: `Drop your ${label} for ${g.player.getDisplayName()} to take?` });
+    clear(f); clear(g);
+    await yes(f, g);
+    const [item, ...more] = floor(I[name]);
+    assert.equal(more.length, 0);
+    assert.deepEqual([item.getPosition().getX(), item.getPosition().getY(), item.getOwner(), item.getDespawnDelay()], [2778, 3186, g.player.getUsername(), 200]);
+    assert.equal(count(f, I[name]), 0);
+    assert.deepEqual(texts(f), [`${g.player.getDisplayName()} can now take the item from the ground.`]);
+    assert.deepEqual(texts(g), [`<col=ef1020>${f.player.getDisplayName()} has dropped something for you to take.</col>`]);
+    await take(f, item);
+    for (let i = 0; i < 3; i++) together(f, g);
+    assert.equal(count(f, I[name]), 0, "not the giver's to take back at first");
+    await take(g, item);
+    for (let i = 0; i < 4; i++) together(f, g);
+    assert.equal(count(g, I[name]), 1);
+  });
+}
+
+/** The question answered as `change` has come between: one of the pair has gone, or the item, or another window is up. */
+async function lateYes(t, id, change, form, later) {
+  const pair = await offer(t, id), { f, g } = pair;
+  assert.equal(h.shown(f)?.who, "menu", "the question is up");
+  const answer = answerNow(f, "Yes", form);
+  await change(pair);
+  const had = count(f, id);
+  if (later) together(f, g);
+  await answer(!later);
+  together(f, g);
+  return { f, g, had };
+}
+const HANDED = ["MISCELLANEOUS_KEY", "PETES_CANDLESTICK"];
+const on = (who, act) => (pair) => act(pair[who]);
+
+test("a hand-over answered with either player gone, or the item no longer in its slot, drops nothing", async (t) => {
+  const between = {
+    "the item gone": () => (({ f }, id) => f.player.getInventory().deleteNumber(id, 1)),
+    "another in its place, the item elsewhere": () => (({ f }, id) => {
+      const inventory = f.player.getInventory(), slot = slotOf(f, id);
+      inventory.setItem(slot, new core.Item(I.COINS, 5));
+      inventory.setItem(20, new core.Item(id, 1));
+    }),
+  };
+  for (const [who, label] of [["f", "the giver"], ["g", "the taker"]]) {
+    for (const [way, leave] of Object.entries(WAYS_OUT)) between[`${label} ${way}`] = () => on(who, leave);
+  }
+  for (const [exit, leave] of Object.entries(SMALL_EXITS)) if (exit !== "a side tab") between[`the giver: ${exit}`] = () => on("f", leave);
+  for (const name of HANDED) {
+    const id = I[name];
+    for (const form of FORMS) {
+      const control = await lateYes(t, id, () => {}, form, false);
+      assert.deepEqual([floor(id).length, count(control.f, id)], [1, 0], `${name}, ${form}: with nothing between, it is dropped`);
+      for (const item of floor(id)) core.ItemOnGroundManager.deregister(item);
+      for (const [why, change] of Object.entries(between)) {
+        const { f, had } = await lateYes(t, id, (pair) => change()(pair, id), form, false);
+        assert.equal(floor(id).length, 0, `${name}, ${form}, ${why}: nothing on the floor`);
+        assert.equal(count(f, id), had, `${name}, ${form}, ${why}: nothing taken`);
+      }
+    }
+  }
+});
+
+test("a partner offer belongs to the clicked copy, even across two drags in one turn", async (t) => {
+  for (const name of HANDED) for (const form of FORMS) for (const from of [0, 20]) {
+    const id = I[name];
+    const { f, g } = await offer(t, id, { items: [id, id] }, {}, 1);
+    const answer = answerNow(f, "Yes", form);
+    await refill(f, 1, from);
+    await answer(true);
+    together(f, g);
+    assert.deepEqual([count(f, id), floor(id).length], [2, 0]);
+    await useOn(f, id, g, 1);
+    together(f, g);
+    assert.equal(h.shown(f)?.who, "menu");
+    await yes(f, g);
+    assert.deepEqual([count(f, id), floor(id).length], [1, 1]);
+    for (const item of floor(id)) core.ItemOnGroundManager.deregister(item);
+  }
+});
+
+test("walking out of range and back cannot revive either partner offer", async (t) => {
+  for (const name of HANDED) for (const form of FORMS) {
+    const id = I[name];
+    const { f, g } = await offer(t, id);
+    const answer = answerNow(f, "Yes", form);
+    for (const x of [2781, 2778]) {
+      await g.connection.dispatch([{ type: "move", worldX: x, worldY: 3186, modifierFlags: 0, run: false }]);
+      for (let i = 0; i < 5; i++) together(f, g);
+      assert.deepEqual(tileOf(g), [x, 3186]);
+    }
+    await answer(true);
+    together(f, g);
+    assert.deepEqual([count(f, id), floor(id).length], [1, 0]);
+    assert.equal(h.shown(f), null);
+  }
+});
+
+test("a window or another's box over the hand-over's question ends it and stays, and a late Yes takes nothing", async (t) => {
+  for (const name of HANDED) {
+    const id = I[name];
+    for (const form of FORMS) {
+      for (const later of [false, true]) {
+        for (const [window, [open, isUp]] of Object.entries(WINDOWS)) {
+          const { f } = await lateYes(t, id, (pair) => open(pair.f), form, later), label = `${name}, ${form}, ${window}, ${later}`;
+          assert.deepEqual([floor(id).length, count(f, id)], [0, 1], label);
+          assert.equal(isUp(f), true, `${label}: still there`);
+          assert.equal(h.shown(f), null, label);
+        }
+        for (const [group, open] of Object.entries(LONE_BOXES)) {
+          const { f } = await lateYes(t, id, (pair) => open(pair.f), form, later), label = `${name}, ${form}, ${group}, ${later}`;
+          assert.deepEqual([floor(id).length, count(f, id)], [0, 1], label);
+          assert.equal(chatbox(f), Number(group), `${label}: still there`);
+        }
+      }
+    }
+  }
+});
+
+test("Yes twice in one turn hands over one of two candlesticks, and a full partner leaves it on the floor", async (t) => {
+  const id = I.PETES_CANDLESTICK;
+  const { f, g } = await offer(t, id, { items: [id, id] }, { items: Array(28).fill(I.BRONZE_DAGGER) });
+  const first = answerNow(f, "Yes"), second = answerNow(f, "Yes");
+  await first(true);
+  await second(true);
+  together(f, g);
+  assert.deepEqual([count(f, id), floor(id).length], [1, 1]);
+  await take(g, floor(id)[0]);
+  for (let i = 0; i < 4; i++) together(f, g);
+  assert.deepEqual([count(g, id), floor(id).length], [0, 1]);
+});
+
+test("a killer who goes as Grip falls: one keyring for the partner at most, and Grip is gone", async (t) => {
+  for (const [way, leave] of Object.entries({ ...WAYS_OUT, "one step away": (f) => f.player.moveTo(new core.Location(2781, 3197, 0)) })) {
+    const shooter = actor(t, { at: [2780, 3198, 0], stage: 4 });
+    const partner = actor(t, { at: [2776, 3197, 0], gang: BLACK_ARM, stage: 11 });
+    settle(shooter, partner);
+    equip(shooter);
+    const grip = h.spawn(shooter, NPC.GRIP[0], [2774, 3197, 0]);
+    grip.setHitpoints(1);
+    await shooter.connection.dispatch([{ type: "npc_option", index: grip.getIndex(), clickType: 2 }]);
+    for (let i = 0; i < 90 && grip.getHitpoints() > 0; i++) together(shooter, partner);
+    assert.equal(grip.getHitpoints(), 0);
+    await leave(shooter);
+    for (let i = 0; i < 12; i++) together(shooter, partner);
+    assert.equal(grip.isRegistered(), false, way);
+    // Nobody is credited with a kill whose killer has left the world: no keyring, and the quest where it was.
+    const credited = way !== "logged out";
+    assert.deepEqual([keyringOnFloor().length, h.stage(shooter)], credited ? [1, 5] : [0, 4], way);
+    if (!credited) continue;
+    await take(partner, keyringOnFloor()[0]);
+    for (let i = 0; i < 6; i++) together(partner);
+    assert.deepEqual([count(partner, I.GRIPS_KEYRING), keyringOnFloor().length], [1, 0], way);
+    for (const left of floor(I.PETES_CANDLESTICK)) core.ItemOnGroundManager.deregister(left);
+  }
+});
+
+test("two players play it through: the key, Grip, the keyring, the chest and the candlestick", async (t) => {
+  const black = actor(t, { at: [2777, 3186, 0], gang: BLACK_ARM, stage: 11, items: [I.MISCELLANEOUS_KEY] });
+  const phoenix = actor(t, { at: [2778, 3186, 0], stage: 4 });
+  settle(black, phoenix);
+  const run = (n) => { for (let i = 0; i < n; i++) together(black, phoenix); };
+  await useOn(black, I.MISCELLANEOUS_KEY, phoenix); run(1);
+  await yes(black, phoenix);
+  await take(phoenix, floor(I.MISCELLANEOUS_KEY)[0]); run(3);
+  assert.equal(count(phoenix, I.MISCELLANEOUS_KEY), 1);
+  // The key on the side door, from the garden (138 t516-519).
+  phoenix.player.moveTo(new core.Location(2781, 3196, 0)); run(2);
+  await phoenix.connection.dispatch([{ type: "item_on_object", objectId: 2622, x: 2781, y: 3197, itemId: I.MISCELLANEOUS_KEY, slot: slotOf(phoenix, I.MISCELLANEOUS_KEY), widgetId: 149 << 16 }]);
+  run(4);
+  assert.deepEqual(tileOf(phoenix), [2781, 3197]);
+  // Grip shot from the side room (138 t572-589).
+  phoenix.player.moveTo(new core.Location(2780, 3198, 0));
+  black.player.moveTo(new core.Location(2776, 3197, 0)); run(2);
+  const grip = h.spawn(phoenix, NPC.GRIP[0], [2774, 3197, 0]);
+  grip.setHitpoints(1);
+  equip(phoenix);
+  await phoenix.connection.dispatch([{ type: "npc_option", index: grip.getIndex(), clickType: 2 }]);
+  const dying = deathBegins(grip, 836);
+  let fell = null;
+  for (let i = 0; i < 90 && fell === null; i++) {
+    run(1);
+    if (keyringOnFloor().length) fell = core.World.getProcessCycle();
+  }
+  assert.equal(fell - dying.at, 2, "the keyring two ticks after his death begins (138 t587-589)");
+  assert.equal(h.stage(phoenix), 5, "with stage 5");
+  assert.equal(grip.isRegistered(), false, "and he is gone");
+  await take(black, keyringOnFloor()[0]); run(4);
+  assert.equal(count(black, I.GRIPS_KEYRING), 1);
+  black.player.moveTo(new core.Location(2763, 3197, 0)); run(2);
+  await clickLoc(black, 2621, 2764, 3197); run(4);
+  assert.deepEqual(tileOf(black), [2764, 3197]);
+  black.player.moveTo(new core.Location(2766, 3198, 0)); run(2);
+  await clickLoc(black, 2632, 2766, 3199); run(4);
+  await clickLoc(black, 2633, 2766, 3199); run(4);
+  assert.deepEqual([count(black, I.PETES_CANDLESTICK), h.stage(black)], [2, 12]);
+  assert.equal(count(phoenix, I.PETES_CANDLESTICK), 0, "the paired kill leaves both copies to the chest");
+  black.player.closeInterruptibleInterfaces();
+  black.player.moveTo(new core.Location(2777, 3186, 0));
+  phoenix.player.moveTo(new core.Location(2778, 3186, 0));
+  run(2);
+  await useOn(black, I.PETES_CANDLESTICK, phoenix); run(1);
+  await yes(black, phoenix);
+  await take(phoenix, floor(I.PETES_CANDLESTICK)[0]); run(3);
+  assert.deepEqual([count(black, I.PETES_CANDLESTICK), count(phoenix, I.PETES_CANDLESTICK)], [1, 1], "one has changed hands");
+});
+
+test("the approach binds the item from the use packet through arrival, even for a same-turn return", async (t) => {
+  for (const name of HANDED) for (const gang of [BLACK_ARM, PHOENIX]) {
+    const id = I[name];
+    for (const change of ["inventory_move", "widget_drag", "substitute", "giver walks", "recipient walks"]) {
+      const f = actor(t, { at: [2777, 3186, 0], gang, stage: 11, items: [id, id] });
+      const g = actor(t, { at: [2781, 3186, 0], gang: gang === BLACK_ARM ? PHOENIX : BLACK_ARM, stage: 4 });
+      const run = (n) => { for (let i = 0; i < n; i++) together(f, g); };
+      settle(f, g);
+      await useOn(f, id, g, 0);
+      run(1);
+      assert.equal(h.shown(f), null);
+      if (change.endsWith("walks")) {
+        const who = change === "giver walks" ? f : g;
+        await who.connection.dispatch([{ type: "move", worldX: 2776, worldY: 3186, modifierFlags: 0, run: false }]);
+      } else {
+        const drag = (from, to) => change === "widget_drag"
+          ? { type: change, sourceWidgetId: 3214, targetWidgetId: 3214, sourceSlot: from, targetSlot: to, sourceItemId: id, targetItemId: -1 }
+          : { type: "inventory_move", widgetId: 3214, from, to };
+        const original = f.player.getInventory().getItems()[0];
+        await f.connection.dispatch([drag(0, 20)], true);
+        assert.equal(f.player.getInventory().getItems()[20], original);
+        await f.connection.dispatch([drag(change === "substitute" ? 1 : 20, 0)], true);
+        assert.equal(f.player.getInventory().getItems()[change === "substitute" ? 20 : 0], original);
+      }
+      run(9);
+      assert.equal(h.shown(f), null, name + change);
+      await yes(f, g);
+      assert.deepEqual([count(f, id), floor(id).length], [2, 0]);
+      f.player.moveTo(new core.Location(2777, 3186, 0));
+      g.player.moveTo(new core.Location(2781, 3186, 0));
+      run(2);
+      await useOn(f, id, g, 0);
+      run(8);
+      assert.equal(h.shown(f)?.who, "menu", name + change);
+      await yes(f, g);
+      assert.deepEqual([count(f, id), floor(id).length], [1, 1]);
+      for (const item of floor(id)) core.ItemOnGroundManager.deregister(item);
+    }
+  }
+});
+
+test("a second donation and a re-search cannot multiply the pair, including ground, bank and genuine loss", async (t) => {
+  const id = I.PETES_CANDLESTICK;
+  const f = actor(t, { at: [2766, 3198, 0], gang: BLACK_ARM, stage: 11 });
+  const g = actor(t, { at: [2778, 3186, 0], stage: 5 });
+  const run = (n) => { for (let i = 0; i < n; i++) together(f, g); };
+  settle(f, g);
+  const search = async () => {
+    f.player.moveTo(new core.Location(2766, 3198, 0)); run(2);
+    if (locsAt(2766, 3199).some(([loc]) => loc === 2632)) { await clickLoc(f, 2632, 2766, 3199); run(4); }
+    await clickLoc(f, 2633, 2766, 3199); run(4);
+    f.player.closeInterruptibleInterfaces();
+    f.player.moveTo(new core.Location(2777, 3186, 0)); run(2);
+  };
+  await search();
+  assert.deepEqual([h.stage(f), count(f, id)], [12, 2]);
+  await useOn(f, id, g); run(1);
+  assert.equal(h.shown(f)?.who, "menu");
+  await yes(f, g);
+  assert.equal(floor(id).length, 1);
+  await useOn(f, id, g); run(1);
+  assert.equal(h.shown(f), null);
+  await take(g, floor(id)[0]); run(3);
+  for (let round = 0; round < 3; round++) {
+    await useOn(f, id, g); run(1);
+    assert.equal(h.shown(f), null);
+    await yes(f, g);
+    await search();
+    assert.deepEqual([count(f, id), count(g, id), floor(id).length], [1, 1, 0]);
+  }
+  g.player.getInventory().deleteNumber(id, 1);
+  g.player.getBank(0).adds(id, 1);
+  f.player.getInventory().deleteNumber(id, 1);
+  await search();
+  assert.deepEqual([count(f, id), g.player.getBank(0).getAmount(id)], [1, 1]);
+  f.player.getInventory().deleteNumber(id, 1);
+  g.player.getBank(0).deleteNumber(id, 1);
+  await search();
+  assert.equal(count(f, id), 2);
+});
+
+test("the kill, the chest and the key in every order: both get what they need, and no more than two between partners", async (t) => {
+  const id = I.PETES_CANDLESTICK, key = I.MISCELLANEOUS_KEY;
+  // K the key handed over, D Grip's death by the Phoenix member's arrow, S the deputy's search. Candlesticks of [Phoenix, Black Arm] at the end:
+  // where both have been served alone before they meet, each keeps what they have (one and two, as two solo players on main).
+  const ends = { KDS: [0, 2], KSD: [0, 2], SKD: [0, 2], DKS: [1, 1], DSK: [1, 2], SDK: [1, 2] };
+  for (const [order, end] of Object.entries(ends)) {
+    const f = actor(t, { at: [2777, 3186, 0], gang: BLACK_ARM, stage: 11, items: [key] });
+    const g = actor(t, { at: [2778, 3186, 0], stage: 4 });
+    const run = (n) => { for (let i = 0; i < n; i++) together(f, g); };
+    settle(f, g);
+    const meet = () => {
+      f.player.moveTo(new core.Location(2777, 3186, 0));
+      g.player.moveTo(new core.Location(2778, 3186, 0)); run(2);
+    };
+    for (const step of order) {
+      if (step === "K") {
+        meet();
+        await useOn(f, key, g); run(1);
+        await yes(f, g);
+        await take(g, floor(key)[0]); run(3);
+        assert.equal(count(g, key), 1, order);
+      } else if (step === "D") {
+        await shoot(t, g, run);
+        assert.equal(h.stage(g), 5, order);
+      } else {
+        await search(f, run);
+        assert.equal(h.stage(f), 12, order);
+      }
+    }
+    assert.deepEqual([count(g, id), count(f, id)], end, order);
+    meet();
+    if (!count(g, id)) {
+      await useOn(f, id, g); run(1);
+      await yes(f, g);
+      await take(g, floor(id)[0]); run(3);
+    }
+    assert.ok(count(g, id) >= 1 && count(f, id) >= 1, `${order}: one each for Straven and Katrine`);
+    const held = count(g, id) + count(f, id);
+    for (let again = 0; again < 2; again++) {
+      await useOn(f, id, g); run(2);
+      assert.equal(h.shown(f), null, order);
+      assert.ok(texts(f).includes(`${g.player.getDisplayName()} already has a candlestick.`));
+      await search(f, run);
+      await shoot(t, g, run);
+      assert.equal(count(g, id) + count(f, id), held, `${order}: asking, searching and killing again make no more`);
+    }
+  }
+});
+
+test("either participant leaving during the approach cancels the use before the question", async (t) => {
+  for (const name of HANDED) for (const giver of [true, false]) for (const [way, leave] of Object.entries(WAYS_OUT)) {
+    const id = I[name];
+    const f = actor(t, { at: [2777, 3186, 0], gang: BLACK_ARM, stage: 11, items: [id] });
+    const g = actor(t, { at: [2781, 3186, 0], stage: 4 });
+    settle(f, g);
+    await useOn(f, id, g); together(f, g);
+    assert.equal(h.shown(f), null);
+    await leave(giver ? f : g);
+    for (let i = 0; i < 6; i++) together(f, g);
+    assert.notEqual(h.shown(f)?.who, "menu", way);
+    assert.equal(floor(id).filter((item) => item.getOwner() === g.player.getUsername()).length, 0, way);
+    for (const item of floor(id)) core.ItemOnGroundManager.deregister(item);
+  }
+});
+
+test("a partner's grave and Death's Office still reserve one candlestick at the chest", async (t) => {
+  const id = I.PETES_CANDLESTICK;
+  const { f, g } = await offer(t, id, { items: [id] });
+  const run = (n) => { for (let i = 0; i < n; i++) together(f, g); };
+  await yes(f, g);
+  await take(g, floor(id)[0]); run(4);
+  assert.equal(count(g, id), 1);
+  for (const item of [I.ABYSSAL_WHIP, I.DRAGON_BATTLEAXE, I.RUNE_PLATEBODY, I.RUNE_PLATELEGS]) give(g, item);
+  g.player.setHitpoints(0);
+  g.player.appendDeath();
+  run(20);
+  f.player.moveTo(new core.Location(2766, 3198, 0)); run(2);
+  for (const office of [false, true]) {
+    if (office) h.PM.emitCustomEvent("gravestones:expire", { player: g.player });
+    const state = { player: g.player, grave: null, office: [] };
+    h.PM.emitCustomEvent("gravestones:state", state);
+    assert.ok((office ? state.office : state.grave?.items)?.some((item) => item?.id === id));
+    if (locsAt(2766, 3199).some(([loc]) => loc === 2632)) { await clickLoc(f, 2632, 2766, 3199); run(4); }
+    await clickLoc(f, 2633, 2766, 3199); run(4);
+    assert.equal(count(f, id), 1);
+    f.player.getInventory().deleteNumber(id, 1);
+  }
+});
+
+/** A pair some tiles apart in front of the mansion, the giver with the item (and what else is said). */
+function apart(t, id, tiles, giver = {}, taker = {}) {
+  const f = actor(t, { at: [2777, 3186, 0], gang: BLACK_ARM, stage: 11, items: [id], ...giver });
+  const g = actor(t, { at: [2777 + tiles, 3186, 0], stage: 4, ...taker });
+  settle(f, g);
+  t.after(() => { for (const item of floor(id)) core.ItemOnGroundManager.deregister(item); });
+  return { f, g, run: (n) => { for (let i = 0; i < n; i++) together(f, g); } };
+}
+const go = (f, x, run = false, y = 3186) => f.connection.dispatch([{ type: "move", worldX: x, worldY: y, modifierFlags: 0, run }]);
+const engineLines = (f) => f.messages.filter((m) => m.type === core.ChatType.ENGINE).map((m) => m.text);
+
+test("used from one, two, three and five tiles away: the walk there, the question, and the hand-over", async (t) => {
+  for (const name of HANDED) for (const tiles of [1, 2, 3, 5]) for (const running of [false, true]) {
+    const id = I[name], { f, g, run } = apart(t, id, tiles);
+    f.player.setRunning(running);
+    await useOn(f, id, g);
+    for (let i = 0; i < 8 && !h.shown(f); i++) run(1);
+    assert.equal(h.shown(f)?.who, "menu", `${name}, ${tiles} tiles`);
+    assert.deepEqual(tileOf(f), [2776 + tiles, 3186]);
+    run(5);
+    assert.equal(h.shown(f)?.who, "menu", "it stays up");
+    await yes(f, g);
+    assert.deepEqual([count(f, id), floor(id).length], [0, 1]);
+    core.ItemOnGroundManager.deregister(floor(id)[0]);
+  }
+});
+
+test("used in the middle of a walk: the question comes, and stays up", async (t) => {
+  for (const running of [false, true]) for (const into of [0, 1, 2]) {
+    const id = I.MISCELLANEOUS_KEY, { f, g, run } = apart(t, id, 5);
+    f.player.setRunning(running);
+    await go(f, 2770, running); run(into);
+    await useOn(f, id, g);
+    for (let i = 0; i < 15 && !h.shown(f); i++) run(1);
+    run(6);
+    assert.equal(h.shown(f)?.who, "menu", `${running}, ${into}`);
+    await yes(f, g);
+    assert.equal(floor(id).length, 1);
+    core.ItemOnGroundManager.deregister(floor(id)[0]);
+  }
+});
+
+test("a partner who comes to meet the giver gets the item; one who goes off, even to come back, ends the offer", async (t) => {
+  for (const name of HANDED) {
+    const id = I[name];
+    {
+      const { f, g, run } = apart(t, id, 6);
+      await useOn(f, id, g);
+      await go(g, 2780);
+      for (let i = 0; i < 8 && !h.shown(f); i++) run(1);
+      run(2);
+      assert.equal(h.shown(f)?.who, "menu", name);
+      await yes(f, g);
+      assert.equal(floor(id).length, 1);
+      core.ItemOnGroundManager.deregister(floor(id)[0]);
+    }
+    const { f, g, run } = apart(t, id, 5);
+    f.player.setRunning(false);
+    await useOn(f, id, g); run(1);
+    await go(g, 2790, true); run(4);
+    await go(g, 2780, true);
+    for (let i = 0; i < 12; i++) { run(1); assert.equal(h.shown(f), null, name); }
+    assert.deepEqual([count(f, id), floor(id).length], [1, 0]);
+    assert.deepEqual(engineLines(f), ["Nothing interesting happens."], "the click is answered");
+    await useOn(f, id, g); run(12);
+    await yes(f, g);
+    assert.equal(floor(id).length, 1, "and a new use goes through");
+    core.ItemOnGroundManager.deregister(floor(id)[0]);
+  }
+});
+
+test("a pack put in another order before the offer keeps nobody from it", async (t) => {
+  for (const name of HANDED) {
+    const id = I[name], { f, g, run } = apart(t, id, 3);
+    const move = (from, to) => ({ type: "inventory_move", widgetId: 3214, from, to });
+    await f.connection.dispatch([move(0, 20), move(20, 5), move(5, 9)]); run(1);
+    await useOn(f, id, g, 9);
+    run(5);
+    await yes(f, g);
+    assert.deepEqual([count(f, id), floor(id).length], [0, 1]);
+    core.ItemOnGroundManager.deregister(floor(id)[0]);
+  }
+});
+
+test("a window or box that opens on either side ends the offer, on the way and at the question, though it is closed again; it stays, and the pair can try again", async (t) => {
+  const opens = { ...Object.fromEntries(Object.entries(WINDOWS).map(([name, [open, isUp]]) => [name, { open, isUp, window: true }])),
+    ...Object.fromEntries(Object.entries(LONE_BOXES).map(([group, open]) => [`box ${group}`, { open, isUp: (f) => chatbox(f) === Number(group) }])) };
+  for (const name of HANDED) for (const [what, { open, isUp, window }] of Object.entries(opens)) for (const asked of [false, true]) for (const giver of [false, true]) {
+    if (asked && giver) continue; // the test of the question's own replacement has it
+    for (const closed of window ? [false, true] : [false]) {
+      const id = I[name], { f, g, run } = apart(t, id, asked ? 1 : 4), label = [name, what, asked ? "question" : "walk", giver ? "giver" : "taker", closed].join(", ");
+      await useOn(f, id, g); run(1);
+      assert.equal(h.shown(f)?.who === "menu", asked, label);
+      const answer = asked && answerNow(f, "Yes"), who = giver ? f : g;
+      open(who);
+      if (closed) {
+        // A prompt tells nobody that it opens: seen on the next tick.
+        if (what.endsWith("prompt")) run(1);
+        who.player.getPacketSender().sendInterfaceRemoval();
+      }
+      if (asked) await answer(true);
+      run(6);
+      assert.notEqual(h.shown(f)?.who, "menu", label);
+      assert.deepEqual([count(f, id), floor(id).length], [1, 0], label);
+      if (!closed && !giver) assert.equal(isUp(who), true, `${label}: it is still there`);
+      who.player.getPacketSender().sendInterfaceRemoval();
+      who.player.getDialogueManager().reset();
+      run(1);
+      await useOn(f, id, g); run(6);
+      assert.equal(h.shown(f)?.who, "menu", `${label}: again`);
+      await yes(f, g);
+      assert.equal(floor(id).length, 1, label);
+      core.ItemOnGroundManager.deregister(floor(id)[0]);
+    }
+  }
+});
+
+test("a partner who has a window or box up already is no hindrance", async (t) => {
+  for (const [what, open] of [...Object.entries(WINDOWS).map(([name, [open]]) => [name, open]), ...Object.entries(LONE_BOXES)]) {
+    const id = I.MISCELLANEOUS_KEY, { f, g, run } = apart(t, id, 3);
+    open(g.player ? g : f); run(1);
+    await useOn(f, id, g); run(4);
+    await yes(f, g);
+    assert.equal(floor(id).length, 1, what);
+    core.ItemOnGroundManager.deregister(floor(id)[0]);
+  }
+});
+
+test("the same use twice in one tick is one offer, and two players' uses on each other leave one", async (t) => {
+  const id = I.PETES_CANDLESTICK;
+  for (const tiles of [1, 3]) {
+    const { f, g, run } = apart(t, id, tiles, { items: [id, id] });
+    const use = { type: "item_on_player", targetIndex: g.player.getIndex(), itemId: id, slot: 0, widgetId: 149 << 16 };
+    await f.connection.dispatch([use, use, { ...use, slot: 1 }, use]); run(5);
+    assert.equal(h.shown(f)?.who, "menu");
+    const one = answerNow(f, "Yes"), two = answerNow(f, "Yes");
+    await one(true); await two(true); run(2);
+    assert.deepEqual([count(f, id), slots(f, 0, 1), floor(id).length], [1, [-1, id], 1]);
+    core.ItemOnGroundManager.deregister(floor(id)[0]);
+  }
+  for (const tiles of [1, 4]) {
+    const key = I.MISCELLANEOUS_KEY, { f, g, run } = apart(t, key, tiles, {}, { items: [key] });
+    await useOn(f, key, g);
+    await useOn(g, key, f);
+    run(6);
+    const asked = [f, g].filter((one) => h.shown(one)?.who === "menu");
+    assert.equal(asked.length, 1, `${tiles} tiles`);
+    await yes(asked[0], asked[0] === f ? g : f);
+    assert.deepEqual([count(f, key) + count(g, key), floor(key).length], [1, 1]);
+    core.ItemOnGroundManager.deregister(floor(key)[0]);
+  }
+});
+
+test("another player who is not the partner, by gang or stage, can be handed them (Wiki, Changes 2014), and no stage moves", async (t) => {
+  for (const name of HANDED) for (const [gang, stage] of [[BLACK_ARM, 11], [BLACK_ARM, 1], [PHOENIX, 0], [PHOENIX, 1], [PHOENIX, 15]]) {
+    const id = I[name], { f, g, run } = apart(t, id, 2, {}, { gang, stage });
+    await useOn(f, id, g); run(3);
+    await yes(f, g);
+    await take(g, floor(id)[0]); run(3);
+    assert.deepEqual([count(g, id), h.stage(f), h.stage(g)], [1, 11, stage], `${name}, ${gang}, ${stage}`);
+  }
+});
+
+test("Grip's death is one player's: who hurt him most, by arrow, recoil or Vengeance, whoever's hit is the last", async (t) => {
+  const { CombatFactory } = core;
+  const last = {
+    recoil: (who, grip) => CombatFactory.handleRecoil(who.player, grip, 10),
+    vengeance: (who, grip) => CombatFactory.handleVengeance(who.player, grip, 4),
+  };
+  // Who has done the most, and who gives the last points of damage: the Phoenix member, the deputy, or a third player no part of this.
+  for (const most of ["phoenix", "black", "third"]) for (const finisher of ["phoenix", "black", "third"]) for (const [how, finish] of Object.entries(last)) {
+    const players = {
+      phoenix: actor(t, { at: [2780, 3198, 0], stage: 4 }), black: actor(t, { at: [2776, 3197, 0], gang: BLACK_ARM, stage: 11 }),
+      third: actor(t, { at: [2775, 3198, 0], stage: 0 }),
+    };
+    const { phoenix, black, third } = players, label = `${most}, ${finisher}'s ${how}`;
+    settle(phoenix, black, third);
+    const grip = h.spawn(phoenix, NPC.GRIP[0], [2774, 3197, 0]);
+    grip.getCombat().addDamage(players[most].player, 30);
+    grip.setHitpoints(1);
+    finish(players[finisher], grip);
+    for (let i = 0; i < 12; i++) together(phoenix, black, third);
+    assert.equal(grip.isRegistered(), false, label);
+    assert.deepEqual([h.stage(phoenix), h.stage(black), h.stage(third)], [most === "phoenix" ? 5 : 4, 11, 0], label);
+    assert.deepEqual([count(phoenix, I.PETES_CANDLESTICK), count(black, I.PETES_CANDLESTICK), count(third, I.PETES_CANDLESTICK)], [most === "phoenix" ? 1 : 0, 0, 0], label);
+    const lying = keyringOnFloor();
+    assert.equal(lying.length, most === "third" ? 0 : 1, label);
+    if (!lying.length) continue;
+    await take(black, lying[0]);
+    for (let i = 0; i < 5; i++) together(phoenix, black, third);
+    assert.equal(count(black, I.GRIPS_KEYRING), 1, `${label}: the deputy has the keyring`);
+  }
+});
+
+/** A trade of one item, by the client's own packets: each asks the other, the offer, and both accept both screens. */
+async function trade(f, g, id, amount, run) {
+  // Trading's own delay between two requests is in real time.
+  await new Promise((resolve) => setTimeout(resolve, 2100));
+  for (const [one, other] of [[f, g], [g, f]]) { await one.connection.dispatch([{ type: "player_option", index: other.player.getIndex(), option: 2 }]); run(2); }
+  await f.connection.dispatch([{ type: "trade_action", action: "offer", itemId: id, slot: slotOf(f, id), quantity: amount }]);
+  await new Promise((resolve) => setTimeout(resolve, 1100));
+  for (const action of ["accept", "confirm_accept"]) for (const one of [f, g]) { await one.connection.dispatch([{ type: "trade_action", action }]); await new Promise((resolve) => setTimeout(resolve, 1100)); run(2); }
+  // Nor can either walk or use anything in the second after a trade.
+  await new Promise((resolve) => setTimeout(resolve, 1100));
+}
+
+test("partners by trade are partners too: the key traded, the kill, the chest, and both candlesticks traded away make no third", async (t) => {
+  const id = I.PETES_CANDLESTICK, key = I.MISCELLANEOUS_KEY, { f, g, run } = apart(t, key, 1);
+  await trade(f, g, key, 1, run);
+  assert.deepEqual([count(f, key), count(g, key)], [0, 1], "traded");
+  await shoot(t, g, run);
+  assert.deepEqual([h.stage(g), count(g, id)], [5, 0]);
+  assert.ok(texts(g).some((text) => text.startsWith("Your partner can bring you a candlestick")));
+  await search(f, run);
+  assert.equal(count(f, id), 2);
+  f.player.closeInterruptibleInterfaces();
+  f.player.moveTo(new core.Location(2777, 3186, 0)); g.player.moveTo(new core.Location(2778, 3186, 0)); run(2);
+  await trade(f, g, id, 2, run);
+  assert.deepEqual([count(f, id), count(g, id)], [0, 2]);
+  await search(f, run);
+  assert.equal(count(f, id), 0, "the chest has given its two");
+  assert.ok(texts(f).includes("You search the chest but find nothing."));
+  f.player.moveTo(new core.Location(2777, 3186, 0)); g.player.moveTo(new core.Location(2778, 3186, 0)); run(2);
+  await useOn(g, id, f); run(1);
+  await yes(g, f);
+  await take(f, floor(id)[0]); run(3);
+  assert.deepEqual([count(f, id), count(g, id)], [1, 1], "one can be handed back");
+});
+
+test("a Phoenix member whose partner goes after the kill gets the stand-in from the next one", async (t) => {
+  for (const relog of [false, true]) {
+    const id = I.PETES_CANDLESTICK, key = I.MISCELLANEOUS_KEY, { f, g, run } = apart(t, key, 1);
+    await useOn(f, key, g); run(1);
+    await yes(f, g);
+    await take(g, floor(key)[0]); run(3);
+    await shoot(t, g, run);
+    assert.deepEqual([h.stage(g), count(g, id)], [5, 0]);
+    if (relog) WAYS_OUT["logged out"](f);
+    await shoot(t, g, () => together(g));
+    assert.deepEqual([h.stage(g), count(g, id)], [5, 1]);
+  }
+});
+
+test("what a stranger puts at a player's feet makes them nobody's partner", async (t) => {
+  const id = I.PETES_CANDLESTICK, key = I.MISCELLANEOUS_KEY;
+  // A solo deputy, handed a key by one who holds two candlesticks: the chest still has theirs.
+  const one = apart(t, key, 1, { items: [key, id, id], gang: PHOENIX, stage: 5 }, { gang: BLACK_ARM, stage: 11 });
+  await useOn(one.f, key, one.g); one.run(1);
+  await yes(one.f, one.g);
+  await search(one.g, one.run);
+  assert.deepEqual([count(one.g, id), h.stage(one.g)], [2, 12]);
+  // A solo Phoenix member, handed a key they leave where it lies: the stand-in is theirs at the first kill.
+  const two = apart(t, key, 1, { items: [key, id, id] });
+  await useOn(two.f, key, two.g); two.run(1);
+  await yes(two.f, two.g);
+  await shoot(t, two.g, two.run);
+  assert.deepEqual([count(two.g, id), h.stage(two.g)], [1, 5]);
+});
+
+test("the chest: from two and three tiles away (its room has no more), with room for what it gives only, and one box for one candlestick", async (t) => {
+  const id = I.PETES_CANDLESTICK;
+  for (const [x, y] of [[2768, 3198], [2769, 3197]]) {
+    const f = actor(t, { at: [2766, 3198, 0], gang: BLACK_ARM, stage: 11 });
+    const run = (n) => { for (let i = 0; i < n; i++) together(f); };
+    settle(f);
+    if (locsAt(2766, 3199).some(([loc]) => loc === 2632)) { await clickLoc(f, 2632, 2766, 3199); run(4); }
+    f.player.moveTo(new core.Location(x, y, 0)); run(2);
+    await clickLoc(f, 2633, 2766, 3199); run(10);
+    assert.deepEqual([count(f, id), h.stage(f)], [2, 12], `from ${x},${y}`);
+    assert.match(h.shown(f)?.text ?? "", /two candlesticks/);
+  }
+  const { f, g, run } = apart(t, id, 1);
+  await useOn(f, id, g); run(1);
+  await yes(f, g);
+  await take(g, floor(id)[0]); run(3);
+  give(f, I.BRONZE_DAGGER, 28);
+  await search(f, run);
+  assert.deepEqual([count(f, id), h.stage(f)], [0, 11], "a full pack");
+  f.player.getInventory().deleteAtSlot(4, 1);
+  await search(f, run);
+  assert.deepEqual([count(f, id), h.stage(f), h.shown(f)?.text], [1, 12, "You find a candlestick in the chest."]);
+});
+
+test("the key on the side door and the keyring on the treasure room's, used from one to five tiles away", async (t) => {
+  for (const [name, door, [x, y], ways, inside] of [
+    ["MISCELLANEOUS_KEY", 2622, [2781, 3197], [[2781, 3195], [2780, 3194], [2782, 3193]], [2781, 3197]],
+    ["GRIPS_KEYRING", 2621, [2764, 3197], [[2762, 3197], [2761, 3197], [2763, 3192]], [2764, 3197]],
+  ]) for (const from of ways) {
+    const f = actor(t, { at: [...from, 0], gang: name === "GRIPS_KEYRING" ? BLACK_ARM : PHOENIX, stage: 15, items: [I[name]] });
+    settle(f);
+    await f.connection.dispatch([{ type: "item_on_object", objectId: door, x, y, itemId: I[name], slot: 0, widgetId: 149 << 16 }]);
+    for (let i = 0; i < 14; i++) together(f);
+    assert.deepEqual(tileOf(f), inside, `${name} from ${from}`);
+  }
+});
+
+test("Talk-to from three tiles away, on a walk and over another's open box, is answered by the quest for both gangs", async (t) => {
+  for (const [who, gang, stage, item] of [["STRAVEN", PHOENIX, 5, "PETES_CANDLESTICK"], ["KATRINE", BLACK_ARM, 12, "PETES_CANDLESTICK"], ["GRIP", BLACK_ARM, 10, "ID_PAPERS"]]) {
+    for (const open of [null, ...Object.values(LONE_BOXES)]) {
+      const [x, y, z] = beside(NPC[who]), away = who === "STRAVEN" ? 2 : -2;
+      const f = actor(t, { at: [x, y + away, z], gang, stage, items: [I[item]] });
+      if (gang === BLACK_ARM) dress(f);
+      const npc = h.spawn(f, ...NPC[who]);
+      settle(f);
+      if (open) open(f);
+      else await f.connection.dispatch([{ type: "move", worldX: x + 1, worldY: y + away, modifierFlags: 0, run: false }]);
+      await f.connection.dispatch([{ type: "npc_option", index: npc.getIndex(), clickType: 1 }]);
+      for (let i = 0; i < 10 && !h.shown(f); i++) together(f);
+      together(f); together(f);
+      const first = h.shown(f)?.text;
+      assert.ok(first && first !== "Something else entirely.", `${who}: ${first}`);
+      core.World.getNpcs().remove(npc);
+    }
+  }
+});
+
+test("the giver's side tab (and, on the walk, Escape, the run orb and an emote), and the taker's Escape, run orb, emote and side tab, end neither the walk nor the question", async (t) => {
+  for (const name of HANDED) for (const asked of [false, true]) for (const [who, exit] of [
+    ["f", "a side tab"], ...(asked ? [] : ["Escape", "the run orb", "an emote"].map((exit) => ["f", exit])), ...["Escape", "the run orb", "an emote", "a side tab"].map((exit) => ["g", exit])]) {
+    const id = I[name], { f, g, run } = apart(t, id, asked ? 1 : 4);
+    await useOn(f, id, g); run(1);
+    await SMALL_EXITS[exit](who === "f" ? f : g);
+    run(5);
+    assert.equal(h.shown(f)?.who, "menu", `${name}, ${asked ? "question" : "walk"}, ${who}, ${exit}`);
+    await yes(f, g);
+    assert.equal(floor(id).length, 1);
+    core.ItemOnGroundManager.deregister(floor(id)[0]);
   }
 });
