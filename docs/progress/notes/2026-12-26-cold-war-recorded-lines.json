@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Cold War",
+  "note": "2026-12-26, branch fix/cold-war-rsprox-parity: every line of the quest's talks that a public recording has now has its recorded words, boxes and chat head (thirteen normal-world recordings, named in server/plugins/quests/coldwar/data/lines.json); the others keep the Wiki's words and the default head. Verified by server/tests/cold-war-talks.test.cjs, which replays 29 recorded talks. Task statuses unchanged.",
+  "implementedIn": [
+    "server/tests/cold-war-talks.test.cjs"
+  ]
+}
