@@ -60720,7 +60720,7 @@
             "searchHints": [
               "text:Underground Pass"
             ],
-            "verifiedCommit": "5c7a048b12345c71b20b49ac031762ebaa307ffb",
+            "verifiedCommit": "2b741d3e61e819cd0bea0688d78735425abf8b0a",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -60756,9 +60756,9 @@
                     "worldActivity": "normal world 661",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Varp 161 takes 3 as the bridge falls (t637), 9 in the temple (t3616), 10 with the doll (t3657) and 11 at the hand-in (t3852), with varp 162's bits beside it."
+                      "Varp 161 takes 1 with King Lathas's reply (t433), 3 as the bridge falls (t637), 9 in the temple (t3616), 10 with the doll (t3657) and 11 at the hand-in (t3852), with varp 162's bits beside it."
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/8034ff95a06a4edab1d5749a82a9639f/?from=637&to=3852"
+                    "excerptRef": "https://rsprox.com/recordings/8034ff95a06a4edab1d5749a82a9639f/?from=433&to=3852"
                   },
                   {
                     "id": "rsprox.com:c8df92f4cf4b4463ae64a527ce666da5",
@@ -60768,9 +60768,9 @@
                     "worldActivity": "normal world 620",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "The same steps in a second run: 3 (t2879), 4 (t3505), 5 (t3814), 6 (t4146), 7 (t4331) and 11 (t5875)."
+                      "The same steps in a second run: 1 (t2526), 3 (t2879), 4 (t3505), 5 (t3814), 6 (t4146), 7 (t4331) and 11 (t5875)."
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/c8df92f4cf4b4463ae64a527ce666da5/?from=2879&to=5875"
+                    "excerptRef": "https://rsprox.com/recordings/c8df92f4cf4b4463ae64a527ce666da5/?from=2526&to=5875"
                   },
                   {
                     "id": "rsprox.com:0854cee583594b4780c42e46a87c517e",
@@ -60780,9 +60780,9 @@
                     "worldActivity": "normal world 312",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Stage 2 with Koftik (t4437), then 4 (t5655), 5 (t5857), 6 (t6196) and 7 (t6426); the player leaves the pass at stage 7 and does not come back."
+                      "Stage 1 with the reply (t4228), 2 with Koftik (t4437), then 4 (t5655), 5 (t5857), 6 (t6196) and 7 (t6426); the player leaves the pass at stage 7 and does not come back."
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/0854cee583594b4780c42e46a87c517e/?from=4437&to=6426"
+                    "excerptRef": "https://rsprox.com/recordings/0854cee583594b4780c42e46a87c517e/?from=4228&to=6426"
                   },
                   {
                     "id": "rsprox.com:b5ead0dab5ec488cbb70c70ae3a3dbeb",
@@ -60792,18 +60792,17 @@
                     "worldActivity": "normal world 333",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Stage 2 with Koftik (t10975)."
+                      "Stage 1 with the reply (t10741) and 2 with Koftik (t10975)."
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/b5ead0dab5ec488cbb70c70ae3a3dbeb/?from=10975&to=10976"
+                    "excerptRef": "https://rsprox.com/recordings/b5ead0dab5ec488cbb70c70ae3a3dbeb/?from=10741&to=10975"
                   }
                 ],
                 "uncovered": [
-                  "Not built: the start as the player's \"There's only one way to find out\" is continued, with King Lathas's reply (8034ff95 t432-433, c8df92f4 t2525-2526); here it comes as that line shows.",
                   "Client script 4871 at the start is shared by all quests and not sent.",
                   "The start's requirement message, and logging out and in at a stage: no public recording.",
                   "Saves of the older plugin are moved to these varps at login: our own."
                 ],
-                "notes": "Every recorded stage and bit but the start's changes on the recorded act."
+                "notes": "Every recorded stage and bit changes on the recorded act."
               },
               {
                 "id": "implement-dialogue-branches",
@@ -60867,7 +60866,7 @@
                 ],
                 "uncovered": [
                   "Busy (12393) does not span ordinary conversations, and the fade after the temple doors closes with their box, not with Koftik's talk (8034ff95 t2102-2145, c8df92f4 t4147-4186).",
-                  "Not built: the box that warns of levels below the recommended ones before the offer (8034ff95 t419).",
+                  "The box that warns of the recommended levels before the offer: its place and options follow the Wiki; its wording is ours.",
                   "What ends a talk or a box whose player dies, teleports, is moved, or gets another chatbox or a window over it is our choice, and so is the completion scroll waiting for a window opened over King Lathas's last menu.",
                   "The paladins after the first meeting, Kamen, Kardia, the slaves, Niloof and Klank asked again, and King Lathas refused or asked before the quest: no public recording; they follow the Wiki or main's own capture, which is not public."
                 ],
@@ -60892,7 +60891,8 @@
                     "worldActivity": "normal world 661",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "The whole pass: entrance, rockslides, bridge, rope swing, grid (15 each fall), portcullis, traps, orbs, furnace, well, cells, ledge, stone bridges, unicorn room, blood well, doors, lair bridges, witch, demons, brew and tomb (t3163-3184), Kalrag (t3319), dove (t3473), temple (t3535-3640), doll (t3647-3667) and Koftik's way out (t3737-3748)."
+                      "The whole pass: entrance, rockslides with a slip for 3 (t683-685), one arrow wrapped and lit without a menu (t734-743), bridge, rope swing, grid (15 each fall), portcullis, traps, orbs, furnace, well, cells, ledge, stone bridges, unicorn room, blood well, doors, lair bridges, witch, demons, brew and tomb (t3163-3184), Kalrag (t3319), dove (t3473), temple (t3535-3640), doll (t3647-3667) and Koftik's way out, whose fade goes with his last box (t3737-3748).",
+                      "Traps walked over or badly disarmed take 15% of current Hitpoints, rounded down, + 1 (t1067-1105, t1398-1403, t1491-1498)."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/8034ff95a06a4edab1d5749a82a9639f/?from=450&to=3748"
                   },
@@ -60904,7 +60904,7 @@
                     "worldActivity": "normal world 620",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "The same route a second time, with planks (t3149-3279) and falls into the rat pit for 5 (t3562, t3617)."
+                      "The same route a second time, with planks (t3149-3279), falls into the rat pit for 5 (t3562, t3617), trap hits (t3129-3492), a fall in the lair's north, 71 to 52, to 2333,9866 (t5360-5365), and Koftik's fade (t5743-5749)."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/c8df92f4cf4b4463ae64a527ce666da5/?from=2700&to=5749"
                   },
@@ -60916,7 +60916,7 @@
                     "worldActivity": "normal world 312",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Entrance to the lair's bridges: four falls through the grid (t4778-4869), planks and orbs (t4991-5608) and the furnace (t5480-5512)."
+                      "Entrance to the lair's bridges: four falls through the grid (t4778-4869), traps, planks and orbs with the failed disarms' damage (t4991-5608), the furnace (t5480-5512), and a lair fall, 72 to 53, to 2335,9821 (t6678)."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/0854cee583594b4780c42e46a87c517e/?from=4450&to=6679"
                   },
@@ -60928,9 +60928,21 @@
                     "worldActivity": "normal world 333",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "Entrance to the log trap, and the orb refused for a full pack (t11802)."
+                      "Entrance to the log trap, slips on the rocks (t11066, t11313), the log for 12 of 76 (t11779), and the orb refused for a full pack (t11802)."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/b5ead0dab5ec488cbb70c70ae3a3dbeb/?from=10989&to=11996"
+                  },
+                  {
+                    "id": "rsprox.com:bc569379cf424414a50ea90176dae961",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 305",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Two falls from stone bridges for 5 (t3575-3581, t3638-3644), slips on the rocks (t6910-6915), and a lair fall, 60 to 43, to 2333,9866 (t7549)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/bc569379cf424414a50ea90176dae961/?from=3575&to=7550"
                   },
                   {
                     "id": "rsprox.com:8085242c3b824818850ad2ace1237307",
@@ -60940,19 +60952,15 @@
                     "worldActivity": "normal world 506",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "The ledge's fall (t4850)."
+                      "A fall from a stone bridge (t1795-1801), the ledge's fall (t4850), and three lair falls, 71 to 52, 53 to 38 and 58 to 42 (t5091-5301)."
                     ],
-                    "excerptRef": "https://rsprox.com/recordings/8085242c3b824818850ad2ace1237307/?from=4845&to=4855"
+                    "excerptRef": "https://rsprox.com/recordings/8085242c3b824818850ad2ace1237307/?from=1795&to=5301"
                   }
                 ],
                 "uncovered": [
-                  "Not built: slipping on the rockslides for 3 (8034ff95 t683-685, b5ead0da t11066, bc569379 t6910-6915) and falling from the stone bridges for 5 (bc569379 t3575-3581, 8085242c t1795-1801); both always succeed.",
-                  "Not built: spears, flat rocks, the log and failed disarms take 15% of current Hitpoints, rounded down, + 1 in all 37 recorded hits (8034ff95 t1067-1498, c8df92f4 t3129-3492, 0854cee5 t4991-5608, b5ead0da t11779); here a trap walked over rounds up, a failed disarm rolls 3-14 and the log 6-13.",
-                  "Not built: a fall in the lair takes 20% of current Hitpoints + 5 and lands under its own end, 2333,9866 in the north (8085242c t5091-5301, c8df92f4 t5362, bc569379 t7549, 0854cee5 t6678); here it is 20% of the maximum and always 2335,9821.",
-                  "Not built: one arrow wrapped or lit without a menu (8034ff95 t734-743), and the fade of Koftik's way out going with his last box (8034ff95 t3741-3748, c8df92f4 t5743-5749); here it goes after 7 ticks.",
-                  "Not built: an end for the lair's own timed scenes (the dwarves' tunnel, the bridges, the witch's cat, the tomb, the temple, the doll), the cloths' prompt and the wrap and light menus when their player dies, teleports or is moved.",
-                  "What a death, a teleport or a move half-way through any other timed scene or obstacle leaves is our choice: it stops and what it held is given back.",
-                  "The chances of the ledge, swing, traps and gates are the Wiki's charts; the log trap's disarm odds are ours.",
+                  "What a death, a teleport or a move half-way through a timed scene or an obstacle leaves is our choice: it stops, what it held is given back, and the doll once thrown still ends Iban.",
+                  "Falls north from the stone bridges at 2399,9632 and 2406,9632 follow the map; y 4700 divides the lair's two landings: our choice.",
+                  "The chances of the rocks, stone bridges, ledge, swing, traps and gates are the Wiki's charts; the log trap's disarm odds are ours.",
                   "A failed rope swing (damage 1-14, landing), the swamp's damage (11 each time), a missed guide rope and a failed lock: no public recording.",
                   "The grid's path is made by our own generator, one per player.",
                   "The rounds of Iban's bolts past the first, the refusals at the temple, and the cages without gauntlets follow the Wiki.",
@@ -60979,7 +60987,7 @@
                     "worldActivity": "normal world 661",
                     "qualifiesForTargetMode": true,
                     "covered": [
-                      "The hand-in's lines, stage 11, 5 Quest Points and the message on one tick (t3852), the railing taken, and the line after the scroll closes (t3854)."
+                      "The hand-in's lines, stage 11, 5 Quest Points and the message on one tick (t3852), the railing taken and the history of Iban left, and the line after the scroll closes (t3854)."
                     ],
                     "excerptRef": "https://rsprox.com/recordings/8034ff95a06a4edab1d5749a82a9639f/?from=3827&to=3857"
                   },
@@ -60997,7 +61005,6 @@
                   }
                 ],
                 "uncovered": [
-                  "Not built: the hand-in leaves the history of Iban (8034ff95 t3852, c8df92f4 t5875); here it is taken with the quest's other items.",
                   "The journal's lines while the quest is in progress: no source; after completion: no public recording opens it.",
                   "Script 4871 and varp 456 at completion are not sent, for any quest.",
                   "The hand-in takes the quest's other items from the inventory (Wiki); the recordings show only the railing taken."
