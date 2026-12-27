@@ -105,6 +105,9 @@ osrsreboxed-db#192 and #194.
   emotes, items, spells) do nothing while one has them. A logout finishes a crossing, as on every obstacle. The rope, an orb and
   the blood well's offerings are taken from the slot they were used from; gone from there by the step that takes them, nothing
   advances. Tests: `underground-pass-stale-lines`, `-boxes`, `-scene-exits`, `-scene-exits-lower` and `-playthrough`.
+- **Clicks that must go through:** every option the quest answers works from two, three and five tiles away as from beside it,
+  Talk-to over any open chatbox, and a talk or menu opened in the middle of a walk stays up as the walk ends. Test:
+  `underground-pass-clicks`.
 
 ## Not covered
 
