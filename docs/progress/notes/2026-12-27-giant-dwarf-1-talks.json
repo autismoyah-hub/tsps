@@ -1,0 +1,9 @@
+{
+  "item": "Quests/The Giant Dwarf",
+  "note": "2026-12-27, branch fix/giant-dwarf-rsprox-parity: the quest's talks are played with an owner and end when their player is taken out of them: moved, teleported, dead or logged out, or with another chat, a window, a creation menu or a prompt over them, which stays. A line, box or menu continued after that changes nothing. Ours: no public recording leaves a talk. Verified by server/tests/giant-dwarf-exits.test.cjs and server/tests/giant-dwarf-playthrough.test.cjs with real packets. Task statuses unchanged. Not tried in a live client.",
+  "implementedIn": [
+    "server/plugins/quests/giantdwarf/Talk.GiantDwarf.js",
+    "server/tests/giant-dwarf-exits.test.cjs",
+    "server/tests/giant-dwarf-playthrough.test.cjs"
+  ]
+}
