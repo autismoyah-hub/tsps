@@ -91695,7 +91695,7 @@
             "searchHints": [
               "npc:11719"
             ],
-            "verifiedCommit": "3994a896bf35357013b85b170e0f9c650de71ee7",
+            "verifiedCommit": "025347ba78bc5c9e8b9af3c2bf68bc9d6981c28d",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -91780,6 +91780,45 @@
                 "uncovered": [
                   "No per-player raid level recorded alongside completions and personal bests",
                   "No automated logout/login persistence test for ToA completion records"
+                ]
+              },
+              {
+                "id": "login-after-challenge-logout",
+                "name": "Logging in after a logout in the middle of a challenge",
+                "state": "rsprox-partial",
+                "provenance": "seeded-from-docs",
+                "targetMode": "normal",
+                "rsprox": [
+                  {
+                    "id": "390",
+                    "visibility": "public",
+                    "revision": 231,
+                    "captureDate": "2025-06-28",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The login to the failed raid, solo: no welcome screen, black at once with the raid's panel under it and the minimap dark (t0), the failure line, silence and jingle 90 for 4,718 ms (t3), the lobby at (3358, 9113) facing north with every level at its base and toa_damage_taken 0 (t6), the fade in, the minimap and song 734 (t7), the fade closed and the party overlay with eight dashes (t9). The items are still carried and the retrieval chest has no line."
+                    ],
+                    "excerptRef": "https://rsprox.net/download/390"
+                  },
+                  {
+                    "id": "389",
+                    "visibility": "public",
+                    "revision": 231,
+                    "captureDate": "2025-06-27",
+                    "worldActivity": "normal world 367",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Almost certainly the logout before it (toa_damage_taken is 15 at its end and at the start of 390): a solo Entry raid (t130) in the Path of Crondis, the logout answered at t606 and done at t607."
+                    ],
+                    "excerptRef": "https://rsprox.net/download/389"
+                  }
+                ],
+                "uncovered": [
+                  "The raid's attempts setting in 389 and 390 is not known; ours plays the failure only without a death invocation, and one with it stores the items in the chest and puts the player in the lobby at once.",
+                  "Inferred from the same recording: a lost connection, and Normal and Expert raids, get the same scene.",
+                  "No public recording: this login after a party, a kick or an escape crystal, a dead member's, and a death, teleport or logout during the scene.",
+                  "Differs from 390: until t6 live has the player at (3375, 5152, 2) in a copy of the map, ours in the lobby under the same black; toa_damage_taken 15 at t0 is not saved; the minimap_toggle packet does not exist here; the login after a server restart has no scene, because nothing new is saved for it."
                 ]
               },
               {
