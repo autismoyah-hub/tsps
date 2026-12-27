@@ -63,7 +63,9 @@ function bothHearThePlan(steps) {
   return steps.map((step) => {
     if (step?.type !== "choice") return step;
     const plan = from(step.options.at(-1).steps, "We need to get closer to the penguins.");
-    return { ...step, options: step.options.map((option) => option.steps.includes(plan[0]) ? option : { ...option, steps: [...option.steps, ...plan] }) };
+    // The page leaves the first answer's own words out too (rsprox.com 6ea42b7d t3692).
+    return { ...step, options: step.options.map((option) => option.steps.includes(plan[0]) ? option
+      : { ...option, steps: [playerSays(option.text), ...option.steps, ...plan] }) };
   });
 }
 
@@ -144,7 +146,7 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
     "On the way I'll tell you how I learned to teleport. Well, this one time I got stuck in a wall...",
   ];
   const boatTrip = () => [
-    { type: "line", speaker: "Larry", text: BOAT_STORIES[Math.floor(Math.random() * BOAT_STORIES.length)] },
+    { type: "line", speaker: "Larry", headId: NPC.LARRY_RELLEKKA, text: BOAT_STORIES[Math.floor(Math.random() * BOAT_STORIES.length)] },
     trip((player) => scenes.sail(player, true)),
   ];
 
@@ -685,7 +687,7 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
       // t2282-2310: the answer is what Larry hears (peng_farmer), the outpost before "The password is cabbage."
       play(event, "finding-the-outpost-reporting-back-to-the-sheep", (steps) => mapSteps(steps, (step) => {
         if (step.type === "choice") {
-          return [{ ...step, options: step.options.map((option) => ({ ...option,
+          return [{ ...step, options: step.options.map((option) => ({ ...option, text: option.text.replace("The farmer", "The Farmer"),
             steps: [run(() => state.setFarmer(player, option.text.includes("enemy") ? 2 : 1)), ...option.steps] })) }];
         }
         if (step.id === "xyEjEU") return [run(() => { if (!has(player, ITEM.REPORT_LUMBRIDGE)) give(player, ITEM.REPORT_LUMBRIDGE); })];

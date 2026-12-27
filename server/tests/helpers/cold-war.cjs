@@ -15,6 +15,8 @@ async function setup() {
     [2656, 10423], [2650, 10384], [2643, 4033], [2635, 4055], [2630, 4013], [2650, 4040], [2655, 4070], [3222, 3218]], { definitions: true });
 }
 
+const HEADS = new Set([(231 << 16) | 2, (217 << 16) | 2]);
+
 function actor(t, { stage, tile, suit = false, carry = [], attributes = {}, done = ["between_a_rock", "enlightened_journey"] }) {
   const f = h.actor(t, { stage, at: tile, done, attributes: { "cold-war:save-version": 2, "cold-war:greeting": "4,1,6", "cold-war:kgp": 1, ...attributes } });
   for (const [key, value] of Object.entries(attributes)) f.player.setAttribute(key, value);
@@ -28,6 +30,21 @@ function actor(t, { stage, tile, suit = false, carry = [], attributes = {}, done
   h.PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername(), isNewAccount: false });
   h.PM.emitCustomEvent("gravestones:met-death", { player: f.player });
   h.ticks(f, 2);
+  f.boxes = [];
+  const sender = f.player.getPacketSender(), send = sender.sendInterfaceAnimation.bind(sender);
+  sender.sendInterfaceAnimation = (component, animation) => {
+    if (HEADS.has(component)) {
+      const line = h.shown(f);
+      f.boxes.push([line.who === "PLAYER" ? "player" : line.who, animation, line.text]);
+    }
+    return send(component, animation);
+  };
+  const head = sender.sendNpcHeadOnInterface.bind(sender);
+  f.heads = [];
+  sender.sendNpcHeadOnInterface = (id, component) => {
+    f.heads.push(id);
+    return head(id, component);
+  };
   if (suit) f.dress = tile;
   return f;
 }
@@ -39,6 +56,7 @@ async function dress(f) {
   await h.talk(f, larry, 3);
   for (let i = 0; i < 30 && player.getNpcTransformationId() !== PENGUIN; i++) h.shown(f) ? await h.continueLine(f) : h.tick(f);
   assert.equal(player.getNpcTransformationId(), PENGUIN);
+  f.boxes.length = 0;
 }
 const EMOTES = [4, 1, 6];
 /** Plays a talk to its end: every Continue, `picks` for its menus and the greeting on the emote tab when it is asked for. */
@@ -57,17 +75,18 @@ async function play(f, start, picks = []) {
       await h.dispatch(f, { type: "widget_action", widgetId: (223 << 16) | child, groupId: 223, childId: child, buttonNum: 1, opId: 1, slot: -1 });
     } else h.tick(f);
   }
+  return f.boxes;
 }
 const npc = (id, [x, y, z], clickType = 1) => (f) => h.talk(f, h.spawn(f, id, [x + 1, y, z]), clickType);
 const LAP = { "cold-war:penguin-lap-state": 3 };
 
 const PLAYED = {
   "the start": { stage: 0, tile: ZOO, start: npc(827, ZOO), picks: ["Yes."] },
-  "off to the iceberg": { stage: 5, tile: ZOO, carry: [[8778, 10], [1539, 10], [2347, 1]], start: npc(827, ZOO), picks: ["Yes, I have all the materials.", "No"] },
+  "off to the iceberg": { stage: 5, tile: ZOO, carry: [[8778, 10], [1539, 10], [2347, 1]], start: npc(827, ZOO), picks: ["Yes, I have all the materials.", "No"], last: "No." },
   "the observation": { stage: 10, tile: ICEBERG, attributes: { "cold-war:hide": 2 }, start: npc(829, ICEBERG) },
   "the plan": { stage: 15, tile: ICEBERG, start: npc(829, ICEBERG), picks: ["That's crazy!"] },
   "the book": { stage: 20, tile: [2706, 3734, 0], start: npc(828, [2706, 3734, 0]) },
-  "the suit shown": { stage: 25, tile: ZOO, carry: [[SUIT, 1]], start: npc(827, ZOO), picks: ["Yes, I have it.", "Yes"] },
+  "the suit shown": { stage: 25, tile: ZOO, carry: [[SUIT, 1]], start: npc(827, ZOO), picks: ["Yes, I have it.", "Yes"], story: true },
   "the destroyed hide": { stage: 30, tile: ICEBERG, start: npc(829, ICEBERG), picks: ["It looks like a warning message to keep us away.", "Yes"] },
   "the zoo greeting": { stage: 35, tile: ZOO, suit: true, start: npc(845, ZOO) },
   "Larry's warning": { stage: 45, tile: ZOO, suit: true, start: npc(827, ZOO) },
@@ -78,7 +97,7 @@ const PLAYED = {
   "the walrus": { stage: 55, tile: FARM, suit: true, start: npc(731, FARM, 3) },
   "Fred": { stage: 60, tile: [3189, 3274, 0], start: npc(732, [3189, 3274, 0]), picks: ["I need to talk to you about penguins.", "Bully Fred"] },
   "the sheep's report": { stage: 65, tile: FARM, suit: true, start: npc(731, FARM, 3), picks: ["The Farmer is harmless."] },
-  "the outpost found": { stage: 70, tile: FARM, attributes: { "cold-war:farmer": 1 }, start: npc(1980, FARM), picks: ["No"] },
+  "the outpost found": { stage: 70, tile: FARM, attributes: { "cold-war:farmer": 1 }, start: npc(1980, FARM), picks: ["No"], last: "No." },
   "the entrance guard": { stage: 70, tile: ICEBERG, suit: true, start: npc(841, ICEBERG) },
   "Noodle": { stage: 75, tile: ICEBERG, suit: true, start: npc(844, ICEBERG) },
   "Noodle's trade": { stage: 80, tile: ICEBERG, suit: true, carry: [[1939, 1], [314, 5]], start: npc(844, ICEBERG), picks: ["Yeah, I got it."] },
@@ -101,6 +120,8 @@ async function ready(t, how) {
     f.player.moveTo(new h.core.Location(...how.move));
     h.ticks(f, 2);
   }
+  f.boxes.length = 0;
+  f.heads.length = 0;
   return f;
 }
 

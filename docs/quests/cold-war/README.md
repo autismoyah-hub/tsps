@@ -46,7 +46,19 @@ in `cold-war-playthrough.test.cjs`.
 - **open** Pax's prisoner lands on 2643,10426 in A and B, both public; ours stays 2645,10424, from the older capture. Not settled.
 - **open** Live has the player on a ship of their own while the boat sails; ours waits on the quay behind the journey's window. The
   trip to Rellekka lands ten ticks after the fade in C, nine here and in the older capture.
-- **open** The talks' recorded words and heads, the suit, the greeting and Larry's teleport back to the zoo also differ from A, B and C.
+- **fixed** Larry offers his teleport from the iceberg to a player who came by boat, and "Tuxedo-time" is always "Penguin time!"
+  (A t1553-1570, C t4847-4867). Whether he has teleported them is not saved: after a login he offers it again (ours).
+- **fixed** A greeting is over once the sheep has wandered five tiles off (C t5186-5191, B t1490-1495).
+- **fixed** The zoo penguin's mission report could not be read (A t1721).
+- **fixed** The talks' recorded chat heads (the penguins' own among them) and a dozen lines' words, checked by
+  `cold-war-talks.test.cjs`; see "Not recorded" for the rest.
+- **open** How far Larry's spell reaches: rsprox.com `14ba9173e24f45968c4b0b0e266bf08c` loses it 9 tiles south of him, C keeps it 16
+  tiles west. Ours stays 20.
+- **open** The Army Commander's shouts to his troops (A t3263, B t2963-3213) belong in the generated NPC chatter.
+
+**Not recorded** (no public recording): the talks' other answers, which keep the Wiki's words and the default head, among them "Warn
+Fred", Fred the enemy, Larry's story of the shrinking spell, the materials he misses and Noodle's lost items; reading the other two
+mission reports; a female player's debriefing.
 
 The second group is from the reviews of PR 8307, checked by `server/tests/cold-war-play.test.cjs` (real
 players, every plugin), not replayed in the client.

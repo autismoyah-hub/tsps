@@ -4,6 +4,7 @@
  * - Ids: the cache's NPCs, items, locs, seqs, spot anims and interfaces;
  * - State: live's stage values (varbit 3293, 0-135 in steps of five) and the side varbits, the saved attributes and
  *   the one-time move of a save from the old stage numbering;
+ * - Lines (with data/lines.json): the talks' recorded words, boxes and heads;
  * - Journal (with data/journal.json): the quest journal's lines as live writes them;
  * - Guard: whether a talk may still go on, its player there and no other box or window in its place;
  * - Talk: every conversation; Scenes: the boats, Larry's teleports, the observation, the bards, Pescaling Pax, the
@@ -19,6 +20,7 @@ const createIds = require("../coldwar/Ids.ColdWar");
 const { createState, STAGE, VARP_STAGE, VARBIT, ATTRIBUTE } = require("../coldwar/State.ColdWar");
 const { buildJournal } = require("../coldwar/Journal.ColdWar");
 const createGuard = require("../coldwar/Guard.ColdWar");
+const { setLine } = require("../coldwar/Lines.ColdWar");
 const createScenes = require("../coldwar/Scenes.ColdWar");
 const createSuit = require("../coldwar/Suit.ColdWar");
 const createInstruments = require("../coldwar/Instruments.ColdWar");
@@ -114,6 +116,7 @@ module.exports = function registerColdWarQuest(api) {
   api.onCanEquip(suit.equip);
   api.onNpcDialogueCondition(talk.answerCondition);
   talks.listen("npc-dialogue:action", talk.handleAction);
+  talks.listen("npc-dialogue:line", setLine);
   talks.holdAll();
   holdSceneClicks(api, scenes.isHeld);
   api.onCustomEvent("quest:stage-changed", stageChanged);

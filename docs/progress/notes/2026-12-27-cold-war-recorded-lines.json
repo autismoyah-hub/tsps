@@ -1,0 +1,8 @@
+{
+  "item": "Quests/Cold War",
+  "note": "2026-12-27, branch review/cold-war-part2-r1: Every line a public recording has gets its words, boxes and chat head; the others keep the Wiki's words and the default head (rsprox.com 300c2e36841f43ea9c1ae44288bc0a0e, 93016b8ba75f4a3390e0351f3ffc9e04, 6ea42b7da4a64bd783eba09f208e19a3, 759e19c9f07b42fc8f25efd18449a23f, cbfedddaedcd4addad12a6a7c154649a, 1944bd989e1e4edc8bfbdd29ed807a3b, 8e5832df435540ae96b9aac79453524e, normal worlds). Twenty-nine recorded talks are replayed box by box. Task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/quests/coldwar/data/lines.json",
+    "server/tests/cold-war-talks.test.cjs"
+  ]
+}
