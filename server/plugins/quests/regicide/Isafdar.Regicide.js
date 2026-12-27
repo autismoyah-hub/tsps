@@ -4,10 +4,13 @@
  * - The Well of Voyage (4004): regicide_down_well, the minimap off, a messagebox with no continue, the
  *   portal overlay (634, script 2893) and tob_transition_card (t1030); busy and the player at
  *   (2343,9622,0) the tick after; the minimap back and the overlay's removal script (2894) the next; the
- *   overlay closed and the box again with its continue (t1033).
+ *   overlay closed and the box again with its continue (t1033). The well there (4005) plays the same back to
+ *   the temple at (2010,4712,1) (rsprox.net 2968 t2856-t2859, t3976-t3979).
  * - The cave exit (4007): "You exit the cave..." with no continue, busy, human_longcrawl, a fade to black
  *   and climbing_loop x4 (t1052); the player at (2312,3216,0) facing west two ticks on; the fade back and
- *   the box with its continue two ticks after that (t1056).
+ *   the box with its continue two ticks after that (t1056). The way in (4006) plays the same with "You enter
+ *   the cave..." to (2314,9624,0), facing east (rsprox.net 2968 t2557-t2561, t2836-t2840).
+ *   Busy, and the cave's fade, last until that box is gone (rsprox.com 8085 t2114, t2143).
  * - Idris (stage 2): he appears two tiles north-east of the player near the exit and walks up (t1087); his
  *   two lines (t1089, t1092); as the second is continued Essyllt and Morvran appear and shoot him
  *   (spotanim 250, human_bow, crystal_bow2, projectile 249: t1095), 28 and 23 land (t1096), he dies
@@ -41,12 +44,14 @@
  */
 const agilityWaived = require("../../skills/AgilityWaiver");
 const ObstacleRunner = require("../../skills/agility/ObstacleRunner.Agility");
-const { died } = require("../../world/Landing");
 
 const TILE = Object.freeze({
   WELL_LANDING: [2343, 9622, 0], // t1031
+  WELL_RETURN: [2010, 4712, 1], // rsprox.net 2968 t2857, t3977
   EXIT_LANDING: [2312, 3216, 0], // t1054
   EXIT_FACE: [2311, 3216],
+  ENTRANCE_LANDING: [2314, 9624, 0], // rsprox.net 2968 t2559, t2838
+  ENTRANCE_FACE: [2315, 9624], // angle 1536
   GUARD: [2229, 3146, 0], // t1696
   PIT: [2314, 9657, 0], // t1517
 });
@@ -108,15 +113,20 @@ function register(api, common, talk) {
   const stage = (player) => common.stage(player);
   const agility = (player) => player.getSkillManager().getCurrentLevel(Skill.AGILITY);
   const xy = (location) => [location.x ?? location.getX(), location.y ?? location.getY(), location.z ?? location.getZ?.() ?? 0];
-  function journey(player, text) {
-    const owner = {}, sender = player.getPacketSender();
+  /**
+   * The box of a scene under way, with no continue. `close` takes down that box alone; `settle` puts the box with a continue in
+   * its place, or goes straight on to `done` when the player has something else open by then.
+   */
+  function heldStatement(player) {
+    const sender = player.getPacketSender(), owner = Object.freeze({});
     return {
-      show: () => {
-        if (common.guard.clear(player)) sender.withChatboxOwner(owner, () => StatementDialogue.send(player, text, false));
-      },
-      settle: () => {
-        if (common.guard.room(player, owner)) common.mesbox(player, text);
-        else common.guard.close(player, owner);
+      show: (text) => sender.withChatboxOwner(owner, () => StatementDialogue.send(player, text, false)),
+      close: () => common.guard.close(player, owner),
+      settle: (text, done) => {
+        if (common.guard.room(player, owner)) return common.mesbox(player, text, done);
+        common.guard.close(player, owner);
+        // The scene's own end is still to come in this tick, and busy goes only after it.
+        common.later(player, 1, () => done(player));
       },
     };
   }
@@ -125,54 +135,84 @@ function register(api, common, talk) {
   // ---- the well and the cave exit ------------------------------------------------------------
   const WELL_TEXT = "You journey through the Well of Voyage.";
   const EXIT_TEXT = "You exit the cave...";
+  const ENTER_TEXT = "You enter the cave...";
 
-  function travelWell(player) {
-    const box = journey(player, WELL_TEXT);
-    let portal;
+  /** Down a well (4004) or back up through the other one (4005): the same scene both ways. */
+  function travelWell(player, landing) {
     const sender = player.getPacketSender();
-    common.later(player, 1, () => {
-      if (stage(player) >= STAGE.STARTED) common.setFlag(player, "DOWN_WELL");
-      common.minimap(player, true);
-      box.show();
-      portal = sender.mountSubInterface(ATMOSPHERE_UID, PORTAL.OVERLAY, 1, { postScripts: [{
-        scriptId: PORTAL.OPEN_SCRIPT,
-        args: [(PORTAL.OVERLAY << 16) | 1, (PORTAL.OVERLAY << 16) | 2, PORTAL.MODEL, PORTAL.COLOUR, -1, -1],
-      }] });
-      common.sound(player, SOUND.tob_transition_card);
-    });
-    common.later(player, 2, () => {
-      common.busy(player, true);
-      if (!died(player)) common.moveTo(player, TILE.WELL_LANDING);
-    });
-    common.later(player, 3, () => {
+    let portal;
+    const tidy = () => {
       common.minimap(player, false);
-      sender.sendClientScript(PORTAL.REMOVE_SCRIPT, (PORTAL.OVERLAY << 16) | 1, (PORTAL.OVERLAY << 16) | 2, -1, -1);
-    });
-    common.later(player, 4, () => {
       if (portal) sender.closeSubInterfaceMount(portal);
-      common.busy(player, false);
-      box.settle();
-    });
+    };
+    const journey = heldStatement(player);
+    let release = null;
+    common.run(player, [
+      { wait: 1 },
+      { run: () => {
+        common.setFlag(player, "DOWN_WELL");
+        common.minimap(player, true);
+        journey.show(WELL_TEXT);
+        portal = sender.mountSubInterface(ATMOSPHERE_UID, PORTAL.OVERLAY, 1, { postScripts: [{
+          scriptId: PORTAL.OPEN_SCRIPT,
+          args: [(PORTAL.OVERLAY << 16) | 1, (PORTAL.OVERLAY << 16) | 2, PORTAL.MODEL, PORTAL.COLOUR, -1, -1],
+        }] });
+        common.sound(player, SOUND.tob_transition_card);
+      } },
+      { wait: 1 },
+      { run: () => { release = common.holdBusy(player, () => true); } },
+      { tele: landing },
+      { wait: 1 },
+      { run: () => {
+        common.minimap(player, false);
+        sender.sendClientScript(PORTAL.REMOVE_SCRIPT, (PORTAL.OVERLAY << 16) | 1, (PORTAL.OVERLAY << 16) | 2, -1, -1);
+      } },
+      { wait: 1 },
+      { run: () => {
+        if (portal) sender.closeSubInterfaceMount(portal);
+        journey.settle(WELL_TEXT, release);
+      } },
+    ], { keepAnimation: true, onFinish: (completed) => {
+      if (completed) return;
+      tidy();
+      journey.close();
+      release?.();
+    } });
   }
 
-  function leaveCave(player) {
-    const box = journey(player, EXIT_TEXT);
-    box.show();
+  /** Through the cave mouth, out (4007) or in (4006): the crawl behind a fade. */
+  function crawl(player, { text, landing, face }) {
+    const journey = heldStatement(player);
+    let release = null, fade;
+    const closeFade = () => { if (fade) player.getPacketSender().closeSubInterfaceMount(fade); };
     common.run(player, [
+      { run: () => {
+        release = common.holdBusy(player, () => true);
+        journey.show(text);
+      } },
       { anim: SEQ.LONGCRAWL },
-      { run: () => common.fade(player, FADE.TO_BLACK) },
+      { run: () => { fade = common.fade(player, FADE.TO_BLACK); } },
       { sound: SOUND.climbing_loop, loops: 4, delay: 4 },
       { wait: 2 },
-      { tele: TILE.EXIT_LANDING },
-      { face: TILE.EXIT_FACE },
+      { tele: landing },
+      { face },
       { wait: 2 },
       { run: () => {
-        common.fade(player, FADE.FROM_BLACK, { close: 2 });
-        box.settle();
-        common.later(player, IDRIS_DELAY, () => meetIdris(player));
+        fade = common.fade(player, FADE.FROM_BLACK);
+        journey.settle(text, () => {
+          closeFade();
+          release();
+        });
       } },
-    ], { busyVarbit: true });
+    ], { onFinish: (completed) => {
+      if (completed) return;
+      closeFade();
+      journey.close();
+      release?.();
+    } });
   }
+  const leaveCave = (player) => crawl(player, { text: EXIT_TEXT, landing: TILE.EXIT_LANDING, face: TILE.EXIT_FACE });
+  const enterCave = (player) => crawl(player, { text: ENTER_TEXT, landing: TILE.ENTRANCE_LANDING, face: TILE.ENTRANCE_FACE });
 
   // ---- Idris, Morvran and Essyllt ------------------------------------------------------------
   /** player -> { idris, essyllt, morvran } spawned for them. */
@@ -729,6 +769,14 @@ function register(api, common, talk) {
     common.moveTo(player, [pos.getX(), sourceY < location.y ? location.y + 2 : location.y - 2, pos.getZ()]);
   }
 
+  /** The ways between Iban's temple and Isafdar. */
+  const WAYS = new Map([
+    [LOC.WELL, (player) => travelWell(player, TILE.WELL_LANDING)],
+    [LOC.WELL_BACK, (player) => travelWell(player, TILE.WELL_RETURN)],
+    [LOC.CAVE_EXIT, leaveCave],
+    [LOC.CAVE_ENTRANCE, enterCave],
+  ]);
+
   // ---- routing --------------------------------------------------------------------------------
   function objectRoute(event) {
     if (event.objectId === TRIPWIRE_POST) { routeToWireEnd(event); return; }
@@ -760,16 +808,11 @@ function register(api, common, talk) {
     // Isafdar's trees (regicide_tree_*): Chop down answers nothing at all (t1136-t1143, t1392, t4221; no axe
     // message either). Ours: the same with an axe, which the capture did not hold.
     if (ISAFDAR_TREES.has(objectId) && option === "chop down") { event.handled = true; return; }
-    if (objectId === LOC.WELL) {
+    const way = WAYS.get(objectId);
+    if (way) {
       if (stage(player) < STAGE.STARTED) return;
       event.handled = true;
-      travelWell(player);
-      return;
-    }
-    if (objectId === LOC.CAVE_EXIT) {
-      if (stage(player) < STAGE.STARTED) return;
-      event.handled = true;
-      leaveCave(player);
+      way(player);
       return;
     }
     if (objectId === LOC.FOOTPRINTS) { event.handled = true; footprints(player); return; }

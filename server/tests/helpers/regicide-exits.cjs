@@ -7,7 +7,7 @@ const { CreationMenu } = require("../../dist/game/model/menu/CreationMenu");
 const BITS = "quest.regicide.varp329", HAD_TAR = 1 << 4, GIVEN_RABBIT = 1 << 3, DOWN_WELL = 1 << 1;
 const AT = { swamp: [2262, 3128, 0], still: [2928, 3212, 0], furnace: [2975, 3369, 0], catapult: [2183, 3188, 0], cave: [2311, 3216, 0],
   forest: [2234, 3149, 0], leaves: [2269, 3204, 0], sticks: [2238, 3182, 0], wire: [2220, 3152, 0], log: [2202, 3237, 0], pit: [2314, 9657, 0],
-  road: [2603, 3297, 0], footprints: [2240, 3149, 0], inCave: [2314, 9624, 0], lathas: [2580, 3292, 1], tent: [2314, 4550, 0], lumbridge: [3222, 3218, 0], varrock: [3213, 3424, 0] };
+  road: [2603, 3297, 0], footprints: [2240, 3149, 0], inCave: [2314, 9624, 0], up: [2009, 4713, 1], down: [2340, 9622, 0], lathas: [2580, 3292, 1], tent: [2314, 4550, 0], lumbridge: [3222, 3218, 0], varrock: [3213, 3424, 0] };
 const NPC = { LAZY_GUARD: 1114, IDRIS: 3414, ESSYLLT: 3415, MORVRAN: 3416, FOREST_GUARD: 639, MESSENGER: 3439, ARIANWYN: 3432, LATHAS: 9228 };
 const DEATH = 9855;
 const ITEM = { BARREL: 3216, TAR: 3220, NAPHTHA: 3221, FUSED: 3219, SULPHUR: 3209, SULPHUR_DUST: 3215, LIMESTONE: 3211, QUICKLIME: 3213, PESTLE: 233,
