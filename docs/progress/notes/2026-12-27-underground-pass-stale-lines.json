@@ -1,0 +1,40 @@
+{
+  "item": "Quests/Underground Pass",
+  "note": "2026-12-27, branch fix/underground-pass-rsprox-parity: a line, menu or hand-out box of the quest's talks ends when its player dies, casts a teleport, is moved or force-moved, when another feature's chatbox comes in its place or a window opens over it (a bank, a make menu, a prompt), so answering it gives no stage and no item; what came in its place stays open. A talk's end closes its own chatbox alone, and closes no bank opened over it: a Continue sent as one opens over King Lathas's last lines used to close it for the completion scroll, which now waits, as it already did without that Continue. The ordinary hand-ins are recorded (8034ff95 t3852, c8df92f4 t5875). Handling a stale reply is a local choice. None was found in the reviewed public windows. Checked by server/tests/underground-pass-stale-lines.test.cjs.",
+  "implementedIn": [
+    "server/tests/underground-pass-stale-lines.test.cjs"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-journal-rewards-and-completion",
+        "rsprox": [
+          {
+            "id": "rsprox.com:8034ff95a06a4edab1d5749a82a9639f",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-14",
+            "worldActivity": "normal world 661",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The hand-in's lines, stage 11, 5 Quest Points and the message on one tick (t3852), the railing taken, and the line after the scroll closes (t3854)."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/8034ff95a06a4edab1d5749a82a9639f/?from=3827&to=3857"
+          },
+          {
+            "id": "rsprox.com:c8df92f4cf4b4463ae64a527ce666da5",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-19",
+            "worldActivity": "normal world 620",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The same in a second run (t5875, t5877)."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/c8df92f4cf4b4463ae64a527ce666da5/?from=5853&to=5881"
+          }
+        ]
+      }
+    ]
+  }
+}
