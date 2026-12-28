@@ -19,7 +19,8 @@
             "qualifiesForTargetMode": true,
             "covered": [
               "Varbit 3293 from 0 to 45: 5 (t3519), 10 (t3607), 15 (t3663), 20 (t3723), 25 (t3778), 30 (t4764), 35 (t4847), 40 (t4948), 45 (t5014); 3294 at t3592, t3607 and t4764."
-            ]
+            ],
+            "excerptRef": "https://rsprox.com/recordings/6ea42b7da4a64bd783eba09f208e19a3/?from=3470&to=5014"
           },
           {
             "id": "rsprox.com:300c2e36841f43ea9c1ae44288bc0a0e",
@@ -30,7 +31,8 @@
             "qualifiesForTargetMode": true,
             "covered": [
               "Varbit 3293 from 25 to 135, every stage; 3298 at t1711 and t3232, 3299 at t2902, t3940 and t4174, 3310 at t3691 and t4174."
-            ]
+            ],
+            "excerptRef": "https://rsprox.com/recordings/300c2e36841f43ea9c1ae44288bc0a0e/?from=1481&to=4174"
           },
           {
             "id": "rsprox.com:93016b8ba75f4a3390e0351f3ffc9e04",
@@ -41,8 +43,18 @@
             "qualifiesForTargetMode": true,
             "covered": [
               "Varbit 3293 from stage 45 to 135."
-            ]
+            ],
+            "excerptRef": "https://rsprox.com/recordings/93016b8ba75f4a3390e0351f3ffc9e04/?from=1533&to=3915"
           }
+        ],
+        "state": "rsprox-partial",
+        "notes": "The stages are set on the recorded lines and steps.",
+        "removeUncovered": [
+          "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+        ],
+        "uncovered": [
+          "A player without the skill levels: no public recording; the refusal is the Wiki's.",
+          "Not built: varbits 3295, 3303, 3304 and 3309 as recorded (300c2e36 t1623, t2265-2289, t2889; 6ea42b7d t3569, t4851, t4931)."
         ]
       }
     ]

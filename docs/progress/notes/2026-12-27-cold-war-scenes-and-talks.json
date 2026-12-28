@@ -22,7 +22,8 @@
             "qualifiesForTargetMode": true,
             "covered": [
               "Pong, asked about the doors, leaves Ping his own lines."
-            ]
+            ],
+            "excerptRef": "https://rsprox.com/recordings/300c2e36841f43ea9c1ae44288bc0a0e/?from=3672&to=3745"
           },
           {
             "id": "rsprox.com:93016b8ba75f4a3390e0351f3ffc9e04",
@@ -33,11 +34,22 @@
             "qualifiesForTargetMode": true,
             "covered": [
               "Ping, asked, says Pong's lines too."
-            ]
+            ],
+            "excerptRef": "https://rsprox.com/recordings/93016b8ba75f4a3390e0351f3ffc9e04/?from=3387&to=3470"
           }
         ],
         "uncovered": [
-          "A talk or scene cut short by a move, a death, a logout or another window: no public recording; how it ends is ours."
+          "Not built: the recorded words of about a dozen lines and the recorded chat heads (300c2e36 t1471-4156, 6ea42b7d t3470-3794); the lines have the Wiki's words and the default head.",
+          "Not built: Larry's offer to teleport back from the iceberg (300c2e36 t1553-1559, 6ea42b7d t4847-4854), \"Tuxedo-time\" going straight into the suit (300c2e36 t1566) and the end of a greeting five tiles from its penguin (6ea42b7d t5186-5191).",
+          "Answers no public recording has: Warn Fred, Fred the enemy, missing materials, the lost book, Noodle's other questions and lost items, the Army Commander, the Zanaris cow and the talks between steps.",
+          "A talk or scene cut short by a move, a death, a logout or another window: no public recording; how it ends is ours.",
+          "Not sent: varbit 12393 (busy) while a talk is open."
+        ],
+        "state": "rsprox-partial",
+        "notes": "The order of the talks and what each gives follow the recordings; their words and heads were not all compared here.",
+        "removeUncovered": [
+          "Only this branch of one talk was compared. The quest's other conversations were not.",
+          "The quest stage change at the end of the talk is not in the ticks read."
         ]
       },
       {
@@ -91,7 +103,20 @@
         "uncovered": [
           "Ping speaks three ticks after ready. We choose to wait one tick from Continue to ready (300c2e36 3880/3881/3884, 93016b8b 3599/3600/3603). In e11421ff the wait is zero (3256/3256/3259).",
           "We count one tick for a map load at the bards, Pax, plans, breach and boat fade back. This is an approximation. Breach load/report/fall is 300c2e36 3517/3518/3519 and 93016b8b 3217/3218/3218. Both reports are +1. The pen fades back at 300c2e36 t4010 before the t4012 report.",
-          "Pescaling Pax's prisoner lands on 2643,10426 in two public recordings (300c2e36 t4010, 93016b8b t3733). Ours is 2645,10424, unchanged and not settled: the capture it came from is not public."
+          "Pescaling Pax's prisoner lands on 2643,10426 in two public recordings (300c2e36 t4010, 93016b8b t3733). Ours is 2645,10424, unchanged and not settled: the capture it came from is not public.",
+          "Not built: the spell fading over three held ticks and a logout in the suit (14ba9173 t0-38), and reading the zoo penguin's report (300c2e36 t1721).",
+          "How far Larry's spell reaches: 14ba9173 loses it 9 tiles south of him, others keep it 16 tiles west in the field; ours is 20 tiles.",
+          "The Army Commander's shouts at the course (300c2e36 t3263, 93016b8b t2963-3213) are not said.",
+          "The course camera resets after 16 ticks here as on main, versus six in 300c2e36 t3261-3267 and five in 93016b8b t2954-2959.",
+          "The chances of an icicle's fall and a slip are ours.",
+          "A talk or scene cut short by a move, a death, a logout or another window: no public recording; how it ends is ours.",
+          "Not sent: varbit 12393 (busy) through the steps and scenes.",
+          "rsprox.net 91, 1768 and 1858 have the suit but are Leagues V, revision 227, and were not decoded."
+        ],
+        "state": "rsprox-partial",
+        "notes": "Selected scene shots, sounds and movements. Main waited three ticks after the plans and zero before the second fall.",
+        "removeUncovered": [
+          "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
         ]
       },
       {
@@ -106,7 +131,8 @@
             "qualifiesForTargetMode": true,
             "covered": [
               "The war plans' sweep, the completion on its last shot (t4174) with cue 152 for 6,325 ms, the unwound suit at zoom 400, the reward lines in order, and the way back (t4177)."
-            ]
+            ],
+            "excerptRef": "https://rsprox.com/recordings/300c2e36841f43ea9c1ae44288bc0a0e/?from=4157&to=4182"
           },
           {
             "id": "rsprox.com:93016b8ba75f4a3390e0351f3ffc9e04",
@@ -117,8 +143,18 @@
             "qualifiesForTargetMode": true,
             "covered": [
               "The same, completed at t3915."
-            ]
+            ],
+            "excerptRef": "https://rsprox.com/recordings/93016b8ba75f4a3390e0351f3ffc9e04/?from=3899&to=3922"
           }
+        ],
+        "state": "rsprox-partial",
+        "notes": "As recorded: 1 Quest Point, access to the Iceberg, 5,000 Agility, 2,000 Crafting and 1,500 Construction XP; the player is back on the tile they talked to Larry from.",
+        "removeUncovered": [
+          "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+        ],
+        "uncovered": [
+          "The journal at the stages listed as ours in server/plugins/quests/coldwar/data/journal.json: no public recording opens it.",
+          "Not sent: scripts 5931 and 4871, and the rating prompt's own steps after the scroll closes."
         ]
       }
     ]

@@ -18,7 +18,8 @@
             "qualifiesForTargetMode": true,
             "covered": [
               "The boat from the zoo (t1485-1503), the crushers (t3278-3289), two breaches (t3509-3525, t3755-3771), the bards (t3869-3940), the blast door (t3951-3957), Pescaling Pax (t3978-4010), the pen door (t4048) and the chasm (t4069-4072)."
-            ]
+            ],
+            "excerptRef": "https://rsprox.com/recordings/300c2e36841f43ea9c1ae44288bc0a0e/?from=1485&to=4072"
           },
           {
             "id": "rsprox.com:93016b8ba75f4a3390e0351f3ffc9e04",
@@ -29,12 +30,15 @@
             "qualifiesForTargetMode": true,
             "covered": [
               "The crushers (t2970-2981), a breach (t3209-3224), the bards (t3588-3663), the blast door (t3674-3680), Pescaling Pax (t3702-3733) and the chasm (t3809-3812)."
-            ]
+            ],
+            "excerptRef": "https://rsprox.com/recordings/93016b8ba75f4a3390e0351f3ffc9e04/?from=2970&to=3812"
           }
         ],
         "uncovered": [
           "Our choices (no public recording): retry with room at stage 40, replace a missing zoo report at 45-90, preserve replacement windows, finish a crusher return after the last swimmer leaves and resume swimming on login without resetting an active cycle. The 50% crusher draw and equal weights for the two stories are estimates."
-        ]
+        ],
+        "state": "rsprox-partial",
+        "notes": "The crushers jump with sound 3356 and return silently two ticks later. Restarting an idle cycle on login is a server choice."
       }
     ]
   }

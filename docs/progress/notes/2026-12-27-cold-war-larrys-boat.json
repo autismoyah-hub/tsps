@@ -18,9 +18,12 @@
             "qualifiesForTargetMode": true,
             "covered": [
               "Larry's story as the boat leaves the zoo with the suit shown."
-            ]
+            ],
+            "excerptRef": "https://rsprox.com/recordings/6ea42b7da4a64bd783eba09f208e19a3/?from=4768&to=4786"
           }
-        ]
+        ],
+        "state": "rsprox-partial",
+        "notes": "Larry offers two crossing stories. Their relative frequency is unknown."
       },
       {
         "id": "implement-objectives-and-world-interactions",
@@ -34,7 +37,8 @@
             "qualifiesForTargetMode": true,
             "covered": [
               "Larry's teleport to the iceberg, the bird hide (t3585-3607), the observation (t3633-3666) and the boat to Rellekka (3729/3739/3740) and outward (4776/4785/4786), fade/rebuild/close."
-            ]
+            ],
+            "excerptRef": "https://rsprox.com/recordings/6ea42b7da4a64bd783eba09f208e19a3/?from=3568&to=4786"
           },
           {
             "id": "rsprox.com:300c2e36841f43ea9c1ae44288bc0a0e",
@@ -56,7 +60,8 @@
             "qualifiesForTargetMode": true,
             "covered": [
               "Return boat: fade t3110, ship t3112, landing t3120, close with fade back t3122."
-            ]
+            ],
+            "excerptRef": "https://rsprox.com/recordings/759e19c9f07b42fc8f25efd18449a23f/?from=3110&to=3123"
           },
           {
             "id": "rsprox.com:cbfedddaedcd4addad12a6a7c154649a",
@@ -67,7 +72,8 @@
             "qualifiesForTargetMode": true,
             "covered": [
               "Return boat: fade t3955, ship t3957, landing t3965, close with fade back t3966."
-            ]
+            ],
+            "excerptRef": "https://rsprox.com/recordings/cbfedddaedcd4addad12a6a7c154649a/?from=3955&to=3967"
           },
           {
             "id": "rsprox.com:c0a924cec04b419b8344e906056e04b3",
@@ -78,7 +84,8 @@
             "qualifiesForTargetMode": true,
             "covered": [
               "Return boat: fade t5455, ship t5457, landing t5465, close with fade back t5468."
-            ]
+            ],
+            "excerptRef": "https://rsprox.com/recordings/c0a924cec04b419b8344e906056e04b3/?from=5455&to=5469"
           },
           {
             "id": "rsprox.com:e5bc92cb877b48a2b8a73dcc9d8ae19a",
@@ -89,7 +96,8 @@
             "qualifiesForTargetMode": true,
             "covered": [
               "Return boat: fade t24418, ship t24420, landing t24428, close with fade back t24430."
-            ]
+            ],
+            "excerptRef": "https://rsprox.com/recordings/e5bc92cb877b48a2b8a73dcc9d8ae19a/?from=24418&to=24431"
           },
           {
             "id": "rsprox.com:634c34be58e144b9bae1241f926405aa",
@@ -100,7 +108,8 @@
             "qualifiesForTargetMode": true,
             "covered": [
               "Outward boat: fade t168, ship t170, landing t177, close with fade back t180."
-            ]
+            ],
+            "excerptRef": "https://rsprox.com/recordings/634c34be58e144b9bae1241f926405aa/?from=168&to=181"
           },
           {
             "id": "rsprox.com:e3402f259a444d17a8e680b2d64969c1",
@@ -111,12 +120,15 @@
             "qualifiesForTargetMode": true,
             "covered": [
               "Outward boat: fade t166, ship t168, landing t175, close with fade back t178."
-            ]
+            ],
+            "excerptRef": "https://rsprox.com/recordings/e3402f259a444d17a8e680b2d64969c1/?from=166&to=179"
           }
         ],
         "uncovered": [
           "The player waits on the quay instead of a private ship. Window 505 closes with fade back at +1 after landing here, versus +1 to +3 recorded. Exact facing resets, Larry hiding, side tabs, HUD and modal scripts, ambient stops and area music restart timing remain open."
-        ]
+        ],
+        "state": "rsprox-partial",
+        "notes": "The boat opens 505 at +2 with song 147, jingle 171 and model 5735 or 5736. It lands at +9 outward and +10 returning. Main landed and closed at +9 both ways and faded back at +12."
       }
     ]
   }
