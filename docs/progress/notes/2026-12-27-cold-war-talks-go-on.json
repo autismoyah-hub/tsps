@@ -1,0 +1,50 @@
+{
+  "item": "Quests/Cold War",
+  "note": "2026-12-27, branch fix/cold-war-rsprox-parity: A talk broken off after the zoo penguin's greeting (stage 40) or after the three reports are handed in (stage 95) is had again from there; both left the player with nobody to go on with, also after a login. Ours: no public recording breaks these talks off. Normal stage progression only, not interruption or full-pack behaviour (rsprox.com 6ea42b7da4a64bd783eba09f208e19a3, 300c2e36841f43ea9c1ae44288bc0a0e, 93016b8ba75f4a3390e0351f3ffc9e04). Task statuses unchanged.",
+  "implementedIn": [
+    "server/tests/cold-war-exits.test.cjs",
+    "server/tests/cold-war-playthrough.test.cjs"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "register-quest-state-and-requirements",
+        "rsprox": [
+          {
+            "id": "rsprox.com:6ea42b7da4a64bd783eba09f208e19a3",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-25",
+            "worldActivity": "normal world 343",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Varbit 3293 from 0 to 45: 5 (t3519), 10 (t3607), 15 (t3663), 20 (t3723), 25 (t3778), 30 (t4764), 35 (t4847), 40 (t4948), 45 (t5014); 3294 at t3592, t3607 and t4764."
+            ]
+          },
+          {
+            "id": "rsprox.com:300c2e36841f43ea9c1ae44288bc0a0e",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-21",
+            "worldActivity": "normal world 334",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Varbit 3293 from 25 to 135, every stage; 3298 at t1711 and t3232, 3299 at t2902, t3940 and t4174, 3310 at t3691 and t4174."
+            ]
+          },
+          {
+            "id": "rsprox.com:93016b8ba75f4a3390e0351f3ffc9e04",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-26",
+            "worldActivity": "normal world 407",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Varbit 3293 from stage 45 to 135."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
