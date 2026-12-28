@@ -301,11 +301,11 @@ function save(f) {
   return JSON.stringify(PlayerSave.fromPlayer(f.player), codec.replacer.bind(codec));
 }
 
-function reload(t, data) {
+function reload(t, data, settle = 3) {
   const g = h.actor(t, { at: ZOO });
   codec.hydratePlayerSave(JSON.parse(data, codec.reviver.bind(codec))).applyToPlayer(g.player);
   h.PM.emitPlayerLogin({ player: g.player, username: g.player.getUsername(), isNewAccount: false });
-  h.ticks(g, 3);
+  h.ticks(g, settle);
   assertFree(g, "after login");
   return g;
 }
@@ -375,3 +375,87 @@ for (const [route, tile, id, x, y, duration, dest] of [
     });
   });
 }
+
+test("the last swimmer leaves on either tick of a jump, and the next swimmer gets a fresh cycle", async (t) => {
+  const { Location, ForceMovement, ForceMovementTask, TaskManager } = h.core;
+  const shore = await ready(t, { stage: 100, tile: [2630, 4057, 1] });
+  const crusher = h.spawn(shore, 856, [2633, 4053, 0]);
+  const row = () => crusher.getLocation().getY();
+  t.mock.method(Math, "random", () => 0.9);
+  const enter = async (scope) => {
+    const f = await ready(scope, { stage: 100, tile: ICEBERG, suit: true, move: [2637, 4055, 1] });
+    await h.dispatch(f, { type: "move", worldX: 2637, worldY: 4054, modifierFlags: 0, run: false });
+    for (let i = 0; i < 6 && f.player.getLocation().getZ() !== 0; i++) h.tick(f);
+    assert.equal(f.player.getLocation().getZ(), 0);
+    return f;
+  };
+  const sample = (f) => Array.from({ length: 6 }, () => { h.tick(f); return row(); });
+
+  await t.test("an in-pool login joins another swimmer without resetting the jump", async (scope) => {
+    const waiting = await enter(scope);
+    const f = await enter(scope);
+    for (let i = 0; i < 4 && row() !== 4053; i++) h.tick(f);
+    for (let i = 0; i < 4 && row() === 4053; i++) h.tick(f);
+    assert.equal(row(), 4054);
+    const back = reload(scope, save(f), 0);
+    const rows = sample(waiting);
+    assert.deepEqual(rows, [4054, 4053, 4053, 4054, 4054, 4053]);
+    assert.deepEqual(back.player.getRenderAnimations(), waiting.player.getRenderAnimations());
+    assert.equal(back.player.getRenderAnimations()[0], 5688);
+  });
+  h.ticks(shore, 4);
+
+  const exits = {
+    ...AWAY,
+    logout: (f) => save(f),
+    walk: (f) => f.connection.dispatch([{ type: "move", worldX: 2629, worldY: 4057, modifierFlags: 0, run: false }]),
+    forced: (f) => {
+      TaskManager.submit(new ForceMovementTask(f.player, 1, new ForceMovement(f.player.getLocation().clone(), new Location(0, 4, 0), 0, 30, 2, -1)));
+    },
+    shutdown: () => h.PM.emitServerShutdown({}),
+  };
+  for (const [way, leave] of Object.entries(exits)) for (const tick of [0, 1]) await each(async (scope) => {
+    const label = `${way} +${tick}`;
+    assert.equal(row(), 4053, label);
+    const f = await enter(scope);
+    readyToTeleport(f);
+    f.player.setAttribute("account:onboarded", true);
+    for (let i = 0; i < 6 && row() === 4053; i++) h.tick(f);
+    assert.equal(row(), 4054, label);
+    h.ticks(f, tick);
+    const xp = f.player.getSkillManager().getExperience(h.core.Skill.AGILITY);
+    const data = await leave(f);
+    for (let i = tick; i < 2; i++) {
+      assert.equal(row(), 4054, label);
+      h.tick(way === "logout" ? shore : f);
+    }
+    assert.equal(row(), 4053, label);
+    if (way === "shutdown") {
+      h.ticks(f, 2);
+      assert.equal(row(), 4054, label);
+      await exits.walk(f);
+    }
+    h.ticks(way === "logout" ? shore : f, 24);
+    if (way === "walk" || way === "shutdown") {
+      assert.equal(f.player.getAttribute("cold-war:penguin-lap-state"), 1, label);
+    }
+    if (way !== "logout") {
+      const at = f.player.getLocation();
+      assert.ok(at.getZ() !== 0 || at.getY() > 4058 || at.getY() < 4052, label);
+    }
+    assert.equal(row(), 4053, label);
+    if (way === "logout") {
+      const back = reload(scope, data, 0);
+      assert.deepEqual(sample(back), [4054, 4054, 4053, 4053, 4054, 4054], label);
+      assert.deepEqual(back.player.getRenderAnimations(), [5688, 5689, 5689, 5689, 5689, 5689, 5689]);
+      assert.equal(h.stage(back), 100);
+      assert.equal(back.player.getPacketSender().getVarbit(3305), 0);
+      assert.equal(back.player.getSkillManager().getExperience(h.core.Skill.AGILITY), xp);
+      await exits.walk(back);
+      h.ticks(back, 14);
+      assert.equal(back.player.getLocation().getZ(), 1);
+      assert.equal(back.player.getRenderAnimations(), null);
+      assert.equal(back.player.getAttribute("cold-war:penguin-lap-state"), 1);
+    }
+  });
+});

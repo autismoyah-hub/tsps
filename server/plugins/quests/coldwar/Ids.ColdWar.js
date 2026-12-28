@@ -147,6 +147,7 @@ module.exports = function createIds(core) {
     SLIP: 3371, // peng_slip_snow
     SLED_JUMP: 3370, // peng_sled_jump
     SLED_FORWARD: 3369, // peng_sled_forward
+    BLOCK_MOVE: 3356, // peng_block_move, each crusher's jump
     HAMMERING: 2104, // hammering_3, the bird hide's frame
     DIG: 1470, // digspade, the snow over it
     SMOKEPUFF: 1930, // smokepuff, the breach's guard
