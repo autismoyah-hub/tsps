@@ -134,6 +134,16 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
     else scenes.teleport(event.player, scenes.ICEBERG);
   }
 
+  /** What Larry says as they board, one of his stories (rsprox.com 300c2e36 t1488, 6ea42b7d t4772). */
+  const BOAT_STORIES = [
+    "On the way I'll tell you the 42 ways penguins can torture you using a feather...",
+    "On the way I'll tell you how I learned to teleport. Well, this one time I got stuck in a wall...",
+  ];
+  const boatTrip = () => [
+    { type: "line", speaker: "Larry", text: BOAT_STORIES[Math.floor(Math.random() * BOAT_STORIES.length)] },
+    trip((player) => scenes.sail(player, true)),
+  ];
+
   const icebergPrompt = (event, prompt, onYes) => menu(prompt, [
     { text: "Yes", steps: [trip((player) => { onYes?.(player); toIceberg(event); })] },
     { text: "No", steps: [playerSays("No.")] },
@@ -259,10 +269,7 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
     ] };
     const options = [];
     if (place === "rellekka") {
-      options.push({ text: "I'd like to travel to the iceberg.", steps: [
-        npcSays("On the way I'll tell you how I learned to teleport. Well, this one time I got stuck in a wall..."),
-        trip(() => scenes.sail(player, true)),
-      ] });
+      options.push({ text: "I'd like to travel to the iceberg.", steps: boatTrip() });
     } else {
       options.push(penguins);
       if (place === "iceberg") options.push({ text: "I'd like to travel to Rellekka.", steps: [trip(() => scenes.sail(player, false))] });
@@ -375,7 +382,11 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
         }), step];
       }
       if (step.type === "choice" && step.prompt === "Do you want to go to the iceberg?") {
-        return away ? [icebergPrompt(event, "Do you want to go to the iceberg?")] : [];
+        // By boat, from the zoo as well (300c2e36 t1485-1501, 6ea42b7d t4768-4785).
+        return away ? [menu(step.prompt, [
+          { text: "Yes", steps: boatTrip() },
+          { text: "No", steps: [playerSays("No.")] },
+        ])] : [];
       }
       if (step.id === "2YQiy3") return [run(() => give(player, ITEM.BOOK))];
       return undefined;
@@ -392,7 +403,7 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
         return script(event, [
           npcSays("What did you do, lose your spade? You need to finish the bird hide. Use the boat to get back to the iceberg, post haste!"),
           menu("Do you want to use the boat?", [
-            { text: "Yes", steps: [npcSays("On the way I'll tell you the 42 ways penguins can torture you using a feather... "), trip(() => scenes.sail(player, true))] },
+            { text: "Yes", steps: boatTrip() },
             { text: "No", steps: [playerSays("No.")] },
           ]),
         ]);

@@ -3,9 +3,9 @@
  * recording's.
  *
  * - Larry's teleports (zoo to iceberg t272-283, Lumbridge to zoo): fade out, the move three ticks later with the fade in.
- * - The boats (21175 on the iceberg t519, 21177 and Larry's "Do you want to use the boat?" at Rellekka t340): fade
- *   out, two ticks later the ship journey (505 peng_ship_journey) over the black screen, seven ticks later the landing
- *   (iceberg 2660,3989,1; Rellekka 2706,3735,0), fade in three ticks after.
+ * - The boats (21175 on the iceberg, 21177 and Larry at Rellekka and the zoo): fade out, two ticks later the ship journey (505)
+ *   with its song, jingle and moving model, the landing at +9 outward or +10 back. Live has the player on a ship of their own meanwhile,
+ *   which the journey hides; ours stays on the quay.
  * - The observation (t397-433, replayed at t448-473): a copy of the iceberg with the player on 2667,3989,1 and the two
  *   cutscene penguins (832) walking in to meet; the observer-eyes overlay (504) in the atmosphere slot. After Larry's lines
  *   the penguin plays the greeting's three emotes three ticks apart, the screen cuts to black six ticks later and the player
@@ -22,10 +22,12 @@
  * count a map load as one tick. This is our approximation. Both breach reports arrive at +1 but the falls differ by a tick.
  */
 const { createQuestScenes } = require("../QuestScenes");
-const { aboard, taken } = require("../../world/Landing");
+const { taken } = require("../../world/Landing");
 
 const EXIT_ATTRIBUTE = "cold-war:scene-exit";
 const FADE_TICKS = 3;
+const SEA = { SONG: 147, JINGLE: 171, JINGLE_MS: 4200, OUTWARD: "peng_map_interface_outward", RETURN: "peng_map_interface_return" };
+const MAIN_MODAL_UID = (161 << 16) | 16;
 const ATMOSPHERE_UID = (161 << 16) | 1;
 
 const ICEBERG = [2660, 3989, 1];
@@ -185,23 +187,38 @@ module.exports = function createColdWarScenes(api, ids, talks) {
     fadeMove(player, () => player.moveTo(toLocation(tile)));
   }
 
-  /** A boat (t340-354, t519-536): the ship journey over the black screen for seven ticks. */
-  function sail(player, toIceberg, after) {
-    const stillAboard = aboard(player);
-    Scenes.controls(player, true);
-    Scenes.fade(player, true);
-    Scenes.later(player, 2, () => {
-      player.getPacketSender().sendInterface(IF.SHIP_JOURNEY);
-      Scenes.later(player, 7, () => {
-        player.getPacketSender().sendInterfaceRemoval();
-        const landed = stillAboard();
-        if (landed) player.moveTo(toLocation(toIceberg ? ICEBERG : RELLEKKA));
-        Scenes.later(player, FADE_TICKS, () => {
-          Scenes.fade(player, false);
-          Scenes.controls(player, false);
-          if (landed) after?.();
-        });
-      });
+  /** A boat (A t1492-1503, C t3729-3740 and t4776-4786). */
+  function sail(player, toIceberg) {
+    const { CacheDefinitions } = api.core, sender = player.getPacketSender();
+    const landing = toIceberg ? 9 : 10;
+    const opens = sender.getInterruptibleInterfaceOpens();
+    let ship;
+    const ashore = () => {
+      if (!ship) return;
+      const current = sender.getSubInterfaceAt(MAIN_MODAL_UID);
+      if (player.getInterfaceId() === IF.SHIP_JOURNEY && (current === ship || current?.groupId !== IF.SHIP_JOURNEY)) {
+        player.setInterfaceId(-1);
+      }
+      sender.closeSubInterfaceMount(ship);
+    };
+    sequence(player, [[0, () => fadeOut(player)], [2, () => {
+      // A bank, prompt or other modal opened during the fade keeps its window.
+      if (sender.getInterruptibleInterfaceOpens() !== opens || sender.getSubInterfaceAt(MAIN_MODAL_UID)) return;
+      sender.sendSong(SEA.SONG);
+      sender.sendJingle(SEA.JINGLE, SEA.JINGLE_MS);
+      player.setInterfaceId(IF.SHIP_JOURNEY);
+      ship = sender.mountSubInterface(MAIN_MODAL_UID, IF.SHIP_JOURNEY, 0);
+      sender.sendInterfaceAnimation(CacheDefinitions.getComponentId("peng_ship_journey:misc_shipmodel"),
+        CacheDefinitions.getSeqId(toIceberg ? SEA.OUTWARD : SEA.RETURN));
+    }], [landing, () => {
+      player.moveTo(toLocation(toIceberg ? ICEBERG : RELLEKKA));
+    }], [landing + 1, () => { // Our map-load allowance. Recorded closes range from +1 to +3 after landing.
+      ashore();
+      restoreAreaSong(player);
+      release(player);
+    }]], () => {
+      ashore();
+      restoreAreaSong(player);
     });
   }
 
