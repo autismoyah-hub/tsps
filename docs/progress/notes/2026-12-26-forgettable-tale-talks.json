@@ -1,5 +1,182 @@
 {
   "item": "Quests/Forgettable Tale...",
-  "note": "2026-12-27, branch fix/forgettable-tale-rsprox-parity: the quest's steps come with the lines live has them with (varbit 822 to 20, 30, 40, 65, 70, 80, 100 and 130, and the seeds' and the boarding's varbits; rsprox.com 3038ef54154c46ea9989051591be23bb ticks 1573-1685, 1753, 2139, 2284, 2342, 2557, 2572, 2640, 5906, 6010, 6094, 6201; f0da29f3acf84751a16bf9cf54d3e906 ticks 10539-10629, 10678, 11007, 11406-11483; 327b24a21c014aa1ae5d4efdccc117b8 ticks 121-289, 357, 465, 1865), Khorvak starts on the seeds, Gauss and Khorvak have their second talks, the director greets under his own name, and the rowdy dwarf asks for \"a white apron\" or \"some broken glass\". A talk ends when its player is taken out of it or something else is opened over it, which stays; the steps of a walk clicked before it opened do not end it. Nothing the player still owns is replaced. A save from before that gave the beer and left before the seed gets the seed. Nothing new is saved. Verified by server/tests/forgettable-tale-talks.test.cjs, forgettable-tale-talk-exits.test.cjs, forgettable-tale-old-saves.test.cjs and forgettable-tale-playthrough.test.cjs. Task statuses unchanged.",
-  "implementedIn": ["server/plugins/quests/forgettabletale/Talk.ForgettableTale.js", "server/plugins/quests/forgettabletale/Lines.ForgettableTale.js", "server/tests/forgettable-tale-talks.test.cjs", "server/tests/forgettable-tale-talk-exits.test.cjs", "server/tests/forgettable-tale-old-saves.test.cjs", "server/tests/forgettable-tale-playthrough.test.cjs"]
+  "note": "2026-12-28, branch fix/forgettable-tale-rsprox-parity: the quest's steps come with the lines live has them with (varbit 822 to 20, 30, 40, 65, 70, 80, 100 and 130, and the seeds' and the boarding's varbits; rsprox.com 3038ef54154c46ea9989051591be23bb ticks 1573-1685, 1753, 2139, 2284, 2342, 2557, 2572, 2640, 5906, 6010, 6094, 6201; f0da29f3acf84751a16bf9cf54d3e906 ticks 10539-10629, 10678, 11007, 11406-11483; 327b24a21c014aa1ae5d4efdccc117b8 ticks 121-289, 357, 465, 1865), Khorvak starts on the seeds, Gauss and Khorvak have their second talks, the director greets under his own name, and the rowdy dwarf asks for \"a white apron\" or \"some broken glass\". A talk ends when its player is taken out of it or something else is opened over it, which stays; the steps of a walk clicked before it opened do not end it. Nothing the player still owns is replaced. A save from before that gave the beer and left before the seed gets the seed. Nothing new is saved. Verified by the tests named here. Task statuses unchanged. The horsey stays requested across menu 219 and walking away (rsprox.com 138051431dec44398b88a3d836df84a0 t2367-2373, 462c4b27737d454a9931ec754ad71435 t2858-2864 and hand-in t3085-3096). Veldaban at 179baf6748454011ad1770edf5cf495f t11559-11585 confirms the kebab line. Growth, harvest and vat at 829dc68753894a83b73424f8b3191bb8 t346, 353 and 462 are comparison only.",
+  "implementedIn": [
+    "server/plugins/quests/forgettabletale/Talk.ForgettableTale.js",
+    "server/plugins/quests/forgettabletale/Lines.ForgettableTale.js",
+    "server/tests/forgettable-tale-talks.test.cjs",
+    "server/tests/forgettable-tale-talk-exits.test.cjs",
+    "server/tests/forgettable-tale-old-saves.test.cjs",
+    "server/tests/forgettable-tale-playthrough.test.cjs"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "register-quest-state-and-requirements",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "rsprox.com:3038ef54154c46ea9989051591be23bb",
+            "visibility": "public",
+            "revision": 242,
+            "captureDate": "2026-11-04",
+            "worldActivity": "normal world 547",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Varbit 822: 10 with the start message (t1497), 20 (t1603), 30 (t1685), 40 (t2640), 50 (t4559), 60 (t5849), 65 (t5906), 70 (t6010), 80 (t6094), 100 with varbit 825 to 1 (t6201). The seeds' varbits 829 (t1753), 826 (t2139), 831 (t2284), 828 (t2342), 830 (t2557) and 827 (t2572); 838 with the beer (t1625)."
+            ]
+          },
+          {
+            "id": "rsprox.com:f0da29f3acf84751a16bf9cf54d3e906",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-11-30",
+            "worldActivity": "normal world 377",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The same values with the same events from the start (t10459) to 100 (t15078), then 130 (t16598) and 140 (t16859)."
+            ]
+          },
+          {
+            "id": "rsprox.com:327b24a21c014aa1ae5d4efdccc117b8",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-24",
+            "worldActivity": "normal world 311",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "60 (t121), 65 (t191), 70 (t285), 80 (t357), 100 (t465), 130 (t1865), 140 (t2102)."
+            ]
+          },
+          {
+            "id": "rsprox.com:138051431dec44398b88a3d836df84a0",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-16",
+            "worldActivity": "normal world 531",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "10 (t1399), 20 (t1529), 838 (t1558), 30 (t1613), 829 (t1656)."
+            ]
+          },
+          {
+            "id": "rsprox.com:462c4b27737d454a9931ec754ad71435",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-24",
+            "worldActivity": "normal world 311",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The horsey exchange sets seed bit 826 at t3096."
+            ]
+          },
+          {
+            "id": "rsprox.com:179baf6748454011ad1770edf5cf495f",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-11-28",
+            "worldActivity": "normal world 327",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Varp 521 low byte reaches 130 with the kebab line at t11582."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "implement-dialogue-branches",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "rsprox.com:3038ef54154c46ea9989051591be23bb",
+            "visibility": "public",
+            "revision": 242,
+            "captureDate": "2026-11-04",
+            "worldActivity": "normal world 547",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Veldaban's offer (t1395-1493), the drunken dwarf (t1565-1681), the rowdy dwarf's request for some broken glass (t1728-1768) and his second talk with it (t2126-2161), Khorvak (t2272-2342), Gauss (t2520-2572), Rind's advice (t2599-2640), the stout and the tale (t5884-6010), conductor 2392 (t6070-6091) and Yellow Fortune's director (t6167-6201): the lines, their words and their heads."
+            ]
+          },
+          {
+            "id": "rsprox.com:f0da29f3acf84751a16bf9cf54d3e906",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-11-30",
+            "worldActivity": "normal world 377",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The same talks from t10359 to t15078, with a white apron (t10689, brought t10999), Yellow Fortune's \"Welcome back\" (t15048), and Veldaban and the kebabs (t16573-16602)."
+            ]
+          },
+          {
+            "id": "rsprox.com:327b24a21c014aa1ae5d4efdccc117b8",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-24",
+            "worldActivity": "normal world 311",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The stout and the tale (t169-285), conductor 2392 (t332-353), Blue Opal's director (t429-465), the Red Axe's own (t808-898), and Veldaban and the kebabs (t1841-1868)."
+            ]
+          },
+          {
+            "id": "rsprox.com:138051431dec44398b88a3d836df84a0",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-16",
+            "worldActivity": "normal world 531",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Veldaban's offer (t1291-1395), the drunken dwarf (t1477-1609) and the rowdy dwarf's request for a brown toy horsey (t1630-1679).",
+              "NPC 2393 repeats the horsey reminder with 601 at t2367, 2397, 14919 and 32670. Menu 219 at t2371, 2401, 14923 and 32672. The player walks away at t2373."
+            ]
+          },
+          {
+            "id": "rsprox.com:462c4b27737d454a9931ec754ad71435",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-24",
+            "worldActivity": "normal world 311",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Khorvak (t3230-3298), Gauss (t3469-3522) and Rind's advice (t3547-3579).",
+              "Horsey reminder with 601 at t2858, menu at t2862 and walk at t2864. Same reminder with the item at t3085, handover line at t3092 and seed bit 826 at t3096."
+            ]
+          },
+          {
+            "id": "rsprox.com:179baf6748454011ad1770edf5cf495f",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-11-28",
+            "worldActivity": "normal world 327",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Veldaban and the kebabs at t11559-11585, including player animation 13963 at t11582."
+            ]
+          }
+        ],
+        "uncovered": [
+          "Beyond the recorded walks away from menu 219, our rule is that a talk ends when its player is moved, teleports, dies or leaves, and when a window, make menu, prompt or other chatbox opens over it, which stays.",
+          "The public samples did not establish either selection or a replacement trigger. The first reply follows the transcript, the second ends after the player's line. Keeping other requests on revisits is inferred from the horsey."
+        ]
+      },
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "rsprox": [
+          {
+            "id": "rsprox.com:829dc68753894a83b73424f8b3191bb8",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-24",
+            "worldActivity": "normal world 311",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Growth message and 823 to 8 at t346, harvest to stage 50 with hops 6113 at t353, vat 736 to 68 at t462."
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }
