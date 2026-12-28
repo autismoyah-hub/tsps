@@ -1,0 +1,325 @@
+// Run after `yarn build`: node --test tests/cold-war-exits.test.cjs
+// Every way out of Cold War's talks and timed steps: a real death, a teleport by spell and by tablet, a move, a forced move, a
+// logout, each click that closes a chat, and another feature's box or window. Ours but where a recording is named in
+// cold-war-recordings.test.cjs: no public recording breaks one off. Real players, packets, maps and plugins.
+const assert = require("node:assert/strict");
+const { after, before, test } = require("node:test");
+const { h, SUIT, ZOO, ICEBERG, setup, ready, WINDOWS, force, play, PLAYED } = require("./helpers/cold-war.cjs");
+const { AWAY, CLICKS, OTHER_BOXES, readyToTeleport, logout, each, box } = require("./helpers/tears-of-guthix-interrupts.cjs");
+
+before(async () => {
+  h.key = "cold_war";
+  await setup();
+});
+after(() => h.teardown());
+
+const ATMOSPHERE = (161 << 16) | 1, SETTLE = 24;
+const STAGES = ["quest.cold_war.stage", "cold-war:hide", "cold-war:farmer", "cold-war:kgp", "cold-war:pong-chat", "cold-war:flights", "cold-war:phrase-asked"];
+const progress = (f) => STAGES.map((key) => Number(f.player.getAttribute(key)) || 0);
+const TRACKED = [SUIT, 10592, 10593, 10594, 10596, 10597, 10598, 10599, 10600, 341, 1939, 314, 8778, 1539];
+const worn = (f) => f.player.getEquipment().getItems()[h.core.Equipment.CAPE_SLOT]?.getId() ?? -1;
+const items = (f) => TRACKED.map((id) => f.player.getInventory().getAmount(id) + (worn(f) === id ? 1 : 0));
+const blocked = (f) => f.player.getMovementQueue().isMovementBlocked();
+
+// ------------------------------------------------------------------------------------------------- the talks
+
+/** The suit's own box, for a penguin taken out of Larry's reach. */
+const FADED = "The spell fades and you quickly climb out of the penguin suit.";
+const EMOTES = [4, 1, 6];
+/** The client's answer to what is up. */
+function answer(f) {
+  const menu = h.MultiChatboxPrompt.getPending(f.player);
+  if (menu) return { type: "dialogue_continue", widgetId: h.MultiChatboxPrompt.OPTIONS_WIDGET_ID, childIndex: menu.options.indexOf(f.picks[0]) + 1 };
+  const group = box(f)[0];
+  return { type: "dialogue_continue", widgetId: (group << 16) | ([231, 217].includes(group) ? 5 : group === 229 ? 4 : 0), childIndex: -1 };
+}
+/** The next box, through a greeting's emotes; false once the talk is over or in a scene's copy. */
+async function step(f) {
+  const line = h.shown(f);
+  if (line?.who === "menu") await h.choose(f, f.picks.shift());
+  else if (line) await h.continueLine(f);
+  for (let i = 0; i < 6 && !h.shown(f); i++) {
+    if (f.player.getPacketSender().getVarbit(3308) === 1) {
+      const child = f.moves.shift();
+      await h.dispatch(f, { type: "widget_action", widgetId: (223 << 16) | child, groupId: 223, childId: child, buttonNum: 1, opId: 1, slot: -1 });
+    } else h.tick(f);
+  }
+  return h.shown(f) !== null && !f.player.getPrivateArea() && !blocked(f);
+}
+async function begin(t, talk) {
+  const f = await ready(t, talk);
+  readyToTeleport(f);
+  f.picks = [...(talk.picks ?? [])];
+  f.moves = [...EMOTES];
+  await talk.start(f);
+  return f;
+}
+async function atBox(t, talk, index) {
+  const f = await begin(t, talk);
+  for (let i = 0; i < index; i++) assert.ok(await step(f));
+  return f;
+}
+for (const amount of [true, false]) {
+  test(`Larry yields to a ${amount ? "dialogue_amount" : "dialogue_input"} reply before or after a tick`, async () => {
+    for (const held of [false, true]) await each(async (t) => {
+      const talk = PLAYED["the start"], f = await begin(t, talk), stale = answer(f);
+      const sender = f.player.getPacketSender(), replies = [];
+      const action = { execute(value) { replies.push(value); } };
+      if (amount) {
+        f.player.setEnteredAmountAction(action);
+        sender.sendEnterAmountPrompt("How many?");
+      } else {
+        f.player.setEnteredSyntaxAction(action);
+        sender.sendEnterInputPrompt("What name?");
+      }
+      if (held) h.tick(f);
+      assert.ok(sender.hasInputPrompt());
+      await f.connection.dispatch([amount ? { type: "dialogue_amount", amount: 5 } : { type: "dialogue_input", value: "abc" }]);
+      f.connection.processTurnPackets();
+      assert.deepEqual(replies, [amount ? 5 : "abc"]);
+      assert.equal(sender.getChatboxGroupId(), -1);
+      await h.dispatch(f, stale);
+      assert.equal(h.shown(f), null);
+      assert.equal(h.stage(f), 0);
+      await play(f, talk.start, talk.picks);
+      assert.equal(h.stage(f), 5);
+    });
+  });
+}
+
+test("Inventory with an occupied slot keeps Larry's line usable after a tick", async (t) => {
+  const f = await begin(t, PLAYED["the start"]), first = h.shown(f);
+  assert.ok(first);
+  assert.ok(f.player.getInventory().getItems()[0]?.getId() > 0);
+  await f.connection.dispatch([{ type: "widget_action", widgetId: (161 << 16) | 62, groupId: 161, childId: 62, slot: -1, buttonNum: 1, opId: 1 }]);
+  h.tick(f);
+  assert.deepEqual(h.shown(f), first);
+  assert.ok(await step(f));
+  assert.notDeepEqual(h.shown(f), first);
+});
+
+test("a replacement mount of Larry's own group survives a stale Continue", async (t) => {
+  const f = await begin(t, PLAYED["the start"]), stale = answer(f);
+  const sender = f.player.getPacketSender(), target = (162 << 16) | 568;
+  const original = sender.getSubInterfaceAt(target);
+  assert.ok(original);
+  sender.mountSubInterface(target, original.groupId, 0);
+  const replacement = sender.getSubInterfaceAt(target);
+  assert.ok(replacement && replacement !== original);
+  await h.dispatch(f, stale);
+  h.ticks(f, 2);
+  assert.equal(sender.getSubInterfaceAt(target), replacement);
+  assert.equal(f.player.getDialogueManager().getOwner(), undefined);
+});
+
+/** The boxes worth breaking off: the first, the last, each menu, and each whose answer changes the quest or the pack. */
+async function breaks(talk) {
+  return each(async (t) => {
+    const f = await begin(t, talk), chosen = new Set([0]);
+    let was = JSON.stringify([progress(f), items(f)]), i = 0;
+    for (;; i++) {
+      if (h.shown(f)?.who === "menu") {
+        chosen.add(i);
+        if (!f.picks.length) break;
+      }
+      const on = await step(f), now = JSON.stringify([progress(f), items(f)]);
+      if (now !== was) chosen.add(i);
+      was = now;
+      if (!on) break;
+    }
+    return [...chosen.add(i)];
+  });
+}
+
+const TALKS = Object.entries(PLAYED).filter(([name]) => name !== "Pescaling Pax");
+for (const [name, talk] of TALKS) {
+  test(`${name}: broken off, it does nothing more`, async () => {
+    const boxes = await breaks(talk);
+    const cases = [
+      ...Object.entries(AWAY).flatMap(([way, leave]) => [[way, leave, 0], [`${way}, settled`, leave, 8]]),
+      ["a forced move", force, 0], ["a forced move, landed", force, 6],
+      ...Object.entries(CLICKS).map(([way, click]) => [way, click, 0]),
+      ...Object.entries(OTHER_BOXES).map(([what, open]) => [what, open, 0]),
+      ...Object.entries(WINDOWS).map(([what, [open, isUp]]) => [what, open, 0, isUp]),
+      ["a logout", (f) => { logout(f); f.player.setRegistered(false); }, 0],
+    ];
+    for (const i of boxes) for (const [how, act, wait, isUp] of cases) await each(async (t) => {
+      const label = `${how}, box ${i + 1}`;
+      const f = await atBox(t, talk, i), reply = answer(f), had = items(f), was = progress(f);
+      // The suit's own rules (it comes off on a death or out of reach) are not the talk's.
+      const kept = () => items(f).slice(1);
+      await act(f);
+      if (wait) h.ticks(f, wait);
+      if (how in OTHER_BOXES) {
+        assert.notEqual(box(f)[0], -1, `${label}: it stays`);
+      } else if (how !== "the run orb" && how !== "a logout") {
+        await f.connection.dispatch([reply]);
+        f.connection.processTurnPackets();
+      }
+      h.ticks(f, 4);
+      assert.deepEqual(progress(f), was, label);
+      if (!how.includes("death")) assert.deepEqual(kept(), had.slice(1), label);
+      if (isUp) assert.ok(isUp(f), `${label}: it stays`);
+      if (how in OTHER_BOXES) assert.notEqual(box(f)[0], -1, `${label}: still there`);
+      else if (how !== "the run orb" && how !== "a logout") {
+        const left = h.shown(f);
+        assert.ok(left === null || left.text === FADED, `${label}: nothing of the talk is left`);
+      }
+    });
+  });
+}
+
+test("an item gone while its box is up gives nothing and moves nothing on", async () => {
+  for (const [name, gone] of [["the phrase", [341]], ["Noodle's trade", [1939]], ["Noodle's trade", [314]], ["the debriefing", [10598]], ["the song, of Ping", [10593]]]) {
+    await each(async (t) => {
+      const talk = PLAYED[name], boxes = await breaks(talk), last = name === "the phrase" ? boxes.at(-2) : boxes.find((i) => i > 0 && i !== boxes.at(-1)) ?? boxes.at(-1);
+      const f = await atBox(t, talk, 0), was = progress(f)[0];
+      for (const id of gone) f.taken = id;
+      // Taken away behind the talk's back at every box from the first: whichever step wants it finds it gone.
+      let on = true;
+      for (let i = 0; on && i < 40; i++) {
+        if (i === 1 || i === last) for (const id of gone) f.player.getInventory().deleteNumber(id, 99);
+        if (h.shown(f)?.who === "menu" && (!f.picks.length || !h.shown(f).text.split("|").includes(f.picks[0]))) break;
+        on = await step(f);
+      }
+      h.ticks(f, 4);
+      assert.equal(progress(f)[0], was, `${name} without ${gone}`);
+      for (const id of [10599, 10600]) if (name === "Noodle's trade") assert.equal(f.player.getInventory().getAmount(id), 0, name);
+    });
+  }
+});
+
+// ------------------------------------------------------------------------------------------------- the timed steps
+
+const object = (id, x, y, z) => (f) => h.PM.emitObjectInteraction({ player: f.player, objectId: id, option: "Open", clickType: 1, location: { x, y, z }, handled: false,
+  object: { getId: () => id, getDefinition: () => undefined, getLocation: () => new h.core.Location(x, y, z) } });
+const useOn = (itemId, objectId) => (f) => h.PM.emitItemOnObject({ player: f.player, itemId, item: new h.core.Item(itemId, 1), slot: 0, objectId,
+  location: { x: 2664, y: 3990, z: 1 }, handled: false,
+  object: { getId: () => objectId, getDefinition: () => h.core.ObjectDefinition.forId(objectId), getLocation: () => new h.core.Location(2664, 3990, 1) } });
+const HIDE = [2667, 3993, 1];
+/** Each step: the player, how it starts, the ticks it takes and, per tick, whether what it gives is already given. */
+const STEPS = {
+  "the hide's frame": { stage: 5, tile: HIDE, carry: [[8778, 10], [1539, 10], [2347, 1]], start: useOn(8778, 21179), ticks: 4 },
+  "the hide's snow": { stage: 5, tile: HIDE, carry: [[952, 1]], attributes: { "cold-war:hide": 1 }, start: useOn(952, 21180), ticks: 6 },
+  "into the outpost": { stage: 90, tile: ICEBERG, suit: true, start: object(21158, 2638, 4011, 1), ticks: 3 },
+  "out of the outpost": { stage: 90, tile: ICEBERG, suit: true, move: [2658, 10371, 0], start: object(21171, 2658, 10370, 0), ticks: 3 },
+  "onto the course": { stage: 100, tile: ICEBERG, suit: true, move: [2633, 10403, 0], start: object(21169, 2633, 10404, 0), ticks: 3 },
+  "off the course": { stage: 100, tile: ICEBERG, suit: true, move: [2643, 4033, 1], start: object(21170, 2643, 4032, 1), ticks: 3 },
+  "the breach": { stage: 110, tile: ICEBERG, move: [2638, 4010, 1], start: object(21158, 2638, 4011, 1), ticks: 15 },
+  "the blast door": { stage: 120, tile: ICEBERG, suit: true, move: [2655, 10408, 0], attributes: { "cold-war:kgp": 2 }, start: object(21055, 2655, 10407, 0), ticks: 7 },
+  "the pen door": { stage: 130, tile: [2640, 10424, 0], start: object(21167, 2639, 10424, 0), ticks: 3 },
+  "the chasm": { stage: 130, tile: [2656, 10423, 0], start: object(21035, 2657, 10423, 0), ticks: 3 },
+  "Larry's teleport": { stage: 5, tile: ZOO, carry: [[8778, 10], [1539, 10], [2347, 1]], ticks: 3, start: async (f) => {
+    await h.talk(f, h.spawn(f, 827, [2596, 3266, 0]));
+    for (let i = 0; i < 12 && !blocked(f); i++) h.shown(f)?.who === "menu" ? await h.choose(f, h.shown(f).text.startsWith("Yes, I have") ? "Yes, I have all the materials." : "Yes") : await h.continueLine(f);
+  } },
+  "the first fade to Pax": { stage: 120, tile: ICEBERG, suit: true, move: [2671, 10418, 0], attributes: { "cold-war:kgp": 2 }, ticks: 3,
+    start: (f) => f.player.moveTo(new h.core.Location(2673, 10418, 0)) },
+  "the first fade to the plans": { stage: 130, tile: ICEBERG, ticks: 3, start: async (f) => {
+    await h.talk(f, h.spawn(f, 829, [2667, 3985, 1]));
+    for (let i = 0; i < 30 && !blocked(f); i++) await h.continueLine(f);
+  } },
+};
+const suits = (f) => f.player.getInventory().getAmount(SUIT) + (worn(f) === SUIT ? 1 : 0);
+
+/** A scene that has begun plays on to its end. */
+async function playOut(f) {
+  for (let i = 0; i < 80 && f.player.getPrivateArea(); i++) h.shown(f) ? await h.continueLine(f) : h.tick(f);
+  h.ticks(f, 4);
+}
+function assertFree(f, label) {
+  assert.equal(blocked(f), false, `${label}: free to walk`);
+  assert.equal(f.player.getPacketSender().getSubInterfaceAt(ATMOSPHERE) ?? null, null, `${label}: nothing over the screen`);
+  assert.equal(f.player.heldPose ?? null, null, `${label}: on their feet`);
+  assert.equal(f.player.getPrivateArea() === null, true, `${label}: on the real map`);
+}
+
+for (const [name, how] of Object.entries(STEPS)) {
+  test(`${name}: taken away on any of its ticks, the player is let go where they are`, async () => {
+    for (const [way, leave] of Object.entries(AWAY)) for (let tick = 0; tick < how.ticks; tick++) await each(async (t) => {
+      const label = `${way}, ${tick} ticks in`;
+      const f = await ready(t, how);
+      readyToTeleport(f);
+      f.player.setAttribute("account:onboarded", true);
+      await how.start(f);
+      h.ticks(f, tick);
+      const was = progress(f)[0];
+      await leave(f);
+      h.ticks(f, SETTLE);
+      if (way !== "a move" && way !== "a death") await playOut(f);
+      const { player } = f, at = player.getLocation();
+      if (way === "a move" || way === "a death") {
+        assert.ok(Math.abs(at.getX() - 3222) < 12 && Math.abs(at.getY() - 3218) < 12, `${label}: in Lumbridge, not carried on (${at.getX()},${at.getY()})`);
+        if (how.ticks > 0) assert.equal(progress(f)[0], was, `${label}: no stage`);
+      }
+      assertFree(f, label);
+    });
+  });
+
+  test(`${name}: clicks, boxes and windows on its ticks leave it to run and stay up`, async () => {
+    const cases = [...Object.entries(CLICKS), ["a forced move", force], ...Object.entries(OTHER_BOXES), ...Object.entries(WINDOWS).map(([what, [open]]) => [what, open])];
+    for (const [what, act] of cases) for (const tick of [0, 1, how.ticks - 1]) await each(async (t) => {
+      const label = `${what}, ${tick} ticks in`;
+      const f = await ready(t, how);
+      await how.start(f);
+      h.ticks(f, tick);
+      const had = suits(f);
+      await act(f);
+      h.ticks(f, SETTLE + 20);
+      await playOut(f);
+      assertFree(f, label);
+      if (name !== "the first fade to Pax") assert.equal(suits(f), had, `${label}: one suit`);
+    });
+  });
+
+  test(`${name}: a logout on any of its ticks saves a player who can play on`, async () => {
+    for (let tick = 0; tick < how.ticks; tick++) await each(async (t) => {
+      const f = await ready(t, how);
+      await how.start(f);
+      h.ticks(f, tick);
+      const had = suits(f);
+      const back = reload(t, save(f));
+      assert.equal(f.player.getPrivateArea() === null, true);
+      if (name !== "the first fade to Pax") assert.equal(suits(back), had, `${tick} ticks in: one suit`);
+      const at = back.player.getLocation();
+      assert.ok(at.getX() < 6400, `${tick} ticks in: a real tile`);
+    });
+  });
+}
+
+const { PlayerSave } = require("../dist/game/entity/impl/player/persistence/PlayerSave");
+let codec;
+require("../plugins/persistence/JsonPlayerPersistence.plugin").register({
+  getSkillManager: () => require("../dist/game/content/skill/SkillManager").SkillManager,
+  setPlayerPersistence: (backend) => { codec = backend; }, log() {},
+});
+
+function save(f) {
+  logout(f);
+  h.core.World.getPlayers().remove(f.player);
+  return JSON.stringify(PlayerSave.fromPlayer(f.player), codec.replacer.bind(codec));
+}
+
+function reload(t, data) {
+  const g = h.actor(t, { at: ZOO });
+  codec.hydratePlayerSave(JSON.parse(data, codec.reviver.bind(codec))).applyToPlayer(g.player);
+  h.PM.emitPlayerLogin({ player: g.player, username: g.player.getUsername(), isNewAccount: false });
+  h.ticks(g, 3);
+  assertFree(g, "after login");
+  return g;
+}
+
+test("every five stages from acceptance through completion survive logout and a fresh login", async () => {
+  for (let stage = 0; stage <= 135; stage += 5) await each(async (t) => {
+    const f = await ready(t, { stage, tile: ZOO });
+    const g = reload(t, save(f));
+    assert.equal(h.stage(g), stage);
+    g.player.moveTo(new h.core.Location(2660, 3989, 1));
+    h.ticks(g, 2);
+    // Stage 125 redirects an iceberg arrival to the pen.
+    const y = g.player.getLocation().getY();
+    await CLICKS["a one-tile walk"](g);
+    h.ticks(g, 3);
+    assert.equal(g.player.getLocation().getY(), y + 1, `stage ${stage}`);
+  });
+});

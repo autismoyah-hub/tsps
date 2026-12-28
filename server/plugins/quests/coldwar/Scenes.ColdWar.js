@@ -2,31 +2,27 @@
  * Cold War's scenes and journeys, as the user's revision 243.1 capture (ColdWar.bin) plays them; ticks are that
  * recording's.
  *
- * - Larry's teleports (zoo to iceberg t272-283, Lumbridge to zoo, iceberg to zoo is refused live): fade out, the move
- *   three ticks later, fade in.
+ * - Larry's teleports (zoo to iceberg t272-283, Lumbridge to zoo): fade out, the move three ticks later with the fade in.
  * - The boats (21175 on the iceberg t519, 21177 and Larry's "Do you want to use the boat?" at Rellekka t340): fade
  *   out, two ticks later the ship journey (505 peng_ship_journey) over the black screen, seven ticks later the landing
  *   (iceberg 2660,3989,1; Rellekka 2706,3735,0), fade in three ticks after.
- * - The observation (t397-433, replayed at t448-473): fade out, three ticks later a copy of the iceberg with the player
- *   on 2667,3989,1 and the two cutscene penguins (832) walking in from 2672,3996 and 2660,3996 to meet at
- *   2667,3996 and 2665,3996; the camera at 2666,3992 (height 275, rates 90) looking at 2666,4007 (225); the
- *   observer-eyes overlay (504) in the atmosphere slot. After Larry's lines the penguin plays the greeting's three
- *   emotes three ticks apart, the screen cuts to black six ticks later and the player is back on their tile.
- * - The bards (t3365-3410): fade, a copy of the bards' room with the player on 2666,10397; Ping (836) on 2668,10397 and
- *   Pong (838) on 2668,10395; the camera at 2663,10396 (300) looking at 2666,10396 (300). They play (5673, 5675) on
- *   the count-in and are swapped for their playing forms (835, 837) as the song starts; the guard (833) comes in on
- *   2665,10395 and shouts three lines overhead two ticks apart; fade; peng_multi_kgp = 2; back on 2662,10396.
- * - Pescaling Pax (t3420-3479): "You are caught." as the player reaches the war room, fade, a copy with the player on
- *   2674,10417; the camera at 2676,10414 (300) looking at 2672,10423 (300); Pax (834) on 2679,10419 and two guards
- *   (833) on 2674,10416 and 2675,10418. The suit is taken and the player lands in the Icelords' pen, 2645,10424.
- * - The KGP breach (t3062-3080): the suit off inside the outpost. "The KGP thinks you are a threat."; a guard (841)
- *   appears with a smokepuff and shouts "There's been a breach! Red alert!" (flap 5699); the player falls (836); fade;
- *   on 2660,3989,1 the player falls again and is stunned (245), and says "Urrrrrgh!" when they next move.
- * - The war plans (t3614-3636): after Larry's last line, fade, a copy of the war room with the player on 2680,10416 and
- *   the camera sweeping round it a step a tick (rates 5); the quest completes and the player is back on 2664,3986,1.
+ * - The observation (t397-433, replayed at t448-473): a copy of the iceberg with the player on 2667,3989,1 and the two
+ *   cutscene penguins (832) walking in to meet; the observer-eyes overlay (504) in the atmosphere slot. After Larry's lines
+ *   the penguin plays the greeting's three emotes three ticks apart, the screen cuts to black six ticks later and the player
+ *   is back on their tile.
+ * - The bards (t3365-3410): a copy of their room with Ping (836) and Pong (838), swapped for their playing forms (835, 837) as
+ *   the song starts; the guard (833) comes in, shouts three lines overhead and the player slips out; peng_multi_kgp = 2.
+ * - Pescaling Pax (t3420-3479): "You are caught." as the player reaches the war room, and a copy of it. The suit is taken and
+ *   the player lands in the Icelords' pen.
+ * - The war plans (t3614-3636): after Larry's last line, a copy of the war room with the camera sweeping round it a step a
+ *   tick; the quest completes and the player is back where they stood.
+ *
+ * The scenes' ticks are also in rsprox.com recordings of normal worlds (A 300c2e36841f43ea9c1ae44288bc0a0e, B
+ * 93016b8ba75f4a3390e0351f3ffc9e04, C 6ea42b7da4a64bd783eba09f208e19a3), cited where they are followed. For the bards, Pax, plans and breach we
+ * count a map load as one tick. This is our approximation. Both breach reports arrive at +1 but the falls differ by a tick.
  */
 const { createQuestScenes } = require("../QuestScenes");
-const { aboard, onTheWay } = require("../../world/Landing");
+const { aboard, taken } = require("../../world/Landing");
 
 const EXIT_ATTRIBUTE = "cold-war:scene-exit";
 const FADE_TICKS = 3;
@@ -51,6 +47,9 @@ const BARDS = {
   ping: [2668, 10397, 0],
   pong: [2668, 10395, 0],
   guard: [2665, 10395, 0],
+  guardStands: [2667, 10396, 0],
+  /** Where the player's walk out of the room goes; the cut comes on the way. */
+  door: [2663, 10396, 0],
   camera: [[2663, 10396, 300], [2666, 10396, 300], { rate: 90, rate2: 90 }],
   guardLines: ["All right, that's enough racket.", "Shut those instruments up or I'm throwing you in solitary!", "I don't care if your vibes are harmonious!"],
 };
@@ -60,14 +59,20 @@ const PAX = {
   at: [2674, 10417, 0],
   pen: [2645, 10424, 0],
   pax: [2679, 10419, 0],
+  /** Where he looks at first, then the way he comes over. */
+  map: [2675, 10411],
+  comesFrom: [2679, 10420, 0],
+  comesTo: [2676, 10419, 0],
+  nearest: [2675, 10419, 0],
   guards: [[2674, 10416, 0], [2675, 10418, 0]],
-  camera: [[2676, 10414, 300], [2672, 10423, 300], { rate: 90, rate2: 90 }],
+  camera: [[2676, 10414, 300], [2672, 10423, 300], { rate: 1, rate2: 90 }, { rate: 50, rate2: 50 }],
+  atHisMap: [[2680, 10415, 225], [2675, 10423, 150], { rate: 5, rate2: 5 }],
+  overview: [[2676, 10414, 300], [2672, 10423, 300], { rate: 3, rate2: 3 }, { rate: 5, rate2: 5 }],
 };
 const WAR_PLANS = {
   instance: { sourceChunk: [2672 >> 3, 10400 >> 3], size: 3 },
   bounds: [[2672, 2695, 10400, 10423, 0]],
   at: [2680, 10416, 0],
-  exit: [2664, 3986, 1],
   first: [[2678, 10404, 300], [2678, 10412, 300], { rate: 1, rate2: 90 }, { rate: 90, rate2: 90 }],
   /** t3621-3627, one a tick. */
   sweep: [
@@ -78,7 +83,7 @@ const WAR_PLANS = {
   ],
 };
 
-module.exports = function createColdWarScenes(api, ids) {
+module.exports = function createColdWarScenes(api, ids, talks) {
   const { Animation, Graphic, Location } = api.core;
   const { NPC, SEQ, GFX, IF, SYNTH } = ids;
   const Scenes = createQuestScenes(api, { onEnd: sceneEnded, recoveryAttribute: EXIT_ATTRIBUTE });
@@ -102,8 +107,20 @@ module.exports = function createColdWarScenes(api, ids) {
   /** player -> ending(logout): what a scene commits as it ends, whichever way (its last line, a logout). */
   const endings = new WeakMap();
 
+  // Fades and the observation eyes share this slot with other scenes, even with the same group.
+  const overlays = new WeakSet();
+  function fade(player, out, cycles) {
+    const sender = player.getPacketSender();
+    const current = sender.getSubInterfaceAt(ATMOSPHERE_UID);
+    if (!out && current && !overlays.has(current)) return;
+    const mount = Scenes.fade(player, out, cycles);
+    if (mount) overlays.add(mount);
+  }
+
   function sceneEnded(player, scene, logout) {
-    player.getPacketSender().closeSubInterface(ATMOSPHERE_UID);
+    const sender = player.getPacketSender();
+    const current = sender.getSubInterfaceAt(ATMOSPHERE_UID);
+    if (overlays.has(current)) sender.closeSubInterfaceMount(current);
     const ending = endings.get(player);
     endings.delete(player);
     ending?.(logout);
@@ -111,28 +128,61 @@ module.exports = function createColdWarScenes(api, ids) {
 
   const toLocation = ([x, y, z = 0]) => new Location(x, y, z);
 
-  /** Holds the player, fades out, runs `move` after three ticks, then fades back in. */
-  function fadeMove(player, move, { holdTicks = 0, after } = {}) {
-    Scenes.controls(player, true);
-    Scenes.fade(player, true);
-    Scenes.later(player, FADE_TICKS, () => {
-      move();
-      Scenes.later(player, Math.max(1, holdTicks), () => {
-        Scenes.fade(player, false);
-        Scenes.controls(player, false);
-        after?.();
-      });
-    });
+  /** Player -> the timed steps they are held for ({ tick, serial, steps, cut }). */
+  const sequences = new WeakMap();
+  const isHeld = (player) => sequences.has(player) || Scenes.get(player) != null;
+
+  function release(player) {
+    fade(player, false);
+    Scenes.controls(player, false);
   }
 
-  /** Larry's teleport (t272-283). */
-  function teleport(player, tile, after) {
-    const stillAboard = aboard(player);
-    let landed = false;
-    fadeMove(player, () => {
-      landed = stillAboard();
-      if (landed) player.moveTo(toLocation(tile));
-    }, { after: () => landed && after?.() });
+  /**
+   * Runs `steps` ([ticks from now, action], in order) for a held player. One who dies, leaves or is moved by anything but the
+   * steps is let go on the next tick, with no later step; `cut` then runs. False for a player already held.
+   */
+  function sequence(player, steps, cut = null) {
+    if (isHeld(player) || taken(player)) return false;
+    const job = { tick: 0, serial: player.getTeleportSerial(), steps: [...steps] };
+    sequences.set(player, job);
+    const advance = () => {
+      if (sequences.get(player) !== job) return;
+      if (taken(player) || player.getForceMovement() != null || player.getTeleportSerial() !== job.serial) {
+        sequences.delete(player);
+        release(player);
+        cut?.();
+        return;
+      }
+      while (job.steps[0]?.[0] === job.tick) {
+        const [, action] = job.steps.shift();
+        if (!job.steps.length) sequences.delete(player);
+        action();
+        job.serial = player.getTeleportSerial();
+      }
+      if (sequences.get(player) !== job) return;
+      job.tick += 1;
+      Scenes.later(player, 1, advance);
+    };
+    advance();
+    return true;
+  }
+
+  function fadeOut(player) {
+    Scenes.controls(player, true);
+    fade(player, true);
+  }
+
+  /** Fades out, runs `move` after three ticks and fades back in with it. */
+  function fadeMove(player, move) {
+    return sequence(player, [[0, () => fadeOut(player)], [FADE_TICKS, () => {
+      move();
+      release(player);
+    }]]);
+  }
+
+  /** Larry's teleport (t272-283; rsprox.com 300c2e36 t1556-1559). */
+  function teleport(player, tile) {
+    fadeMove(player, () => player.moveTo(toLocation(tile)));
   }
 
   /** A boat (t340-354, t519-536): the ship journey over the black screen for seven ticks. */
@@ -160,33 +210,56 @@ module.exports = function createColdWarScenes(api, ids) {
     Scenes.camera(player, move, look, rates, lookRates ?? rates);
   }
 
+  /** Into a scene's copy: the talk goes on there. */
+  function open(player, name, scene, exit) {
+    const opened = Scenes.open(player, name, scene.bounds, {}, { instance: scene.instance, at: scene.at, exit });
+    talks.moved(player);
+    return opened;
+  }
+
+  /** Back on the real map, on `tile`. */
+  function leave(player, tile) {
+    Scenes.end(player, false);
+    player.moveTo(tile);
+    talks.moved(player);
+    restoreAreaSong(player);
+    fade(player, false);
+  }
+
+  /** A scene's talk is over before the scene is (another box or window in its place): nothing would end the scene. */
+  function talkOver(player) {
+    const scene = Scenes.get(player);
+    if (!scene?.talking) return;
+    scene.talking = false;
+    if (taken(player)) Scenes.end(player, false);
+    else leave(player, scene.returnTo ?? toLocation(scene.exit));
+  }
+
   /**
-   * The observation: `resume` carries the conversation on once the copy is up (Larry's "Look, here come two
-   * penguins now." at t403).
+   * The observation (rsprox.com 6ea42b7d t3634-3666): the copy three ticks after the fade, the camera the tick after, and
+   * two ticks on the eyes in the fade's place, with the song and Larry's "Look, here come two penguins now." (`resume`).
    */
   function startObservation(player, resume) {
-    const exit = player.getLocation();
-    Scenes.fade(player, true);
-    Scenes.controls(player, true);
-    Scenes.later(player, FADE_TICKS, () => {
-      const scene = Scenes.open(player, "cold-war:observation", OBSERVATION.bounds, {}, {
-        instance: OBSERVATION.instance, at: OBSERVATION.at, exit: [exit.getX(), exit.getY(), exit.getZ()],
-      });
-      scene.returnTo = exit;
+    const back = player.getLocation().clone();
+    sequence(player, [[0, () => fadeOut(player)], [FADE_TICKS, () => {
+      if (!talks.going(player)) return release(player);
+      const scene = open(player, "cold-war:observation", OBSERVATION, [back.getX(), back.getY(), back.getZ()]);
+      scene.returnTo = back;
+      scene.talking = true;
       scene.penguins = OBSERVATION.penguins.map(({ from, to }) => {
         const npc = Scenes.actor(scene, NPC.CUTSCENE_PENGUIN, from);
         Scenes.walk(npc, to);
         return npc;
       });
-      cinematic(scene, player, OBSERVATION.camera);
-      Scenes.later(scene, 1, () => {
-        Scenes.fade(player, false);
+      Scenes.controls(player, true, true);
+      Scenes.later(scene, 1, () => cinematic(scene, player, OBSERVATION.camera));
+      Scenes.later(scene, 3, () => {
+        const eyes = player.getPacketSender().mountSubInterface(ATMOSPHERE_UID, IF.OBSERVER_EYES, 1);
+        if (eyes) overlays.add(eyes);
         playSceneSong(player, TRACK.PENGUIN_PLOTS);
         resume();
       });
-      // The eyes share the fade's atmosphere slot: up once the fade-in has closed it (live: with Larry's line, t403).
-      Scenes.later(scene, 5, () => player.getPacketSender().mountSubInterface(ATMOSPHERE_UID, IF.OBSERVER_EYES, 1));
-    });
+    }]]);
   }
 
   /** The greeting (t420-426), the cut to black (t432) and the way back (t433). `done` runs on the real map. */
@@ -196,6 +269,7 @@ module.exports = function createColdWarScenes(api, ids) {
       done?.();
       return;
     }
+    scene.talking = false;
     const [first, second] = scene.penguins;
     first?.setPositionToFace?.(second.getLocation());
     second?.setPositionToFace?.(first.getLocation());
@@ -203,148 +277,202 @@ module.exports = function createColdWarScenes(api, ids) {
       Scenes.later(scene, index * 3, () => first?.performAnimation(new Animation(ids.EMOTES[move].seq)));
     });
     // t432: a cut to black, then the real map and the fade-in (t433).
-    Scenes.later(scene, 12, () => Scenes.fade(player, true, 1));
+    Scenes.later(scene, 12, () => fade(player, true, 1));
     Scenes.later(scene, 13, () => {
-      const back = scene.returnTo;
-      Scenes.end(player, false);
-      if (back) player.moveTo(back);
-      restoreAreaSong(player);
-      Scenes.fade(player, false);
+      leave(player, scene.returnTo);
       done?.();
     });
   }
 
-  /** The bards' room (t3365-3373): `resume` carries the song on; `ended` runs as the scene ends. */
+  /**
+   * The bards' room (t3365-3373; rsprox.com 93016b8b t3588-3596): the camera and the fade in the tick after the copy, the
+   * song's first line four ticks on (`resume`). `ended` runs as the scene ends.
+   */
   function startBards(player, resume, ended) {
-    Scenes.fade(player, true);
-    Scenes.controls(player, true);
-    Scenes.later(player, FADE_TICKS, () => {
-      const scene = Scenes.open(player, "cold-war:bards", BARDS.bounds, {}, { instance: BARDS.instance, at: BARDS.at, exit: BARDS.exit });
+    const lost = () => {
+      release(player);
+      ended?.();
+    };
+    sequence(player, [[0, () => fadeOut(player)], [FADE_TICKS, () => {
+      if (!talks.going(player)) return lost();
+      const scene = open(player, "cold-war:bards", BARDS, BARDS.exit);
       if (ended) endings.set(player, ended);
+      scene.talking = true;
       scene.ping = Scenes.actor(scene, NPC.PING_INSTRUMENT, BARDS.ping, [BARDS.at[0], BARDS.at[1]]);
       scene.pong = Scenes.actor(scene, NPC.PONG_INSTRUMENT, BARDS.pong, [BARDS.at[0], BARDS.at[1]]);
-      Scenes.face(player, [BARDS.ping[0], BARDS.ping[1]]);
-      cinematic(scene, player, BARDS.camera);
+      Scenes.controls(player, true, true);
       playSceneSong(player, TRACK.PENGUIN_BARDS);
       Scenes.later(scene, 1, () => {
-        Scenes.fade(player, false);
-        resume();
+        cinematic(scene, player, BARDS.camera);
+        fade(player, false);
       });
-    });
+      Scenes.later(scene, 5, () => resume());
+    }]], ended);
   }
 
-  /** "And a 1 and a 2 and a 3..." (t3375): they get ready. */
-  function bardsReady(player) {
-    const scene = Scenes.get(player);
-    scene?.ping?.performAnimation(new Animation(SEQ.COWBELL_READY));
-    scene?.pong?.performAnimation(new Animation(SEQ.BONGO_READY));
+  const bardsScene = (player) => (Scenes.get(player)?.name === "cold-war:bards" ? Scenes.get(player) : null);
+
+  /** The player turns to the bard who speaks. */
+  function faceBard(player, who) {
+    if (bardsScene(player)) Scenes.face(player, [BARDS[who][0], BARDS[who][1]]);
+  }
+
+  /**
+   * Wait for Continue on the count-in. Ping speaks three ticks after both bards get ready.
+   * We choose ready at +1 (300c2e36 3880/3881/3884, 93016b8b 3599/3600/3603).
+   * In e11421ff t3251-3261 they get ready on Continue itself (3256/3256/3259).
+   */
+  function bardsReady(player, resume) {
+    const scene = bardsScene(player);
+    if (!scene) return resume();
+    Scenes.later(scene, 1, () => {
+      scene.ping?.performAnimation(new Animation(SEQ.COWBELL_READY));
+      scene.pong?.performAnimation(new Animation(SEQ.BONGO_READY));
+    });
+    Scenes.later(scene, 4, () => resume());
   }
 
   /** The song starts (t3382): the playing forms. */
   function bardsPlay(player) {
-    const scene = Scenes.get(player);
-    if (!scene || scene.name !== "cold-war:bards") return;
+    const scene = bardsScene(player);
+    if (!scene) return;
     Scenes.removeActor(scene, scene.ping);
     Scenes.removeActor(scene, scene.pong);
     scene.ping = Scenes.actor(scene, NPC.PING_PLAYING, BARDS.ping, [BARDS.at[0], BARDS.at[1]]);
     scene.pong = Scenes.actor(scene, NPC.PONG_PLAYING, BARDS.pong, [BARDS.at[0], BARDS.at[1]]);
   }
 
-  /** The guard comes in (t3398) and shouts (t3403-3407). `resume` once his last line is out. */
+  /** The guard comes in (300c2e36 t3926-3933) and shouts twice; the player's thought comes with the second (`resume`). */
   function bardsGuard(player, resume) {
-    const scene = Scenes.get(player);
-    if (!scene || scene.name !== "cold-war:bards") {
+    const scene = bardsScene(player);
+    if (!scene) return resume();
+    const guard = scene.guard = Scenes.actor(scene, NPC.KGP_CUTSCENE, BARDS.guard);
+    Scenes.walk(guard, BARDS.guardStands);
+    Scenes.later(scene, 5, () => {
+      Scenes.face(guard, [BARDS.ping[0], BARDS.ping[1]]);
+      guard.forceChat(BARDS.guardLines[0]);
+    });
+    Scenes.later(scene, 7, () => {
+      guard.forceChat(BARDS.guardLines[1]);
       resume();
-      return;
-    }
-    const guard = Scenes.actor(scene, NPC.KGP_CUTSCENE, BARDS.guard, [BARDS.ping[0], BARDS.ping[1]]);
-    BARDS.guardLines.forEach((line, index) => Scenes.later(scene, 5 + index * 2, () => guard?.forceChat(line)));
-    Scenes.later(scene, 5, resume);
+    });
   }
 
-  /** The cut back (t3407-3410). */
+  /** The guard's last shout as the player slips out of the door, and the cut back (300c2e36 t3937-3940). */
   function endBards(player, done) {
-    const scene = Scenes.get(player);
-    Scenes.fade(player, true);
-    Scenes.later(player, FADE_TICKS, () => {
-      if (scene && Scenes.get(player) === scene) Scenes.end(player, false);
-      player.moveTo(toLocation(BARDS.exit));
-      restoreAreaSong(player);
-      Scenes.fade(player, false);
+    const scene = bardsScene(player);
+    if (!scene) return done?.();
+    scene.talking = false;
+    scene.guard?.forceChat(BARDS.guardLines[2]);
+    fade(player, true);
+    player.getMovementQueue().setBlockMovement(false);
+    Scenes.walk(player, BARDS.door);
+    Scenes.later(scene, FADE_TICKS, () => {
+      leave(player, toLocation(BARDS.exit));
       done?.();
     });
   }
 
-  /** Pax's scene: `resume` carries the transcript on once the copy is up; `ended` runs as the scene ends. */
+  /**
+   * Pax's scene (rsprox.com 93016b8b t3702-3709): the camera and the fade in the tick after the copy, then three ticks on the
+   * closer shot, Pax at his map and his first line (`resume`). `ended` runs as the scene ends.
+   */
   function startCaught(player, resume, ended) {
-    Scenes.fade(player, true);
-    Scenes.controls(player, true);
-    Scenes.later(player, FADE_TICKS, () => {
-      const scene = Scenes.open(player, "cold-war:caught", PAX.bounds, {}, { instance: PAX.instance, at: PAX.at, exit: PAX.pen });
+    sequence(player, [[0, () => fadeOut(player)], [FADE_TICKS, () => {
+      const scene = open(player, "cold-war:caught", PAX, PAX.pen);
       if (ended) endings.set(player, ended);
-      scene.pax = Scenes.actor(scene, NPC.PAX_CUTSCENE, PAX.pax, [PAX.at[0], PAX.at[1]]);
-      PAX.guards.forEach((tile) => Scenes.actor(scene, NPC.KGP_CUTSCENE, tile, [PAX.at[0], PAX.at[1]]));
-      Scenes.face(player, [PAX.pax[0], PAX.pax[1]]);
-      cinematic(scene, player, PAX.camera);
-      scene.pax?.performAnimation(new Animation(SEQ.CLAP));
+      Scenes.controls(player, true, true);
       playSceneSong(player, TRACK.PENGUIN_PLOTS);
       Scenes.later(scene, 1, () => {
-        Scenes.fade(player, false);
+        cinematic(scene, player, PAX.camera);
+        fade(player, false);
+      });
+      Scenes.later(scene, 4, () => {
+        cinematic(scene, player, PAX.atHisMap);
+        scene.pax = Scenes.actor(scene, NPC.PAX_CUTSCENE, PAX.pax, PAX.map);
+        Scenes.face(player, [PAX.pax[0], PAX.pax[1]]);
+        scene.talking = true;
         resume();
       });
-    });
+    }]]);
+  }
+
+  const paxScene = (player) => (Scenes.get(player)?.name === "cold-war:caught" ? Scenes.get(player) : null);
+
+  /** "It appears we have a visitor!" (93016b8b t3713). */
+  function paxClaps(player) {
+    paxScene(player)?.pax?.performAnimation(new Animation(SEQ.CLAP));
+  }
+
+  /** The anti-magic (93016b8b t3716-3719): two guards beside the player, the first shot again, and Pax comes over. */
+  function paxComes(player) {
+    const scene = paxScene(player);
+    if (!scene) return;
+    Scenes.removeActor(scene, scene.pax);
+    PAX.guards.forEach((tile) => Scenes.actor(scene, NPC.KGP_CUTSCENE, tile, [PAX.at[0], PAX.at[1]]));
+    scene.pax = Scenes.actor(scene, NPC.PAX_CUTSCENE, PAX.comesFrom, [PAX.at[0], PAX.at[1]]);
+    Scenes.walk(scene.pax, PAX.comesTo);
+    cinematic(scene, player, PAX.overview);
+  }
+
+  /** The suit in his flippers, a step nearer (93016b8b t3720-3721). */
+  function paxNears(player) {
+    const scene = paxScene(player);
+    if (scene) Scenes.later(scene, 1, () => Scenes.walk(scene.pax, PAX.nearest));
   }
 
   function paxWaves(player) {
-    Scenes.get(player)?.pax?.performAnimation(new Animation(SEQ.WAVE));
+    paxScene(player)?.pax?.performAnimation(new Animation(SEQ.WAVE));
   }
 
-  /** Into the pen (t3479). */
+  /** Into the pen (t3479; 93016b8b t3730-3733). */
   function endCaught(player, done) {
-    Scenes.fade(player, true);
-    Scenes.later(player, FADE_TICKS, () => {
-      Scenes.end(player, false);
-      player.moveTo(toLocation(PAX.pen));
-      restoreAreaSong(player);
-      Scenes.fade(player, false);
+    const scene = paxScene(player);
+    if (!scene) return done?.();
+    scene.talking = false;
+    fade(player, true);
+    Scenes.later(scene, FADE_TICKS, () => {
+      leave(player, toLocation(PAX.pen));
       done?.();
     });
   }
 
-  /** The KGP breach (t3065-3080). */
+  /** The KGP breach (t3065-3080; rsprox.com 93016b8b t3209-3224). */
   function breach(player) {
-    const onWay = onTheWay(player);
-    player.sendMessage("The KGP thinks you are a threat.");
-    const at = player.getLocation();
-    const guard = api.spawnNpc({ id: NPC.KGP_AGENT, x: at.getX(), y: at.getY() - 1, z: at.getZ(), owner: player, ownerOnly: true });
-    if (guard) {
+    let guard = null;
+    const removeGuard = () => { if (guard?.isRegistered?.()) api.removeNpc(guard); };
+    sequence(player, [[0, () => {
+      Scenes.controls(player, true);
+      player.sendMessage("The KGP thinks you are a threat.");
+      const at = player.getLocation(), sender = player.getPacketSender();
+      guard = api.spawnNpc({ id: NPC.KGP_AGENT, x: at.getX(), y: at.getY() - 1, z: at.getZ(), owner: player, ownerOnly: true });
+      if (!guard) return;
       guard.__skipDefaultRespawn = true;
-      player.getPacketSender().sendGlobalGraphic(Graphic.atHeight(GFX.SMOKEPUFF, 124), guard.getLocation().clone());
+      const tile = guard.getLocation().clone();
+      sender.sendGlobalGraphic(Graphic.atHeight(GFX.SMOKEPUFF, 124), tile);
+      sender.sendAreaSound(SYNTH.SMOKEPUFF, tile.getX(), tile.getY(), tile.getZ(), 1, 0, 5);
       guard.setPositionToFace(at);
       guard.forceChat("There's been a breach! Red alert!");
-    }
-    player.getPacketSender().sendSoundEffect(SYNTH.PENGUIN_CALL, 1, 0);
-    Scenes.controls(player, true);
-    Scenes.later(player, 3, () => guard?.performAnimation(new Animation(SEQ.FLAP)));
-    Scenes.later(player, 4, () => {
+    }], [3, () => {
+      guard?.performAnimation(new Animation(SEQ.FLAP));
+      player.getPacketSender().sendSoundEffect(SYNTH.PENGUIN_CALL, 1, 0);
+    }], [4, () => {
       player.performAnimation(new Animation(SEQ.HUMAN_DEATH));
-      Scenes.fade(player, true);
-    });
-    Scenes.later(player, 8, () => {
-      if (guard?.isRegistered?.()) api.removeNpc(guard);
-      if (onWay()) player.moveTo(toLocation(ICEBERG));
-      player.performAnimation(new Animation(SEQ.HUMAN_DEATH));
-    });
-    Scenes.later(player, 12, () => {
+      fade(player, true);
+    }], [8, () => {
+      removeGuard();
+      player.moveTo(toLocation(ICEBERG));
+    }], [9, () => player.performAnimation(new Animation(SEQ.HUMAN_DEATH))], [12, () => {
       player.performGraphic(Graphic.atHeight(GFX.STUNNED, 124));
       player.getPacketSender().sendSoundEffect(SYNTH.STUNNED, 1, 0);
-      Scenes.fade(player, false);
-    });
-    // rsprox 1768 (revision 227), ticks 13108-13123: stunned on 13120, up and free on 13123.
-    Scenes.later(player, 15, () => {
+      fade(player, false);
+    }], [15, () => {
       player.performAnimation(Animation.DEFAULT_RESET_ANIMATION);
       Scenes.controls(player, false);
       groggy.add(player);
+    }]], () => {
+      removeGuard();
+      player.performAnimation(Animation.DEFAULT_RESET_ANIMATION);
     });
   }
 
@@ -355,41 +483,43 @@ module.exports = function createColdWarScenes(api, ids) {
     player.forceChat("Urrrrrgh!");
   }
 
-  /** The war plans (t3614-3636); `complete` runs on the last sweep (t3630), `done` back on the iceberg. */
-  function warPlans(player, complete, done) {
-    Scenes.fade(player, true);
-    Scenes.controls(player, true);
-    Scenes.later(player, FADE_TICKS, () => {
-      const scene = Scenes.open(player, "cold-war:war-plans", WAR_PLANS.bounds, {}, {
-        instance: WAR_PLANS.instance, at: WAR_PLANS.at, exit: WAR_PLANS.exit,
-      });
+  /**
+   * The war plans (t3614-3636; rsprox.com 93016b8b t3899-3919); `complete` runs on the last sweep (t3630), and the screen comes
+   * back the tick after the iceberg does.
+   */
+  function warPlans(player, complete) {
+    const back = player.getLocation().clone();
+    sequence(player, [[0, () => fadeOut(player)], [FADE_TICKS, () => {
+      const scene = open(player, "cold-war:war-plans", WAR_PLANS, [back.getX(), back.getY(), back.getZ()]);
       endings.set(player, (logout) => {
         if (logout) complete();
       });
-      cinematic(scene, player, WAR_PLANS.first);
-      Scenes.later(scene, 1, () => Scenes.fade(player, false));
+      Scenes.controls(player, true, true);
+      playSceneSong(player, TRACK.PENGUIN_PLOTS);
+      Scenes.later(scene, 1, () => {
+        cinematic(scene, player, WAR_PLANS.first);
+        fade(player, false);
+      });
       WAR_PLANS.sweep.forEach(([move, look], index) => {
         Scenes.later(scene, 4 + index, () => Scenes.camera(player, move, look, { rate: 5, rate2: 5 }));
       });
       Scenes.later(scene, 13, () => {
         endings.delete(player);
         complete();
-        Scenes.fade(player, true);
+        fade(player, true);
         Scenes.later(scene, FADE_TICKS, () => {
           Scenes.end(player, false);
-          player.moveTo(toLocation(WAR_PLANS.exit));
-          Scenes.later(player, FADE_TICKS, () => {
-            Scenes.fade(player, false);
-            done?.();
-          });
+          player.moveTo(back);
+          restoreAreaSong(player);
+          Scenes.later(player, 1, () => fade(player, false));
         });
       });
-    });
+    }]]);
   }
 
   return {
     Scenes, teleport, sail, startObservation, endObservation, startBards, bardsReady, bardsPlay, bardsGuard, endBards,
-    startCaught, paxWaves, endCaught, breach, moved, warPlans, ICEBERG, RELLEKKA, ZOO,
+    startCaught, paxClaps, paxComes, paxNears, paxWaves, endCaught, talkOver, faceBard, isHeld, sequence, fadeOut, fadeMove, release, breach, moved, warPlans, ICEBERG, RELLEKKA, ZOO,
     inScene: (player) => Scenes.get(player) != null,
     inPen: (player) => player.getLocation().equals(toLocation(PAX.pen)),
   };
