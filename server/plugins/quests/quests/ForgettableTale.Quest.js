@@ -891,7 +891,8 @@ const DEEPER_VARIANT = "exploring-the-closed-tunnel-room-4-entering-the-next-roo
     if (stage >= STAGE_PLANTED && stage < STAGE_STOUT_COLLECTED) {
       return "brewing-talking-to-the-drunken-dwarf-after-harvesting-the-kelda-hops";
     }
-    if (stage === STAGE_SEEDS_GATHERED) {
+    // Ours for the second: a seed lost after Rind's leave is given again as before it, one a talk, until they are planted.
+    if (stage === STAGE_SEEDS_GATHERED || (stage === STAGE_RIND_ASKED && lostSeeds(player))) {
       return "starting-out-talking-to-the-drunken-dwarf-again-after-giving-him-a-beer";
     }
     if (stage >= STAGE_RIND_ASKED) {
