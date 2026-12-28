@@ -66,7 +66,7 @@ const TALKS = {
   "Khorvak's loan": ["KHORVAK_A_DWARVEN_ENGINEER", 3, { attributes: { seeds: 1 } }, ["No wait, I want to borrow it after all."]],
   "Gauss's toast": ["GAUSS", 3, { attributes: { seeds: 1 }, items: () => [I.BEER_GLASS] }, []],
   "Rind's advice": ["RIND_THE_GARDENER", 4, { attributes: { seeds: SEEDS } }, []],
-  "Rind's letter": ["RIND_THE_GARDENER", 6, { attributes: { farming: 4, "plant-time": () => Date.now(), letter: 9 } }, ["Alright, I'll deliver that letter for you."]],
+  "Rind's letter": ["RIND_THE_GARDENER", 6, { attributes: { farming: 4, "plant-time": () => Date.now() } }, ["Alright, I'll deliver that letter for you."]],
   "Elstan": ["ELSTAN", 6, { items: () => [I.LETTER_3] }, []],
   "Rind's reward": ["RIND_THE_GARDENER", 6, { attributes: { farming: 4, "plant-time": () => Date.now(), letter: 1 } }, []],
   "lost hops": ["RIND_THE_GARDENER", 7, {}, []],
