@@ -209,6 +209,7 @@ const STEPS = {
   "the blast door": { stage: 120, tile: ICEBERG, suit: true, move: [2655, 10408, 0], attributes: { "cold-war:kgp": 2 }, start: object(21055, 2655, 10407, 0), ticks: 7 },
   "the pen door": { stage: 130, tile: [2640, 10424, 0], start: object(21167, 2639, 10424, 0), ticks: 3 },
   "the chasm": { stage: 130, tile: [2656, 10423, 0], start: object(21035, 2657, 10423, 0), ticks: 3 },
+  "the boat": { stage: 25, tile: ICEBERG, start: object(21175, 2654, 3985, 1), ticks: 11 },
   "Larry's teleport": { stage: 5, tile: ZOO, carry: [[8778, 10], [1539, 10], [2347, 1]], ticks: 3, start: async (f) => {
     await h.talk(f, h.spawn(f, 827, [2596, 3266, 0]));
     for (let i = 0; i < 12 && !blocked(f); i++) h.shown(f)?.who === "menu" ? await h.choose(f, h.shown(f).text.startsWith("Yes, I have") ? "Yes, I have all the materials." : "Yes") : await h.continueLine(f);
@@ -323,3 +324,54 @@ test("every five stages from acceptance through completion survive logout and a 
     assert.equal(g.player.getLocation().getY(), y + 1, `stage ${stage}`);
   });
 });
+
+for (const [route, tile, id, x, y, duration, dest] of [
+  ["return", [2659, 3988, 1], 21175, 2654, 3985, 11, 2706],
+  ["outward", [2707, 3734, 0], 21176, 2708, 3732, 10, 2660],
+]) {
+  async function board(t, tick) {
+    const f = await ready(t, { stage: 25, tile });
+    await h.dispatch(f, { type: "object_option", id, x, y, clickType: 1 });
+    for (let n = 0; n < 8 && !blocked(f); n++) h.tick(f);
+    assert.ok(blocked(f));
+    h.ticks(f, tick);
+    return f;
+  }
+
+  test(`${route} boat preserves replacement windows until movement closes a creation menu`, async () => {
+    for (const [name, [open, up]] of Object.entries(WINDOWS)) for (const tick of [0, 1, 2, duration - 1]) await each(async (t) => {
+      const f = await board(t, tick);
+      const beforeLanding = f.player.getLocation().getX() !== dest;
+      open(f);
+      for (let n = 0; n < duration + 4; n++) {
+        const landed = f.player.getLocation().getX() === dest;
+        if (name === "a creation menu" && beforeLanding && landed) {
+          assert.equal(f.player.getCreationMenu(), null);
+          assert.equal(f.player.getPacketSender().isSubInterfaceOpen(270), false);
+        } else assert.ok(up(f), `${name} opened at ${tick}, checked after ${n}`);
+        h.tick(f);
+      }
+      assertFree(f, name);
+      assert.equal(f.player.getLocation().getX(), dest);
+      assert.equal(f.player.getPacketSender().isSubInterfaceOpen(505), false);
+    });
+  });
+
+  test(`${route} boat: logout and a cancelled shutdown at every tick`, async () => {
+    for (let tick = 0; tick < duration; tick++) await each(async (t) => {
+      const f = await board(t, tick);
+      const back = reload(t, save(f));
+      assert.equal(h.stage(back), 25);
+      assert.equal(back.player.getPacketSender().isSubInterfaceOpen(505), false);
+      const g = await board(t, tick);
+      h.PM.emitServerShutdown({});
+      h.ticks(g, duration + 5);
+      assertFree(g, route);
+      assert.equal(g.player.getPacketSender().isSubInterfaceOpen(505), false);
+      assert.equal(g.player.getLocation().getX(), dest);
+      await CLICKS["a one-tile walk"](g);
+      h.ticks(g, 3);
+      assert.equal(blocked(g), false);
+    });
+  });
+}
