@@ -1,0 +1,123 @@
+{
+  "item": "Quests/Cold War",
+  "note": "2026-12-27, branch fix/cold-war-rsprox-parity: Larry's boat has its recorded song, jingle and moving model both ways, and sails from the zoo as well once the suit is shown, after one of his stories (rsprox.com 300c2e36841f43ea9c1ae44288bc0a0e t1485-1503, 6ea42b7da4a64bd783eba09f208e19a3 t3729-3740 and t4768-4786, normal worlds). The quest's own file plays it; the shared ferries are not changed. Additional normal-world crossings (rsprox.com 759e19c9f07b42fc8f25efd18449a23f, cbfedddaedcd4addad12a6a7c154649a, c0a924cec04b419b8344e906056e04b3, e5bc92cb877b48a2b8a73dcc9d8ae19a, 634c34be58e144b9bae1241f926405aa, e3402f259a444d17a8e680b2d64969c1). Task statuses unchanged.",
+  "implementedIn": [
+    "server/tests/cold-war-recordings.test.cjs"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-dialogue-branches",
+        "rsprox": [
+          {
+            "id": "rsprox.com:6ea42b7da4a64bd783eba09f208e19a3",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-25",
+            "worldActivity": "normal world 343",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Larry's story as the boat leaves the zoo with the suit shown."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "rsprox": [
+          {
+            "id": "rsprox.com:6ea42b7da4a64bd783eba09f208e19a3",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-25",
+            "worldActivity": "normal world 343",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Larry's teleport to the iceberg, the bird hide (t3585-3607), the observation (t3633-3666) and the boat to Rellekka (3729/3739/3740) and outward (4776/4785/4786), fade/rebuild/close."
+            ]
+          },
+          {
+            "id": "rsprox.com:300c2e36841f43ea9c1ae44288bc0a0e",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-21",
+            "worldActivity": "normal world 334",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The boat from the zoo (t1485-1503), the crushers (t3278-3289), two breaches (t3509-3525, t3755-3771), the bards (t3869-3940), the blast door (t3951-3957), Pescaling Pax (t3978-4010), the pen door (t4048) and the chasm (t4069-4072)."
+            ]
+          },
+          {
+            "id": "rsprox.com:759e19c9f07b42fc8f25efd18449a23f",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-20",
+            "worldActivity": "normal world 489",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Return boat: fade t3110, ship t3112, landing t3120, close with fade back t3122."
+            ]
+          },
+          {
+            "id": "rsprox.com:cbfedddaedcd4addad12a6a7c154649a",
+            "visibility": "public",
+            "revision": 242,
+            "captureDate": "2026-11-13",
+            "worldActivity": "normal world 311",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Return boat: fade t3955, ship t3957, landing t3965, close with fade back t3966."
+            ]
+          },
+          {
+            "id": "rsprox.com:c0a924cec04b419b8344e906056e04b3",
+            "visibility": "public",
+            "revision": 242,
+            "captureDate": "2026-11-19",
+            "worldActivity": "normal world 357",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Return boat: fade t5455, ship t5457, landing t5465, close with fade back t5468."
+            ]
+          },
+          {
+            "id": "rsprox.com:e5bc92cb877b48a2b8a73dcc9d8ae19a",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-13",
+            "worldActivity": "normal world 493",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Return boat: fade t24418, ship t24420, landing t24428, close with fade back t24430."
+            ]
+          },
+          {
+            "id": "rsprox.com:634c34be58e144b9bae1241f926405aa",
+            "visibility": "public",
+            "revision": 242,
+            "captureDate": "2026-11-19",
+            "worldActivity": "normal world 330",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Outward boat: fade t168, ship t170, landing t177, close with fade back t180."
+            ]
+          },
+          {
+            "id": "rsprox.com:e3402f259a444d17a8e680b2d64969c1",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-13",
+            "worldActivity": "normal world 330",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Outward boat: fade t166, ship t168, landing t175, close with fade back t178."
+            ]
+          }
+        ],
+        "uncovered": [
+          "The player waits on the quay instead of a private ship. Window 505 closes with fade back at +1 after landing here, versus +1 to +3 recorded. Exact facing resets, Larry hiding, side tabs, HUD and modal scripts, ambient stops and area music restart timing remain open."
+        ]
+      }
+    ]
+  }
+}
