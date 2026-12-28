@@ -169,6 +169,46 @@ for (const [name, talk] of TALKS) {
   });
 }
 
+/** Stages set inside a talk that goes on: a player broken off there must be able to have the rest of it, with no login. */
+const MIDWAY = { 40: "the zoo greeting", 95: "the debriefing" };
+for (const [midway, name] of Object.entries(MIDWAY)) {
+  test(`${name} broken off at stage ${midway} is had again from there, with no login`, async () => {
+    const talk = PLAYED[name];
+    for (const [how, act] of [["Escape", CLICKS.Escape], ["another talk", OTHER_BOXES["another talk"]], ["the bank", WINDOWS["the bank"][0]]]) {
+      let seen = 0;
+      for (let i = 0, on = true; on; i++) await each(async (t) => {
+        const f = await begin(t, talk);
+        for (let n = 0; on && n < i; n++) on = await step(f);
+        if (!on || progress(f)[0] !== Number(midway)) return;
+        seen++;
+        await act(f);
+        h.ticks(f, 4);
+        f.player.getPacketSender().sendInterfaceRemoval();
+        h.ticks(f, 2);
+        assert.equal(progress(f)[0], Number(midway), `${how}, box ${i + 1}: broken off`);
+        await play(f, talk.start, talk.picks);
+        assert.equal(progress(f)[0], Number(midway) + 5, `${how}, box ${i + 1}: goes on`);
+      });
+      assert.ok(seen > 0, how);
+    }
+  });
+}
+
+test("no other talk sets a stage it goes on from", async () => {
+  const found = new Set();
+  for (const [name, talk] of TALKS) await each(async (t) => {
+    const f = await begin(t, talk), stages = [];
+    for (let on = true; on;) {
+      stages.push(progress(f)[0]);
+      on = h.shown(f)?.who === "menu" && !f.picks.length ? false : await step(f);
+    }
+    h.ticks(f, 4);
+    const last = progress(f)[0];
+    for (const stage of stages) if (stage !== talk.stage && stage !== last) found.add(`${stage} ${name}`);
+  });
+  assert.deepEqual([...found].sort(), Object.entries(MIDWAY).map((entry) => entry.join(" ")).sort());
+});
+
 test("an item gone while its box is up gives nothing and moves nothing on", async () => {
   for (const [name, gone] of [["the phrase", [341]], ["Noodle's trade", [1939]], ["Noodle's trade", [314]], ["the debriefing", [10598]], ["the song, of Ping", [10593]]]) {
     await each(async (t) => {
@@ -456,6 +496,40 @@ test("the last swimmer leaves on either tick of a jump, and the next swimmer get
       assert.equal(back.player.getLocation().getZ(), 1);
       assert.equal(back.player.getRenderAnimations(), null);
       assert.equal(back.player.getAttribute("cold-war:penguin-lap-state"), 1);
+    }
+  });
+});
+
+test("a full pack at 40 defers the report and flight credit until a retry with room", async (t) => {
+  const talk = PLAYED["the zoo greeting"];
+  const f = await ready(t, { ...talk, stage: 40 });
+  const pack = f.player.getInventory();
+  const slots = pack.getFreeSlots();
+  for (let i = 0; i < slots; i++) pack.adds(2347, 1);
+  assert.equal(pack.getFreeSlots(), 0);
+  await play(f, talk.start);
+  assert.equal(h.stage(f), 40);
+  assert.equal(progress(f)[5], 0);
+  assert.equal(pack.getAmount(10597), 0);
+  const slot = pack.getItems().findIndex((item) => item?.getId() === 2347);
+  await h.dispatch(f, { type: "inventory_action", itemId: 2347, slot, widgetId: 3214, option: "Drop" });
+  assert.equal(pack.getFreeSlots(), 1);
+  await play(f, talk.start);
+  assert.equal(pack.getAmount(10597), 1);
+  assert.equal(h.stage(f), 45);
+  assert.equal(progress(f)[5], 3);
+});
+
+test("the zoo penguin replaces one lost report through stage 90 only", async () => {
+  for (let stage = 45; stage <= 95; stage += 5) await each(async (t) => {
+    const talk = PLAYED["the zoo greeting"];
+    const f = await ready(t, { ...talk, stage });
+    for (let i = 0; i < 2; i++) {
+      await play(f, talk.start);
+      await CLICKS.Escape(f);
+      h.ticks(f, 2);
+      assert.equal(h.stage(f), stage);
+      assert.equal(f.player.getInventory().getAmount(10597), stage < 95 ? 1 : 0, `stage ${stage}`);
     }
   });
 });
