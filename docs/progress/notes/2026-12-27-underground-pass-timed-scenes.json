@@ -1,0 +1,9 @@
+{
+  "item": "Quests/Underground Pass",
+  "note": "2026-12-27, branch fix/underground-pass-rsprox-parity: the timed scenes and obstacle runs from the cave entrance to the temple's doors, and Koftik's way out (25 of them), stop when their player dies, casts a teleport or is moved by anything else, and those under a box also when a window or another chatbox comes over it: no pull-back, no later item, stage or line, and movement, busy, box and fade are given back. Another feature's forced movement goes on to its own tile, also where the scene has a move of its own. A server stop that is called off in the middle of one leaves no box, busy or fade up. The player's clicks do nothing in the middle of one, and the rope, an orb and the blood well's offerings are taken from the slot they were used from. Ours: no recording leaves one half-way. Iban's lair (its bridges, the witch's cat, the tomb, the doll, the temple) plays on as before. Checked by server/tests/underground-pass-scene-exits.test.cjs, underground-pass-scene-exits-lower.test.cjs and, from King Lathas's offer to the completion scroll, underground-pass-playthrough.test.cjs.",
+  "implementedIn": [
+    "server/tests/underground-pass-scene-exits.test.cjs",
+    "server/tests/underground-pass-scene-exits-lower.test.cjs",
+    "server/tests/underground-pass-playthrough.test.cjs"
+  ]
+}
