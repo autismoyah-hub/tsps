@@ -1,0 +1,34 @@
+{
+  "item": "Quests/Regicide",
+  "note": "2026-12-26, branch fix/regicide-rsprox-parity: a teleport, a death or a forced move ends any of the quest's talks, and so does another chatbox, a window, a make menu or a prompt opened over it: the line, box or menu then answered gives nothing, moves no stage and opens nothing. The letter Arianwyn reads no longer brings her talk back after a teleport, and Lathas's last line no longer completes the quest for a player taken from it: the letter is gone by then, and Lord Iorwerth has another. Walking off or logging out on that line completes it as before. With a window or another's box over it the quest completes once that is closed, so its scroll takes the place of nothing; with something opened in the letter's place Arianwyn waits to be talked to. The talks and the quest's message and item boxes close themselves alone, never what else is open. Ours: no public recording leaves one of these talks that way. The uninterrupted hand-in at 8085242c t6210–6214 shows the message leaving before completion.",
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-dialogue-branches",
+        "uncovered": [
+          "A talk left by a teleport, a death or a forced move, or covered by another chatbox, a window, a make menu or a prompt, leads to nothing, and closes nothing that is not its own (ours, no public recording)."
+        ]
+      },
+      {
+        "id": "implement-journal-rewards-and-completion",
+        "rsprox": [
+          {
+            "id": "rsprox.com:8085242c3b824818850ad2ace1237307",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-20",
+            "worldActivity": "normal world 506",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The hand-in: the message leaves the pack with the king's last line (t6210), stage 15 as it is continued (t6214)."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/8085242c3b824818850ad2ace1237307/?from=6185&to=6214"
+          }
+        ],
+        "uncovered": [
+          "Completing the king's last line on a walk or logout, deferring the scroll behind a window and allowing a replacement message after teleport are local recovery choices."
+        ]
+      }
+    ]
+  }
+}
