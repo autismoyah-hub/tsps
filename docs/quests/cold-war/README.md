@@ -29,23 +29,34 @@ in `cold-war-playthrough.test.cjs`.
 - **fixed** A talk went on after its player was moved away, died or opened the bank, and gave its stage and items. Every talk now
   ends there, and an item gone from the pack at its hand-over ends it too (ours: no public recording has one cut short).
 - **fixed** Broken off once the zoo penguin was greeted (stage 40) or the reports were handed in (95), a talk could not be had again
-  and the quest stopped. Both go on from there (ours).
+  and the quest stopped. Both go on from there. At 40 the player needs the report in the pack before flight credit or stage 45.
+  Free a slot and talk again. At 45-90 the zoo penguin replaces a lost copy. These are our choices (no public recording).
 - **fixed** Escape, an emote or another chatbox during the observation, the bards or Pax closed the line the scene waited on and
   left the player held until a relog. The clicks do nothing now, and another box ends the scene at its own way out (ours).
 - **fixed** The scenes' shots: the observation opens with the eyes and Larry's line together (C t3634-3640); the bards' guard walks
   in, and the player slips out of the door (B t3588-3663, A t3869-3940); Pax has two shots, his guards come with the anti-magic and he
   walks over (B t3702-3733, A t3978-4010); the war plans have their song (B t3899-3919, A t4157-4179).
+- **open** The count-in waits for Continue. Ping speaks three ticks after both bards get ready. We choose one tick
+  from Continue to ready, four in all (A 3880/3881/3884, B 3599/3600/3603). In `e11421ff599b45038742078bd5721e58`
+  t3251-3261, Continue, ready and box closure coincide at 3256 and Ping speaks at 3259.
 - **fixed** Ping answered for Pong too when it was Pong who was asked (A t3672-3745).
 - **fixed** The bird hide's ticks and its hammer and spade (C t3588-3607); the breach's puff, call and second fall (B t3209-3224, A
   t3509-3525); the blast door's and the pen door's sounds; the chasm two ticks early (A t4069-4072, B t3809-3812).
 - **fixed** Larry's boat has its song (147), jingle (171, 4,200 ms) and moving model, and goes from the zoo as well once the suit is
   shown, after one of his stories (A t1485-1503, C t3729-3740 and t4768-4786).
 - **fixed** The crushers: each goes home two ticks after it jumps out, and sounds as it leaves (A t3281-3287, B t2971-2979).
-- **open** After each load of the map live waits for the client's `map_build_complete`: the next step comes one tick after the load
-  in B and C, two in A. This server is not told of it. One tick is used, as before.
+- **open** A map load counts as one tick here for the bards, Pax, plans, second fall and boat fade back. This is our
+  approximation. At the breach A 3517/3518/3519 and B 3217/3218/3218 show load/report/fall. Both reports are at +1.
+  A 4010 fades back before the 4012 report. Main waited three ticks after the plans and none before the second fall.
+- **open** The 50% crusher draw and equal weights for the two boat stories are server choices. An empty pool lets any
+  extended crushers return on schedule. A suited player logging back into the pool resumes swimming and starts or joins
+  the cycle without resetting it or gaining progress (our recovery rule). Another window opened during the first fade keeps its place (no public recording).
 - **open** Pax's prisoner lands on 2643,10426 in A and B, both public; ours stays 2645,10424, from the older capture. Not settled.
-- **open** Live has the player on a ship of their own while the boat sails; ours waits on the quay behind the journey's window. The
-  trip to Rellekka lands ten ticks after the fade in C, nine here and in the older capture.
+- **fixed** Main landed both ways at +9, closed 505 then and faded back at +12. Outward lands at +9 (A 1492/1501/1503,
+  C 4776/4785/4786), return at +10 (C 3729/3739/3740). The ship closes with fade back one tick after landing here.
+  Public closes span +1 to +3 after landing, including +3 in 634c34be 168/177/180 and c0a924ce 5455/5465/5468.
+- **open** The player waits on the quay. The private ship, exact facing resets, Larry's hide sequence, busy and side-tab
+  changes, ambient stops and exact area music restart remain outside the crossing implementation.
 - **open** The talks' recorded words and heads, the suit, the greeting and Larry's teleport back to the zoo also differ from A, B and C.
 
 The second group is from the reviews of PR 8307, checked by `server/tests/cold-war-play.test.cjs` (real
