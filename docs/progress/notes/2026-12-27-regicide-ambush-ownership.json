@@ -1,0 +1,4 @@
+{
+  "item": "Quests/Regicide",
+  "note": "2026-12-27, branch fix/regicide-rsprox-parity: keep one pair of scouts per challenge. Remove the encounter on departure and ignore clicks while Idris falls. A nearby teleport inside the exit also restarts the delay. Local recovery is inferred."
+}
