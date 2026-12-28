@@ -1,0 +1,42 @@
+{
+  "item": "Quests/Underground Pass",
+  "note": "2026-12-27, branch fix/underground-pass-rsprox-parity: the timed scenes and obstacle runs from the cave entrance to the temple's doors, and Koftik's way out (25 of them), stop when their player dies, casts a teleport or is moved by anything else, and those under a box also when a window or another chatbox comes over it: no pull-back, no later item, stage or line, and movement, busy, box and fade are given back. Another feature's forced movement goes on to its own tile, also when shutdown follows in the same tick during a crossing. A server stop that is called off in the middle of one leaves no box, busy or fade up. The player's clicks do nothing in the middle of one, and the rope, an orb and the blood well's offerings are taken from the slot they were used from. The routes show Koftik's exit (8034ff95 t3737-3748, c8df92f4 t5743-5749). Interruption handling is a local choice. We found no corresponding mid-crossing interruption in the reviewed public windows. Iban's lair (its bridges, the witch's cat, the tomb, the doll, the temple) plays on as before. Checked by server/tests/underground-pass-scene-exits.test.cjs, underground-pass-scene-exits-lower.test.cjs and, from King Lathas's offer to the completion scroll, underground-pass-playthrough.test.cjs.",
+  "implementedIn": [
+    "server/tests/underground-pass-scene-exits.test.cjs",
+    "server/tests/underground-pass-scene-exits-lower.test.cjs",
+    "server/tests/underground-pass-playthrough.test.cjs"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "rsprox": [
+          {
+            "id": "rsprox.com:8034ff95a06a4edab1d5749a82a9639f",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-14",
+            "worldActivity": "normal world 661",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The whole pass: entrance, rockslides, bridge, rope swing, grid (15 each fall), portcullis, traps, orbs, furnace, well, cells, ledge, stone bridges, unicorn room, blood well, doors, lair bridges, witch, demons, brew and tomb (t3163-3184), Kalrag (t3319), dove (t3473), temple (t3535-3640), doll (t3647-3667) and Koftik's way out (t3737-3748)."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/8034ff95a06a4edab1d5749a82a9639f/?from=450&to=3748"
+          },
+          {
+            "id": "rsprox.com:c8df92f4cf4b4463ae64a527ce666da5",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-19",
+            "worldActivity": "normal world 620",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The same route a second time, with planks (t3149-3279) and falls into the rat pit for 5 (t3562, t3617)."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/c8df92f4cf4b4463ae64a527ce666da5/?from=2700&to=5749"
+          }
+        ]
+      }
+    ]
+  }
+}
