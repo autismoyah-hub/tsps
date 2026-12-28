@@ -5,6 +5,7 @@
  * - State: live's stage values (varbit 3293, 0-135 in steps of five) and the side varbits, the saved attributes and
  *   the one-time move of a save from the old stage numbering;
  * - Journal (with data/journal.json): the quest journal's lines as live writes them;
+ * - Guard: whether a talk may still go on, its player there and no other box or window in its place;
  * - Talk: every conversation; Scenes: the boats, Larry's teleports, the observation, the bards, Pescaling Pax, the
  *   KGP breach and the war plans; Suit: the penguin suit and the greeting; Instruments: the cowbells and bongos played
  *   in it; Course: the Penguin Agility Course; World: the hide, the outpost's locs and the items.
@@ -13,9 +14,11 @@
  * Quick guide and transcript pages, and the cache for ids and placements.
  */
 const { registerQuest } = require("../QuestRuntime");
+const { holdSceneClicks } = require("../QuestScenes");
 const createIds = require("../coldwar/Ids.ColdWar");
 const { createState, STAGE, VARP_STAGE, VARBIT, ATTRIBUTE } = require("../coldwar/State.ColdWar");
 const { buildJournal } = require("../coldwar/Journal.ColdWar");
+const createGuard = require("../coldwar/Guard.ColdWar");
 const createScenes = require("../coldwar/Scenes.ColdWar");
 const createSuit = require("../coldwar/Suit.ColdWar");
 const createInstruments = require("../coldwar/Instruments.ColdWar");
@@ -33,7 +36,8 @@ module.exports = function registerColdWarQuest(api) {
   const ids = createIds(api.core);
   let quest;
   const state = createState(api, () => quest);
-  const scenes = createScenes(api, ids);
+  const talks = createGuard(api, (player) => scenes.talkOver(player));
+  const scenes = createScenes(api, ids, talks);
   const suit = createSuit(api, ids, state, {
     onDetransformed: (player, how) => world.detransformed(player, how),
     inScene: (player) => scenes.inScene(player),
@@ -43,7 +47,7 @@ module.exports = function registerColdWarQuest(api) {
   });
   const instruments = createInstruments(api, ids, suit);
   const course = createCourse(api, ids, { stage: state.getStage, inSuit: suit.transformed });
-  const talk = createTalk(api, ids, state, suit, scenes, () => quest);
+  const talk = createTalk(api, ids, state, suit, scenes, () => quest, talks);
   talk.hooks.courseState = course.getState;
   const world = createWorld(api, ids, state, suit, scenes, talk, course, instruments);
 
@@ -111,7 +115,9 @@ module.exports = function registerColdWarQuest(api) {
   course.register();
   api.onCanEquip(suit.equip);
   api.onNpcDialogueCondition(talk.answerCondition);
-  api.onCustomEvent("npc-dialogue:action", talk.handleAction);
+  talks.listen("npc-dialogue:action", talk.handleAction);
+  talks.holdAll();
+  holdSceneClicks(api, scenes.isHeld);
   api.onCustomEvent("quest:stage-changed", stageChanged);
   api.onObjectInteraction(world.handleObject);
   api.onCustomEvent("door:toggle", world.enclosureDoor);

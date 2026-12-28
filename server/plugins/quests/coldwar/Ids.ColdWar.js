@@ -147,6 +147,12 @@ module.exports = function createIds(core) {
     SLIP: 3371, // peng_slip_snow
     SLED_JUMP: 3370, // peng_sled_jump
     SLED_FORWARD: 3369, // peng_sled_forward
+    HAMMERING: 2104, // hammering_3, the bird hide's frame
+    DIG: 1470, // digspade, the snow over it
+    SMOKEPUFF: 1930, // smokepuff, the breach's guard
+    DOOR_OPEN: 62, // door_open, the Icelords' pen
+    IRON_DOOR_OPEN: 71, // iron_door_open, the blast door
+    IRON_DOOR_CLOSE: 70, // iron_door_close
   });
 
   const IF = Object.freeze({
