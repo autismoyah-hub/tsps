@@ -1,0 +1,7 @@
+{
+  "item": "Quests/Underground Pass",
+  "note": "2026-12-27, branch fix/underground-pass-rsprox-parity: a line, menu or hand-out box of the quest's talks ends when its player dies, casts a teleport, is moved or force-moved, when another feature's chatbox comes in its place or a window opens over it (a bank, a make menu, a prompt), so answering it gives no stage and no item; what came in its place stays open. A talk's end closes its own chatbox alone, and closes no bank opened over it: a Continue sent as one opens over King Lathas's last lines used to close it for the completion scroll, which now waits, as it already did without that Continue. Ours: no public recording continues such a line. Checked by server/tests/underground-pass-stale-lines.test.cjs.",
+  "implementedIn": [
+    "server/tests/underground-pass-stale-lines.test.cjs"
+  ]
+}
