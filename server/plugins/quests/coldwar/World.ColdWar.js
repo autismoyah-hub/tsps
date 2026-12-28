@@ -22,7 +22,6 @@ const { tileOf } = require("../../world/LastClick");
 const { STAGE, ATTRIBUTE } = require("./State.ColdWar");
 const { died } = require("../../world/Landing");
 
-const SNOW_SPOT = [2669, 3991, 1];
 const HALL = [2658, 10371, 0];
 const OUTSIDE_AVALANCHE = [2638, 4010, 1];
 const COURSE_START = [2643, 4033, 1];
@@ -30,7 +29,8 @@ const COURSE_EXIT = [2633, 10403, 0];
 const SURFACE = [2630, 4013, 1];
 const PEN_EXIT = [[2639, 10424], [2638, 10424]];
 const BLAST_DOOR = [2656, 10409, 0];
-const BLAST_DOOR_WALK = [[2656, 10408], [2657, 10408], [2658, 10408], [2658, 10409], [2658, 10410]];
+const BLAST_DOOR_WALK = [[2656, 10408], [2657, 10408], [2658, 10408]];
+const BLAST_DOOR_PAST = [2658, 10410];
 const ESPIONAGE_TRACK = 216; // music-areas.json "Espionage"
 const PEN = [2645, 10424, 0];
 /** The Wiki: unboosted, for the bongos only (a boost starts the quest). */
@@ -50,7 +50,7 @@ const COURSE_CAM_LOOK_RATES = { rate: 90, rate2: 90 };
 
 module.exports = function createWorld(api, ids, state, suit, scenes, talk, course, instruments) {
   const { Animation, Graphic, Location } = api.core;
-  const { NPC, ITEM, LOC, SEQ, GFX, IF } = ids;
+  const { NPC, ITEM, LOC, SEQ, GFX, SYNTH, IF } = ids;
   const { Scenes } = scenes;
 
   const courseShots = new Set();
@@ -71,19 +71,17 @@ module.exports = function createWorld(api, ids, state, suit, scenes, talk, cours
     return event.definition?.id ?? event.objectId;
   }
 
-  /** Fades out, runs `move` three ticks on, fades back in. */
+  /** The screen fades out, `move` three ticks on, and back in with it. */
   function fadeTo(player, move, message) {
-    Scenes.controls(player, true);
-    Scenes.fade(player, true);
-    Scenes.later(player, 3, () => {
-      if (!died(player)) {
-        if (message) player.sendMessage(message);
-        move();
-      }
-      Scenes.fade(player, false);
-      Scenes.controls(player, false);
+    scenes.fadeMove(player, () => {
+      if (died(player)) return;
+      if (message) player.sendMessage(message);
+      move();
     });
   }
+
+  /** The shovelled snow flies on the tile east of the player: 2668,3993 for one on 2667,3993. */
+  const snowBeside = (player) => player.getLocation().clone().add(1, 0);
 
   const say = (event, text, npcId = NPC.LARRY_ICEBERG) => talk.script(event, [{ player: text }], npcId);
 
@@ -99,9 +97,11 @@ module.exports = function createWorld(api, ids, state, suit, scenes, talk, cours
     const { player } = event;
     if (stage(player) < STAGE.STARTED || state.hide(player) !== 0) return false;
     if (!hasHideMaterials(player)) return true;
-    Scenes.controls(player, true);
-    Scenes.fade(player, true);
-    Scenes.later(player, 3, () => {
+    // rsprox.com 6ea42b7d t3588-3592.
+    scenes.sequence(player, [[0, () => {
+      scenes.fadeOut(player);
+      player.getPacketSender().sendSoundEffect(SYNTH.HAMMERING, 1, 0);
+    }], [4, () => {
       // Again: the inventory stays usable during the fade.
       if (state.hide(player) === 0 && hasHideMaterials(player)) {
         player.getInventory().deleteNumber(ITEM.OAK_PLANK, 10);
@@ -109,11 +109,8 @@ module.exports = function createWorld(api, ids, state, suit, scenes, talk, cours
         state.setHide(player, 1);
         player.sendMessage("You create the bird hide structure.");
       }
-      Scenes.later(player, 2, () => {
-        Scenes.fade(player, false);
-        Scenes.controls(player, false);
-      });
-    });
+      scenes.release(player);
+    }]]);
     return true;
   }
 
@@ -124,17 +121,20 @@ module.exports = function createWorld(api, ids, state, suit, scenes, talk, cours
       say(event, "I need a spade to cover it in snow."); // ours
       return true;
     }
-    player.performAnimation(new Animation(SEQ.SHOVEL_SNOW));
-    player.getPacketSender().sendGlobalGraphic(Graphic.atHeight(GFX.SNOW_SHOVEL, 1), tile(SNOW_SPOT));
-    Scenes.controls(player, true);
-    Scenes.fade(player, true);
-    Scenes.later(player, 5, () => {
+    // rsprox.com 6ea42b7d t3601-3607.
+    scenes.sequence(player, [[0, () => {
+      Scenes.controls(player, true);
+      player.performAnimation(new Animation(SEQ.SHOVEL_SNOW));
+      player.getPacketSender().sendGlobalGraphic(Graphic.atHeight(GFX.SNOW_SHOVEL, 1), snowBeside(player));
+    }], [2, () => {
+      scenes.fadeOut(player);
+      player.getPacketSender().sendSoundEffect(SYNTH.DIG, 1, 0);
+    }], [6, () => {
       state.setHide(player, 2);
       state.advance(player, STAGE.STARTED, STAGE.HIDE_BUILT);
       player.sendMessage("You finish the bird hide.");
-      Scenes.fade(player, false);
-      Scenes.controls(player, false);
-    });
+      scenes.release(player);
+    }]]);
     return true;
   }
 
@@ -176,13 +176,9 @@ module.exports = function createWorld(api, ids, state, suit, scenes, talk, cours
     }
     // t2573-2589.
     player.sendMessage("You enter the secret lair.");
-    Scenes.controls(player, true);
-    Scenes.fade(player, true);
-    Scenes.later(player, 3, () => {
+    fadeTo(player, () => {
       api.emitCustomEvent("music:unlock-track", { player, trackId: ESPIONAGE_TRACK });
-      if (!died(player)) player.moveTo(tile(HALL));
-      Scenes.fade(player, false);
-      Scenes.controls(player, false);
+      player.moveTo(tile(HALL));
     });
     return true;
   }
@@ -229,10 +225,17 @@ module.exports = function createWorld(api, ids, state, suit, scenes, talk, cours
     const door = api.core.MapObjects?.get?.(LOC.BLAST_DOOR, tile(BLAST_DOOR), null);
     const animate = (seq) => { if (door) player.getPacketSender().sendObjectAnimation(door, new Animation(seq)); };
     animate(SEQ.BLAST_DOORS_OPEN);
+    const sound = (id) => player.getPacketSender().sendSoundEffect(id, 1, 0);
+    sound(SYNTH.IRON_DOOR_OPEN);
     ObstacleRunner.run({ api, player, core: api.core }, [
-      { wait: 5 },
+      // Past the door on the third tick, closed behind them on the sixth (rsprox.com 93016b8b t3674-3680, 300c2e36 t3951-3957).
+      { wait: 3 },
       { walk: BLAST_DOOR_WALK },
-      { run: () => animate(SEQ.BLAST_DOORS_CLOSE) },
+      { run: () => {
+        animate(SEQ.BLAST_DOORS_CLOSE);
+        sound(SYNTH.IRON_DOOR_CLOSE);
+      } },
+      { walk: [BLAST_DOOR_PAST], tilesPerTick: 2 },
     ]);
     return true;
   }
@@ -247,23 +250,15 @@ module.exports = function createWorld(api, ids, state, suit, scenes, talk, cours
     }
     const here = player.getLocation();
     const path = here.getX() >= PEN_EXIT[0][0] ? PEN_EXIT : [...PEN_EXIT].reverse().map(([x, y]) => [x + 1, y]);
-    ObstacleRunner.run({ api, player, core: api.core }, [{ walk: path }]);
+    ObstacleRunner.run({ api, player, core: api.core }, [{ walk: path.slice(0, 1) }, { sound: SYNTH.DOOR_OPEN }, { walk: path.slice(1) }]);
     return true;
   }
 
   function chasm(event) {
     const { player } = event;
     if (stage(player) < STAGE.ICELORD_KILLED) return false;
-    Scenes.controls(player, true);
-    Scenes.later(player, 2, () => Scenes.fade(player, true));
-    Scenes.later(player, 5, () => {
-      if (!died(player)) {
-        player.sendMessage("You escape back to the surface.");
-        player.moveTo(tile(SURFACE));
-      }
-      Scenes.fade(player, false);
-      Scenes.controls(player, false);
-    });
+    // On the click's arrival (rsprox.com 300c2e36 t4069-4072, 93016b8b t3809-3812).
+    fadeTo(player, () => player.moveTo(tile(SURFACE)), "You escape back to the surface.");
     return true;
   }
 
