@@ -1,0 +1,25 @@
+{
+  "item": "Quests/Forgettable Tale...",
+  "note": "2026-12-28, branch fix/forgettable-tale-rsprox-parity: what a player could be stopped by is gone, all of it in the game before. Kelda seeds lost after Rind's leave could not be had again, and four are needed to plant: the drunken dwarf gives them back, one a talk, up to the four given (ours). Rind asked after his letter before he had offered it; he offers it first (the Wiki's words). Khorvak's \"Talk about multicannon schematics.\" led nowhere; it goes over to Between a Rock...'s talk. Veldaban refused a player below 22 Cooking or 17 Farming; the Wiki (revid 15413443) has neither needed to start, so the vat asks for its level and the patch for level 17 as the seeds are planted. No recording shows any of these. Verified by the tests named here. Task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/quests/quests/ForgettableTale.Quest.js",
+    "server/tests/forgettable-tale-talks.test.cjs",
+    "server/tests/forgettable-tale-old-saves.test.cjs"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "register-quest-state-and-requirements",
+        "uncovered": [
+          "Ours by the Wiki (Forgettable Tale..., revid 15413443): the two quests are asked for at the start; 22 Cooking and 17 Farming are not, and are asked for at the vat and as the seeds are planted, a boost counting. No public recording read has a player without any of them, and the refusals' words are ours."
+        ]
+      },
+      {
+        "id": "implement-dialogue-branches",
+        "uncovered": [
+          "Ours: Kelda seeds lost after Rind's leave come back from the drunken dwarf, one a talk, up to the four given; Khorvak's multicannon schematics go over to Between a Rock...'s talk; Rind offers his letter until it is taken on; the rowdy dwarf's five minutes."
+        ]
+      }
+    ]
+  }
+}
