@@ -39,7 +39,10 @@ const FIRST_STONE = [2630, 4057, 1];
 const STONE_PATH = [[2630, 4057], [2631, 4057], [2631, 4059], [2633, 4059], [2635, 4059], [2635, 4061], [2635, 4063], [2635, 4065]];
 /** The pillars by x: the two rows each one's loc stands on (the cache's placements). */
 const PILLARS = new Map([[2644, [4083, 4084]], [2652, [4079, 4080]], [2658, [4082, 4083]], [2662, [4082, 4083]]]);
-const CRUSHER_ROWS = { 856: [4053, 4054], 858: [4053, 4054], 857: [4055, 4056], 859: [4055, 4056] };
+/** Tiles a crusher's jump is heard over. */
+const CRUSHER_HEARD = 5;
+/** Each crusher's home row and the one it jumps out to. */
+const CRUSHER_ROWS = { 856: [4053, 4054], 858: [4053, 4054], 857: [4056, 4055], 859: [4056, 4055] };
 const SWIM = [5688, 5689, 5689, 5689, 5689, 5689, 5689];
 const SLIPPERY = [5703, 5703, 5703, 5703, 5703, 5703, 5703];
 const SLIDE = [5705, 5706, 5706, 5706, 5706, 5706, 5707];
@@ -78,6 +81,15 @@ module.exports = function createCourse(api, ids, { stage, inSuit }) {
   /** Out of the pool by a death or a teleport: the swim stays in the water. */
   function leaveSwim(player) {
     if (player.getRenderAnimations() === SWIM && !inPool(at(player))) player.setRenderAnimations(null);
+  }
+
+  function loggedIn({ player }) {
+    const value = getState(player);
+    if (value) player.getPacketSender().sendVarbit(STATE_VARBIT, value);
+    if (inPool(at(player)) && inSuit(player)) {
+      player.setRenderAnimations(SWIM);
+      startCrushers();
+    }
   }
 
   function moved(player) {
@@ -119,28 +131,32 @@ module.exports = function createCourse(api, ids, { stage, inSuit }) {
     return players;
   }
 
-  /** The crushers jump while anyone swims (every other tick, each one by chance, as the capture's do). */
+  /**
+   * The crushers jump while anyone swims, every other tick: out by chance, with a sound where they leave, and back in silence
+   * the next time (rsprox.com 300c2e36 t3279-3287). The retained 50% draw is our choice.
+   */
   function startCrushers() {
     if (ticking) return;
     ticking = true;
     let tick = 0;
     const task = new api.core.Task(1, "cold-war:crushers", false);
     task.execute = () => {
+      if (tick++ % 2) return;
       const inside = swimmers();
+      // Finish the last jump on its usual return tick even when the pool emptied mid-jump.
       if (!inside.length) {
         ticking = false;
         task.stop();
-        return;
       }
-      if (tick++ % 2) return;
       for (const npc of findCrushers()) {
-        if (Math.random() < 0.5) continue;
         const fromX = npc.getLocation().getX();
         const fromY = npc.getLocation().getY();
-        const [low, high] = CRUSHER_ROWS[npc.getId()];
-        const to = fromY === low ? high : low;
+        const [home, out] = CRUSHER_ROWS[npc.getId()];
+        if (fromY === home && (!inside.length || Math.random() < 0.5)) continue;
+        const to = fromY === home ? out : home;
         const target = new Location(fromX, to, 0);
         npc.moveTo(target);
+        if (to === out) for (const player of inside) player.getPacketSender().sendAreaSound(SYNTH.BLOCK_MOVE, fromX, fromY, 0, 1, 0, CRUSHER_HEARD);
         for (const player of inside) {
           const tile = player.getLocation();
           if (tile.getX() === target.getX() && tile.getY() === target.getY()) crush(player, to > fromY ? 1 : -1);
@@ -345,10 +361,7 @@ module.exports = function createCourse(api, ids, { stage, inSuit }) {
     api.onCustomEvent("door:toggle", fenceGate);
     api.persistAttribute(LAPS_ATTRIBUTE, 0);
     api.persistAttribute(LAP_STATE_ATTRIBUTE, 0);
-    api.onPlayerLogin(({ player }) => {
-      const value = getState(player);
-      if (value) player.getPacketSender().sendVarbit(STATE_VARBIT, value);
-    });
+    api.onPlayerLogin(loggedIn);
     api.onPlayerLocationChange(({ player }) => moved(player));
     api.onPlayerLogout(({ player }) => {
       if (inPool(at(player))) player.setRenderAnimations(null);
