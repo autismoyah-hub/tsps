@@ -344,6 +344,25 @@ test("the chasm fades on the click and lands three ticks later", (t) => {
   assert.deepEqual(since(f, from, "out", "in", "moved"), [[0, "out"], [3, "moved", 2630, 4013], [3, "in"]]);
 });
 
+test("a crusher sounds as it leaves its row and is back in silence two ticks later", (t) => {
+  // A t3281-3287, B t2971-2979.
+  const f = actor(t, { stage: 100, tile: [2637, 4055, 1], suit: true });
+  const npcs = [[856, 2633, 4053], [859, 2634, 4056], [857, 2632, 4056], [858, 2631, 4053]].map(([id, x, y]) => h.spawn(f, id, [x, y, 0]));
+  t.mock.method(Math, "random", () => 0.9);
+  f.player.moveTo(new core.Location(2637, 4053, 1));
+  assert.deepEqual(at(f), [2635, 4055, 0]);
+  const rows = () => npcs.map((npc) => npc.getLocation().getY()).join();
+  const seen = [];
+  for (let i = 0; i < 6; i++) {
+    const from = f.tick + 1;
+    h.tick(f);
+    seen.push([rows(), since(f, from, "area sound").filter(([, , id]) => id === 3356).map(([, , , x, y]) => `${x},${y}`).filter((tile) => tile !== "2630,4056" && tile !== "2629,4053").sort().join(" ")]);
+  }
+  const OUT = ["4054,4055,4055,4054", "2631,4053 2632,4056 2633,4053 2634,4056"], HOME = ["4053,4056,4056,4053", ""];
+  const extended = [OUT[0], ""];
+  assert.deepEqual(seen, [OUT, extended, HOME, HOME, OUT, extended]);
+});
+
 // ------------------------------------------------------------------------------------------------- ways out
 
 const WIDGET = (group, child, op, extra = {}) => ({ type: "widget_action", widgetId: (group << 16) | child, groupId: group, childId: child, buttonNum: op, opId: op, slot: 0, ...extra });
