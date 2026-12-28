@@ -49211,59 +49211,271 @@
             "searchHints": [
               "text:Wanted!"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "71fc2fe10a4beb5944518066c366e9e2022b2580",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Wanted! core flows, refusal/failure states, and logout/recovery edge cases."
+                "Accept Sir Amik's squireship and bring him the Asgarnian Ale, and have the CommOrb made.",
+                "Hunt Solus through Goblin Village, Ardougne Market, the Grand Tree, the shrine of Scorpius, Ali Morrisane, the Wizards' Tower or Rellekka.",
+                "Scan twice at one stop from different tiles.",
+                "Leave a talk, a scan's scene and the essence mine by a teleport, a logout and a death, and press Escape while they run.",
+                "Lose the CommOrb and Solus's hat, and ask for each again.",
+                "Open every entry of the CommOrb's Playback, in the White Knights' Castle and outside it."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:2223ad1821da4387a8efbe66990ffa27",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 503",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbit 1051 from 1 to 9 and varbits 1053 to 1056 and 1058, each on its line; the squireship is declined."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2223ad1821da4387a8efbe66990ffa27/?from=248&to=1636"
+                  },
+                  {
+                    "id": "rsprox.com:8f6aed1f6b034e76b626a22a85691089",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 503",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The hunt's varbit 1065 (t167), then 1051 = 10 (t1604) and 11 (t1714) and 1057 (t1362)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8f6aed1f6b034e76b626a22a85691089/?from=167&to=1714"
+                  },
+                  {
+                    "id": "rsprox.com:714ad09975114f47b710266889eabb3c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 567",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps to Lord Daquarius, on the same lines."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/714ad09975114f47b710266889eabb3c/?from=551&to=1687"
+                  },
+                  {
+                    "id": "rsprox.com:ded1bb523885410ba52cb3244a26cbc3",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-22",
+                    "worldActivity": "normal world 567",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The hunt's start (t443), 10 (t1877), 11 (t1989) and 1057 (t1656)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ded1bb523885410ba52cb3244a26cbc3/?from=443&to=1989"
+                  },
+                  {
+                    "id": "rsprox.com:5eaa3344c7794523804767fa4a0925b8",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-22",
+                    "worldActivity": "normal world 462",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbits 1056 = 1 (t263) and 2 (t292) and 1051 = 9 (t338), on the same lines as 2223ad18."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/5eaa3344c7794523804767fa4a0925b8/?from=263&to=338"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "The refusal of a player without the requirements has no public recording.",
+                  "The accepted squireship (varbit 1052) is known from an earlier private capture alone (revision 242.1).",
+                  "A talk left before the line that moves the quest has no public recording; ours offers it again."
                 ]
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:2223ad1821da4387a8efbe66990ffa27",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 503",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The talks from the start to Savant's call from Canifis, with their breaks and heads."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2223ad1821da4387a8efbe66990ffa27/?from=159&to=1951"
+                  },
+                  {
+                    "id": "rsprox.com:8f6aed1f6b034e76b626a22a85691089",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 503",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "That call, the hunt's lines and clues, the essence mine and Sir Amik's armoury talk."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8f6aed1f6b034e76b626a22a85691089/?from=10&to=1750"
+                  },
+                  {
+                    "id": "rsprox.com:714ad09975114f47b710266889eabb3c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 567",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The first part again: every line has the same breaks and head."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/714ad09975114f47b710266889eabb3c/?from=420&to=1696"
+                  },
+                  {
+                    "id": "rsprox.com:ded1bb523885410ba52cb3244a26cbc3",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-22",
+                    "worldActivity": "normal world 567",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The second part again, with the clues to Musa Point, the Lumbridge Swamp Caves and the Slayer Tower."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ded1bb523885410ba52cb3244a26cbc3/?from=443&to=2026"
+                  },
+                  {
+                    "id": "rsprox.com:5eaa3344c7794523804767fa4a0925b8",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-22",
+                    "worldActivity": "normal world 462",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The Mage of Zamorak's price, its payment and Savant's conclusion again: every line has the same breaks and head."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/5eaa3344c7794523804767fa4a0925b8/?from=184&to=338"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "406 of the quest's lines have their recorded breaks and head, each for the NPC talked to, the speaker and the words recorded. The others are in no public recording and keep the heads they had: the accepted squireship, the CommOrb made, the clues to the stops no public recording visits, the replacements of a lost CommOrb or hat, the forms for a player who is not \"boy\" and \"sirrah\", and a name that fills another number of rows.",
+                  "Bringing Sir Amik the Asgarnian Ale is not built, nor are Sir Tiffy's lines between hearing what the CommOrb needs and making it.",
+                  "No public recording opens Playback; its menus and message boxes are ours.",
+                  "A talk broken off by a death, a teleport, a move, another chatbox or a window has no public recording; ours ends there."
                 ]
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:2223ad1821da4387a8efbe66990ffa27",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 503",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Lord Daquarius's hint, the Black Knight's death (t1284-t1290) and what he knew."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/2223ad1821da4387a8efbe66990ffa27/?from=1245&to=1341"
+                  },
+                  {
+                    "id": "rsprox.com:8f6aed1f6b034e76b626a22a85691089",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 503",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The scans at Canifis, the Brimhaven pub, the Champions' Guild, McGrubor's Wood, the Dorgesh-Kaan mine and Castle Wars, and the essence mine."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8f6aed1f6b034e76b626a22a85691089/?from=167&to=1604"
+                  },
+                  {
+                    "id": "rsprox.com:714ad09975114f47b710266889eabb3c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-21",
+                    "worldActivity": "normal world 567",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same hint, death and talk."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/714ad09975114f47b710266889eabb3c/?from=1595&to=1687"
+                  },
+                  {
+                    "id": "rsprox.com:ded1bb523885410ba52cb3244a26cbc3",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-22",
+                    "worldActivity": "normal world 567",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The scans at Canifis, Musa Point, the Champions' Guild, the Lumbridge Swamp Caves, the Dorgesh-Kaan mine and the Slayer Tower, and the essence mine."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ded1bb523885410ba52cb3244a26cbc3/?from=443&to=1877"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "Goblin Village, Ardougne Market, the Grand Tree, the shrine of Scorpius, Ali Morrisane, the Wizards' Tower and Rellekka are in no public recording; Solus stands a tile west of the player there, or on the player's own tile where that is blocked, ours. Draynor Market and the Yanille pub are known from an earlier private capture alone.",
+                  "How live picks Solus's tile is not known; ours draws one of the offsets recorded for the stop, then tries the others, the tile west of the player and the player's own. The summoned Black Knight's three offsets are one sample from each of three stops, drawn from at any of them, ours. The unmasked maiden stands still on a tile no recording has her on, ours.",
+                  "Live's copy of the essence mine is turned a quarter; ours is not.",
+                  "The Flames of Zamorak left 10 Hitpoints in every recording; that they do from any number is inferred, and the Wiki's quick guide calls their damage a percentage. A player with 10 or fewer Hitpoints is in no public recording; ours are not hit at all. The fade and the hidden Hitpoints display a tick after the hit are not built.",
+                  "The Wiki has a rule about leaving Lord Daquarius's room after the kill; not built, no public recording shows it.",
+                  "A scene, a fight or the essence mine left early has no public recording. Ours ends a stop's scene with a death, a logout, a teleport, a forced move, a window or another chatbox, and an unfinished stop is scanned again; the essence mine's scene ends with a death or a logout only, and goes on under the rest without the lines that fall then. A player who walks out of the stop within two ticks of the scan gets the failed-scan answer, and a scan while the summoned knight is up finds nothing, both ours."
                 ]
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
+                "state": "rsprox-partial",
                 "provenance": "seeded-from-docs",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:8f6aed1f6b034e76b626a22a85691089",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 503",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The hat handed over, the scroll, and Sir Amik going on as it is closed (t1716)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8f6aed1f6b034e76b626a22a85691089/?from=1714&to=1750"
+                  },
+                  {
+                    "id": "rsprox.com:ded1bb523885410ba52cb3244a26cbc3",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-22",
+                    "worldActivity": "normal world 567",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (closed at t1991)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ded1bb523885410ba52cb3244a26cbc3/?from=1989&to=2026"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                  "The journal's pages were not compared.",
+                  "A lost hat or CommOrb has no public recording; ours replaces one the player has nowhere, on the ground included. The Wiki's drop trick (\"To keep a hat for after the quest, drop trick it before talking to him.\") gives no second hat here."
                 ]
               }
             ]
