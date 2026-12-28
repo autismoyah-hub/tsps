@@ -7,7 +7,7 @@
  * variant holds them) are written here as steps, with their tick. Where the Wiki and the capture differ, the capture
  * wins and the comment says so.
  */
-const { startTranscript, questStartMessage } = require("../QuestRuntime");
+const { questStartMessage } = require("../QuestRuntime");
 const { STAGE, ATTRIBUTE } = require("./State.ColdWar");
 const { talkMaySetOff } = require("../../world/LastClick");
 
@@ -20,6 +20,7 @@ const npcSays = (text) => ({ npc: text });
 const playerSays = (text) => ({ player: text });
 const menu = (prompt, options) => ({ type: "choice", ...(prompt ? { prompt } : {}), options });
 const END = { type: "end" };
+/** `fn` returns false to end the talk there. */
 const run = (fn) => ({ type: "action", id: RUN_ID, text: "", run: fn });
 /** Larry's boat or teleport, on the last click of his talk (LastClick.js). */
 const trip = (fn) => ({ type: "action", id: RUN_ID, text: "", trip: fn });
@@ -79,7 +80,7 @@ function mapSteps(steps, fn) {
 
 const textOf = (step) => String(step?.text ?? step?.player ?? step?.npc ?? "");
 
-module.exports = function createTalk(api, ids, state, suit, scenes, quest) {
+module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks) {
   const { Equipment, Skill } = api.core;
   const { NPC, ITEM, LOC } = ids;
   const { Scenes } = scenes;
@@ -90,6 +91,12 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest) {
   const has = (player, id, amount = 1) => player.getInventory().getAmount(id) >= amount;
   const give = (player, id, amount = 1) => player.getInventory().adds(id, amount);
   const take = (player, id, amount = 1) => player.getInventory().deleteNumber(id, amount);
+  /** Takes every [item, amount], or nothing and false when one is no longer carried: the pack can change while a box is up. */
+  function handOver(player, wanted) {
+    if (!wanted.every(([id, amount]) => has(player, id, amount))) return false;
+    for (const [id, amount] of wanted) take(player, id, amount);
+    return true;
+  }
   /** Carried, worn or in any bank tab. */
   const owns = (player, id) => api.core.Bank.owns(player, id);
   const npcIdOf = (event) => event.npc?.getId?.() ?? event.npcId;
@@ -104,7 +111,7 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest) {
 
   /** Plays a variant of the Cold War page (or `page`) cut by `select`. */
   function play(event, variant, select, page = PAGE, npcId = npcIdOf(event)) {
-    return startTranscript(api, event.player, npcId, page, variant, select, event.npc ?? null);
+    return talks.play(event.player, npcId, { page, variant }, select, event.npc ?? null);
   }
   /** Plays steps of our own, under the Cold War page (its speakers and heads). */
   function script(event, steps, npcId = npcIdOf(event)) {
@@ -122,9 +129,9 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest) {
   };
 
   /** The way to the iceberg from where Larry stands: a teleport from the zoo and Lumbridge, the boat from Rellekka. */
-  function toIceberg(event, after) {
-    if (larryPlace(event) === "rellekka") scenes.sail(event.player, true, after);
-    else scenes.teleport(event.player, scenes.ICEBERG, after);
+  function toIceberg(event) {
+    if (larryPlace(event) === "rellekka") scenes.sail(event.player, true);
+    else scenes.teleport(event.player, scenes.ICEBERG);
   }
 
   const icebergPrompt = (event, prompt, onYes) => menu(prompt, [
@@ -574,7 +581,7 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest) {
           return [{ ...step, steps: [...step.steps, run(() => state.advance(player, STAGE.SHEEP_GREETED, STAGE.PHRASE)), END] }];
         }
         if (step.id === "nLiz6A") return [run(() => {
-          take(player, ITEM.RAW_COD);
+          if (!handOver(player, [[ITEM.RAW_COD, 1]])) return false;
           state.advance(player, STAGE.SHEEP_GREETED, STAGE.PHRASE);
         })];
         if (step.type === "choice") {
@@ -706,7 +713,7 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest) {
       // t2667-2677: the Wiki's missing line is the capture's.
       play(event, "entering-the-outpost-trading-noodle", (steps) => mapSteps(steps, (step) => {
         if (step.type === "unavailable") return [say("Noodle", "Oi, cheers. 'Ers 'ur stuff, now git outta 'ere.")];
-        if (step.id === "s3yToC") return [run(() => { take(player, ITEM.SWAMP_TAR); take(player, ITEM.FEATHER, 5); })];
+        if (step.id === "s3yToC") return [run(() => handOver(player, [[ITEM.SWAMP_TAR, 1], [ITEM.FEATHER, 5]]))];
         if (step.id === "60XoJz") return [run(() => {
           if (!has(player, ITEM.KGP_ID)) give(player, ITEM.KGP_ID);
           if (!has(player, ITEM.REPORT_FAKE)) give(player, ITEM.REPORT_FAKE);
@@ -747,7 +754,7 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest) {
         if (step.id === "HeyQcq") {
           if (!REPORTS().every((id) => has(player, id))) return [playerSays("Uh, I seem to have misplaced them."), END]; // ours
           return [run(() => {
-            for (const id of REPORTS()) take(player, id);
+            if (!handOver(player, REPORTS().map((id) => [id, 1]))) return false;
             state.advance(player, STAGE.ENTRY, STAGE.DEBRIEFED);
           })];
         }
@@ -768,9 +775,13 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest) {
     return talkBaseGuard(event);
   }
 
-  /** Ping and Pong speak with whichever was clicked (t3653: Ping says the Wiki's Pong lines). */
+  /**
+   * Ping, asked, says Pong's lines too (t3653; rsprox.com 93016b8b t3387-3468). Asked of Pong, each says his own (300c2e36
+   * t3672-3745).
+   */
   function asClicked(event, steps) {
-    const name = npcIdOf(event) === NPC.PING ? "Ping" : "Pong";
+    if (npcIdOf(event) !== NPC.PING) return steps;
+    const name = "Ping";
     return mapSteps(steps, (step) => (step.type === "line" && (step.speaker === "Ping" || step.speaker === "Pong")
       ? [{ ...step, speaker: name, speaker_ids: [npcIdOf(event)] }] : undefined));
   }
@@ -780,9 +791,9 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest) {
     const value = stage(player);
     if (value < STAGE.ARMY_REPORTED) return script(event, [playerSays("They're too busy to talk.")]), true; // t2798
     if (value === STAGE.ARMY_REPORTED) {
-      play(event, "searching-for-the-secret-room-asking-penguins-in-a-room-nearby-about-the-door", (steps) => [...asClicked(event, steps), run(() => {
+      play(event, "searching-for-the-secret-room-asking-penguins-in-a-room-nearby-about-the-door", (steps) => [...mapSteps(asClicked(event, steps), (step) => (textOf(step).startsWith("Who are you? You don't")
+        ? [run(() => state.setPongChat(player, true)), step] : undefined)), run(() => {
         state.advance(player, STAGE.ARMY_REPORTED, STAGE.BARDS);
-        state.setPongChat(player, true);
       })]);
       return true;
     }
@@ -805,11 +816,11 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest) {
     const checks = asClicked(event, body.slice(0, start + 3)).map((step) => (step?.id === "csSSzj" ? { ...step, steps: [...step.steps, END] } : step));
     const rest = body.slice(start + 3);
     const goodJob = asClicked(event, rest.slice(0, 1));
+    const facing = (who) => run(() => scenes.faceBard(player, who));
     const tail = mapSteps(rest.slice(1), (step) => {
       if (replay && step.type === "action") return [];
       if (step.id === "sPTOfL") return [run(() => {
-        take(player, ITEM.COWBELLS);
-        take(player, ITEM.BONGOS);
+        if (!handOver(player, [[ITEM.COWBELLS, 1], [ITEM.BONGOS, 1]])) return false;
         state.advance(player, STAGE.BARDS, STAGE.BARDS_PLAYED);
       })];
       if (step.id === "t8caXS") return [wait((resume) => scenes.startBards(player, resume, () => state.guardGone(player)))];
@@ -818,7 +829,9 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest) {
       if (step.type === "line" && step.speaker === "KGP Agent") return [];
       if (step.id === "5tHMGv") return [];
       if (step.id === "imIvkM") return [wait((resume) => scenes.endBards(player, resume))];
-      if (textOf(step).startsWith("And a 1 and a 2")) return [run(() => scenes.bardsReady(player)), step];
+      if (textOf(step).startsWith("And a 1 and a 2")) return [facing("pong"), step, wait((resume) => scenes.bardsReady(player, resume))];
+      if (textOf(step).startsWith("Wait, wait.")) return [facing("ping"), step];
+      if (textOf(step).startsWith("You're right, man.")) return [facing("pong"), step];
       return undefined;
     });
     if (replay) return [body[0], ...tail];
@@ -887,10 +900,19 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest) {
   function caught(player) {
     player.sendMessage("You are caught.");
     scenes.startCaught(player, () => {
-      startTranscript(api, player, NPC.PAX_CUTSCENE, PAGE, "searching-for-the-secret-room-entering-the-secret-room", (steps) => mapSteps(steps, (step) => {
-        if (step.id === "ValkHC") return [];
-        if (step.id === "8BUDMn") return [run(() => suit.takeOff(player, "silent"))];
-        if (step.id === "1Swytg") return [run(() => confiscate(player))];
+      talks.play(player, NPC.PAX_CUTSCENE, { page: PAGE, variant: "searching-for-the-secret-room-entering-the-secret-room" }, (steps) => mapSteps(steps, (step) => {
+        if (step.id === "ValkHC" || step.id === "8BUDMn") return [];
+        if (textOf(step).startsWith("It appears we have a visitor")) return [run(() => scenes.paxClaps(player)), step];
+        // The suit goes with the anti-magic, not a line before it as the Wiki has it (300c2e36 t3993, 93016b8b t3716).
+        if (textOf(step).startsWith("Haa haa! I am glad")) return [run(() => {
+          suit.takeOff(player, "silent");
+          scenes.paxComes(player);
+        }), step];
+        if (step.id === "1Swytg") return [run(() => {
+          confiscate(player);
+          scenes.paxNears(player);
+        })];
+        if (textOf(step) === "What about me?") return [run(() => scenes.paxWaves(player)), step];
         if (step.id === "ZjM_S1") return [];
         if (step.id === "rTDnPW") return [wait((resume) => scenes.endCaught(player, resume))];
         return undefined;
@@ -903,7 +925,9 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest) {
   function handleAction(event) {
     if (event.step?.id !== RUN_ID) return;
     event.handled = true;
-    if (typeof event.step.run === "function") event.step.run(event.player);
+    if (typeof event.step.run === "function") {
+      if (event.step.run(event.player) === false) event.end = true;
+    }
     else if (typeof event.step.trip === "function") {
       if (talkMaySetOff(event)) event.step.trip(event.player);
     }

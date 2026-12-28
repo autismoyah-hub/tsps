@@ -264,6 +264,7 @@ async function click(f, trip, before = () => {}) {
     if (!line && !showing(f)) { idle++; h.tick(f); continue; }
     idle = 0;
     if (before(clicks) === false) return clicks;
+    if (!showing(f)) return clicks; // the talk ended by itself as its player was moved from it
     clicks++;
     if (!line && picks.length) { await f.connection.dispatch([picks.shift()()]); h.tick(f); continue; }
     if (line?.who !== "menu") { if (line) await h.continueLine(f); else h.tick(f); continue; }

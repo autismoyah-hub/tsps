@@ -1,0 +1,126 @@
+{
+  "item": "Quests/Cold War",
+  "note": "2026-12-27, branch fix/cold-war-rsprox-parity: The observation, the bards, Pescaling Pax, the war plans, the bird hide, the breach, the blast door, the pen door and the chasm use recorded shots, actors and sounds with a one-tick estimate for map loads (rsprox.com 300c2e36841f43ea9c1ae44288bc0a0e, 93016b8ba75f4a3390e0351f3ffc9e04, 6ea42b7da4a64bd783eba09f208e19a3, normal worlds). Ping speaks three ticks after ready. We choose four ticks from Continue, including one tick to ready. In rsprox.com e11421ff599b45038742078bd5721e58 t3251-3261 ready coincides with Continue. A talk or scene ends for a player who is moved, dies, logs out or has another box or window opened over it, and no click closes a line a scene waits on (ours). Task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/quests/coldwar/Guard.ColdWar.js",
+    "server/tests/cold-war-recordings.test.cjs",
+    "server/tests/cold-war-exits.test.cjs",
+    "server/tests/cold-war-scene-exits.test.cjs",
+    "server/tests/cold-war-clicks.test.cjs"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-dialogue-branches",
+        "rsprox": [
+          {
+            "id": "rsprox.com:300c2e36841f43ea9c1ae44288bc0a0e",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-21",
+            "worldActivity": "normal world 334",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Pong, asked about the doors, leaves Ping his own lines."
+            ]
+          },
+          {
+            "id": "rsprox.com:93016b8ba75f4a3390e0351f3ffc9e04",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-26",
+            "worldActivity": "normal world 407",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Ping, asked, says Pong's lines too."
+            ]
+          }
+        ],
+        "uncovered": [
+          "A talk or scene cut short by a move, a death, a logout or another window: no public recording; how it ends is ours."
+        ]
+      },
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "rsprox": [
+          {
+            "id": "rsprox.com:6ea42b7da4a64bd783eba09f208e19a3",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-25",
+            "worldActivity": "normal world 343",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Larry's teleport to the iceberg, the bird hide (t3585-3607), the observation (t3633-3666) and the boat to Rellekka (3729/3739/3740) and outward (4776/4785/4786), fade/rebuild/close."
+            ]
+          },
+          {
+            "id": "rsprox.com:300c2e36841f43ea9c1ae44288bc0a0e",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-21",
+            "worldActivity": "normal world 334",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The boat from the zoo (t1485-1503), the crushers (t3278-3289), two breaches (t3509-3525, t3755-3771), the bards (t3869-3940), the blast door (t3951-3957), Pescaling Pax (t3978-4010), the pen door (t4048) and the chasm (t4069-4072)."
+            ]
+          },
+          {
+            "id": "rsprox.com:93016b8ba75f4a3390e0351f3ffc9e04",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-26",
+            "worldActivity": "normal world 407",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The crushers (t2970-2981), a breach (t3209-3224), the bards (t3588-3663), the blast door (t3674-3680), Pescaling Pax (t3702-3733) and the chasm (t3809-3812)."
+            ]
+          },
+          {
+            "id": "rsprox.com:e11421ff599b45038742078bd5721e58",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-27",
+            "worldActivity": "normal world 610",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The bards' count-in (t3251-3261). Continue, both ready animations and the box closing coincide at t3256. Ping speaks at t3259."
+            ]
+          }
+        ],
+        "uncovered": [
+          "Ping speaks three ticks after ready. We choose to wait one tick from Continue to ready (300c2e36 3880/3881/3884, 93016b8b 3599/3600/3603). In e11421ff the wait is zero (3256/3256/3259).",
+          "We count one tick for a map load at the bards, Pax, plans, breach and boat fade back. This is an approximation. Breach load/report/fall is 300c2e36 3517/3518/3519 and 93016b8b 3217/3218/3218. Both reports are +1. The pen fades back at 300c2e36 t4010 before the t4012 report.",
+          "Pescaling Pax's prisoner lands on 2643,10426 in two public recordings (300c2e36 t4010, 93016b8b t3733). Ours is 2645,10424, unchanged and not settled: the capture it came from is not public."
+        ]
+      },
+      {
+        "id": "implement-journal-rewards-and-completion",
+        "rsprox": [
+          {
+            "id": "rsprox.com:300c2e36841f43ea9c1ae44288bc0a0e",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-21",
+            "worldActivity": "normal world 334",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The war plans' sweep, the completion on its last shot (t4174) with cue 152 for 6,325 ms, the unwound suit at zoom 400, the reward lines in order, and the way back (t4177)."
+            ]
+          },
+          {
+            "id": "rsprox.com:93016b8ba75f4a3390e0351f3ffc9e04",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-26",
+            "worldActivity": "normal world 407",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The same, completed at t3915."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
