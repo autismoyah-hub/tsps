@@ -20,7 +20,35 @@ Lumbridge and Rellekka were skipped with `::tele`, and the bards' and Pax's scen
 
 ## Findings
 
-Newest first. The first group is from the reviews of PR 8307, checked by `server/tests/cold-war-play.test.cjs` (real
+Newest first. The first group is from rsprox.com recordings of normal worlds, revision 243, compared tick by tick and not replayed
+in the client: two of the quest from the finished suit on (A `300c2e36841f43ea9c1ae44288bc0a0e`, B
+`93016b8ba75f4a3390e0351f3ffc9e04`) and one from the start to Lumbridge (C `6ea42b7da4a64bd783eba09f208e19a3`), checked by
+`server/tests/cold-war-recordings.test.cjs`, `cold-war-exits.test.cjs` and `cold-war-scene-exits.test.cjs`. One player plays the whole quest
+in `cold-war-playthrough.test.cjs`.
+
+- **fixed** A talk went on after its player was moved away, died or opened the bank, and gave its stage and items. Every talk now
+  ends there, and an item gone from the pack at its hand-over ends it too (ours: no public recording has one cut short).
+- **fixed** Broken off once the zoo penguin was greeted (stage 40) or the reports were handed in (95), a talk could not be had again
+  and the quest stopped. Both go on from there (ours).
+- **fixed** Escape, an emote or another chatbox during the observation, the bards or Pax closed the line the scene waited on and
+  left the player held until a relog. The clicks do nothing now, and another box ends the scene at its own way out (ours).
+- **fixed** The scenes' shots: the observation opens with the eyes and Larry's line together (C t3634-3640); the bards' guard walks
+  in, and the player slips out of the door (B t3588-3663, A t3869-3940); Pax has two shots, his guards come with the anti-magic and he
+  walks over (B t3702-3733, A t3978-4010); the war plans have their song (B t3899-3919, A t4157-4179).
+- **fixed** Ping answered for Pong too when it was Pong who was asked (A t3672-3745).
+- **fixed** The bird hide's ticks and its hammer and spade (C t3588-3607); the breach's puff, call and second fall (B t3209-3224, A
+  t3509-3525); the blast door's and the pen door's sounds; the chasm two ticks early (A t4069-4072, B t3809-3812).
+- **fixed** Larry's boat has its song (147), jingle (171, 4,200 ms) and moving model, and goes from the zoo as well once the suit is
+  shown, after one of his stories (A t1485-1503, C t3729-3740 and t4768-4786).
+- **fixed** The crushers: each goes home two ticks after it jumps out, and sounds as it leaves (A t3281-3287, B t2971-2979).
+- **open** After each load of the map live waits for the client's `map_build_complete`: the next step comes one tick after the load
+  in B and C, two in A. This server is not told of it. One tick is used, as before.
+- **open** Pax's prisoner lands on 2643,10426 in A and B, both public; ours stays 2645,10424, from the older capture. Not settled.
+- **open** Live has the player on a ship of their own while the boat sails; ours waits on the quay behind the journey's window. The
+  trip to Rellekka lands ten ticks after the fade in C, nine here and in the older capture.
+- **open** The talks' recorded words and heads, the suit, the greeting and Larry's teleport back to the zoo also differ from A, B and C.
+
+The second group is from the reviews of PR 8307, checked by `server/tests/cold-war-play.test.cjs` (real
 players, every plugin), not replayed in the client.
 
 - **fixed** Play on the cowbells or the penguin bongos did nothing in the penguin suit. As recorded (ColdWar.bin, revision

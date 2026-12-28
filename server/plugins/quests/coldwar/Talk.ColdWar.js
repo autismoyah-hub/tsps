@@ -7,6 +7,7 @@
  * variant holds them) are written here as steps, with their tick. Where the Wiki and the capture differ, the capture
  * wins and the comment says so.
  */
+const { ownsAnywhere } = require("../OwnedItems.Quests");
 const { questStartMessage } = require("../QuestRuntime");
 const { STAGE, ATTRIBUTE } = require("./State.ColdWar");
 const { talkMaySetOff } = require("../../world/LastClick");
@@ -550,23 +551,40 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
 
   const human = (event) => play(event, "extras-attempting-to-speak-to-sheep-as-a-human");
 
+  // Our recovery rule: a full pack leaves the handover available on the next visit.
+  function zooReport(player) {
+    if (has(player, ITEM.REPORT_ZOO)) return true;
+    if (ownsAnywhere(api, player, ITEM.REPORT_ZOO)) return false;
+    if (!player.getInventory().getFreeSlots()) {
+      player.sendMessage("You don't have enough inventory space.");
+      return false;
+    }
+    give(player, ITEM.REPORT_ZOO);
+    return has(player, ITEM.REPORT_ZOO);
+  }
+
   function talkZooPenguin(event) {
     const { player } = event;
     if (npcIdOf(event) !== NPC.ZOO_PENGUIN) return false;
     if (!suit.transformed(player)) return human(event), true;
     const value = stage(player);
-    if (value === STAGE.ZOO_TEST) {
-      greet(event, "zoo", (steps) => mapSteps(steps, (step) => {
+    if (value === STAGE.ZOO_TEST || value === STAGE.ZOO_GREETED) {
+      const news = (steps) => mapSteps(steps, (step) => {
         if (step.id === "QokytE") return [run(() => {
-          if (!has(player, ITEM.REPORT_ZOO)) give(player, ITEM.REPORT_ZOO);
+          if (!zooReport(player)) return false;
           if (questComplete(player, "between_a_rock")) state.addFlight(player, 1);
           if (questComplete(player, "enlightened_journey")) state.addFlight(player, 2);
           state.advance(player, STAGE.ZOO_GREETED, STAGE.ZOO_REPORT);
         })];
         return undefined;
-      }));
+      });
+      if (value === STAGE.ZOO_TEST) greet(event, "zoo", news);
+      // Greeted, then broken off before the report: from "Welcome comrade" again (ours).
+      else play(event, GREETINGS.zoo.variant, (steps) => news(branch(steps, GREETINGS.zoo.success) ?? []), PAGE, NPC.ZOO_PENGUIN);
       return true;
     }
+    // Includes older saves that advanced with a full pack. Keep the usual conversation available.
+    if (value >= STAGE.ZOO_REPORT && value < STAGE.DEBRIEFED) zooReport(player);
     const comrade = say("Penguin", "Yes, comrade?");
     if (value < STAGE.SHEEP_GREETED) {
       // t1325-1347.
@@ -758,9 +776,10 @@ module.exports = function createTalk(api, ids, state, suit, scenes, quest, talks
       ], NPC.KGP_AGENT);
       return true;
     }
-    if (value === STAGE.ENTRY) {
-      // t2820-2864.
-      play(event, "inside-the-outpost-debriefing", (steps) => mapSteps(steps, (step) => {
+    if (value === STAGE.ENTRY || value === STAGE.DEBRIEFED) {
+      // t2820-2864. Broken off with the reports handed in, it goes on from "Hmm, these reports are" (ours).
+      const left = (steps) => (value === STAGE.ENTRY ? steps : steps.slice(steps.findIndex((step) => step?.id === "HeyQcq") + 1));
+      play(event, "inside-the-outpost-debriefing", (steps) => mapSteps(left(steps), (step) => {
         if (textOf(step).startsWith("Peach? But")) return [say("KGP Agent", "Peach?")];
         if (step.id === "HeyQcq") {
           if (!REPORTS().every((id) => has(player, id))) return [playerSays("Uh, I seem to have misplaced them."), END]; // ours
