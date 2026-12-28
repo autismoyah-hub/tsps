@@ -61068,60 +61068,290 @@
             "searchHints": [
               "text:Underground Pass"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "a471345222c063927c357792af40aec1f972a218",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Underground Pass core flows, refusal/failure states, and logout/recovery edge cases."
+                "Leave each timed scene half-way: a teleport tablet, a logout and a death during a lair bridge jump, the witch's cat, the tomb, the orb in the furnace, the doll and Koftik's way out.",
+                "Fall from the stone bridges at 2399,9632 and 2406,9632, whose pit lies north, and from a lair bridge between y 4604 and 4721.",
+                "Fail the rope swing, enter the swamp and miss the guide rope, the Hitpoints before each noted.",
+                "Fail to pick a cell gate and the shortcut gate.",
+                "Open the quest journal at every stage and after completion.",
+                "Start the quest below the recommended levels, and refuse King Lathas.",
+                "Use the temple without the robes, without the doll and with an incomplete doll; search the cages without gauntlets."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "audit": {
+                  "ref": "docs/quests/underground-pass/README.md",
+                  "date": "2026-12-27"
+                },
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:8034ff95a06a4edab1d5749a82a9639f",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 661",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varp 161 takes 3 as the bridge falls (t796), 9 in the temple (t3616), 10 with the doll (t3657) and 11 at the hand-in (t3852), with varp 162's bits beside it."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8034ff95a06a4edab1d5749a82a9639f/?from=796&to=3852"
+                  },
+                  {
+                    "id": "rsprox.com:c8df92f4cf4b4463ae64a527ce666da5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 620",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same steps in a second run: 3 (t2879), 4 (t3505), 5 (t3814), 6 (t4146), 7 (t4331) and 11 (t5875)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c8df92f4cf4b4463ae64a527ce666da5/?from=2879&to=5875"
+                  },
+                  {
+                    "id": "rsprox.com:0854cee583594b4780c42e46a87c517e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-02",
+                    "worldActivity": "normal world 312",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Stage 2 with Koftik (t4437), then 4 (t5655), 5 (t5857), 6 (t6196) and 7 (t6426)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/0854cee583594b4780c42e46a87c517e/?from=4437&to=6426"
+                  },
+                  {
+                    "id": "rsprox.com:b5ead0dab5ec488cbb70c70ae3a3dbeb",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-08",
+                    "worldActivity": "normal world 333",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Stage 2 with Koftik (t10975)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b5ead0dab5ec488cbb70c70ae3a3dbeb/?from=10975&to=10976"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Not built: the start as the player's \"There's only one way to find out\" is continued, with King Lathas's reply (8034ff95 t432-433, c8df92f4 t2525-2526); here it comes as that line shows.",
+                  "Client script 4871 at the start is shared by all quests and not sent.",
+                  "The start's requirement message, and logging out and in at a stage: no public recording.",
+                  "Saves of the older plugin are moved to these varps at login: our own."
+                ],
+                "notes": "Every recorded stage and bit but the start's changes on the recorded act."
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "audit": {
+                  "ref": "docs/quests/underground-pass/README.md",
+                  "date": "2026-12-27"
+                },
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:8034ff95a06a4edab1d5749a82a9639f",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 661",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every quest talk from King Lathas to the hand-in, with the heads and chat animations of its lines; \"I'll take my chances.\" to Koftik outside has chat animation 562 (t616); Koftik in the lair speaks as the arrival box is continued, and busy and the fade stay up until he is done (t2107-2145); a box is busy from the tick after it opens until it closes (t1700-1706)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8034ff95a06a4edab1d5749a82a9639f/?from=400&to=3857"
+                  },
+                  {
+                    "id": "rsprox.com:c8df92f4cf4b4463ae64a527ce666da5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 620",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same talks a second time; 562 again (t2698); an ending box walked away from closes with busy and the fade (t2712-2715); both stay up through Koftik's first talk in the lair (t4151-4186)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c8df92f4cf4b4463ae64a527ce666da5/?from=2500&to=5881"
+                  },
+                  {
+                    "id": "rsprox.com:0854cee583594b4780c42e46a87c517e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-02",
+                    "worldActivity": "normal world 312",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "King Lathas, Koftik outside and at the bridge."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/0854cee583594b4780c42e46a87c517e/?from=4200&to=4589"
+                  },
+                  {
+                    "id": "rsprox.com:b5ead0dab5ec488cbb70c70ae3a3dbeb",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-08",
+                    "worldActivity": "normal world 333",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "King Lathas, Koftik outside and at the bridge."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b5ead0dab5ec488cbb70c70ae3a3dbeb/?from=10700&to=11162"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Not built: busy (12393) through a conversation (c8df92f4 t2705 clears it as Koftik outside is done); here only his first talk in the lair has it.",
+                  "Not built: Koftik's cloth is handed out once; here his talk left at the cloth's box, before its Continue, gives another when he is asked again.",
+                  "Not built: the box that warns of levels below the recommended ones before the offer (8034ff95 t419).",
+                  "What ends a talk or a box whose player dies, teleports, is moved, or gets another chatbox or a window over it is our choice, and so is the completion scroll waiting for a window opened over King Lathas's last menu.",
+                  "The paladins after the first meeting, Kamen, Kardia, the slaves, Niloof and Klank asked again, and King Lathas refused or asked before the quest: no public recording; they follow the Wiki or main's own capture, which is not public."
+                ],
+                "notes": "Dialogue is the npc-dialogues.json page \"Underground Pass\"; the quest's talks and boxes are over when their player is gone (server/plugins/quests/undergroundpass/Chats.UndergroundPass.js, Common.UndergroundPass.js). Talk-to is answered from a distance and over any open chatbox, and a talk opened in the middle of a walk stays up (server/tests/underground-pass-clicks.test.cjs)."
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "audit": {
+                  "ref": "docs/quests/underground-pass/README.md",
+                  "date": "2026-12-27"
+                },
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:8034ff95a06a4edab1d5749a82a9639f",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 661",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The whole pass: entrance, rockslides, bridge, rope swing, grid (15 each fall), portcullis, traps, orbs, furnace, well, cells, ledge, stone bridges, unicorn room, blood well, doors, lair bridges, witch, demons, brew and tomb (t3163-3184), Kalrag (t3319), dove (t3473), temple (t3535-3640), doll (t3647-3667) and Koftik's way out (t3737-3748)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8034ff95a06a4edab1d5749a82a9639f/?from=450&to=3748"
+                  },
+                  {
+                    "id": "rsprox.com:c8df92f4cf4b4463ae64a527ce666da5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 620",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same route a second time, with planks (t3149-3279) and falls into the rat pit for 5 (t3562, t3617)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c8df92f4cf4b4463ae64a527ce666da5/?from=2700&to=5749"
+                  },
+                  {
+                    "id": "rsprox.com:0854cee583594b4780c42e46a87c517e",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-02",
+                    "worldActivity": "normal world 312",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Entrance to the lair's bridges: four falls through the grid (t4778-4869), planks and orbs (t4991-5608) and the furnace (t5480-5512)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/0854cee583594b4780c42e46a87c517e/?from=4450&to=6679"
+                  },
+                  {
+                    "id": "rsprox.com:b5ead0dab5ec488cbb70c70ae3a3dbeb",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-08",
+                    "worldActivity": "normal world 333",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Entrance to the log trap, and the orb refused for a full pack (t11802)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/b5ead0dab5ec488cbb70c70ae3a3dbeb/?from=10989&to=11996"
+                  },
+                  {
+                    "id": "rsprox.com:8085242c3b824818850ad2ace1237307",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-20",
+                    "worldActivity": "normal world 506",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The ledge's fall (t4850)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8085242c3b824818850ad2ace1237307/?from=4845&to=4855"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Not built: slipping on the rockslides for 3 (8034ff95 t683-685, b5ead0da t11066, bc569379 t6910-6915) and falling from the stone bridges for 5 (bc569379 t3575-3581, 8085242c t1795-1801); both always succeed.",
+                  "Not built: spears, flat rocks, the log and failed disarms take 15% of current Hitpoints, rounded down, + 1 in all 37 recorded hits (8034ff95 t1067-1498, c8df92f4 t3129-3492, 0854cee5 t4991-5608, b5ead0da t11779); here a trap walked over rounds up, a failed disarm rolls 3-14 and the log 6-13, and no test holds a failed disarm to a number.",
+                  "Not built: a fall in the lair takes 20% of current Hitpoints + 5 and lands under its own end, 2333,9866 in the north (8085242c t5091-5301, c8df92f4 t5362, bc569379 t7549, 0854cee5 t6678); here it is 20% of the maximum and always 2335,9821.",
+                  "Not built: one arrow wrapped or lit without a menu (8034ff95 t734-743), and the fade of Koftik's way out going with his last box (8034ff95 t3741-3748, c8df92f4 t5743-5749); here it goes after 7 ticks.",
+                  "Not built: an end for the lair's own timed scenes (the dwarves' tunnel, the bridges, the witch's cat, the tomb, the temple, the doll), the cloths' prompt and the wrap and light menus when their player dies, teleports or is moved.",
+                  "What a death, a teleport or a move half-way through any other timed scene or obstacle leaves is our choice: it stops and what it held is given back, and a forced movement of another feature's goes on to its own tile. So is a server stop that is called off: the player is across, or where they were, and free.",
+                  "The chances of the ledge, swing, traps and gates are the Wiki's charts; the log trap's disarm odds are ours.",
+                  "A failed rope swing (damage 1-14, landing), the swamp's damage (11 each time), a missed guide rope and a failed lock: no public recording.",
+                  "The grid's path is made by our own generator, one per player.",
+                  "The rounds of Iban's bolts past the first, the refusals at the temple, and the cages without gauntlets follow the Wiki.",
+                  "Not sent: 174:4's text, 303:5 hidden and script 2249 with each fade, varp 5991, and the track sent again after it."
+                ],
+                "notes": "A step's level is read as the attempt starts, as its first line shows."
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
+                "audit": {
+                  "ref": "docs/quests/underground-pass/README.md",
+                  "date": "2026-12-27"
+                },
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:8034ff95a06a4edab1d5749a82a9639f",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-14",
+                    "worldActivity": "normal world 661",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The hand-in's lines, stage 11, 5 Quest Points and the message on one tick (t3852), the railing taken, and the line after the scroll closes (t3854)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8034ff95a06a4edab1d5749a82a9639f/?from=3827&to=3857"
+                  },
+                  {
+                    "id": "rsprox.com:c8df92f4cf4b4463ae64a527ce666da5",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 620",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same in a second run (t5875, t5877)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/c8df92f4cf4b4463ae64a527ce666da5/?from=5853&to=5881"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Not built: the hand-in leaves the history of Iban (8034ff95 t3852, c8df92f4 t5875); here it is taken with the quest's other items.",
+                  "The journal's lines while the quest is in progress: no source; after completion: no public recording opens it.",
+                  "Script 4871 and varp 456 at completion are not sent, for any quest.",
+                  "The hand-in takes the quest's other items from the inventory (Wiki); the recordings show only the railing taken."
+                ],
+                "notes": "The scroll shows the doll at zoom 400 on 78,128, with jingle 152."
               }
             ]
           }
