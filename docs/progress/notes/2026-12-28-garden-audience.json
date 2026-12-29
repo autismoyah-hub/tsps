@@ -71,9 +71,6 @@
         "uncovered": [
           "No public recording checked here demonstrates an interruption. Later conversations, the quiz and the finale need separate checks.",
           "At world 550 t626 and world 325 t519 the reply here omits the recorded reset-background script 2379 and sends unbroken player text where live breaks after \"touch\"."
-        ],
-        "removeUncovered": [
-          "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
         ]
       }
     ]

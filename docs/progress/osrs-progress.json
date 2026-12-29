@@ -31400,7 +31400,7 @@
             "searchHints": [
               "text:Garden of Tranquillity"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "f89ac2cc192c19cfef62476de52c10ca2073d0c4",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -31414,24 +31414,74 @@
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "seeded-from-pr",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:d2b57356b1204747934680bfd36a40b1",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-24",
+                    "worldActivity": "normal world 550",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "t626 Yes, stage 10, start message and List."
+                    ]
+                  },
+                  {
+                    "id": "rsprox.com:7c14bf15a5ec4c39bda004c1607d6323",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 325",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "t518 Yes, then stage 10, start message and List at t519."
+                    ]
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "The full-pack refusal has no stage in the transcript. Staying at stage 0 without a start message is inferred (no public recording used). Requirement refusals and relog around acceptance remain unverified.",
+                  "At world 550 t626 and world 325 t519 live sends recent quests before recent starts, then the dialogue chat line before the List. Here recent starts go first and the chat line follows the item. The recorded quest_highlight_setup (4871, false) remains an open shared difference."
+                ],
+                "notes": "The Queen starts the quest and announces it at the List handover."
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "seeded-from-pr",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:d2b57356b1204747934680bfd36a40b1",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-24",
+                    "worldActivity": "normal world 550",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "t626 The Yes choice opens the player reply and awards the List."
+                    ]
+                  },
+                  {
+                    "id": "rsprox.com:7c14bf15a5ec4c39bda004c1607d6323",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-19",
+                    "worldActivity": "normal world 325",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "t519 The Yes choice opens the player reply and awards the List."
+                    ]
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "No public recording checked here demonstrates an interruption. Later conversations, the quiz and the finale need separate checks.",
+                  "At world 550 t626 and world 325 t519 the reply here omits the recorded reset-background script 2379 and sends unbroken player text where live breaks after \"touch\"."
+                ],
+                "notes": "The opening conversation now owns its chatbox. A stale reply cannot award the List. Interruption handling is a local safeguard."
               },
               {
                 "id": "implement-objectives-and-world-interactions",
