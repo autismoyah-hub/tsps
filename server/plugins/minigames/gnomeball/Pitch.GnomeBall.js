@@ -124,6 +124,22 @@ function isCarryingGameBall(player) {
     && player.getEquipment().getItems()[core.Equipment.WEAPON_SLOT].getMetaValue(IN_PLAY_BALL_META) === true;
 }
 
+function personalBallSlot(player) {
+  if (sessions.get(player)?.ownBall) return -1;
+  return player.getInventory().getItems().findIndex(item =>
+    item.getId() === GNOMEBALL && item.getMetaValue(IN_PLAY_BALL_META) !== true);
+}
+
+// Wielding another weapon puts the displaced game ball in the clicked inventory slot.
+function reclaimGameBalls(player) {
+  const pack = player.getInventory();
+  pack.getItems().forEach((item, slot) => {
+    if (item.getId() === GNOMEBALL && item.getMetaValue(IN_PLAY_BALL_META) === true) {
+      pack.deleteAtSlot(slot, 1);
+    }
+  });
+}
+
 function isPlaying(player) {
   return sessions.has(player);
 }
@@ -225,11 +241,13 @@ function beginGame(player) {
     player.sendMessage("You already have a ball in play.");
     return false;
   }
-  const session = sessionFor(player);
+  reclaimGameBalls(player);
   if (!unequipWeapon(player)) return false;
+  const session = sessionFor(player);
   clearNpcBall(session);
-  if (player.getInventory().getAmount(GNOMEBALL) > 0) {
-    player.getInventory().deleteNumber(GNOMEBALL, 1);
+  const slot = personalBallSlot(player);
+  if (slot >= 0) {
+    player.getInventory().deleteAtSlot(slot, 1);
     session.ownBall = true;
   }
   equipBall(player);
@@ -254,6 +272,7 @@ function endSession(player, { reward = false } = {}) {
   clearNpcBall(session);
   sessions.delete(player);
   clearCarriedBall(player);
+  reclaimGameBalls(player);
   if (session.ownBall) giveBall(player);
   else if (reward && session.won) giveBall(player);
 }
@@ -428,17 +447,11 @@ function passToWinger({ player, npc }) {
   return true;
 }
 
-function checkPassWeapon({ player }) {
-  const session = sessions.get(player);
-  if (session?.pass && player.getEquipment().getSlot(core.Equipment.WEAPON_SLOT) >= 0) clearNpcBall(session);
-}
-
-function settleGame(player) {
+function checkEquipment({ player }) {
   const session = sessions.get(player);
   if (!session) return;
-  delete session.shot;
-  if (session.pass) clearNpcBall(session);
-  if (session.ownBall) endSession(player);
+  reclaimGameBalls(player);
+  if (session.pass && player.getEquipment().getSlot(core.Equipment.WEAPON_SLOT) >= 0) clearNpcBall(session);
 }
 
 /** Tackle knocks a baller down; a held ball changes hands, with no XP or score. */
@@ -594,6 +607,7 @@ function endOnDeath({ player }) {
 
 function login({ player }) {
   if (!player) return;
+  reclaimGameBalls(player);
   // Recover only marked game balls; an equipped reward belongs to the player.
   if (isCarryingGameBall(player)) {
     if (inPitch(player)) sessionFor(player);
@@ -625,9 +639,8 @@ function attach(pluginApi) {
   api.onItemDropPolicy(dropPolicy);
   api.onPlayerLogout(endOnLogout);
   api.onPlayerDisconnect(endOnLogout);
-  // A game with the player's own ball ends, or the next login would take it for the referee's.
-  api.onCustomEvent("equipment:changed", checkPassWeapon);
-  settleAtShutdown(api, settleGame);
+  api.onCustomEvent("equipment:changed", checkEquipment);
+  settleAtShutdown(api, endSession);
   api.onPlayerDeath(endOnDeath);
   api.onPlayerLogin(login);
 }
@@ -635,6 +648,7 @@ function attach(pluginApi) {
 module.exports = {
   attach,
   inPitch,
+  personalBallSlot,
   unequipWeapon,
   gateSteps,
   scoreGoal,
