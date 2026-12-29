@@ -22414,64 +22414,252 @@
             "searchHints": [
               "text:Another Slice of H.A.M."
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "c20688d501cc042da8031922b25a3184a99f230e",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
-            "wikiConflicts": [],
+            "wikiConflicts": [
+              "OSRS Wiki Another Slice of H.A.M./Quick guide puts the tower's bronze crossbow and bolts \"just to the west\" of the ladder; both recordings have them on 2443,5418, a tile north of the landing (rsprox.com 70d75f90 t1464, f46dc501 t1462).",
+              "OSRS Wiki Transcript:Another Slice of H.A.M. has the sergeants' talk with Slimetoes first; the one talked to speaks first (rsprox.com 70d75f90 t1724 Mossfists, f46dc501 t1755 Slimetoes), and the talk has one more line, \"We distract guards for you...\" (t1744, t1777)."
+            ],
             "captureRequest": {
               "needed": true,
               "targetMode": "normal",
               "steps": [
-                "Record a qualifying normal-world RSProx capture exercising Another Slice of H.A.M. core flows, refusal/failure states, and logout/recovery edge cases."
+                "Refuse Ur-tag's \"Yes.\", ask him the other questions, and talk to him, Alvijar, Tegdak, Zanik and the builders at every stage.",
+                "Walk away from the specimen table while brushing; drop a find; hand in one find at a time; do it all with a full pack.",
+                "Send Zanik away and fetch her again; teleport with her; hear her lines in the Goblin Village out; talk to its goblins with her.",
+                "Step into the open ground of the village fight; hide behind the crate during a volley; leave and come back; die there.",
+                "Leave the mace behind and ask the generals for another; ask with it in the bank and without 1,000 coins.",
+                "Be caught in the tunnel; let the guards find nobody; climb back out of it and off the tracks.",
+                "Attack Sigmund with ranged and magic, miss with the mace's special, and try to untie Zanik before he is beaten.",
+                "Teleport, log out and die in each of the quest's scenes."
               ]
             },
             "aspects": [
               {
                 "id": "register-quest-state-and-requirements",
                 "name": "Register quest state and requirements",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "audit": {
+                  "ref": "docs/quests/another-slice-of-ham/README.md",
+                  "date": "2026-12-26"
+                },
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:70d75f90624e4db28046ffbd5c264556",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 625",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Varbit 3550: 1 with Alvijar's \"Perhaps now we can get this finished...\" and the start's message (t502), 2 with the tools (t626), 3 with the last find (t986), 4 after the scribe (t1171), 5 with the sphere (t1240), 6 as the village has scattered (t1456), 7 with the second sniper's fall (t1553), 8 with the mace (t1624), 9 with the sergeants' last line (t1744), 10 with Sigmund's defeat (t2034), 11 at the end (t2104)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/70d75f90624e4db28046ffbd5c264556/?from=498&to=2104"
+                  },
+                  {
+                    "id": "rsprox.com:f46dc50168b44648b4c41aea7090c7d0",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 531",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same values on the same acts: 1 (t427), 2 (t576), 3 (t928), 4 (t1137), 5 (t1212), 6 (t1451), 7 (t1582), 8 (t1656), 9 (t1777), 10 (t2099), 11 (t2170)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f46dc50168b44648b4c41aea7090c7d0/?from=423&to=2170"
+                  },
+                  {
+                    "id": "rsprox.com:feb24aa0a0934000981703d1363a167c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-22",
+                    "worldActivity": "normal world 352",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same values on the same acts up to 9: 3 (t5264), 4 (t5472), 5 (t5552), 6 (t5809), 7 (t5900), 8 (t5982), 9 (t6307)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/feb24aa0a0934000981703d1363a167c/?from=4115&to=6310"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The requirements (15 Attack, 25 Prayer, three quests) and the refusal follow the Wiki: no public recording.",
+                  "Start highlight script 4871 is absent (70d t502, feb24 t4119)."
+                ],
+                "notes": "The stage takes every recorded value on the recorded act. Saves from the older stage orders are brought to the nearest stage at login (ours)."
               },
               {
                 "id": "implement-dialogue-branches",
                 "name": "Implement dialogue branches",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "audit": {
+                  "ref": "docs/quests/another-slice-of-ham/README.md",
+                  "date": "2026-12-26"
+                },
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:70d75f90624e4db28046ffbd5c264556",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 625",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "Every talk of the run with its heads and their animations: the start (t483-505), Tegdak (t604-626, t869-998), the scribe (t1116-1166), Oldak (t1209-1257), the generals and the speech (t1275-1470), the kidnapping (t1553-1627), the sergeants, Mossfists first (t1724-1744), the tunnel (t1774-1780, t1785-1787), Sigmund (t1948-1973, t1985, t2034-2041), the opening (t2080-2101)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/70d75f90624e4db28046ffbd5c264556/?from=483&to=2101"
+                  },
+                  {
+                    "id": "rsprox.com:f46dc50168b44648b4c41aea7090c7d0",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 531",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same talks: the start (t400-427), Tegdak (t551-576, t801-942), the scribe (t1076-1132), Oldak (t1177-1230), the generals and the speech (t1261-1471), the kidnapping (t1582-1660), the sergeants, Slimetoes first (t1755-1777), the tunnel (t1815-1824), Sigmund (t2014-2041, t2053, t2099-2103), the opening (t2142-2167); a name that takes a line to a second row takes its head along (t405, t1076)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f46dc50168b44648b4c41aea7090c7d0/?from=400&to=2167"
+                  },
+                  {
+                    "id": "rsprox.com:feb24aa0a0934000981703d1363a167c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-22",
+                    "worldActivity": "normal world 352",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same talks up to the tunnel, 153 of its 159 lines word for word and head for head those of the other two; and Zanik's lines after Oldak's trip, which the others walked away from (t5566-5586)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/feb24aa0a0934000981703d1363a167c/?from=4065&to=6786"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The branches neither run took (Zanik sent away and fetched, the other questions, lost tools and finds, the lost mace, the talks after the quest) follow the Wiki's transcript: no public recording.",
+                  "What ends a talk (its player moved, teleporting, dead or gone, or another box, menu or window over it) is ours: no public recording.",
+                  "Quest talks omit busy 12393 (feb24 t4245/4275).",
+                  "Only he is recorded for the scribe (70d t1120, f46 t1080, feb24 t5411). She retains NPC 5147 and default animation 589."
+                ],
+                "notes": "The words are the transcript's, the heads the recordings' where they have the line and the private recording's (docs/quests/another-slice-of-ham/README.md) or the default elsewhere."
               },
               {
                 "id": "implement-objectives-and-world-interactions",
                 "name": "Implement objectives and world interactions",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "audit": {
+                  "ref": "docs/quests/another-slice-of-ham/README.md",
+                  "date": "2026-12-26"
+                },
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:70d75f90624e4db28046ffbd5c264556",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 625",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The dig: a find at once, its varbit four ticks later, ten ticks of brushing (t640-661 and five more).",
+                      "Zanik follows with her own line (t998). Oldak's trip and sphere (t1240-1257) and the fall of a player who walks off (t1258).",
+                      "The village (t1270-1470), the snipers' volleys, shots and sounds (t1498-1552), the kidnapping (t1553-1638). Draw-distance script 6021 at t1270/1472/1553/1638 and again at t1640. Map rebuild t1634, camera reset t1638. Zanik and Sigmund face each other at t1554 and clear both targets on the throw at t1568. Zanik (5140) plays 6008 with overlay 173 and sound 3578 at t1570.",
+                      "The tunnel: the guard's run and call (t1778-1797), the patrol and the fight with the sergeant left behind (t1803-1919), the third guard (t1854-1898), the side room's door (t1801-1805, t1847-1849, t1909-1913), the last guard (t1932-1939).",
+                      "Sigmund: his swings, his prayer on the player's swing (t1980), the mace's special and the pause after it (t1985-1994), his defeat and vanishing (t2034-2044), the rescue (t2054-2074), the opening (t2079-2104) and the real station (t2107-2113)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/70d75f90624e4db28046ffbd5c264556/?from=640&to=2107"
+                  },
+                  {
+                    "id": "rsprox.com:f46dc50168b44648b4c41aea7090c7d0",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 531",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The dig (t585-794).",
+                      "Zanik (t942), Oldak's trip (t1212-1232).",
+                      "The village (t1256-1474), the snipers (t1507-1581), the kidnapping (t1582-1672), draw-distance script 6021 at t1256/1474/1582/1672 and t1674 (map rebuild t1667, camera reset t1672). Zanik and Sigmund face each other at t1583 and clear both targets on the throw at t1599. Zanik (5140) plays 6008 with overlay 173 and sound 3578 at t1601.",
+                      "The tunnel (t1806-2008).",
+                      "Sigmund (t2044-2109), the rescue (t2116-2136), the opening and the station (t2141-2181)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f46dc50168b44648b4c41aea7090c7d0/?from=585&to=2173"
+                  },
+                  {
+                    "id": "rsprox.com:feb24aa0a0934000981703d1363a167c",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-22",
+                    "worldActivity": "normal world 352",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The dig (t4362-4940).",
+                      "Oldak's trip with its landing (t5552-5586).",
+                      "The village, the snipers and the kidnapping (t5606-6000), camera 4606/18141, sound 5588/5589 and script 6021 at t5606/5816/5900/5998 (map rebuild t5996, script repeated t6000). Zanik and Sigmund face each other at t5901 and clear both targets on the throw at t5917. Zanik (5140) plays 6008 with overlay 173 and sound 3578 at t5919.",
+                      "The hole (t6329-6338) and the tunnel four times, with the show fights and the ladder up, which takes one tick and no fade (t6464, t6604, t6741, t6874)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/feb24aa0a0934000981703d1363a167c/?from=4361&to=6879"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The snipers' arrow in the open ground, a capture in the tunnel, the crate's shelter from a volley, prayers against ranged and magic, the 10 damage for untying Zanik early and the special that misses are the Wiki's or the private recording's: no public recording.",
+                  "How long returning guards rest, the sergeants' steps between the recorded ones, a brushing cut short and every way out of a scene are ours.",
+                  "Five ticks is an inferred approximation, not a map_build_complete handler. Tower line after map: 70d t1456-1460, f46 t1451-1458, feb24 t5809-5812.",
+                  "Inferred shout probability 5/8 for joining guards (70d t1895, f46 t1876, feb24 t6456/6597/6802), zero observed in eight initiators. The roll on the other guard's swing is inferred. Combat shuffle to adjacent tiles omitted.",
+                  "Sigmund hitting Zanik uniformly from 0 to 6 is inferred, not a proven cap or distribution. At four-tick intervals: 70d t1557-1565 0/0/0, f46 t1586-1598 2/4/0/6, feb24 t5904-5916 1/1/6/2.",
+                  "No hidelocops (70d t1270, feb24 t5606). Camera 4606/18141 and sound 5588/5589 overrides scoped to village scenes only. Five ticks to release after the kidnapping map transfer is an approximation (observed four, five and two). The script repeats after two ticks on uninterrupted returns, without the extra camera resets. Forced-step cancellation and recovery under cover are local choices (no public recording). Follower 447 clears early and 448 is absent (70d t1440).",
+                  "The two recorded special pauses (70d t1985-1991, f46 t2053-2061) do not prove an unlimited pause. No silence 147 before the opening jingle (70d t2080, f46 t2142).",
+                  "Restoring the view on interrupted scenes, stopping descent on death and refusing a replacement mace held elsewhere are local choices (no public recording)."
+                ],
+                "notes": "Varbits 3551-3556 (the finds), 3557 (Zanik at the dig), 3558 (hiding), 3559 (the third guard), 3560 (the tower) and 3564 (the mace) change on the recorded acts."
               },
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "audited",
                 "targetMode": "normal",
-                "rsprox": [],
-                "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+                "audit": {
+                  "ref": "docs/quests/another-slice-of-ham/README.md",
+                  "date": "2026-12-26"
+                },
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:70d75f90624e4db28046ffbd5c264556",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 625",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The scroll with the ancient mace at zoom 400 and position 78, 128, its five reward lines, jingle 153 of 9,955 ms, the faded view behind it, and varbits 3980 and 13600 (t2104); the music unlock at the station (t2113)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/70d75f90624e4db28046ffbd5c264556/?from=2104&to=2113"
+                  },
+                  {
+                    "id": "rsprox.com:f46dc50168b44648b4c41aea7090c7d0",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-15",
+                    "worldActivity": "normal world 531",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same scroll, jingle and varbits (t2170), the station (t2173) and its song (t2181)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/f46dc50168b44648b4c41aea7090c7d0/?from=2170&to=2181"
+                  }
                 ],
-                "notes": "osrs-progress.json devNotes mention capture/recording references; verify world mode, revision, and ticks before promoting to rsprox-partial or rsprox-full."
+                "uncovered": [
+                  "The journal's words are not recorded.",
+                  "How the scroll behaves when it is left open is not recorded: ours keeps the opening's copy behind it until it is closed.",
+                  "Completion omits silence 147 before jingle 153, scripts 4871, 917 and 5931 and varp 456 going 0 to -50 and back (70d t2104, f46 t2170).",
+                  "Varbit 13600 is sent but Grubfoot 2303 has no mine entrance spawn.",
+                  "Clearing the two visibility flags during Land of the Goblins is our choice."
+                ],
+                "notes": "1 quest point, 3,000 Mining and Prayer XP, the mace and the train."
               }
             ]
           }
