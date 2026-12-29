@@ -1,4 +1,4 @@
 {
   "item": "Quests/Regicide",
-  "note": "2026-12-26, branch fix/regicide-rsprox-parity: The counts of snagged tripwires and sprung sticks that the client is sent now stop at five, as in the recordings, instead of seven."
+  "note": "2026-12-26, branch fix/regicide-world-rsprox-parity: The counts of snagged tripwires and sprung sticks that the client is sent now stop at five. Bow rises from four to five at 2972 t13536. Spring starts at five there. The cap leaves existing higher counts intact."
 }

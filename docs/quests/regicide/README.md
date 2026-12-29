@@ -33,15 +33,21 @@ bc569379 t4013-4018, f62310d8 t2188-2191). The approach delay runs separately.
 **Ours (no public recording of these interruptions).** Arianwyn rechecks the road and the message
 until she can speak. Removing her or the King's Messenger ends the interrupted conversation.
 A nearby teleport ends the ambush and allows a new challenge inside the exit area.
-A stop called off during the crawl leaves the arrival message usable and clears the fade. Local Escape allows another Talk-to.
+A stop called off during the crawl leaves the arrival message usable and clears the fade on Continue. Local Escape allows another Talk-to.
 Closing the still preserves covering menus and prompts. Handovers check the original item and
 slot. Moving that item out and back cancels the offer, including the king's message before payment.
 Rearranging bank items or sending a rejected drag leaves an untouched offer valid.
 
-The return journeys play both ways. Mixing uses the first free slot (8085242c t3916).
+## World interactions
+
+The return journeys play both ways. Busy and the cave fade last through Continue. Mixing uses the first free slot (8085242c t3916).
 Furnace and grinding work stop on departure but continue behind windows. A covered arrival skips
 its final box. The forest guard and messenger check the player is still present before appearing or speaking.
-The still heat model is unchanged. The tent move, map-ready and projectile ticks are 5786/5787/5788
+The still heat model is unchanged. A loaded shot returns one unfired bomb on cancellation even
+when another copy is held. A fired shot counts. These interruption rules are local choices.
+The two Idris spawns differ at the same player position. The server retains its previous offset.
+The recorded challenge is three ticks after spawning, one tile west of the player.
+The tent move, map-ready and projectile ticks are 5786/5787/5788
 in 8085242c, 8087/8093/8094 in bc569379 and 2461/2462/2463 in f62310d8. The server uses a fixed
 delay. It does not follow map readiness.
 
