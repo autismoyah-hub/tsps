@@ -1,5 +1,5 @@
 /**
- * The five ways an NPC ferry travels, as rsprox recordings show them (tick 0 is the click, or
+ * The ways an NPC ferry travels, as rsprox recordings show them (tick 0 is the click, or
  * the player's arrival beside the NPC):
  *
  * - ship_journey (Monks of Entrana 239/4283, Void Knight squires 237/4012): the player alone on
@@ -11,6 +11,9 @@
  *   song 147 and jingle 171 on the Waterbirth and Miscellania ships only; no message box.
  * - galleon (Captain Bentley to Lunar Isle, 229/2710): quest_lunar_galleon (431) with its sail
  *   animation and jingle 171 while the player waits on deck, then Lunar Isle 11 ticks later.
+ * - deck (Barnaby to Rimmington, rsprox.com 93016b8ba75f4a3390e0351f3ffc9e04 t2010-16): busy from
+ *   +1 until fade-in. Fade-in varies (+4 here, +5 in ba7ba008e2e84947a5ee401cb30b2ea4 t5316-23),
+ *   so keep the existing +4 and close two ticks later in both cases.
  * - fade (Veos's ship 224/1434, Lokar and Bentley's return 231/3024, Torfinn 238/4136, the
  *   barge's Quick-Travel 239/4263, Andras's Slepe boat 231/372, the Morytania boats 231/392):
  *   fade_overlay out, the move a few ticks later (facing the route's `face` tile, if it has one),
@@ -28,6 +31,8 @@
  * instead (each trip's `abandon`): what it closed or changed comes back, nobody lands, and the respawn
  * decides where they are.
  */
+const { sceneLayers } = require("../AtmosphereOverlay");
+const { taken } = require("../Landing");
 const Common = require("./Common.Ferries");
 
 const TOPLEVEL = 161;
@@ -279,6 +284,97 @@ function galleon(player, trip) {
   Common.later(player, trip.ticks, land);
 }
 
+/**
+ * A deck crossing releases the passenger as the screen brightens, so Cross can
+ * already start while the overlay is still up. A logout or shutdown can settle
+ * the trip on either side of that move. Never land or award arrival twice.
+ */
+function deckTrip(player, trip) {
+  const { Task, TaskManager, Bank } = Common.core;
+  const out = sender(player), movement = player.getMovementQueue();
+  const layers = sceneLayers(player);
+  const from = player.getLocation().clone();
+  const serial = player.getTeleportSerial?.();
+  const wasUntargetable = player.isUntargetable?.() ?? false;
+  let landed = false, busy = false, tick = 0;
+  const aboard = () => !taken(player) && !player.getForceMovement?.()
+    && serial === player.getTeleportSerial?.() && from.equals(player.getLocation());
+  const pending = {
+    land() {
+      if (!landed && aboard()) land();
+      task.stop();
+    },
+    abandon() { task.stop(); },
+  };
+
+  function land() {
+    landed = true;
+    player.moveTo(Common.toLocation(trip.to));
+    Common.arrived(player, trip.routeName);
+    message(player, trip.message);
+  }
+
+  function clearBusy() {
+    if ((out.getVarbit?.(Common.core.CacheDefinitions.getVarbitId(BUSY_VARBIT)) ?? 1) !== 1
+        || out.isBusyModal?.() || player.getInterfaceId?.() === Bank?.MAIN_INTERFACE_ID
+        || Common.travelling(player)) return;
+    setBusy(player, false);
+  }
+
+  function releaseBusy() {
+    if (!player.isTeleportingReturn()) return clearBusy();
+    // Some teleports leave busy untouched. Key this check to the trip so cancelling
+    // the player's teleport tasks still lets us release the bit once they stop.
+    TaskManager.submit(new (class extends Task {
+      constructor() { super(1, pending, false); }
+      execute() {
+        if (!player.isRegistered()) return this.stop();
+        if (player.isTeleportingReturn()) return;
+        this.stop();
+        // A new movement hold (for example an agility obstacle) owns its own busy state.
+        if (!movement.isMovementBlocked()) clearBusy();
+      }
+    })());
+  }
+
+  function release() {
+    if (!isCurrent(player, pending)) return;
+    Common.end(player);
+    if (generation === movement.getBlockMovementGeneration?.()) movement.setBlockMovement(false);
+    if (!player.isTeleportingReturn() && !Common.dying(player)) player.setUntargetable(wasUntargetable);
+    if (busy) releaseBusy();
+  }
+
+  const task = new (class extends Task {
+    constructor() { super(1, player, false); }
+    execute() {
+      tick++;
+      if (!player.isRegistered() || (!landed && !aboard())) return this.stop();
+      if (tick === trip.busyAt) {
+        busy = !out.getVarbit?.(Common.core.CacheDefinitions.getVarbitId(BUSY_VARBIT));
+        if (busy) setBusy(player, true);
+      }
+      if (tick === trip.teleport) land();
+      if (tick === trip.fadeIn) {
+        layers.lift(() => fade(player, false), false);
+        release();
+      }
+      if (tick === trip.close) this.stop();
+    }
+    stop() {
+      super.stop();
+      release();
+      layers.close();
+    }
+  })();
+  hold(player, true);
+  const generation = movement.getBlockMovementGeneration?.();
+  Common.begin(player, pending);
+  seaSounds(player, SEA_JINGLE);
+  layers.darken(() => fade(player, true));
+  TaskManager.submit(task);
+}
+
 function fadeTrip(player, trip) {
   const out = sender(player);
   const [minimapOff, minimapOn] = trip.minimap ?? [];
@@ -459,7 +555,7 @@ function larryVoyage(player, trip, weiss) {
 function larryWeiss(player, trip) { larryVoyage(player, trip, true); }
 function larryIceberg(player, trip) { larryVoyage(player, trip, false); }
 
-const STYLES = { larry_weiss: larryWeiss, larry_iceberg: larryIceberg, ship_journey: shipJourney, longship, galleon, fade: fadeTrip, rowing };
+const STYLES = { larry_weiss: larryWeiss, larry_iceberg: larryIceberg, ship_journey: shipJourney, longship, galleon, fade: fadeTrip, deck: deckTrip, rowing };
 
 /**
  * Whether the passenger may go where the route lands: a league area still locked refuses, with its own line, through
