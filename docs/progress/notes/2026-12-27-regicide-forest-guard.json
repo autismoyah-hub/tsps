@@ -1,4 +1,4 @@
 {
   "item": "Quests/Regicide",
-  "note": "2026-12-27, branch fix/regicide-rsprox-parity: check the player is alive and still near the first forest crossing before sending the guard. Another crossing can trigger the fight after an interruption."
+  "note": "2026-12-27, branch fix/regicide-world-rsprox-parity: check the player is alive and still near the first forest crossing before sending the guard. Another crossing can trigger the fight after an interruption."
 }

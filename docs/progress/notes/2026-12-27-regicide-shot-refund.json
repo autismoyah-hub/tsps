@@ -1,4 +1,4 @@
 {
   "item": "Quests/Regicide",
-  "note": "2026-12-27, branch fix/regicide-rsprox-parity: return exactly one loaded, unfired bomb on cancellation even when the inventory holds more. A fired shot counts. Logout retains its existing settlement policy. No public recording of these exits."
+  "note": "2026-12-27, branch fix/regicide-world-rsprox-parity: return exactly one loaded, unfired bomb on cancellation even when the inventory holds more. A fired shot counts. Logout retains its existing settlement policy. These exits follow local recovery rules."
 }
