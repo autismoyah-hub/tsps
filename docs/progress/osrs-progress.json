@@ -49216,7 +49216,7 @@
             "searchHints": [
               "text:Wanted!"
             ],
-            "verifiedCommit": "a5bd2dd13ae1fcee350189ee6eacea90b0199e17",
+            "verifiedCommit": "857312dff35644e4fe1119b042aa78be381c3124",
             "verifiedCacheTarget": "osrs-243_2026-12-09",
             "wikiConflicts": [],
             "captureRequest": {
@@ -49246,8 +49246,10 @@
                 "targetMode": "normal",
                 "rsprox": [],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion.",
+                  "Cancellation on death, teleport, forced movement, relocation or a replacement window or chatbox is a local policy without recording evidence."
+                ],
+                "notes": "Guarded Wanted! conversations stop on displacement or interruption. A stale reply cannot advance the talk or take its items."
               },
               {
                 "id": "implement-objectives-and-world-interactions",
@@ -49263,13 +49265,40 @@
               {
                 "id": "implement-journal-rewards-and-completion",
                 "name": "Implement journal, rewards and completion",
-                "state": "unverified",
-                "provenance": "seeded-from-docs",
+                "state": "rsprox-partial",
+                "provenance": "seeded-from-pr",
                 "targetMode": "normal",
-                "rsprox": [],
+                "rsprox": [
+                  {
+                    "id": "rsprox.com:8f6aed1f6b034e76b626a22a85691089",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-13",
+                    "worldActivity": "normal world 503",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The hat handed over, the scroll, and Sir Amik going on as it is closed (t1716)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/8f6aed1f6b034e76b626a22a85691089/?from=1714&to=1750"
+                  },
+                  {
+                    "id": "rsprox.com:ded1bb523885410ba52cb3244a26cbc3",
+                    "visibility": "public",
+                    "revision": 243,
+                    "captureDate": "2026-12-22",
+                    "worldActivity": "normal world 567",
+                    "qualifiesForTargetMode": true,
+                    "covered": [
+                      "The same (closed at t1991)."
+                    ],
+                    "excerptRef": "https://rsprox.com/recordings/ded1bb523885410ba52cb3244a26cbc3/?from=1989&to=2026"
+                  }
+                ],
                 "uncovered": [
-                  "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
-                ]
+                  "A missing hat at hand-in and moving away with the scroll open are local safeguards without recording evidence.",
+                  "Scripts 5931, 917 and 4871 and the varp 456 dip to -50 are outside this change. Journal stages, repeat rewards and client rendering remain unchecked."
+                ],
+                "notes": "Sir Amik waits for the scroll to close before explaining the armoury (t1714-1716 and t1989-1991). The scroll and jingle 152 (6325 ms) were already configured."
               }
             ]
           }

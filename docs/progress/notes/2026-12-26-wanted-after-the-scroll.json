@@ -39,9 +39,6 @@
         "uncovered": [
           "A missing hat at hand-in and moving away with the scroll open are local safeguards without recording evidence.",
           "Scripts 5931, 917 and 4871 and the varp 456 dip to -50 are outside this change. Journal stages, repeat rewards and client rendering remain unchecked."
-        ],
-        "removeUncovered": [
-          "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
         ]
       }
     ]
