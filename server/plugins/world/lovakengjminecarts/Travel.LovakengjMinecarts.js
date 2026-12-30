@@ -36,6 +36,7 @@ const FADE_SCRIPT = 948;
 const FADE_CYCLES = 50;
 
 const pendingMenus = new WeakMap();
+const cartMounts = new WeakSet();
 const refusals = new WeakMap();
 const deferredMenus = new WeakMap();
 /** Players mid-ride: one ride at a time, whatever else they click meanwhile. */
@@ -84,6 +85,7 @@ function openMenu(player, from) {
     mount: sender.getSubInterfaceAt(MAIN_MODAL_TARGET_UID),
     opens: sender.getInterruptibleInterfaceOpens?.(),
   };
+  if (pending.mount) cartMounts.add(pending.mount);
   pendingMenus.set(player, pending);
   const { Task, TaskManager } = Common.core;
   TaskManager.submit(new (class extends Task {
@@ -185,7 +187,7 @@ function deadOrMoving(player) {
 }
 
 function unavailable(player) {
-  return leaving(player) || deadOrMoving(player);
+  return player.isLeavingWorld?.() || leaving(player) || deadOrMoving(player);
 }
 
 // f50eb361 t10003 pays on selection. As on charter ships, land before logout or shutdown saves.
@@ -199,6 +201,7 @@ function ride(player, from, to, owner = {}) {
       const chat = sender.getSubInterfaceAt(CHATBOX_TARGET_UID);
       if (chat && owner.mount) {
         claimBusy(player, owner);
+        cartMounts.add(chat);
         owner.chat = chat;
         refusals.set(player, owner);
       }
@@ -218,10 +221,11 @@ function ride(player, from, to, owner = {}) {
   const { Task, TaskManager } = Common.core;
   const layers = sceneLayers(player), hud = {};
   const sender = player.getPacketSender();
-  let minimapOff = false;
+  let minimapWrite = null;
   function restore() {
-    if (minimapOff && sender.getVarbit(MINIMAP_STATE) === MINIMAP_OFF) sender.sendVarbit(MINIMAP_STATE, 0);
-    minimapOff = false;
+    if (minimapWrite !== null && minimapWrite === sender.getMinimapStateWrites?.()
+        && sender.getVarbit(MINIMAP_STATE) === MINIMAP_OFF) sender.sendVarbit(MINIMAP_STATE, 0);
+    minimapWrite = null;
     releaseBusy(player, owner);
   }
   const movement = player.getMovementQueue();
@@ -257,7 +261,7 @@ function ride(player, from, to, owner = {}) {
       tick++;
       if (tick === 1 && holds(player, layers.black()) && sender.getVarbit(MINIMAP_STATE) === 0) {
         sender.sendVarbit(MINIMAP_STATE, MINIMAP_OFF);
-        minimapOff = true;
+        minimapWrite = sender.getMinimapStateWrites?.();
       }
       if (tick === SOUND_TICK) sender.sendSoundEffect(CART_SOUND, 1, CART_DELAY, 127);
       if (tick === Common.data.travelTicks) this.land();
@@ -305,10 +309,25 @@ function retire(player, pending) {
   if (player.getInterfaceId() === Common.ids.menu) player.setInterfaceId(-1);
 }
 
-function beforeReply({ player, packet }) {
+function cleared({ player, reason }) {
+  if (reason !== "interface") return;
+  deferredMenus.delete(player);
   const pending = pendingMenus.get(player);
-  if (!pending || (packet?.type !== "dialogue_amount" && packet?.type !== "dialogue_input")) return;
-  if (player.getPacketSender().hasInputPrompt()) retire(player, pending);
+  if (pending) retire(player, pending);
+}
+
+function beforeReply(event) {
+  const { player, packet, clickedMount } = event;
+  // The refusal may have been forgotten before this packet left the turn queue.
+  if (cartMounts.has(clickedMount) && player.getPacketSender().getSubInterfaceAt(clickedMount.targetUid) !== clickedMount) {
+    event.handled = true;
+    return;
+  }
+  const pending = pendingMenus.get(player);
+  if (packet?.type !== "dialogue_amount" && packet?.type !== "dialogue_input") return;
+  if (!player.getPacketSender().hasInputPrompt()) return;
+  deferredMenus.delete(player);
+  if (pending) retire(player, pending);
 }
 
 function endRefusal(player) {
@@ -335,9 +354,20 @@ function invalidMenu(player, pending) {
 }
 
 function chooseOption(event) {
+  // A packet queued on the previous list or refusal cannot answer a new one.
+  const chat = refusals.get(event.player)?.chat;
+  if (chat && event.groupId === chat.groupId && "clickedMount" in event && event.clickedMount !== chat
+      && event.player.getPacketSender().getSubInterfaceAt(CHATBOX_TARGET_UID) === chat) {
+    event.handled = true;
+    return;
+  }
   if (event.groupId !== Common.ids.menu || event.childId !== MENU_OPTIONS_CHILD) return;
   const pending = pendingMenus.get(event.player);
   if (!pending) return;
+  if (pending.mount && "clickedMount" in event && event.clickedMount !== pending.mount) {
+    event.handled = true;
+    return;
+  }
   const { player } = event, sender = player.getPacketSender();
   if (invalidMenu(player, pending)) {
     retire(player, pending);
@@ -405,12 +435,18 @@ function onAction(event) {
   // already be gone by the next tick, or may never have had a mount.
   const { player } = event;
   const mainOpens = player.getInterfaceOpens?.(), serial = player.getTeleportSerial?.();
+  const movement = player.getMovementQueue(), sender = player.getPacketSender();
+  const generation = movement.getBlockMovementGeneration?.(), starts = player.getTeleportStarts?.();
+  const at = tileOf(player), opens = sender.getInterruptibleInterfaceOpens?.();
   deferredMenus.set(player, event);
   Common.later(1, () => {
     if (deferredMenus.get(player) !== event) return;
     deferredMenus.delete(player);
     if (unavailable(player) || serial !== player.getTeleportSerial?.() || mainOpens !== player.getInterfaceOpens?.()
-        || player.getPacketSender().getSubInterfaceAt(MAIN_MODAL_TARGET_UID)) return;
+        || starts !== player.getTeleportStarts?.() || !isThere(player, { from: at })
+        || movement.isMovementBlocked() || movement.size?.() > 0 || generation !== movement.getBlockMovementGeneration?.()
+        || opens !== sender.getInterruptibleInterfaceOpens?.() || sender.hasInputPrompt?.()
+        || sender.getSubInterfaceAt(MAIN_MODAL_TARGET_UID) || sender.getSubInterfaceAt(CHATBOX_TARGET_UID)) return;
     openMenu(player, station);
   });
 }
@@ -446,11 +482,13 @@ function attach(api) {
   for (const station of Common.data.stations) api.onNpcInteraction(station.name, { Travel: travelNpc });
   api.onObjectInteraction("Minecart", { Travel: travelCart });
   api.onInterfaceActionClick(chooseOption);
+  api.onCustomEvent("player:interaction-cleared", cleared);
   api.onCustomEvent("player:input", beforeReply);
   api.onCustomEvent("interface:opened", covered);
   api.onCustomEvent("interface:close", closeMenu);
   api.onCustomEvent("interface:changed", menuChanging);
   api.onCustomEvent("interface:closed", menuClosed);
+  api.onCustomEvent("player:leaving-world", leave);
   api.onPlayerLogout(leave);
   api.onServerShutdown(shutdown);
   api.onServerStartup(onStartup);
