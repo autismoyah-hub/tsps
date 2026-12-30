@@ -36,7 +36,10 @@ module.exports = function registerColdWarQuest(api) {
   const ids = createIds(api.core);
   let quest;
   const state = createState(api, () => quest);
-  const talks = createGuard(api, (player) => scenes.talkOver(player));
+  function talkEnded(player) {
+    scenes.talkOver(player);
+  }
+  const talks = createGuard(api, talkEnded);
   const scenes = createScenes(api, ids, talks);
   const suit = createSuit(api, ids, state, {
     onDetransformed: (player, how) => world.detransformed(player, how),
@@ -117,6 +120,8 @@ module.exports = function registerColdWarQuest(api) {
   api.onNpcDialogueCondition(talk.answerCondition);
   talks.listen("npc-dialogue:action", talk.handleAction);
   talks.holdAll();
+  api.onPlayerLogout(scenes.settleVoyage);
+  api.onServerShutdown(scenes.settleVoyages);
   holdSceneClicks(api, scenes.isHeld);
   api.onCustomEvent("quest:stage-changed", stageChanged);
   api.onObjectInteraction(world.handleObject);

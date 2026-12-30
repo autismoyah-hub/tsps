@@ -33,7 +33,7 @@ function actor(t, { stage, tile, suit = false, carry = [], attributes = {}, done
 }
 /** Into the suit with Larry beside the player, wherever they are. */
 async function dress(f) {
-  f.player.getInventory().adds(SUIT, 1);
+  if (!f.player.getInventory().getAmount(SUIT)) f.player.getInventory().adds(SUIT, 1);
   const { player } = f, [x, y, z] = f.dress, id = z === 0 && y < 5000 && x > 3000 ? 1980 : z === 0 && y < 5000 ? 827 : 829;
   const larry = h.spawn(f, id, [x, y - 1, z]);
   await h.talk(f, larry, 3);
@@ -121,4 +121,22 @@ function force(f) {
   TaskManager.submit(new ForceMovementTask(f.player, 3, new ForceMovement(f.player.getLocation().clone(), new Location(0, -1, 0), 0, 60, 2, -1)));
 }
 
-module.exports = { h, WINDOWS, force, SUIT, PENGUIN, ZOO, ICEBERG, FARM, BARDS, setup, actor, dress, ready, play, npc, PLAYED };
+/** The real server stop with its shutdown hooks, called off because its saves fail. */
+async function stopCalledOff() {
+  const { Server } = require("../../dist/Server");
+  const { GameConstants } = require("../../dist/game/GameConstants");
+  const saves = GameConstants.PLAYER_PERSISTENCE, { refusedAtShutdown } = saves, { error } = console;
+  let refused = 0;
+  saves.refusedAtShutdown = () => { refused++; return Promise.reject(new Error("write failed")); };
+  // Only the failure made here is kept from the hook log.
+  console.error = (...args) => { if (!String(args[0]).startsWith("[shutdown] Persistence failed")) error(...args); };
+  try {
+    await Server.gracefulShutdown("test");
+  } finally {
+    saves.refusedAtShutdown = refusedAtShutdown;
+    console.error = error;
+  }
+  assert.deepEqual([refused, Server.isShuttingDown()], [1, false], "stopped and called off");
+}
+
+module.exports = { stopCalledOff, h, WINDOWS, force, SUIT, PENGUIN, ZOO, ICEBERG, FARM, BARDS, setup, actor, dress, ready, play, npc, PLAYED };

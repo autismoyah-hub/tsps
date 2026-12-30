@@ -88,7 +88,7 @@ const WAR_PLANS = {
 module.exports = function createColdWarScenes(api, ids, talks) {
   const { Animation, Graphic, Location } = api.core;
   const { NPC, SEQ, GFX, IF, SYNTH } = ids;
-  const Scenes = createQuestScenes(api, { onEnd: sceneEnded, recoveryAttribute: EXIT_ATTRIBUTE });
+  const Scenes = createQuestScenes(api, { ownHold: true, onEnd: sceneEnded, recoveryAttribute: EXIT_ATTRIBUTE });
 
   // The scenes' own tracks (live plays them as the copy goes up, unlocking them the first time): Penguin Plots for
   // the observation and Pax (t403, t3453), The Penguin Bards for the song (t3368). The area's track comes back after.
@@ -130,13 +130,23 @@ module.exports = function createColdWarScenes(api, ids, talks) {
 
   const toLocation = ([x, y, z = 0]) => new Location(x, y, z);
 
-  /** Player -> the timed steps they are held for ({ tick, serial, steps, cut }). */
+  /** Player -> the timed steps they are held for, with the move serial and initial hold generation. */
   const sequences = new WeakMap();
   const isHeld = (player) => sequences.has(player) || Scenes.get(player) != null;
 
+  // Movement ownership is checked by QuestScenes. Its controls also reset targeting.
+  const generation = (player) => player.getMovementQueue().getBlockMovementGeneration();
   function release(player) {
+    const job = sequences.get(player);
+    const preserve = job && job.hold !== generation(player) && player.isUntargetable();
     fade(player, false);
     Scenes.controls(player, false);
+    if (preserve) player.setUntargetable(true);
+  }
+
+  function interrupted(player, job, fastForward = false) {
+    return (player.isRegistered() === false && !(fastForward && player.isLoggingOut?.()))
+      || taken(player) || player.getForceMovement() != null || player.getTeleportSerial() !== job.serial;
   }
 
   /**
@@ -149,9 +159,9 @@ module.exports = function createColdWarScenes(api, ids, talks) {
     sequences.set(player, job);
     const advance = () => {
       if (sequences.get(player) !== job) return;
-      if (taken(player) || player.getForceMovement() != null || player.getTeleportSerial() !== job.serial) {
-        sequences.delete(player);
+      if (interrupted(player, job)) {
         release(player);
+        sequences.delete(player);
         cut?.();
         return;
       }
@@ -159,6 +169,7 @@ module.exports = function createColdWarScenes(api, ids, talks) {
         const [, action] = job.steps.shift();
         if (!job.steps.length) sequences.delete(player);
         action();
+        job.hold ??= generation(player);
         job.serial = player.getTeleportSerial();
       }
       if (sequences.get(player) !== job) return;
@@ -187,13 +198,32 @@ module.exports = function createColdWarScenes(api, ids, talks) {
     fadeMove(player, () => player.moveTo(toLocation(tile)));
   }
 
+  // Logout removes the interface and deregisters the player before saving. Keep the voyage itself until release.
+  const voyages = new Map();
+  function settleVoyage({ player }) {
+    voyages.get(player)?.();
+  }
+
+  function settleVoyages() {
+    for (const settle of voyages.values()) settle();
+  }
+
   /** A boat (A t1492-1503, C t3729-3740 and t4776-4786). */
   function sail(player, toIceberg) {
     const { CacheDefinitions } = api.core, sender = player.getPacketSender();
     const landing = toIceberg ? 9 : 10;
     const opens = sender.getInterruptibleInterfaceOpens();
-    let ship;
+    const windows = player.getInterfaceOpens();
+    const departure = player.getLocation().clone();
+    let ship, landed = false;
+    const land = () => {
+      if (landed) return;
+      landed = true;
+      player.moveTo(toLocation(toIceberg ? ICEBERG : RELLEKKA));
+    };
     const ashore = () => {
+      voyages.delete(player);
+      restoreAreaSong(player);
       if (!ship) return;
       const current = sender.getSubInterfaceAt(MAIN_MODAL_UID);
       if (player.getInterfaceId() === IF.SHIP_JOURNEY && (current === ship || current?.groupId !== IF.SHIP_JOURNEY)) {
@@ -201,29 +231,33 @@ module.exports = function createColdWarScenes(api, ids, talks) {
       }
       sender.closeSubInterfaceMount(ship);
     };
-    sequence(player, [[0, () => fadeOut(player)], [2, () => {
+    const started = sequence(player, [[0, () => fadeOut(player)], [2, () => {
       // A bank, prompt or other modal opened during the fade keeps its window.
-      if (sender.getInterruptibleInterfaceOpens() !== opens || sender.getSubInterfaceAt(MAIN_MODAL_UID)) return;
+      if (player.getInterfaceOpens() !== windows || player.getInterfaceId() >= 0
+        || sender.getInterruptibleInterfaceOpens() !== opens || sender.getSubInterfaceAt(MAIN_MODAL_UID)) return;
       sender.sendSong(SEA.SONG);
       sender.sendJingle(SEA.JINGLE, SEA.JINGLE_MS);
       player.setInterfaceId(IF.SHIP_JOURNEY);
       ship = sender.mountSubInterface(MAIN_MODAL_UID, IF.SHIP_JOURNEY, 0);
       sender.sendInterfaceAnimation(CacheDefinitions.getComponentId("peng_ship_journey:misc_shipmodel"),
         CacheDefinitions.getSeqId(toIceberg ? SEA.OUTWARD : SEA.RETURN));
-    }], [landing, () => {
-      player.moveTo(toLocation(toIceberg ? ICEBERG : RELLEKKA));
-    }], [landing + 1, () => { // Our map-load allowance. Recorded closes range from +1 to +3 after landing.
+    }], [landing, land], [landing + 1, () => { // Our map-load allowance. Recorded closes range from +1 to +3 after landing.
       ashore();
-      restoreAreaSong(player);
       release(player);
-    }]], () => {
+    }]], ashore);
+    if (!started) return;
+    const job = sequences.get(player);
+    voyages.set(player, () => {
+      if (!interrupted(player, job, true) && departure.equals(player.getLocation())) land();
       ashore();
-      restoreAreaSong(player);
+      release(player);
+      sequences.delete(player);
     });
   }
 
   function cinematic(scene, player, [move, look, rates, lookRates]) {
     Scenes.controls(player, true, true);
+    scene.hold = generation(player);
     Scenes.camera(player, move, look, rates, lookRates ?? rates);
   }
 
@@ -248,7 +282,7 @@ module.exports = function createColdWarScenes(api, ids, talks) {
     const scene = Scenes.get(player);
     if (!scene?.talking) return;
     scene.talking = false;
-    if (taken(player)) Scenes.end(player, false);
+    if (taken(player) || !scene.area.contains(player.getLocation())) Scenes.end(player, false);
     else leave(player, scene.returnTo ?? toLocation(scene.exit));
   }
 
@@ -382,8 +416,10 @@ module.exports = function createColdWarScenes(api, ids, talks) {
     scene.talking = false;
     scene.guard?.forceChat(BARDS.guardLines[2]);
     fade(player, true);
-    player.getMovementQueue().setBlockMovement(false);
-    Scenes.walk(player, BARDS.door);
+    if (scene.hold === generation(player)) {
+      player.getMovementQueue().setBlockMovement(false);
+      Scenes.walk(player, BARDS.door);
+    }
     Scenes.later(scene, FADE_TICKS, () => {
       leave(player, toLocation(BARDS.exit));
       done?.();
@@ -535,7 +571,7 @@ module.exports = function createColdWarScenes(api, ids, talks) {
   }
 
   return {
-    Scenes, teleport, sail, startObservation, endObservation, startBards, bardsReady, bardsPlay, bardsGuard, endBards,
+    Scenes, teleport, sail, settleVoyage, settleVoyages, startObservation, endObservation, startBards, bardsReady, bardsPlay, bardsGuard, endBards,
     startCaught, paxClaps, paxComes, paxNears, paxWaves, endCaught, talkOver, faceBard, isHeld, sequence, fadeOut, fadeMove, release, breach, moved, warPlans, ICEBERG, RELLEKKA, ZOO,
     inScene: (player) => Scenes.get(player) != null,
     inPen: (player) => player.getLocation().equals(toLocation(PAX.pen)),

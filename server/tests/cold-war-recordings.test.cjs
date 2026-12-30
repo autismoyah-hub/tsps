@@ -4,6 +4,7 @@
 // Real players, packets, dialogue, maps and plugins.
 const assert = require("node:assert/strict");
 const { after, before, test } = require("node:test");
+const { stopCalledOff } = require("./helpers/cold-war.cjs");
 const h = require("./quest-capture-harness.cjs");
 require("./helpers/clean-hook-log.cjs");
 
@@ -397,6 +398,18 @@ async function assertFree(f, what) {
 }
 
 for (const scene of SCENES) {
+  test(`${scene.name}: external relocation survives a refused stop inside the copy`, async (t) => {
+    const f = scene.make(t);
+    await reach(f, scene);
+    f.player.moveTo(new core.Location(...LUMBRIDGE));
+    await stopCalledOff();
+    h.ticks(f, 8);
+    assert.deepEqual(at(f), LUMBRIDGE);
+    assert.equal(quests(f), scene.left);
+    assert.equal(inCopy(f), false);
+    assert.equal(inScene(f), false);
+  });
+
   test(`${scene.name}: no click closes the line it waits on`, async (t) => {
     const f = scene.make(t);
     await reach(f, scene);
@@ -415,6 +428,7 @@ for (const scene of SCENES) {
       await reach(f, scene);
       leave(f);
       h.ticks(f, 20);
+      if (way === "a move out") assert.deepEqual(at(f), LUMBRIDGE);
       assert.equal(quests(f), scene.left, way);
       if (scene.kgp) assert.equal(f.player.getAttribute(KGP), scene.kgp, way);
       if (scene.left !== 125) await assertFree(f, way);

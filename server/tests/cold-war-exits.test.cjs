@@ -4,7 +4,7 @@
 // cold-war-recordings.test.cjs: no public recording breaks one off. Real players, packets, maps and plugins.
 const assert = require("node:assert/strict");
 const { after, before, test } = require("node:test");
-const { h, SUIT, ZOO, ICEBERG, setup, ready, WINDOWS, force, play, PLAYED } = require("./helpers/cold-war.cjs");
+const { stopCalledOff, dress, h, SUIT, ZOO, ICEBERG, setup, ready, WINDOWS, force, play, PLAYED } = require("./helpers/cold-war.cjs");
 const { AWAY, CLICKS, OTHER_BOXES, readyToTeleport, logout, each, box } = require("./helpers/tears-of-guthix-interrupts.cjs");
 
 before(async () => {
@@ -59,6 +59,32 @@ async function atBox(t, talk, index) {
   for (let i = 0; i < index; i++) assert.ok(await step(f));
   return f;
 }
+for (const next of ["line", "option", "option widget"]) {
+  test(`Larry ignores a batched answer to the next ${next}`, async (t) => {
+    const talk = PLAYED["the start"], reference = await begin(t, talk);
+    for (let index = 0; index < 50; index++) {
+      const first = answer(reference);
+      if (!await step(reference)) break;
+      const expected = h.shown(reference);
+      if ((expected.who === "menu") !== (next !== "line")) continue;
+      const f = await atBox(t, talk, index);
+      const reply = answer(reference);
+      const second = next === "option widget" ? {
+        type: "widget_action", groupId: reply.widgetId >>> 16, childId: reply.widgetId & 65535,
+        widgetId: reply.widgetId, buttonNum: 1, opId: 1, slot: reply.childIndex,
+      } : reply;
+      await f.connection.dispatch([first, second]);
+      h.tick(f);
+      assert.deepEqual(h.shown(f), expected);
+      assert.equal(h.stage(f), h.stage(reference));
+      await step(f);
+      assert.notDeepEqual(h.shown(f), expected);
+      return;
+    }
+    assert.fail(`no ${next} found`);
+  });
+}
+
 for (const amount of [true, false]) {
   test(`Larry yields to a ${amount ? "dialogue_amount" : "dialogue_input"} reply before or after a tick`, async () => {
     for (const held of [false, true]) await each(async (t) => {
@@ -350,11 +376,35 @@ function reload(t, data, settle = 3) {
   return g;
 }
 
-test("every five stages from acceptance through completion survive logout and a fresh login", async () => {
-  for (let stage = 0; stage <= 135; stage += 5) await each(async (t) => {
-    const f = await ready(t, { stage, tile: ZOO });
-    const g = reload(t, save(f));
+// Optional two-pass compatibility run. Write with the base quest installed, read with the candidate installed.
+const { COLD_WAR_WRITE, COLD_WAR_READ } = process.env;
+const fs = require("node:fs");
+const saves = COLD_WAR_READ ? JSON.parse(fs.readFileSync(COLD_WAR_READ, "utf8")) : [];
+for (let stage = 0; stage <= 135; stage += 5) {
+  test(`save compatibility at stage ${stage}`, async (t) => {
+    const talk = PLAYED[MIDWAY[stage]];
+    if (!COLD_WAR_READ) {
+      const f = await ready(t, { stage, tile: ZOO, carry: talk ? [[SUIT, 1]] : [] });
+      saves[stage / 5] = save(f);
+    }
+    if (COLD_WAR_WRITE) {
+      if (stage === 135) fs.writeFileSync(COLD_WAR_WRITE, JSON.stringify(saves), { flag: "wx" });
+      return;
+    }
+    const g = reload(t, saves[stage / 5]);
     assert.equal(h.stage(g), stage);
+    if (talk) {
+      g.player.moveTo(new h.core.Location(...talk.tile));
+      h.ticks(g, 2);
+      g.dress = talk.tile;
+      await dress(g);
+      if (talk.move) {
+        g.player.moveTo(new h.core.Location(...talk.move));
+        h.ticks(g, 2);
+      }
+      await play(g, talk.start, talk.picks);
+      assert.equal(h.stage(g), stage + 5);
+    }
     g.player.moveTo(new h.core.Location(2660, 3989, 1));
     h.ticks(g, 2);
     // Stage 125 redirects an iceberg arrival to the pen.
@@ -363,7 +413,7 @@ test("every five stages from acceptance through completion survive logout and a 
     h.ticks(g, 3);
     assert.equal(g.player.getLocation().getY(), y + 1, `stage ${stage}`);
   });
-});
+}
 
 for (const [route, tile, id, x, y, duration, dest] of [
   ["return", [2659, 3988, 1], 21175, 2654, 3985, 11, 2706],
@@ -376,6 +426,91 @@ for (const [route, tile, id, x, y, duration, dest] of [
     assert.ok(blocked(f));
     h.ticks(f, tick);
     return f;
+  }
+
+  const destination = dest === 2660 ? [2660, 3989, 1] : [2706, 3735, 0];
+  const position = ({ player }) => {
+    const at = player.getLocation();
+    return [at.getX(), at.getY(), at.getZ()];
+  };
+
+  for (const type of ["ANCIENT", "LUNAR", "ARCEUUS", "LEVER", "LADDER_UP", "PURO_PURO", "obstacle"]) {
+    test(`${route} boat respects the newer ${type} hold`, async (t) => {
+      const { TeleportHandler } = require("../dist/game/model/teleportation/TeleportHandler");
+      const { TeleportType } = require("../dist/game/model/teleportation/TeleportType");
+      const runner = require("../plugins/skills/agility/ObstacleRunner.Agility");
+      const f = await board(t, 2), { player } = f;
+      const target = new h.core.Location(3222, 3218, 0);
+      const obstacle = type === "obstacle", queue = player.getMovementQueue();
+      const active = () => obstacle ? runner.isBusy(player) : player.isTeleportingReturn();
+      const state = () => [active(), blocked(f), player.isUntargetable(), queue.getBlockMovementGeneration()];
+      let beforeArrival;
+      if (obstacle) {
+        player.moveTo(target);
+        runner.run({ player }, [{ wait: 30 }]);
+      } else {
+        // A ladder arrives on the first tick. Sample after the boat task but before the teleport releases.
+        const move = player.moveTo.bind(player);
+        t.mock.method(player, "moveTo", (tile, ...args) => {
+          if (tile.equals(target)) beforeArrival = state();
+          return move(tile, ...args);
+        });
+        TeleportHandler.teleport(player, target, TeleportType[type], false);
+      }
+      const held = state();
+      assert.deepEqual(held.slice(0, 3), [true, true, !obstacle]);
+      h.tick(f);
+      assert.deepEqual(beforeArrival ?? state(), held);
+      h.ticks(f, 40);
+      assert.deepEqual(state().slice(0, 3), [false, false, false]);
+      assert.deepEqual(position(f), [3222, 3218, 0]);
+    });
+  }
+
+  test(`${route} boat preserves an unwatched player's logical window through landing`, async (t) => {
+    const f = await board(t, 1), { player } = f;
+    player.setPlayerBot(true);
+    assert.ok(player.isUnwatchedBot());
+    player.getPacketSender().sendInterface(392);
+    for (let tick = 1; tick <= duration + 2; tick++) {
+      assert.equal(player.getInterfaceId(), 392);
+      assert.equal(player.getPacketSender().isSubInterfaceOpen(505), false);
+      h.tick(f);
+    }
+    assert.deepEqual(position(f), destination);
+  });
+
+  for (const boundary of ["world removal", "shutdown hook", "refused stop"]) {
+    test(`${route} boat settles once at ${boundary} and respects displacement`, async () => {
+      for (const tick of [2, duration - 1]) for (const displaced of [false, true]) await each(async (t) => {
+        const f = await board(t, tick), { player } = f;
+        assert.equal(position(f)[0] === dest, tick === duration - 1);
+        const expected = displaced ? [3222, 3218, 0] : destination;
+        if (displaced) player.moveTo(new h.core.Location(...expected));
+        const serial = player.getTeleportSerial();
+        if (boundary === "world removal") {
+          const { World } = h.core;
+          player.setDisconnectSource("logout");
+          World.getRemovePlayerQueue().push(player);
+          for (let i = 0; player.isRegistered() && i < 20; i++) World.process();
+          assert.equal(player.isRegistered(), false);
+        } else if (boundary === "refused stop") await stopCalledOff();
+        else h.PM.emitServerShutdown({});
+        assert.deepEqual(position(f), expected);
+        assert.equal(player.getTeleportSerial(), serial + Number(!displaced && tick === 2));
+        const snapshot = JSON.stringify(PlayerSave.fromPlayer(player), codec.replacer.bind(codec));
+        const back = reload(t, snapshot);
+        assert.deepEqual(position(back), expected);
+        assert.equal(h.stage(back), 25);
+        if (boundary !== "world removal") {
+          const settled = player.getTeleportSerial();
+          h.ticks(f, duration + 4);
+          assert.equal(player.getTeleportSerial(), settled);
+          assert.deepEqual(position(f), expected);
+          assertFree(f, boundary);
+        }
+      });
+    });
   }
 
   test(`${route} boat preserves replacement windows until movement closes a creation menu`, async () => {
@@ -401,10 +536,12 @@ for (const [route, tile, id, x, y, duration, dest] of [
     for (let tick = 0; tick < duration; tick++) await each(async (t) => {
       const f = await board(t, tick);
       const back = reload(t, save(f));
+      assert.deepEqual(position(back), destination);
       assert.equal(h.stage(back), 25);
       assert.equal(back.player.getPacketSender().isSubInterfaceOpen(505), false);
       const g = await board(t, tick);
       h.PM.emitServerShutdown({});
+      assert.deepEqual(position(g), destination);
       h.ticks(g, duration + 5);
       assertFree(g, route);
       assert.equal(g.player.getPacketSender().isSubInterfaceOpen(505), false);

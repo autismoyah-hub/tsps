@@ -146,8 +146,12 @@ module.exports = function createGuard(api, onEnd) {
       if (talk && sender.getInterruptibleInterfaceOpens() > talk.opens) close(player, talk);
       return;
     }
-    if (packet?.type !== "dialogue_continue" || packet.widgetId >>> 16 !== sender.getChatboxGroupId()) return;
-    if (owners.has(sender.getChatboxOwner()) && !mounted(sender)) {
+    const group = packet?.type === "dialogue_continue" ? packet.widgetId >>> 16
+      : packet?.type === "widget_action" ? packet.groupId : null;
+    if (group !== sender.getChatboxGroupId()) return;
+    // Option prompts consume the click before interface-action listeners run.
+    const stale = input.clickedMount !== undefined && input.clickedMount !== sender.getSubInterfaceAt(CHAT_MODAL);
+    if (owners.has(sender.getChatboxOwner()) && (stale || !mounted(sender))) {
       input.handled = true;
       return;
     }
@@ -178,15 +182,17 @@ module.exports = function createGuard(api, onEnd) {
     return true;
   }
 
+  function guarded(handler, event) {
+    const talk = event.player && talkOf(event);
+    if (talk && over(event.player, talk)) return;
+    handler(event);
+  }
+
   return {
     play,
     /** The quest's way to a dialogue event: silent for a talk that is over. */
     listen(name, handler) {
-      api.onCustomEvent(name, (event) => {
-        const talk = event.player && talkOf(event);
-        if (talk && over(event.player, talk)) return;
-        handler(event);
-      });
+      api.onCustomEvent(name, guarded.bind(null, handler));
     },
     /** Whether a talk of the quest's is on. */
     going(player) {
