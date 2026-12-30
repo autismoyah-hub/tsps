@@ -13,7 +13,7 @@
  */
 const { died } = require("../../world/Landing");
 
-function createStart(api, state, common, { STAGE, VARBIT, JARS }) {
+function createStart(api, state, common, { STAGE, VARBIT, JARS, passage }) {
   const { Location, NpcIdentifiers, Skill } = api.core;
 
   const SOPHANEM_WAKE = [3294, 2782, 0]; // t489
@@ -62,42 +62,63 @@ function createStart(api, state, common, { STAGE, VARBIT, JARS }) {
     state.set(player, VARBIT.JAR, pickJar(player));
   }
 
-  /** "Don't blink..." continued: the hypnosis to the arrival (t485-t493). */
+  const MUSIC_HOLD_ATTRIBUTE = "music:hold";
+
+  /** The two objects present at Continue are the only supplies this attempt can take. */
   function hypnotise(player) {
     if (state.stage(player) !== STAGE.STARTED || !common.hasSupplies(player)) return;
-    common.lock(player, true);
-    common.sfx(player, "hypnotise");
-    common.fade(player, common.FADE.TO_BLACK);
-    common.hold(player);
-    common.later(player, 1, () => common.minimap(player, true));
-    common.later(player, HYPNOTISE_TO_ARRIVAL, () => arrive(player));
-  }
-
-  function arrive(player) {
-    if (state.stage(player) !== STAGE.STARTED || !common.hasSupplies(player)) {
-      common.release(player);
-      common.lock(player, false);
-      common.minimap(player, false);
-      common.fade(player, common.FADE.FROM_BLACK, { close: 4 });
-      return;
-    }
-    state.setStage(player, STAGE.HYPNOTISED);
-    state.setStage(player, STAGE.IN_SOPHANEM);
-    state.set(player, VARBIT.KLENTER, 1);
+    const inv = player.getInventory(), out = player.getPacketSender(), queue = player.getMovementQueue();
+    const skinId = common.ITEM.WATERSKINS.find(id => common.held(player, id));
+    const skin = common.slotOf(player, skinId), box = common.slotOf(player, common.ITEM.TINDERBOX);
+    const water = inv.getItems()[skin], tinder = inv.getItems()[box];
     const jar = state.jar(player) ?? JARS[2];
-    // The jar takes the waterskin's slot; the tinderbox goes (t489).
-    const skin = common.ITEM.WATERSKINS.find((id) => common.held(player, id));
-    common.replaceInSlot(player, skin, jar.item);
-    common.take(player, common.ITEM.TINDERBOX);
-    player.moveTo(new Location(...SOPHANEM_WAKE));
-    player.setPositionToFace?.(new Location(WAKE_FACING[0], WAKE_FACING[1], 0));
-    common.later(player, ARRIVAL_TO_KNEEL, () => common.animate(player, "drop_to_knee"));
-    common.later(player, ARRIVAL_TO_WAKE, () => {
-      common.minimap(player, false);
-      common.lock(player, false);
-      common.fade(player, common.FADE.FROM_BLACK);
-      common.play(player, NpcIdentifiers.KLENTER, "city-of-the-dead");
-    });
+    passage.retire({ player });
+    const job = { player, owner: {}, ticks: 0 };
+    queue.setBlockMovement(true);
+    common.sfx(player, "hypnotise");
+    const fade = common.fade(player, common.FADE.TO_BLACK);
+    out.withChatboxOwner(job.owner, () => api.core.StatementDialogue.send(player, "", false));
+    const writes = out.getBusyWrites();
+    job.ready = () => out.getSubInterfaceAt(fade.targetUid) === fade && out.getBusyWrites() === writes
+      && (job.arrived ? state.stage(player) === STAGE.IN_SOPHANEM
+        : state.stage(player) === STAGE.STARTED && (state.jar(player) ?? JARS[2]) === jar
+          && inv.getItems()[skin] === water && water.getId() === skinId && water.getAmount() === 1
+          && inv.getItems()[box] === tinder && tinder.getId() === common.ITEM.TINDERBOX && tinder.getAmount() === 1);
+    job.release = () => {
+      if (queue.getBlockMovementGeneration() === job.generation) queue.setBlockMovement(false);
+      if (job.music) player.setAttribute(MUSIC_HOLD_ATTRIBUTE, null);
+      if (job.minimapWrites === out.getMinimapStateWrites()) common.minimap(player, false);
+      out.closeSubInterfaceMount(fade);
+    };
+    job.advance = () => {
+      const tick = ++job.ticks;
+      if (tick === 1) {
+        common.minimap(player, true);
+        job.minimapWrites = out.getMinimapStateWrites();
+      }
+      if (tick === HYPNOTISE_TO_ARRIVAL) {
+        job.arrived = true;
+        inv.set(skin, new api.core.Item(jar.item, 1));
+        inv.set(box, new api.core.Item(-1, 0));
+        inv.refreshItems();
+        state.setStage(player, STAGE.HYPNOTISED);
+        state.setStage(player, STAGE.IN_SOPHANEM);
+        state.set(player, VARBIT.KLENTER, 1);
+        // Both public starts unlock the area song at wake, four ticks after placement.
+        job.music = !player.getAttribute(MUSIC_HOLD_ATTRIBUTE);
+        if (job.music) player.setAttribute(MUSIC_HOLD_ATTRIBUTE, true);
+        player.moveTo(new Location(...SOPHANEM_WAKE));
+        player.setPositionToFace(new Location(...WAKE_FACING, 0));
+        passage.checkpoint(job);
+      }
+      if (tick === HYPNOTISE_TO_ARRIVAL + ARRIVAL_TO_KNEEL) common.animate(player, "drop_to_knee");
+      if (tick === HYPNOTISE_TO_ARRIVAL + ARRIVAL_TO_WAKE) {
+        passage.end(job);
+        common.fade(player, common.FADE.FROM_BLACK, { close: 4 });
+        passage.play(player, NpcIdentifiers.KLENTER, "city-of-the-dead");
+      }
+    };
+    passage.watch(job);
   }
 
   /** Through the rock into the city (t528-t538): black, the far side, back. */
