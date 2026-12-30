@@ -145,9 +145,27 @@ function createCeremony(api, state, common, { STAGE, VARBIT, JARS, pyramid, pass
   }
 
   /** The eastern door at 19 (the cutscene) and 24 (the last flashback). */
-  const playing = new WeakSet();
+  const { gone } = require("../../world/ScopedTalks");
+  const { startTranscript } = require("../QuestRuntime");
+  const playing = new WeakMap();
+  const approaching = new Map();
+  function stopApproaches() { approaching.clear(); }
+  function leaveApproach({ player }) { approaching.delete(player); }
+  api.onServerShutdown(stopApproaches);
+  api.onPlayerDeath(leaveApproach);
+  api.onPlayerLogout(leaveApproach);
+  const BUSY = 12393;
+  const FOV_CLAMP = 4606;
+  const DRAW_DISTANCE = 18141;
+  const SHAKE_AXES = [0, 1, 2, 3, 4];
+  const CHATBOX = (162 << 16) | 568;
   /** A scene a logout broke can start again (Pyramid puts the stage back to 19). */
-  function sceneLeft({ player }) { playing.delete(player); inLastFlashback.delete(player); }
+  function sceneLeft({ player }) {
+    approaching.delete(player);
+    const job = playing.get(player);
+    if (job) passage.end(job);
+    inLastFlashback.delete(player);
+  }
 
   function eastDoor(request) {
     const { player } = request;
@@ -155,8 +173,25 @@ function createCeremony(api, state, common, { STAGE, VARBIT, JARS, pyramid, pass
     if (request.stage === STAGE.WARN_CEREMONY) {
       // Through the door (t3108: its opens/closes and scrape), then the scene in the room (t3111).
       request.handled = true;
-      pyramid.stepThrough(player, request.object, pyramid.EAST_DOOR);
-      pyramid.steps(player)(3, () => ceremonyScene(player));
+      if (approaching.has(player)) return;
+      const out = player.getPacketSender(), queue = player.getMovementQueue();
+      const serial = player.getTeleportSerial(), starts = player.getTeleportStarts();
+      const windows = player.getInterfaceOpens(), generation = queue.getBlockMovementGeneration();
+      const writes = out.getBusyWrites(), from = player.getLocation().clone();
+      const ready = () => approaching.get(player) === ready && !gone(player) && stage(player) === STAGE.WARN_CEREMONY
+        && player.getTeleportSerial() === serial && player.getTeleportStarts() === starts
+        && player.getInterfaceOpens() === windows && out.getBusyWrites() === writes
+        && !queue.isMovementBlocked() && queue.getBlockMovementGeneration() === generation
+        && !out.hasInputPrompt() && out.getChatboxGroupId() < 0 && player.getInterfaceId() < 0;
+      approaching.set(player, ready);
+      pyramid.stepThrough(player, request.object, pyramid.EAST_DOOR, () => ready() && from.equals(player.getLocation()));
+      pyramid.steps(player)(2, () => {
+        if (approaching.get(player) !== ready) return;
+        const [x, y] = pyramid.EAST_DOOR;
+        const arrived = ready() && player.getLocation().equals(Scenes.tileFor(player, [x, y, 0]));
+        approaching.delete(player);
+        if (arrived) ceremonyScene(player, true);
+      });
     } else if (request.stage === STAGE.CEREMONY || request.stage === STAGE.DEVOURER) {
       // A second click while the scene plays does nothing; a scene a logout broke starts again.
       request.handled = true;
@@ -168,16 +203,71 @@ function createCeremony(api, state, common, { STAGE, VARBIT, JARS, pyramid, pass
   }
 
   /** The cutscene (t3111-t3149): cinematic on, the camera on the room, the variant's lines at the player's pace. */
-  function ceremonyScene(player) {
+  function ceremonyScene(player, crossing = false) {
     // Only in the room's copy: a player who left in the door's wait (a teleport, a respawn) gets no scene.
-    if (!pyramid.inPyramid(player)) return;
-    playing.add(player);
+    if (!pyramid.inPyramid(player) || playing.has(player) || !roles.get(player)?.victim
+      || ![STAGE.WARN_CEREMONY, STAGE.CEREMONY, STAGE.DEVOURER].includes(stage(player))) return;
+    const out = player.getPacketSender(), queue = player.getMovementQueue();
+    if (queue.isMovementBlocked() || out.hasInputPrompt() || player.getInterfaceId() >= 0
+      || gone(player)) return;
+    const job = { player, owner: {}, holdSceneClicks: true, scene: Scenes.get(player) };
+    playing.set(player, job);
     state.setStage(player, STAGE.CEREMONY);
     state.setStage(player, STAGE.DEVOURER);
     Scenes.controls(player, true, true);
     Scenes.hideTabs(player);
+    out.sendVarbit(FOV_CLAMP, 3);
+    out.sendVarbit(DRAW_DISTANCE, 1);
+    out.sendVarbit(BUSY, 1);
+    job.writes = out.getBusyWrites();
+    for (const axis of SHAKE_AXES) out.sendCameraShake(axis, 0);
     Scenes.camera(player, [3297, 9191, 520], [3310, 9197, 320], CAMERA_RATES);
-    pyramid.steps(player)(2, () => common.play(player, NPC.HIGH_PRIEST, "the-devourer-revealed-opening-the-door-to-the-eastern-chamber"));
+    // Public 594ee603 t2176-2178 and t2228-2229: blank, non-continuable boxes on both sides.
+    job.ready = () => Scenes.get(player) === job.scene && out.getBusyWrites() === job.writes;
+    job.release = () => releaseCeremony(job);
+    // Tasks precede movement. Expect exactly the tile this hold queues for the next pass.
+    function walkSouth() {
+      queue.stepWhileHeld(0, -1);
+      job.from = player.getLocation().transform(0, -1);
+    }
+    let ticks = 0;
+    job.advance = () => {
+      if (++ticks === 1) {
+        if (crossing) walkSouth();
+        return;
+      }
+      job.advance = null;
+      job.presenting = true;
+      startTranscript(api, player, NPC.HIGH_PRIEST, common.PAGE,
+        "the-devourer-revealed-opening-the-door-to-the-eastern-chamber", null, null, { scoped: true });
+      job.presenting = false;
+      job.owner = out.getChatboxOwner();
+      job.mount = out.getSubInterfaceAt(CHATBOX);
+      if (!job.owner) passage.end(job);
+    };
+    out.withChatboxOwner(job.owner, () => api.core.StatementDialogue.send(player, "", false));
+    passage.watch(job);
+    if (crossing) walkSouth();
+  }
+
+  function releaseCeremony(job) {
+    const { player, scene } = job, out = player.getPacketSender();
+    playing.delete(player);
+    if (out.getBusyWrites() === job.writes) out.sendVarbit(BUSY, 0);
+    out.sendVarbit(FOV_CLAMP, 0);
+    out.sendVarbit(DRAW_DISTANCE, 0);
+    if (Scenes.get(player) !== scene) return;
+    const cast = roles.get(player);
+    if (stage(player) === STAGE.DEVOURER && cast) {
+      // The same door can replay the talk without a relog or a second Wanderer.
+      if (cast.wanderer) Scenes.removeActor(scene, cast.wanderer);
+      cast.wanderer = null;
+      cast.victim?.setNpcTransformationId(-1);
+    }
+    Scenes.controls(player, false);
+    Scenes.restoreTabs(player);
+    out.sendCameraUnlock(false);
+    out.sendCameraReset();
   }
 
   function wandererArrives(player) {
@@ -216,8 +306,8 @@ function createCeremony(api, state, common, { STAGE, VARBIT, JARS, pyramid, pass
 
   /** The cutscene's end (t3148-t3149): stage 22, the possessed priest, controls back. */
   function sceneEnds(player) {
-    playing.delete(player);
-    if (stage(player) !== STAGE.DEVOURER) return;
+    const job = playing.get(player);
+    if (!job || stage(player) !== STAGE.DEVOURER) return;
     state.setStage(player, STAGE.POSSESSED);
     const scene = Scenes.get(player);
     const cast = roles.get(player);
@@ -229,9 +319,10 @@ function createCeremony(api, state, common, { STAGE, VARBIT, JARS, pyramid, pass
         cast.victim.getCombat?.().attack?.(player);
       }
     }
-    Scenes.controls(player, false);
-    Scenes.restoreTabs(player);
-    player.getPacketSender().sendCameraReset();
+    const out = player.getPacketSender();
+    out.withChatboxOwner(job.owner, () => api.core.StatementDialogue.send(player, "", false));
+    job.mount = out.getSubInterfaceAt(CHATBOX);
+    job.advance = () => passage.end(job);
   }
 
   /** The possessed priest's death (t3217): stage 23 and the jar's potion (Wiki, Possessed Priest). */
@@ -345,7 +436,7 @@ function createCeremony(api, state, common, { STAGE, VARBIT, JARS, pyramid, pass
       case "v-TFI2": event.handled = true; makeSalt(player); return;
       case "juxFZi": event.handled = true; wandererArrives(player); return;
       case "KGKUnx": event.handled = true; devourerLeaves(player); return;
-      case "zMjQK_": event.handled = true; sceneEnds(player); return;
+      case "zMjQK_": event.handled = true; event.wait = () => sceneEnds(player); return;
       case "UAAgOr": event.handled = true; lastFlashbackEnds(player, event); return;
       default:
     }

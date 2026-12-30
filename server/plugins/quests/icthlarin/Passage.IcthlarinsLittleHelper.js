@@ -92,6 +92,8 @@ function createPassage(api, common) {
       if (out.hasInputPrompt()) end(job);
       return;
     }
+    // QuestScenes holds ordinary input for the entire ceremony, including both blank boxes.
+    if (job.holdSceneClicks && packet.type !== "dialogue_continue") return;
     // Ground and Wanderer clicks during the blackout leave the arrival intact (3335, 1626).
     if (job.advance && (packet.type === "move" || packet.type === "npc_option") && valid(job)) {
       event.handled = true;
@@ -118,7 +120,7 @@ function createPassage(api, common) {
 
   function opened({ player, type, targetUid }) {
     const job = active.get(player);
-    if (job && MODAL.has(type) && (targetUid !== CHATBOX || player.getPacketSender().getChatboxOwner() !== job.owner)) end(job);
+    if (job && !job.presenting && MODAL.has(type) && (targetUid !== CHATBOX || player.getPacketSender().getChatboxOwner() !== job.owner)) end(job);
   }
 
   function shutdown() {
