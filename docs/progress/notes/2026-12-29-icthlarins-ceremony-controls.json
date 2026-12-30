@@ -1,0 +1,57 @@
+{
+  "item": "Quests/Icthlarin's Little Helper",
+  "note": "2026-12-29, branch fix/icthlarins-little-helper-part2-rsprox-parity: Match the camera limits, busy flag and held boxes around the eastern chamber conversation. Release the controls one tick after possession. Verified by server/tests/icthlarins-little-helper-capture.test.cjs. Task statuses unchanged.",
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-dialogue-branches",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "rsprox.com:594ee603fa97475c94a2ed51f6668b11",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-29",
+            "worldActivity": "normal world 563",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t2174-2178: three walked steps at x=3306 through y=9199, 9198 and 9197. Camera, busy and blank chatbox start on step two. The High Priest speaks at y=9197. t2201 and 2213: actor transformations. t2228-2229: stage 22, blank chatbox, then control release."
+            ]
+          }
+        ],
+        "notes": "Only the ceremony conversation and surrounding controls are compared here.",
+        "uncovered": [
+          "Door changes to 44061 at t2176 and 44062 at t2229 are observed but omitted. No live interruption or shutdown policy inferred. Fight, later flashback and completion parity remain separate."
+        ]
+      },
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "rsprox": [
+          {
+            "id": "rsprox.com:51c33959cedc4da8b23f7a8753f3b314",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-13",
+            "worldActivity": "normal world 360",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t157-163 and 217-226: bag of salt, sap, linen, willow logs and holy symbol boxes."
+            ]
+          },
+          {
+            "id": "rsprox.com:fdb28a3281ba44d09ada522e9321a817",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-16",
+            "worldActivity": "normal world 425",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t128: stage 15. t176-182: bagged salt, sap and linen, varbit 400 goes 1, 3, 7. t239-250: logs for holy symbol and stage 16."
+            ]
+          }
+        ],
+        "notes": "The recorded preparations use a bag of salt. Neither session demonstrates the suntrap exchange."
+      }
+    ]
+  }
+}

@@ -26,7 +26,7 @@ function createPyramid(api, state, common, { STAGE, VARBIT, JARS }) {
   const crushers = require("../QuestWallCrushers").createWallCrushers(api);
 
   const RECOVERY_ATTRIBUTE = "icthlarins-little-helper:pyramid-exit";
-  const Scenes = createQuestScenes(api, { onEnd: sceneEnded, recoveryAttribute: RECOVERY_ATTRIBUTE });
+  const Scenes = createQuestScenes(api, { ownHold: true, onEnd: sceneEnded, recoveryAttribute: RECOVERY_ATTRIBUTE });
 
   // ---------------------------------------------------------------------------
   // The map (source tiles)
@@ -553,12 +553,13 @@ function createPyramid(api, state, common, { STAGE, VARBIT, JARS }) {
   // ---------------------------------------------------------------------------
 
   /** A step through the door onto its tile, with live's opens/closes animations and scrape (t2022). */
-  function stepThrough(player, object, [doorX, doorY]) {
+  function stepThrough(player, object, [doorX, doorY], crossing = null) {
     const here = Scenes.toSource(player);
     const inside = here.getY() <= doorY;
-    const to = inside ? [doorX, doorY + 1, 0] : [doorX, doorY, 0];
+    const to = !crossing && inside ? [doorX, doorY + 1, 0] : [doorX, doorY, 0];
     // The walk is guarded (a player gone from the copy would walk on the real map); the flag's removal is not.
     steps(player)(1, () => {
+      if (crossing && !crossing()) return;
       player.getPacketSender().sendObjectAnimation(object, { id: DOOR_OPENS });
       common.sfx(player, "scrape");
       player.setFlag?.(IGNORE_CLIPPING, true);

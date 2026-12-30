@@ -515,7 +515,7 @@ function createQuestScenes(api, { onEnd, recoveryAttribute, ownHold = false, cut
   }
 
   /** Movement and the minimap; `cutscene` also sets cutscene_status and stops attacks on the player. */
-  function controls(player, active, cutscene = false) {
+  function controls(player, active, cutscene = false, minimapWrites = undefined) {
     noteHeld(player, active);
     if (active && cutscene) {
       closeSideTabs(player);
@@ -524,7 +524,10 @@ function createQuestScenes(api, { onEnd, recoveryAttribute, ownHold = false, cut
     }
     holdMovement(player, active);
     player.setUntargetable(active && cutscene);
-    player.getPacketSender().sendVarbit(MINIMAP_STATE_VARBIT, active ? MINIMAP_OFF : 0);
+    const out = player.getPacketSender();
+    if (active || minimapWrites === undefined || out.getMinimapStateWrites() === minimapWrites) {
+      out.sendVarbit(MINIMAP_STATE_VARBIT, active ? MINIMAP_OFF : 0);
+    }
     if (cutscene || !active) {
       cinematicState(player, active && cutscene);
       for (const [varbit, value] of cutsceneVarbits?.(scenes.get(player) ?? null) ?? []) {

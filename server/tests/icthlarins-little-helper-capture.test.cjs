@@ -1666,3 +1666,200 @@ for (const when of ['click', 'Continue']) {
     assert.equal(f.has(I().TINDERBOX), 25);
   });
 }
+
+async function chamber(t, running, online = false) {
+  const f = fixture(t, [3294, 2779, 0], online);
+  f.give(I().HOLY_SYMBOL_3);
+  await enterPyramid(f, 19, { [VARBIT.PRIESTS]: 1 });
+  place(f, 3306, 9200);
+  if (running !== undefined) f.p.setRunning(running);
+  await clickIn(f, 44060, 3306, 9199);
+  if (running === undefined) {
+    assert.ok(until(f, () => stage(f) === 21) >= 0);
+    return f;
+  }
+  assert.equal(f.p.getMovementQueue().isRunToggled(), running);
+  assert.ok(until(f, () => sourceOf(f)[1] !== 9200) >= 0);
+  assert.deepEqual(sourceOf(f), [3306, 9199, 0]);
+  assert.equal(stage(f), 19);
+  assert.equal(f.varbit(4606) ?? 0, 0);
+  f.step();
+  assert.deepEqual(sourceOf(f), [3306, 9198, 0]);
+  assert.equal(stage(f), 21);
+  assert.equal(f.varbit(4606), 3);
+  assert.ok(f.since(f.tick()).some(e => e[1] === 'sendCameraMoveTo'));
+  return f;
+}
+
+for (const running of [true, false]) {
+  test('ILH chamber walks three tiles with run ' + running, async t => {
+    const f = await chamber(t, running);
+    for (const group of [229, 229, 231]) {
+      await f.send({ type: 'interface_close' });
+      await f.send(walk);
+      assert.equal(f.p.getPacketSender().getChatboxGroupId(), group);
+      assert.equal(f.p.getMovementQueue().isMovementBlocked(), true);
+      if (group === 229) f.step();
+      assert.deepEqual(sourceOf(f), [3306, 9197, 0]);
+    }
+    assert.equal(f.read()?.[2], 'Ah there you are. Do you have the holy symbol?');
+  });
+}
+
+test('ILH chamber ignores Escape but releases on death, teleport and World logout', async t => {
+  for (const exit of ['death', 'teleport', 'logout']) {
+    const f = await chamber(t, undefined, exit === 'logout');
+    f.step(2);
+    await f.send({ type: 'interface_close' });
+    assert.equal(f.read()?.[1], 11649);
+    if (exit === 'logout') {
+      f.p.getForcedLogoutTimer().start(0);
+      f.p.requestLogout();
+      for (let n = 0; n < 10 && f.p.isRegistered(); n++) core.World.process();
+      assert.equal(f.p.isRegistered(), false);
+    } else {
+      if (exit === 'death') {
+        f.p.setHitpoints(0);
+        f.p.appendDeath();
+      } else f.p.moveTo(new core.Location(3222, 3218, 0));
+      f.step(10);
+    }
+    assert.equal(stage(f), 19);
+    assert.equal(f.p.getMovementQueue().isMovementBlocked(), false);
+    assert.deepEqual([f.varbit(4606), f.varbit(18141), f.varbit(12393), f.varbit(542)], [0, 0, 0, 0]);
+  }
+});
+
+test('ILH chamber holds a blank box until the High Priest and for the possession tick', async t => {
+  const f = await chamber(t), out = f.p.getPacketSender();
+  assert.deepEqual(sourceOf(f), [3306, 9198, 0]);
+  assert.deepEqual([f.varbit(4606), f.varbit(18141), f.varbit(12393)], [3, 1, 1]);
+  assert.equal(out.getChatboxGroupId(), 229);
+  await f.cont();
+  f.step();
+  assert.equal(out.getChatboxGroupId(), 229);
+  f.step();
+  assert.equal(f.read()?.[2], 'Ah there you are. Do you have the holy symbol?');
+  await f.talk([], { stop: l => l[2] === 'Protect us, adventurer! We must complete the ceremony!' });
+  assert.equal(f.read()?.[3], 572);
+  await f.cont();
+  assert.equal(stage(f), 22);
+  await f.send({ type: 'interface_close' });
+  await f.send(walk);
+  assert.deepEqual(sourceOf(f), [3306, 9197, 0]);
+  assert.equal(out.getChatboxGroupId(), 229);
+  assert.equal(f.varbit(542), 1);
+  assert.equal(f.varbit(12393), 1);
+  f.step();
+  assert.deepEqual([f.varbit(4606), f.varbit(18141), f.varbit(12393), f.varbit(542)], [0, 0, 0, 0]);
+  assert.equal(out.getChatboxGroupId(), -1);
+  assert.equal(f.p.getMovementQueue().isMovementBlocked(), false);
+});
+
+for (const elapsed of [0, 2]) {
+  for (const packed of [false, true]) {
+    test('ILH chamber preserves a newer minimap via ' + (packed ? 'config' : 'varbit') + ' at tick ' + elapsed, async t => {
+      const f = await chamber(t);
+      if (elapsed) f.step(elapsed);
+      const out = f.p.getPacketSender();
+      f.p.getMovementQueue().setBlockMovement(true);
+      const writes = out.getMinimapStateWrites();
+      if (packed) {
+        const { baseVar } = core.CacheDefinitions.getVarbit(6719);
+        out.sendConfig(baseVar, out.getVarp(baseVar));
+      } else out.sendVarbit(6719, 2);
+      f.step(2);
+      assert.equal(out.getMinimapStateWrites(), writes + 1);
+      assert.equal(out.getVarbit(6719), 2);
+      assert.equal(f.p.getMovementQueue().isMovementBlocked(), true);
+      assert.equal(f.varbit(12393), 0);
+    });
+  }
+
+  test('ILH chamber preserves a newer camera at tick ' + elapsed, async t => {
+    const f = await chamber(t);
+    if (elapsed) f.step(elapsed);
+    const out = f.p.getPacketSender(), target = { player: f.p.getIndex() };
+    f.p.getMovementQueue().setBlockMovement(true);
+    out.sendCameraTarget(target);
+    out.sendVarbit(4606, 2);
+    out.sendVarbit(18141, 1);
+    out.sendVarbit(12393, 1);
+    f.step(2);
+    assert.deepEqual(out.getCameraState(), { mode: 'target', target });
+    assert.equal(f.varbit(4606), 2);
+    assert.equal(f.varbit(18141), 1);
+    assert.equal(f.varbit(12393), 1);
+    assert.equal(f.p.getMovementQueue().isMovementBlocked(), true);
+    assert.equal(f.varbit(6719), 0);
+  });
+}
+
+test('ILH chamber leaves a newer movement hold and busy write in place', async t => {
+  const f = await chamber(t);
+  f.step(2);
+  const queue = f.p.getMovementQueue(), out = f.p.getPacketSender();
+  queue.setBlockMovement(true);
+  out.sendVarbit(12393, 1);
+  f.step(2);
+  assert.equal(f.varbit(542), 0);
+  assert.equal(f.varbit(12393), 1);
+  assert.equal(queue.isMovementBlocked(), true);
+  assert.equal(f.read(), null);
+  queue.setBlockMovement(false);
+  out.sendVarbit(12393, 0);
+  await clickIn(f, 44060, 3306, 9199);
+  await f.talk();
+  assert.equal(stage(f), 22);
+});
+
+test('ILH chamber a replaced opening box cancels the pending first line', async t => {
+  const f = await chamber(t), out = f.p.getPacketSender(), owner = {};
+  out.withChatboxOwner(owner, () => out.sendChatboxInterface(229, true));
+  f.step(4);
+  assert.equal(out.getChatboxOwner(), owner);
+  assert.equal(f.varbit(542), 0);
+  assert.equal(f.p.getMovementQueue().isMovementBlocked(), false);
+});
+
+test('ILH chamber cancelled shutdown clears the actors and permits a retry', async t => {
+  const f = await chamber(t);
+  await f.talk([], { stop: l => l[2] === 'Yes mistress...' });
+  assert.equal(f.read()?.[1], 11608);
+  await stopCalledOff();
+  f.step(3);
+  assert.equal(f.varbit(542), 0);
+  assert.equal(f.varbit(12393), 0);
+  assert.equal(f.p.getMovementQueue().isMovementBlocked(), false);
+  await clickIn(f, 44060, 3306, 9199);
+  await f.talk();
+  assert.equal(stage(f), 22);
+});
+
+
+test('ILH chamber a teleport before the door step cannot pull the player back', async t => {
+  const f = fixture(t, [3294, 2779, 0]);
+  f.give(I().HOLY_SYMBOL_3);
+  await enterPyramid(f, 19, { [VARBIT.PRIESTS]: 1 });
+  place(f, 3306, 9200);
+  await clickIn(f, 44060, 3306, 9199);
+  f.step();
+  place(f, 3308, 9200);
+  f.step(6);
+  assert.equal(stage(f), 19);
+  assert.deepEqual(sourceOf(f), [3308, 9200, 0]);
+  assert.equal(f.p.getMovementQueue().isMovementBlocked(), false);
+});
+
+test('ILH chamber bank replacement during the speech survives repeated Continue', async t => {
+  const f = await chamber(t);
+  f.step(2);
+  assert.equal(f.read()?.[1], 11649);
+  f.p.getBank(0).open();
+  await f.send({ type: 'dialogue_continue', widgetId: 231 << 16, childIndex: -1 });
+  f.step(2);
+  assert.equal(f.p.getInterfaceId(), 12);
+  assert.equal(f.varbit(542), 0);
+  assert.equal(stage(f), 21);
+  assert.equal(f.read(), null);
+});
