@@ -64,14 +64,15 @@ module.exports = function createScenes(api) {
     const scene = scenes.get(player), queue = player.getMovementQueue?.();
     const forced = player.getForceMovement?.() ?? null;
     return player.isRegistered?.() === false || player.isLeavingWorld?.() || taken(player) || Server.isShuttingDown()
-      || (scene ? queue.getBlockMovementGeneration() !== scene.generation : queue?.isMovementBlocked())
+      || (scene ? queue.getBlockMovementGeneration() !== scene.generation : queue?.isMovementBlocked?.())
       || forced !== (scene?.move ?? null)
       || (!forced && player.getUpdateFlag?.().flagged(Flag.FORCED_MOVEMENT) && scene?.landed !== api.core.World.getProcessCycle());
   }
 
   function holds(scene) {
     const { player, serial, starts, mount } = scene, sender = player.getPacketSender();
-    return !covered(player) && !interrupted(player) && player.getTeleportSerial?.() === serial && player.getTeleportStarts?.() === starts
+    return !covered(player) && !interrupted(player) && player.getTeleportSerial?.() === serial
+      && player.getTeleportStarts?.() === starts && player.getForceMovementGeneration() === scene.forced
       && scene.writes === sender.getBusyWrites() && scene.minimap === sender.getMinimapStateWrites()
       && scene.cameraCurrent() && (mount ?? undefined) === sender.getSubInterfaceAt(ATMOSPHERE_UID);
   }
@@ -87,6 +88,7 @@ module.exports = function createScenes(api) {
     const scene = {
       player, serial: player.getTeleportSerial?.(), move: null, generation: queue.getBlockMovementGeneration(),
       busy: false, mount: null, camera: false, starts: player.getTeleportStarts?.(),
+      forced: player.getForceMovementGeneration(),
       writes: sender.getBusyWrites(), minimap: sender.getMinimapStateWrites(), cameraCurrent: sender.watchCamera(),
     };
     scenes.set(player, scene);
@@ -190,6 +192,7 @@ module.exports = function createScenes(api) {
     const move = new ForceMovement(player.getLocation().clone(), new Location(dx, dy), from, to, direction, animation);
     const task = new ForceMovementTask(player, 1, move);
     scene.move = move;
+    scene.forced = player.getForceMovementGeneration();
     const land = task.execute.bind(task);
     task.execute = () => {
       if (!current(scene) || !holds(scene)) return task.stop();
