@@ -118,7 +118,16 @@ export abstract class Mobile extends Entity {
     public hasAttribute(name: Object): boolean {
         return this.attributes?.has(name) ?? false;
     }
+    // Track only requested keys. Even an identical write supersedes a delayed cleanup.
+    private attributeGenerations?: Map<Object, number>;
+    getAttributeGeneration(name: Object): number {
+        const generations = this.attributeGenerations ??= new Map();
+        if (!generations.has(name)) generations.set(name, 0);
+        return generations.get(name)!;
+    }
     setAttribute(name: any, object: any) {
+        const generation = this.attributeGenerations?.get(name);
+        if (generation !== undefined) this.attributeGenerations!.set(name, generation + 1);
         (this.attributes ??= new Map()).set(name, object);
     }
     /*

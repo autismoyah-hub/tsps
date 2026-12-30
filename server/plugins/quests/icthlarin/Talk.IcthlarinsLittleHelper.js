@@ -13,7 +13,7 @@
  */
 const LINES = require("./data/lines.json").lines;
 
-function createTalk(api, state, common, { STAGE, VARBIT, JARS, start, pyramid, ceremony, getQuest }) {
+function createTalk(api, state, common, { STAGE, VARBIT, JARS, passage, start, pyramid, ceremony, getQuest }) {
   const { NpcIdentifiers: N } = api.core;
   const { PAGE, ITEM } = common;
   const START_HOOK = "quest:icthlarin-s-little-helper:start";
@@ -67,6 +67,12 @@ function createTalk(api, state, common, { STAGE, VARBIT, JARS, start, pyramid, c
   // ---------------------------------------------------------------------------
   // Variants
   // ---------------------------------------------------------------------------
+
+  function wandererTalkTo(event) {
+    if (!WANDERER.has(event.npcId)) return false;
+    const variant = selectVariant(event);
+    return !!variant && passage.play(event.player, event.npcId, variant, event.npc);
+  }
 
   function selectVariant({ npcId, player, page }) {
     if (page && page !== PAGE) return null;
@@ -599,7 +605,7 @@ function createTalk(api, state, common, { STAGE, VARBIT, JARS, start, pyramid, c
   }
 
   return {
-    selectVariant, answerCondition, handleAction, handleHook, handleChoice, handleLine, sphinxTalkTo, jexTalkTo, klenterTalkTo, gateToggle, OWNED, KLENTER,
+    wandererTalkTo, selectVariant, answerCondition, handleAction, handleHook, handleChoice, handleLine, sphinxTalkTo, jexTalkTo, klenterTalkTo, gateToggle, OWNED, KLENTER,
     _test: { BOXES, ON_LINE, lineKey },
   };
 }
