@@ -2309,6 +2309,109 @@ test('White Tree checks room again when the shoot is cut', async t => {
   assert.equal(f.amount(6461), 0);
 });
 
+async function gardenDeal(t, name, choices, stop) {
+  const f = fixture(t, [3055, 3304, 0]);
+  setStage(f, 40);
+  if (name === 'alain') garden().vset(f.p, 988, 2);
+  else f.p.getEquipment().setItem(core.Equipment.RING_SLOT, new core.Item(6465, 1));
+  f.p.getInventory().adds(1511, 1);
+  await f.clickNpc(f.npc(name === 'alain' ? core.NpcIdentifiers.ALAIN : npcId(name), [3055, 3305, 0]), 1);
+  const lines = await f.talk(choices, { stop: line => stop && String(line[2]).startsWith(stop) });
+  return { f, lines };
+}
+
+for (const [name, choices, bit, before, after, question] of [
+  ['dantaera', [1, 2, 2, 2], 976, 0, 1, 'Then will you allow'],
+  ['alain', [1, 1], 988, 2, 3, 'Do you mean the rune essence'],
+]) {
+  test(name + ' unlocks the next step on the answer, with an occupied Inventory tab', async t => {
+    const { f } = await gardenDeal(t, name, choices, question);
+    assert.ok(f.read()?.[2]?.startsWith(question));
+    assert.equal(garden().vget(f.p, bit), before);
+    assert.equal(f.p.getInventory().getItems()[0].getId(), 1511);
+    await f.send({ type: 'widget_action', widgetId: (161 << 16) | 62, groupId: 161, childId: 62, buttonNum: 1 });
+    f.step();
+    assert.ok(f.read()?.[2]?.startsWith(question));
+    await f.cont();
+    assert.equal(garden().vget(f.p, bit), after);
+  });
+}
+
+for (const [name, choices, bit, heads] of [
+  ['kragen', [1, 2, 2, 2, 2, 2, 1], 971, [554,614,588,614,588,589,588,612,588,569,588,590,588,590,589,590,568]],
+  ['lyra', [1, 1, 2, 2, 2, 2, 2, 2, 1], 968, [588,590]],
+  ['bernald', [2, 1], 988, [588,568]],
+  ['dantaera', [1, 2, 2, 2], 976, [590]],
+  ['alain', [1, 1], 988, [588,590,590,554,588,613,592,590,588,588,591,588,574,567]],
+]) {
+  test(name + ' shows the recorded expressions in order', async t => {
+    const { f, lines } = await gardenDeal(t, name, choices);
+    assert.equal(f.varbit(bit), name === 'alain' ? 3 : 1, JSON.stringify(lines.slice(-2)));
+    assert.deepEqual(f.log.filter(e => e[1] === 'sendInterfaceAnimation').map(e => e[3]).slice(-heads.length), heads);
+  });
+}
+
+test('a Continue queued before the shoot line was redrawn cannot cut', async t => {
+  const f = await readyShoot(t);
+  const packet = { type: 'dialogue_continue', widgetId: (217 << 16) | 5, childIndex: -1 };
+  await f.c.dispatch([packet]);
+  f.p.getDialogueManager().refreshCurrent();
+  f.c.processTurnPackets();
+  f.step(5);
+  assert.equal(f.amount(6461), 0);
+  assert.equal(f.read()?.[0], 'player');
+  await f.cont();
+  f.step(5);
+  assert.equal(f.amount(6461), 1);
+});
+
+for (const type of ['dialogue_input', 'dialogue_amount']) for (const ticks of [0, 1]) {
+  test('Dantaera leaves ' + type + ' intact after ' + ticks + ' ticks', async t => {
+    const { f } = await gardenDeal(t, 'dantaera', [1, 2, 2, 2], 'Then will you allow');
+    assert.match(f.read()[2], /Then will you allow/);
+    const answers = [];
+    const action = { execute: value => answers.push(value) };
+    if (type === 'dialogue_amount') {
+      f.p.setEnteredAmountAction(action);
+      f.sender.sendEnterAmountPrompt('How many?');
+    } else {
+      f.p.setEnteredSyntaxAction(action);
+      f.sender.sendEnterInputPrompt('Which flower?');
+    }
+    f.step(ticks);
+    await f.send({ type, value: 'rose', amount: 3 });
+    assert.deepEqual(answers, [type === 'dialogue_amount' ? 3 : 'rose']);
+    await f.send({ type: 'dialogue_continue', widgetId: (217 << 16) | 5, childIndex: -1 });
+    f.step();
+    assert.equal(garden().vget(f.p, 976), 0);
+    assert.equal(f.read(), null);
+  });
+}
+
+test('a replacement chatbox survives the old shoot Continue', async t => {
+  const f = await readyShoot(t);
+  await f.c.dispatch([{ type: 'dialogue_continue', widgetId: (217 << 16) | 5, childIndex: -1 }]);
+  f.sender.sendChatboxInterface(217);
+  f.c.processTurnPackets();
+  f.step(6);
+  assert.equal(f.sender.getChatboxGroupId(), 217);
+  assert.equal(f.amount(6461), 0);
+});
+
+for (const elapsed of [0, 1, 2, 3, 4, 5]) {
+  test('a cancelled stop leaves the vines usable at +' + elapsed, async t => {
+    const f = await beginTreatment(t);
+    f.step(elapsed);
+    gardenExits.stopCalledOff();
+    assert.equal(f.p.getMovementQueue().isMovementBlocked(), false);
+    assert.equal(f.varbit(12393), 0);
+    f.step(7);
+    assert.equal(f.amount(6036), 1);
+    assert.ok(await treatVines(f, 6036) !== undefined);
+    assert.equal(f.amount(229), 1);
+  });
+}
+
 function cancelForcedMove(f, ticks) {
   const move = new core.ForceMovementTask(f.p, 6,
     new core.ForceMovement(f.p.getLocation().clone(), new core.Location(0, -1, 0), 0, 170, 2, 0));
@@ -2391,5 +2494,59 @@ for (const [bit, item] of [[977, 6465], [966, 307]]) {
       assert.ok(!f.log.some(e => e[1] === 'sendChatboxInterface'));
       assert.equal(f.read(), null);
     }
+  });
+}
+
+for (const [name, choices, bit, before, question] of [
+  ['dantaera', [1, 2, 2, 2], 976, 0, 'Then will you allow'],
+  ['alain', [1, 1], 988, 2, 'Do you mean the rune essence'],
+]) {
+  for (const wait of [0, 1]) {
+    test(name + ' loses a queued answer but a new owner can continue at +' + wait, async t => {
+      const { f } = await gardenDeal(t, name, choices.slice(), question);
+      assert.ok(f.read()?.[2]?.startsWith(question));
+      await f.c.dispatch([{ type: 'dialogue_continue', widgetId: (217 << 16) | 5, childIndex: -1 }]);
+      f.p.getDialogueManager().startDialogues(new core.DialogueChainBuilder()
+        .add(new core.StatementDialogue(0, 'Replacement')).add(new core.StatementDialogue(1, 'Next')));
+      f.c.processTurnPackets();
+      f.step(wait);
+      assert.equal(f.read()?.[2], 'Replacement');
+      await f.cont();
+      assert.equal(f.read()?.[2], 'Next');
+      assert.equal(garden().vget(f.p, bit), before);
+    });
+  }
+
+  for (const logout of [true, false]) {
+    test(name + ' queued answer lost on ' + (logout ? 'logout request' : 'instant force cancellation'), async t => {
+      const { f } = await gardenDeal(t, name, choices.slice(), question);
+      assert.ok(f.read()?.[2]?.startsWith(question));
+      await f.c.dispatch([{ type: 'dialogue_continue', widgetId: (217 << 16) | 5, childIndex: -1 }]);
+      if (logout) {
+        f.p.requestLogout();
+        assert.ok(f.p.isLeavingWorld());
+      } else cancelForcedMove(f, 0);
+      f.c.processTurnPackets();
+      f.worldStep(2);
+      if (logout) assert.equal(f.p.isRegistered(), false);
+      const saved = JSON.parse(f.p.getAttribute(STATE) || '{}');
+      assert.equal(saved.v?.[bit] ?? 0, before);
+    });
+  }
+}
+
+for (const wait of [0, 1]) {
+  test('queued Kragen option cannot answer a replacement prompt, fresh reply at +' + wait, async t => {
+    const { f } = await gardenDeal(t, 'kragen', []);
+    assert.equal(f.sender.getChatboxGroupId(), 219);
+    const click = { type: 'dialogue_continue', widgetId: (219 << 16) | 1, childIndex: 1 };
+    await f.c.dispatch([{ ...click }]);
+    let replies = 0;
+    assert.ok(core.MultiChatboxPrompt.showPrompt('test', f.p, 'Replacement', ['Answer', () => { replies++; }, 'Leave', () => {}]));
+    f.c.processTurnPackets();
+    assert.equal(replies, 0);
+    f.step(wait);
+    await f.send({ ...click });
+    assert.equal(replies, 1);
   });
 }
