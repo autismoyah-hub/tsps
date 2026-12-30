@@ -26,6 +26,11 @@ const Catapult = require("../regicide/Catapult.Regicide");
 const Ending = require("../regicide/Ending.Regicide");
 const { createJournal } = require("../regicide/Journal.Regicide");
 
+function login(common, refreshQuestList, { player }) {
+  common.login(player);
+  refreshQuestList(player);
+}
+
 module.exports = function registerRegicideQuest(api) {
   const { registerQuest, refreshQuestList } = require("../QuestRuntime");
   const { Skill } = api.core;
@@ -66,14 +71,11 @@ module.exports = function registerRegicideQuest(api) {
   common.setQuest(quest);
 
   const talk = Talk.register(api, common);
-  Isafdar.register(api, common, talk);
-  Bomb.register(api, common);
+  Isafdar.register(api, Isafdar.createContext(api, common, talk));
+  Bomb.register(api, Bomb.createContext(api, common));
   Still.register(api, common);
-  Catapult.register(api, common, talk);
+  Catapult.register(api, Catapult.createContext(api, common, talk));
   Ending.register(api, common, talk);
 
-  api.onPlayerLogin(({ player }) => {
-    common.login(player);
-    refreshQuestList(player);
-  });
+  api.onPlayerLogin(login.bind(null, common, refreshQuestList));
 };

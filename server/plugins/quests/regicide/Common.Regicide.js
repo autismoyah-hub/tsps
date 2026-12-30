@@ -161,6 +161,46 @@ const ObstacleRunner = require("../../skills/agility/ObstacleRunner.Agility");
 const { taken } = require("../../world/Landing");
 const createGuard = require("./Guard.Regicide");
 
+const BANK_INTERFACE = 12;
+
+// Movement and busy have independent owners. A second hold shares the first write,
+// even when another activity has since written the very same value.
+function holdQuestBusy(active, PlayerStatus, later, player, holding) {
+  const out = player.getPacketSender();
+  let group = active.get(player);
+  if (!group) {
+    if (out.getVarbit(BUSY_VARBIT) || out.isBusyModal() || player.getInterfaceId() === BANK_INTERFACE
+        || (PlayerStatus && player.getStatus() === PlayerStatus.BANKING) || player.isTeleportingReturn()) return () => {};
+    out.sendVarbit(BUSY_VARBIT, 1);
+    group = { generation: out.getBusyWrites(), holds: new Set() };
+    active.set(player, group);
+  }
+  function release() {
+    if (!group.holds.delete(release) || group.holds.size) return;
+    active.delete(player);
+    if (out.getBusyWrites() === group.generation) out.sendVarbit(BUSY_VARBIT, 0);
+  }
+  function watch() {
+    if (!group.holds.has(release)) return;
+    if (holding()) later(player, 1, watch);
+    else release();
+  }
+  group.holds.add(release);
+  later(player, 1, watch);
+  return release;
+}
+
+function hideMinimap(player) {
+  const out = player.getPacketSender();
+  const previous = out.getVarbit(MINIMAP_STATE_VARBIT);
+  if (previous === 2) return;
+  out.sendVarbit(MINIMAP_STATE_VARBIT, 2);
+  const generation = out.getMinimapStateWrites();
+  return () => {
+    if (generation === out.getMinimapStateWrites()) out.sendVarbit(MINIMAP_STATE_VARBIT, previous);
+  };
+}
+
 function createCommon(api) {
   const {
     StatementDialogue, ItemStatementDialogue, TaskManager, CountdownTask, Animation, Graphic, Location, Item, HitDamage, HitMask,
@@ -175,7 +215,10 @@ function createCommon(api) {
   }
 
   // ---- varp 329 ----------------------------------------------------------------------------
-  const bits = (player) => Number(player.getAttribute(BITS_ATTRIBUTE)) | 0;
+  function bits(player) {
+    const packed = player.getAttribute(BITS_ATTRIBUTE);
+    return Number.isInteger(packed) && packed >= 0 && packed <= 0xffffffff ? packed : 0;
+  }
   const sendBits = (player) => player.getPacketSender().sendConfig(VARP_BITS, bits(player));
   function field(player, name) {
     const [bit, width] = FIELD[name];
@@ -185,15 +228,15 @@ function createCommon(api) {
     const [bit, width] = FIELD[name];
     const mask = ((1 << width) - 1) << bit;
     const next = (bits(player) & ~mask) | ((Math.max(0, Math.min((1 << width) - 1, value | 0)) << bit) & mask);
-    if (next === bits(player)) return;
-    player.setAttribute(BITS_ATTRIBUTE, next | 0);
+    if ((next >>> 0) === bits(player)) return;
+    player.setAttribute(BITS_ATTRIBUTE, next >>> 0);
     sendBits(player);
   }
   const flag = (player, name) => field(player, name) === 1;
   const setFlag = (player, name, on = true) => setField(player, name, on ? 1 : 0);
   /**
    * A failure counter (regicide_bow_count, regicide_spring_count). It stops at 5: rsprox.net 2972 sends 4 -> 5 for a snag
-   * (t13536) and nothing for the four snags and the failed passes after it.
+   * (t13536) and nothing for the three subsequent snags and later failed passes.
    */
   const count = (player, name) => {
     if (field(player, name) < COUNT_CAP) setField(player, name, field(player, name) + 1);
@@ -341,36 +384,7 @@ function createCommon(api) {
   const sound = (player, id, delay = 0, loops = 1) => player.getPacketSender().sendSoundEffect(id, loops, delay, 255);
   const message = (player, text) => player.sendMessage(text);
   const busy = (player, on) => player.getPacketSender().sendVarbit(BUSY_VARBIT, on ? 1 : 0);
-  const foreignBusy = (player) => player.getPacketSender().isBusyModal() || player.getInterfaceId() === 12
-    || (api.core.PlayerStatus && player.getStatus() === api.core.PlayerStatus.BANKING) || player.isTeleportingReturn();
-  /** The quest's overlapping holds on the client's busy flag. */
-  const busyHolds = new WeakMap();
-  /**
-   * Holds the client's busy flag for as long as `holding()` is true, looked at every tick, or until the returned
-   * function is called. The flag goes once no hold of this quest is left and no obstacle is being crossed.
-   */
-  function holdBusy(player, holding) {
-    let holds = busyHolds.get(player);
-    if (!holds) {
-      // A flag already set by another activity is theirs to clear.
-      if (foreignBusy(player) || player.getPacketSender().getVarbit(BUSY_VARBIT) > 0) return () => {};
-      holds = new Set();
-    }
-    busyHolds.set(player, holds.add(holding));
-    busy(player, true);
-    const release = () => {
-      if (!holds.delete(holding) || holds.size > 0) return;
-      busyHolds.delete(player);
-      if (!ObstacleRunner.isBusy(player) && !foreignBusy(player)) busy(player, false);
-    };
-    const watch = () => later(player, 1, () => {
-      if (!holds.has(holding)) return;
-      if (holding()) watch();
-      else release();
-    });
-    watch();
-    return release;
-  }
+  const holdBusy = holdQuestBusy.bind(null, new WeakMap(), api.core.PlayerStatus, later);
   const at = ([x, y, z = 0]) => new Location(x, y, z);
   const moveTo = (player, tile) => player.moveTo(at(tile));
   function hurt(player, amount) {
@@ -383,7 +397,7 @@ function createCommon(api) {
     if (close) later(player, close, () => sender.closeSubInterfaceMount(mount));
     return mount;
   }
-  const minimap = (player, off) => player.getPacketSender().sendVarbit(MINIMAP_STATE_VARBIT, off ? 2 : 0);
+
   /**
    * Walks an NPC along `tiles` step by step (straight segments, as the capture's walks go). Scripted walks
    * step over what the map blocks (MovementQueue's ignore-clipping flag), so a scene never stalls on a tree.
@@ -412,7 +426,7 @@ function createCommon(api) {
     stage, advance, bits, sendBits, field, setField, flag, setFlag, count, login,
     has, wearing, owns, freeSlots, give, take, takeFrom, slotOf, inSlot, offer, clicked, takeEverywhere, replaceInSlot, heldRabbit,
     guard, mesbox, itemBox,
-    later, present, whenClear, anim, gfx, sound, message, busy, holdBusy, at, moveTo, hurt, fade, minimap, run, questComplete, walkNpc,
+    later, present, whenClear, anim, gfx, sound, message, busy, holdBusy, at, moveTo, hurt, fade, hideMinimap, run, questComplete, walkNpc,
   };
 }
 

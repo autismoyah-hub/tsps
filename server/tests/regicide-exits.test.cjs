@@ -243,3 +243,180 @@ test("the bribe leaves a new fade or HUD and the bank's busy flag alone", async 
     assert.equal(sender(f).getVarbit(12393), 0);
   }
 });
+
+const ObstacleRunner = require("../plugins/skills/agility/ObstacleRunner.Agility");
+const BUSY_WRITES = {
+  direct: (out) => out.sendVarbit(12393, 1),
+  packed: (out) => out.sendConfig(3077, out.getVarp(3077)),
+  clear: (out) => out.sendVarbit(12393, 0),
+};
+
+async function hotFurnace(t) {
+  const f = await SCENES["the furnace"].start(t);
+  h.tick(f);
+  assert.equal(sender(f).getVarbit(12393), 1);
+  return f;
+}
+
+test("overlapping Regicide holds share one write until their last release", (t) => {
+  const f = actor(t, "cave"), out = sender(f);
+  const { createCommon } = require("../plugins/quests/regicide/Common.Regicide");
+  const common = createCommon({ core: h.core, onCustomEvent() {} });
+  const first = common.holdBusy(f.player, () => true);
+  const generation = out.getBusyWrites();
+  const last = common.holdBusy(f.player, () => true);
+  first();
+  assert.equal(out.getBusyWrites(), generation);
+  assert.equal(out.getVarbit(12393), 1);
+  last();
+  assert.equal(out.getBusyWrites(), generation + 1);
+  assert.equal(out.getVarbit(12393), 0);
+});
+
+for (const [kind, write] of Object.entries(BUSY_WRITES)) {
+  for (const name of [...Object.keys(TRIPS), "the furnace"]) {
+    test(`${name}: a later ${kind} busy write survives release`, async (t) => {
+      const trip = TRIPS[name];
+      const f = trip ? actor(t, trip[0], { stage: 15 }) : await hotFurnace(t);
+      const out = sender(f);
+      if (trip) {
+        await click(f, trip[1]);
+        until(f, () => out.getVarbit(12393) === 1);
+      }
+      write(out);
+      const generation = out.getBusyWrites();
+      if (trip) {
+        until(f, () => h.shown(f));
+        await h.continueLine(f);
+      }
+      h.ticks(f, 14);
+      assert.equal(out.getBusyWrites(), generation);
+      assert.equal(out.getVarbit(12393), kind === "clear" ? 0 : 1);
+    });
+  }
+  test(`overlapping holds never reclaim a ${kind} busy write`, (t) => {
+    const f = actor(t, "cave"), out = sender(f);
+    const { createCommon } = require("../plugins/quests/regicide/Common.Regicide");
+    const common = createCommon({ core: h.core, onCustomEvent() {} });
+    const release = common.holdBusy(f.player, () => true);
+    write(out);
+    const generation = out.getBusyWrites();
+    const last = common.holdBusy(f.player, () => true);
+    release();
+    last();
+    assert.equal(out.getBusyWrites(), generation);
+  });
+}
+
+for (const type of ["ANCIENT", "LUNAR", "ARCEUUS", "LEVER", "LADDER_UP", "PURO_PURO", "obstacle"]) {
+  test(`furnace releases busy independently of the ${type} movement lock`, async (t) => {
+    const f = await hotFurnace(t), player = f.player, queue = player.getMovementQueue();
+    if (type === "obstacle") ObstacleRunner.run({ player }, [{ wait: 6 }], { busyVarbit: false });
+    else h.core.TeleportHandler.teleport(player, new h.core.Location(...AT.varrock), h.core.TeleportType[type], false);
+    assert.ok(queue.isMovementBlocked());
+    h.tick(f);
+    if (type !== "obstacle" && queue.isMovementBlocked()) assert.equal(sender(f).getVarbit(12393), 0);
+    h.tick(f);
+    if (type === "obstacle") assert.ok(queue.isMovementBlocked());
+    assert.equal(sender(f).getVarbit(12393), 0);
+    h.ticks(f, 12);
+    assert.equal(queue.isMovementBlocked(), false);
+    assert.equal(sender(f).getVarbit(12393), 0);
+    if (type !== "obstacle") assert.deepEqual(tile(f), AT.varrock);
+  });
+}
+
+for (const name of ["down the well", "up the other well"]) {
+  const [where, loc] = TRIPS[name];
+  for (const kind of ["existing", "direct", "packed"]) {
+    for (const cancel of [false, true]) {
+      test(`${name}: ${kind} minimap hide survives ${cancel ? "cancellation" : "arrival"}`, async (t) => {
+        const f = actor(t, where, { stage: 15 }), out = sender(f);
+        if (kind === "existing") out.sendVarbit(6719, 2);
+        const before = out.getMinimapStateWrites();
+        await click(f, loc);
+        until(f, () => out.getChatboxGroupId() >= 0);
+        assert.equal(out.getMinimapStateWrites(), before + (kind === "existing" ? 0 : 1));
+        if (kind === "direct") out.sendVarbit(6719, 2);
+        if (kind === "packed") out.sendConfig(1021, out.getVarp(1021));
+        const generation = out.getMinimapStateWrites();
+        if (cancel) f.player.moveTo(new h.core.Location(...AT.varrock));
+        h.ticks(f, 8);
+        if (cancel) assert.deepEqual(tile(f), AT.varrock);
+        else await h.continueLine(f);
+        assert.equal(out.getVarbit(6719), 2);
+        assert.equal(out.getMinimapStateWrites(), generation);
+      });
+    }
+  }
+}
+
+for (const name of ["the furnace", "grinding"]) {
+  test(`${name}: running out of reach ends work`, async (t) => {
+    const f = await SCENES[name].start(t), [x, y] = tile(f), serial = f.player.getTeleportSerial();
+    await STAY["the run orb"](f);
+    await f.connection.dispatch([{ type: "move", worldX: x - 6, worldY: y + 2, modifierFlags: 0, run: true }]);
+    h.ticks(f, 12);
+    assert.equal(f.player.getTeleportSerial(), serial);
+    assert.ok(Math.abs(tile(f)[0] - x) > 1 || Math.abs(tile(f)[1] - y) > 1);
+    assert.equal(count(f, ITEM.QUICKLIME), 0);
+    assert.equal(count(f, ITEM.SULPHUR_DUST), name === "grinding" ? 1 : 0);
+    free(f, name);
+  });
+}
+
+for (const how of ["return", "nearby teleport", "replacement", "new hold after landing"]) {
+  test(`the forest guard retires on ${how} and a fresh crossing works`, async (t) => {
+    const f = await SCENES["the forest guard's coming"].start(t);
+    if (how === "replacement") ObstacleRunner.run({ player: f.player }, [{ wait: 6 }], { busyVarbit: false });
+    else if (how === "new hold after landing") {
+      const queue = f.player.getMovementQueue();
+      until(f, () => !queue.isMovementBlocked());
+      queue.setBlockMovement(true);
+      queue.setBlockMovement(false);
+    } else f.player.moveTo(new h.core.Location(...(how === "return" ? AT.forest : [2230, 3149, 0])));
+    h.ticks(f, 10);
+    assert.equal(mine(f, NPC.FOREST_GUARD).length, 0);
+    assert.equal(bits(f) & 4, 0);
+    f.player.moveTo(new h.core.Location(...AT.forest));
+    h.tick(f);
+    await click(f, [3937, 2232, 3148]);
+    h.ticks(f, 10);
+    assert.equal(mine(f, NPC.FOREST_GUARD).length, 1);
+    assert.equal(bits(f) & 4, 4);
+  });
+}
+
+test("Idris waits 33 ticks from landing after login inside the well", async (t) => {
+  const f = actor(t, "inCave", { stage: 2, bits: DOWN_WELL });
+  login(f);
+  h.ticks(f, 5);
+  await click(f, TRIPS["out of the cave"][1]);
+  until(f, () => tile(f)[1] === 3216);
+  const landing = f.tick;
+  until(f, () => h.shown(f));
+  await h.continueLine(f);
+  until(f, () => mine(f, NPC.IDRIS).length, 60);
+  assert.equal(f.tick - landing, 33);
+});
+
+test("login in the forest does not summon Idris", (t) => {
+  const f = actor(t, "forest", { stage: 2, bits: DOWN_WELL });
+  login(f);
+  h.ticks(f, 38);
+  assert.equal(mine(f, NPC.IDRIS).length, 0);
+});
+
+test("re-entering the exit replaces an earlier Idris wait", (t) => {
+  const f = actor(t, "cave", { stage: 2, bits: DOWN_WELL });
+  login(f);
+  h.ticks(f, 5);
+  f.player.moveTo(new h.core.Location(...AT.forest));
+  h.ticks(f, 3);
+  f.player.moveTo(new h.core.Location(...AT.cave));
+  h.tick(f);
+  h.ticks(f, 32);
+  assert.equal(mine(f, NPC.IDRIS).length, 0);
+  h.tick(f);
+  assert.equal(mine(f, NPC.IDRIS).length, 1);
+});

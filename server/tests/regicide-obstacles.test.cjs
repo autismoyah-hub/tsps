@@ -438,7 +438,10 @@ test("the guard by Tyras Camp's entrance counts instead; an idle forest guard le
   h.ticks(f, 110);
   assert.equal(mine().length, 0, "gone once out of combat a while");
   await click(f, 3937, 2232, 3148, 10);
-  assert.equal(mine().length, 1, "summoned again by the next squeeze");
+  assert.equal(mine().length, 0, "crossing back east does not summon him across the forest");
+  assert.deepEqual(tile(f), [2234, 3149, 0]);
+  await click(f, 3937, 2232, 3148, 10);
+  assert.equal(mine().length, 1, "summoned again by a fresh westward crossing");
 
   const other = actor(t, [2234, 3149, 0]);
   const campGuard = h.spawn(other, 3433, [2190, 3170, 0]);
@@ -510,3 +513,55 @@ test("walking onto the leaves instead of jumping drops the player in the pit; th
   for (let i = 0; i < 10 && tile(north)[1] !== 9657; i++) h.tick(north);
   assert.deepEqual(tile(north), [2314, 9657, 0], "the northern pit drops the player too");
 });
+
+test("a second Pass replaces the pending failure before the step (8085242c t2271-2277)", async (t) => {
+  let roll = 0.999;
+  t.mock.method(Math, "random", () => roll);
+  const f = actor(t, [2238, 3181, 0]);
+  const pass = { type: "object_option", id: 3922, x: 2235, y: 3181, clickType: 1 };
+  h.worldTick(f);
+  await f.connection.dispatch([pass]);
+  while (!bit(f, 12) && f.tick < 10) h.worldTick(f);
+  assert.equal(bit(f, 12), 1);
+  roll = 0;
+  await f.connection.dispatch([pass]);
+  h.worldTick(f);
+  assert.deepEqual(tile(f), [2238, 3181, 0]);
+  h.worldTick(f);
+  assert.deepEqual(tile(f), [2237, 3181, 0]);
+  for (let i = 0; i < 10; i++) h.worldTick(f);
+  assert.equal(countOf(f, SPRUNG), 0);
+  assert.equal(countOf(f, "You manage to skillfully pass the trap."), 1);
+  f.player.getCombat().getHitQueue().process(core.World.processCycle);
+  assert.equal(f.player.getHitpoints(), 40);
+  assert.equal((f.player.getAttribute(BITS) >>> 12) & 7, 1);
+});
+
+for (const [name, at, loc, shift] of [
+  ["sticks", [2238, 3181, 0], [3922, 2235, 3181], 12],
+  ["wire", [2220, 3152, 0], [3921, 2220, 3153], 6],
+]) {
+  test(`${name}: malformed packed saves use zero at login and on failure`, async (t) => {
+    t.mock.method(Math, "random", () => 0.999);
+    for (const value of [{ toString: null }, [123], true, false, 4.5, "4096", -1, 2 ** 32, 2 ** 53]) {
+      const f = actor(t, at);
+      f.player.setAttribute(BITS, value);
+      const out = f.player.getPacketSender();
+      out.sendConfig(329, 123);
+      h.PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername() });
+      assert.equal(out.getVarp(329), 0, JSON.stringify(value));
+      await click(f, ...loc);
+      assert.equal(f.player.getAttribute(BITS), 1 << shift);
+    }
+  });
+  test(`${name}: existing six and seven and unrelated bits survive login and failure`, async (t) => {
+    t.mock.method(Math, "random", () => 0.999);
+    for (const n of [6, 7]) {
+      const bits = 0x80000010 + (n << shift);
+      const f = actor(t, at, { bits });
+      h.PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername() });
+      await click(f, ...loc);
+      assert.equal(f.player.getAttribute(BITS), bits);
+    }
+  });
+}
