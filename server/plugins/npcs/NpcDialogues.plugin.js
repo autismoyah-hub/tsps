@@ -834,10 +834,24 @@ function startDialogue(api, event, steps, branches = {}, context = {}) {
   const owner = sender ? Object.freeze({}) : undefined;
   let cancelled = false;
   function presentOwned(present) {
-    return owner ? sender.withChatboxOwner(owner, present) : present();
+    const result = owner ? sender.withChatboxOwner(owner, present) : present();
+    event.afterPresent?.(owner);
+    return result;
   }
   function startChain(builder) {
-    if (!cancelled) manager.startDialogues(builder, owner);
+    if (cancelled) return;
+    // Native Continue and redisplay send entries directly, after startDialogues returns.
+    if (event.afterPresent) {
+      for (const entry of builder.getDialogues().values()) {
+        if (entry instanceof ActionDialogue) continue;
+        const send = entry.send.bind(entry);
+        entry.send = player => {
+          send(player);
+          event.afterPresent(owner);
+        };
+      }
+    }
+    manager.startDialogues(builder, owner);
   }
   function cancel() {
     if (cancelled || !owner) return false;
@@ -2097,7 +2111,7 @@ module.exports = {
       if (request.npcId == null && typeof request.variant?.page === "string") return startPage(request);
       const definition = NpcDefinition.forId(request.npcId);
       if (!request.player || !definition) return;
-      const event = { player: request.player, npc: request.npc, npcId: request.npcId, definition, variant: request.variant, explicit: true, whileTalking: request.whileTalking, beforeSelect: request.beforeSelect };
+      const event = { player: request.player, npc: request.npc, npcId: request.npcId, definition, variant: request.variant, explicit: true, whileTalking: request.whileTalking, beforeSelect: request.beforeSelect, afterPresent: request.afterPresent };
       if (Array.isArray(request.steps)) {
         if (!request.steps.length) return;
         request.cancel = startDialogue(api, event, request.steps, undefined, { pages: [], speakerIdByName: load().speakerIdByName });
