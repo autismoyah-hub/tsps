@@ -56,15 +56,15 @@ module.exports = function createChats(api) {
   const beneath = (sender) => sender.getChatboxGroupId() >= 0 && !mounted(sender);
 
   /** Closes this owner's chatbox and dialogue, and nothing that is there in their place. */
-  function close(player, owner) {
+  function close(player, owner, mount) {
     const sender = player.getPacketSender(), dialogues = player.getDialogueManager();
-    if (sender.getChatboxOwner() === owner && beneath(sender)) {
+    if (!mount && sender.getChatboxOwner() === owner && beneath(sender)) {
       // A menu of the chat's is dropped by a dialogue that takes over from it.
       const drop = { execute() { MultiChatboxPrompt.getPending(player); dialogues.reset(); } };
       dialogues.startDialogues(new DialogueChainBuilder().add(new ActionDialogue(0, drop)), owner);
       return;
     }
-    sender.closeChatboxFor(owner);
+    sender.closeChatboxFor(owner, mount);
     if (dialogues.getOwner() === owner) dialogues.reset();
   }
 
@@ -149,6 +149,11 @@ module.exports = function createChats(api) {
    */
   function checkContinue(event) {
     const { player } = event, sender = player.getPacketSender(), chat = chats.get(player);
+    if (chat && !chat.over && event.clickedMount !== undefined && event.groupId === sender.getChatboxGroupId()
+        && event.clickedMount !== sender.getSubInterfaceAt(CHATBOX_TARGET)) {
+      event.handled = true;
+      return;
+    }
     // A Continue on its way as a make menu took the box's place: left to go on, it would close the menu.
     if (event.groupId === sender.getChatboxGroupId() && owners.has(sender.getChatboxOwner()) && !mounted(sender)) {
       event.handled = true;
@@ -218,6 +223,7 @@ module.exports = function createChats(api) {
 
   return {
     away, windowed, covered, foreign, lost, menuLost, up, begin, watch, end, close, play, waitOut, finishAction,
+    mount: (player) => player.getPacketSender().getSubInterfaceAt(CHATBOX_TARGET),
     current: (player) => chats.get(player),
     /** The chat goes on after a move of its own. */
     carry(player) {

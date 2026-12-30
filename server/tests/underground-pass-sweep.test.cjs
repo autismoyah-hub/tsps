@@ -446,3 +446,45 @@ test("item-loss: the cat is refused with a full pack and while one is already ca
   assert.equal(count(holding, ITEM.CAT), 1);
   assert.match(H.shown(holding)?.text ?? "", /plain cruel/);
 });
+
+test("a cancelled shutdown releases the crossing without taking a later movement hold", async (t) => {
+  const f = await doors(t), queue = f.player.getMovementQueue();
+  queue.setBlockMovement(true);
+  H.PM.emitServerShutdown({ timestamp: Date.now() });
+  assert.equal(stage(f), STAGE.BOULDER);
+  assert.ok(queue.isMovementBlocked());
+  assert.ok(!obstacle(f));
+  queue.setBlockMovement(false);
+  H.ticks(f, 10);
+  assert.equal(stage(f), STAGE.BOULDER);
+  assert.equal(f.player.getPacketSender().getVarbit(12393), 0);
+});
+
+test("malformed saved bit fields cannot grant the four doll elements", (t) => {
+  for (const bits of [[ALL_ELEMENTS], String(ALL_ELEMENTS), ALL_ELEMENTS + 0.5, ALL_ELEMENTS + 2 ** 32]) {
+    const f = player(t, { stage: STAGE.TEMPLE, bits });
+    H.PM.emitPlayerLogin({ player: f.player, username: f.player.getUsername(), isNewAccount: false });
+    assert.equal(f.player.getPacketSender().getVarbit(12393) || 0, 0);
+    assert.equal(f.player.getPacketSender().getVarp(162) & ALL_ELEMENTS, 0);
+  }
+});
+
+for (const exit of ["queued removal", "shutdown"]) {
+  for (const moved of [false, true]) test("a thrown doll settles once on " + exit + (moved ? " after relocation" : ""), async (t) => {
+    const f = player(t, { stage: STAGE.TEMPLE, bits: ALL_ELEMENTS, at: [2138, 4647, 1], items: [ITEM.DOLL] });
+    await use(f, ITEM.DOLL, LOC.ALTAR, [2136, 4647]);
+    H.ticks(f, 3);
+    assert.equal(count(f, ITEM.DOLL), 0);
+    if (moved) exits.LEAVE["moved away"](f);
+    const g = await savedCrossing(t, f, exit);
+    assert.equal(stage(g), STAGE.DOLL);
+    assert.equal(count(g, ITEM.STAFF), 1);
+    assert.deepEqual(xy(g), moved ? exits.LUMBRIDGE : [2482, 9607, 0]);
+    if (exit === "shutdown") {
+      H.ticks(f, 20);
+      assert.equal(count(f, ITEM.STAFF), 1);
+      assert.equal(f.player.getMovementQueue().isMovementBlocked(), false);
+      assert.deepEqual(xy(f), xy(g));
+    }
+  });
+}
