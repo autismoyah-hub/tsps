@@ -30,6 +30,7 @@
  * `onGoal`; leaving early (asking Juna, death, logout) drinks nothing and keeps nothing.
  */
 
+const Darkness = require("../../world/Darkness.plugin");
 const { died } = require("../../world/Landing");
 const Streams = require("./Streams.TearsOfGuthix");
 
@@ -510,6 +511,7 @@ function createCave() {
 
     process(mobile) {
       const player = mobile.isPlayer() ? mobile.getAsPlayer() : null;
+      if (player) Darkness.processDarknessAt(player);
       const game = player && games.get(player);
       if (!game || game.outside) return;
       if (game.leaving) {
@@ -568,6 +570,7 @@ function createCave() {
     postLeave(mobile, logout) {
       const player = mobile.isPlayer() ? mobile.getAsPlayer() : null;
       const game = player && games.get(player);
+      if (player) Darkness.leaveDarkness(player, { preserveChasm: !logout });
       // Taken out of the cave any other way than the walk: nothing is drunk.
       if (game && !game.outside) cleanUp(player);
     }

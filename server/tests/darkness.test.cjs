@@ -50,7 +50,7 @@ test("light sources and the darkness timer follow the OSRS Wiki", () => {
     onItemDropPolicy: () => {},
     onCanAttack: () => {},
     log: () => {},
-    core: { Area: class {} },
+    core: require("../dist/plugins/PluginManager").PluginManager.getCoreApi(),
     emitCustomEvent(name, request) {
       if (name !== "skillcape:has-perk" || request.skill !== "FIREMAKING") return;
       const held = [...request.player.getInventory().getItems(), ...request.player.getEquipment().getItems()];
