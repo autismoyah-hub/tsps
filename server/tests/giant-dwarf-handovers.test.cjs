@@ -356,7 +356,7 @@ for (const place of ["bank", "floor", "grave"]) test(`book and clothes in the ${
       await reach(f, ...payment);
       await h.continueLine(f);
     }
-    h.ticks(f, 3);
+    h.ticks(f, book ? 8 : 3); // The climb awards the book on the descent.
     assert.equal(count(f, id), 1);
   }
 });

@@ -6,27 +6,24 @@
  * Each talk is played with an owner, which its boxes and menus carry: a chatbox up in its place that isn't its own ends the
  * talk and is left as it is. So does a window opened over it: a main modal, a creation menu, or a prompt.
  */
-const { taken } = require("../../world/Landing");
 
 const CHAT_MODAL = (162 << 16) | 568; // chatbox:chatmodal
 /** Mount types that take the place of what is open; an overlay leaves it. */
 const MODAL_TYPES = new Set([0, 3]);
+const NATIVE_LINES = new Set([231, 217, 229]);
 const EVENTS = ["line", "menu", "choice", "hook", "action"].map((name) => `npc-dialogue:${name}`);
-
-const gone = (player) => player.isRegistered?.() === false || taken(player) || player.getForceMovement?.() != null;
-
-/** Called as something starts: the check, later, that its player is alive and nothing has moved them since. */
-function staying(player) {
-  const serial = player.getTeleportSerial?.();
-  return () => !gone(player) && player.getTeleportSerial?.() === serial;
-}
 
 function dispatchIfActive(ours, ended, handler, event) {
   if (ours(event) && ended(event)) return;
   handler(event);
 }
 
-function createTalks(api, page) {
+function createTalks(api, page, scenes) {
+  function staying(player) {
+    const serial = player.getTeleportSerial?.(), starts = player.getTeleportStarts?.();
+    return () => !scenes.interrupted(player) && player.getTeleportSerial?.() === serial && player.getTeleportStarts?.() === starts;
+  }
+
   const { ActionDialogue, DialogueChainBuilder, MultiChatboxPrompt, Task, TaskManager } = api.core;
   /** The `playing` a talk's events share, and the `startedOn` its hooks have -> { here, page, owner, cancel, opens, menuOpens }. */
   const talks = new WeakMap();
@@ -114,7 +111,7 @@ function createTalks(api, page) {
       execute() {
         const manager = player.getDialogueManager(), over = covered(player, talk);
         const on = (manager.isActive() && manager.getOwner() === talk.owner) || boxUp(player, talk);
-        if (on && latest.get(player) === talk && !talk.closed && !gone(player) && !over) return;
+        if (on && latest.get(player) === talk && !talk.closed && talk.here() && !over) return;
         if (on && mounted(player.getPacketSender())) close(player, talk);
         if (latest.get(player) === talk) latest.delete(player);
         this.stop();
@@ -144,7 +141,14 @@ function createTalks(api, page) {
       if (talk && sender.getInterruptibleInterfaceOpens() > talk.opens) close(player, talk);
       return;
     }
-    if (packet.type !== "dialogue_continue" || packet.widgetId >>> 16 !== sender.getChatboxGroupId()) return;
+    const group = packet.type === "widget_action" ? packet.groupId : packet.widgetId >>> 16;
+    // MultiChatboxPrompt owns option clicks, including queued answers to a retired menu.
+    if (!NATIVE_LINES.has(group) || group !== sender.getChatboxGroupId()
+        || (packet.type !== "dialogue_continue" && packet.type !== "widget_action")) return;
+    if (talk && boxUp(player, talk) && input.clickedMount !== undefined && input.clickedMount !== sender.getSubInterfaceAt(CHAT_MODAL)) {
+      input.handled = true;
+      return;
+    }
     if (owners.has(sender.getChatboxOwner()) && !mounted(sender)) {
       input.handled = true;
       return;
