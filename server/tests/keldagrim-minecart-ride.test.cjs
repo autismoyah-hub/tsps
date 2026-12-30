@@ -217,6 +217,65 @@ for (const amount of [true, false]) for (const held of [true, false]) {
   });
 }
 
+for (const direction of ["outbound", "inbound"]) {
+  test("White Wolf Mountain " + direction + " rechecks both completions before taking the ticket", async t => {
+    const outward = direction === "outbound";
+    const f = passenger(t, outward ? [2919, 10170, 0] : [2876, 9869, 0]), p = f.player;
+    const ticket = outward ? 5022 : 5023;
+    p.getInventory().adds(ticket, 1);
+    const packet = outward ? { type: "object_option", id: 7028, x: 2919, y: 10169, clickType: 1 }
+      : { type: "object_option", id: 7030, x: 2875, y: 9868, clickType: 1 };
+    for (const [key, value] of [["giant_dwarf", 5], ["fishing_contest", 0], ["giant_dwarf", "50"], ["fishing_contest", 5.5]]) {
+      p.setAttribute("quest." + key + ".stage", value);
+      await h.dispatch(f, { ...packet });
+      h.ticks(f, 3);
+      assert.equal(ride.riding(p), false);
+      assert.equal(p.getInventory().getAmount(ticket), 1);
+      assert.equal(p.getAttribute("quest." + key + ".stage"), value);
+      h.quest(key).setStage(p, h.quest(key).completionValue);
+    }
+    await board(f, packet);
+    assert.equal(p.getInventory().getAmount(ticket), 0);
+  });
+}
+
+for (const reason of ["none", "interface", "move", "prompt", "shutdown", "lost coins", "ring removed"]) {
+  test("Tickets rechecks the delayed sale after " + reason, async t => {
+    const f = passenger(t, [2925, 10179, 0]), p = f.player;
+    const npc = h.spawn(f, 2388, [2926, 10179, 0]);
+    const ring = reason === "ring removed";
+    if (ring) p.getEquipment().set(h.core.Equipment.RING_SLOT, new h.core.Item(6465, 1));
+    const option = npc.getDefinition().getActions().indexOf("Tickets") + 1;
+    assert.ok(option);
+    await h.talk(f, npc, option);
+    await h.choose(f, ring ? "Ice Mountain (75 coins)" : "Ice Mountain (150 coins)");
+    if (reason === "interface") p.interactionCleared("interface");
+    if (reason === "move") p.getMovementQueue().addFirstStep(new h.core.Location(2924, 10179, 0));
+    if (reason === "prompt") p.getPacketSender().sendEnterAmountPrompt("How many?");
+    if (reason === "shutdown") h.PM.emitServerShutdown({ timestamp: Date.now() });
+    if (reason === "lost coins") p.getInventory().delete(995, 450);
+    if (ring) p.getEquipment().set(h.core.Equipment.RING_SLOT, new h.core.Item(-1, 0));
+    h.ticks(f, 2);
+    assert.equal(p.getInventory().getAmount(5020), Number(reason === "none"));
+    assert.equal(p.getInventory().getAmount(995), reason === "none" ? 350 : reason === "lost coins" ? 50 : 500);
+  });
+}
+
+test("a queued Tickets choice cannot buy from a replacement offer", async t => {
+  const f = passenger(t, [2925, 10179, 0]), p = f.player;
+  const npc = h.spawn(f, 2388, [2926, 10179, 0]);
+  const ticket = require("../plugins/world/keldagrimminecarts/Tickets.KeldagrimMinecarts");
+  await h.talk(f, npc, npc.getDefinition().getActions().indexOf("Tickets") + 1);
+  assert.match(h.shown(f)?.text ?? "", /Ice Mountain/);
+  await f.connection.dispatch([{ type: "dialogue_continue", widgetId: (219 << 16) | 1, childIndex: 2 }]);
+  ticket.ticketsOption({ player: p, npc });
+  h.ticks(f, 2);
+  assert.equal(p.getInventory().getAmount(995), 500);
+  await h.choose(f, "Ice Mountain (150 coins)");
+  h.ticks(f, 2);
+  assert.equal(p.getInventory().getAmount(995), 350);
+});
+
 test("White Wolf departure turns at +9 and +10 and fades once at +16", async t => {
   const f = passenger(t, [2919, 10170, 0]);
   f.player.getInventory().adds(5022, 1);
@@ -294,4 +353,65 @@ test("departing during Inspect cannot board on Continue", async t => {
   h.core.World.process();
   assert.equal(p.isRegistered(), false);
   assert.ok(p.getLocation().equals(new h.core.Location(...start)));
+});
+
+async function conductor(t, stage = "Tickets") {
+  const f = passenger(t, [2925, 10179, 0]);
+  const npc = h.spawn(f, 2388, [2926, 10179, 0]);
+  await h.talk(f, npc, stage === "Tickets" ? npc.getDefinition().getActions().indexOf("Tickets") + 1 : 1);
+  async function menu() {
+    for (let i = 0; i < 6 && h.shown(f)?.who !== "menu"; i++) await h.continueLine(f);
+    assert.equal(h.shown(f)?.who, "menu");
+  }
+  await menu();
+  if (stage === "destination" || stage === "Buy") {
+    await h.choose(f, "I'd like to buy a ticket.");
+    await menu();
+  }
+  if (stage === "Buy") {
+    await h.choose(f, "To Ice Mountain.");
+    await menu();
+    assert.match(h.shown(f).text, /Buy/);
+  }
+  return f;
+}
+
+for (const stage of ["Tickets", "Talk-to", "destination", "Buy"]) {
+  for (const kind of ["options", "prompt"]) test(stage + " cannot answer replacement " + kind, async t => {
+    const f = await conductor(t, stage);
+    await replaceAndAnswer(f, 219, kind, stage === "Tickets" ? 2 : 1);
+  });
+}
+
+test("World removal precedes payment for a pending Ice Mountain ticket", async t => {
+  const f = await conductor(t), p = f.player;
+  await h.choose(f, "Ice Mountain (150 coins)");
+  p.requestLogout();
+  h.core.World.process();
+  assert.equal(p.isRegistered(), false);
+  assert.equal(p.getInventory().getAmount(995), 500);
+  assert.equal(p.getInventory().getAmount(5020), 0);
+});
+
+test("Tickets retires after one tick of a cancelled force", async t => {
+  const f = await conductor(t), p = f.player;
+  const { TaskManager, ForceMovementTask, ForceMovement, Location } = h.core;
+  const force = new ForceMovementTask(p, 4, new ForceMovement(p.getLocation().clone(), new Location(1, 0, 0), 0, 30, 0, -1));
+  TaskManager.submit(force);
+  h.tick(f);
+  force.stop();
+  await f.connection.dispatch([reply(219, 2)]);
+  h.ticks(f, 3);
+  assert.equal(p.getInventory().getAmount(995), 500);
+  assert.equal(p.getInventory().getAmount(5020), 0);
+});
+
+test("a departing player cannot pay on the Talk-to Buy line", async t => {
+  const f = await conductor(t, "Buy"), p = f.player;
+  await f.connection.dispatch([reply(219, 1)]);
+  p.requestLogout();
+  assert.ok(p.isLeavingWorld());
+  f.connection.processTurnPackets();
+  assert.equal(p.getInventory().getAmount(995), 500);
+  assert.equal(p.getInventory().getAmount(5020), 0);
 });
