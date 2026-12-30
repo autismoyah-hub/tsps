@@ -1261,3 +1261,23 @@ for (const kind of ['BUCKET_OF_SAP', 'BUCKET_OF_SALTWATER']) {
     assert.equal(other.has(I().BUCKET), 0);
   });
 }
+
+test('ILH saves reject malformed stages without wrapping into progress', t => {
+  const f = fixture(t);
+  for (const value of [{ toString: null }, -1, 26.5, 27, 2 ** 32 + 1]) {
+    f.p.setAttribute(STAGE_KEY, value);
+    assert.equal(stage(f), 0);
+  }
+});
+
+test('ILH saves resend only valid quest fields and recover the missing jar', t => {
+  const f = fixture(t);
+  setStage(f, 1);
+  f.p.setAttribute('icthlarins-little-helper:save-version', 1);
+  f.p.setAttribute(VARS_KEY, { 397: { toString: null }, 400: 8, 419: -1, 449: 1, 12393: 1 });
+  PM.emitPlayerLogin({ player: f.p, username: f.p.getUsername() });
+  assert.equal(f.varbit(397), 2);
+  assert.equal(f.varbit(449), 1);
+  assert.notEqual(f.varbit(12393), 1);
+  assert.deepEqual(saved(f), { 397: 2, 449: 1 });
+});

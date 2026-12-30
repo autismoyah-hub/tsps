@@ -128,6 +128,7 @@ module.exports = function registerIcthlarinsLittleHelperQuest(api) {
   quest = registerQuest(api, {
     key: "ictlharins_little_helper",
     name: "Icthlarin's Little Helper",
+    readStage: state.readStage,
     varpId: 445,
     varbitId: VARBIT.QUEST,
     startedValue: STAGE.STARTED,

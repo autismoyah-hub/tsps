@@ -164,6 +164,23 @@ const PACKED = Object.freeze({
 function createState(api, getQuest) {
   const transient = new WeakMap();
 
+  const STAGE_ATTRIBUTE = require("../QuestRuntime").stageAttribute("ictlharins_little_helper");
+  api.persistAttribute(STAGE_ATTRIBUTE, 0);
+
+  function bounded(value, max) {
+    return Number.isInteger(value) && value >= 0 && value <= max ? value : 0;
+  }
+
+  function readStage(player) {
+    return bounded(player.getAttribute(STAGE_ATTRIBUTE), STAGE.COMPLETE);
+  }
+
+  const persistent = Object.values(VARBIT).filter(id => id !== VARBIT.QUEST && !TRANSIENT.has(id) && !PACKED[id]);
+  function valueOfField(saved, id) {
+    const max = id === VARBIT.JAR ? JARS.length - 1 : id === VARBIT.EMBALMER_ITEMS ? 7 : 1;
+    return bounded(saved[id], max);
+  }
+
   function vars(player) {
     const saved = player.getAttribute(VARS_ATTRIBUTE);
     return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
@@ -179,7 +196,7 @@ function createState(api, getQuest) {
     const packed = PACKED[varbit];
     if (packed) return (get(player, packed[0]) >> packed[1]) & 1;
     if (TRANSIENT.has(varbit)) return transient.get(player)?.[varbit] ?? 0;
-    return Number(vars(player)[varbit]) || 0;
+    return valueOfField(vars(player), varbit);
   }
 
   /** Sets and sends a quest varbit (and saves it, unless live resets it). */
@@ -217,7 +234,15 @@ function createState(api, getQuest) {
   function resend(player) {
     const sender = player.getPacketSender();
     const saved = vars(player);
-    for (const key of Object.keys(saved)) sender.sendVarbit(Number(key), Number(saved[key]) || 0);
+    const clean = {};
+    for (const id of persistent) {
+      const value = valueOfField(saved, id);
+      if (value) clean[id] = value;
+    }
+    // Keep the arrival's historical fallback consistent with the later jar puzzle.
+    if (stage(player) >= STAGE.STARTED && !clean[VARBIT.JAR]) clean[VARBIT.JAR] = 2;
+    player.setAttribute(VARS_ATTRIBUTE, clean);
+    for (const [id, value] of Object.entries(clean)) sender.sendVarbit(Number(id), value);
   }
 
   /** All of the quest's varbits cleared (a reset). */
@@ -226,15 +251,17 @@ function createState(api, getQuest) {
     player.setAttribute(VARS_ATTRIBUTE, {});
     transient.delete(player);
     const sender = player.getPacketSender();
-    for (const key of Object.keys(saved)) sender.sendVarbit(Number(key), 0);
+    for (const id of persistent) if (Object.hasOwn(saved, id)) sender.sendVarbit(id, 0);
   }
 
   /** Maps a save from the old plugin once. */
   function migrate(player) {
-    if (Number(player.getAttribute(SAVE_VERSION_ATTRIBUTE)) >= SAVE_VERSION) return;
+    const version = player.getAttribute(SAVE_VERSION_ATTRIBUTE);
+    if (Number.isInteger(version) && version >= SAVE_VERSION) return;
+    if (version != null && version !== 0 && Object.keys(vars(player)).length) return;
     player.setAttribute(SAVE_VERSION_ATTRIBUTE, SAVE_VERSION);
     const old = stage(player);
-    const bits = Number(player.getAttribute(LEGACY_BITS_ATTRIBUTE)) || 0;
+    const bits = bounded(player.getAttribute(LEGACY_BITS_ATTRIBUTE), (1 << 14) - 1);
     const legacyJar = player.getAttribute(LEGACY_JAR_ATTRIBUTE);
     if (old <= 0 && !bits) return;
     const mapped = migratedStage(old);
@@ -250,7 +277,7 @@ function createState(api, getQuest) {
   api.persistAttribute(LEGACY_BITS_ATTRIBUTE, 0);
   api.persistAttribute(LEGACY_JAR_ATTRIBUTE, "");
 
-  return { get, set, stage, setStage, jar, resend, clear, migrate };
+  return { get, set, readStage, stage, setStage, jar, resend, clear, migrate };
 }
 
 module.exports = {
