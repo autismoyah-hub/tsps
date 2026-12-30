@@ -1,4 +1,49 @@
 {
   "item": "Quests/Regicide",
-  "note": "2026-12-26, branch fix/regicide-world-rsprox-parity: The way back from Isafdar plays its scenes: the cave entrance shows \"You enter the cave...\" behind the crawl and the fade, and the second Well of Voyage plays the first one's journey and ends in that well's own temple instead of the ruined one. On all four trips the interface stays held until the box is gone, and a death or a teleport on the way no longer leaves the overlay up or carries the player on."
+  "note": "2026-12-26, branch fix/regicide-world-rsprox-parity: The way back from Isafdar plays its scenes: the cave entrance shows \"You enter the cave...\" behind the crawl and the fade, and the second Well of Voyage plays the first one's journey and ends in that well's own temple instead of the ruined one. On all four trips the interface stays held until the box is gone, and a death or a teleport on the way no longer leaves the overlay up or carries the player on.",
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "rsprox": [
+          {
+            "id": "rsprox.com:8085242c3b824818850ad2ace1237307",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-20",
+            "worldActivity": "normal world 506",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Well journeys t2109-2114 and t5492-5498. Cave exit t2136-2143."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/8085242c3b824818850ad2ace1237307/?from=2110&to=6152"
+          },
+          {
+            "id": "rsprox.com:bc569379cf424414a50ea90176dae961",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-15",
+            "worldActivity": "normal world 305",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Well t3978-3984 and return t7775-7777."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/bc569379cf424414a50ea90176dae961/?from=3978&to=8135"
+          },
+          {
+            "id": "2968",
+            "visibility": "public",
+            "revision": 230,
+            "captureDate": "2025-06-07",
+            "worldActivity": "normal world 367",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Cave entrance and return well t2556-2564, t2835-2859 and t3976-3979. Return landings at (2314,9624,0) and (2010,4712,1)."
+            ],
+            "excerptRef": "https://rsprox.net/download/2968"
+          }
+        ]
+      }
+    ]
+  }
 }

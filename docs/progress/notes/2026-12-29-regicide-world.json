@@ -19,9 +19,8 @@
             "worldActivity": "normal world 506",
             "qualifiesForTargetMode": true,
             "covered": [
-              "The well (t5492-5498), the cave exit and Idris 33 ticks later (t2138, t2171-2200), pits, sticks, trip wire and dense forest on both trips, the forest guard (t2776-2863), coal tar (t3116) and sulphur (t3139), furnace (t3613-3616), grinding (t3619, t3624), the still (t3791-3911), the mixes and the fuse in the first free slot (t3915-3922, t4043), the rabbit (t5735-5749), the shot and the burning tent (t5751-5799), and Arianwyn on the road (t6082-6152).",
-              "Idris appears at 2309,3213 on t2171 and speaks at 2311,3216 on t2174, west of the player. Tent move, map completion and projectile at t5786/5787/5788.",
-              "The well releases busy on Continue at t2114. Cave overlay 174 and busy 12393 close on Continue at t2143."
+              "The well releases busy on Continue at t2114. Cave overlay 174 and busy 12393 close on Continue at t2143.",
+              "Pits, sticks, wire and dense forest on both trips. Arianwyn on the road t6082-6152."
             ],
             "excerptRef": "https://rsprox.com/recordings/8085242c3b824818850ad2ace1237307/?from=2110&to=6152"
           },
@@ -33,8 +32,6 @@
             "worldActivity": "normal world 305",
             "qualifiesForTargetMode": true,
             "covered": [
-              "The well (t3978-3984), the cave exit (t4007-4013) and Idris 33 ticks after it (t4011, t4044), the pits, the sticks failed four times and passed once (t4151-4171), the forest crossings and the trip wire (t4697-5034), the furnace and grinding (t5613-5625), the still (t5882-5987) and the mixes and the fuse in the first free slot (t5991-6123).",
-              "Idris appears at 2310,3213 on t4044 and speaks at 2311,3216 on t4047. Clicking during his death at t4056 does not restart the challenge. Return at t7775, sticks at t7900–7911, guard away t8048–8135, shot t8054–8105 and tent move, map completion and projectile at t8087/8093/8094.",
               "The cave fade closes on Continue at t4018."
             ],
             "excerptRef": "https://rsprox.com/recordings/bc569379cf424414a50ea90176dae961/?from=3978&to=8135"
@@ -47,60 +44,22 @@
             "worldActivity": "normal world 500",
             "qualifiesForTargetMode": true,
             "covered": [
-              "The well and the cave exit (t2150-2191), leaves, sticks, forest and a snagged trip wire (t2234-2383), the rabbit (t2411-2421), the shot and the burning tent (t2428-2474).",
-              "Tent move, map completion and projectile at t2461/2462/2463.",
-              "The cave fade and busy close on Continue at t2191."
+              "The cave fade and busy close on Continue at t2191.",
+              "Well and cave exit t2150-2191, leaves, sticks, forest and a snagged wire t2234-2383."
             ],
             "excerptRef": "https://rsprox.com/recordings/f62310d81d9a4cc683d168777d967000/?from=2150&to=2474"
-          },
-          {
-            "id": "2968",
-            "visibility": "public",
-            "revision": 230,
-            "captureDate": "2025-06-07",
-            "worldActivity": "normal world 367",
-            "qualifiesForTargetMode": true,
-            "covered": [
-              "The way back: the cave entrance and the second well (t2556-2563, t2835-2859, t3976-3979); sulphur, one a click, with no wait (t2009-2134)."
-            ],
-            "excerptRef": "https://rsprox.net/download/2968"
-          },
-          {
-            "id": "2969",
-            "visibility": "public",
-            "revision": 230,
-            "captureDate": "2025-06-07",
-            "worldActivity": "normal world 367",
-            "qualifiesForTargetMode": true,
-            "covered": [
-              "A snagged trip wire (t157-161)."
-            ],
-            "excerptRef": "https://rsprox.net/download/2969"
-          },
-          {
-            "id": "2972",
-            "visibility": "public",
-            "revision": 230,
-            "captureDate": "2025-06-07",
-            "worldActivity": "normal world 367",
-            "qualifiesForTargetMode": true,
-            "covered": [
-              "Walking onto sticks and the landing ends at t7814–13707 and t21921. Bow count rises from four to five at t13536. Spring count is already five at the start."
-            ],
-            "excerptRef": "https://rsprox.net/download/2972"
           }
         ],
         "notes": "Trap rates use the Wiki charts. The pass itself belongs to Underground Pass. Counts already above five are preserved. No new save fields.",
         "uncovered": [
           "The two spawn tiles differ for the same player position. The old offset of two tiles north and east remains. Following a moving player, cancelling abandoned encounters and retrying them are local choices.",
           "The still requires heat six here. At 8085242c t3806–3903 and bc569379 t5899–5979 progress also occurs one step lower, only in the three or four updates after coal and never on the rising needle.",
-          "Trap hit sound is fixed at 518 instead of varying through 521. A second click does not cancel a failed Pass as at 8085242c t2272. Landing ends at 2295,3214 and 2181,3209 and no count for walking onto sticks are inferred.",
+          "Trap hit sound is fixed at 518 instead of varying through 521. Landing ends at 2295,3214 and 2181,3209 and no count for walking onto sticks are inferred.",
           "All three tent projectiles follow map completion by one tick despite the different waits. The server uses a fixed delay and 86 ticks away for the guard, compared with 84 and 87 observed.",
           "Furnace and grinding continue behind windows. A covered arrival skips its last box. A fired shot counts and cancelling a loaded, unfired shot returns one bomb. These interruption policies and the forest guard retry are local choices."
         ],
         "removeUncovered": [
           "Immediate sulphur, first-free mix slots and cancellation of furnace, grinding and forest guard work on departure remain unimplemented. Heat progression at the still is unresolved.",
-          "The tent projectile follows map completion by one tick in all three runs despite different map delays. The fixed server timing and 86-tick guard absence differ. A fired shot counts. Cancelling a loaded shot can lose a bomb if another copy is held.",
           "Return trips, the 33-tick approach, walk-on sticks and five-failure caps are not implemented here. The two recorded Idris starts differ. Following a moving player is not established.",
           "Overlay 174 closes with message 229 on Continue after 3, 5 and 3 ticks (8085242c t2140–2143, bc569379 t4013–4018, f62310d8 t2188–2191). Busy 12393 drops on Continue in the first and third runs. Here busy is already clear when the arrival message appears. The overlay closes two ticks later even if the message is still waiting."
         ]

@@ -1,4 +1,40 @@
 {
   "item": "Quests/Regicide",
-  "note": "2026-12-27, branch fix/regicide-world-rsprox-parity: check the player is alive and still near the first forest crossing before sending the guard. Another crossing can trigger the fight after an interruption."
+  "note": "2026-12-27, branch fix/regicide-world-rsprox-parity: check the player is alive and still near the first forest crossing before sending the guard. Another crossing can trigger the fight after an interruption.",
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "rsprox": [
+          {
+            "id": "rsprox.com:8085242c3b824818850ad2ace1237307",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-20",
+            "worldActivity": "normal world 506",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Guard 639 appears at (2226,3145) at t2776. Fight through t2863."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/8085242c3b824818850ad2ace1237307/?from=2110&to=6152"
+          },
+          {
+            "id": "rsprox.com:bc569379cf424414a50ea90176dae961",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-15",
+            "worldActivity": "normal world 305",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Forest crossings and wire t4697-5034."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/bc569379cf424414a50ea90176dae961/?from=3978&to=8135"
+          }
+        ],
+        "uncovered": [
+          "The guard retains the earlier start at (2229,3146). Cancelling his appearance after departure and retrying on a fresh crossing are local choices."
+        ]
+      }
+    ]
+  }
 }

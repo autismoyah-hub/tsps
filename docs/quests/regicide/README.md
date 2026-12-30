@@ -41,7 +41,8 @@ Rearranging bank items or sending a rejected drag leaves an untouched offer vali
 ## World interactions
 
 The return journeys play both ways. Busy and the cave fade last through Continue. Mixing uses the first free slot (8085242c t3916).
-Furnace and grinding work stop on departure but continue behind windows. A covered arrival skips
+The furnace and grinding allow one tile of movement from the starting tile and continue behind windows.
+A newer busy or minimap write survives the end of a crossing, even when it repeats the same value. A covered arrival skips
 its final box. The forest guard and messenger check the player is still present before appearing or speaking.
 The still heat model is unchanged. A loaded shot returns one unfired bomb on cancellation even
 when another copy is held. A fired shot counts. These interruption rules are local choices.
@@ -52,6 +53,9 @@ in 8085242c, 8087/8093/8094 in bc569379 and 2461/2462/2463 in f62310d8. The serv
 delay. It does not follow map readiness.
 
 ## State
+
+The packed varp 329 attribute accepts unsigned 32-bit integers. Invalid values read as zero
+until an ordinary field update replaces them. Counts of six or seven are left intact.
 
 - **Stage:** varp 328 (`regicide_quest`), 0 to 15, in the order the capture moves it:
   - 1: the King's messenger.
@@ -89,17 +93,18 @@ delay. It does not follow map readiness.
     the scene (bc569379 t4056).
 - **Isafdar:**
   - The dense forest crossings (t1676-t1692, t1835-t1877).
-  - The forest guard (t1696-t1795).
+  - The forest guard (t1696-t1795). We keep (2229,3146) despite the spawn at (2226,3145) in 8085242c t2776.
   - The leaves (t1152-t1157, t1501-t1525), the sticks (t1178-t1184, t4272-t4275) and the tripwire
     (t1813-t1822, t4331).
   - Walking onto the sticks can spring them unless on the safe tile or stepping back in time.
     No counter increment on a walk is inferred. Each trap throws to one end whichever way it
     is crossed (rsprox.net 2972 t7814-t13707, t21921). The two traps turned the other way are ours by analogy.
+  - A second Pass before stepping replaces the failed attempt but keeps its count (8085242c t2271–2277).
   - Repeated snags and failed passes stop raising their counters at five (2972 t13536 and bc569379 t7900–7911).
   - The trees: Chop down answers nothing (t1136-t1143).
   - Trap success rates are the Wiki's charts. Walking onto the leaves falls into the pit (Wiki: Regicide).
 - **The bomb:**
-  - Tar (8085242c t3116). Sulphur comes at once, one per click (8085242c t3139 and rsprox.net 2968 t2009–2134).
+  - Tar (8085242c t3116). Sulphur comes at once, one per accepted action (8085242c t3139 and rsprox.net 2968 t2009–2134). Four input packets at t2131 gave one piece.
   - The furnace (t2408-t2412). Any furnace works, including Tyras Camp's small furnace (Wiki: Furnace); gloves
     follow the Wiki's list.
   - Grinding (t2455-t2468), the Chemist (t2562-t2599) and the still (t2611-t2831).

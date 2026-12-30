@@ -1,4 +1,37 @@
 {
   "item": "Quests/Regicide",
-  "note": "2026-12-26, branch fix/regicide-world-rsprox-parity: Each click on a sulphur formation now gives its sulphur and the box at once, so several can be taken in a row. Before, each took three ticks with the interface held."
+  "note": "2026-12-26, branch fix/regicide-world-rsprox-parity: Each accepted action on a sulphur formation now gives its sulphur and the box at once, so several can be taken in a row. Before, each took three ticks with the interface held.",
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "rsprox": [
+          {
+            "id": "rsprox.com:8085242c3b824818850ad2ace1237307",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-20",
+            "worldActivity": "normal world 506",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Coal tar t3116 and sulphur awarded on the formation click t3139."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/8085242c3b824818850ad2ace1237307/?from=2110&to=6152"
+          },
+          {
+            "id": "2968",
+            "visibility": "public",
+            "revision": 230,
+            "captureDate": "2025-06-07",
+            "worldActivity": "normal world 367",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Consecutive awards t2009-2134. Four input packets at t2131 give one sulphur."
+            ],
+            "excerptRef": "https://rsprox.net/download/2968"
+          }
+        ]
+      }
+    ]
+  }
 }

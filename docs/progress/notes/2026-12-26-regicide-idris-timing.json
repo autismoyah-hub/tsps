@@ -1,4 +1,37 @@
 {
   "item": "Quests/Regicide",
-  "note": "2026-12-26, branch fix/regicide-world-rsprox-parity: Idris now appears 33 ticks after the player comes out of the cave, instead of about five, and speaks three ticks later one tile west. Keeping the original spawn offset and following a moving player are local decisions. The ambush holds the interface from his arrival to the scouts' last line."
+  "note": "2026-12-26, branch fix/regicide-world-rsprox-parity: Idris now appears 33 ticks after the player comes out of the cave, instead of about five, and speaks three ticks later one tile west. Keeping the original spawn offset and following a moving player are local decisions. The ambush holds the interface from his arrival to the scouts' last line.",
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "rsprox": [
+          {
+            "id": "rsprox.com:8085242c3b824818850ad2ace1237307",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-20",
+            "worldActivity": "normal world 506",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Cave landing t2138, Idris at (2309,3213) t2171 and challenge at (2311,3216) t2174."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/8085242c3b824818850ad2ace1237307/?from=2110&to=6152"
+          },
+          {
+            "id": "rsprox.com:bc569379cf424414a50ea90176dae961",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-15",
+            "worldActivity": "normal world 305",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Landing t4011, Idris at (2310,3213) t4044 and challenge at (2311,3216) t4047. Clicking t4056 does not restart it."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/bc569379cf424414a50ea90176dae961/?from=3978&to=8135"
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -1,4 +1,49 @@
 {
   "item": "Quests/Regicide",
-  "note": "2026-12-27, branch fix/regicide-world-rsprox-parity: furnace and grinding stop on death or relocation and continue under a window. The rabbit fade leaves a replacement overlay alone. Local interruption policy."
+  "note": "2026-12-27, branch fix/regicide-world-rsprox-parity: furnace and grinding stop on death or relocation and continue under a window. The rabbit fade leaves a replacement overlay alone. Local interruption policy.",
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "rsprox": [
+          {
+            "id": "rsprox.com:8085242c3b824818850ad2ace1237307",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-20",
+            "worldActivity": "normal world 506",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Furnace t3613-3616, grinding t3619 and t3624, still t3791-3911 and rabbit t5735-5749."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/8085242c3b824818850ad2ace1237307/?from=2110&to=6152"
+          },
+          {
+            "id": "rsprox.com:bc569379cf424414a50ea90176dae961",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-15",
+            "worldActivity": "normal world 305",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Furnace and grinding t5613-5625, still t5882-5987."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/bc569379cf424414a50ea90176dae961/?from=3978&to=8135"
+          },
+          {
+            "id": "rsprox.com:f62310d81d9a4cc683d168777d967000",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-21",
+            "worldActivity": "normal world 500",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Rabbit t2411-2421."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/f62310d81d9a4cc683d168777d967000/?from=2150&to=2474"
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -1,4 +1,50 @@
 {
   "item": "Quests/Regicide",
-  "note": "2026-12-26, branch fix/regicide-world-rsprox-parity: The counts of snagged tripwires and sprung sticks that the client is sent now stop at five. Bow rises from four to five at 2972 t13536. Spring starts at five there. The cap leaves existing higher counts intact."
+  "note": "2026-12-26, branch fix/regicide-world-rsprox-parity: The counts of snagged tripwires and sprung sticks that the client is sent now stop at five. Bow rises from four to five at 2972 t13536. Spring starts at five there. The cap leaves existing higher counts intact.",
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "rsprox": [
+          {
+            "id": "rsprox.com:bc569379cf424414a50ea90176dae961",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-15",
+            "worldActivity": "normal world 305",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Varp 329 changes from 4112422 to 4116518 at t7900 (spring four to five), then further failures without another rise through t7911."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/bc569379cf424414a50ea90176dae961/?from=3978&to=8135"
+          },
+          {
+            "id": "2969",
+            "visibility": "public",
+            "revision": 230,
+            "captureDate": "2025-06-07",
+            "worldActivity": "normal world 367",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The wire poisons at t157 and hits twice for five at t161."
+            ],
+            "excerptRef": "https://rsprox.net/download/2969"
+          },
+          {
+            "id": "2972",
+            "visibility": "public",
+            "revision": 230,
+            "captureDate": "2025-06-07",
+            "worldActivity": "normal world 367",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Spring starts at five. Bow rises from four to five at t13536 and stays there through snags at t20161, t21823 and t22063."
+            ],
+            "excerptRef": "https://rsprox.net/download/2972"
+          }
+        ],
+        "notes": "A malformed packed value reads as zero. Existing counts of six or seven are preserved."
+      }
+    ]
+  }
 }
