@@ -27,6 +27,31 @@ function maxBetFor(player, session) {
   return Math.max(Common.MIN_BET, Math.min(Common.MAX_BET, stepped));
 }
 
+function stake(player) {
+  const bag = player.getInventory();
+  const coins = core.ItemIdentifiers.COINS;
+  const slot = bag.getSlotForItemId(coins);
+  if (!bag.isSlotOccupied(slot)) return null;
+  const item = bag.get(slot);
+  const amount = item.getAmount();
+  if (!Number.isSafeInteger(amount) || amount > 0x7fffffff || amount < Common.MIN_BET ||
+      bag.getAmount(coins) !== amount) return null;
+  return { slot, item, amount };
+}
+
+function current(session) {
+  return session.players.every(player => {
+    const sender = player.getPacketSender();
+    const held = session.stakes.get(player);
+    const now = stake(player);
+    const group = session.confirmOpen.has(player) ? ids.confirm : ids.betting;
+    return session.checks.get(player)() && held && now && now.slot === held.slot && now.item === held.item &&
+      now.amount === held.amount && !sender.getSubInterfaceAt(Common.CHAT) && player.getInterfaceId() === group &&
+      sender.getSubInterfaceAt(Common.MAIN) === session.mounts.get(player) &&
+      Common.followerCat(player)?.npc === session.cats.get(player)?.npc;
+  });
+}
+
 function renderBetting(player, session) {
   if (!player?.isRegistered?.()) return;
   const opponent = other(session, player);
@@ -36,6 +61,7 @@ function renderBetting(player, session) {
   session.changing = true;
   try {
     sender.sendInterface(betting);
+    session.mounts.set(player, sender.getSubInterfaceAt(Common.MAIN));
     sender.sendString(Common.catDisplayName(player), Common.uid(betting, comp.p1Name));
     sender.sendString(Common.catDisplayName(opponent), Common.uid(betting, comp.p2Name));
     sender.sendString(String(session.bets.get(player)), Common.uid(betting, comp.p1Bet));
@@ -50,6 +76,9 @@ function renderBetting(player, session) {
 }
 
 function openBetting(session) {
+  session.mounts = new Map();
+  session.stakes = new Map(session.players.map(player => [player, stake(player)]));
+  session.checks = new Map(session.players.map(player => [player, Common.checkpoint(player)]));
   session.phase = "betting";
   for (const player of session.players) renderBetting(player, session);
 }
@@ -62,6 +91,7 @@ function renderConfirm(player, session) {
   session.changing = true;
   try {
     sender.sendInterface(confirm);
+    session.mounts.set(player, sender.getSubInterfaceAt(Common.MAIN));
     sender.sendString(`Do you really want to bet ${session.bets.get(player)}!`, Common.uid(confirm, comp.amount));
     sender.sendInterfaceFlags(Common.uid(confirm, comp.yes), 1 << 1);
     sender.sendInterfaceFlags(Common.uid(confirm, comp.no), 1 << 1);
@@ -75,10 +105,11 @@ function closeBoth(session) {
   session.changing = true;
   try {
     for (const player of session.players) {
-      if (player?.isRegistered?.() !== false) {
-        const open = player.getInterfaceId?.();
-        if (open === ids.betting || open === ids.confirm) player.getPacketSender().sendInterfaceRemoval();
-      }
+      const mount = session.mounts.get(player);
+      const sender = player.getPacketSender();
+      if (mount && !sender.closeSubInterfaceMount(mount)) continue;
+      const open = player.getInterfaceId();
+      if (open === ids.betting || open === ids.confirm) player.setInterfaceId(-1);
     }
   } finally {
     session.changing = false;
@@ -175,6 +206,14 @@ function handleClick(event) {
   }
   event.handled = true;
   if (session.phase !== "betting") return true;
+  if (!Number.isInteger(buttonId) || (event.action != null && event.action !== 1) || (event.groupId != null && event.groupId !== group) ||
+      (event.childId != null && event.childId !== (buttonId & 0xffff) && (event.clickedMount !== undefined || event.childId !== buttonId)) ||
+      (event.slot != null && event.slot !== -1) || (event.opId != null && event.opId !== 1) ||
+      (event.clickedMount !== undefined && event.clickedMount !== (session.mounts.get(player) ?? null))) return true;
+  if (!current(session)) {
+    cancelSession(session);
+    return true;
+  }
   if (group === ids.betting) {
     if (player.getInterfaceId?.() !== ids.betting) return true;
     const comp = ids.bettingComponents;
@@ -199,28 +238,26 @@ function persist(player) {
 }
 
 function escrow(session) {
-  if (session.escrowed) return false;
+  if (session.escrowed || session.settled || session.phase !== "betting" || !current(session)) return false;
   const coins = core.ItemIdentifiers.COINS;
   const bet = session.bets.get(session.players[0]);
-  if (!Number.isInteger(bet) || bet < Common.MIN_BET || bet > Common.MAX_BET) return false;
+  if (!Number.isInteger(bet) || bet % Common.BET_STEP !== 0 || bet < Common.MIN_BET || bet > Common.MAX_BET) return false;
   for (const player of session.players) {
     if (session.bets.get(player) !== bet) return false;
     if ((player.getInventory?.().getAmount?.(coins) ?? 0) < bet) return false;
   }
-  const debited = [];
+  // Commit both changes before either refresh can run observers.
   for (const player of session.players) {
-    const before = player.getInventory().getAmount(coins);
-    player.getInventory().deleteNumber(coins, bet);
-    if (player.getInventory().getAmount(coins) !== before - bet) {
-      // Defensive: a partial/failed debit never leaves a one-sided stake behind.
-      for (const refunded of debited) refunded.getInventory().adds(coins, bet);
-      return false;
-    }
-    debited.push(player);
+    const { slot, amount } = session.stakes.get(player);
+    player.getInventory().set(slot, amount === bet ? new core.Item(-1, 0) : new core.Item(coins, amount - bet));
   }
   session.escrowed = true;
+  session.stakes.clear();
   session.escrow = new Map(session.players.map((player) => [player, bet]));
-  for (const player of session.players) persist(player);
+  for (const player of session.players) {
+    player.getInventory().refreshItems();
+    persist(player);
+  }
   return true;
 }
 
@@ -232,14 +269,16 @@ function savedBet({ player, items }) {
 
 /** Coins go to the inventory as far as they fit (stack included); the rest under the player, or kept for the next login as they leave. */
 function payCoins(player, amount) {
-  const total = Math.max(0, Math.trunc(Number(amount) || 0));
+  if (!Number.isSafeInteger(amount) || amount > 2 * Common.MAX_BET) return 0;
+  const total = amount;
   if (!player || total <= 0) return 0;
   const coins = core.ItemIdentifiers.COINS;
   const inventory = player.getInventory?.();
   let fits = 0;
   if (inventory) {
     const requested = new core.Item(coins, total);
-    fits = Math.max(0, Math.min(total, Number(inventory.getAddableAmount?.(requested)) || 0));
+    const capacity = inventory.getAddableAmount(requested);
+    if (Number.isSafeInteger(capacity) && capacity > 0) fits = Math.min(total, capacity);
     if (fits > 0) {
       const before = inventory.getAmount(coins);
       inventory.add(new core.Item(coins, fits), true);
@@ -318,6 +357,13 @@ function refundAll(session) {
   return session.settlement;
 }
 
+function redraw({ player }) {
+  const session = sessionFor(player);
+  if (session?.phase !== "betting" || !current(session)) return;
+  if (session.confirmOpen.has(player)) renderConfirm(player, session);
+  else renderBetting(player, session);
+}
+
 function attach(pluginApi, hooks = {}) {
   api = pluginApi;
   core = api.core;
@@ -326,6 +372,7 @@ function attach(pluginApi, hooks = {}) {
   cancelSession = hooks.cancelSession;
   startFight = hooks.startFight;
   api.onInterfaceActionClick(handleClick);
+  api.onCustomEvent("gameframe:ready", redraw);
   api.onCustomEvent("interface:closed", interfaceClosed);
   api.onCustomEvent("persistence:window-items", savedBet);
 }
@@ -333,6 +380,7 @@ function attach(pluginApi, hooks = {}) {
 module.exports = {
   attach,
   openBetting,
+  current,
   renderBetting,
   renderConfirm,
   closeBoth,

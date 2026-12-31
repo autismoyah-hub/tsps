@@ -407,7 +407,57 @@ function closedLine(player) {
   return request.closed ? request.line : null;
 }
 
+const { gone } = require("../../world/ScopedTalks");
+const CHAT = (162 << 16) | 568;
+const MAIN = (161 << 16) | 16;
+const BUSY = 12393;
+
+// Native option replies have a shared guard. For plain lines keep the original
+// mount until the last queued Continue releases it, including across Play.
+const lines = new WeakSet();
+
+function line(dialogue) {
+  const send = dialogue.send.bind(dialogue);
+  dialogue.send = player => {
+    send(player);
+    const mount = player.getPacketSender().getSubInterfaceAt(CHAT);
+    if (mount) lines.add(mount);
+  };
+  return dialogue;
+}
+
+function retiredLine(player, mount) {
+  return lines.has(mount) && mount !== player.getPacketSender().getSubInterfaceAt(CHAT);
+}
+
+function available(player) {
+  const sender = player.getPacketSender();
+  return !gone(player) && !player.isLeavingWorld() && !player.isQueuedToLeave() &&
+    !player.getMovementQueue().isMovementBlocked() && !sender.getVarbit(BUSY) && !sender.hasInputPrompt();
+}
+
+// Even a hold that starts and finishes between two replies retires the old offer.
+function checkpoint(player) {
+  const tile = player.getLocation().clone();
+  const movement = player.getMovementQueue();
+  const hold = movement.getBlockMovementGeneration();
+  const force = player.getForceMovementGeneration();
+  const serial = player.getTeleportSerial();
+  const starts = player.getTeleportStarts();
+  const busy = player.getPacketSender().getBusyWrites();
+  return () => available(player) && tile.equals(player.getLocation()) && !movement.size() &&
+    movement.getBlockMovementGeneration() === hold && player.getForceMovementGeneration() === force &&
+    player.getTeleportSerial() === serial && player.getTeleportStarts() === starts &&
+    player.getPacketSender().getBusyWrites() === busy;
+}
+
+function freeWindow(player) {
+  const sender = player.getPacketSender();
+  return player.getInterfaceId() < 0 && !sender.getSubInterfaceAt(MAIN) && !sender.getSubInterfaceAt(CHAT);
+}
+
 module.exports = {
+  CHAT, MAIN, available, checkpoint, freeWindow, line, retiredLine,
   closedLine,
   MIN_BET,
   MAX_BET,

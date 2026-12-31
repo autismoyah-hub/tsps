@@ -660,3 +660,54 @@ test("a TzHaar-Ket-Rak challenge with one of two Jads down: a stop called off le
   await ticks(4);
   assert.deepEqual([tokkul(client), savedAmount(client, I.TOKKUL)], [TOKKUL[1], TOKKUL[1]]);
 });
+
+test("Rat Pits custody: a cancelled shutdown retires invites and refunds both stakes once", async (t) => {
+  const { Challenge, Match, Rewards } = require("../plugins/minigames/RatPits.plugin")._test;
+  const clients = [];
+  for (let i = 0; i < 4; i++) {
+    const client = await enter({ at: [2650 + i, 9640, 0], items: { [I.COINS]: 100 } });
+    const { player } = client;
+    QuestRuntime.questNamed("Ratcatchers").setStage(player, 7);
+    const cat = core.NPC.create(5591, player.getLocation().clone());
+    cat.setPet(true);
+    cat.setOwner(player);
+    World.getNpcs().add(cat);
+    player.setAttribute("pets:current", cat);
+    t.after(() => World.getNpcs().remove(cat));
+    clients.push(client);
+  }
+  const [a, b, c, d] = clients.map(client => client.player);
+  assert.ok(Challenge.challenge(a, b));
+  assert.ok(Challenge.pendingFor(b));
+  assert.ok(Challenge.challenge(c, d));
+  assert.ok(Challenge.acceptInvite(Challenge.pendingFor(d)));
+  const session = Match.sessionOf(c);
+  assert.ok(Match.startFight(session));
+  assert.equal(count(clients[2], I.COINS), 0);
+  const reasons = [];
+  const log = t.mock.method(console, "error", () => {});
+  await Server.gracefulShutdown("test", "exit", {
+    afterPersist() { throw new Error("resume Rat Pits"); },
+    onCancelled(reason) { reasons.push(reason); },
+  });
+  log.mock.restore();
+  assert.deepEqual(reasons, ["resume Rat Pits"]);
+  assert.ok(!Challenge.pendingFor(b));
+  assert.equal(core.MultiChatboxPrompt.getPending(b), null);
+  assert.equal(session.task, null);
+  await ticks(2);
+  for (const client of clients) {
+    assert.equal(Match.sessionOf(client.player), null);
+    assert.equal(Rewards._test.boards.has(client.player), false);
+    assert.equal(count(client, I.COINS), 100);
+    assert.equal(onFloor(client, I.COINS), 0);
+    const inventory = saves().load(client.name).getInventory();
+    assert.deepEqual(inventory.filter(item => item.getId() === I.COINS).map(item => item.getAmount()), [100]);
+  }
+  // A fresh fight after the cancellation, this time through shutdown and login.
+  assert.ok(Challenge.challenge(c, d));
+  assert.ok(Challenge.acceptInvite(Challenge.pendingFor(d)));
+  assert.ok(Match.startFight(Match.sessionOf(c)));
+  const back = await stopAndLogIn(...clients);
+  assert.deepEqual(back.map(client => count(client, I.COINS)), [100, 100, 100, 100]);
+});
