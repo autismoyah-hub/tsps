@@ -214,12 +214,18 @@ class Trek {
     player.setAttribute(Common.RETURN_ATTRIBUTE, Common.data.directions[this.direction].returnTo);
     Common.varbit(player, "busy", 1);
     Common.varbit(player, "templetrek_button_control", 1);
-    Common.fade(player, true);
+    this.fade = Common.fade(player, true);
+    const departure = Common.position(player);
     this.schedule(1, () => Common.minimap(player, "off"));
     this.schedule(2, () => {
+      if (!Common.present(player) || !Common.samePlace(player, departure)) {
+        Common.minimap(player, "normal");
+        this.finish();
+        return;
+      }
       this.enterHub();
       this.schedule(1, () => {
-        Common.fade(player, false);
+        this.fade = Common.fade(player, false);
         Common.chat(player, [["npc", this.follower.id, Common.data.dialogue.whichRoute]], () => this.openMap());
       });
     });
@@ -245,13 +251,13 @@ class Trek {
   showMap(anim) {
     const { interfaces } = Common.data;
     const sender = this.player.getPacketSender();
-    sender.sendInterface(interfaces.templetrek_map);
+    this.map = Common.openWindow(this.player, interfaces.templetrek_map);
     if (this.route) sender.sendInterfaceDisplayState((interfaces.templetrek_map << 16) | interfaces["templetrek_map:templetrek_close_button"], true);
     if (anim > 0) sender.sendInterfaceAnimation((interfaces.templetrek_map << 16) | interfaces["templetrek_map:templetrek_player_counters"], anim);
   }
 
   openMap() {
-    Common.closeFade(this.player);
+    Common.closeFade(this.player, this.fade);
     Common.varbit(this.player, "busy", 0);
     this.showMap(this.sequences().initial);
   }
@@ -327,15 +333,15 @@ class Trek {
     this.room = { key, impl, spec, monsters: new Set(), kills: 0, complete: false, points: 0, state: {} };
     Common.restoreTabs(player);
     this.schedule(1, () => {
-      player.getPacketSender().closeSubInterface((161 << 16) | 16);
+      Common.closeWindow(player, this.map);
       Common.minimap(player, "trek");
       Common.varbit(player, "busy", 0);
-      Common.fade(player, false);
+      this.fade = Common.fade(player, false);
       const followerTile = spec.follower ?? [entry[0], entry[1] + 1, entry[2] ?? 0];
       this.spawnFollower(followerTile);
       impl.start(this, this.room);
       this.room.started = true;
-      this.schedule(2, () => Common.closeFade(player));
+      this.schedule(2, () => Common.closeFade(player, this.fade));
     });
   }
 
@@ -388,7 +394,7 @@ class Trek {
     if (how === "success") Common.varbit(player, "templetrek_button_control", 0);
     Common.jingle(player, how === "success" ? "success" : "evade");
     Common.sound(player, Common.data.sounds.fadeOut);
-    Common.fade(player, true);
+    this.fade = Common.fade(player, true);
     const trip = this.trip;
     this.schedule(1, () => {
       Common.minimap(player, "off");
@@ -399,7 +405,7 @@ class Trek {
       this.enterHub();
       this.schedule(1, () => {
         Common.varbit(player, "templetrek_event_flash", 0);
-        Common.closeFade(player);
+        Common.closeFade(player, this.fade);
         const start = this.sequences().start[this.route][trip + 1];
         this.showMap(start || this.sequences().trip[this.route][trip]);
         this.schedule(3, () => this.walk(trip + 1));
@@ -420,6 +426,9 @@ class Trek {
     this.moving = false;
     this.closeArea();
     const npc = Common.api.spawnNpc({ id: this.follower.id, x, y: y + 1, z: 0, wanderRadius: 0, owner: player, ownerOnly: true });
+    this.arriving = npc;
+    // The area manager detaches the old hub after moveTo. The destination is in the public world.
+    const arrival = npc && { ...Common.position(player), area: null };
     if (npc) {
       npc.__skipDefaultRespawn = true;
       Common.followerVarp(player, npc);
@@ -428,16 +437,22 @@ class Trek {
       Common.minimap(player, "normal");
       Common.followerVarp(player, null);
       Common.restoreTabs(player);
-      player.getPacketSender().closeSubInterface((161 << 16) | 16);
-      Common.fade(player, false);
+      Common.closeWindow(player, this.map);
+      if (arrival && (!Common.available(player) || !Common.samePlace(player, arrival) || player.getInterfaceId() >= 0)) {
+        this.finish();
+        return;
+      }
+      this.fade = Common.fade(player, false);
       // With the follower's thanks, before the token (rsprox 227/83 tick 16886, 237/1134 tick 16360).
       if (this.follower.difficulty === "hard") {
         Common.api.emitCustomEvent("diary:task", { player, diary: "morytania", task: "complete-a-temple-trek-with-a-hard-companion" });
       }
       Common.chat(player, [["npc", this.follower.id, direction.thanks]], () => {
+        if (this.ended) return;
+        this.arriving = null;
         this.reward();
         Common.later(3, () => removeNpc(npc));
-      });
+      }, () => this.finish());
     });
   }
 
@@ -468,7 +483,7 @@ class Trek {
     const { player } = this;
     this.interrupt();
     player.getMovementQueue().reset();
-    Common.fade(player, true);
+    this.fade = Common.fade(player, true);
     Common.sound(player, Common.data.sounds.fadeOut);
     this.schedule(1, () => Common.varbit(player, "busy", 1));
     this.schedule(3, () => {
@@ -478,10 +493,11 @@ class Trek {
       const [x, y] = Common.data.escapes[position] ?? Common.data.directions[this.direction].returnTo;
       this.leave(new Common.core.Location(x, y, 0));
       Common.later(1, () => {
-        Common.fade(player, false);
+        if (trekOf(player) || !Common.present(player) || player.getPacketSender().getSubInterfaceAt(this.fade.targetUid)) return;
+        this.fade = Common.fade(player, false);
         Common.varbit(player, "busy", 0);
       });
-      Common.later(3, () => Common.closeFade(player));
+      Common.later(3, () => Common.closeFade(player, this.fade));
     });
   }
 
@@ -514,7 +530,7 @@ class Trek {
     this.moving = false;
     this.closeArea();
     Common.restoreTabs(player);
-    player.getPacketSender().closeSubInterface((161 << 16) | 16);
+    Common.closeWindow(player, this.map);
     Common.minimap(player, "normal");
     Common.varbit(player, "templetrek_npc_point_value", 0);
     this.finish();
@@ -532,6 +548,10 @@ class Trek {
   finish() {
     if (this.ended) return;
     this.ended = true;
+    Common.closeFade(this.player, this.fade);
+    removeNpc(this.arriving);
+    this.arriving = null;
+    Common.closeWindow(this.player, this.map);
     this.interrupt();
     treks.delete(this.player);
     const { player } = this;
@@ -604,13 +624,15 @@ function mapAction(event) {
   const { interfaces } = Common.data;
   if (event.groupId !== interfaces.templetrek_map) return;
   event.handled = true;
+  const trek = trekOf(event.player);
+  if (!trek || trek.route || !Common.currentWindow(event.player, trek.map) || !Common.button(event, trek.map)) return;
   // The close button is a static transmit op1 "Close" (rev 241); it is hidden once a route is chosen.
   if (event.childId === interfaces["templetrek_map:templetrek_close_button"]) {
-    if (!trekOf(event.player)?.route) event.player.getPacketSender().closeInterface(interfaces.templetrek_map);
+    Common.closeWindow(event.player, trek.map);
     return;
   }
   const route = [1, 2, 3].find((n) => interfaces[`templetrek_map:templetrek_route_${n}`] === event.childId);
-  if (route) trekOf(event.player)?.chooseRoute(route);
+  if (route) trek.chooseRoute(route);
 }
 
 /** Continue-trek: the hub's paths pick the walk back up, a room's needs the event done. */
@@ -656,7 +678,27 @@ function graveAtStart(request) {
 }
 
 function attachTrek(api) {
+  Common.attachTalks(api);
+  // The destination follower stands outside the instance, including the tick before the thanks.
+  function outsideInstance({ player }) {
+    const trek = trekOf(player);
+    if (trek && !trek.area) trek.finish();
+  }
+  api.onPlayerLogout(outsideInstance);
+  api.onPlayerDisconnect(outsideInstance);
+  api.onPlayerDeath(outsideInstance);
+  api.onServerShutdown(() => {
+    // Shutdown saves before logout, and may be called off. Leave the player on a playable tile.
+    for (const [player, trek] of treks) {
+      if (trek.area && player.getPrivateArea() === trek.area) trek.returnHome();
+      else trek.finish();
+    }
+  });
   api.onInterfaceActionClick(mapAction);
+  api.onCustomEvent("gameframe:ready", ({ player }) => {
+    const trek = trekOf(player);
+    if (trek && !trek.route && Common.currentWindow(player, trek.map)) trek.showMap(trek.sequences().initial);
+  });
   api.onObjectInteraction("Path", {
     "Continue-trek": continueTrek,
     "Evade-event": evadeEvent,

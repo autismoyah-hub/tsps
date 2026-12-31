@@ -1,0 +1,21 @@
+{
+  "item": "Minigames/Temple Trekking",
+  "note": "2026-12-31: Temple Trekking and Burgh de Rott Ramble claims require the inspected token in its original slot and space for the whole reward, including both ore or herb stacks. Tome reads check the held copy and rolled XP before use. Stale route, follower and reward replies cannot spend a replacement item or select a new window. Interrupted thanks release the destination follower. Shutdown retires active treks. See server/plugins/minigames/templetrekking/Rewards.TempleTrekking.js and server/tests/temple-trekking-rewards.test.cjs. Local safety checks only, no new qualifying normal-world recording. Entry, route and follower rules, Route state machine and Objectives and rewards remain done. Event mechanics and cleanup remains in-progress, including follower inventory interfaces and puzzle fidelity.",
+  "implementedIn": [
+    "server/tests/temple-trekking-rewards.test.cjs"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "rewards",
+        "removeUncovered": [
+          "Interface not exercised."
+        ],
+        "notes": "The local server exercises interface 274 through the bot client in both directions and checks the reward handlers with real inventories and mounts in server/tests/temple-trekking-rewards.test.cjs.",
+        "uncovered": [
+          "No qualifying public normal-world recording found for the reward window or refusal at inventory limits."
+        ]
+      }
+    ]
+  }
+}
