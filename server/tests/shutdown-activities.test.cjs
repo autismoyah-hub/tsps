@@ -660,3 +660,51 @@ test("a TzHaar-Ket-Rak challenge with one of two Jads down: a stop called off le
   await ticks(4);
   assert.deepEqual([tokkul(client), savedAmount(client, I.TOKKUL)], [TOKKUL[1], TOKKUL[1]]);
 });
+
+
+test("Sepulchre shutdown saves the lobby, cancellation keeps the live floor and timer", async (t) => {
+  const Run = require("../plugins/minigames/hallowedsepulchre/Run.HallowedSepulchre");
+  const { data } = require("../plugins/minigames/hallowedsepulchre/Common.HallowedSepulchre");
+  const client = await enter({ at: data.lobby.exitTile });
+  const { player, name } = client;
+  const run = Run.start(player, 0);
+  t.after(() => run.finish());
+  await until(() => run.running, "entered the first floor");
+  const area = run.area, tile = player.getLocation().clone(), remaining = run.remaining;
+  const sender = player.getPacketSender();
+  sender.forgetClosedSubInterfaces();
+  player.getDialogueManager().refreshCurrent();
+  PM.emitCustomEvent("gameframe:ready", { player });
+  assert.ok(sender.isSubInterfaceOpen(data.interfaces.overlay));
+  const cancelled = [];
+  const failure = new Error("cancel after the snapshot");
+  const report = console.error;
+  const log = t.mock.method(console, "error", (...args) => {
+    if (args[1] !== failure) report(...args);
+  });
+  try {
+    await Server.gracefulShutdown("test", "exit", {
+      afterPersist() { throw failure; },
+      onCancelled(reason) { cancelled.push(reason); },
+    });
+  } finally {
+    log.mock.restore();
+  }
+  assert.match(cancelled.join(), /cancel after the snapshot/);
+  assert.equal(exit.mock.callCount(), 0);
+  const lobby = new core.Location(...data.lobby.exitTile);
+  const saved = saves().load(name);
+  assert.ok(saved.getPosition().equals(lobby));
+  assert.equal(saved.attributes[data.attributes.return], undefined);
+  assert.equal(Run.runOf(player), run);
+  assert.equal(run.area, area);
+  assert.ok(player.getLocation().equals(tile));
+  await ticks(1);
+  assert.equal(run.remaining, remaining - 1);
+  const back = await stopAndLogIn(client);
+  assert.ok(back.player.getLocation().equals(lobby));
+  assert.equal(Run.runOf(back.player), null);
+  assert.equal(Run.runOf(player), null);
+  assert.ok(area.isDestroyed());
+  assert.equal(sender.isSubInterfaceOpen(data.interfaces.overlay), false);
+});

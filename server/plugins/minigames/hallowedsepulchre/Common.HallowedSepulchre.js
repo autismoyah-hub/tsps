@@ -3,6 +3,7 @@
  * plugins/minigames/data/hallowed-sepulchre.json, tick timing, the recorded fades, the timer HUD
  * and the chat helpers.
  */
+const { gone } = require("../../world/ScopedTalks");
 const fs = require("fs");
 const path = require("path");
 const { playsOwnSong } = require("../../quests/QuestScenes");
@@ -33,17 +34,47 @@ function agilityRequired() {
 }
 
 /** Runs `action` `ticks` ticks from now (at least one). */
-function later(ticks, action) {
+function later(player, ticks, action, tasks) {
   const { Task, TaskManager } = core;
-  TaskManager.submit(new (class extends Task {
+  const task = new (class extends Task {
     constructor() {
-      super(Math.max(1, ticks), null, false);
+      super(Math.max(1, ticks), player, false);
     }
     execute() {
       this.stop();
       action();
     }
-  })());
+    stop() {
+      super.stop();
+      tasks?.delete(this);
+    }
+  })();
+  tasks?.add(task);
+  TaskManager.submit(task);
+  return task;
+}
+
+function disconnected(player) {
+  const channel = player.getSession?.()?.getChannel?.();
+  const open = typeof channel?.isOpen === "function" ? channel.isOpen() : channel?.isOpen;
+  return open === false || player.isLeavingWorld?.() || player.hasLeftWorld?.() || player.isRegistered?.() === false;
+}
+
+/** Even a teleport back to the same tile, a cancelled cast or a short-lived hold interrupts a reply. */
+function journey(player, ownedMove = null) {
+  const serial = player.getTeleportSerial?.(), starts = player.getTeleportStarts?.();
+  const force = player.getForceMovementGeneration?.(), block = player.getMovementQueue().getBlockMovementGeneration?.();
+  return () => !disconnected(player) && (!gone(player) || (ownedMove && player.getForceMovement() === ownedMove))
+    && serial === player.getTeleportSerial?.()
+    && starts === player.getTeleportStarts?.() && force === player.getForceMovementGeneration?.()
+    && block === player.getMovementQueue().getBlockMovementGeneration?.();
+}
+
+function question(player) {
+  const present = journey(player), tile = player.getLocation().clone();
+  const opens = player.getInterfaceOpens?.(), busy = player.getPacketSender().getBusyWrites?.();
+  return () => present() && tile.equals(player.getLocation()) && opens === player.getInterfaceOpens?.()
+    && busy === player.getPacketSender().getBusyWrites?.();
 }
 
 const toLocation = ([x, y, z]) => new core.Location(x, y, z ?? 0);
@@ -110,25 +141,13 @@ function fade(player, out) {
 
 /** The stairs' fade: fade_overlay with script 951 (fade_overlay_legacy). */
 function legacyFade(player) {
-  player.getPacketSender().sendSubInterface(OVERLAY_ATMOSPHERE_UID, data.interfaces.fade, 1, {
+  return player.getPacketSender().mountSubInterface(OVERLAY_ATMOSPHERE_UID, data.interfaces.fade, 1, {
     postScripts: [{ scriptId: data.scripts.legacyFade, args: [] }],
   });
 }
 
-function closeFade(player) {
-  player.getPacketSender().closeSubInterface(OVERLAY_ATMOSPHERE_UID);
-}
-
 function minimap(player, off) {
   varbit(player, "minimap_state", off ? 2 : 0);
-}
-
-function openHud(player) {
-  player.getPacketSender().sendSubInterface(OVERLAY_HUD_UID, data.interfaces.overlay, 1);
-}
-
-function closeHud(player) {
-  player.getPacketSender().closeSubInterface(OVERLAY_HUD_UID);
 }
 
 /** The Sepulchre's songs and its silence are the Area mode's, as recorded: on Single or Shuffle the player's own song goes on. */
@@ -159,34 +178,42 @@ function level(player, skill) {
 
 /** A message box, then `onEnd` once it is continued. */
 function box(player, text, onEnd = null) {
-  const { ActionDialogue, DialogueChainBuilder, EndDialogue, StatementDialogue } = core;
+  const { DialogueChainBuilder, StatementDialogue } = core;
   const builder = new DialogueChainBuilder().add(new StatementDialogue(0, text));
-  builder.add(onEnd ? new ActionDialogue(1, { execute: () => then(player, onEnd) }) : new EndDialogue(1));
-  player.getDialogueManager().startDialogues(builder);
+  show(player, builder, onEnd);
 }
 
 function itemBox(player, itemId, text, onEnd = null) {
-  const { ActionDialogue, DialogueChainBuilder, EndDialogue, ItemStatementDialogue } = core;
+  const { DialogueChainBuilder, ItemStatementDialogue } = core;
   const builder = new DialogueChainBuilder().add(new ItemStatementDialogue(0, itemId, text));
-  builder.add(onEnd ? new ActionDialogue(1, { execute: () => then(player, onEnd) }) : new EndDialogue(1));
-  player.getDialogueManager().startDialogues(builder);
+  show(player, builder, onEnd);
 }
 
 function npcChat(player, npcId, text, onEnd = null) {
-  const { ActionDialogue, DialogueChainBuilder, EndDialogue, NpcDialogue } = core;
+  const { DialogueChainBuilder, NpcDialogue } = core;
   const builder = new DialogueChainBuilder().add(new NpcDialogue(0, npcId, text));
-  builder.add(onEnd ? new ActionDialogue(1, { execute: () => then(player, onEnd) }) : new EndDialogue(1));
-  player.getDialogueManager().startDialogues(builder);
+  show(player, builder, onEnd);
 }
 
 /** A chatbox menu: options are [text, action] pairs. */
 function menu(player, title, options) {
-  api.sendMultiChatboxPrompt(player, title, ...options.flatMap(([text, action]) => [text, () => action()]));
+  core.MultiChatboxPrompt.showPrompt("HallowedSepulchre", player, title, options.flat(), question(player));
 }
 
-function then(player, action) {
-  closeChat(player);
-  action();
+function show(player, builder, onEnd) {
+  const { ActionDialogue, EndDialogue } = core;
+  const valid = question(player);
+  const sender = player.getPacketSender(), chatbox = (162 << 16) | 568;
+  let mount, answered = false;
+  function execute() {
+    if (answered || !valid() || sender.getSubInterfaceAt(chatbox) !== mount) return;
+    answered = true;
+    closeChat(player);
+    onEnd();
+  }
+  builder.add(onEnd ? new ActionDialogue(1, { execute }) : new EndDialogue(1));
+  player.getDialogueManager().startDialogues(builder);
+  mount = sender.getSubInterfaceAt(chatbox);
 }
 
 function closeChat(player) {
@@ -237,10 +264,12 @@ module.exports = {
   facingName,
   fade,
   legacyFade,
-  closeFade,
+  OVERLAY_ATMOSPHERE_UID,
   minimap,
-  openHud,
-  closeHud,
+  OVERLAY_HUD_UID,
+  disconnected,
+  journey,
+  question,
   song,
   jingle,
   message,
