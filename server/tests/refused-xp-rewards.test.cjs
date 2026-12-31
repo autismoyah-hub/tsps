@@ -23,7 +23,8 @@ before(async () => {
   await CachePipeline.initialize();
   core = PluginManager.getCoreApi();
   Common.init({ core, onServerStartup() {} });
-  attachRewards({ onItemAction: (name, handlers) => actions.set(name, handlers), onInterfaceActionClick() {}, onCustomEvent() {} });
+  attachRewards({ onItemAction: (name, handlers) => actions.set(name, handlers), onInterfaceActionClick() {}, onCustomEvent() {},
+    onPlayerDeath() {}, onPlayerDisconnect() {}, onPlayerLogout() {}, onServerShutdown() {} });
   PluginManager.createApi("RefusedXpRewardsTest").onCanGainExperience((event) => {
     if (event.player.getAttribute(GATED) === true) event.allow = false;
   });
@@ -32,6 +33,7 @@ before(async () => {
 function player() {
   const channel = { kind: "test", remoteAddress: "127.0.0.1", isOpen: () => true, send: () => true, close() {}, onData() {}, onError() {}, onClose() {} };
   const p = new Player(new PlayerSession(channel));
+  p.setRegistered(true);
   p.setIndex(nextIndex++);
   p.setUsername(`xpreward${p.getIndex()}`);
   for (let slot = 0; slot < 28; slot++) p.getInventory().setItem(slot, new core.Item(-1, 0));
@@ -62,13 +64,13 @@ test("a Temple Trekking tome stays when its experience can't land, and is read w
   const { p, messages } = player();
   p.getInventory().add(new core.Item(FISHING_TOME_1, 1));
   p.setAttribute(SkillManager.XP_LOCKED_ATTRIBUTE, true);
-  assert.equal(read({ player: p, itemId: FISHING_TOME_1, slot: 0 }), true);
+  assert.equal(read({ player: p, itemId: FISHING_TOME_1, item: p.getInventory().getItems()[0], slot: 0 }), true);
   assert.equal(p.getInventory().getAmount(FISHING_TOME_1), 1, "the tome is kept");
   assert.deepEqual(messages, ["You cannot gain experience in that skill right now."]);
 
   p.setAttribute(SkillManager.XP_LOCKED_ATTRIBUTE, false);
   const before = p.getSkillManager().getExperience(core.Skill.FISHING);
-  read({ player: p, itemId: FISHING_TOME_1, slot: 0 });
+  read({ player: p, itemId: FISHING_TOME_1, item: p.getInventory().getItems()[0], slot: 0 });
   assert.equal(p.getInventory().getAmount(FISHING_TOME_1), 0);
   assert.ok(p.getSkillManager().getExperience(core.Skill.FISHING) > before);
 });

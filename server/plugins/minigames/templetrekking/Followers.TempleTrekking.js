@@ -47,7 +47,7 @@ function escort(player, follower) {
     return;
   }
   Common.chat(player, [["player", escortLine], ["npc", follower.id, line.accept]], () => {
-    Common.closeChat(player);
+    if (Trek.trekOf(player) || hasPet(player) || !Common.questComplete(player, Common.data.quests[follower.direction])) return;
     Trek.start(player, follower);
   });
 }
@@ -127,7 +127,6 @@ function supplyOp(event) {
   if (!follower) return false;
   const { player } = event;
   Common.chat(player, [["npc", follower.id, Common.data.dialogue.supplies]], () => {
-    Common.closeChat(player);
     player.sendMessage(`Spaces left: ${spacesLeft(player)}`);
   });
   return true;
@@ -142,20 +141,23 @@ function foodOnFollower(event) {
   const request = { player, npcId: event.npcId, closed: false };
   Common.api.emitCustomEvent("content:closed", request);
   if (request.closed) return player.sendMessage("Nothing interesting happens.");
+  const held = () => event.item && player.getInventory().getItems()[event.slot] === event.item && event.item.getId() === event.itemId
+    && event.item.getAmount() > 0;
+  if (!held()) return;
   const trek = Trek.trekOf(player);
   if (trek && target === trek.npc) {
     // During a trek food heals a hurt follower 10 hitpoints, whatever it is (Wiki).
     if (target.getHitpoints() >= target.getMaxHitpoints()) return;
-    player.getInventory().deleteNumber(event.itemId, 1);
+    player.getInventory().deleteAtSlot(event.slot, 1);
     target.heal(Common.data.food.eventHeal);
     target.performAnimation(new Common.core.Animation(EAT_ANIMATION));
     target.forceChat(Common.data.dialogue.eatsGiven);
     return;
   }
   if (trek) return;
+  const offer = Common.position(player);
   Common.chat(player, [["npc", follower.id, Common.data.dialogue.supplies]], () => {
-    Common.closeChat(player);
-    supplyFood(player, event.itemId);
+    if (Common.samePlace(player, offer) && held() && !Trek.trekOf(player) && target.isRegistered()) supplyFood(player, event.itemId);
   });
 }
 
