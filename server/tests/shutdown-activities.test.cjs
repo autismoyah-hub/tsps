@@ -660,3 +660,162 @@ test("a TzHaar-Ket-Rak challenge with one of two Jads down: a stop called off le
   await ticks(4);
   assert.deepEqual([tokkul(client), savedAmount(client, I.TOKKUL)], [TOKKUL[1], TOKKUL[1]]);
 });
+
+for (const cancelled of [false, true]) {
+  test(`short crossing: Varrock fence survives ${cancelled ? "afterPersist cancellation" : "shutdown and login"}`, async (t) => {
+    const client = await enter({ at: [3308, 3491, 0] });
+    const { player } = client;
+    clickLoc(client, { id: 2618, x: 3308, y: 3492 }, "Climb-over");
+    await until(() => player.getAttribute("agility.obstacle") != null, "climbing");
+    await ticks(1);
+    assert.equal(player.getLocation().getY(), 3492);
+    let back = player;
+    if (cancelled) {
+      const reasons = [];
+      const log = t.mock.method(console, "error", () => {});
+      try {
+        await Server.gracefulShutdown("test", "exit", {
+          afterPersist() { throw new Error("cancel fence shutdown"); },
+          onCancelled: reason => reasons.push(reason),
+        });
+      } finally {
+        log.mock.restore();
+      }
+      assert.deepEqual(reasons, ["cancel fence shutdown"]);
+      assert.equal(exit.mock.callCount(), 0);
+      assert.equal(Server.isShuttingDown(), false);
+      assert.equal(saves().load(client.name).getPosition().getY(), 3494);
+      await ticks(8);
+    } else {
+      back = (await stopAndLogIn(client)).player;
+    }
+    assert.deepEqual([back.getLocation().getX(), back.getLocation().getY()], [3308, 3494]);
+    assert.equal(back.getAttribute("agility.obstacle") ?? null, null);
+    assert.equal(back.getMovementQueue().isMovementBlocked(), false);
+    assert.equal(back.getCombat().isAnimationStalled(), false);
+    assert.equal(back.getPacketSender().getVarbit(12393), 0);
+    assert.equal(back.getForceMovement() ?? null, null);
+  });
+}
+
+async function shortcutClient(at, level) {
+  const client = await enter({ at: [...at, 0] });
+  const { player } = client;
+  player.setRunning(true);
+  player.getSkillManager().setMaxLevel(core.Skill.AGILITY, level).setCurrentLevel(core.Skill.AGILITY, level);
+  return client;
+}
+
+for (const [id, x, y, start, end, anim, set, clear] of [
+  [2618, 3308, 3492, [3303, 3486], [3308, 3494], 882, -2, 3],
+  [16529, 3138, 3516, [3137, 3516], [3142, 3513], 2589, 1, 3],
+  [16530, 3141, 3513, [3148, 3507], [3137, 3516], 2589, 0, 3],
+  [16527, 2948, 3310, [2950, 3305], [2948, 3313], 2589, 0, 3],
+  [16528, 2948, 3312, [2944, 3313], [2948, 3309], 2589, 0, 3],
+  [16509, 2887, 9799, [2886, 9799], [2892, 9799], 749, 1, 7],
+  [16511, 3150, 9906, [3149, 9906], [3155, 9906], 749, 1, 7],
+]) {
+  test(`short crossing: packet approach to ${id} sets and clears BUSY relative to the first move`, async (t) => {
+    const client = await shortcutClient(start, 99);
+    const { player } = client;
+    const sender = player.getPacketSender();
+    const animations = [], moves = [], busy = [];
+    let tick = 0;
+    const animate = player.performAnimation.bind(player);
+    t.mock.method(player, "performAnimation", (sequence) => {
+      if (sequence.getId() === anim) animations.push([tick, sequence.getDelay()]);
+      return animate(sequence);
+    });
+    const force = player.setForceMovement.bind(player);
+    t.mock.method(player, "setForceMovement", (move) => {
+      if (move) moves.push([tick, move.getSpeed(), move.getReverseSpeed()]);
+      return force(move);
+    });
+    const option = core.ObjectDefinition.forPlayer(id, player).interactions[0];
+    clickLoc(client, { id, x, y }, option);
+    let previous = 0;
+    for (; tick < 18; tick++) {
+      await ticks(1);
+      const value = sender.getVarbit(12393);
+      if (value !== previous) busy.push([tick, value]);
+      previous = value;
+      if (busy.length === 2) break;
+    }
+    assert.deepEqual([player.getLocation().getX(), player.getLocation().getY()], end);
+    assert.ok(animations.length);
+    const first = animations[0][0];
+    assert.deepEqual(busy, [[first + set, 1], [first + clear, 0]]);
+    if (anim === 749) {
+      assert.deepEqual(animations, [[first, 30], [first + 4, 30]]);
+      assert.deepEqual(moves, [[first, 30, 96], [first + 4, 30, 96]]);
+    }
+  });
+}
+
+for (const [hp, roll] of [
+  [6, "clean"], [6, "stuck"], [7, "clean"], [7, "stuck"], [80, "clean"], [80, "stuck"],
+  [80, "locked"], [80, "capped"], [80, "interrupted"],
+]) {
+  test(`short crossing: Edgeville packet at ${hp} HP, ${roll} roll`, async (t) => {
+    const stuck = roll !== "clean";
+    const client = await shortcutClient([3149, 9906], 51);
+    const { player } = client;
+    player.setHitpoints(hp);
+    if (roll === "locked") player.setAttribute(core.SkillManager.XP_LOCKED_ATTRIBUTE, true);
+    if (roll === "capped") player.getSkillManager().setExperience(core.Skill.AGILITY, 200_000_000);
+    const xp = () => player.getSkillManager().getExperience(core.Skill.AGILITY);
+    const before = xp();
+    const events = t.mock.method(PM, "emitCustomEvent");
+    const messages = t.mock.method(player.getPacketSender(), "sendTypedMessage");
+    const outcome = () => [
+      player.getHitpoints(), xp() - before,
+      events.mock.calls.filter(({ arguments: [name, event] }) =>
+        name === "agility:obstacle" && event.player === player && event.objectId === 16511).length,
+      events.mock.calls.filter(({ arguments: [name, event] }) =>
+        name === "diary:task" && event.player === player && event.diary === "varrock" &&
+        event.task === "squeeze-through-an-obstacle-pipe-in-edgeville-du").length,
+      messages.mock.calls.filter(({ arguments: [type, text] }) =>
+        type === core.ChatType.SPAM && text === "You get stuck...and have to force yourself through the pipe.").length,
+    ];
+    t.mock.method(Math, "random", () => stuck ? 0.999 : 0.1);
+    clickLoc(client, { id: 16511, x: 3150, y: 9906 }, "Squeeze-through");
+    await until(() => player.getLocation().getX() === 3152, "first squeeze");
+    if (roll === "interrupted") {
+      player.getAttribute("agility.obstacle").stop();
+      await ticks(9);
+      assert.deepEqual(outcome(), [hp, 0, 0, 0, 0]);
+      return;
+    }
+    await ticks(6);
+    assert.deepEqual(outcome(), [hp, 0, 0, 0, 0]);
+    await ticks(1);
+    assert.equal(player.getLocation().getX(), 3155);
+    const expected = [stuck && hp > 6 ? hp - 6 : hp, ["locked", "capped"].includes(roll) ? 0 : 10, 1, 1, Number(stuck)];
+    assert.deepEqual(outcome(), expected);
+    await ticks(2);
+    assert.deepEqual(outcome(), expected);
+  });
+}
+
+for (const shutdown of [false, true]) {
+  test(`short crossing: pipe ${shutdown ? "shutdown settles once" : "logout saves the approach without moving"}`, async (t) => {
+    const client = await shortcutClient([2886, 9799], 70);
+    const { player } = client;
+    const xp = (actor) => actor.getSkillManager().getExperience(core.Skill.AGILITY);
+    const before = xp(player);
+    t.mock.method(Math, "random", () => 0.1);
+    clickLoc(client, { id: 16509, x: 2887, y: 9799 }, "Squeeze-through");
+    await until(() => player.getLocation().getX() === 2889, "inside pipe");
+    if (shutdown) {
+      const back = (await stopAndLogIn(client)).player;
+      assert.deepEqual([back.getLocation().getX(), xp(back) - before], [2892, 10]);
+    } else {
+      const serial = player.getTeleportSerial();
+      const move = t.mock.method(player, "moveTo");
+      await leave(player);
+      await saves().flush();
+      assert.equal(saves().load(client.name).getPosition().getX(), 2886);
+      assert.deepEqual([move.mock.callCount(), player.getTeleportSerial(), xp(player) - before], [0, serial, 0]);
+    }
+  });
+}
