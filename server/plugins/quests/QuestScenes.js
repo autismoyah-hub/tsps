@@ -514,17 +514,23 @@ function createQuestScenes(api, { onEnd, recoveryAttribute, ownHold = false, cut
     if (active) adopt(player);
   }
 
-  /** Movement and the minimap; `cutscene` also sets cutscene_status and stops attacks on the player. */
-  function controls(player, active, cutscene = false) {
+  /** Movement and the minimap. A scene that supplies its own hold and minimap generations can also
+   * provide rules.releaseControls(player) for an unexpected exit, including logout. */
+  function controls(player, active, cutscene = false, ownership = null) {
     noteHeld(player, active);
     if (active && cutscene) {
       closeSideTabs(player);
     } else if (!active && closedTabs.get(player) === true) {
       restoreTabs(player);
     }
-    holdMovement(player, active);
+    // A caller keeping its own generations can release each control independently.
+    if (!ownership || ownership.hold === player.getMovementQueue().getBlockMovementGeneration?.()) holdMovement(player, active);
     player.setUntargetable(active && cutscene);
-    player.getPacketSender().sendVarbit(MINIMAP_STATE_VARBIT, active ? MINIMAP_OFF : 0);
+    const sender = player.getPacketSender();
+    if (!ownership || ownership.minimap === sender.getMinimapStateWrites?.()) {
+      sender.sendVarbit(MINIMAP_STATE_VARBIT, active ? MINIMAP_OFF : 0);
+      if (ownership) ownership.minimap = sender.getMinimapStateWrites?.();
+    }
     if (cutscene || !active) {
       cinematicState(player, active && cutscene);
       for (const [varbit, value] of cutsceneVarbits?.(scenes.get(player) ?? null) ?? []) {
@@ -720,8 +726,11 @@ function createQuestScenes(api, { onEnd, recoveryAttribute, ownHold = false, cut
     }
     if (logout) closedTabs.delete(player);
     if (release || logout) {
-      controls(player, false);
-      player.getPacketSender().sendCameraReset();
+      if (scene.rules.releaseControls) scene.rules.releaseControls(player);
+      else {
+        controls(player, false);
+        player.getPacketSender().sendCameraReset();
+      }
     }
     onEnd?.(player, scene, logout);
   }
