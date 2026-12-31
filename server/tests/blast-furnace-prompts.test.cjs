@@ -115,6 +115,8 @@ function force(f) {
 const exits = {
   ...AWAY, ...CLICKS, force,
   finished: f => { force(f); f.player.setForceMovement(null); },
+  cleared: f => { force(f); f.player.setForceMovement(null); f.player.getUpdateFlag().reset(); },
+  released: f => f.player.getMovementQueue().setBlockMovement(true).setBlockMovement(false),
   logout: f => f.player.onLogout(),
   shutdown: () => h.PM.emitServerShutdown({}),
   bank: f => f.player.getBank(0).open(),
@@ -488,3 +490,104 @@ test("two replies queued on the pot menu cannot confirm destruction on its repla
   await choose(f, 1);
   assert.deepEqual(f.state.ores, {});
 });
+
+for (const path of ["belt", "coffer", "deposit", "pay"]) {
+  test(path + " cannot act between requestLogout and removal", async t => {
+    const f = actor(t, path);
+    await open(f, path);
+    f.player.requestLogout();
+    assert.ok(f.player.isLeavingWorld());
+    await stale(f, path, "leaving");
+    h.core.World.process();
+    assert.equal(f.player.isRegistered(), false);
+  });
+}
+
+for (const packet of [widget(193, 0), { type: "dialogue_continue", widgetId: 193 << 16, childIndex: -1 }]) {
+  test("coffer receipt ignores a queued " + packet.type + " after replacement", async t => {
+    const f = actor(t, "deposit");
+    await open(f, "deposit");
+    await amount(f, 100);
+    assert.equal(sender(f).getChatboxGroupId(), 193);
+    await f.connection.dispatch([packet]);
+    const owner = {};
+    sender(f).withChatboxOwner(owner, () => sender(f).sendChatboxInterface(193, true));
+    const mount = sender(f).getSubInterfaceAt(target);
+    f.connection.processTurnPackets();
+    assert.equal(sender(f).getSubInterfaceAt(target), mount);
+    assert.equal(sender(f).getChatboxOwner(), owner);
+  });
+}
+
+test("a queued deposit cannot answer a replacement amount prompt", async t => {
+  const f = actor(t, "deposit");
+  await open(f, "deposit");
+  await f.connection.dispatch([{ type: "dialogue_amount", amount: 100 }]);
+  let answer;
+  f.player.setEnteredAmountAction({ execute: value => { answer = value; } });
+  sender(f).sendEnterAmountPrompt("Other amount");
+  f.connection.processTurnPackets();
+  assert.equal(answer, undefined);
+  await amount(f, 55);
+  assert.equal(answer, 55);
+  assert.equal(coins(f), 676598);
+});
+
+for (const type of ["dialogue_continue", "widget_action"]) {
+  for (const delay of [0, 1]) {
+    for (const source of ["statement", "Check page two", "Foreman", "Foreman player line", "coffer"]) {
+      test(source + " cannot answer a foreign native dialogue via " + type + " after " + delay + " ticks", async t => {
+        const f = smith(t, 0, source === "statement" ? [1939, 4963, 0] : undefined);
+        let group = 229, child = 4;
+        if (source === "coffer") {
+          await coffer(f);
+          group = 219;
+          child = 1;
+        } else if (source === "statement") {
+          await h.clickObject(f, 9092, [1940, 4963]);
+        } else if (source === "Check page two") {
+          await h.clickObject(f, 9098, [1942, 4963]);
+          await choose(f, 1);
+          await h.continueLine(f);
+        } else {
+          await h.talk(f, h.spawn(f, 2923, [1944, 4957, 0]));
+          group = 231;
+          child = 5;
+          if (source === "Foreman player line") {
+            for (let i = 0; i < 8 && h.shown(f)?.who !== "menu"; i++) await h.continueLine(f);
+            await h.choose(f, "What?");
+            group = 217;
+          }
+        }
+        assert.equal(sender(f).getChatboxGroupId(), group);
+        const packet = () => type === "widget_action" ? widget(group, child, { slot: group === 219 ? 1 : -1 })
+          : { type, widgetId: (group << 16) | child, childIndex: group === 219 ? 1 : -1 };
+        await f.connection.dispatch([packet()]);
+        let choices = 0;
+        const line = group === 219 ? new h.core.OptionDialogue(0, { executeOption() { choices++; } }, "Yes", "No")
+          : group === 229 ? new h.core.StatementDialogue(0, "Other statement")
+          : group === 217 ? new h.core.PlayerDialogue(0, "Other player line")
+          : new h.core.NpcDialogue(0, 2923, "Other NPC line");
+        const manager = f.player.getDialogueManager(), owner = {};
+        manager.startDialogues(new h.core.DialogueChainBuilder().add(line), owner);
+        const mount = sender(f).getSubInterfaceAt(target);
+        assert.equal(mount.groupId, group);
+        if (delay) h.core.TaskManager.process();
+        f.connection.processTurnPackets();
+        assert.equal(choices, 0);
+        assert.equal(sender(f).getSubInterfaceAt(target), mount);
+        assert.equal(manager.getCurrent(), line);
+        assert.equal(sender(f).getChatboxOwner(), owner);
+        if (group === 219) {
+          await f.connection.dispatch([packet()]);
+          f.connection.processTurnPackets();
+          assert.equal(choices, 1);
+        } else {
+          await h.continueLine(f);
+          assert.notEqual(manager.getCurrent(), line);
+          assert.notEqual(sender(f).getSubInterfaceAt(target), mount);
+        }
+      });
+    }
+  }
+}
