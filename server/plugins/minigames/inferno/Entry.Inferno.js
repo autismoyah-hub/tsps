@@ -3,6 +3,8 @@
 // TzHaar-Ket-Keh's talk is the wiki transcript (NpcDialogues plugin); this answers its
 // conditions and carries out the fire cape hand-over.
 const { landing } = require("../../world/Landing");
+const capes = require("./CapeExchange.Inferno");
+const { gone } = require("../../world/ScopedTalks");
 const run = require("./Run.Inferno");
 const Entering = require("../../combat/EnteringInCombat");
 
@@ -48,11 +50,10 @@ function handOverCape(event) {
   if (event.kind !== "message" || event.stepId !== HAND_OVER_STEP) return;
   if (event.definition?.getName?.() !== KET_KEH) return;
   const { player } = event;
-  if (!player.getInventory().contains(core.ItemIdentifiers.FIRE_CAPE)) {
+  if (sacrificed(player) || !capes.take(event, core.ItemIdentifiers.FIRE_CAPE)) {
     event.end = true;
     return;
   }
-  player.getInventory().delete(core.ItemIdentifiers.FIRE_CAPE, 1);
   player.setAttribute(ATTR_SACRIFICED, true);
   // `inferno:cape-sacrificed` { player } (a league's "Sacrifice a Fire Cape to access the Inferno").
   api.emitCustomEvent("inferno:cape-sacrificed", { player });
@@ -123,6 +124,7 @@ const FALL = {
 };
 const ATTR_FALLING = "inferno:falling";
 const OVERLAY_ATMOSPHERE_UID = (161 << 16) | 1;
+const CHAT = (162 << 16) | 568;
 const FADE_OVERLAY = 174;
 const FADE_SCRIPT = 948;
 const FADE_CYCLES = 50;
@@ -130,9 +132,9 @@ const FADE_CYCLES = 50;
 // Each fall holds its own token, so a fall ended early (death, logout) leaves its later steps inert.
 const falling = (player) => player.getAttribute(ATTR_FALLING) != null;
 
-function later(ticks, action) {
+function later(token, ticks, action) {
   const { Task, TaskManager } = core;
-  TaskManager.submit(new (class extends Task {
+  const task = new (class extends Task {
     constructor() {
       super(Math.max(1, ticks), null, false);
     }
@@ -141,7 +143,9 @@ function later(ticks, action) {
       this.stop();
       action();
     }
-  })());
+  })();
+  token.tasks.push(task);
+  TaskManager.submit(task);
 }
 
 /** The screen fading out (white) or back in, over `cycles` client cycles. */
@@ -155,7 +159,7 @@ function jumpIn({ player }) {
     player.sendMessage("You'll need to sacrifice a fire cape to TzHaar-Ket-Keh before you can enter the Inferno.");
     return true;
   }
-  if (run.sessionOf(player) || falling(player) || Entering.refused(player)) return true;
+  if (run.sessionOf(player) || falling(player) || gone(player) || player.getMovementQueue().isMovementBlocked() || Entering.refused(player)) return true;
   fall(player);
   return true;
 }
@@ -163,27 +167,66 @@ function jumpIn({ player }) {
 function fall(player) {
   const { ForceMovement, ForceMovementTask, Location, StatementDialogue, TaskManager } = core;
   const from = player.getLocation().clone();
-  const token = {};
+  const queue = player.getMovementQueue(), sender = player.getPacketSender();
+  queue.setBlockMovement(true);
+  queue.reset();
+  const token = { tasks: [], generation: queue.getBlockMovementGeneration(), chat: sender.getSubInterfaceAt(CHAT),
+    overlay: sender.getSubInterfaceAt(OVERLAY_ATMOSPHERE_UID) };
   player.setAttribute(ATTR_FALLING, token);
-  player.getMovementQueue().setBlockMovement(true);
-  player.getMovementQueue().reset();
-  // North (direction 0), from where they stand into the chasm.
-  TaskManager.submit(landing(new ForceMovementTask(player, 1,
-    new ForceMovement(from, new Location(0, FALL.leapTiles, 0), FALL.leapStartCycles, FALL.leapEndCycles, 0, FALL.jumpAnim)), player));
-  const live = () => player.isRegistered() && player.getAttribute(ATTR_FALLING) === token;
-  for (const [ticks, text] of FALL.boxes) {
-    later(ticks, () => live() && StatementDialogue.send(player, text, false));
+  const current = () => player.getAttribute(ATTR_FALLING) === token;
+  const leap = landing(new ForceMovementTask(player, 1,
+    new ForceMovement(from, new Location(0, FALL.leapTiles, 0), FALL.leapStartCycles, FALL.leapEndCycles, 0, FALL.jumpAnim)),
+    player, () => current() && player.isRegistered() && player.getHitpoints() > 0 && !player.isDyingReturn?.());
+  token.tasks.push(leap);
+  TaskManager.submit(leap);
+  function live() {
+    if (!current()) return false;
+    if (!gone(player) && (!token.landed || run.sessionOf(player) === token.landed)) return true;
+    release(player);
+    return false;
   }
-  later(FALL.fadeOutTicks, () => live() && fade(player, true));
-  later(FALL.landTicks, () => live() && run.enter(player));
-  later(FALL.fadeInTicks, () => live() && fade(player, false));
-  later(FALL.fadeCloseTicks, () => live() && player.getPacketSender().closeSubInterface(OVERLAY_ATMOSPHERE_UID));
-  later(FALL.releaseTicks, () => {
+  for (const [ticks, text] of FALL.boxes) {
+    later(token, ticks, () => {
+      if (!live() || sender.getSubInterfaceAt(CHAT) !== token.chat || sender.isBusyModal()
+          || player.getInterfaceId() === core.Bank.MAIN_INTERFACE_ID) return;
+      StatementDialogue.send(player, text, false);
+      token.chat = sender.getSubInterfaceAt(CHAT);
+      token.shown = true;
+    });
+  }
+  function draw(out) {
+    if (!live() || sender.getSubInterfaceAt(OVERLAY_ATMOSPHERE_UID) !== token.overlay) return;
+    fade(player, out);
+    token.overlay = sender.getSubInterfaceAt(OVERLAY_ATMOSPHERE_UID);
+    token.faded = true;
+  }
+  later(token, FALL.fadeOutTicks, () => draw(true));
+  later(token, FALL.landTicks, () => {
     if (!live()) return;
-    player.setAttribute(ATTR_FALLING, null);
-    player.getPacketSender().sendInterfaceRemoval();
-    player.getMovementQueue().setBlockMovement(false);
+    run.enter(player);
+    token.landed = run.sessionOf(player);
   });
+  later(token, FALL.fadeInTicks, () => draw(false));
+  later(token, FALL.fadeCloseTicks, () => live() && clearFade(sender, token));
+  later(token, FALL.releaseTicks, () => current() && release(player));
+}
+
+function clearFade(sender, token) {
+  if (token.faded && sender.getSubInterfaceAt(OVERLAY_ATMOSPHERE_UID) === token.overlay) {
+    sender.closeSubInterface(OVERLAY_ATMOSPHERE_UID);
+  }
+  token.faded = false;
+}
+
+function release(player) {
+  const token = player.getAttribute(ATTR_FALLING);
+  if (!token) return;
+  player.setAttribute(ATTR_FALLING, null);
+  for (const task of token.tasks) task.stop();
+  const queue = player.getMovementQueue(), sender = player.getPacketSender();
+  if (queue.getBlockMovementGeneration() === token.generation) queue.setBlockMovement(false);
+  clearFade(sender, token);
+  if (token.shown && sender.getSubInterfaceAt(CHAT) === token.chat) sender.closeInterface(token.chat.groupId);
 }
 
 /** Mid-fall nothing teleports the player out: they are in the air over the chasm. */
@@ -198,9 +241,9 @@ function noTeleportMidFall(event) {
  */
 function fallLogout({ player }) {
   if (!falling(player)) return;
-  player.setAttribute(ATTR_FALLING, null);
-  player.getMovementQueue().setBlockMovement(false);
-  if (!run.sessionOf(player)) player.moveTo(new core.Location(JUMP_TILE.x, JUMP_TILE.y, 0));
+  const landed = player.getAttribute(ATTR_FALLING).landed;
+  release(player);
+  if (!landed) player.moveTo(new core.Location(JUMP_TILE.x, JUMP_TILE.y, 0));
 }
 
 /**
@@ -208,16 +251,26 @@ function fallLogout({ player }) {
  * home, and nothing later in the fall may carry them into a run.
  */
 function fallDeath({ player }) {
-  if (!falling(player)) return;
-  player.setAttribute(ATTR_FALLING, null);
-  player.getMovementQueue().setBlockMovement(false);
-  player.getPacketSender().closeSubInterface(OVERLAY_ATMOSPHERE_UID);
+  release(player);
+}
+
+// Shutdown saves without logout. Undo a leap over the pit, but leave a live arena
+// playable if persistence fails and the world continues.
+function shutdown() {
+  for (const player of core.World.getPlayers()) {
+    if (!player) continue;
+    capes.forget({ player });
+    require("./Replies.Inferno").retire({ player });
+    fallLogout({ player });
+    run.checkpoint(player);
+  }
 }
 
 function exitCave({ player }) {
-  if (!run.sessionOf(player)) return false;
+  const session = run.sessionOf(player);
+  if (!session) return false;
   api.sendMultiChatboxPrompt(player, "Really leave?",
-    "Yes - really leave.", leaveNow,
+    "Yes - really leave.", () => { if (session === run.sessionOf(player)) leaveNow(player); },
     "No, I'll stay.", () => {});
   return true;
 }
@@ -230,11 +283,11 @@ function quickExit({ player }) {
 }
 
 function leaveNow(player) {
-  if (run.sessionOf(player)) run.leave(player);
+  if (!gone(player) && !player.getMovementQueue().isMovementBlocked()) run.leave(player);
 }
 
 module.exports = {
   ATTR_SACRIFICED, INFERNO_ENTRANCE,
   init, answerCondition, handOverCape, syncEntrance, routeToChasm, jumpIn, exitCave, quickExit,
-  noTeleportMidFall, fallLogout, fallDeath, fade, FALL, JUMP_TILE,
+  CHAT, OVERLAY_ATMOSPHERE_UID, shutdown, release, noTeleportMidFall, fallLogout, fallDeath, fade, FALL, JUMP_TILE,
 };
