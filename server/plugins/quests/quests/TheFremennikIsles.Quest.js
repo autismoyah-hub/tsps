@@ -961,6 +961,20 @@ module.exports = function registerTheFremennikIslesQuest(api) {
     if (stage === STAGE_DECREE) return play(player, npcId, "jestering-again-reporting-in-talking-to-king-sorvott-again");
     if (stage === STAGE_JESTER_AGAIN) return play(player, npcId, "jestering-again-reporting-in-returning-to-king-sorvott");
     if (stage === STAGE_BEARD_PAID) return play(player, npcId, "jestering-again-after-discussing-the-new-mission-talking-to-king-sorvott");
+    if ((stage === STAGE_WINDOW_TAX || stage === STAGE_WINDOW_PAID) && !hasTaxBag(player)) {
+      // Transcript:The Fremennik Isles, oldid 15314068, distinguishes banking from loss.
+      // A replacement mirrors the running total, just as Check does. Do not reset paid buildings.
+      if (api.core.Bank.owns(player, [...TAX_BAG_IDS])) {
+        return play(player, npcId, "return-to-jatizso-tax-bag-interactions-talking-to-king-sorvott-with-the-tax-bag-in-the-bank");
+      }
+      const replacement = new Item(taxBag(taxAmount(player)), 1);
+      const space = player.getInventory().getAddableAmount(replacement) >= 1;
+      // Select before adding: the replacement itself can occupy the last free slot.
+      const variant = "return-to-jatizso-tax-bag-interactions-reclaiming-tax-bag-if-lost";
+      const shown = startTranscript(api, player, npcId, PAGE, variant, (steps) => steps[space ? 1 : 0].steps, event.npc);
+      if (shown && space) player.getInventory().adds(replacement.getId(), 1);
+      return shown;
+    }
     if (stage === STAGE_WINDOW_PAID) {
       return play(
         player,
@@ -971,13 +985,6 @@ module.exports = function registerTheFremennikIslesQuest(api) {
       );
     }
     if (stage === STAGE_WINDOW_TAX) {
-      if (!hasTaxBag(player)) {
-        if (!isFull(player)) {
-          player.setAttribute(TAX_ATTRIBUTE, 0);
-          player.getInventory().adds(EMPTY_TAX_BAG, 1);
-        }
-        return play(player, npcId, "return-to-jatizso-tax-bag-interactions-reclaiming-tax-bag-if-lost");
-      }
       return play(
         player,
         npcId,
@@ -1626,6 +1633,9 @@ module.exports = function registerTheFremennikIslesQuest(api) {
         setStage(player, STAGE_BRIDGES_REPAIRED);
         return;
       // Tax bag.
+      case "nXQjiN":
+        event.box = { items: [EMPTY_TAX_BAG] };
+        return;
       case "lpQ4Zf":
         player.getInventory().adds(EMPTY_TAX_BAG, 1);
         setStage(player, STAGE_WINDOW_TAX);
