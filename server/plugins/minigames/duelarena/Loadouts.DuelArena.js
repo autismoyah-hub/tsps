@@ -256,15 +256,23 @@ function copyFrom(player, owner, build) {
 }
 
 /** Copy's question (popupoverlay on the screen's popup layer): 1 copies, 0 keeps theirs. */
-function askCopy(player, owner, build, popup, onCopied) {
+function askCopy(player, owner, build, popup, onCopied, current) {
   const sender = player.getPacketSender();
   const target = Common.component(popup);
   sender.sendSubInterface(target, Common.interfaceId(POPUP), 1);
   sender.sendClientScript(POPUP_SCRIPT, Common.message("copyPopup", { name: owner.getDisplayName(), build: buildName(build) }), target);
-  player.setEnteredAmountAction({
+  const mount = sender.getSubInterfaceAt(target);
+  const action = {
     acceptsZero: true,
+    dismiss() {
+      if (player.getEnteredAmountAction() === action) player.setEnteredAmountAction(null);
+      if (mount) sender.closeSubInterfaceMount(mount);
+    },
     execute(answer) {
-      sender.closeInterface(Common.interfaceId(POPUP));
+      if (player.getEnteredAmountAction() !== action) return;
+      const active = sender.getSubInterfaceAt(target) === mount && (!current || current());
+      action.dismiss();
+      if (!active) return;
       if (answer !== 1) {
         player.sendMessage(Common.message("notChanged"));
         return;
@@ -272,7 +280,9 @@ function askCopy(player, owner, build, popup, onCopied) {
       copyFrom(player, owner, build);
       onCopied?.();
     },
-  });
+  };
+  player.setEnteredAmountAction(action);
+  return action;
 }
 
 // ---------------------------------------------------------------- the editors
@@ -338,6 +348,8 @@ function examine(player, id) {
  * in the items list, 1-3 in the spellbook menu. Anything else is a forged packet.
  */
 function validSlot(part, slot) {
+  if (part === "worn") return slot === 1;
+  if (part === "seek" || part === "trash") return slot === -1;
   if (part === "inventory") return Number.isInteger(slot) && slot >= 0 && slot < INVENTORY_SIZE;
   if (part === "items_list") return entry(slot) > 0;
   if (part === "spellbook_menu") return Number.isInteger(slot) && slot >= 1 && slot <= SPELLBOOKS;
@@ -358,8 +370,8 @@ function click(iface, event) {
     examine(player, itemOf(value));
     return true;
   }
-  if (part === "seek") return seek(player, iface, build), true;
   if (!editable(player, iface, build)) return true;
+  if (part === "seek") return seek(player, iface, build), true;
   if (part === "inventory") {
     change(player, iface, build, (value) => {
       if (!value.inventory[slot]) return false;
@@ -391,15 +403,21 @@ function click(iface, event) {
 
 /** Seek: an item search, then the list scrolls to it (captured script 6319). */
 function seek(player, iface, build) {
-  player.setEnteredSyntaxAction({
+  const sender = player.getPacketSender();
+  const group = Common.interfaceId(iface);
+  const mount = sender.getOpenSubInterfaces().find(m => m.groupId === group);
+  const action = {
     search: "item",
     execute: (input) => {
+      if (!editable(player, iface, build) || (mount && sender.getSubInterfaceAt(mount.targetUid) !== mount)) return;
       const id = Number(input);
       if (!Number.isInteger(id) || !valueOf(id)) return;
       player.getPacketSender().sendClientScript(SCROLL_TO_SCRIPT, build, id,
         columnUid(iface, build, "items_list"), Common.component(`${iface}:${build}items_scrollbar`));
     },
-  });
+  };
+  player.setEnteredSyntaxAction(action);
+  editors.get(iface)?.searching?.(player, action);
   player.getPacketSender().sendInterfaceScript(SEEK_SCRIPT, [Common.message("seek"), 0, SEEK_ENUM, 1]);
 }
 

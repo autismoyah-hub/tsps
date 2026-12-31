@@ -1,0 +1,10 @@
+{
+  "item": "Minigames/Emir's Arena (Duel Arena)",
+  "note": "2026-12-31: An unranked duel now checks both players' original screens before accepting a build, editing a load-out or entering the fight. A late copy answer cannot answer a newer amount question, and a called-off shutdown leaves neither acceptance live. The Wiki (Emir's Arena, oldid 15434669) describes choosing an opponent and fighting without rewards. These interruption safeguards are inferred. No normal-world recording verified the interrupted duel. Task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/minigames/duelarena/UnrankedDuel.DuelArena.js",
+    "server/plugins/minigames/duelarena/Loadouts.DuelArena.js",
+    "server/plugins/minigames/duelarena/Common.DuelArena.js",
+    "server/tests/emirs-arena-shutdown.test.cjs"
+  ]
+}
