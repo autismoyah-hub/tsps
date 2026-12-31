@@ -10,6 +10,7 @@ const sessions = new WeakMap();
 const CombatAchievements = require("./tzhaar/CombatAchievements.TzhaarFightCaves");
 const Resurrection = require("./tzhaar/Resurrection.TzhaarFightCaves");
 const Monsters = require("./tzhaar/Monsters.TzhaarFightCaves");
+const Talks = require("./tzhaar/Talks.TzhaarFightCaves");
 const { gone } = require("../world/ScopedTalks");
 const Entering = require("../combat/EnteringInCombat");
 
@@ -187,6 +188,7 @@ function say(player, text, animation, owner) {
     new NpcDialogue(0, NpcIdentifiers.TZHAAR_MEJ_JAL, text, undefined, animation),
     new EndDialogue(1),
   ), owner);
+  Talks.rememberLine(player);
 }
 
 function give(player, itemId, amount) {
