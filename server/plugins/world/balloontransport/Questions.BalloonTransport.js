@@ -2,17 +2,24 @@
 const Common = require("./Common.BalloonTransport");
 const { taken } = require("../Landing");
 const { tileOf } = require("../LastClick");
+const MENU = 219;
 const CHAT = (162 << 16) | 568;
 const questions = new Map();
 const mounts = new WeakSet();
 const amounts = new WeakSet();
 
 /** Even a prompt answered between two ticks, or a move back onto this very tile, ends a trip. */
-function checkpoint(player, amount = null) {
+function checkpoint(player, amount = null, paid = false) {
   const sender = player.getPacketSender();
   const at = tileOf(player), serial = player.getTeleportSerial?.(), starts = player.getTeleportStarts?.();
   const opens = sender.getInterruptibleInterfaceOpens?.(), interfaces = player.getInterfaceOpens?.();
+  const forced = player.getForceMovementGeneration?.() ?? 0;
+  const blocked = player.getMovementQueue?.()?.getBlockMovementGeneration?.() ?? 0;
+  // Paid flights settle in the logout hook, after movement may already have been reset.
   return (logout = false) => (logout || player.isRegistered?.() !== false)
+    && (paid || !player.isLeavingWorld?.())
+    && (player.getForceMovementGeneration?.() ?? 0) === forced
+    && (paid || (player.getMovementQueue?.()?.getBlockMovementGeneration?.() ?? 0) === blocked)
     && !taken(player) && !player.getForceMovement?.() && at.equals(player.getLocation())
     && player.getTeleportSerial?.() === serial && player.getTeleportStarts?.() === starts
     && sender.getInterruptibleInterfaceOpens?.() === opens && player.getInterfaceOpens?.() === interfaces
@@ -74,7 +81,10 @@ function beforeInput(input) {
     const current = player.getEnteredAmountAction();
     if (clickedAmount !== current && (amounts.has(clickedAmount) || amounts.has(current))) input.handled = true;
   }
-  const reply = packet.type === "dialogue_continue" || packet.type === "widget_action";
+  // MultiChatboxPrompt owns queued mount checks for its menus. Still retire an
+  // invalid question before the core can invoke the option callback.
+  const reply = (packet.type === "dialogue_continue" || packet.type === "widget_action")
+    && packet.widgetId >>> 16 !== MENU;
   if (reply && clickedMount !== undefined && (box || mounts.has(clickedMount))) {
     const current = sender.getSubInterfaceAt(CHAT);
     if (clickedMount !== current && (mounts.has(clickedMount)
@@ -90,7 +100,7 @@ function beforeInput(input) {
 /** Let the transcript advance once, then pin the next line before another queued reply. */
 function continueTalk(event) {
   const { player, groupId } = event, box = questions.get(player);
-  if (!box?.transcript || groupId !== box.mount?.groupId) return;
+  if (groupId === MENU || !box?.transcript || groupId !== box.mount?.groupId) return;
   event.handled = true;
   if (event.clickedMount !== undefined && event.clickedMount !== box.mount) return;
   if (!box.current()) return endQuestion(player, box);
