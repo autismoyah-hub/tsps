@@ -313,7 +313,10 @@ function chatboxGroup(p) {
 
 /** "Click here to continue" on the chatbox dialogue shown now. */
 function continueDialogue(p) {
-  return { type: "dialogue_continue", widgetId: chatboxGroup(p) << 16, childIndex: -1 };
+  const group = chatboxGroup(p);
+  // NPC and player lines use component 5, message boxes use 4, and the item box uses its first button.
+  const child = group === 231 || group === 217 ? 5 : group === 229 ? 4 : 0;
+  return { type: "dialogue_continue", widgetId: (group << 16) | child, childIndex: group === 193 ? 0 : -1 };
 }
 
 // The skillmulti production list (group 270): item i is child 15 + i, and a click sends the chosen
