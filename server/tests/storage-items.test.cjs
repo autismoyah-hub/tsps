@@ -851,3 +851,65 @@ test("with Hotfoot's boots, an open Knapsack's room is judged on the cooked fish
   gather(roomy, Items.TUNA, 2);
   assert.equal(room(roomy, Items.RAW_TUNA), true, "cooked tuna held: room for more of it");
 });
+
+for (const initial of [1, 3]) test("audit reversible pouch debit from " + initial, () => {
+  const player = createPlayer([new Item(Items.LARGE_FUR_POUCH, 1)]);
+  const goat = Items.WYRMSCRAIG_GOAT_FUR, fox = Items.FOX_FUR;
+  const key = "storage-items:fur-pouch";
+  player.setAttribute(key, [[goat, initial], [fox, 1]]);
+  const request = { player, itemId: goat, taken: 0, amount: 2, undo: [] };
+  Storage.answerTake(request);
+  assert.equal(request.taken, Math.min(2, initial));
+  const [undo] = request.undo;
+  undo();
+  assert.deepEqual(player.getAttribute(key), [[goat, initial], [fox, 1]]);
+  undo();
+  assert.deepEqual(player.getAttribute(key), [[goat, initial], [fox, 1]]);
+});
+
+test("audit reserved room is released exactly once on commit", () => {
+  const player = createPlayer([new Item(Items.LARGE_FUR_POUCH, 1)]);
+  const goat = Items.WYRMSCRAIG_GOAT_FUR, fox = Items.FOX_FUR, pouch = family("fur-pouch");
+  player.setAttribute("storage-items:fur-pouch", [[goat, 1]]);
+  const next = { player, itemId: goat, taken: 0, amount: 1, undo: [] };
+  Storage.answerTake(next);
+  assert.equal(Storage.store(player, { ...pouch }, fox, 28), 27);
+  next.undo[0].commit();
+  next.undo[0]();
+  assert.equal(Storage.store(player, pouch, fox, 1), 1);
+  assert.equal(Storage.total(player, pouch), 28);
+});
+
+test("audit decimal fur rows survive a debit", () => {
+  const player = createPlayer([new Item(Items.LARGE_FUR_POUCH, 1)]);
+  const key = "storage-items:fur-pouch", pouch = family("fur-pouch");
+  player.setAttribute(key, [[String(Items.FOX_FUR), "1"], [Items.WYRMSCRAIG_GOAT_FUR, 1]]);
+  assert.equal(Storage.amountOf(player, pouch, Items.FOX_FUR), 1);
+  Storage.take(player, pouch, Items.WYRMSCRAIG_GOAT_FUR, 1);
+  assert.deepEqual(player.getAttribute(key), [[Items.FOX_FUR, 1]]);
+});
+
+test("audit decimal gem rows survive a deposit", () => {
+  const player = createPlayer([new Item(Items.GEM_BAG_2, 1)]), bag = family("gem-bag");
+  for (const other of [[], [[Items.UNCUT_RUBY, 1]]]) {
+    player.setAttribute("storage-items:gem-bag", [[String(Items.UNCUT_SAPPHIRE), "2"], ...other]);
+    assert.equal(Storage.amountOf(player, bag, Items.UNCUT_SAPPHIRE), 2);
+    Storage.store(player, bag, Items.UNCUT_EMERALD, 1);
+    assert.deepEqual(player.getAttribute("storage-items:gem-bag"), [[Items.UNCUT_SAPPHIRE, 2], ...other, [Items.UNCUT_EMERALD, 1]]);
+  }
+});
+
+test("audit invalid balances keep Check numeric", () => {
+  const bag = new Item(Items.GEM_BAG_2, 1), player = createPlayer([bag, new Item(Items.LARGE_FUR_POUCH, 1)]);
+  player.setAttribute("storage-items:gem-bag", [[Items.UNCUT_SAPPHIRE, 0]]);
+  option(player, bag, "Check");
+  assert.match(player.messages.join(" "), /Sapphires: 0/);
+  assert.doesNotMatch(player.messages.join(" "), /null/);
+  for (const value of ["", " 1", "01", true, null, {}, 1.5, -1, "9007199254740992"]) {
+    player.setAttribute("storage-items:fur-pouch", [[Items.FOX_FUR, value], [value, 1]]);
+    const request = { player, itemId: Items.FOX_FUR, amount: 0 };
+    Storage.answerAmount(request);
+    assert.equal(request.answered, undefined);
+    assert.equal(Storage.amountOf(player, family("fur-pouch"), Items.FOX_FUR), 0);
+  }
+});

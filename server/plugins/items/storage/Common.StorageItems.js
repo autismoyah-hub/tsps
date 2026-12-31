@@ -29,9 +29,9 @@ function lineAfter(request, send) {
 function sendAfter(list) {
   for (const send of list?.splice(0) ?? []) send();
 }
-/** `storage:amount` `{ player, itemId, amount, use? }`: adds what a carried container lets the player use. */
+/** `storage:amount` `{ player, itemId, amount, use? }`: sets answered after counting all usable containers. */
 const AMOUNT_EVENT = "storage:amount";
-/** `storage:take` `{ player, itemId, amount, taken, use? }`: takes up to `amount` from carried containers. */
+/** `storage:take` `{ player, itemId, amount, taken, use?, undo? }`: optionally collect undo callbacks for a synchronous payment. */
 const TAKE_EVENT = "storage:take";
 /** `storage:empty-to-bank` `{ player, key, moved, left }`: a carried or worn container of family `key` empties into the bank. */
 const BANK_EMPTY_EVENT = "storage:empty-to-bank";
@@ -165,13 +165,17 @@ function owns(player, family) {
 
 // ------------------------------------------------------------------ contents
 
+function savedNumber(value) {
+  return typeof value === "string" && /^(?:0|[1-9]\d*)$/.test(value) ? Number(value) : value;
+}
+
 /** The family's contents, `[{ id, amount }]` in the order they went in. */
-function contents(player, family) {
-  const saved = player.getAttribute(attributeOf(family));
+function contents(player, family, saved = player.getAttribute(attributeOf(family))) {
   if (!Array.isArray(saved)) return [];
   return saved
-    .map(([id, amount]) => ({ id: Number(id), amount: Number(amount) }))
-    .filter(({ id, amount }) => Number.isInteger(id) && id >= 0 && Number.isInteger(amount) && amount > 0);
+    .filter(row => Array.isArray(row) && row.length === 2)
+    .map(([id, amount]) => ({ id: savedNumber(id), amount: savedNumber(amount) }))
+    .filter(({ id, amount }) => Number.isSafeInteger(id) && id > 0 && Number.isSafeInteger(amount) && amount > 0);
 }
 
 function setContents(player, family, next) {
@@ -185,28 +189,68 @@ function total(player, family) {
 }
 
 function amountOf(player, family, id) {
-  return contents(player, family).find((entry) => entry.id === id)?.amount ?? 0;
+  return contents(player, family).find(entry => entry.id === id)?.amount ?? 0;
+}
+
+// A reversible take leaves its units out of balances but in capacity checks.
+// Use the family's own capacity rules (some families limit each item separately).
+const reservations = new WeakMap();
+
+function room(player, family, id, current = contents(player, family)) {
+  const pending = reservations.get(player)?.get(family.key);
+  if (!pending?.size) return family.room(player, id, current);
+  const held = current.map(entry => ({ ...entry }));
+  for (const debit of pending) {
+    const row = held.find(entry => entry.id === debit.id);
+    if (row) row.amount += debit.amount;
+    else held.push({ ...debit });
+  }
+  return family.room(player, id, held);
+}
+
+function reserve(player, family, id, amount, index) {
+  if (!reservations.has(player)) reservations.set(player, new Map());
+  const families = reservations.get(player);
+  if (!families.has(family.key)) families.set(family.key, new Set());
+  const pending = families.get(family.key);
+  const debit = { id, amount };
+  pending.add(debit);
+  function undo() {
+    if (!pending.delete(debit)) return;
+    const rows = contents(player, family);
+    const row = rows.find(entry => entry.id === id);
+    if (row) row.amount += amount;
+    else rows.splice(index, 0, debit);
+    setContents(player, family, rows);
+  }
+  undo.commit = () => pending.delete(debit);
+  return undo;
 }
 
 /** Adds up to `amount` of `id`; returns how many went in. */
 function store(player, family, id, amount) {
   if (!family.accepts(id)) return 0;
   const current = contents(player, family);
-  const moved = Math.min(Math.floor(amount), family.room(player, id, current));
+  const moved = Math.min(Math.floor(amount), room(player, family, id, current));
   if (!(moved > 0)) return 0;
+  credit(player, family, id, moved, current);
+  return moved;
+}
+
+function credit(player, family, id, moved, current) {
   const entry = current.find((held) => held.id === id);
   if (entry) entry.amount += moved;
   else current.push({ id, amount: moved });
   setContents(player, family, current);
-  return moved;
 }
 
 /** Removes up to `amount` of `id`; returns how many came out. */
-function take(player, family, id, amount) {
+function take(player, family, id, amount, undo) {
   const current = contents(player, family);
   const entry = current.find((held) => held.id === id);
   const taken = Math.min(Math.floor(amount), entry?.amount ?? 0);
   if (!(taken > 0)) return 0;
+  if (undo) undo.push(reserve(player, family, id, taken, current.indexOf(entry)));
   entry.amount -= taken;
   setContents(player, family, current);
   return taken;
@@ -322,7 +366,7 @@ function pickupInto(event, choose) {
   if (pickupItems.has(groundItem) || pickupPlayers.has(player)) { event.handled = true; return; }
   if (item.getMeta() != null || item.getAmount() !== 1) return;
   const target = choose(player, item.getId());
-  if (!target || target.family.room(player, item.getId(), contents(player, target.family)) < 1) return;
+  if (!target || room(player, target.family, item.getId()) < 1) return;
   const { family, message } = target;
   const manager = core.ItemOnGroundManager;
   const itemId = item.getId(), position = groundItem.getPosition().clone(), owner = groundItem.getOwner();
@@ -342,7 +386,7 @@ function pickupInto(event, choose) {
       || groundItem.getItem() !== item || item.getId() !== itemId || item.getAmount() !== 1 || item.getMeta() != null
       || !groundItem.getPosition().equals(position) || groundItem.getOwner() !== owner
       || groundItem.getPrivateArea() !== area || groundItem.getState() !== state
-      || !hasOpen(player, family) || family.room(player, itemId, contents(player, family)) < 1) return;
+      || !hasOpen(player, family) || room(player, family, itemId) < 1) return;
     // Through the export, so a test can make the store fail (tests/gem-bag-pickup.test.cjs).
     if (module.exports.store(player, family, itemId, 1) !== 1) return;
     manager.deregister(groundItem);
@@ -364,7 +408,7 @@ function answerRoom(event) {
   if (event.room || event.containers === false) return;
   for (const family of FAMILIES.values()) {
     if (!family.gathers?.(event.player, event) || !family.accepts(event.itemId)) continue;
-    if (family.room(event.player, event.itemId, contents(event.player, family)) > 0) {
+    if (room(event.player, family, event.itemId) > 0) {
       event.room = true;
       return;
     }
@@ -393,7 +437,15 @@ function usableFamilies(request) {
 
 /** `storage:amount`: what carried containers add to the inventory's count. */
 function answerAmount(event) {
-  for (const family of usableFamilies(event)) event.amount += amountOf(event.player, family, event.itemId);
+  let amount = 0;
+  for (const family of usableFamilies(event)) {
+    const saved = event.player.getAttribute(attributeOf(family));
+    const rows = contents(event.player, family, saved);
+    if (saved != null && (!Array.isArray(saved) || (saved.length && !rows.length))) return;
+    amount += rows.find(entry => entry.id === event.itemId)?.amount ?? 0;
+  }
+  event.amount += amount;
+  event.answered = true;
 }
 
 /** `storage:take`: carried containers give up what the inventory was short of. */
@@ -401,7 +453,8 @@ function answerTake(event) {
   for (const family of usableFamilies(event)) {
     const left = event.amount - event.taken;
     if (left <= 0) return;
-    event.taken += take(event.player, family, event.itemId, left);
+    const { player, itemId } = event;
+    event.taken += take(player, family, itemId, left, event.undo);
   }
 }
 
