@@ -1,0 +1,15 @@
+{
+  "item": "Minigames/Mage Training Arena",
+  "note": "2026-12-31, branch fix/mage-training-arena-rsprox-parity: A queued Rewards Guardian button no longer selects or buys in a reopened shop. Movement, death, logout and server shutdown retire the choice. Verified by server/tests/mage-training-arena-rewards.test.cjs. Task statuses unchanged.",
+  "parity": {
+    "aspects": [
+      {
+        "id": "objectives-scoring-and-rewards",
+        "notes": "Rewards Guardian (Mage Training Arena) oldid 15370800 places the trade upstairs. Exact shop lifetime and rejection of interrupted clicks are TSPS safeguards.",
+        "uncovered": [
+          "A normal-world trade, including closure and reopening, is still needed."
+        ]
+      }
+    ]
+  }
+}

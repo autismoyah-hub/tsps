@@ -12,6 +12,7 @@
  *   who has none;
  * - until the Entrance Guardian has given the player a hat, the guardian sends them to him.
  */
+const { gone } = require("../../world/ScopedTalks");
 const Common = require("./Common.MageTrainingArena");
 
 const { PEACHES_UNLOCKED_ATTRIBUTE } = Common;
@@ -51,14 +52,31 @@ function sendPoints(player) {
   for (const [type, varp] of Object.entries(Common.data.shop.pointVarps)) sender.sendConfig(varp, Common.points(player, type));
 }
 
+// The Rewards Guardian trades upstairs (Wiki revision 15370800). Remember
+// the tile where the interaction arrived, including after a walk to the NPC.
+function available(player) {
+  return !gone(player) && !player.isLeavingWorld?.() && !Common.core.Server?.isShuttingDown()
+    && player.getAttribute(Common.HAT_GIVEN_ATTRIBUTE) === true
+    && Common.HALL_INTERIOR.some((box) => Common.inBox(player.getLocation(), box, [1]));
+}
+
 function open(player) {
+  if (!available(player)) return;
   const { interfaces, components, varbits } = Common.ids;
-  choices.set(player, { slot: -1, quantity: 1 });
   sendPoints(player);
   const sender = player.getPacketSender();
   sender.sendConfig(Common.data.shop.quantityVarp, 1);
   sender.sendVarbit(varbits.shopSelection, NOTHING_SELECTED);
-  sender.sendSubInterface(MAIN_MODAL, interfaces.shop, MODAL);
+  const mount = sender.mountSubInterface(MAIN_MODAL, interfaces.shop, MODAL);
+  if (sender.getSubInterfaceAt(MAIN_MODAL) !== mount) return;
+  const queue = player.getMovementQueue?.();
+  choices.set(player, {
+    mount, slot: -1, quantity: 1, tile: player.getLocation().clone(),
+    serial: player.getTeleportSerial?.(), starts: player.getTeleportStarts?.(),
+    force: player.getForceMovementGeneration?.(), block: queue?.getBlockMovementGeneration?.(),
+    step: queue?.getLastMoveCycle?.(), windows: sender.getInterruptibleInterfaceOpens?.(),
+    busy: sender.getBusyWrites?.(),
+  });
   sender.sendInterfaceFlagsRange(components.shopRewards, 0, stock().length - 1, SELECT_OP | EXAMINE_OP);
 }
 
@@ -92,24 +110,55 @@ function tradeWith({ player, npc }) {
 
 // --- The interface
 
-function shopOpen(player) {
-  return player.getPacketSender().isSubInterfaceOpen?.(Common.ids.interfaces.shop) === true;
+function forget({ player }) {
+  const choice = choices.get(player);
+  if (!choice) return;
+  choices.delete(player);
+  player.getPacketSender().closeSubInterfaceMount(choice.mount);
+}
+
+function shutdown() {
+  for (const player of choices.keys()) forget({ player });
+}
+
+function current(player) {
+  const choice = choices.get(player);
+  if (!choice) return null;
+  const sender = player.getPacketSender();
+  const queue = player.getMovementQueue?.();
+  if (sender.getSubInterfaceAt(MAIN_MODAL) === choice.mount && available(player)
+      && choice.tile.equals(player.getLocation()) && !queue?.size()
+      && choice.serial === player.getTeleportSerial?.() && choice.starts === player.getTeleportStarts?.()
+      && choice.force === player.getForceMovementGeneration?.() && choice.block === queue?.getBlockMovementGeneration?.()
+      && choice.step === queue?.getLastMoveCycle?.() && choice.windows === sender.getInterruptibleInterfaceOpens?.()
+      && choice.busy === sender.getBusyWrites?.() && !sender.hasInputPrompt?.()) return choice;
+  forget({ player });
+  return null;
+}
+
+// A queued button belongs to the shop the player saw, including a click
+// queued with no shop up. A stale click must leave the new choice alone.
+function clicked({ player, clickedMount, action, opId }, expected = 1) {
+  const choice = choices.get(player);
+  if ((opId ?? action ?? 1) !== expected || (clickedMount !== undefined && clickedMount !== choice?.mount)) return null;
+  return current(player);
 }
 
 /** The client draws the chosen reward from the selection varbit, and resets the quantity to 1. */
-function select({ player, slot }) {
-  if (!shopOpen(player) || !Number.isInteger(slot) || slot < 0 || slot >= stock().length) return true;
-  choices.set(player, { slot, quantity: 1 });
+function select(event) {
+  const { player, slot } = event;
+  const choice = clicked(event);
+  if (!choice || !Number.isInteger(slot) || slot < 0 || slot >= stock().length) return true;
+  choice.slot = slot;
+  choice.quantity = 1;
   player.getPacketSender().sendVarbit(Common.ids.varbits.shopSelection, slot);
   return true;
 }
 
 function quantity(amount) {
-  return ({ player }) => {
-    if (!shopOpen(player)) return true;
-    const choice = choices.get(player) ?? { slot: -1, quantity: 1 };
-    choice.quantity = amount;
-    choices.set(player, choice);
+  return function setQuantity(event) {
+    const choice = clicked(event);
+    if (choice) choice.quantity = amount;
     return true;
   };
 }
@@ -215,14 +264,16 @@ function buy(player, slot, requested) {
   return amount;
 }
 
-function confirm({ player }) {
-  const choice = choices.get(player);
-  if (!choice || !shopOpen(player)) return true;
-  buy(player, choice.slot, choice.quantity);
+function confirm(event) {
+  const choice = clicked(event);
+  if (choice) buy(event.player, choice.slot, choice.quantity);
   return true;
 }
 
-function examine({ player, slot }) {
+function examine(event) {
+  if (!clicked(event, 2)) return true;
+  const { player, slot } = event;
+  if (!Number.isInteger(slot)) return true;
   const itemId = stock()[slot];
   if (!Number.isInteger(itemId)) return true;
   player.sendMessage(Common.core.ItemDefinition.forId(itemId).getExamine?.() ?? Common.core.ItemDefinition.forId(itemId).getName());
@@ -246,8 +297,8 @@ function setPoints({ player, parts }) {
   player.sendMessage(`You now have ${Common.points(player, type)} ${type} Pizazz Points.`);
 }
 
-function forget({ player }) {
-  choices.delete(player);
+function checkShop({ player }) {
+  current(player);
 }
 
 function attach(api) {
@@ -261,11 +312,14 @@ function attach(api) {
   api.onInterfaceActionButton(components.shopMake5, quantity(5));
   api.onInterfaceActionButton(components.shopMake10, quantity(10));
   api.onInterfaceActionButton(components.shopMakeAll, quantity(Common.data.shop.mostAtOnce));
+  api.onCustomEvent("interface:closed", checkShop);
+  api.onPlayerDeath(forget);
   api.onPlayerLogout(forget);
+  api.onServerShutdown(shutdown);
   api.registerCommand("pizazz", setPoints, api.core.PlayerRights.DEVELOPER, "Set Mage Training Arena points: ::pizazz <type> <amount>");
 }
 
 module.exports = {
-  attach, stock, price, previousWand, open, variant, action, tradeWith, select, quantity, affordable, buy, confirm,
+  attach, current, forget, stock, price, previousWand, open, variant, action, tradeWith, select, quantity, affordable, buy, confirm,
   rewardClicked, setPoints, choices, NO_HAT_VARIANT,
 };

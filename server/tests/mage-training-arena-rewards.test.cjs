@@ -123,3 +123,87 @@ test('a maze display opened before hall departure stays up until the maze ends',
   Telekinetic.removeSession(player);
   assert.equal(player.getPacketSender().isSubInterfaceOpen(Common.data.telekinetic.interface), false);
 });
+
+const mainModal = (161 << 16) | 16;
+
+function shopFixture(t) {
+  const Rewards = require('../plugins/minigames/magetrainingarena/Rewards.MageTrainingArena');
+  const { ClientConnection } = require('../dist/net/NetworkBuilder');
+  const client = new ClientConnection({ kind: 'test', remoteAddress: '127.0.0.1', isOpen: () => true,
+    send: () => true, close() {}, onData() {}, onError() {}, onClose() {} });
+  const player = playerAt(t, [3363, 3317, 1]);
+  client.player = player;
+  player.setAttribute(Common.HAT_GIVEN_ATTRIBUTE, true);
+  for (const type of Common.POINT_TYPES) Common.addPoints(player, type, 1000);
+  const sender = player.getPacketSender();
+  const open = () => {
+    PM.emitCustomEvent('npc-dialogue:action', { player, npcId: Common.ids.npcs.rewardsGuardian, action: 'open_interface' });
+    assert.equal(sender.getSubInterfaceAt(mainModal)?.groupId, Common.ids.interfaces.shop);
+  };
+  const queue = (key, itemId, buttonNum = 1) => {
+    const widgetId = Common.ids.components[key];
+    return client.dispatch([{ type: 'widget_action', widgetId, groupId: widgetId >>> 16,
+      childId: widgetId & 65535, buttonNum, slot: itemId ? Rewards.stock().indexOf(itemId) : -1, itemId: -1 }]);
+  };
+  const flush = () => client.processTurnPackets();
+  const click = async (...args) => { await queue(...args); flush(); };
+  const points = () => Common.POINT_TYPES.map((type) => Common.points(player, type));
+  return { player, sender, open, queue, flush, click, points, Rewards };
+}
+
+test('queued reward selection, quantity and confirm belong to the shop clicked', async (t) => {
+  const { player, sender, open, queue, flush, click, points, Rewards } = shopFixture(t);
+  const { death, blood } = Common.ids.items;
+  const before = points();
+  for (const args of [['shopRewards', blood], ['shopMake10'], ['shopConfirm']]) {
+    open();
+    await click('shopRewards', blood);
+    await queue(...args);
+    sender.closeSubInterface(mainModal);
+    open();
+    Rewards.select({ player, slot: Rewards.stock().indexOf(death) });
+    flush();
+    assert.deepEqual(points(), before);
+    assert.equal(Rewards.choices.get(player).slot, Rewards.stock().indexOf(death));
+    assert.equal(Rewards.choices.get(player).quantity, 1);
+  }
+  await click('shopRewards', blood, 3);
+  await click('shopMake5');
+  await click('shopConfirm');
+  assert.equal(player.getInventory().getAmount(death), 5);
+  assert.equal(player.getInventory().getAmount(blood), 0);
+  assert.deepEqual(points(), Common.POINT_TYPES.map((type, i) => before[i] - 5 * Rewards.price(death)[type]));
+  assert.deepEqual(errors, []);
+});
+
+test('a replacement window, displacement, death or shutdown retires a purchase and permits a fresh trade', async (t) => {
+  const { player, sender, open, queue, flush, click, points, Rewards } = shopFixture(t);
+  const before = points();
+  const tile = player.getLocation().clone();
+  const id = Common.ids.items.death;
+  for (const interrupt of [
+    () => sender.mountSubInterface(mainModal, Common.ids.interfaces.shop, 0),
+    () => sender.mountSubInterface(mainModal, core.Bank.MAIN_INTERFACE_ID, 0),
+    () => player.setLocation(tile.transform(1, 0)),
+    () => player.getSkillManager().setCurrentLevel(core.Skill.HITPOINTS, 0, false),
+    () => PM.emitServerShutdown({}),
+    () => PM.emitPlayerLogout({ player, username: player.getUsername() }),
+  ]) {
+    open();
+    await click('shopRewards', id);
+    await queue('shopConfirm');
+    const replacement = interrupt();
+    core.AreaManager.process(player);
+    flush();
+    assert.deepEqual(points(), before);
+    assert.equal(Rewards.choices.has(player), false);
+    if (replacement?.targetUid === mainModal) assert.equal(sender.getSubInterfaceAt(mainModal), replacement);
+    player.setLocation(tile.clone());
+    player.getSkillManager().setCurrentLevel(core.Skill.HITPOINTS, 10, false);
+  }
+  open();
+  await click('shopRewards', id);
+  await click('shopConfirm');
+  assert.equal(player.getInventory().getAmount(id), 1);
+  assert.deepEqual(errors, []);
+});
