@@ -26,8 +26,9 @@ share the public tiles without sharing construction progress. No new map objects
 or interface framework replaces the cache's station multilocs.
 
 From the golem's front, Insert-core consumes one sunstone core and one of the
-fourteen Wiki-listed furs, taking carried inventory fur before a carried fur
-pouch. Tatty furs cannot be used. Completion grants 1,560 plus the selected fur's
+fourteen Wiki-listed furs. It uses an eligible fur from a carried fur pouch
+before loose inventory fur, choosing the highest Crafting XP bonus within that
+source. Tatty furs cannot be used. Completion grants 1,560 plus the selected fur's
 Crafting XP, subject to the world's normal multiplier, and no Hunter XP. A gem
 enters an open gem bag when it has room; otherwise the gift is placed on the
 ground. The gift is a Jeweller's chisel with probability 1/300, otherwise a gem
