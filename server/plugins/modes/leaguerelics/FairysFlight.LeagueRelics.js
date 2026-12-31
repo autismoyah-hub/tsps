@@ -69,14 +69,14 @@ function trees(player) {
   Common.api.emitCustomEvent("spirit-trees:menu", {
     player,
     relic: {
-      choose: ({ name, to }) => {
+      choose: ({ name, to, canLand }) => {
         if (!Array.isArray(to)) {
           player.sendMessage(Common.message("spiritTreeUnavailable"));
           return;
         }
         const location = new Common.core.Location(to[0], to[1], to[2] ?? 0);
         Teleports.go(player, KEY, { label: name, location, wildernessLevel: SPIRIT_TREE_WILDERNESS_LEVEL },
-          { cast: mushroomCast(), onArrival: arrivedAt(player, name) });
+          { cast: mushroomCast(), canLand, onArrival: arrivedAt(player, name) });
       },
     },
   });
