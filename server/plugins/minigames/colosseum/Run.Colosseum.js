@@ -18,6 +18,7 @@
  * screen return together three ticks after the wave, with prayers turned off.
  */
 
+const Visits = require("./Visits.Colosseum");
 const Shared = require("./Shared.Colosseum");
 const Waves = require("./Waves.Colosseum");
 const Enemies = require("./Enemies.Colosseum");
@@ -257,6 +258,7 @@ class ColosseumRun {
     this.faded = false;
     /** The first visit's establishing shot holds the camera (Sol.shot; released by the jump or end()). */
     this.solShot = false;
+    this.busyWrites = player.getPacketSender().getBusyWrites?.();
     runs.set(player, this);
   }
 
@@ -308,7 +310,8 @@ class ColosseumRun {
         this.minimus.forceChat("Let me know when you want to begin.");
         Shared.npcSay(player, "Minimus", "Let me know when you want to begin.");
       }
-      player.getPacketSender().setBusyModal(false);
+      const sender = player.getPacketSender();
+      if (sender.getBusyWrites?.() === this.busyWrites) sender.setBusyModal(false);
     });
     this.timer = Shared.repeat(this, 1, () => this.tick());
     // An Echo run skips the waves and the modifiers: the fight begins as the arrival ends, as a confirmed wave does.
@@ -416,7 +419,7 @@ class ColosseumRun {
     // The automatic return never re-sends an open screen; a Start-wave click does: the client may
     // have closed its copy (the X) before the server heard, and a click on Minimus must always
     // put the screen back.
-    if (automatic && player.getInterfaceId() === Shared.INTERFACE.INTERMISSION) return;
+    if (automatic && player.getInterfaceId() >= 0) return;
     const sender = player.getPacketSender();
     const nextWave = this.wave + 1;
     if (this.offerWave !== nextWave) {
@@ -430,6 +433,7 @@ class ColosseumRun {
     OFFER_VARPS.forEach((varp, index) => sender.sendConfig(varp, this.offered[index] ?? 0));
     const values = Rewards.intermission(this);
     sender.sendInterface(Shared.INTERFACE.INTERMISSION);
+    const visit = Visits.screen(this, Shared.INTERFACE.INTERMISSION);
     // Waves done, offer, loot values, and the bitmask of modifiers already taken.
     sender.sendClientScript(Shared.SCRIPT.INTERMISSION_INIT, this.wave, ...this.offered, ...values, this.modifiers.activeMask());
     for (const [component, from, to] of INTERMISSION_EVENTS) {
@@ -453,12 +457,14 @@ class ColosseumRun {
     this.intermissionBusyTask = null;
     if (automatic) {
       sender.setBusyModal(true);
+      visit.busy = this.busyWrites = sender.getBusyWrites?.();
       return;
     }
     this.intermissionBusyTask = Shared.later(this, 1, () => {
       this.intermissionBusyTask = null;
-      if (this.stage === "intermission" && !this.dying && player.getInterfaceId() === Shared.INTERFACE.INTERMISSION) {
+      if (this.stage === "intermission" && Visits.current(this, Shared.INTERFACE.INTERMISSION, visit)) {
         sender.setBusyModal(true);
+        visit.busy = this.busyWrites = sender.getBusyWrites?.();
       }
     });
   }
@@ -466,9 +472,7 @@ class ColosseumRun {
   closeIntermission() {
     this.intermissionBusyTask?.stop();
     this.intermissionBusyTask = null;
-    if (this.player.getInterfaceId() === Shared.INTERFACE.INTERMISSION) {
-      this.player.getPacketSender().sendInterfaceRemoval();
-    }
+    Visits.close(this, Shared.INTERFACE.INTERMISSION);
   }
 
   /**
@@ -527,7 +531,7 @@ class ColosseumRun {
     this.waveDamage = 0;
     const sender = player.getPacketSender();
     if (wave > sender.getVarbit(Shared.VARBIT.HIGHEST_WAVE)) sender.sendVarbit(Shared.VARBIT.HIGHEST_WAVE, wave);
-    sender.setBusyModal(false);
+    if (sender.getBusyWrites?.() === this.busyWrites) sender.setBusyModal(false);
     sender.sendConfig(Shared.VARP.WAVE_START_TIME, this.waveStart).sendConfig(Shared.VARP.WAVE_DAMAGE_TAKEN, 0);
     // Capture: the track is re-sent at every wave start (wave 1 without fades, the rest fading out
     // and in), and wave 12 is announced by its own line instead of "Wave: 12". playSong keeps the
@@ -696,6 +700,7 @@ class ColosseumRun {
       Shared.core().PrayerHandler.deactivatePrayers(this.player, false);
       // RSProx 237/01150 t12189: busy precedes the automatic return.
       this.player.getPacketSender().sendVarbit(ALL_PRAYERS_ACTIVE, 0).setBusyModal(true);
+      this.busyWrites = this.player.getPacketSender().getBusyWrites?.();
       if (!this.minimus) this.spawnMinimus(this.minimusTileNearPlayer());
       this.openIntermission({ automatic: true });
     });
@@ -795,17 +800,21 @@ class ColosseumRun {
     if (this.stage !== "intermission" && this.stage !== "finished") return;
     this.closeIntermission();
     const player = this.player;
+    const alive = Visits.checkpoint(player), stage = this.stage, wave = this.wave;
+    const pending = () => alive() && runOf(player) === this && this.stage === stage && this.wave === wave && !this.dying;
     if (this.stage === "finished" || (this.stage === "intermission" && this.wave === 0)) {
-      Shared.options(player, "Are you sure you wish to leave?", "Yes.", () => this.end("left"), "No.", () => {});
+      Shared.options(player, pending, "Are you sure you wish to leave?", "Yes.", () => pending() && this.end("left"), "No.", () => {});
       return;
     }
+    const owner = {};
     const { DialogueChainBuilder, NpcDialogue, ActionDialogue } = Shared.core();
     player.getDialogueManager().startDialogues(new DialogueChainBuilder().add(
       new NpcDialogue(0, Shared.NPC.MINIMUS_ARENA, "Leaving now will forfeit your run, with you only being rewarded the items you have earned so far."),
       new ActionDialogue(1, {
-        execute: () => Shared.options(player, "Are you sure you wish to leave early?", "Yes.", () => this.finish(), "No.", () => {}),
+        execute: () => pending() && Shared.options(player, pending, "Are you sure you wish to leave early?", "Yes.", () => pending() && this.finish(), "No.", () => {}),
       }),
-    ));
+    ), owner);
+    Visits.dialogue(player, owner, pending);
   }
 
   /**
@@ -817,7 +826,10 @@ class ColosseumRun {
     if (this.stage === "ended") return;
     this.stage = "ended";
     this.closeIntermission();
+    Rewards.closeChest(this);
+    Visits.forget(this);
     this.timer?.stop?.();
+    Shared.core().TaskManager.cancelTasks(this);
     runs.delete(this.player);
     EchoSol.release(this);
     const player = this.player;
@@ -838,7 +850,8 @@ class ColosseumRun {
     // Every recorded way out hides the boss bar's hp and empties its container (2249) on the exit
     // tick, with or without a bar up: deaths at 231/911282 t3791 and t7285 (the teleport tick), the
     // leave at 243/930008 t5403 (the confirm) and t5405 (the teleport).
-    Shared.api().emitCustomEvent("boss-hud:reset", { player });
+    const scope = {};
+    Shared.api().emitCustomEvent("boss-hud:reset", { player, scope });
     Effects.ended(this);
     this.removeMinimus();
     if (this.sol) Shared.api().removeNpc(this.sol);
@@ -848,9 +861,9 @@ class ColosseumRun {
     // A run can end while it holds the player: the entrance walk's busy lock, or the Sol landing's
     // busy lock and black fade. They are released here so a teleport out cannot leave the player
     // unable to walk (the busy modal gates walk clicks) or looking at a black screen.
-    sender.setBusyModal(false);
+    if (sender.getBusyWrites?.() === this.busyWrites) sender.setBusyModal(false);
     if (this.faded) {
-      Shared.fade(player, false);
+      Shared.fade(player, false, this.fadeMount);
       this.faded = false;
     }
     // The cutscene can end mid-flight (a death, a logout): the minimap comes back with the run.
@@ -868,9 +881,11 @@ class ColosseumRun {
       // instance left, the music area re-resolves to the building's own track (782); marking it
       // as playing keeps the engine quiet until the teleport.
       if (!Shared.ownSong(player)) player.getSession?.()?.setCurrentMusicTrack?.(Shared.MUSIC.COLOSSEUM);
+      const alive = Visits.checkpoint(player);
       Shared.fadeMove(player, () => {
+        if (!alive() || runOf(player)) return;
         player.moveTo(Shared.loc(Shared.LOBBY_RESPAWN));
-        Shared.api().emitCustomEvent("boss-hud:reset", { player });
+        Shared.api().emitCustomEvent("boss-hud:reset", { player, scope });
         Shared.sound(player, Shared.SOUND.MODIFIER_GLORY);
         // Capture (R1 5407): civitas_illa_fortis_2 (811) three times on the way out - once
         // without fades, then twice fading out and in - and nothing else (no 782, no 787).
@@ -901,4 +916,13 @@ function start(player, options) {
   return run;
 }
 
-module.exports = { ATTR_RUN, OFFER_VARPS, ColosseumRun, runOf, start };
+// End before the shutdown save. A cancelled stop must leave a playable lobby.
+function shutdown() {
+  for (const run of [...runs.values()]) {
+    if (run.dying || run.player.getHitpoints() <= 0) continue;
+    run.end("logout");
+    run.player.moveTo(Shared.loc(Shared.LOBBY_RESPAWN));
+  }
+}
+
+module.exports = { shutdown, ATTR_RUN, OFFER_VARPS, ColosseumRun, runOf, start };

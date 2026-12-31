@@ -10,6 +10,7 @@
  */
 
 const Shared = require("./Shared.Colosseum");
+const Visits = require("./Visits.Colosseum");
 const Run = require("./Run.Colosseum");
 const Hud = require("./Hud.Colosseum");
 const Scoreboard = require("./Scoreboard.Colosseum");
@@ -123,7 +124,7 @@ function leave(event) {
 
 function pickModifier(event) {
   const run = Run.runOf(event.player);
-  if (!run) return false;
+  if (!Visits.current(run, Shared.INTERFACE.INTERMISSION)) return false;
   const uid = event.buttonId ?? (((event.groupId ?? 0) << 16) | (event.childId ?? 0));
   run.selectModifier(MOD_BUTTONS.indexOf(uid) + 1);
   return true;
@@ -131,14 +132,14 @@ function pickModifier(event) {
 
 function confirm(event) {
   const run = Run.runOf(event.player);
-  if (!run) return false;
+  if (!Visits.current(run, Shared.INTERFACE.INTERMISSION)) return false;
   run.confirm();
   return true;
 }
 
 function claim(event) {
   const run = Run.runOf(event.player);
-  if (!run) return false;
+  if (!Visits.current(run, Shared.INTERFACE.INTERMISSION)) return false;
   run.claim();
   return true;
 }
@@ -196,6 +197,8 @@ function pauseSurge(query) {
 
 module.exports = function registerColosseumArena(api) {
   Shared.bind(api);
+  Visits.register(api);
+  api.onServerShutdown(Run.shutdown);
   api.persistAttribute(Run.ATTR_RUN, undefined, { boundToPlace: true });
   api.onNpcRoute(reachMinimus);
   api.onNpcInteraction("Minimus", { "Start-wave": startWave, Leave: leave });

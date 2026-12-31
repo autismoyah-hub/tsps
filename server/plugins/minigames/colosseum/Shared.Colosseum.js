@@ -346,10 +346,10 @@ function statement(player, text) {
 }
 
 /** A chatbox choice: options("Title?", "Yes.", onYes, "No.", onNo). */
-function options(player, title, ...pairs) {
+function options(player, pending, title, ...pairs) {
   const args = [];
   for (let i = 0; i < pairs.length; i += 2) args.push(pairs[i], pairs[i + 1] ?? (() => {}));
-  api().sendMultiChatboxPrompt(player, title, ...args);
+  core().MultiChatboxPrompt.showPrompt("Colosseum", player, title, args, pending);
 }
 
 /** Plays one of Minimus's transcript variants (data/definitions/npc-dialogues.json). */
@@ -359,19 +359,21 @@ function minimusSays(player, variant, npc = null) {
   return request.handled;
 }
 
-function fade(player, out) {
+function fade(player, out, mount) {
+  const sender = player.getPacketSender();
+  if (!out && sender.getSubInterfaceAt?.(OVERLAY_ATMOSPHERE_UID) !== mount) return;
   const args = out ? [0, 255, 0, 0, FADE_CYCLES] : [0, 0, 0, 255, FADE_CYCLES];
-  player.getPacketSender().sendSubInterface(OVERLAY_ATMOSPHERE_UID, FADE_OVERLAY, 1, {
-    postScripts: [{ scriptId: SCRIPT.FADE, args }],
-  });
+  const options = { postScripts: [{ scriptId: SCRIPT.FADE, args }] };
+  if (sender.mountSubInterface) return sender.mountSubInterface(OVERLAY_ATMOSPHERE_UID, FADE_OVERLAY, 1, options);
+  sender.sendSubInterface(OVERLAY_ATMOSPHERE_UID, FADE_OVERLAY, 1, options);
 }
 
 /** Fades out, runs `action` two ticks later while the screen is black, then fades back in. */
 function fadeMove(player, action) {
-  fade(player, true);
+  const mount = fade(player, true);
   later(player, 2, () => {
     action();
-    fade(player, false);
+    fade(player, false, mount);
   });
 }
 

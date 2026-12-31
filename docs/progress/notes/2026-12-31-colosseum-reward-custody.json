@@ -1,0 +1,8 @@
+{
+  "item": "Minigames/Fortis Colosseum",
+  "note": "2026-12-31: Minimus checks the offered quiver and slot at confirmation. Chest withdrawals and modifier choices belong to the open screen. A shutdown ends live runs before saving. These interruption rules are server safeguards inferred from the OSRS Wiki (Fortis Colosseum, oldid 15438934 and Minimus, oldid 15303372). No recording of interrupted transactions verified. See server/tests/colosseum.test.cjs. Task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/minigames/colosseum/Visits.Colosseum.js",
+    "server/tests/colosseum.test.cjs"
+  ]
+}

@@ -9,6 +9,7 @@
  */
 
 const Shared = require("./Shared.Colosseum");
+const Visits = require("./Visits.Colosseum");
 const Loot = require("./Loot.Colosseum");
 
 const VARIANT = {
@@ -36,6 +37,7 @@ const OTHER_QUIVERS = [
   "DIZANAS_QUIVER", "DIZANAS_QUIVER_L_", "DIZANAS_QUIVER_L_UNCHARGED_", "BLESSED_DIZANAS_QUIVER", "BLESSED_DIZANAS_QUIVER_L_",
 ];
 
+const offers = new WeakMap();
 const outcomes = new WeakMap();
 
 function ownsSmolHeredit(player) {
@@ -44,56 +46,74 @@ function ownsSmolHeredit(player) {
   return request.owns === true;
 }
 
-function say(player, npc, variant) {
-  Shared.api().emitCustomEvent("npc-dialogue:start", { player, npc, npcId: Shared.NPC.MINIMUS_LOBBY, variant, exact: true, handled: false });
+function say(player, npc, variant, beforeSelect) {
+  Shared.api().emitCustomEvent("npc-dialogue:start", { player, npc, npcId: Shared.NPC.MINIMUS_LOBBY, variant, beforeSelect, exact: true, handled: false });
 }
 
 function useQuiverOnMinimus(event) {
   if (event.npcId !== Shared.NPC.MINIMUS_LOBBY) return;
   const I = Shared.core().ItemIdentifiers;
-  const { player } = event;
+  const { player, slot, item, target } = event;
+  offers.delete(player);
+  outcomes.delete(player);
   if (event.itemId === Loot.DIZANAS_QUIVER) {
     event.handled = true;
-    outcomes.delete(player);
-    say(player, event.npc ?? null, ownsSmolHeredit(player) ? VARIANT.OFFER_HAS_PET : VARIANT.OFFER);
+    if (!Number.isInteger(slot) || item?.getId() !== event.itemId || player.getInventory().getItems()[slot] !== item) return;
+    const here = Visits.checkpoint(player), busy = player.getPacketSender().getBusyWrites?.();
+    const alive = () => here() && player.getPacketSender().getBusyWrites?.() === busy;
+    if (!alive()) return;
+    const offer = { slot, item, target, alive, pet: ownsSmolHeredit(player) };
+    offers.set(player, offer);
+    say(player, target, offer.pet ? VARIANT.OFFER_HAS_PET : VARIANT.OFFER, () => offers.get(player) === offer && alive());
+    const owner = player.getDialogueManager().getOwner();
+    if (owner) Visits.dialogue(player, owner, alive);
   } else if (OTHER_QUIVERS.some((name) => I[name] === event.itemId)) {
     event.handled = true;
-    say(player, event.npc ?? null, VARIANT.REFUSE);
+    say(player, target, VARIANT.REFUSE);
   }
 }
 
-/** Takes the quiver for the trade; false when it is no longer carried. */
-function takeQuiver(player) {
-  const inventory = player.getInventory();
-  if (!inventory.contains(Loot.DIZANAS_QUIVER)) return false;
-  inventory.deleteNumber(Loot.DIZANAS_QUIVER, 1);
-  return true;
+// The transcript retains the same startedOn object across its lines and menus.
+function offered({ player, npcId, startedOn }) {
+  const offer = offers.get(player);
+  if (npcId === Shared.NPC.MINIMUS_LOBBY && offer) offer.startedOn ??= startedOn;
 }
 
-function trade(player) {
-  const inventory = player.getInventory();
-  // The quiver's own slot frees as it goes, so only a full splinter stack can refuse.
-  if (!inventory.contains(Loot.DIZANAS_QUIVER) || inventory.getAmount(Loot.SUNFIRE_SPLINTERS) > INT_MAX - SPLINTERS) {
-    return { traded: false };
-  }
-  takeQuiver(player);
-  inventory.adds(Loot.SUNFIRE_SPLINTERS, SPLINTERS);
-  inventory.refreshItems();
-  return { traded: true };
-}
-
-function gamble(player) {
-  if (ownsSmolHeredit(player) || !takeQuiver(player)) return { pet: false };
-  player.getInventory().refreshItems();
-  const won = Math.floor(Math.random() * PET_CHANCE) === 0;
-  if (won) Shared.api().emitCustomEvent("pets:award", { player, itemId: Loot.SMOL_HEREDIT });
-  return { pet: won };
-}
-
-function chose({ player, npcId, option }) {
+function chose({ player, npcId, option, startedOn }) {
   if (npcId !== Shared.NPC.MINIMUS_LOBBY || typeof option !== "string") return;
-  if (TRADE_CHOICE.test(option)) outcomes.set(player, trade(player));
-  else if (GAMBLE_CHOICE.test(option)) outcomes.set(player, gamble(player));
+  const trade = TRADE_CHOICE.test(option);
+  if (!trade && !GAMBLE_CHOICE.test(option)) return;
+  const offer = offers.get(player);
+  if (!offer || offer.startedOn !== startedOn) return;
+  offers.delete(player);
+  const { slot, item, target } = offer;
+  const inventory = player.getInventory();
+  if (!offer.alive() || player.getInterfaceId() >= 0 || target?.isRegistered?.() === false
+      || inventory.getItems()[slot] !== item || item.getId() !== Loot.DIZANAS_QUIVER || item.getAmount() !== 1) return;
+  if (trade && inventory.getAmount(Loot.SUNFIRE_SPLINTERS) > INT_MAX - SPLINTERS) {
+    outcomes.set(player, { traded: false });
+    return;
+  }
+  if (!trade && (offer.pet || ownsSmolHeredit(player))) return;
+  const spare = item.clone();
+  inventory.deleteAtSlot(slot, 1, false);
+  if (trade) {
+    inventory.adds(Loot.SUNFIRE_SPLINTERS, SPLINTERS);
+    outcomes.set(player, { traded: true });
+  } else {
+    const won = Math.floor(Math.random() * PET_CHANCE) === 0;
+    if (won) {
+      const award = { player, itemId: Loot.SMOL_HEREDIT, awarded: false };
+      Shared.api().emitCustomEvent("pets:award", award);
+      if (!award.awarded) {
+        inventory.setItem(slot, spare);
+        inventory.refreshItems();
+        return;
+      }
+    }
+    outcomes.set(player, { pet: won });
+  }
+  inventory.refreshItems();
 }
 
 function answer({ player, npcId, stepId }) {
@@ -105,6 +125,8 @@ function answer({ player, npcId, stepId }) {
 module.exports = function registerColosseumQuiverExchange(api) {
   Shared.bind(api);
   api.onItemOnNpc(useQuiverOnMinimus);
+  api.onCustomEvent("npc-dialogue:line", offered);
+  api.onCustomEvent("npc-dialogue:menu", offered);
   api.onCustomEvent("npc-dialogue:choice", chose);
   api.onNpcDialogueCondition(answer);
 };

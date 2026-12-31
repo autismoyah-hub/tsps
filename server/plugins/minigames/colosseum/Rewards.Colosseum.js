@@ -24,6 +24,7 @@
  * RuneLite (gameval): the chest's appearing animation 10825.
  */
 
+const Visits = require("./Visits.Colosseum");
 const Shared = require("./Shared.Colosseum");
 const Loot = require("./Loot.Colosseum");
 const { byKey } = require("./Modifiers.Colosseum");
@@ -363,6 +364,7 @@ function openChest(event) {
   }
   sender.sendInventory(INVENTORY.REWARDS, INVENTORY_SIZE, rewards);
   sender.sendInterface(CHEST_INTERFACE);
+  Visits.screen(run, CHEST_INTERFACE, ITEMS_UID);
   // Capture (R1 5391): the wave the chest closed on (12) and the run's modifier mask, e.g.
   // (12, 1841) - not a fixed pair.
   sender.sendClientScript(SCRIPT_CHEST_INIT, run.wave, run.modifiers.activeMask());
@@ -372,6 +374,12 @@ function openChest(event) {
   sender.sendClientScript(SCRIPT_ITEM_OPS, LEGACY_ITEMS_UID, INVENTORY.REWARDS, 4, 4, 0, -1, "Take", "Take-5", "Take-All", "Take-X", "");
   countChest(run);
   return true;
+}
+
+function closeChest(run) {
+  const { player } = run;
+  if (Visits.amounts.has(player.getEnteredAmountAction?.())) player.setEnteredAmountAction(null);
+  Visits.close(run, CHEST_INTERFACE);
 }
 
 function bankFor(player, id) {
@@ -417,7 +425,7 @@ const TAKE_ALL_REFUSAL = {
  * Bank-all on an empty chest: "You have nothing to deposit." Either way the value line is resent.
  */
 function takeAll(player, destination) {
-  if (player.getInterfaceId() !== CHEST_INTERFACE) return;
+  if (!Visits.current(runOf(player), CHEST_INTERFACE)) return;
   const rewards = rewardsOf(player);
   if (!rewards) return;
   if (rewards.length === 0) {
@@ -446,29 +454,33 @@ function clickTakeAll({ player }) {
 }
 
 function clickDiscardAll({ player }) {
-  if (player.getInterfaceId() !== CHEST_INTERFACE) return;
+  if (!Visits.current(runOf(player), CHEST_INTERFACE)) return;
   const rewards = rewardsOf(player);
   if (!rewards?.length) return;
+  const visit = Visits.visit(player);
+  const pending = () => Visits.visit(player) === visit && visit.alive() && rewardsOf(player) === rewards && player.getInterfaceId() < 0;
   player.getPacketSender().sendInterfaceRemoval();
-  Shared.options(player, "Are you sure? You can't get your discarded rewards back!",
+  Shared.options(player, pending, "Are you sure? You can't get your discarded rewards back!",
     "Yes, discard my rewards.", () => {
-      if (rewardsOf(player) !== rewards) return;
+      if (!pending()) return;
       rewards.length = 0;
       player.sendMessage("The chest empties before your eyes...");
       refreshChest(player, rewards);
     },
-    "No, keep my rewards.", () => openChest({ player }));
+    "No, keep my rewards.", () => pending() && openChest({ player }));
 }
 
 function clickItem(event) {
   const { player } = event;
-  if (player.getInterfaceId() !== CHEST_INTERFACE) return;
+  if (!Visits.current(runOf(player), CHEST_INTERFACE)) return;
   const rewards = rewardsOf(player);
   const entry = rewards?.[Number.isInteger(event.slot) ? event.slot : -1];
   if (!entry || (event.itemId != null && event.itemId !== entry.id)) return;
   const op = event.opId ?? event.action;
+  const run = runOf(player), visit = Visits.visit(player), slot = event.slot, id = entry.id;
   const withdraw = (amount) => {
-    if (player.getInterfaceId() !== CHEST_INTERFACE || rewardsOf(player) !== rewards || !rewards.includes(entry) || !Number.isSafeInteger(amount) || amount <= 0) return;
+    if (!Visits.current(run, CHEST_INTERFACE, visit) || rewardsOf(player) !== rewards
+        || rewards[slot] !== entry || entry.id !== id || !Number.isSafeInteger(amount) || amount <= 0) return;
     const moved = take(player, entry, amount, "inventory");
     if (moved === 0) player.sendMessage("You don't have enough inventory space to take any.");
     entry.amount -= moved;
@@ -484,6 +496,7 @@ function clickItem(event) {
       player.setEnteredAmountAction(null);
       withdraw(amount);
     } };
+    Visits.amounts.add(action);
     player.setEnteredAmountAction(action);
     player.getPacketSender().sendEnterAmountPrompt("Enter amount:");
   }
@@ -502,7 +515,7 @@ module.exports = function registerColosseumRewards(api) {
 Object.assign(module.exports, {
   INVENTORY, CHEST, MINIMUS_BY_CHEST, VARP_CURRENT_GLORY,
   start, startEcho, echoCompleted, intermission, gloryFor, waveCompleted, keepGlory, lost, bringOutChest, bringOutMinimus, announceVictory, announceClaim, removeChest,
-  openChest, valueOf, rewardsOf, countChest,
+  closeChest, openChest, valueOf, rewardsOf, countChest,
 });
 /** The rewards chest as a player uses it (Facts.Colosseum). */
 module.exports.facts = { object: CHEST.id, option: "Search", interface: CHEST_INTERFACE, bankAll: COMPONENT.BANK_ALL, takeAll: COMPONENT.TAKE_ALL, inventory: INVENTORY.REWARDS, empty: EMPTY_CHEST };

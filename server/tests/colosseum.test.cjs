@@ -118,7 +118,12 @@ function fakeNpc(id, x, y) {
 
 function fakeApi() {
   return {
-    core: PluginManager.getCoreApi(),
+    core: {
+      ...PluginManager.getCoreApi(),
+      MultiChatboxPrompt: {
+        showPrompt: (_, player, title, args, pending) => hooks.prompts.push({ player, title, args, pending }),
+      },
+    },
     persistAttribute() {},
     onObjectInteraction: (name, actions) => { hooks.objects[name] = { ...(hooks.objects[name] ?? {}), ...actions }; },
     onBeforeObjectInteraction: (handler) => (hooks.beforeObject ??= []).push(handler),
@@ -135,10 +140,10 @@ function fakeApi() {
     onPlayerDeath: (handler) => hooks.death.push(handler),
     onNpcDeath: (handler) => hooks.npcDeath.push(handler),
     onNpcBeforeDeath: (handler) => (hooks.beforeDeath ??= []).push(handler),
+    onServerShutdown: (handler) => (hooks.shutdown ??= []).push(handler),
     onServerStartup: (handler) => (hooks.startup ??= []).push(handler),
     onPlayerDeathItemDrop: (handler) => hooks.drops.push(handler),
     onCanAttack: (handler) => hooks.attack.push(handler),
-    sendMultiChatboxPrompt: (player, title, ...args) => hooks.prompts.push({ player, title, args }),
     emitCustomEvent: (name, payload) => {
       hooks.emitted.push([name, payload]);
       if (name === 'npc-dialogue:start') {
@@ -148,7 +153,7 @@ function fakeApi() {
       if (name === 'echo-boss:configure') payload.configured = hooks.echoConfigure !== false;
       if (name === 'echo-boss:completed') hooks.echoCompleted?.(payload);
       if (name === 'pets:owns') payload.owns = hooks.ownsPet === true;
-      if (name === 'pets:award') (hooks.petsAwarded ??= []).push(payload.itemId);
+      if (name === 'pets:award') { payload.awarded = true; (hooks.petsAwarded ??= []).push(payload.itemId); }
     },
     spawnNpc: ({ id, x, y, face = 6 }) => {
       const npc = fakeNpc(id, x, y);
@@ -1977,7 +1982,7 @@ test('Sol re-opens his health bar every fight tick, refreshes it after a phase c
 });
 
 test('Sol drops the health bar on player death and the arena exit always empties its container', () => {
-  const reset = (player) => ['boss-hud:reset', { player }];
+  const reset = (player) => ['boss-hud:reset', { player, scope: {} }];
   const { player, run } = solRun('SolHudDeath');
   try {
     ticks(2);
@@ -2834,8 +2839,8 @@ test('a player standing on the chest when it appears is put on the clearance til
   const claimAt = (name, x, y) => {
     const { player, run } = runWith({}, name);
     run.completeWave();
-    if (player.getInterfaceId() !== 865) run.openIntermission();
     player.moveTo(new Location(x, y, 0));
+    run.openIntermission();
     hooks.buttons.find((b) => b.ids.includes(claimUid)).handler({ player, buttonId: claimUid });
     ticks(1);
     assert.equal(run.stage, 'finished');
@@ -2931,6 +2936,45 @@ test('the rewards value retains amounts above a signed 32-bit integer', () => {
   assert.equal(script[1], BigInt(Rewards.valueOf(run.loot.rewards)));
   assert.ok(script[1] > 2147483647n);
   run.end('left');
+});
+
+test('Take-X stays with its original chest, reward slot and movement hold', (t) => {
+  const { player, run } = runWith({}, 'Custody');
+  t.after(() => run.end('logout'));
+  run.completeWave();
+  run.finish();
+  const rewards = run.loot.rewards;
+  const received = [];
+  player.getInventory = () => ({ getAddableAmount: item => item.getAmount(), add: item => received.push(item.getAmount()), refreshItems() {} });
+  let block = 0;
+  const queue = player.getMovementQueue();
+  queue.getBlockMovementGeneration = () => block;
+  player.getMovementQueue = () => queue;
+  const buttonId = (864 << 16) | 17;
+  const click = hooks.buttons.find(entry => entry.ids.includes(buttonId)).handler;
+  function ask() {
+    Rewards.openChest({ player });
+    click({ player, buttonId, slot: 0, itemId: 28924, opId: 4 });
+    return player.getEnteredAmountAction();
+  }
+  let action = ask();
+  rewards.unshift({ id: 995, amount: 5 });
+  action.execute(5);
+  assert.deepEqual(received, []);
+  rewards.shift();
+  action = ask();
+  Rewards.openChest({ player });
+  action.execute(5);
+  assert.deepEqual(received, []);
+  action = ask();
+  block++;
+  action.execute(5);
+  assert.deepEqual(received, []);
+  action = ask();
+  action.execute(5);
+  action.execute(5);
+  assert.deepEqual(received, [5]);
+  assert.equal(rewards[0].amount, 75);
 });
 
 test('reward clicks reject stale items and leave what does not fit in the chest', () => {
@@ -3246,22 +3290,88 @@ test('native Minotaur healing uses the arena visibility and eligibility rules', 
   });
 });
 
+test('a spare cannot be substituted, gambled twice or lost on a refused award', (t) => {
+  const Exchange = require('../plugins/minigames/colosseum/QuiverExchange.Colosseum');
+  const api = fakeApi();
+  const player = fakePlayer('Minimus');
+  const { Item } = api.core;
+  const items = [new Item(28947, 1), new Item(28947, 1)];
+  let splinters = 0, starts = 0, busy = 0, awards = 0;
+  player.getTeleportStarts = () => starts;
+  const sender = player.getPacketSender();
+  sender.getBusyWrites = () => busy;
+  player.getPacketSender = () => sender;
+  player.getInventory = () => ({
+    getItems: () => items, getAmount: () => splinters,
+    contains: id => items.some(item => item?.getId() === id),
+    deleteNumber: () => { items[0] = null; },
+    deleteAtSlot: slot => { items[slot].setId(-1); },
+    setItem: (slot, item) => { items[slot] = item; },
+    adds: (_, amount) => { splinters += amount; },
+    refreshItems() {},
+  });
+  const original = api.emitCustomEvent;
+  api.emitCustomEvent = (name, payload) => {
+    if (name === 'pets:award') { awards++; return; }
+    original(name, payload);
+  };
+  Shared.bind(api);
+  t.after(() => Shared.bind(fakeApi()));
+  const offer = () => Exchange.useQuiverOnMinimus({ player, npcId: 12807, itemId: 28947, slot: 1, item: items[1] });
+  const yes = (option = "Yes, exchange Dizana's quiver for 4,000 Sunfire splinters?") =>
+    Exchange.chose({ player, npcId: 12807, option });
+  for (const interrupt of [
+    () => { items[1] = new Item(28947, 1); },
+    () => { starts++; },
+    () => { busy++; },
+    () => { player.getPacketSender().sendInterface(12); },
+  ]) {
+    offer();
+    interrupt();
+    yes();
+    assert.equal(splinters, 0);
+    assert.equal(items[0].getId(), 28947);
+    assert.equal(items[1].getId(), 28947);
+  }
+  player.getPacketSender().sendInterfaceRemoval();
+  for (const [key, value] of [['getHitpoints', 0], ['isRegistered', false], ['isLeavingWorld', true]]) {
+    const previous = player[key];
+    offer();
+    player[key] = () => value;
+    yes();
+    assert.equal(splinters, 0);
+    player[key] = previous;
+  }
+  splinters = 2147483647 - 3999;
+  offer();
+  yes();
+  assert.equal(items[1].getId(), 28947);
+  t.mock.method(Math, 'random', () => 0);
+  offer();
+  yes('Yes, gamble for a Smol Heredit?');
+  yes('Yes, gamble for a Smol Heredit?');
+  assert.equal(awards, 1);
+  assert.equal(items[1].getId(), 28947);
+});
+
 test('a spare uncharged quiver used on Minimus trades for 4,000 splinters or a 1/200 Smol Heredit gamble', (t) => {
   const Exchange = require('../plugins/minigames/colosseum/QuiverExchange.Colosseum');
   Shared.bind(fakeApi());
   const I = PluginManager.getCoreApi().ItemIdentifiers;
-  const bag = new Map();
-  const player = {
-    getInventory: () => ({
-      contains: (id) => (bag.get(id) ?? 0) > 0,
-      getAmount: (id) => bag.get(id) ?? 0,
-      deleteNumber: (id, n) => bag.set(id, (bag.get(id) ?? 0) - n),
-      adds: (id, n) => bag.set(id, (bag.get(id) ?? 0) + n),
-      refreshItems() {},
-    }),
-  };
+  const player = fakePlayer();
+  const bag = new Map(), items = [];
+  player.getInventory = () => ({
+    getItems: () => items,
+    getAmount: (id) => bag.get(id) ?? 0,
+    contains: id => bag.get(id) > 0,
+    deleteNumber: id => bag.set(id, 0),
+    deleteAtSlot(slot) { bag.set(items[slot].getId(), 0); items[slot] = null; },
+    adds: (id, n) => bag.set(id, (bag.get(id) ?? 0) + n),
+    refreshItems() {},
+  });
   const use = (itemId) => {
-    const event = { player, npcId: Shared.NPC.MINIMUS_LOBBY, itemId, handled: false };
+    items[0] = new (PluginManager.getCoreApi().Item)(itemId, 1);
+    const event = { player, npcId: Shared.NPC.MINIMUS_LOBBY, itemId, item: items[0], slot: 0, handled: false };
     Exchange.useQuiverOnMinimus(event);
     return event.handled;
   };

@@ -660,3 +660,139 @@ test("a TzHaar-Ket-Rak challenge with one of two Jads down: a stop called off le
   await ticks(4);
   assert.deepEqual([tokkul(client), savedAmount(client, I.TOKKUL)], [TOKKUL[1], TOKKUL[1]]);
 });
+
+test("a cancelled stop retires the Colosseum run before saving and leaves the bank alone", async (t) => {
+  const Run = require("../plugins/minigames/colosseum/Run.Colosseum");
+  const Shared = require("../plugins/minigames/colosseum/Shared.Colosseum");
+  const client = await enter({ at: [1805, 9507, 0], items: { 28924: 80 } });
+  const { player } = client;
+  const run = Run.start(player);
+  await ticks(8);
+  const actors = [run.minimus, run.sol];
+  assert.ok(actors.every(npc => npc?.isRegistered()));
+  player.getPacketSender().sendInterface(12);
+  const reasons = [];
+  const log = t.mock.method(console, "error", () => {});
+  try {
+    await Server.gracefulShutdown("test", "exit", {
+      afterPersist() { throw new Error("cancel stop"); },
+      onCancelled(reason) { reasons.push(reason); },
+    });
+  } finally {
+    log.mock.restore();
+  }
+  assert.equal(reasons.length, 1);
+  assert.equal(exit.mock.callCount(), 0);
+  assert.equal(Run.runOf(player), null);
+  assert.ok(run.area.isDestroyed());
+  assert.ok(actors.every(npc => !npc.isRegistered()));
+  assert.ok(player.getLocation().equals(Shared.loc(Shared.LOBBY_RESPAWN)));
+  assert.equal(player.getInterfaceId(), 12);
+  await ticks(9);
+  assert.equal(count(client, 28924), 80);
+  assert.equal(onFloor(client), 0);
+});
+
+test("the Colosseum warning only accepts its own queued Continue", async () => {
+  const Lobby = require("../plugins/minigames/colosseum/Lobby.Colosseum");
+  const Shared = require("../plugins/minigames/colosseum/Shared.Colosseum");
+  const { player, connection } = await enter({ at: [1805, 9507, 0] });
+  const sender = player.getPacketSender();
+  player.setAttribute(Shared.ATTR.INTRO, true);
+  const warn = () => Lobby.tunnel({ player, objectId: 50751 });
+  const mount = () => sender.getSubInterfaceAt((162 << 16) | 568);
+  const widgetId = (229 << 16) | 4;
+  const click = { type: "widget_action", widgetId, groupId: 229, childId: 4, buttonNum: 1, slot: -1 };
+  warn();
+  assert.equal(mount().groupId, 229);
+  for (const reply of [click, { type: "dialogue_continue", widgetId, childIndex: -1 }]) {
+    await connection.dispatch([{ ...reply }]);
+    player.getDialogueManager().refreshCurrent();
+    PM.emitCustomEvent("gameframe:ready", { player });
+    const next = mount();
+    connection.processTurnPackets();
+    assert.ok(mount() === next);
+    assert.equal(next.groupId, 229);
+  }
+  for (const changes of [{ slot: 0 }, { widgetId: (239 << 16) | 15 }, { groupId: 239, childId: 15 }]) {
+    await connection.dispatch([{ ...click, ...changes }]);
+    connection.processTurnPackets();
+    assert.equal(mount()?.groupId, 229);
+  }
+  for (const [groupId, childId] of [[239, 15], [161, 62]]) {
+    const input = { player, packet: { ...click, widgetId: (groupId << 16) | childId, groupId, childId }, handled: false };
+    PM.emitCustomEvent("player:input", input);
+    assert.equal(input.handled, false);
+  }
+  await connection.dispatch([{ ...click }]);
+  connection.processTurnPackets();
+  assert.equal(mount()?.groupId, 219);
+});
+
+test("Minimus takes only the offered spare, once, even in a full pack", async () => {
+  const Exchange = require("../plugins/minigames/colosseum/QuiverExchange.Colosseum");
+  const { player, connection } = await enter({ at: [1805, 9507, 0] });
+  const bag = player.getInventory();
+  for (let i = 0; i < bag.capacity(); i++) bag.setItem(i, new core.Item(28947, 1));
+  const first = bag.getItems()[0];
+  Exchange.useQuiverOnMinimus({ player, npcId: 12807, item: bag.getItems()[7], itemId: 28947, slot: 7 });
+  async function answer(group, child, childIndex = -1) {
+    assert.equal(player.getPacketSender().getChatboxGroupId(), group);
+    await connection.dispatch([{ type: "dialogue_continue", widgetId: (group << 16) | child, childIndex }]);
+    connection.processTurnPackets();
+  }
+  await answer(217, 5);
+  await answer(231, 5);
+  await answer(231, 5);
+  await answer(219, 1, 1);
+  await answer(219, 1, 2);
+  assert.ok(bag.getItems()[0] === first);
+  assert.equal(first.getId(), 28947);
+  assert.equal(bag.getItems()[7].getId(), 28924);
+  assert.equal(bag.getAmount(28924), 4000);
+  assert.equal(bag.getAmount(28947), bag.capacity() - 1);
+});
+
+test("a queued modifier belongs to one opening and cannot select through a bank", async () => {
+  const Run = require("../plugins/minigames/colosseum/Run.Colosseum");
+  const Shared = require("../plugins/minigames/colosseum/Shared.Colosseum");
+  const { player, connection } = await enter({ at: [1805, 9507, 0] });
+  const sender = player.getPacketSender();
+  const run = Run.start(player);
+  await ticks(8);
+  const click = { type: "widget_action", widgetId: (865 << 16) | 15, groupId: 865, childId: 15, buttonNum: 1, slot: -1 };
+  const choice = () => sender.getVarbit(Shared.VARBIT.SELECTED_MODIFIER);
+  run.openIntermission();
+  await connection.dispatch([{ ...click }]);
+  run.openIntermission();
+  connection.processTurnPackets();
+  assert.equal(choice(), 0);
+  await connection.dispatch([{ ...click }]);
+  connection.processTurnPackets();
+  assert.equal(choice(), 1);
+  await connection.dispatch([{ ...click, widgetId: (865 << 16) | 41, childId: 41 }]);
+  sender.sendInterface(12);
+  connection.processTurnPackets();
+  assert.equal(run.stage, "intermission");
+  run.end("logout");
+  assert.equal(player.getInterfaceId(), 12);
+});
+
+test("a cancelled entry cannot clear a replacement atmosphere or busy write", async () => {
+  const Lobby = require("../plugins/minigames/colosseum/Lobby.Colosseum");
+  const Run = require("../plugins/minigames/colosseum/Run.Colosseum");
+  const { player } = await enter({ at: [1805, 9507, 0] });
+  const sender = player.getPacketSender();
+  Lobby.enterArena(player);
+  player.setTeleporting(true);
+  player.setTeleporting(false);
+  const atmosphere = (161 << 16) | 1;
+  const replacement = sender.mountSubInterface(atmosphere, 77, 1);
+  sender.sendVarbit(12393, 1);
+  sender.sendInterface(12);
+  await ticks(3);
+  assert.equal(Run.runOf(player), null);
+  assert.ok(sender.getSubInterfaceAt(atmosphere) === replacement);
+  assert.equal(sender.getVarbit(12393), 1);
+  assert.equal(player.getInterfaceId(), 12);
+});
