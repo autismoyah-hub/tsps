@@ -5,6 +5,7 @@
  * cache receives OSRS's separate main, recruitment, reward and emote varbits.
  */
 const { landing } = require("../../world/Landing");
+const { gone } = require("../../world/ScopedTalks");
 const CameraShake = require("../../interface/CameraShake.plugin");
 const { setCutsceneInterface } = require("../QuestScenes");
 
@@ -1772,6 +1773,8 @@ module.exports = function registerBelowIceMountainQuest(api) {
   }
 
   function handlePlayerLogout({ player }) {
+    stopBatch(player);
+    closeRecipe(player);
     marleyMeals.delete(player);
     inCutscene.delete(player); // a new login starts with the client's own state
     const npc = guardians.get(player);
@@ -1964,22 +1967,169 @@ module.exports = function registerBelowIceMountainQuest(api) {
     return quest.isComplete(player) || memberState(player, MARLEY_ATTRIBUTE) >= 10;
   }
 
-  function makeSandwich(player, amount = 1, selected) {
+  const MAKE_MENU = 270;
+  const CHATBOX_TARGET = (162 << 16) | 568;
+  const BUSY_VARBIT = 12393;
+  const recipes = new WeakMap();
+  const openRecipes = new Set();
+  const recipeMounts = new WeakSet();
+  const batches = new Map();
+
+  function readyToPrepare(player) {
+    return !gone(player) && !player.isLeavingWorld?.() && !player.getMovementQueue().isMovementBlocked?.()
+      && !(player.getInterfaceId?.() > 0) && player.getPacketSender().getVarbit?.(BUSY_VARBIT) !== 1;
+  }
+
+  // Check even short-lived interruptions, such as a cancelled teleport or a movement hold
+  // released before the next cut. No ingredients are reserved and we never unlock the player.
+  function preparation(player) {
+    const sender = player.getPacketSender();
+    const tile = player.getLocation().clone();
+    const area = player.getPrivateArea?.();
+    const serial = player.getTeleportSerial?.();
+    const starts = player.getTeleportStarts?.();
+    const forced = player.getForceMovementGeneration?.();
+    const movement = player.getMovementQueue().getBlockMovementGeneration?.();
+    const busy = sender.getBusyWrites();
+    const windows = player.getInterfaceOpens?.();
+    const opens = sender.getInterruptibleInterfaceOpens();
+    return (redraws = 0) => readyToPrepare(player) && tile.equals(player.getLocation()) && area === player.getPrivateArea?.()
+      && serial === player.getTeleportSerial?.() && starts === player.getTeleportStarts?.()
+      && forced === player.getForceMovementGeneration?.() && movement === player.getMovementQueue().getBlockMovementGeneration?.()
+      && busy === sender.getBusyWrites() && windows === player.getInterfaceOpens?.()
+      && (opens === sender.getInterruptibleInterfaceOpens() || opens + redraws === sender.getInterruptibleInterfaceOpens());
+  }
+
+  function makeSandwich(player, selected = []) {
     const inventory = player.getInventory();
-    if (!knowsSandwich(player) || !held(player, KNIFE_ITEM_ID) || !held(player, BREAD_ITEM_ID) || !held(player, COOKED_MEAT_ITEM_ID)) return;
-    // Direct use targets one ingredient. A make-menu batch has no selected slot.
-    if (selected && inventory.get(selected.slot)?.getId() !== selected.id) return;
+    if (!readyToPrepare(player) || !knowsSandwich(player) || !held(player, KNIFE_ITEM_ID)
+      || !held(player, BREAD_ITEM_ID) || !held(player, COOKED_MEAT_ITEM_ID)) return false;
+    // Check both slots before spending either. Both ingredients are unstackable.
+    if (selected.some(({ id, slot }) => inventory.get(slot)?.getId() !== id)) return false;
     for (const id of [BREAD_ITEM_ID, COOKED_MEAT_ITEM_ID]) {
-      if (selected?.id === id) inventory.deleteAtSlot(selected.slot, 1);
+      const chosen = selected.find((item) => item.id === id);
+      if (chosen) inventory.deleteAtSlot(chosen.slot, 1);
       else inventory.deleteNumber(id, 1);
     }
     inventory.adds(STEAK_SANDWICH_ITEM_ID, 1);
     setFlag(player, SANDWICH_MADE_ATTRIBUTE, true);
     player.performAnimation(new Animation(8938));
     player.sendMessage("You combine the cooked meat and bread to make a Steak sandwich!");
-    if (amount > 1) TaskManager.submit(new CountdownTask(player, 3, () => {
-      if (player.isRegistered?.() !== false) makeSandwich(player, amount - 1);
-    }));
+    return true;
+  }
+
+  function stopBatch(player) {
+    batches.get(player)?.stop();
+    batches.delete(player);
+  }
+
+  function stopPreparations() {
+    for (const player of batches.keys()) stopBatch(player);
+    for (const player of openRecipes) closeRecipe(player);
+  }
+
+  function closeRecipe(player) {
+    const recipe = recipes.get(player);
+    recipes.delete(player);
+    openRecipes.delete(player);
+    if (!recipe || player.getCreationMenu?.() !== recipe.menu) return;
+    const sender = player.getPacketSender();
+    if (recipe.mount && sender.getSubInterfaceAt(CHATBOX_TARGET) === recipe.mount) sender.closeCreationMenu();
+    else player.setCreationMenu(null);
+  }
+
+  function startBatch(player, amount, loaf) {
+    stopBatch(player);
+    if (!makeSandwich(player, [loaf]) || amount <= 1) return;
+    const current = preparation(player);
+    let ticks = 0;
+    const batch = new (class extends api.core.Task {
+      constructor() { super(1, player, false); }
+      stop() {
+        super.stop();
+        if (batches.get(player) === this) batches.delete(player);
+      }
+      execute() {
+        if (!current() || !held(player, KNIFE_ITEM_ID)) return stopBatch(player);
+        if (++ticks % 3 !== 0) return;
+        if (!makeSandwich(player) || --amount === 1) stopBatch(player);
+      }
+    })();
+    batches.set(player, batch);
+    TaskManager.submit(batch);
+  }
+
+  function rememberRecipe({ player }) {
+    const recipe = recipes.get(player);
+    if (!recipe || player.getCreationMenu?.() !== recipe.menu) return;
+    const mount = player.getPacketSender().getSubInterfaceAt(CHATBOX_TARGET);
+    if (mount?.groupId !== MAKE_MENU) return;
+    if (recipe.mount && recipe.mount !== mount) recipe.redraws++;
+    recipeMounts.add(mount);
+    recipe.mount = mount;
+  }
+
+  function checkRecipeReply(event) {
+    const { player, packet, clickedMount } = event;
+    if (packet.type !== "dialogue_continue" && packet.type !== "widget_action") return;
+    const group = packet.widgetId >>> 16;
+    if (group !== MAKE_MENU && packet.groupId !== MAKE_MENU) return;
+    const recipe = recipes.get(player);
+    const current = player.getPacketSender().getSubInterfaceAt(CHATBOX_TARGET);
+    const ours = recipe && player.getCreationMenu() === recipe.menu;
+    if (!ours && !recipeMounts.has(clickedMount)) return;
+    if (ours && (!recipe.current() || current !== recipe.mount)) {
+      closeRecipe(player);
+      event.handled = true;
+      return;
+    }
+    if (!ours || !recipe.mount || current !== recipe.mount || (clickedMount !== undefined && clickedMount !== current)
+      || group !== MAKE_MENU || (packet.groupId !== undefined && packet.groupId !== group)
+      || (packet.childId !== undefined && packet.childId !== (packet.widgetId & 0xffff))
+      || packet.type !== "dialogue_continue" || !Number.isInteger(packet.childIndex) || packet.childIndex < 1
+      || (packet.slot !== undefined && packet.slot !== -1)) {
+      event.handled = true;
+    }
+  }
+
+  function openRecipe(player, loaf) {
+    const recipe = { redraws: 0 };
+    const inventory = player.getInventory();
+    recipe.menu = new CreationMenu("How many do you wish to make?",
+      [ItemIdentifiers.BREADCRUMBS, STEAK_SANDWICH_ITEM_ID], {
+        execute(itemId, amount) {
+          if (recipes.get(player) !== recipe || !recipe.current() || !Number.isInteger(amount) || amount < 1) return;
+          recipes.delete(player);
+          if (!held(player, KNIFE_ITEM_ID) || inventory.get(loaf.slot)?.getId() !== loaf.id) return;
+          const count = Math.min(amount, inventory.getAmount(BREAD_ITEM_ID));
+          if (itemId === STEAK_SANDWICH_ITEM_ID) return startBatch(player, count, loaf);
+          const breadcrumbs = { player, available: false };
+          api.emitCustomEvent("recipe-for-disaster:breadcrumbs", breadcrumbs);
+          if (!breadcrumbs.available || count < 1) return;
+          inventory.deleteAtSlot(loaf.slot, 1);
+          if (count > 1) inventory.deleteNumber(BREAD_ITEM_ID, count - 1);
+          inventory.adds(ItemIdentifiers.BREADCRUMBS, count);
+        },
+      }, { labels: ["Breadcrumbs", "Steak sandwich"], mode: 0, maxAmount: inventory.getAmount(BREAD_ITEM_ID),
+        lastAmount: 1, onClose() { openRecipes.delete(player); } });
+    player.getPacketSender().sendCreationMenu(recipe.menu);
+    const current = preparation(player);
+    recipe.current = () => current(recipe.redraws);
+    if (player.getCreationMenu?.() === recipe.menu) openRecipes.add(player);
+    recipes.set(player, recipe);
+    rememberRecipe({ player });
+  }
+
+  // OSRS Wiki, Steak sandwich (15190178): bread on cooked meat with a knife in the pack.
+  function combineIngredients(event) {
+    const { player, usedItemId, usedWithItemId } = event;
+    const pair = new Set([usedItemId, usedWithItemId]);
+    if (!pair.has(BREAD_ITEM_ID) || !pair.has(COOKED_MEAT_ITEM_ID)
+      || !knowsSandwich(player) || !held(player, KNIFE_ITEM_ID)) return false;
+    stopBatch(player);
+    event.handled = true;
+    makeSandwich(player, [{ id: usedItemId, slot: event.usedItemSlot }, { id: usedWithItemId, slot: event.usedWithItemSlot }]);
+    return true;
   }
 
   function handleKnifeSandwich(event) {
@@ -1989,11 +2139,13 @@ module.exports = function registerBelowIceMountainQuest(api) {
     if (!pair.has(KNIFE_ITEM_ID) || !pair.has(BREAD_ITEM_ID) && !pair.has(COOKED_MEAT_ITEM_ID)) return false;
     if (!held(player, KNIFE_ITEM_ID)) return false;
     event.handled = true;
+    stopBatch(player);
+    if (!readyToPrepare(player)) return true;
     const selected = usedItemId === KNIFE_ITEM_ID
       ? { id: usedWithItemId, slot: event.usedWithItemSlot }
       : { id: usedItemId, slot: event.usedItemSlot };
     if (pair.has(COOKED_MEAT_ITEM_ID)) {
-      makeSandwich(player, 1, selected);
+      makeSandwich(player, [selected]);
       return true;
     }
     if (!held(player, BREAD_ITEM_ID)) return true;
@@ -2007,7 +2159,7 @@ module.exports = function registerBelowIceMountainQuest(api) {
         event.handled = false; // nothing to make: the ordinary knife-on-bread answer stands
         return false;
       }
-      makeSandwich(player, 1, selected);
+      makeSandwich(player, [selected]);
       return true;
     }
     // Bread used on the knife preserves its ordinary breadcrumbs action.
@@ -2016,16 +2168,7 @@ module.exports = function registerBelowIceMountainQuest(api) {
       player.getInventory().adds(ItemIdentifiers.BREADCRUMBS, 1);
       return true;
     }
-    player.getPacketSender().sendCreationMenu(new CreationMenu("How many do you wish to make?",
-      [ItemIdentifiers.BREADCRUMBS, STEAK_SANDWICH_ITEM_ID], {
-        execute(itemId, amount) {
-          if (itemId === STEAK_SANDWICH_ITEM_ID) return makeSandwich(player, Math.max(1, Math.min(amount, 28)));
-          if (itemId !== ItemIdentifiers.BREADCRUMBS || !held(player, KNIFE_ITEM_ID)) return;
-          const count = Math.max(0, Math.min(amount, player.getInventory().getAmount(BREAD_ITEM_ID)));
-          player.getInventory().deleteNumber(BREAD_ITEM_ID, count);
-          player.getInventory().adds(ItemIdentifiers.BREADCRUMBS, count);
-        },
-      }, { labels: ["Breadcrumbs", "Steak sandwich"], mode: 0, maxAmount: player.getInventory().getAmount(BREAD_ITEM_ID), lastAmount: 1 }));
+    openRecipe(player, selected);
     return true;
   }
 
@@ -2279,6 +2422,10 @@ module.exports = function registerBelowIceMountainQuest(api) {
   api.onCustomEvent("below-ice-mountain:knows-sandwich", (request) => { if (knowsSandwich(request.player)) request.known = true; });
   api.onItemOnItem("Knife", "Bread", handleKnifeSandwich);
   api.onItemOnItem("Knife", "Cooked meat", handleKnifeSandwich);
+  api.onItemOnItem("Bread", "Cooked meat", combineIngredients);
+  api.onCustomEvent("player:input", checkRecipeReply);
+  api.onCustomEvent("gameframe:ready", rememberRecipe);
+  api.onServerShutdown(stopPreparations);
   api.onItemOnNpc(handleItemOnCrew);
   api.onItemOnNpc(handleItemOnRamarno);
 };
