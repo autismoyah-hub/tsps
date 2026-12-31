@@ -4,6 +4,8 @@
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const { before, after, test } = require("node:test");
+require("./helpers/isolated-plugin-runtime.cjs")("isles-tax");
+if (process.platform === "win32") process.env.TSPS_WORLD_ADMIN_SOCKET = "\\\\.\\pipe\\isles-tax-" + process.pid;
 require("../dist/Server").Server.installProductionPathResolver();
 const { CachePipeline } = require("../dist/game/cache/CachePipeline");
 const { PluginManager: PM } = require("../dist/plugins/PluginManager");
@@ -57,7 +59,7 @@ const ids = () => ({ skuli: core.NpcIdentifiers.SKULI_MYRKA, hring: core.NpcIden
 const DUE = { skuli: 6000, hring: 8000, flosi: 5000, raum: 8000, vanligga: 5000, keepa: 5000 };
 
 /** Talks to someone through the whole conversation, typing `entered` (default the right amount) when the amount prompt opens; returns the tax taken. */
-function collect(t, p, name, entered) {
+function collect(t, p, name, entered, pick = /Pay up!/) {
   const { MultiChatboxPrompt } = require("../dist/game/model/menu/MultiChatboxPrompt");
   const npc = new NPC(ids()[name], new core.Location(SPOT.x, SPOT.y, 0));
   npc.setRegistered(true);
@@ -68,13 +70,12 @@ function collect(t, p, name, entered) {
   for (let n = 0; n < 60; n++) {
     const amountAction = p.getEnteredAmountAction?.();
     if (amountAction) {
-      p.setEnteredAmountAction(null);
       amountAction.execute(entered ?? DUE[name] ?? 1000);
       continue;
     }
     const options = MultiChatboxPrompt.getPending(p)?.options;
     if (options) {
-      const index = options.findIndex((option) => /Pay up!/.test(option));
+      const index = options.findIndex((option) => pick.test(option));
       if (index < 0) break;
       MultiChatboxPrompt.handleInterfaceActionClick({ player: p, buttonId: (219 << 16) | 1, slot: index + 1 });
     } else if (p.getDialogueManager().isActive()) p.getDialogueManager().advance();
@@ -293,5 +294,20 @@ test("a merchant cannot create a missing bag or charge the same building twice",
     assert.equal(collect(t, p, "keepa"), stage === STAGE_WINDOW_TAX ? 5000 : 1000);
     assert.equal(collect(t, p, "keepa"), 0);
     assert.equal(p.getInventory().get(20).getId(), core.ItemIdentifiers.LIGHT_TAX_BAG);
+  }
+});
+
+test("Vanligga thanks the player who spent their last 5000 coins, and refuses 4999", t => {
+  for (const amount of [4999, 5000]) {
+    const { p } = actor(t, STAGE_WINDOW_TAX);
+    const seen = watch(t, p);
+    p.getInventory().adds(core.ItemIdentifiers.EMPTY_TAX_BAG, 1);
+    p.getInventory().adds(core.ItemIdentifiers.COINS, amount);
+    const paid = amount === 5000;
+    assert.equal(collect(t, p, "vanligga", 5000, /pay the tax for you/), paid ? 5000 : 0);
+    assert.equal(p.getInventory().getAmount(core.ItemIdentifiers.COINS), paid ? 0 : amount);
+    const messages = p.getPacketSender().sendMessage.mock.calls.map(call => call.arguments[0]);
+    assert.match([seen.said(), ...messages].join(" "), paid ? /I owe you one/ : /bring some money/);
+    assert.equal(collect(t, p, "vanligga"), paid ? 0 : 5000);
   }
 });
