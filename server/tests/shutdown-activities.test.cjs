@@ -660,3 +660,39 @@ test("a TzHaar-Ket-Rak challenge with one of two Jads down: a stop called off le
   await ticks(4);
   assert.deepEqual([tokkul(client), savedAmount(client, I.TOKKUL)], [TOKKUL[1], TOKKUL[1]]);
 });
+
+test("a golem stroke stops on cancelled shutdown and only finished strokes survive restart", async (t) => {
+  const client = await enter({ at: [2596, 2258, 0], quests: { fallen_from_grace: 20 },
+    items: { [I.CHISEL]: 1, [I.HAMMER]: 1, [I.SUNSTONE]: 4 } });
+  const { player } = client;
+  player.getSkillManager().setExperience(core.Skill.CRAFTING, core.SkillManager.getExperienceForLevel(80))
+    .setMaxLevels(core.Skill.CRAFTING, 80, false).setCurrentLevel(core.Skill.CRAFTING, 80, false);
+  const n = [1, 2].find(number => core.MapObjects.get(core.CacheDefinitions.getLocId(`golem_station_${number}`),
+    new core.Location(2596, 2257, 0), null));
+  assert.ok(n, "mapped plinth");
+  const loc = { id: core.CacheDefinitions.getLocId(`golem_station_${n}`), x: 2596, y: 2257 };
+  const progress = (p) => p.getPacketSender().getVarbit(core.CacheDefinitions.getVarbitId(`golem_${n}_north_progress`));
+  clickLoc(client, loc, "Start-golem");
+  await until(() => count(client, I.SUNSTONE) === 0, "paid base");
+  clickLoc(client, loc, "Shape-golem");
+  await until(() => progress(player) === 1, "one stroke");
+  const cancelled = [];
+  const log = t.mock.method(console, "error", () => {});
+  try {
+    await Server.gracefulShutdown("test", "exit", {
+      afterPersist() { throw new Error("keep playing"); },
+      onCancelled(reason) { cancelled.push(reason); },
+    });
+  } finally { log.mock.restore(); }
+  assert.match(cancelled.join(), /keep playing/);
+  await ticks(6);
+  assert.equal(progress(player), 1);
+  clickLoc(client, loc, "Shape-golem");
+  await until(() => progress(player) === 2, "resumed after cancellation");
+  const back = await stopAndLogIn(client);
+  await ticks(6);
+  assert.equal(progress(back.player), 2);
+  assert.equal(count(back, I.SUNSTONE), 0);
+  clickLoc(back, loc, "Shape-golem");
+  await until(() => progress(back.player) === 5, "fresh click finishes the side");
+});
