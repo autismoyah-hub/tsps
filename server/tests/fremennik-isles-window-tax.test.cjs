@@ -255,3 +255,43 @@ test("a lost bag returns with the collected total in the last slot, never on the
     assert.equal(inv.get(17).getId(), core.ItemIdentifiers[name]);
   }
 });
+
+test("each of the nine recorded receipts sounds once and updates only the carried bag", (t) => {
+  const { p } = actor(t, STAGE_WINDOW_TAX);
+  const inv = p.getInventory(), sender = p.getPacketSender();
+  const sounds = t.mock.method(sender, "sendSoundEffect");
+  inv.setItem(17, new core.Item(core.ItemIdentifiers.EMPTY_TAX_BAG, 1));
+  const rounds = [
+    ["keepa", "vanligga", "skuli", "hring"],
+    ["hring", "raum", "skuli", "keepa", "flosi"],
+  ];
+  let count = 0;
+  for (const [round, payers] of rounds.entries()) {
+    if (round) assert.equal(kingTalk(t, p), STAGE_WINDOW_PAID);
+    for (const name of payers) {
+      const previous = inv.get(17);
+      assert.equal(collect(t, p, name), round ? 1000 : DUE[name]);
+      const item = inv.get(17);
+      assert.equal(item.getId(), core.ItemIdentifiers[bag(p)], name);
+      if (previous.getId() === item.getId()) assert.ok(previous === item, "same weight leaves the slot untouched");
+      assert.equal(sounds.mock.calls.filter(c => c.arguments[0] === 3406).length, ++count);
+    }
+  }
+  assert.equal(collect(t, p, "keepa"), 0);
+  assert.equal(sounds.mock.calls.filter(c => c.arguments[0] === 3406).length, 9);
+});
+
+test("a merchant cannot create a missing bag or charge the same building twice", (t) => {
+  for (const stage of [STAGE_WINDOW_TAX, STAGE_WINDOW_PAID]) {
+    const { p } = actor(t, stage);
+    const seen = watch(t, p);
+    assert.equal(collect(t, p, "keepa"), 0);
+    assert.doesNotMatch(seen.said(), /into the tax bag/);
+    assert.equal(bag(p), "");
+    for (let i = 0; i < 28; i++) p.getInventory().setItem(i, new core.Item(core.ItemIdentifiers.LOGS, 1));
+    p.getInventory().setItem(20, new core.Item(core.ItemIdentifiers.EMPTY_TAX_BAG, 1));
+    assert.equal(collect(t, p, "keepa"), stage === STAGE_WINDOW_TAX ? 5000 : 1000);
+    assert.equal(collect(t, p, "keepa"), 0);
+    assert.equal(p.getInventory().get(20).getId(), core.ItemIdentifiers.LIGHT_TAX_BAG);
+  }
+});
