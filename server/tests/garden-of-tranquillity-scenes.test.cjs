@@ -595,3 +595,50 @@ for (const mode of MODES) {
     }
   });
 }
+
+for (const when of [178, 186, 187, 188]) {
+  test('the real-map handoff cannot start the Queen exchange after relocation at +' + when, t => {
+    const { p, tick, done, log } = playFinale(t);
+    tick(when);
+    p.moveTo(new core.Location(3228, 3475, 0));
+    tick(12);
+    assert.equal(finale.isPlaying(p), false);
+    assert.equal(p.getMovementQueue().isMovementBlocked(), false);
+    assert.equal(p.getPacketSender().getVarbit(12393), 0);
+    assert.deepEqual(done, []);
+    assert.deepEqual(of(log, 'chat').filter(([at]) => at >= 189), []);
+  });
+}
+
+for (const when of [177, 178, 186, 187]) {
+  for (const replacement of ['chat', 'minimap', 'movement']) {
+    test('finale leaves replacement ' + replacement + ' intact at +' + when, async t => {
+      const { p, tick, cont, log } = playFinale(t);
+      const sender = p.getPacketSender(), queue = p.getMovementQueue();
+      tick(when);
+      if (replacement === 'chat') {
+        p.getDialogueManager().startDialogues(new core.DialogueChainBuilder()
+          .add(new core.NpcDialogue(0, npcId('king_roald'), 'First'))
+          .add(new core.NpcDialogue(1, npcId('king_roald'), 'Second')));
+      }
+      if (replacement === 'minimap') sender.sendVarbit(6719, 1);
+      if (replacement === 'movement') queue.setBlockMovement(true);
+      const mount = sender.getSubInterfaceAt(uid(162, 568));
+      const blocks = queue.getBlockMovementGeneration(), writes = sender.getMinimapStateWrites();
+      tick(16);
+      assert.equal(finale.isPlaying(p), false);
+      assert.equal(sender.getVarbit(12393), 0);
+      assert.equal(queue.isMovementBlocked(), replacement === 'movement');
+      if (replacement === 'movement') assert.equal(queue.getBlockMovementGeneration(), blocks);
+      assert.equal(sender.getVarbit(6719), replacement === 'minimap' ? 1 : 0);
+      if (replacement === 'minimap') assert.equal(sender.getMinimapStateWrites(), writes);
+      assert.deepEqual(of(log, 'chat').filter(([at]) => at >= 189), []);
+      if (replacement === 'chat') {
+        assert.equal(sender.getSubInterfaceAt(uid(162, 568)), mount);
+        await cont();
+        assert.equal(sender.getChatboxGroupId(), 231);
+        assert.equal(p.getDialogueManager().getCurrent().getText(), 'Second');
+      } else assert.equal(sender.getChatboxGroupId(), -1);
+    });
+  }
+}

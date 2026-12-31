@@ -192,7 +192,7 @@ function createCutscene(api, Scenes) {
    * player's), `rows` the capture's timing for each. Speakers are the cast member whose NPC is the
    * step's first speaker id.
    */
-  function speak(player, key, base, cast, cameras, steps, rows) {
+  function speak(player, key, base, cast, cameras, steps, rows, onLine) {
     if (steps.length !== rows.length) throw new Error(`${PAGE}: the transcript has ${steps.length} scene lines, the capture ${rows.length}`);
     steps.forEach((step, index) => {
       const row = rows[index];
@@ -204,6 +204,7 @@ function createCutscene(api, Scenes) {
         const speaker = own ? player : Object.values(cast).find((mobile) => mobile?.getId?.() === headId);
         if (row.camera) camera(player, cameras[row.camera].move, cameras[row.camera].look, CUT_RATES);
         heldLine(player, { npcId: headId, name: own ? player.getDisplayName() : step.speaker, anim: seq(row.anim), text: chatText(parts) });
+        onLine?.();
         parts.forEach((part, n) => {
           const say = () => speaker?.forceChat?.(part);
           if (n === 0) say();
@@ -227,9 +228,9 @@ function createCutscene(api, Scenes) {
   }
 
   /** The cutscene state comes off behind the fade: settings, minimap, menus, tabs, camera and chat, then the fade in. */
-  function release(player) {
-    closeChat(player);
-    Scenes.controls(player, false);
+  function release(player, { keepChat = false, keepMinimap = false } = {}) {
+    if (!keepChat) closeChat(player);
+    Scenes.controls(player, false, false, { keepMinimap });
     sceneVars(player, false);
     Scenes.restoreTabs(player);
     player.getPacketSender().sendCameraReset();
