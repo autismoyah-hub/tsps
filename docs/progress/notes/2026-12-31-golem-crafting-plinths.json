@@ -1,0 +1,19 @@
+{
+  "item": "Minigames/Golem crafting",
+  "note": "2026-12-31, branch fix/golem-crafting-rsprox-parity: Insert-core uses pouch fur before loose fur and awards Crafting XP for the fur taken. Refused XP preserves materials. Interrupted shaping and shutdown keep paid progress without a pending stroke. Tested in server/tests/golem-crafting.test.cjs and server/tests/shutdown-activities.test.cjs. Task statuses unchanged.",
+  "parity": {
+    "aspects": [
+      {
+        "id": "powering",
+        "notes": "Golem crafting (https://oldschool.runescape.wiki/w/Golem_crafting?oldid=15429189) gives carried pouch fur priority over inventory fur. Insert-core chooses the source before quality and uses the chosen fur for the XP bonus. Best-first selection within a source remains a server convention.",
+        "removeUncovered": [
+          "Takes inventory fur before pouch fur; the Wiki says pouch furs are prioritised."
+        ]
+      },
+      {
+        "id": "leaving",
+        "notes": "Server tests cover interrupted shaping, cancelled shutdown and restart. Only the paid base and completed strokes persist. This is server behavior, unconfirmed on live."
+      }
+    ]
+  }
+}

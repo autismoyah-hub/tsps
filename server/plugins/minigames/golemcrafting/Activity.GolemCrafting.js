@@ -1,5 +1,7 @@
 "use strict";
 
+const { gone } = require("../../world/ScopedTalks");
+
 // Rules: Wiki Golem crafting, Golem (sunstone), Sunstone core (13 November 2026).
 // Native station/rubble variables and sequences: pinned revision 242 gamevals.
 const STATE_ATTRIBUTE = "golem-crafting:stations";
@@ -25,6 +27,8 @@ let api, core;
 const works = new WeakMap();
 const clocks = new WeakMap();
 const active = new WeakMap();
+const interacting = new WeakSet();
+const BUSY = 12393;
 
 function required(id, name) {
   if (!Number.isInteger(id) || id < 0) throw new Error(`Golem crafting: missing cache ${name}`);
@@ -75,7 +79,43 @@ function sync(player, n) {
     }
   }
 }
+// A forced move or a modal can start and finish between two area ticks.
+// Keep the original baseline through repeated clicks and gameframe redraws.
+function checkpoint(player) {
+  const sender = player.getPacketSender();
+  return {
+    tile: player.getLocation().clone(),
+    area: player.getPrivateArea(),
+    teleport: player.getTeleportSerial(),
+    forced: player.getForceMovementGeneration(),
+    blocked: player.getMovementQueue().getBlockMovementGeneration(),
+    busy: sender.getBusyWrites(),
+    modal: sender.getInterruptibleInterfaceOpens(),
+    main: player.getInterfaceOpens(),
+  };
+}
+
+function uninterrupted(player, start) {
+  const sender = player.getPacketSender();
+  return player.getLocation().equals(start.tile)
+    && player.getPrivateArea() === start.area
+    && player.getTeleportSerial() === start.teleport
+    && player.getForceMovementGeneration() === start.forced
+    && player.getMovementQueue().getBlockMovementGeneration() === start.blocked
+    && sender.getBusyWrites() === start.busy
+    && sender.getInterruptibleInterfaceOpens() === start.modal
+    && player.getInterfaceOpens() === start.main;
+}
+
+function available(player) {
+  const sender = player.getPacketSender();
+  return !core.Server.isShuttingDown() && !gone(player) && !player.isLeavingWorld?.()
+    && !player.busy() && !player.getMovementQueue().isMovementBlocked()
+    && !sender.getVarbit(BUSY) && !sender.hasInputPrompt() && !sender.hasModalInterface();
+}
+
 function gate(player, tell = true) {
+  if (!available(player)) return false;
   const q = { player, key: "fallen_from_grace", complete: false };
   api.emitCustomEvent("quest:is-complete", q);
   let refusal = null;
@@ -88,7 +128,7 @@ function gate(player, tell = true) {
       return Number.isInteger(id) && (player.getInventory().contains(id) || player.getEquipment().contains(id));
     })) refusal = "You need a chisel and a hammer to craft a golem.";
   if (refusal && tell) player.sendMessage(refusal);
-  return !refusal && !player.busy() && player.getHitpoints() > 0;
+  return !refusal;
 }
 function sideOf(player, object) {
   const p = player.getLocation(), o = object.getLocation();
@@ -110,16 +150,46 @@ function worldInput({ player, packet }) {
     && (packet.id === w.object.getId() || packet.id === core.ObjectDefinition.forPlayer(w.object.getId(), player)?.id)) return;
   cancel({ player });
 }
-function start(player, n) {
+// The plinth selects materials, so pin its choices before asking other plugins
+// about storage and XP. Never substitute a different copy after those calls.
+function materials(inventory, id, count) {
+  const result = [];
+  for (let slot = 0; slot < inventory.capacity() && result.length < count; slot++) {
+    if (!inventory.isSlotOccupied(slot)) continue;
+    const piece = inventory.getItems()[slot];
+    if (piece.getId() === id && piece.getAmount() === 1) result.push({ slot, piece, id });
+  }
+  return result;
+}
+
+function stillHeld(inventory, { slot, piece, id }) {
+  return inventory.isSlotOccupied(slot) && inventory.getItems()[slot] === piece
+    && piece.getId() === id && piece.getAmount() === 1;
+}
+
+function canCraft(player, xp) {
+  if (player.getSkillManager().canGainExperience(core.Skill.CRAFTING, xp)) return true;
+  player.sendMessage("You can't gain Crafting experience right now.");
+  return false;
+}
+
+function start(player, object, n) {
   const s = state(player, n);
   if (s.started) return;
   if (active.get(player)?.some(entry => entry.station === n)) {
     player.sendMessage("You should let the station clear before starting another golem."); return;
   }
-  if (player.getInventory().getAmount(item("SUNSTONE")) < 4) {
+  const before = checkpoint(player);
+  const inventory = player.getInventory();
+  const stones = materials(inventory, item("SUNSTONE"), 4);
+  if (stones.length !== 4) {
     player.sendMessage("You don't have enough sunstone to assemble a golem."); return;
   }
-  player.getInventory().deleteNumber(item("SUNSTONE"), 4);
+  // The fur bonus is unknown until Insert-core. Check again then with the full award.
+  if (!canCraft(player, BASE_XP) || !readyToPay(player, object, before)
+    || !stones.every(stone => stillHeld(inventory, stone))) return;
+  for (const stone of stones) inventory.deleteAtSlot(stone.slot, 1, false);
+  inventory.refreshItems();
   s.started = true;
   sync(player, n);
 }
@@ -130,24 +200,52 @@ function shape(player, object, n) {
     player.sendMessage("You've already crafted this side of the golem."); return;
   }
   const strokeStart = clocks.get(player) ?? 0;
-  works.set(player, { station: n, side, object, origin: player.getLocation().clone(),
+  works.set(player, { station: n, side, object, start: checkpoint(player),
     strokeStart, due: strokeStart + STROKE_TICKS });
   player.setPositionToFace(object.getLocation());
   player.performAnimation(new core.Animation(seq("human_golem_chisel")));
 }
-function furAmount(player, id) {
-  const request = { player, itemId: id, amount: 0 };
-  api.emitCustomEvent("storage:amount", request);
-  return player.getInventory().getAmount(id) + request.amount;
-}
-function takeFur(player, id) {
-  if (player.getInventory().contains(id)) player.getInventory().deleteNumber(id, 1);
-  else {
-    const request = { player, itemId: id, amount: 1, taken: 0 };
-    api.emitCustomEvent("storage:take", request);
-    if (request.taken !== 1) throw new Error("Golem crafting: validated fur debit failed");
+// Golem crafting (Wiki oldid=15429189): source takes precedence over
+// quality. Keep the existing best-first order within each source.
+function selectFur(player) {
+  let loose;
+  for (const [name, bonus] of FURS) {
+    const id = item(name);
+    const request = { player, itemId: id, amount: 0 };
+    api.emitCustomEvent("storage:amount", request);
+    if (Number.isSafeInteger(request.amount) && request.amount > 0) return { id, bonus, pouch: true };
+    if (!loose) {
+      const [held] = materials(player.getInventory(), id, 1);
+      if (held) loose = { id, bonus, held, pouch: false };
+    }
   }
+  return loose;
 }
+
+// Recheck after the synchronous storage and XP queries, including a
+// departure and return to the same tile or a plinth removed by another plugin.
+function readyToPay(player, object, before) {
+  return available(player) && uninterrupted(player, before)
+    && core.MapObjects.stillStands(player, object.getId(), object.getLocation(), object, true);
+}
+
+function payForGolem(player, stone, fur) {
+  const inventory = player.getInventory();
+  if (!stillHeld(inventory, stone)) return false;
+  if (fur.pouch) {
+    // A pouch can become unavailable. Leave the core and any loose fur
+    // alone if storage cannot honour the chosen debit.
+    const request = { player, itemId: fur.id, amount: 1, taken: 0 };
+    api.emitCustomEvent("storage:take", request);
+    if (request.taken !== 1) return false;
+  } else {
+    if (!stillHeld(inventory, fur.held)) return false;
+    inventory.deleteAtSlot(fur.held.slot, 1, false);
+  }
+  inventory.deleteAtSlot(stone.slot, 1);
+  return true;
+}
+
 function rewardId() {
   if (Math.random() < 1 / 300) return item("JEWELLERS_CHISEL");
   const roll = Math.floor(Math.random() * 23);
@@ -161,22 +259,29 @@ function finish(player, object, n) {
   if (sideOf(player, object) !== front) {
     player.sendMessage("You can't insert a sunstone core from this side of the golem."); return;
   }
-  if (!player.getInventory().contains(item("SUNSTONE_CORE"))) {
+  const before = checkpoint(player);
+  const [stone] = materials(player.getInventory(), item("SUNSTONE_CORE"), 1);
+  if (!stone) {
     player.sendMessage("You need a sunstone core to finish the golem."); return;
   }
-  const fur = FURS.find(([name]) => furAmount(player, item(name)) > 0);
+  const fur = selectFur(player);
   if (!fur) { player.sendMessage("You need to dress the golem in furs from hunted creatures."); return; }
+  const xp = BASE_XP + fur.bonus;
+  if (!canCraft(player, xp) || !readyToPay(player, object, before)) return;
+  const activation = seq("human_golem_activate");
   const npc = api.spawnNpc({ id: required(core.NpcIdentifiers.GOLEM_4, "sunstone golem"),
     x: object.getLocation().getX(), y: object.getLocation().getY(), z: 0,
     owner: player, ownerOnly: true, wanderRadius: 0 });
   if (!npc) throw new Error("Golem crafting: could not create completed golem");
   npc.__skipDefaultRespawn = true;
-  npc.performAnimation(new core.Animation(seq("human_golem_activate")));
-  player.getInventory().deleteNumber(item("SUNSTONE_CORE"), 1);
-  takeFur(player, item(fur[0]));
+  if (!readyToPay(player, object, before) || !payForGolem(player, stone, fur)) {
+    api.removeNpc(npc);
+    return;
+  }
+  npc.performAnimation(new core.Animation(activation));
   // The published aggregate is established; the per-stroke split is unverified.
   // Defer the full base award to completion so saved/repeated strokes cannot duplicate XP.
-  player.getSkillManager().addExperiences(core.Skill.CRAFTING, BASE_XP + fur[1]);
+  player.getSkillManager().addExperiences(core.Skill.CRAFTING, xp);
   const reward = rewardId(), gather = { player, itemId: reward, amount: 1, stored: 0, announce: true };
   api.emitCustomEvent("storage:gather", gather);
   if (!gather.stored) {
@@ -201,10 +306,23 @@ function interact(event) {
   if (!n) return;
   event.handled = true;
   const { player } = event;
+  // Storage, XP and saving all call other plugins synchronously. A nested
+  // interaction cannot spend a second set of materials on this same stage.
+  if (interacting.has(player)) return;
+  interacting.add(player);
+  try {
+    usePlinth(event, n);
+  } finally {
+    interacting.delete(player);
+  }
+}
+
+function usePlinth(event, n) {
+  const { player } = event;
   if (!gate(player) || sideOf(player, event.object) < 0) { cancel(event); return; }
   const s = state(player, n);
   const w = works.get(player);
-  if (w?.station === n && w.side === sideOf(player, event.object)) {
+  if (w?.station === n && uninterrupted(player, w.start) && w.side === sideOf(player, event.object)) {
     // Wiki establishes spam's 15-tick side, not the first input/XP packet phase.
     // TSPS convention: another matching click may shorten this pending stroke,
     // including the first, to three ticks. Never award progress in the input
@@ -214,16 +332,24 @@ function interact(event) {
     return;
   }
   cancel(event);
-  if (!s.started) start(player, n);
+  if (!s.started) start(player, event.object, n);
   else if (stage(s) === 5) finish(player, event.object, n);
   else shape(player, event.object, n);
 }
+function pendingStroke(player, w) {
+  if (!uninterrupted(player, w.start) || !gate(player, false)) return false;
+  const s = state(player, w.station);
+  return s.started && s.progress[w.side] < STROKES
+    && sideOf(player, w.object) === w.side
+    && core.MapObjects.stillStands(player, w.object.getId(), w.object.getLocation(), w.object, true);
+}
+
 function process(player) {
   const tick = (clocks.get(player) ?? 0) + 1;
   clocks.set(player, tick);
   const w = works.get(player);
   if (w) {
-    if (!player.getLocation().equals(w.origin) || !gate(player, false)) cancel({ player });
+    if (!pendingStroke(player, w)) cancel({ player });
     else if (tick >= w.due) {
       const s = state(player, w.station);
       s.progress[w.side] = Math.min(STROKES, s.progress[w.side] + 1);
@@ -239,9 +365,12 @@ function process(player) {
       }
     }
   }
-  const entries = active.get(player) ?? [];
+  const entries = active.get(player);
+  if (!entries) return;
   for (const entry of entries) if (tick >= entry.until) api.removeNpc(entry.npc);
-  active.set(player, entries.filter(entry => tick < entry.until));
+  const remaining = entries.filter(entry => tick < entry.until);
+  if (remaining.length) active.set(player, remaining);
+  else active.delete(player);
 }
 function cleanup({ player }) {
   cancel({ player });
@@ -249,6 +378,14 @@ function cleanup({ player }) {
   active.delete(player);
   clocks.delete(player);
 }
+// Shutdown saves online players without a logout. Drop only transient work
+// and owner-only visuals, even if persistence succeeds and exit is called off.
+function shutdown() {
+  for (const player of core.World.getPlayers()) {
+    if (player && (works.has(player) || active.has(player))) cleanup({ player });
+  }
+}
+
 function login({ player }) {
   player.getPacketSender().sendVarbit(bit("golem_crafting_count"), Math.min(65535, Number(player.getAttribute(COUNT_ATTRIBUTE)) || 0));
   for (const n of [1, 2]) sync(player, n);
@@ -275,6 +412,7 @@ function attach(value) {
   api.persistAttribute(STATE_ATTRIBUTE, {});
   api.persistAttribute(COUNT_ATTRIBUTE, 0);
   api.onServerStartup(startup);
+  api.onServerShutdown(shutdown);
   api.onObjectInteraction("Empty plinth", { "Start-golem": interact });
   api.onObjectInteraction("Golem base", { "Shape-golem": interact });
   api.onObjectInteraction("Unfinished golem", { "Shape-golem": interact });
