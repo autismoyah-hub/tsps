@@ -10,7 +10,6 @@
  */
 
 const Shared = require("./Shared.Colosseum");
-const Visits = require("./Visits.Colosseum");
 const Run = require("./Run.Colosseum");
 const Hud = require("./Hud.Colosseum");
 const Scoreboard = require("./Scoreboard.Colosseum");
@@ -24,7 +23,10 @@ function ownRun(event) {
   return run && event.npc?.__colosseumRun === run ? run : null;
 }
 
-/** Minimus answers from anywhere in the arena: no walking up to him (as live). */
+/**
+ * Between waves Minimus answers from anywhere in the arena: no walking up to him (as live). The one beside the
+ * chest is walked up to (rsprox.net 1227 t1021-1022, a normal world: two tiles at a run, the question on arrival).
+ */
 const MINIMUS_REACH = 64;
 
 /**
@@ -51,6 +53,8 @@ function refuseWorldInputWhileIntermission(event) {
   if (event.packet) {
     const type = event.packet.type;
     if (type === "inventory_action" || type === "inventory_use_on") return;
+    // Nor is a ground item: the click closes the screen and takes it (rsprox.net 1227 t1001, a normal world).
+    if (type === "ground_item_action") return;
     // A click on Minimus himself is not dead either. Live closes the screen and answers with the
     // choice warning (rsprox.net 1156 t16666, t17860, t18186 - each the tick after the screen opened, a click
     // already in flight - and rsprox.net 1234 t116 on a modifier-button press); the interaction then retries
@@ -59,6 +63,11 @@ function refuseWorldInputWhileIntermission(event) {
     if (type === "npc_option" && targetsMinimus(event.packet, run)) return;
   }
   event.handled = true;
+}
+
+/** Every item taken with the choice still pending brings its warning, the screen open or not (rsprox.net 1227 t1001-1005). */
+function warnOnPickup(event) {
+  if (event.source !== "telegrab") Run.runOf(event.player)?.warnOfChoice();
 }
 
 /** The packets that walk the player. */
@@ -103,7 +112,7 @@ function noAutoVenom(event) {
 
 function reachMinimus(event) {
   const run = ownRun(event);
-  if (run && event.npc === run.minimus) event.range = MINIMUS_REACH;
+  if (run?.stage === "intermission" && event.npc === run.minimus) event.range = MINIMUS_REACH;
 }
 
 function startWave(event) {
@@ -124,7 +133,7 @@ function leave(event) {
 
 function pickModifier(event) {
   const run = Run.runOf(event.player);
-  if (!Visits.current(run, Shared.INTERFACE.INTERMISSION)) return false;
+  if (!run) return false;
   const uid = event.buttonId ?? (((event.groupId ?? 0) << 16) | (event.childId ?? 0));
   run.selectModifier(MOD_BUTTONS.indexOf(uid) + 1);
   return true;
@@ -132,14 +141,14 @@ function pickModifier(event) {
 
 function confirm(event) {
   const run = Run.runOf(event.player);
-  if (!Visits.current(run, Shared.INTERFACE.INTERMISSION)) return false;
+  if (!run) return false;
   run.confirm();
   return true;
 }
 
 function claim(event) {
   const run = Run.runOf(event.player);
-  if (!Visits.current(run, Shared.INTERFACE.INTERMISSION)) return false;
+  if (!run) return false;
   run.claim();
   return true;
 }
@@ -197,10 +206,9 @@ function pauseSurge(query) {
 
 module.exports = function registerColosseumArena(api) {
   Shared.bind(api);
-  Visits.register(api);
-  api.onServerShutdown(Run.shutdown);
   api.persistAttribute(Run.ATTR_RUN, undefined, { boundToPlace: true });
   api.onNpcRoute(reachMinimus);
+  api.onGroundItemPickup(warnOnPickup);
   api.onNpcInteraction("Minimus", { "Start-wave": startWave, Leave: leave });
   api.onInterfaceActionButton(MOD_BUTTONS, pickModifier);
   api.onInterfaceActionButton(CONFIRM_BUTTON, confirm);

@@ -30,6 +30,8 @@ const LOBBY = { x: 1799, y: 9506, z: 0 };
 const CITY = { x: 1795, y: 3106, z: 0 };
 /** Death puts you back in the lobby beside Minimus (capture). */
 const LOBBY_RESPAWN = { x: 1804, y: 9508, z: 0 };
+/** Leaving through Minimus puts you here (rsprox.net 1227 t1027, a normal world). */
+const LOBBY_RETURN = { x: 1801, y: 9506, z: 0 };
 
 /**
  * The arena floor in the city's map square. It is walled in (no city tile reaches it), so a
@@ -93,6 +95,9 @@ const VARBIT = {
   SELECTED_MODIFIER: 9788,
   HIGHEST_WAVE: 11410,
   MULTIWAY: 4605,
+  /** colosseum_entry_warning: 1 once the tunnel's warning is turned off (rsprox.net 1242 t372). */
+  ENTRY_WARNING: 9993,
+  BUSY: 12393,
   /** colosseum_killtime_latest: the last Sol kill's run time in ticks (1479, 1016, 769, 549, ...). */
   KILLTIME_LATEST: 9812,
   /** colosseum_killtime_best: that time only when it beat the previous one (1150 t27067 and t28168 send none). */
@@ -196,6 +201,10 @@ const ATTR = {
 const OVERLAY_ATMOSPHERE_UID = (161 << 16) | 1;
 const FADE_OVERLAY = 174;
 const FADE_CYCLES = 50;
+/** Ticks from the fade out to the teleport, to the arena's, and to the fade back in. */
+const MOVE_TICKS = 2;
+const ARENA_MOVE_TICKS = 3;
+const FADE_IN_TICKS = 4;
 
 function loc({ x, y, z = 0 }) {
   const { Location } = core();
@@ -346,10 +355,10 @@ function statement(player, text) {
 }
 
 /** A chatbox choice: options("Title?", "Yes.", onYes, "No.", onNo). */
-function options(player, pending, title, ...pairs) {
+function options(player, title, ...pairs) {
   const args = [];
   for (let i = 0; i < pairs.length; i += 2) args.push(pairs[i], pairs[i + 1] ?? (() => {}));
-  core().MultiChatboxPrompt.showPrompt("Colosseum", player, title, args, pending);
+  api().sendMultiChatboxPrompt(player, title, ...args);
 }
 
 /** Plays one of Minimus's transcript variants (data/definitions/npc-dialogues.json). */
@@ -359,27 +368,35 @@ function minimusSays(player, variant, npc = null) {
   return request.handled;
 }
 
-function fade(player, out, mount) {
-  const sender = player.getPacketSender();
-  if (!out && sender.getSubInterfaceAt?.(OVERLAY_ATMOSPHERE_UID) !== mount) return;
+function fade(player, out) {
   const args = out ? [0, 255, 0, 0, FADE_CYCLES] : [0, 0, 0, 255, FADE_CYCLES];
-  const options = { postScripts: [{ scriptId: SCRIPT.FADE, args }] };
-  if (sender.mountSubInterface) return sender.mountSubInterface(OVERLAY_ATMOSPHERE_UID, FADE_OVERLAY, 1, options);
-  sender.sendSubInterface(OVERLAY_ATMOSPHERE_UID, FADE_OVERLAY, 1, options);
+  player.getPacketSender().sendSubInterface(OVERLAY_ATMOSPHERE_UID, FADE_OVERLAY, 1, {
+    postScripts: [{ scriptId: SCRIPT.FADE, args }],
+  });
 }
 
-/** Fades out, runs `action` two ticks later while the screen is black, then fades back in. */
-function fadeMove(player, action) {
-  const mount = fade(player, true);
-  later(player, 2, () => {
-    action();
-    fade(player, false, mount);
+/**
+ * A trip. Live (normal worlds: rsprox.net 1227 t254, t329 and t1025, 1242 t109 and t372; rsprox.com
+ * d53c688b24434f6e8f477502f0e8de91 t2553): out and busy, the minimap gone a tick later, the teleport
+ * (`action`) at +2, or +3 into the arena, and the screen and the minimap back at +4. Busy ends with it,
+ * unless a lock of the run's own goes on (the arrival in the arena).
+ */
+function fadeMove(player, action, moveTicks = MOVE_TICKS) {
+  const sender = player.getPacketSender();
+  sender.sendVarbit(VARBIT.BUSY, 1);
+  fade(player, true);
+  later(player, 1, () => sender.sendVarbit(MINIMAP_STATE_VARBIT, 2));
+  later(player, moveTicks, action);
+  later(player, FADE_IN_TICKS, () => {
+    sender.sendVarbit(MINIMAP_STATE_VARBIT, 0).sendVarbit(VARBIT.BUSY, sender.isBusyModal() ? 1 : 0);
+    fade(player, false);
   });
 }
 
 module.exports = {
   bind, core, api,
-  LOBBY, CITY, LOBBY_RESPAWN, ARENA, ARENA_START, MINIMUS_START, ARRIVAL_WALK, ARRIVAL_FACE, SOL_SEAT,
+  ARENA_MOVE_TICKS, FADE_IN_TICKS,
+  LOBBY, CITY, LOBBY_RESPAWN, LOBBY_RETURN, ARENA, ARENA_START, MINIMUS_START, ARRIVAL_WALK, ARRIVAL_FACE, SOL_SEAT,
   NPC, OBJECT, VARP, VARBIT, INTERFACE, COMPONENT, SCRIPT, RANKS, BANK_GLORY,
   FINAL_WAVE, WAVES_BEFORE_SOL, ATTR, SOUND, MUSIC, MUSIC_WAVE_FADES, MUSIC_NO_FADES,
   MUSIC_KILL_TAIL_FADES, MUSIC_REFRESH_SILENCE_FADES, MUSIC_REFRESH_TICKS, HEAL_SPLAT, SCRIPT_FORCE_ANGLE, MINIMAP_STATE_VARBIT,

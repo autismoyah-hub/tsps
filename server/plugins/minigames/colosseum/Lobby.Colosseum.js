@@ -5,7 +5,8 @@
  * the Glory-locked bank chest and the tunnel into the arena.
  *
  * Capture:
- * - The city entrance (50749) fades out and puts you in the lobby two ticks later.
+ * - The city entrance (50749) fades out and puts you in the lobby two ticks later, the tunnel in the
+ *   arena three ticks later (Shared.fadeMove).
  * - The tunnel (50751) before Minimus's introduction plays his "Oi! Where d'you think you're
  *   going?" line. The introduction sets varbit 9807 and ends on his question menu.
  * - The bank chest without enough Glory plays his "Oi, get yer hands off that!" line and "You
@@ -14,7 +15,6 @@
  *   Its "don't ask again" answer skips both next time.
  */
 
-const Visits = require("./Visits.Colosseum");
 const Shared = require("./Shared.Colosseum");
 const Run = require("./Run.Colosseum");
 const { died } = require("../../world/Landing");
@@ -35,6 +35,14 @@ function syncIntro(player) {
 
 function syncIntroOnLogin({ player }) {
   syncIntro(player);
+}
+
+function syncEntryWarning(player) {
+  player.getPacketSender().sendVarbit(Shared.VARBIT.ENTRY_WARNING, player.getAttribute(Shared.ATTR.NO_WARNING) === true ? 1 : 0);
+}
+
+function syncEntryWarningOnLogin({ player }) {
+  syncEntryWarning(player);
 }
 
 function syncGloryOnLogin({ player }) {
@@ -74,24 +82,21 @@ function enterArena(player, { echoToken = null, asked = false } = {}) {
   // Capture (R1 t11): the entrance click sets the busy lock, which the arrival walk only
   // clears when Minimus finishes his greeting.
   player.getPacketSender().setBusyModal(true);
-  const alive = Visits.checkpoint(player);
-  const sender = player.getPacketSender(), busy = sender.getBusyWrites?.();
   player.setAttribute(Shared.ATTR.ENTERING, true);
   Shared.fadeMove(player, () => {
     player.setAttribute(Shared.ATTR.ENTERING, false);
-    if (sender.getBusyWrites?.() !== busy) return;
-    if (!alive() || player.getInterfaceId() >= 0) return sender.setBusyModal(false);
+    if (died(player)) return player.getPacketSender().setBusyModal(false);
     Run.start(player, { echoToken });
-  });
+  }, Shared.ARENA_MOVE_TICKS);
 }
 
-function confirmEntry(player, alive) {
-  if (!alive()) return;
-  Shared.options(player, alive, "Are you sure you wish to enter the Fortis Colosseum?",
-    "Yes, I understand the risks.", () => alive() && enterArena(player),
+function confirmEntry(player) {
+  Shared.options(player, "Are you sure you wish to enter the Fortis Colosseum?",
+    "Yes, I understand the risks.", () => enterArena(player),
     "Yes, and don't ask again.", () => {
-      if (!alive() || entryRefused(player)) return; // a refused answer changes nothing
+      if (entryRefused(player)) return; // a refused answer changes nothing
       player.setAttribute(Shared.ATTR.NO_WARNING, true);
+      syncEntryWarning(player);
       enterArena(player);
     },
     "No.", () => {});
@@ -109,12 +114,10 @@ function tunnel(event) {
     return true;
   }
   const { DialogueChainBuilder, StatementDialogue, ActionDialogue } = Shared.core();
-  const owner = {}, alive = Visits.checkpoint(player);
   player.getDialogueManager().startDialogues(new DialogueChainBuilder().add(
     new StatementDialogue(0, ENTRY_WARNING),
-    new ActionDialogue(1, { execute: () => confirmEntry(player, alive) }),
-  ), owner);
-  Visits.dialogue(player, owner, alive);
+    new ActionDialogue(1, { execute: () => confirmEntry(player) }),
+  ));
   return true;
 }
 
@@ -211,6 +214,7 @@ module.exports = function registerColosseumLobby(api) {
   api.onCustomEvent("npc-dialogue:line", harminiaGreeted);
   api.onCustomEvent("colosseum:has-rank", answerHasRank);
   api.onPlayerLogin(syncIntroOnLogin);
+  api.onPlayerLogin(syncEntryWarningOnLogin);
   api.onPlayerLogin(syncGloryOnLogin);
 };
 

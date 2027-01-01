@@ -1,0 +1,175 @@
+{
+  "item": "Minigames/Fortis Colosseum",
+  "note": "2027-01-01, branch review/fortis-colosseum-r2: a visit follows the normal-world recordings rsprox.net 1227, 1242 and 4108. The trips to and from the lobby bring the screen back two ticks after the teleport, with the minimap hidden and busy set on the way; the arena's teleport comes a tick later. Between waves an item on the floor can be taken through the modifier screen, with the choice warning each time. A claimed chest announces its valuable loot a tick after it opens. The Minimus beside the chest is walked up to, and leaving lands on (1801,9506). Turning the tunnel's warning off is sent to the client (9993). Verified by server/tests/colosseum-visit.test.cjs and server/tests/colosseum.test.cjs, not in a client. Task statuses unchanged.",
+  "implementedIn": [
+    "server/tests/colosseum-visit.test.cjs",
+    "server/tests/colosseum.test.cjs"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "entry-lobby-and-setup-rules",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "1227",
+            "visibility": "public",
+            "revision": 238,
+            "captureDate": "2026-05-10",
+            "worldActivity": "normal world",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t254-260, down to the lobby: out and busy +0, minimap hidden +1, teleport +2, screen, minimap and busy back +4, fade closed +6.",
+              "t329-339, into the arena: teleport +3, screen and minimap back +4, busy to +10."
+            ],
+            "excerptRef": "https://rsprox.net/download/1227"
+          },
+          {
+            "id": "1242",
+            "visibility": "public",
+            "revision": 238,
+            "captureDate": "2026-05-12",
+            "worldActivity": "normal world",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t109-115, down to the lobby: out and busy +0, minimap hidden +1, teleport +2, screen, minimap and busy back +4, fade closed +6.",
+              "t372-382, into the arena, as 1227; the answer \"Yes, and don't ask again.\" sets colosseum_entry_warning (9993) to 1."
+            ],
+            "excerptRef": "https://rsprox.net/download/1242"
+          },
+          {
+            "id": "4108",
+            "visibility": "public",
+            "revision": 237,
+            "captureDate": "2026-05-01",
+            "worldActivity": "normal world",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t79-84, down to the lobby: teleport +2, the screen back already at +3, closed at +5."
+            ],
+            "excerptRef": "https://rsprox.net/download/4108"
+          },
+          {
+            "id": "660",
+            "visibility": "public",
+            "revision": 229,
+            "captureDate": null,
+            "worldActivity": "normal world",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t199-205 down and t292-296 back up: teleport +2, screen and minimap back +4."
+            ],
+            "excerptRef": "https://rsprox.net/download/660"
+          },
+          {
+            "id": "1695",
+            "visibility": "public",
+            "revision": 226,
+            "captureDate": null,
+            "worldActivity": "normal world",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t1723-1727 back up: teleport +2, back +4. t8528-8533 down: back already at +3."
+            ],
+            "excerptRef": "https://rsprox.net/download/1695"
+          },
+          {
+            "id": "rsprox.com:d53c688b24434f6e8f477502f0e8de91",
+            "visibility": "public",
+            "revision": 242,
+            "captureDate": null,
+            "worldActivity": "normal world 547",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t2553-2559, the lobby stairs back up to (1795,3106): out and busy +0, minimap hidden +1, teleport +2, screen, minimap and busy back +4, fade closed +6."
+            ]
+          }
+        ],
+        "notes": "Trips and the tunnel's warning measured on main and here. The screen is back at +3 in two of the nine lobby trips read; ours always takes +4.",
+        "uncovered": [
+          "The fade stays open after the trip on main; that is a separate change.",
+          "Busy while the tunnel's and Minimus's own menus are up is not sent."
+        ]
+      },
+      {
+        "id": "match-state-machine",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "1227",
+            "visibility": "public",
+            "revision": 238,
+            "captureDate": "2026-05-10",
+            "worldActivity": "normal world",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t1000-1007: five items taken from the player's own tile between waves, the first through the open modifier screen; each brings \"You must make a choice before continuing!\". Start-wave then opens the same offer."
+            ],
+            "excerptRef": "https://rsprox.net/download/1227"
+          }
+        ],
+        "notes": "Items taken between waves follow the recording.",
+        "uncovered": [
+          "A take from another tile between waves, one before wave 1 and one by Telekinetic Grab: no recording found."
+        ]
+      },
+      {
+        "id": "objectives-scoring-and-rewards",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "1227",
+            "visibility": "public",
+            "revision": 238,
+            "captureDate": "2026-05-10",
+            "worldActivity": "normal world",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t1011-1021: the claim's line in highlight green; the chest opens t1017, \"Valuable drop: 80 x Sunfire splinters\", the collection log line and busy at t1018; Bank-all; busy clears as it closes."
+            ],
+            "excerptRef": "https://rsprox.net/download/1227"
+          },
+          {
+            "id": "1239",
+            "visibility": "public",
+            "revision": 238,
+            "captureDate": "2026-05-12",
+            "worldActivity": "Leagues VI",
+            "qualifiesForTargetMode": false,
+            "covered": [
+              "Corroboration only: four claimed chests with the same lines and busy a tick after opening."
+            ],
+            "excerptRef": "https://rsprox.net/download/1239"
+          }
+        ],
+        "notes": "The claimed chest's lines, busy and order follow 1227.",
+        "uncovered": [
+          "A win's chest, Take-X, Discard-all and every refusal of the chest: no normal-world recording found."
+        ]
+      },
+      {
+        "id": "arena-mechanics-and-cleanup",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "1227",
+            "visibility": "public",
+            "revision": 238,
+            "captureDate": "2026-05-10",
+            "worldActivity": "normal world",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t1021-1031: Leave on the Minimus beside the chest walks the player to (1829,3103) first, then asks; Yes is a trip to (1801,9506) with the teleport at +2 and the screen, the minimap and the song at +4."
+            ],
+            "excerptRef": "https://rsprox.net/download/1227"
+          }
+        ],
+        "notes": "Leaving through the Minimus beside the chest follows 1227.",
+        "uncovered": [
+          "Whether live spreads the landing over several tiles: only Leagues VI recordings show others (1801-1803,9506-9507).",
+          "Sound 8014 on leaving is not in 1227; ours plays it, from our own recording of a win."
+        ]
+      }
+    ]
+  }
+}

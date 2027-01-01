@@ -303,8 +303,7 @@ function shot(run) {
   run.solShot = true;
   sender.sendVarbit(BOSS_CUTSCENE_SEEN_VARBIT, 1);
   sender.setBusyModal(true);
-  run.busyWrites = sender.getBusyWrites?.();
-  run.fadeMount = Shared.fade(player, true);
+  Shared.fade(player, true);
   run.faded = true;
   Shared.later(run, CUTSCENE.cameraAt, () => {
     if (run.stage !== "sol") return;
@@ -315,7 +314,7 @@ function shot(run) {
   });
   Shared.later(run, CUTSCENE.clearAt, () => {
     if (run.stage !== "sol") return;
-    Shared.fade(player, false, run.fadeMount);
+    Shared.fade(player, false);
     run.faded = false;
     moveCamera(sender, CUTSCENE.settle);
   });
@@ -378,10 +377,9 @@ function jump(run, fromShot = false) {
   //    comes back; +8 the boss bar opens.
   run.sol?.performAnimation(new Animation(ANIM.jump));
   sender.setBusyModal(true);
-  run.busyWrites = sender.getBusyWrites?.();
   Shared.later(run, 1, () => {
     if (run.stage !== "sol-landing") return;
-    run.fadeMount = Shared.fade(run.player, true);
+    Shared.fade(run.player, true);
     run.faded = true;
     // Capture: red, closed with </col>.
     run.player.sendMessage("@mes_hl_red@Sol Heredit jumps down from his seat...</col>");
@@ -467,9 +465,9 @@ function land(run) {
   };
   // Capture: the fade clears and busy (12393) and the minimap come back on the landing tick; the
   // camera shakes on the next one (+7) on all three axes and is released four ticks later (+10).
-  Shared.fade(run.player, false, run.fadeMount);
+  Shared.fade(run.player, false);
   run.faded = false;
-  if (sender.getBusyWrites?.() === run.busyWrites) sender.setBusyModal(false);
+  sender.setBusyModal(false);
   sender.sendVarbit(MINIMAP_STATE_VARBIT, 0);
   Shared.later(run, 1, () => {
     for (const axis of [0, 1, 2]) CameraShake.send(sender, "combat", axis, CAMERA_SHAKE);

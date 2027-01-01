@@ -24,7 +24,6 @@
  * RuneLite (gameval): the chest's appearing animation 10825.
  */
 
-const Visits = require("./Visits.Colosseum");
 const Shared = require("./Shared.Colosseum");
 const Loot = require("./Loot.Colosseum");
 const { byKey } = require("./Modifiers.Colosseum");
@@ -193,7 +192,8 @@ function waveCompleted(run) {
  * t24640 and logs the fanatic helm and cuirass on t24641, opens on t25457 and logs the chausses
  * on t25458; 237/1156 opens on t10632 and logs Uncut onyx on t10633 and opens on t11408 and logs
  * Tonalztics of Ralos on t11409. Sol's death is 4 to 21 ticks before those opens, so the kill is
- * not the moment. Reopening a chest counts nothing.
+ * not the moment. Reopening a chest counts nothing. A claimed chest's loot has its "Valuable drop:" lines
+ * there too, ahead of the log's (rsprox.net 1227 t1017-1018, a normal world); a win's come by themselves (bringOutChest).
  */
 function countChest(run) {
   if (run.loot.counted) return;
@@ -201,11 +201,15 @@ function countChest(run) {
   const entries = run.loot.rewards.map(({ id, amount }) => ({ id, amount }));
   Shared.later(run, 1, () => {
     if (!run.chest) return;
+    if (!run.loot.victoryLoot) Shared.api().emitCustomEvent("drops:received", { player: run.player, drops: entries });
     for (const entry of entries) {
       Shared.api().emitCustomEvent("collection-log:obtain", { player: run.player, itemId: entry.id, amount: entry.amount });
     }
   });
 }
+
+/** The line that points the chest out, in the game's highlight green (rsprox.net 1227 t1011). */
+const CHEST_LINE = "@mes_hl_gre@Search the chest nearby to retrieve your earned rewards!</col>";
 
 /** Only the best run's Glory counts. */
 function keepGlory(run) {
@@ -242,7 +246,7 @@ function announceVictory(run) {
   // silence is left fading out. The track is not re-sent (the engine's sendJingle would).
   Shared.playVictoryJingle(run.player);
   // Capture: the chest is pointed out on the tick Minimus comes out beside it.
-  run.player.sendMessage("<col=00ff00>Search the chest nearby to retrieve your earned rewards!</col>");
+  run.player.sendMessage(CHEST_LINE);
 }
 
 /**
@@ -254,7 +258,7 @@ function announceVictory(run) {
 function announceClaim(run) {
   bringOutMinimus(run);
   Shared.playSong(run.player, Shared.MUSIC.SILENCE, Shared.MUSIC_KILL_TAIL_FADES);
-  run.player.sendMessage("<col=00ff00>Search the chest nearby to retrieve your earned rewards!</col>");
+  run.player.sendMessage(CHEST_LINE);
 }
 
 /** Whether a tile is one of the chest's. */
@@ -364,7 +368,6 @@ function openChest(event) {
   }
   sender.sendInventory(INVENTORY.REWARDS, INVENTORY_SIZE, rewards);
   sender.sendInterface(CHEST_INTERFACE);
-  Visits.screen(run, CHEST_INTERFACE, ITEMS_UID);
   // Capture (R1 5391): the wave the chest closed on (12) and the run's modifier mask, e.g.
   // (12, 1841) - not a fixed pair.
   sender.sendClientScript(SCRIPT_CHEST_INIT, run.wave, run.modifiers.activeMask());
@@ -373,13 +376,15 @@ function openChest(event) {
   sender.sendInterfaceFlagsRange(ITEMS_UID, 0, 30, OP1 | (1 << 2) | (1 << 3) | (1 << 4) | (1 << 5));
   sender.sendClientScript(SCRIPT_ITEM_OPS, LEGACY_ITEMS_UID, INVENTORY.REWARDS, 4, 4, 0, -1, "Take", "Take-5", "Take-All", "Take-X", "");
   countChest(run);
+  // Busy comes a tick after the window and goes with it (rsprox.net 1227 t1017-1021).
+  Shared.later(run, 1, () => {
+    if (player.getInterfaceId() === CHEST_INTERFACE) sender.sendVarbit(Shared.VARBIT.BUSY, 1);
+  });
   return true;
 }
 
-function closeChest(run) {
-  const { player } = run;
-  if (Visits.amounts.has(player.getEnteredAmountAction?.())) player.setEnteredAmountAction(null);
-  Visits.close(run, CHEST_INTERFACE);
+function chestClosed({ player, interfaceId }) {
+  if (interfaceId === CHEST_INTERFACE) player.getPacketSender().sendVarbit(Shared.VARBIT.BUSY, 0);
 }
 
 function bankFor(player, id) {
@@ -425,7 +430,7 @@ const TAKE_ALL_REFUSAL = {
  * Bank-all on an empty chest: "You have nothing to deposit." Either way the value line is resent.
  */
 function takeAll(player, destination) {
-  if (!Visits.current(runOf(player), CHEST_INTERFACE)) return;
+  if (player.getInterfaceId() !== CHEST_INTERFACE) return;
   const rewards = rewardsOf(player);
   if (!rewards) return;
   if (rewards.length === 0) {
@@ -454,33 +459,29 @@ function clickTakeAll({ player }) {
 }
 
 function clickDiscardAll({ player }) {
-  if (!Visits.current(runOf(player), CHEST_INTERFACE)) return;
+  if (player.getInterfaceId() !== CHEST_INTERFACE) return;
   const rewards = rewardsOf(player);
   if (!rewards?.length) return;
-  const visit = Visits.visit(player);
-  const pending = () => Visits.visit(player) === visit && visit.alive() && rewardsOf(player) === rewards && player.getInterfaceId() < 0;
   player.getPacketSender().sendInterfaceRemoval();
-  Shared.options(player, pending, "Are you sure? You can't get your discarded rewards back!",
+  Shared.options(player, "Are you sure? You can't get your discarded rewards back!",
     "Yes, discard my rewards.", () => {
-      if (!pending()) return;
+      if (rewardsOf(player) !== rewards) return;
       rewards.length = 0;
       player.sendMessage("The chest empties before your eyes...");
       refreshChest(player, rewards);
     },
-    "No, keep my rewards.", () => pending() && openChest({ player }));
+    "No, keep my rewards.", () => openChest({ player }));
 }
 
 function clickItem(event) {
   const { player } = event;
-  if (!Visits.current(runOf(player), CHEST_INTERFACE)) return;
+  if (player.getInterfaceId() !== CHEST_INTERFACE) return;
   const rewards = rewardsOf(player);
   const entry = rewards?.[Number.isInteger(event.slot) ? event.slot : -1];
   if (!entry || (event.itemId != null && event.itemId !== entry.id)) return;
   const op = event.opId ?? event.action;
-  const run = runOf(player), visit = Visits.visit(player), slot = event.slot, id = entry.id;
   const withdraw = (amount) => {
-    if (!Visits.current(run, CHEST_INTERFACE, visit) || rewardsOf(player) !== rewards
-        || rewards[slot] !== entry || entry.id !== id || !Number.isSafeInteger(amount) || amount <= 0) return;
+    if (player.getInterfaceId() !== CHEST_INTERFACE || rewardsOf(player) !== rewards || !rewards.includes(entry) || !Number.isSafeInteger(amount) || amount <= 0) return;
     const moved = take(player, entry, amount, "inventory");
     if (moved === 0) player.sendMessage("You don't have enough inventory space to take any.");
     entry.amount -= moved;
@@ -496,7 +497,6 @@ function clickItem(event) {
       player.setEnteredAmountAction(null);
       withdraw(amount);
     } };
-    Visits.amounts.add(action);
     player.setEnteredAmountAction(action);
     player.getPacketSender().sendEnterAmountPrompt("Enter amount:");
   }
@@ -510,12 +510,13 @@ module.exports = function registerColosseumRewards(api) {
   api.onInterfaceActionButton((CHEST_INTERFACE << 16) | COMPONENT.TAKE_ALL, clickTakeAll);
   api.onInterfaceActionButton((CHEST_INTERFACE << 16) | COMPONENT.DISCARD_ALL, clickDiscardAll);
   api.onInterfaceActionButton(ITEMS_UID, clickItem);
+  api.onCustomEvent("interface:closed", chestClosed);
 };
 
 Object.assign(module.exports, {
   INVENTORY, CHEST, MINIMUS_BY_CHEST, VARP_CURRENT_GLORY,
   start, startEcho, echoCompleted, intermission, gloryFor, waveCompleted, keepGlory, lost, bringOutChest, bringOutMinimus, announceVictory, announceClaim, removeChest,
-  closeChest, openChest, valueOf, rewardsOf, countChest,
+  openChest, valueOf, rewardsOf, countChest,
 });
 /** The rewards chest as a player uses it (Facts.Colosseum). */
 module.exports.facts = { object: CHEST.id, option: "Search", interface: CHEST_INTERFACE, bankAll: COMPONENT.BANK_ALL, takeAll: COMPONENT.TAKE_ALL, inventory: INVENTORY.REWARDS, empty: EMPTY_CHEST };
