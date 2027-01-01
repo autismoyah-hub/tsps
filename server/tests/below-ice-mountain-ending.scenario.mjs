@@ -11,7 +11,9 @@ const bag = async (t) => { const at = room(t).sourceTile(2950, 5769); await t.a.
 const resume = async (t) => { Q(t).setStage(t.a.player, 4); t.a.player.moveTo(new t.core.Location(...ENDING)); await t.relog(t.a); if (!room(t)) throw new Error("no room after the login"); };
 const last = (t, line) => runtime(t).startTranscript(t.PM.createApi("same-clicks"), t.a.player, 10685, PAGE, "finishing-up", (steps) => steps.slice(steps.findIndex((s) => s.text === line)));
 const done = (t) => t.talk([], () => stage(t) === 5, 90);
+const enter = async (t) => { Q(t).setStage(t.a.player, 4); await t.a.click(t.hex.object(t.core.ObjectIdentifiers.RUINS_ENTRANCE, 2999, 3493, 1)); await t.until(() => room(t), 8, "the room"); };
 export const scenarios = [
+  { name: "back by the entrance, the last words", at: OUTSIDE, start: async (t) => { await enter(t); last(t, "What was that noise? Please don't be another rock monster..."); }, end, clicks: done, after: 12 },
   { name: "resumed by a login, from the bag", at: ENDING, start: resume, end, clicks: async (t) => { await bag(t); await done(t); } , after: 8 },
   { name: "resumed by a login, the last words", at: ENDING, start: async (t) => { await resume(t); last(t, "What was that noise? Please don't be another rock monster..."); }, end, clicks: done, after: 12 },
   { name: "straight through, the Guardian's fall", at: OUTSIDE, end, after: 4,

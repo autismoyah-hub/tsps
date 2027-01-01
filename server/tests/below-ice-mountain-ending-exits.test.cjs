@@ -127,7 +127,12 @@ test("resumed: another scene's layer over the screen stays when the room is left
 });
 
 test("leaving the world in the tick of the reward, with a full pack, keeps the coins for the next login", async (t) => {
-  const f = await resumed(t), { World, Item } = h.core;
+  const f = h.actor(t, { stage: DEAD, at: [...ENTRANCE, 0], done: [] }), { World, Item } = h.core;
+  // Back by the entrance, not by a login: the ending of every version of the quest begins again there.
+  await h.dispatch(f, { type: "object_option", id: h.core.ObjectIdentifiers.RUINS_ENTRANCE, x: 2999, y: 3493, clickType: 1 });
+  for (let i = 0; i < 12 && !f.player.getPrivateArea(); i++) h.tick(f);
+  assert.ok(f.player.getPrivateArea());
+  h.QuestRuntime.startTranscript(h.PM.createApi("BelowIceMountainExits"), f.player, RAMARNO, "Below Ice Mountain", "finishing-up");
   for (let i = 0; i < 28; i++) f.player.getInventory().add(new Item(1931, 1), false);
   await talk(f, "Bless my beard...");
   await h.continueLine(f);
