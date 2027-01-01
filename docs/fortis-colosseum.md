@@ -86,7 +86,7 @@ Minimus's "[rank]" is the Glory title (Wiki):
 | 16,000 | Champion |
 | 20,000 | Grand Champion |
 
-**Trips** (1227 t254, t329 and t1025; 1242 t109 and t372; 660 t199 and t292; 1695 t1618, t1723 and t8738; rsprox.com d53c688b24434f6e8f477502f0e8de91 t2553): the screen fades out and busy (12393) is set; `minimap_state` (6719) is 2 a tick later; the teleport comes at +2, into the arena at +3; the screen fades back in at +4, as the minimap returns and busy clears (in the arena busy goes on until Minimus has greeted). In 4108 t79 and 1695 t8528 the screen was back a tick earlier, at +3.
+**Trips** (1227 t254, t329 and t1025; 1242 t109 and t372; 660 t199 and t292; 1695 t1618, t1723 and t8738; rsprox.com d53c688b24434f6e8f477502f0e8de91 t2553): the screen fades out and busy (12393) is set; `minimap_state` (6719) is 2 a tick later; the teleport comes at +2, into the arena at +3; the screen fades back in at +4, as the minimap returns and busy clears (in the arena busy goes on until Minimus has greeted). In 4108 t79 and 1695 t8528 the screen was back a tick earlier, at +3. Live changes the song on the lobby trips at +4 (1227, 1242); ours changes with the teleport.
 
 The tunnel's "Yes, and don't ask again." sets `colosseum_entry_warning` (9993) to 1 (1242 t372).
 
@@ -153,7 +153,7 @@ Live OSRS draws the arena's map square as an instanced region. Here the arena is
 **Leaving and dying:**
 - Minimus's Leave before wave 1: "Are you sure you wish to leave?" (Yes./No.).
 - Leave after wave 1: his forfeit warning and "Are you sure you wish to leave early?" (both from the transcript). Yes brings out the rewards chest (see Rewards).
-- Leaving through Minimus restores every stat to its level (Wiki). You land in the lobby at (1801, 9506) (1227 t1027); the lobby's song is sent three times as the screen fades back in (R1 t5407, 1227 t1029).
+- Leaving through Minimus restores every stat to its level (Wiki). You land in the lobby at (1801, 9506) (1227 t1027); the lobby's song is sent three times as the screen fades back in (R1 t5407: 811; 1227 t1029: 787, the area's other song; ours is always 811).
 - Teleporting or logging out ends the run and loses its loot and Glory.
 - Dying (capture) shows "Oh dear, you are dead!" and puts you in the lobby at (1804, 9508). The loot is lost; the run's Glory is kept (Wiki). The Wiki's grave is in the lobby; this server has no graves, so what would drop lands there.
 

@@ -88,7 +88,8 @@
         "notes": "Trips and the tunnel's warning measured on main and here. The screen is back at +3 in two of the ten lobby trips read; ours always takes +4.",
         "uncovered": [
           "The fade stays open after the trip on main; that is a separate change.",
-          "Busy while the tunnel's and Minimus's own menus are up is not sent."
+          "Busy while the tunnel's and Minimus's own menus are up is not sent.",
+          "Live changes the song on the lobby trips as the screen returns (+4); ours with the teleport (+2)."
         ]
       },
       {
@@ -167,6 +168,7 @@
         "notes": "Leaving through the Minimus beside the chest follows 1227.",
         "uncovered": [
           "Whether live spreads the landing over several tiles: only Leagues VI recordings show others (1801-1803,9506-9507).",
+          "The song on the way out is 787 in 1227 and 811 in our own recording; ours is always 811.",
           "Sound 8014 on leaving is not in 1227; ours plays it, from our own recording of a win."
         ]
       }
