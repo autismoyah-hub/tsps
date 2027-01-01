@@ -1,5 +1,6 @@
 // Native engine/cache regression. Run after yarn build: node --test tests/golem-crafting.test.cjs
 // Setup supplies quest completion, levels, items and side positions; it does not claim a quest playthrough.
+require("./helpers/clean-hook-log.cjs");
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const { before, test, after } = require("node:test");
@@ -10,6 +11,8 @@ const { Player } = require("../dist/game/entity/impl/player/Player");
 const { PlayerSession } = require("../dist/net/PlayerSession");
 const { ObjectActionPacketListener } = require("../dist/net/packet/impl/ObjectActionPacketListener");
 const { UseItemPacketListener } = require("../dist/net/packet/impl/UseItemPacketListener");
+const { ClientConnection } = require("../dist/net/NetworkBuilder");
+const { decodeClientPackets } = require("../dist/net/protocol/ClientProtocol");
 const { AreaManager } = require("../dist/game/model/areas/AreaManager");
 let core, roots, fallenFromGrace, next = 1;
 const players = [];
@@ -475,4 +478,268 @@ test("the gift's Jeweller's chisel fills its collection log slot; a gem does not
     assert.equal(Progress.obtained(f.player, chisel), logged);
     assert.equal(f.messages.some(text => /collection log.*Jeweller's chisel/.test(text)), logged === 1);
   }
+});
+
+function packFur(f, pouch = "LARGE_FUR_POUCH") {
+  f.inv.add(new core.Item(id(pouch)), false);
+  combine(f.player, id(pouch), id("WYRMSCRAIG_GOAT_FUR"));
+  const amount = () => {
+    const query = { player: f.player, itemId: id("WYRMSCRAIG_GOAT_FUR"), amount: 0 };
+    PluginManager.emitCustomEvent("storage:amount", query);
+    return query.amount;
+  };
+  assert.equal(amount(), 1);
+  return amount;
+}
+
+for (const loose of ["MOONLIGHT_ANTELOPE_FUR", "WYRMSCRAIG_GOAT_FUR"]) {
+  test(`Insert-core keeps loose ${loose} and pays for the pouch fur`, t => {
+    t.mock.method(Math, "random", () => 0.5);
+    for (const pouch of ["SMALL_FUR_POUCH", "MEDIUM_FUR_POUCH", "LARGE_FUR_POUCH"]) {
+      const f = actor(t, { level: 99 });
+      const stored = packFur(f, pouch);
+      f.inv.add(new core.Item(id(loose)), false);
+      f.inv.add(new core.Item(id("OPEN_GEM_BAG")), false);
+      const slot = f.inv.getSlotForItemId(id(loose)), piece = f.inv.getItems()[slot];
+      const xp = () => f.player.getSkillManager().getExperience(core.Skill.CRAFTING);
+      const before = xp();
+      shaped(f); position(f.player, front());
+      click(f.player); click(f.player);
+      assert.equal(stored(), 0, pouch);
+      assert.equal(f.inv.getItems()[slot], piece);
+      assert.equal(piece.getId(), id(loose));
+      assert.equal(f.inv.getAmount(id("SUNSTONE_CORE")), 0);
+      assert.equal(f.player.getAttribute("golem-crafting:completed"), 1);
+      assert.equal(xp() - before, 2440 * core.GameConstants.EXPERIENCE_MULTIPLIER);
+      tick(30);
+      assert.ok(![...core.World.getNpcs()].some(n => n.getOwner() === f.player));
+    }
+  });
+}
+
+for (const retry of [false, true]) test(`Shaping stops for a cancelled teleport ${retry ? "with" : "without"} immediate retry`, t => {
+  const f = actor(t), p = f.player;
+  const progress = () => p.getPacketSender().getVarbit(bit("golem_1_north_progress"));
+  start(f); click(p); tick(3);
+  p.setTeleporting(true); p.setTeleporting(false);
+  if (!retry) { tick(4); assert.equal(progress(), 0); }
+  click(p); tick(3);
+  assert.equal(progress(), 0);
+  tick();
+  assert.equal(progress(), 1);
+});
+
+/** Runs `during` inside the storage:take request; a `during` that returns true stands in for the pouch. */
+function onTake(t, player, during) {
+  const emit = PluginManager.emitCustomEvent;
+  return t.mock.method(PluginManager, "emitCustomEvent", function (name, q, ...rest) {
+    if (name === "storage:take" && q.player === player && during()) return;
+    return emit.call(this, name, q, ...rest);
+  });
+}
+const golems = player => [...core.World.getNpcs()].filter(n => n.getOwner() === player).length;
+
+for (const refusal of ["lock during the fur debit", "veto of the award"]) {
+  test(`Insert-core stays paid and complete after an XP ${refusal}`, t => {
+    const f = actor(t, { level: 99 }), p = f.player, stored = packFur(f);
+    f.inv.add(new core.Item(id("FOX_FUR")), false);
+    shaped(f); position(p, front());
+    const skills = p.getSkillManager(), before = skills.getExperience(core.Skill.CRAFTING);
+    if (refusal.startsWith("lock")) onTake(t, p, () => { p.setAttribute("skills:xp-locked", true); });
+    else {
+      const gate = PluginManager.emitCanGainExperience;
+      t.mock.method(PluginManager, "emitCanGainExperience", function (player, skill, xp, preview) {
+        if (player === p && skill === core.Skill.CRAFTING && !preview) return { allow: false };
+        return gate.call(this, player, skill, xp, preview);
+      });
+    }
+    click(p); click(p);
+    assert.equal(skills.getExperience(core.Skill.CRAFTING), before);
+    assert.equal(stage(p), 0);
+    assert.equal(stored(), 0);
+    assert.equal(f.inv.getAmount(id("SUNSTONE_CORE")), 0);
+    assert.equal(f.inv.getAmount(id("FOX_FUR")), 1);
+    assert.equal(p.getAttribute("golem-crafting:completed"), 1);
+    assert.equal(golems(p), 1);
+    tick(30);
+  });
+}
+
+for (const fault of ["the pouch gives no fur", "the core is replaced during the fur debit"]) {
+  test(`Insert-core stops before the core, plinth and XP when ${fault}`, t => {
+    const f = actor(t, { level: 99 }), p = f.player, stored = packFur(f), empty = fault.includes("no fur");
+    shaped(f); position(p, front());
+    const slot = f.inv.getSlotForItemId(id("SUNSTONE_CORE")), spade = new core.Item(id("SPADE"));
+    const skills = p.getSkillManager(), before = skills.getExperience(core.Skill.CRAFTING);
+    const take = onTake(t, p, () => { if (!empty) f.inv.setItem(slot, spade); return empty; });
+    click(p);
+    take.mock.restore();
+    assert.equal(stage(p), 5);
+    assert.equal(skills.getExperience(core.Skill.CRAFTING), before);
+    assert.equal(golems(p), 0);
+    assert.ok(!p.getAttribute("golem-crafting:completed"));
+    if (!empty) { assert.equal(f.inv.getItems()[slot], spade); return; }
+    assert.equal(f.inv.getAmount(id("SUNSTONE_CORE")), 1);
+    assert.equal(stored(), 1);
+    click(p);
+    assert.equal(stage(p), 0, "a fresh click pays normally");
+    assert.equal(stored(), 0);
+    tick(30);
+  });
+}
+
+const WINDOWS = {
+  "All Settings": "5b00740020ffffffff01",
+  "equipment stats": "5b01830001ffffffff01",
+  "the XP drops setup": "1900a00006ffffffff",
+};
+/** Sends `hex`, or a plinth's first option, as the client's own bytes. */
+async function send(player, hex) {
+  const connection = new ClientConnection(player.getSession().getChannel());
+  connection.player = player;
+  const packets = decodeClientPackets(Buffer.from(hex, "hex"));
+  assert.equal(packets.length, 1);
+  await connection.dispatch(packets, true);
+  core.TaskManager.processWalkTo(player.getIndex());
+}
+function plinthBytes(player) {
+  const p = roots[0].getLocation(), x = p.getX(), y = p.getY();
+  const loc = core.ObjectDefinition.forPlayer(roots[0].getId(), player).id;
+  const bytes = [96, (x + 128) & 255, x >> 8, y & 255, y >> 8, 0, loc >> 8, (loc + 128) & 255];
+  const [click] = decodeClientPackets(Buffer.from(bytes));
+  assert.deepEqual([click.type, click.id, click.x, click.y, click.clickType], ["object_option", loc, x, y, 1]);
+  return Buffer.from(bytes).toString("hex");
+}
+for (const [name, open] of Object.entries(WINDOWS)) {
+  // As before this activity's own interruption checks: only a window that makes the player busy on a tick ends a stroke.
+  test(`Plinths and strokes go on around ${name}`, async t => {
+    const f = actor(t, { level: 99 }), p = f.player;
+    const progress = () => p.getPacketSender().getVarbit(bit("golem_1_north_progress"));
+    const show = async () => { await send(p, open); assert.ok(p.getInterfaceId() > 0, "the window is open"); };
+    await show(); await send(p, plinthBytes(p));
+    assert.equal(stage(p), 1, "Start-golem");
+    assert.equal(f.inv.getAmount(id("SUNSTONE")), 0);
+    await show(); await send(p, plinthBytes(p)); tick(4);
+    assert.equal(progress(), 1, "Shape-golem");
+    tick(2); await show(); await send(p, "37"); tick(2);
+    assert.equal(progress(), 2, "opened and closed within a stroke");
+    tick(2); await show();
+    const ends = p.busy();
+    assert.equal(ends, name !== "All Settings");
+    tick(2);
+    assert.equal(progress(), ends ? 2 : 3, "left open during a stroke");
+    await send(p, plinthBytes(p)); tick(20);
+    assert.equal(progress(), 5);
+    for (const side of [1, 2, 3]) carve(f, side);
+    position(p, front()); await show();
+    t.mock.method(Math, "random", () => 0.5);
+    const before = p.getSkillManager().getExperience(core.Skill.CRAFTING);
+    await send(p, plinthBytes(p));
+    assert.equal(stage(p), 0, "Insert-core");
+    assert.equal(p.getSkillManager().getExperience(core.Skill.CRAFTING) - before, 2440 * core.GameConstants.EXPERIENCE_MULTIPLIER);
+    tick(30);
+  });
+}
+
+for (const limit of ["locked", "at the cap"]) {
+  // As before: XP that cannot be gained never stops a golem. It is simply not given.
+  test(`A golem starts and finishes with Crafting XP ${limit}`, t => {
+    t.mock.method(Math, "random", () => 0.5);
+    const f = actor(t, { level: 99 }), p = f.player, skills = p.getSkillManager();
+    if (limit === "locked") p.setAttribute("skills:xp-locked", true);
+    else skills.setExperiences(core.Skill.CRAFTING, 200000000, false);
+    assert.equal(skills.canGainExperience(core.Skill.CRAFTING), false);
+    const before = skills.getExperience(core.Skill.CRAFTING);
+    shaped(f);
+    assert.equal(f.inv.getAmount(id("SUNSTONE")), 0);
+    position(p, front()); click(p);
+    assert.equal(stage(p), 0);
+    assert.equal(f.inv.getAmount(id("SUNSTONE_CORE")), 0);
+    assert.equal(f.inv.getAmount(id("WYRMSCRAIG_GOAT_FUR")), 0);
+    assert.equal(skills.getExperience(core.Skill.CRAFTING), before);
+    assert.equal(p.getAttribute("golem-crafting:completed"), 1);
+    assert.equal(golems(p), 1);
+    assert.ok(core.ItemOnGroundManager.getGroundItem(p.getUsername(), id("UNCUT_SAPPHIRE"), p.getLocation(), p.getPrivateArea()), "the gift");
+    tick(30);
+  });
+}
+
+for (const [name, interrupt] of [
+  ["forced move", p => p.setForceMovement(new core.ForceMovement(p.getLocation().clone(),
+    new core.Location(0, 1, 0), 0, 60, 0, -1)).setForceMovement(null)],
+  ["same-tile teleport", p => { p.moveTo(p.getLocation().clone()); p.needsPlacement = false; }],
+]) {
+  test(`Shaping forgets a pending stroke after a transient ${name}`, t => {
+    const f = actor(t), p = f.player;
+    const progress = () => p.getPacketSender().getVarbit(bit("golem_1_north_progress"));
+    start(f); click(p); tick(6);
+    assert.equal(progress(), 1);
+    interrupt(p);
+    PluginManager.emitCustomEvent("gameframe:ready", { player: p });
+    click(p);
+    tick(3);
+    assert.equal(progress(), 1, "no stale deadline or fast credit");
+    tick();
+    assert.equal(progress(), 2, "the fresh click worked");
+    tick(12);
+    assert.equal(stage(p), 2);
+  });
+}
+
+for (const material of ["SUNSTONE_CORE", "FOX_FUR"]) {
+  test(`Insert-core refuses a replacement ${material} in the same slot while storage is asked for fur`, t => {
+    const f = actor(t, { level: 99, fur: "FOX_FUR" }), p = f.player;
+    shaped(f); position(p, front());
+    const slot = f.inv.getSlotForItemId(id(material)), replacement = f.inv.getItems()[slot].clone();
+    const emit = PluginManager.emitCustomEvent;
+    // The goat fur is the last one asked about, after the loose fox fur was chosen.
+    const asked = t.mock.method(PluginManager, "emitCustomEvent", function (name, q, ...rest) {
+      if (name === "storage:amount" && q.player === p && q.itemId === id("WYRMSCRAIG_GOAT_FUR")) f.inv.setItem(slot, replacement);
+      return emit.call(this, name, q, ...rest);
+    });
+    click(p);
+    asked.mock.restore();
+    assert.equal(stage(p), 5);
+    assert.equal(f.inv.getItems()[slot], replacement);
+    assert.equal(f.inv.getAmount(id("SUNSTONE_CORE")), 1);
+    assert.equal(f.inv.getAmount(id("FOX_FUR")), 1);
+    assert.equal(golems(p), 0);
+  });
+}
+
+for (const pouch of [true, false]) test(`Insert-core pays once when an XP listener refills the ${pouch ? "core" : "fur"} slot`, t => {
+  const f = actor(t, { level: 99 }), p = f.player, inv = f.inv;
+  const goat = id("WYRMSCRAIG_GOAT_FUR"), coreId = id("SUNSTONE_CORE");
+  const left = pouch ? packFur(f) : () => inv.getAmount(goat);
+  shaped(f); position(p, front());
+  const target = pouch ? coreId : goat, slot = inv.getSlotForItemId(target);
+  const xp = () => p.getSkillManager().getExperience(core.Skill.CRAFTING);
+  const before = xp(), emit = PluginManager.emitExperienceGained, atAward = [];
+  t.mock.method(PluginManager, "emitExperienceGained", function (e) {
+    const result = emit.apply(this, arguments);
+    if (e.player === p && e.skill === core.Skill.CRAFTING) {
+      atAward.push([stage(p), left(), inv.getAmount(coreId)]);
+      inv.setItem(slot, new core.Item(target));
+    }
+    return result;
+  });
+  click(p); click(p);
+  assert.deepEqual(atAward, [[0, 0, 0]], "one award, after everything was paid");
+  assert.equal(xp() - before, 2440 * core.GameConstants.EXPERIENCE_MULTIPLIER);
+  assert.equal(inv.getAmount(target), 1, "the listener's item is left alone");
+  assert.equal(golems(p), 1);
+  tick(30);
+});
+
+test("Insert-core at one XP below the cap adds that one and completes once", t => {
+  const f = actor(t, { level: 99 }), p = f.player, left = packFur(f);
+  shaped(f); position(p, front());
+  const skills = p.getSkillManager();
+  skills.setExperiences(core.Skill.CRAFTING, 199999999, false);
+  click(p); click(p);
+  assert.equal(skills.getExperience(core.Skill.CRAFTING), 200000000);
+  assert.equal(stage(p), 0);
+  assert.equal(left(), 0);
+  assert.equal(f.inv.getAmount(id("SUNSTONE_CORE")), 0);
+  tick(30);
 });

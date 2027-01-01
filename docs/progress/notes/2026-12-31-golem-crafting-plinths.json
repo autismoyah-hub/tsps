@@ -1,0 +1,19 @@
+{
+  "item": "Minigames/Golem crafting",
+  "note": "2026-12-31, branch fix/golem-crafting-rsprox-parity: Insert-core uses pouch fur before loose fur and awards Crafting XP for the fur taken. A teleport or forced move between two ticks ends the pending stroke. Insert-core in the tick of a logout takes and gives nothing. Tested in server/tests/golem-crafting.test.cjs and server/tests/golem-crafting-logout.test.cjs. Task statuses unchanged.",
+  "parity": {
+    "aspects": [
+      {
+        "id": "powering",
+        "notes": "Golem crafting (https://oldschool.runescape.wiki/w/Golem_crafting?oldid=15429189) gives carried pouch fur priority over inventory fur. Insert-core chooses the source before quality and uses the chosen fur for the XP bonus. Best-first selection within a source remains a server convention.",
+        "removeUncovered": [
+          "Takes inventory fur before pouch fur; the Wiki says pouch furs are prioritised."
+        ]
+      },
+      {
+        "id": "leaving",
+        "notes": "Server tests cover interrupted shaping and Insert-core in the tick of a logout. Only the paid base and completed strokes persist. This is server behavior, unconfirmed on live."
+      }
+    ]
+  }
+}
