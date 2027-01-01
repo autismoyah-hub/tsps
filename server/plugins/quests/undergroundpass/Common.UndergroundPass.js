@@ -362,9 +362,11 @@ function createCommon(api) {
    * it closes.
    */
   function openBox(player, { busyUp = false, closed = null, menu = false } = {}) {
+    // Under a window the player goes on playing under, a find still shows its box: its watch closes it a tick later.
+    const covered = () => chats.windowed(player, -1, true) || player.getPacketSender().hasInputPrompt();
     const last = chats.current(player);
     if (last?.answering && last.box) busyUp = busyUp || last.busyUp; // the next box of the same exchange
-    if (player.isLeavingWorld?.() || (stepping.has(player) && (chats.covered(player) || chats.foreign(player, HELD)))) {
+    if (player.isLeavingWorld?.() || (stepping.has(player) && (covered() || chats.foreign(player, HELD)))) {
       closed?.(player);
       if (busyUp && !sceneHeld.has(player)) free(player);
       return null;

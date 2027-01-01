@@ -98,7 +98,7 @@ for (const [name, find] of Object.entries(FINDS)) test(`${name}: a player taken 
   assert.ok(stopped > 0, "one of them was between the click and the find");
 });
 
-for (const [name, find] of Object.entries(FINDS)) test(`${name}: All Settings, or a panel its player goes on playing under, does not end the search`, async (t) => {
+for (const [name, find] of Object.entries(FINDS)) test(`${name}: All Settings, or a panel its player goes on playing under, does not end the search or hide its box`, async (t) => {
   for (const [way, open] of Object.entries(PLAYED_UNDER)) {
     const f = H.actor(t, { at: find.at, items: find.items ?? [] });
     upass().setStage(f.player, find.stage);
@@ -106,8 +106,10 @@ for (const [name, find] of Object.entries(FINDS)) test(`${name}: All Settings, o
     const had = state(f);
     await exits.send(f, find.packet);
     await open(f);
-    H.ticks(f, 3);
+    const shown = [];
+    for (let i = 0; i < 4; i++) { H.tick(f); shown.push(H.shown(f) !== null); }
     assert.notEqual(state(f), had, way);
+    assert.equal(shown.filter(Boolean).length, 1, `${way}: the box is up for a tick`);
   }
 });
 
