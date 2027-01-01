@@ -227,7 +227,8 @@ for (const scenario of ["Travel with map open", "Travel with map closed", "reope
 }
 
 test("the approach to Renu cannot open a map after an interruption", async t => {
-  for (const [name, interrupt] of Object.entries({ ...interruptions(), ...exits() })) {
+  const { escape, modal, ...rest } = interruptions();
+  for (const [name, interrupt] of Object.entries({ ...rest, ...exits() })) {
     const f = await map(t, false, 5, true);
     await interrupt(f);
     h.ticks(f, 16);
@@ -251,7 +252,8 @@ async function primio(t, distance) {
 }
 
 test("interrupted approaches to Primio cannot start direct flights", async t => {
-  for (const [name, interrupt] of Object.entries({ ...interruptions(), ...exits() })) {
+  const { escape, modal, ...rest } = interruptions();
+  for (const [name, interrupt] of Object.entries({ ...rest, ...exits() })) {
     const f = await primio(t, 5);
     await interrupt(f);
     h.ticks(f, 16);
@@ -261,7 +263,8 @@ test("interrupted approaches to Primio cannot start direct flights", async t => 
 });
 
 test("Regulus cannot depart from a stale final line", async t => {
-  for (const [name, interrupt] of Object.entries({ ...interruptions(), ...exits() })) {
+  const { modal, ...rest } = interruptions();
+  for (const [name, interrupt] of Object.entries({ ...rest, ...exits() })) {
     const f = h.actor(t, { at: [3281, 3412, 0], done: ["children_of_the_sun"] });
     f.s = f.player.getPacketSender();
     f.s.sendVarbit(h.core.CacheDefinitions.getVarbitId("vmq2_first_travel"), 4);
@@ -852,9 +855,9 @@ for (const [group, action] of [[219, false], [219, true], [229], [231], [217]]) 
   });
 }
 
-test("Regulus replies respect prompts and covering windows but keep occupied Inventory usable", async t => {
+test("Regulus replies respect prompts and a creation menu but keep occupied Inventory usable", async t => {
   const { bank, creation, modal, ...rest } = interruptions();
-  for (const [name, cover] of Object.entries({ bank, creation, modal, ...rest, shutdown: stopCalledOff })) {
+  for (const [name, cover] of Object.entries({ creation, ...rest, shutdown: stopCalledOff })) {
     const f = await question(t, 219);
     await send(f, widget(161, 62, 0));
     h.tick(f);
@@ -905,16 +908,15 @@ test("first flight sounds at +2, lands at +6 and welcomes at +9", async t => {
   assert.equal(f.s.getSubInterfaceAt(FADE), undefined);
 });
 
-test("first flight cannot replace a new window with the delayed welcome", async t => {
+test("first flight still ends in its welcome beside a new window, which stays", async t => {
   for (const step of [5, 6, 7, 8]) {
     const f = await firstTrip(t);
     h.ticks(f, step);
     const mount = f.s.mountSubInterface(MAIN, 84, 0);
     h.ticks(f, 10);
     assert.equal(f.s.getSubInterfaceAt(MAIN), mount);
-    assert.equal(h.shown(f), null);
+    assert.equal(h.shown(f)?.text, "Well, here we are! Welcome to Fortis!");
     assert.equal(f.s.getVarbit(9652), 3);
-    assert.equal(f.s.getSubInterfaceAt(FADE), undefined);
   }
 });
 

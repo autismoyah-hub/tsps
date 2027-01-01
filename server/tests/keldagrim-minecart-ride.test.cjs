@@ -175,14 +175,12 @@ test("Inspect waits for the player's Continue even after a long read and occupie
   assert.ok(f.player.getLocation().equals(new h.core.Location(2909, 10174, 0)));
 });
 
-for (const reason of ["Escape", "interface", "replacement", "shutdown", "same tile", "queued step", "hold"]) {
+for (const reason of ["Escape", "shutdown", "same tile", "queued step", "hold"]) {
   test("Inspect never takes a closed Yes line for Continue after " + reason, async t => {
     const f = passenger(t), p = f.player, out = p.getPacketSender(), queue = p.getMovementQueue();
     await inspect(f);
     const reply = { type: "dialogue_continue", widgetId: (217 << 16) | 5, childIndex: -1 };
     if (reason === "Escape") await f.connection.dispatch([{ type: "interface_close" }]);
-    if (reason === "interface") p.interactionCleared("interface");
-    if (reason === "replacement") { p.setInterfaceId(94); p.setInterfaceId(-1); }
     if (reason === "shutdown") h.PM.emitServerShutdown({ timestamp: Date.now() });
     if (reason === "same tile") p.moveTo(p.getLocation().clone());
     if (reason === "hold") { queue.setBlockMovement(true); queue.setBlockMovement(false); }
@@ -256,8 +254,10 @@ for (const reason of ["none", "interface", "move", "prompt", "shutdown", "lost c
     if (reason === "lost coins") p.getInventory().delete(995, 450);
     if (ring) p.getEquipment().set(h.core.Equipment.RING_SLOT, new h.core.Item(-1, 0));
     h.ticks(f, 2);
-    assert.equal(p.getInventory().getAmount(5020), Number(reason === "none"));
-    assert.equal(p.getInventory().getAmount(995), reason === "none" ? 350 : reason === "lost coins" ? 50 : 500);
+    // View equipment stats stops what the player is doing, not the talk.
+    const sold = ["none", "interface"].includes(reason);
+    assert.equal(p.getInventory().getAmount(5020), Number(sold));
+    assert.equal(p.getInventory().getAmount(995), sold ? 350 : reason === "lost coins" ? 50 : 500);
   });
 }
 

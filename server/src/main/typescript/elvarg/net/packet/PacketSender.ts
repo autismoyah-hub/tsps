@@ -237,6 +237,7 @@ export class PacketSender {
   private subInterfaceTargets = new Map<number, SubInterfaceMount>();
   private readonly closedSubInterfaceTargets = new Set<number>();
   private interruptibleInterfaceOpens = 0;
+  private chatboxOpens = 0;
   /** Whether the client's main window size is the ordinary one (-1, -1), as a new gameframe sets it. */
   private mainModalSizeIsOrdinary = true;
   /** A size script was sent since the last main window opened, so it is the next one's own. */
@@ -517,11 +518,13 @@ export class PacketSender {
   // title, mode) opens the free-text prompt (resolved via resume_namedialog/resume_stringdialog).
   public sendEnterAmountPrompt(title: string): PacketSender {
     this.interruptibleInterfaceOpens++;
+    this.chatboxOpens++;
     return this.sendClientScript(108, title);
   }
 
   public sendEnterInputPrompt(title: string): PacketSender {
     this.interruptibleInterfaceOpens++;
+    this.chatboxOpens++;
     return this.sendClientScript(110, title, 0);
   }
 
@@ -1128,6 +1131,11 @@ export class PacketSender {
 
   public getInterruptibleInterfaceOpens(): number {
     return this.interruptibleInterfaceOpens;
+  }
+
+  /** The boxes, menus and prompts opened in the chatbox so far. A window elsewhere, such as All Settings, is not one. */
+  public getChatboxOpens(): number {
+    return this.chatboxOpens;
   }
 
   closeInterruptibleInterfaces(worldInteraction = false): this {
@@ -1799,7 +1807,10 @@ export class PacketSender {
    * mounted at another is closed there first.
    */
   private rememberSubInterface(targetUid: number, groupId: number, type: number): SubInterfaceMount {
-    if (type === 0 || type === 3) this.interruptibleInterfaceOpens++;
+    if (type === 0 || type === 3) {
+      this.interruptibleInterfaceOpens++;
+      if (targetUid === CHATBOX_MODAL_TARGET_UID) this.chatboxOpens++;
+    }
     const existing = this.subInterfaceTargets.get(groupId);
     if (existing && existing.targetUid !== targetUid) {
       this.player.getSession().sendClientPacket(encodeWidgetCloseSub(existing.targetUid));

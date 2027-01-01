@@ -14,12 +14,11 @@ let shutdowns = 0;
 function checkpoint(player, walking = false, talking = false) {
   const sender = player.getPacketSender(), at = tileOf(player);
   const serial = player.getTeleportSerial?.(), starts = player.getTeleportStarts?.();
-  const opens = sender.getInterruptibleInterfaceOpens?.(), logical = player.getInterfaceOpens?.();
-  const stop = shutdowns;
+  const opens = sender.getChatboxOpens?.(), stop = shutdowns;
   return () => stop === shutdowns && player.isRegistered() && !player.isLeavingWorld?.() && !taken(player) && !Common.forced(player)
     && (walking || isThere(player, { from: at })) && serial === player.getTeleportSerial?.()
-    && starts === player.getTeleportStarts?.() && logical === player.getInterfaceOpens?.()
-    && (talking || opens === sender.getInterruptibleInterfaceOpens?.()) && !sender.hasInputPrompt?.();
+    && starts === player.getTeleportStarts?.()
+    && (talking || opens === sender.getChatboxOpens?.()) && !sender.hasInputPrompt?.();
 }
 
 // A transcript mounts a new chatbox for each line. Do not count its own replies as covers.
@@ -36,6 +35,7 @@ function question(player) {
 function approach(player) {
   // The last line may still be up when walkToEntity runs its callback immediately.
   const current = checkpoint(player, true);
+  current.walking = true;
   pending.set(player, current);
   return () => pending.get(player) === current && current();
 }
@@ -99,7 +99,8 @@ function open({ player }, whistle = null) {
   const movement = player.getMovementQueue(), generation = movement.getBlockMovementGeneration?.();
   const map = {
     mount, group, whistle, logical: player.getInterfaceOpens?.(), at: tileOf(player),
-    current: () => here() && (!whistle || whistle.carried()) && player.getInterfaceId() === group && sender.getSubInterfaceAt?.(Common.MAIN_MODAL) === mount
+    current: () => here() && (!whistle || whistle.carried()) && player.getInterfaceId() === group
+      && player.getInterfaceOpens?.() === map.logical && sender.getSubInterfaceAt?.(Common.MAIN_MODAL) === mount
       && !sender.hasModalInterface?.(group) && !movement.size?.() && !movement.isMovementBlocked?.()
       && movement.getBlockMovementGeneration?.() === generation,
   };
@@ -140,14 +141,13 @@ function interrupts(packet) {
 }
 
 function input({ player, packet }) {
+  // Closing a window does not stop the walk.
+  if (packet?.type === "interface_close" && pending.get(player)?.walking && !maps.has(player)) return;
   if ((maps.has(player) || pending.has(player)) && interrupts(packet)) interrupt({ player });
 }
 
-function covered({ player, targetUid, groupId, type }) {
-  if (!pending.has(player)) return;
-  if (groupId === CREATION_MENU || (targetUid === Common.MAIN_MODAL && (type === 0 || type === 3))) {
-    pending.set(player, invalid);
-  }
+function covered({ player, groupId }) {
+  if (pending.has(player) && groupId === CREATION_MENU) pending.set(player, invalid);
 }
 
 function closed({ player, interfaceId }) {

@@ -57,7 +57,7 @@ function createPlayer() {
   let location = new Location(3285, 3212, 0);
   const mounts = new Map(), varps = new Map();
   const sender = {
-    getInterruptibleInterfaceOpens: () => 1, hasInputPrompt: () => false, getChatboxGroupId: () => -1,
+    getInterruptibleInterfaceOpens: () => 1, getChatboxOpens: () => 1, hasInputPrompt: () => false, getChatboxGroupId: () => -1,
     isBusyModal: () => false, getSubInterfaceAt: uid => mounts.get(uid),
     closeSubInterfaceMount(mount) {
       if (mount.group === 138) { if (interfaceId === 138) sender.sendInterfaceRemoval(); }

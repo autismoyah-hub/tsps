@@ -168,21 +168,17 @@ function checkpoint(player) {
   const from = tileOf(player), movement = player.getMovementQueue(), sender = player.getPacketSender();
   const force = player.getForceMovementGeneration?.();
   const generation = movement.getBlockMovementGeneration(), serial = player.getTeleportSerial?.();
-  const starts = player.getTeleportStarts?.(), main = player.getInterfaceOpens?.(), stop = shutdowns;
-  const opens = sender.getInterruptibleInterfaceOpens?.();
+  const starts = player.getTeleportStarts?.(), stop = shutdowns;
+  const opens = sender.getChatboxOpens?.();
   return () => player.isRegistered() && !player.isLeavingWorld?.() && !player.isLoggingOut?.() && !taken(player) && !player.getForceMovement()
     && force === player.getForceMovementGeneration?.()
     && stop === shutdowns && isThere(player, { from }) && serial === player.getTeleportSerial?.()
-    && starts === player.getTeleportStarts?.() && main === player.getInterfaceOpens?.()
+    && starts === player.getTeleportStarts?.()
     && !movement.size?.() && !movement.isMovementBlocked() && generation === movement.getBlockMovementGeneration()
-    && !sender.hasInputPrompt?.() && opens === sender.getInterruptibleInterfaceOpens?.();
+    && !sender.hasInputPrompt?.() && opens === sender.getChatboxOpens?.();
 }
 
 function shutdown() { shutdowns++; }
-
-function cleared({ player, reason }) {
-  if (reason === "interface") forget({ player });
-}
 
 /** The Tickets option: the conductor's ticket menu, the halved one with the Ring of Charos(a). */
 function ticketsOption({ player, npc }) {
@@ -251,7 +247,6 @@ function attach(api) {
   api.onCustomEvent("npc-dialogue:line", onLine);
   api.onCustomEvent("npc-dialogue:action", onAction);
   api.onNpcInteraction(CONDUCTOR, { Tickets: ticketsOption });
-  api.onCustomEvent("player:interaction-cleared", cleared);
   api.onServerShutdown(shutdown);
   api.onPlayerLogout(forget);
 }

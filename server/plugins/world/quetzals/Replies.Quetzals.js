@@ -34,7 +34,7 @@ function current(talk) {
   if (talks.get(player) !== talk) return false;
   const sender = player.getPacketSender(), mount = sender.getSubInterfaceAt(CHAT);
   if (mount && sender.getChatboxOwner() === owner && mount.groupId === sender.getChatboxGroupId()
-      && talk.here() && !sender.isBusyModal()) {
+      && talk.here()) {
     if (mount !== talk.mount) {
       remember(talk.mount);
       talk.mount = mount;
@@ -86,8 +86,8 @@ function input(event) {
       && packet.widgetId >>> 16 === talk.mount.groupId)) event.handled = true;
 }
 
-function cover({ player, targetUid, type }) {
-  if (targetUid === CHAT || type === 0 || type === 3) retire({ player, targetUid });
+function cover({ player, targetUid }) {
+  if (targetUid === CHAT) retire({ player, targetUid });
 }
 
 function shutdown() {

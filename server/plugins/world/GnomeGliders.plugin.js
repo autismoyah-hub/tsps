@@ -302,7 +302,7 @@ function pinBoardingLine(player, talk) {
   talk.mount = sender.getSubInterfaceAt(CHATBOX);
   if (!talk.mount) return stopBoardingTalk(player);
   boardingMounts.add(talk.mount);
-  talk.opens = sender.getInterruptibleInterfaceOpens();
+  talk.opens = sender.getChatboxOpens();
 }
 
 function currentBoardingTalk(player, talk) {
@@ -312,7 +312,7 @@ function currentBoardingTalk(player, talk) {
     && !queue.isMovementBlocked() && queue.getBlockMovementGeneration() === talk.hold
     && player.getTeleportSerial() === talk.serial && player.getForceMovementGeneration() === talk.force
     && isThere(player, { from: talk.from }) && isThere(player, { npc: talk.pilot })
-    && player.getInterfaceId() < 0 && !sender.hasInputPrompt() && sender.getInterruptibleInterfaceOpens() === talk.opens
+    && !sender.hasInputPrompt() && sender.getChatboxOpens() === talk.opens
     && sender.getChatboxOwner() === talk.owner && player.getDialogueManager().getOwner() === talk.owner
     && sender.getSubInterfaceAt(CHATBOX) === talk.mount;
 }
@@ -448,7 +448,7 @@ function offerFlight({ player, npc, definition, startedOn, options }) {
   menus.set(startedOn, {
     movement: movementGeneration(player),
     flight, shutdowns, force: player.getForceMovementGeneration?.(), serial: player.getTeleportSerial(),
-    opens: player.getPacketSender().getInterruptibleInterfaceOpens(),
+    opens: player.getPacketSender().getChatboxOpens(),
   });
 }
 
@@ -457,7 +457,7 @@ function validReply(player, talk) {
     && talk.shutdowns === shutdowns && talk.force === player.getForceMovementGeneration?.()
     && talk.serial === player.getTeleportSerial() && isThere(player, { from: talk.startedOn })
     && talk.npc.isRegistered() && isThere(player, { npc: talk.npc })
-    && !player.getPacketSender().hasInputPrompt() && player.getInterfaceId() < 0;
+    && !player.getPacketSender().hasInputPrompt();
 }
 
 function retireReply(player) {
@@ -479,7 +479,7 @@ function pinReply(player, talk) {
   talk.mount = sender.getSubInterfaceAt(CHATBOX);
   if (!talk.mount) return retireReply(player);
   replyMounts.add(talk.mount);
-  talk.opens = sender.getInterruptibleInterfaceOpens();
+  talk.opens = sender.getChatboxOpens();
 }
 
 function acceptFlight(event) {
@@ -490,7 +490,7 @@ function acceptFlight(event) {
   menus.delete(startedOn);
   const talk = { ...menu, startedOn, npc };
   const sender = player.getPacketSender();
-  if (!validReply(player, talk) || sender.getInterruptibleInterfaceOpens() !== menu.opens + 1) return;
+  if (!validReply(player, talk) || sender.getChatboxOpens() !== menu.opens + 1) return;
   retireReply(player);
   const request = { player, npc, npcId, steps: menu.flight.steps, whileTalking: true };
   api.emitCustomEvent("npc-dialogue:start", request);
@@ -510,7 +510,7 @@ function acceptFlight(event) {
 
 function currentReply(player, talk) {
   const sender = player.getPacketSender();
-  return validReply(player, talk) && sender.getInterruptibleInterfaceOpens() === talk.opens
+  return validReply(player, talk) && sender.getChatboxOpens() === talk.opens
     && sender.getChatboxOwner() === talk.owner && player.getDialogueManager().getOwner() === talk.owner
     && sender.getSubInterfaceAt(CHATBOX) === talk.mount;
 }
@@ -554,7 +554,7 @@ function openMapFromDialogue(event) {
   const token = {
     movement: movementGeneration(player),
     shutdowns,
-    opens: player.getPacketSender().getInterruptibleInterfaceOpens(),
+    opens: player.getPacketSender().getChatboxOpens(),
     force: player.getForceMovementGeneration?.(),
     tile: tileOf(player),
     serial: player.getTeleportSerial?.(),
@@ -569,7 +569,7 @@ function openMapFromDialogue(event) {
     if (unavailable(player) || shutdowns !== token.shutdowns || !isThere(player, { from: token.tile })
         || movementInterrupted(player, token.movement)
         || token.force !== player.getForceMovementGeneration?.()
-        || token.opens !== player.getPacketSender().getInterruptibleInterfaceOpens()
+        || token.opens !== player.getPacketSender().getChatboxOpens()
         || !isThere(player, { npc })) return;
     if (token.serial !== undefined && player.getTeleportSerial?.() !== token.serial) return;
     if (player.busy?.()) return;

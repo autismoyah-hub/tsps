@@ -32,7 +32,7 @@ function recordingPlayer(at = new Location(3222, 3218, 0)) {
     const sender = {
         getBusyWrites: () => 1,
         getChatboxGroupId: () => 219,
-        getInterruptibleInterfaceOpens: () => 1,
+        getChatboxOpens: () => 1,
         getSubInterfaceAt: () => undefined,
         withChatboxOwner: (owner, present) => present(),
         sendVarbit: (id, value) => (log(`varbit ${id}=${value}`), sender),

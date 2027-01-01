@@ -1,0 +1,10 @@
+{
+  "item": "World, NPCs & transport/Minecarts",
+  "note": "2026-12-31: a window opened elsewhere on screen no longer ends the Keldagrim conductor's talk under the trapdoor or loses the choice of a ticket. Verified by server/tests/travel-windows.test.cjs. Task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/world/keldagrimminecarts/Ride.KeldagrimMinecarts.js",
+    "server/plugins/world/keldagrimminecarts/Tickets.KeldagrimMinecarts.js",
+    "server/src/main/typescript/elvarg/net/packet/PacketSender.ts",
+    "server/tests/travel-windows.test.cjs"
+  ]
+}

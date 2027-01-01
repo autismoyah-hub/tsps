@@ -1,0 +1,11 @@
+{
+  "item": "World, NPCs & transport/Quetzal transport",
+  "note": "2026-12-31: a window opened elsewhere on screen no longer calls off a walk to Renu, a whistle flight on its way, Regulus's questions or the welcome after the first flight. The map still closes when another window takes its place. Verified by server/tests/travel-windows.test.cjs. Task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/world/quetzals/Boarding.Quetzals.js",
+    "server/plugins/world/quetzals/Renu.Quetzals.js",
+    "server/plugins/world/quetzals/Replies.Quetzals.js",
+    "server/src/main/typescript/elvarg/net/packet/PacketSender.ts",
+    "server/tests/travel-windows.test.cjs"
+  ]
+}

@@ -123,7 +123,7 @@ function flightDisplay(player, fromMap) {
 /**
  * The captured flight: fade out on the click, land four ticks later, fade back in a tick after.
  * Primio's first trip has a longer fade. Regulus starts speaking two ticks after
- * the return fade, unless the player has moved on or another window intervened.
+ * the return fade, unless the player has moved on or another chatbox intervened.
  */
 function fly(player, site, { recordDestination = true, firstTrip } = {}) {
   if (flights.has(player) || !player.isRegistered() || player.isLeavingWorld?.() || taken(player) || Common.forced(player)) return;
@@ -133,7 +133,7 @@ function fly(player, site, { recordDestination = true, firstTrip } = {}) {
   if (recordDestination) Common.setVarbits(player, { [Common.LAST_DESTINATION]: site.id });
   let releaseBusy = Boarding.close(player, true);
   const initialWrite = sender.getBusyWrites?.();
-  const opens = sender.getInterruptibleInterfaceOpens?.(), logical = player.getInterfaceOpens?.();
+  const opens = sender.getChatboxOpens?.();
   if (!firstTrip) sender.sendSoundEffect(FLIGHT_SOUND, FLIGHT_SOUND_LOOPS, FLIGHT_SOUND_DELAY, 255);
   const display = flightDisplay(player, fromMap);
   movement.setBlockMovement(true).reset();
@@ -182,7 +182,7 @@ function fly(player, site, { recordDestination = true, firstTrip } = {}) {
         display.lift();
       } else if (tick === (firstTrip ? FIRST_WELCOME_TICKS : CLOSE_OVERLAY_TICKS)) {
         if (firstTrip && releasedAt === movement.getBlockMovementGeneration?.()
-            && opens === sender.getInterruptibleInterfaceOpens?.() && logical === player.getInterfaceOpens?.()
+            && opens === sender.getChatboxOpens?.()
             && !sender.hasInputPrompt?.() && !movement.size?.() && !movement.isMovementBlocked?.()) {
           const talk = firstTrip.welcome(player);
           if (talk) {

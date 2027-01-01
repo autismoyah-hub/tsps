@@ -177,6 +177,9 @@ function ownsBusy(player, session) {
     && !player.isTeleportingReturn() && player.getInterfaceId() !== core.Bank.MAIN_INTERFACE_ID;
 }
 
+// A window elsewhere on screen can change busy. It decides who clears busy, not whether the teleport goes on.
+const free = player => !player.isTeleportingReturn();
+
 function releasePit(player, session) {
   if (session && ownsBusy(player, session)) player.getPacketSender().sendVarbit(BUSY_VARBIT, 0);
 }
@@ -217,11 +220,10 @@ function checkPit({ player }) {
   const session = pitSessions.get(player);
   if (!session) return false;
   const sender = player.getPacketSender();
-  if (sender.getChatboxOwner() === session && player.getInterfaceOpens() === session.mainOpens
-      && sender.getInterruptibleInterfaceOpens() === session.opens
+  if (sender.getChatboxOwner() === session && sender.getChatboxOpens() === session.opens
       && sender.getSubInterfaceAt(CHATBOX_TARGET) === session.mount
       && player.getTeleportSerial() === session.serial && player.getHitpoints() > 0
-      && ownsBusy(player, session) && pitMovementUnchanged(player, session)) return true;
+      && free(player) && pitMovementUnchanged(player, session)) return true;
   abandonPit({ player });
   return false;
 }
@@ -244,8 +246,7 @@ function trackPit(player, session) {
   const sender = player.getPacketSender();
   session.mount = sender.getSubInterfaceAt(CHATBOX_TARGET);
   session.group = sender.getChatboxGroupId();
-  session.opens = sender.getInterruptibleInterfaceOpens();
-  session.mainOpens = player.getInterfaceOpens();
+  session.opens = sender.getChatboxOpens();
   session.serial = player.getTeleportSerial();
   pitSessions.set(player, session);
 }
@@ -291,7 +292,7 @@ function choosePit(player, minigame) {
 function teleportTo(player, x, y, { minigameName, session }) {
   const destination = new core.Location(x, y, 0);
   const refused = () => releasePit(player, session);
-  if (session && !ownsBusy(player, session)) return;
+  if (session && !free(player)) return;
   if (!core.TeleportHandler.checkReqs(player, destination)) return refused();
   const arrived = () => {
     const minute = dateMinutes();
@@ -305,7 +306,7 @@ function teleportTo(player, x, y, { minigameName, session }) {
     beforeAnswer: () => takePit(player, session),
   };
   core.TeleportHandler.confirm(player, destination, () => {
-    if (session && !ownsBusy(player, session)) return;
+    if (session && !free(player)) return;
     if (!startHomeTeleport(core, player, destination, arrived)) refused();
   }, 20, { refused, guard });
 }

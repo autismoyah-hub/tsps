@@ -1,0 +1,9 @@
+{
+  "item": "World, NPCs & transport/Gnome gliders",
+  "note": "2026-12-31: a window opened elsewhere on screen (All Settings, equipment stats, items kept on death or the XP drops setup) no longer ends the pilot's talk; one that opens in the chatbox still does. Verified by server/tests/travel-windows.test.cjs. Task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/world/GnomeGliders.plugin.js",
+    "server/src/main/typescript/elvarg/net/packet/PacketSender.ts",
+    "server/tests/travel-windows.test.cjs"
+  ]
+}

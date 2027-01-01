@@ -387,7 +387,7 @@ function inspectTrapdoor({ player, objectId }) {
   const question = {
     start, from: tileOf(player), shutdowns, serial: player.getTeleportSerial?.(), starts: player.getTeleportStarts?.(),
     force: player.getForceMovementGeneration?.(),
-    generation: player.getMovementQueue().getBlockMovementGeneration(), opens: player.getInterfaceOpens?.(),
+    generation: player.getMovementQueue().getBlockMovementGeneration(),
   };
   start.beforeSelect = () => {
     if (currentQuestion(player, question)) return true;
@@ -431,7 +431,7 @@ function currentQuestion(player, question) {
     && player.getForceMovementGeneration?.() === question.force
     && !movement.size?.() && movement.getBlockMovementGeneration() === question.generation
     && player.getTeleportSerial?.() === question.serial && player.getTeleportStarts?.() === question.starts
-    && player.getInterfaceOpens?.() === question.opens && question.from.equals(player.getLocation());
+    && question.from.equals(player.getLocation());
 }
 
 function onChoice({ player, npcId, option }) {
@@ -494,16 +494,9 @@ function input(event) {
       || ((type === "dialogue_amount" || type === "dialogue_input") && event.player.getPacketSender().hasInputPrompt())) interrupt(event);
 }
 
-function covered({ player, targetUid, type }) {
-  const question = trapdoorAsked.get(player);
-  if (!question || (targetUid !== CHAT && type !== 0 && type !== 3)) return;
+function covered({ player, targetUid }) {
   // A direct mount can cover the logical chatbox without adopting its owner.
   if (targetUid === CHAT) forgetQuestion(player);
-  else interrupt({ player });
-}
-
-function cleared(event) {
-  if (event.reason === "interface") interrupt(event);
 }
 
 function reply(event) {
@@ -570,7 +563,6 @@ function attach(api) {
   api.onInterfaceActionClick(retiredOption);
   api.onCustomEvent("player:input", input);
   api.onCustomEvent("interface:opened", covered);
-  api.onCustomEvent("player:interaction-cleared", cleared);
   // World announces removal before other disconnect hooks can tear down the display.
   api.onCustomEvent("player:leaving-world", logout);
   api.onPlayerLogout(logout);
