@@ -16,7 +16,7 @@
  *   fire: t5708-5743. The doll thrown into the well (3359): t5743-5761.
  */
 const CameraShake = require("../../interface/CameraShake.plugin");
-const { taken } = require("../../world/Landing");
+const { aboard, taken } = require("../../world/Landing");
 const path = require("path");
 
 const TALE = require(path.join(__dirname, "..", "data", "underground-pass-tale-of-iban.json"));
@@ -853,6 +853,7 @@ function createHandlers(api, common) {
     const token = hold(player);
     const iban = nearestNpc([NPC.IBAN], player.getLocation(), 15);
     heldBox(player, "You throw the doll of Iban into the pit.");
+    const onPlatform = aboard(player);
     // The reward precedes the move by a tick. Wait for the final tile before dropping overflow.
     let overflow;
     const dropStaff = () => {
@@ -906,9 +907,14 @@ function createHandlers(api, common) {
     ], () => {
       // The doll is in the pit: Iban's end stands wherever the player is now, and nothing moves them.
       ending();
-      // A teleport's cast or a death has yet to move them: the staff waits for where that leaves them, or for a logout.
-      if (overflow && taken(player) && throwing.has(player)) {
-        throwing.set(player, () => { throwing.delete(player); dropStaff(); });
+      // A teleport's cast or a death has yet to move them: the staff waits for where that leaves them. A logout or a
+      // shutdown during the cast ends the cast, so the throw's own move to the cave stands.
+      if (taken(player) && throwing.has(player)) {
+        throwing.set(player, () => {
+          throwing.delete(player);
+          if (taken(player) && onPlatform()) common.moveTo(player, IBAN_THROWN_TO);
+          dropStaff();
+        });
         const landed = () => (taken(player) ? common.takeBack(player, 1, landed) : throwing.get(player)?.());
         common.takeBack(player, 1, landed);
       } else if (throwing.delete(player)) dropStaff();
@@ -919,7 +925,7 @@ function createHandlers(api, common) {
     throwing.set(player, () => {
       // On logout or shutdown, settle runs the cancellation callback before the possible move.
       throwing.delete(player);
-      if (settle() && !player.getLocation().equals(at(IBAN_THROWN_TO))) common.moveTo(player, IBAN_THROWN_TO);
+      if ((settle() || onPlatform()) && !player.getLocation().equals(at(IBAN_THROWN_TO))) common.moveTo(player, IBAN_THROWN_TO);
       dropStaff();
     });
   }

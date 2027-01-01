@@ -448,6 +448,35 @@ test("overflow staff waits for where a teleport's cast or a death leaves the pla
   }
 });
 
+test("a logout or a shutdown during a teleport's cast in the throw leaves them in the cave, with the staff", async (t) => {
+  const { ItemOnGroundManager } = require("../dist/game/entity/impl/grounditem/ItemOnGroundManager");
+  const { LEAVE } = require("./underground-pass-exits-harness.cjs")(() => core);
+  const before = new Set(core.World.getItems());
+  const staffs = () => core.World.getItems().filter((item) => !before.has(item) && item.getItem().getId() === ITEM.STAFF && !item.isPendingRemoval());
+  const clear = () => { staffs().forEach((item) => ItemOnGroundManager.deregister(item)); ItemOnGroundManager.process(); };
+  t.after(clear);
+  for (const exit of ["logout", "shutdown"]) for (const room of [true, false]) for (const [tick, wait] of [[2, 0], [2, 1], [9, 1]]) {
+    const f = player(t, { stage: STAGE.TEMPLE, bits: ALL_ELEMENTS, at: [2138, 4647, 1],
+      items: [ITEM.DOLL, ...Array(room ? 1 : 27).fill(ITEM.BUCKET)] });
+    await f.connection.dispatch([{ type: "item_on_object", objectId: LOC.ALTAR, x: 2136, y: 4647,
+      itemId: ITEM.DOLL, slot: 0, widgetId: core.Inventory.INTERFACE_ID }]);
+    for (let i = 0; i < 10 && count(f, ITEM.DOLL); i++) H.tick(f);
+    f.player.getInventory().add(new core.Item(ITEM.BUCKET, 1));
+    H.ticks(f, tick);
+    LEAVE["a teleport's cast"](f);
+    H.ticks(f, wait);
+    const what = `${exit}, ${room ? "room" : "a full pack"}, tick ${tick}, ${wait} after the cast`;
+    assert.deepEqual(H.xy(f.player.getLocation()), [2138, 4647, 1], `${what}: still casting`);
+    if (exit === "shutdown") H.PM.emitServerShutdown({});
+    const g = exit === "shutdown" ? f : await H.logoutAndReload(t, f);
+    assert.equal(stage(g), STAGE.DOLL, what);
+    assert.deepEqual(H.xy(g.player.getLocation()), [2482, 9607, 0], what);
+    assert.equal(count(g, ITEM.STAFF), room ? 1 : 0, what);
+    assert.deepEqual(staffs().map((item) => H.xy(item.getPosition())), room ? [] : [[2482, 9607, 0]], what);
+    clear();
+  }
+});
+
 test("the cat used on the witch's door knocks as Open with the cat does (Wiki quick guide, Quest Helper)", async (t) => {
   const f = player(t, { stage: STAGE.NILOOF, at: [2158, 4567, 1], items: [ITEM.CAT] });
   await H.useOnObject(f, ITEM.CAT, LOC.WITCH_DOOR, [2158, 4566]);
