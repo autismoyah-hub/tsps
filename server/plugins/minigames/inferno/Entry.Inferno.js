@@ -5,6 +5,7 @@
 const { landing } = require("../../world/Landing");
 const run = require("./Run.Inferno");
 const Entering = require("../../combat/EnteringInCombat");
+const { stopSong } = require("../../quests/QuestScenes");
 
 let api;
 let core;
@@ -106,7 +107,8 @@ function routeToChasm(event) {
  * Inferno's own entries too), in ticks from the jump: the player leaps 11 tiles north into the chasm
  * (seq 6723, an exact move whose waypoints sit at client cycles 15 and 255 - half a tick to start,
  * eight ticks to arrive), then message boxes without a continue tell the fall while the screen fades
- * out and back in around the landing. The player is held still until the last box closes.
+ * out and back in around the landing. The player is held still until the last box closes, and marked busy as long; the
+ * music fades out with the first box (rsprox 3958 ticks 217, 222 and 243).
  */
 const FALL = {
   jumpAnim: 6723,
@@ -131,6 +133,8 @@ const OVERLAY_ATMOSPHERE_UID = (161 << 16) | 1;
 const FADE_OVERLAY = 174;
 const FADE_SCRIPT = 948;
 const FADE_CYCLES = 50;
+const VARBIT_BUSY = 12393;
+const SONG_FADES = { fadeOutDelay: 0, fadeOutSpeed: 50, fadeInDelay: 0, fadeInSpeed: 0 };
 
 // Each fall holds its own token, so a fall ended early (death, logout) leaves its later steps inert.
 const falling = (player) => player.getAttribute(ATTR_FALLING) != null;
@@ -172,6 +176,7 @@ function fall(player) {
   player.setAttribute(ATTR_FALLING, token);
   player.getMovementQueue().setBlockMovement(true);
   player.getMovementQueue().reset();
+  player.getPacketSender().sendVarbit(VARBIT_BUSY, 1);
   // North (direction 0), from where they stand into the chasm.
   TaskManager.submit(landing(new ForceMovementTask(player, 1,
     new ForceMovement(from, new Location(0, FALL.leapTiles, 0), FALL.leapStartCycles, FALL.leapEndCycles, 0, FALL.jumpAnim)), player));
@@ -179,16 +184,23 @@ function fall(player) {
   for (const [ticks, text] of FALL.boxes) {
     later(ticks, () => live() && StatementDialogue.send(player, text, false));
   }
+  later(FALL.boxes[0][0], () => live() && stopSong(api, player, SONG_FADES));
   later(FALL.fadeOutTicks, () => live() && fade(player, true));
   later(FALL.landTicks, () => live() && run.enter(player));
   later(FALL.fadeInTicks, () => live() && fade(player, false));
   later(FALL.fadeCloseTicks, () => live() && player.getPacketSender().closeSubInterface(OVERLAY_ATMOSPHERE_UID));
   later(FALL.releaseTicks, () => {
     if (!live()) return;
-    player.setAttribute(ATTR_FALLING, null);
     player.getPacketSender().sendInterfaceRemoval();
-    player.getMovementQueue().setBlockMovement(false);
+    endFall(player);
   });
+}
+
+/** The player can move again, and is no longer marked busy. */
+function endFall(player) {
+  player.setAttribute(ATTR_FALLING, null);
+  player.getMovementQueue().setBlockMovement(false);
+  player.getPacketSender().sendVarbit(VARBIT_BUSY, 0);
 }
 
 /** Mid-fall nothing teleports the player out: they are in the air over the chasm. */
@@ -203,8 +215,7 @@ function noTeleportMidFall(event) {
  */
 function fallLogout({ player }) {
   if (!falling(player)) return;
-  player.setAttribute(ATTR_FALLING, null);
-  player.getMovementQueue().setBlockMovement(false);
+  endFall(player);
   if (!run.sessionOf(player)) backToWalkway(player);
 }
 
@@ -214,8 +225,7 @@ function fallLogout({ player }) {
  */
 function fallDeath({ player }) {
   if (!falling(player)) return;
-  player.setAttribute(ATTR_FALLING, null);
-  player.getMovementQueue().setBlockMovement(false);
+  endFall(player);
   player.getPacketSender().closeSubInterface(OVERLAY_ATMOSPHERE_UID);
 }
 

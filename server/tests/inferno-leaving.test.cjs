@@ -216,6 +216,24 @@ test("a lost run's TokKul comes with the recorded line, and the arena's varbit i
   floor(player.getUsername()).forEach(pile => core.ItemOnGroundManager.deregister(pile));
 });
 
+test("the jump's busy mark and silence, and each support's own object, as recorded", async t => {
+  const { player } = await client(), sent = [];
+  for (const name of ["sendVarbit", "sendSong"]) {
+    const sender = player.getPacketSender(), real = sender[name].bind(sender);
+    t.mock.method(sender, name, (id, value) => { sent.push([World.getProcessCycle() - start, name === "sendSong" ? "song" : id, name === "sendSong" ? id : value]); return real(id, value); });
+  }
+  const start = World.getProcessCycle();
+  player.setAttribute(Entry.ATTR_SACRIFICED, true);
+  Entry.jumpIn({ player });
+  await ticks(28);
+  const of = id => sent.filter(([, what]) => what === id).map(([tick, , value]) => [tick, value]);
+  const [[, busy], [freed, free], ...rest] = of(BUSY);
+  assert.deepEqual([busy, free, freed, rest.length], [1, 0, 26, 0]);
+  assert.deepEqual(of("song").find(([, song]) => song === 147), [5, 147]);
+  assert.deepEqual(Run.sessionOf(player).supports.map(({ objectId, x, y }) => [objectId, x, y]),
+    [[30353, 2257, 5349], [30355, 2274, 5351], [30354, 2267, 5335]]); // 3958 tick 233
+});
+
 /** In the air over the chasm, where the server holds the player from the first tick of the leap. */
 async function leaping() {
   const made = await client(), { player } = made;
