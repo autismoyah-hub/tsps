@@ -858,7 +858,9 @@ function createHandlers(api, common) {
     let overflow;
     const dropStaff = () => {
       if (!overflow) return;
-      api.getItemOnGroundManager().registerLocation(player, overflow, player.getLocation().clone());
+      // A death empties the pack, and may end in Death's office, whose floor goes when they leave.
+      if (common.freeSlots(player) > 0) player.getInventory().add(overflow);
+      else api.getItemOnGroundManager().registerLocation(player, overflow, player.getLocation().clone());
       overflow = null;
     };
     const ending = () => {

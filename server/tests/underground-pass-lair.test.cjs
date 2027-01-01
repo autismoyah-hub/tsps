@@ -438,12 +438,14 @@ test("overflow staff waits for where a teleport's cast or a death leaves the pla
     const what = `${way} on tick ${tick}`, at = H.xy(f.player.getLocation());
     assert.equal(stage(f), STAGE.DOLL, what);
     assert.ok(at[0] > 3000, `${what}: they are out of the pass`);
+    // The death took the pack to the grave, so the staff has room.
+    const packed = way === "a death" && tick !== 12;
+    assert.equal(count(f, ITEM.STAFF), packed ? 1 : 0, what);
     // By tick 12 the throw has landed them, and the staff beside them.
     const [staff, ...more] = staffs().map((item) => H.xy(item.getPosition()));
     assert.equal(more.length, 0, what);
     if (tick === 12) assert.deepEqual(staff, [2482, 9607, 0], what);
-    // A death's own scene walks them a few tiles on from where it puts them.
-    else assert.ok(staff && staff[2] === at[2] && Math.hypot(staff[0] - at[0], staff[1] - at[1]) < 5, `${what}: ${staff} beside ${at}`);
+    else assert.deepEqual(staff, packed ? undefined : at, what);
     clear();
   }
 });
@@ -474,6 +476,27 @@ test("a logout or a shutdown during a teleport's cast in the throw leaves them i
     assert.equal(count(g, ITEM.STAFF), room ? 1 : 0, what);
     assert.deepEqual(staffs().map((item) => H.xy(item.getPosition())), room ? [] : [[2482, 9607, 0]], what);
     clear();
+  }
+});
+
+test("a connection lost during a death in the throw keeps the staff that had no room", async (t) => {
+  const { LEAVE } = require("./underground-pass-exits-harness.cjs")(() => core);
+  for (const tick of [2, 9]) {
+    const f = player(t, { stage: STAGE.TEMPLE, bits: ALL_ELEMENTS, at: [2138, 4647, 1],
+      items: [ITEM.DOLL, ...Array(27).fill(ITEM.BUCKET)] });
+    await f.connection.dispatch([{ type: "item_on_object", objectId: LOC.ALTAR, x: 2136, y: 4647,
+      itemId: ITEM.DOLL, slot: 0, widgetId: core.Inventory.INTERFACE_ID }]);
+    for (let i = 0; i < 10 && count(f, ITEM.DOLL); i++) H.tick(f);
+    f.player.getInventory().add(new core.Item(ITEM.BUCKET, 1));
+    H.ticks(f, tick);
+    LEAVE["a death"](f);
+    f.player.requestLogout();
+    // The world holds them until the death is over; the last of these ticks takes them out.
+    for (let i = 0; i < 20 && f.player.isDyingReturn(); i++) H.tick(f);
+    assert.equal(f.player.isDyingReturn(), false);
+    const g = await H.logoutAndReload(t, f);
+    assert.equal(stage(g), STAGE.DOLL, `tick ${tick}`);
+    assert.equal(count(g, ITEM.STAFF), 1, `tick ${tick}`);
   }
 });
 
