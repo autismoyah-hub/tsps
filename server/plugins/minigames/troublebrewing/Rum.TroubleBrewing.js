@@ -181,7 +181,10 @@ module.exports = function attachRum(api) {
       inventory.deleteAtSlot(held(), 1);
       TeleportHandler.teleport(player, destination, type, false, () => {
         travelling.delete(player);
-        collapses.get(player)?.land();
+        const waking = collapses.get(player);
+        if (waking) waking.land();
+        // A push on the way ended the collapse, maybe after the fall: they land standing.
+        else player.performAnimation(Animation.DEFAULT_RESET_ANIMATION);
       });
       travelling.set(player, player.getTeleportStarts());
       collapse(player, rum.line);
@@ -216,6 +219,7 @@ module.exports = function attachRum(api) {
    */
   function collapse(player, line) {
     const movement = player.getMovementQueue();
+    const fall = new Animation(COLLAPSE, Priority.HIGH);
     let tick = 0, layers = null, landed = false, serial = null, hold = null;
     const block = () => {
       movement.setBlockMovement(true).reset();
@@ -232,7 +236,7 @@ module.exports = function attachRum(api) {
         // An item that held the player too has let them go: they are still lying down.
         if (!movement.isMovementBlocked()) block();
         if (tick === FALL_TICK) {
-          player.performAnimation(new Animation(COLLAPSE, Priority.HIGH));
+          player.performAnimation(fall);
           player.forceChat(line);
         }
         // Whatever lies over the screen gives way, as another trip's fade left there: they are leaving its place.
@@ -248,7 +252,8 @@ module.exports = function attachRum(api) {
         if (movement.getBlockMovementGeneration() === hold) movement.setBlockMovement(false);
         // A death or another teleport keeps the player for itself, and has its own animation.
         if (!player.isTeleportingReturn() && !player.isFinishingDeath()) player.setUntargetable(false);
-        if (!taken(player) && player.getForceMovement() == null) player.performAnimation(Animation.DEFAULT_RESET_ANIMATION);
+        // So has a push that brings one; without, they are still down.
+        if (!taken(player) && (player.getForceMovement() == null || player.isLastAppliedAnimation(fall))) player.performAnimation(Animation.DEFAULT_RESET_ANIMATION);
       }
       /** The teleport has just let them go. */
       land() {
@@ -264,6 +269,8 @@ module.exports = function attachRum(api) {
   }
 
   api.onItemAction("Rum", { Drink: drink });
+  // The respawn is the death's own: a server stop finishes it before the save, and that is no way to the lobby any more.
+  api.onCustomEvent("player:death-began", ({ player }) => travelling.delete(player));
   api.onCustomEvent("persistence:snapshot", ({ player, save }) => {
     if (onWay(player)) save.setPosition(Common.toLocation(DESTINATION));
   });
