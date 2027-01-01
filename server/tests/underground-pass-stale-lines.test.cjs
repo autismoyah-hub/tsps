@@ -183,6 +183,22 @@ for (const packet of [{ type: "dialogue_amount", amount: 7 }, { type: "dialogue_
   });
 }
 
+test("two Continues in one tick pass two lines of a talk, and no more", async (t) => {
+  const talk = TALKS["King Lathas, the start"], lines = [];
+  for (let step = 0; step < 60; step++) {
+    const f = await playTo(t, talk, step);
+    if (!f) break;
+    lines.push({ group: f.player.getPacketSender().getChatboxGroupId(), text: h.shown(f).text });
+    leave(f);
+  }
+  const first = lines.findIndex(({ group }, i) => group !== 219 && group === lines[i + 1]?.group && lines[i + 2]);
+  assert.ok(first >= 0, "the same kind of box twice running");
+  const f = await playTo(t, talk, first), packet = answer(f, talk.picks);
+  await f.connection.dispatch([packet, { ...packet }]);
+  f.connection.processTurnPackets();
+  assert.equal(h.shown(f)?.text, lines[first + 2].text);
+});
+
 test("a side tab leaves a talk as it is", async (t) => {
   for (const [name, talk] of Object.entries(TALKS)) {
     const f = await playTo(t, talk, 0), line = h.shown(f).text;

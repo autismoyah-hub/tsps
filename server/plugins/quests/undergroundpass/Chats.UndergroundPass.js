@@ -27,12 +27,14 @@ module.exports = function createChats(api) {
 
   // A queued click retains the exact mount, even after the watcher has ended its chat.
   // A recorded mount is retired as soon as a different one occupies the chatbox.
-  const ownedMounts = new WeakSet();
+  // Mount -> { chat, line }: the chat it was opened for, and the line it showed.
+  const ownedMounts = new WeakMap();
   const amounts = new WeakSet();
   function remember(chat) {
     const sender = chat.player.getPacketSender();
     if (!chat.over && sender.getChatboxOwner() === chat.owner && mounted(sender)) {
-      ownedMounts.add(sender.getSubInterfaceAt(CHATBOX_TARGET));
+      const mount = sender.getSubInterfaceAt(CHATBOX_TARGET);
+      if (!ownedMounts.has(mount)) ownedMounts.set(mount, { chat, line: chat.player.getDialogueManager().getCurrent() });
     }
   }
 
@@ -167,13 +169,26 @@ module.exports = function createChats(api) {
   }
 
   /**
+   * A second Continue in one tick carries the first line's mount. It counts on the next line of the same chat if that is the
+   * same kind of box, as on live. The same line mounted again, another chat's or another feature's box takes none.
+   * Nor does a button's click (it has an `opId`): core takes that for an option, and closes the line.
+   */
+  function onNextLine({ player, clickedMount, opId }) {
+    const shown = ownedMounts.get(clickedMount), sender = player.getPacketSender(), dialogues = player.getDialogueManager();
+    return !!shown && opId === undefined && clickedMount.groupId !== (MultiChatboxPrompt.OPTIONS_WIDGET_ID >>> 16)
+      && !shown.chat.over && chats.get(player) === shown.chat && sender.getChatboxOwner() === shown.chat.owner
+      && sender.getSubInterfaceAt(CHATBOX_TARGET)?.groupId === clickedMount.groupId && dialogues.getCurrent() !== shown.line;
+  }
+
+  /**
    * Every Continue comes through here before the dialogue under it hears of it. With the chat over, a Continue of its own
    * box closes that; one of another's box is left to that box, with no chat behind it to go on.
    */
   function checkContinue(event) {
     const { player } = event, sender = player.getPacketSender(), chat = chats.get(player);
     if (event.groupId === (MultiChatboxPrompt.OPTIONS_WIDGET_ID >>> 16) && MultiChatboxPrompt.getPending(player)) return;
-    if (ownedMounts.has(event.clickedMount) && event.clickedMount !== sender.getSubInterfaceAt(CHATBOX_TARGET)) {
+    if (ownedMounts.has(event.clickedMount) && event.clickedMount !== sender.getSubInterfaceAt(CHATBOX_TARGET)
+      && !onNextLine(event)) {
       event.handled = true;
       return;
     }
