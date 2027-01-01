@@ -275,8 +275,9 @@ function fakePlayer(name = 'Gladiator') {
       getOwner: () => p.dialogueOwner,
     }),
     getPacketSender() {
+      let busyModal = false, busyWrites = 0;
       const sender = {
-        sendVarbit: (id, value) => { varbits.set(id, value); p.configs.push(['varbit', id, value]); return sender; },
+        sendVarbit: (id, value) => { if (id === 12393) busyWrites++; varbits.set(id, value); p.configs.push(['varbit', id, value]); return sender; },
         getVarbit: (id) => varbits.get(id) ?? 0,
         sendConfig: (id, value) => { varbits.set(`varp${id}`, value); p.configs.push(['varp', id, value]); return sender; },
         sendSubInterface: (uid, id) => { p.interfaces.push(id); return sender; },
@@ -288,8 +289,9 @@ function fakePlayer(name = 'Gladiator') {
           p.interfaces.push(-1);
           return sender;
         },
-        setBusyModal: (open) => sender.sendVarbit(12393, Number(open)),
-        isBusyModal: () => varbits.get(12393) === 1,
+        setBusyModal: (open) => { busyModal = open; return sender.sendVarbit(12393, Number(open)); },
+        isBusyModal: () => busyModal,
+        getBusyWrites: () => busyWrites,
         sendQuickPrayersState: (open) => sender.sendVarbit(4103, Number(open)),
         sendJingle: (...args) => { p.jingles.push(args); return sender; },
         sendSong: (id, fades) => { (p.songs ??= []).push([id, fades]); return sender; },

@@ -139,6 +139,17 @@ test("down to the lobby and back up: the teleport two ticks after the fade out, 
   assert.deepEqual(sorted(c.trip()), TRIP(CITY));
 });
 
+test("a bank opened on the way to the lobby stays busy when the screen returns", async (t) => {
+  const c = await enter(t, CITY);
+  await c.object(50749, 1796, 3106);
+  await c.until(() => c.log.some(([what]) => what === "minimap 2"), "the trip");
+  c.player.getBank(0).open();
+  await c.ticks(6);
+  assert.deepEqual([c.tile(), c.player.getInterfaceId(), c.sender.getVarbit(BUSY), c.sender.getVarbit(MINIMAP)], [LOBBY, 12, 1, 0]);
+  c.sender.sendInterfaceRemoval();
+  assert.equal(c.sender.getVarbit(BUSY), 0);
+});
+
 test("into the arena: the teleport comes a tick later, and busy lasts until Minimus has spoken", async (t) => {
   const c = await enter(t, [1808, 9506]);
   await c.object(50751, 1810, 9506);
