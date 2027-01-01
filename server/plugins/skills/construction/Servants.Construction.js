@@ -1000,8 +1000,15 @@ function useServantFurniture(event) {
   if (house.owner !== event.player) { event.player.sendMessage("Only the house owner can use the money bag."); return true; }
   api.sendMultiChatboxPrompt(event.player, `Money bag: ${house.save.servantMoney ?? 0} coins`,
     "Deposit coins", () => quantity(event.player, amount => changeServantMoney(event.player, amount)),
-    "Withdraw coins", () => quantity(event.player, amount => changeServantMoney(event.player, -amount)), "Cancel", () => {});
+    "Withdraw coins", () => withdrawCoins(event.player), "Cancel", () => {});
   return true;
+}
+/** Wiki (Servant's money bag, 30 August 2018): the Bank PIN is needed "to be able to withdraw (and not deposit)". */
+function withdrawCoins(player) {
+  const ask = () => quantity(player, amount => changeServantMoney(player, -amount));
+  const pin = { player, feature: "servant-money-bag", resume: ask };
+  api.emitCustomEvent("bank-pin:guard", pin);
+  if (!pin.locked) ask();
 }
 function quantity(player, action) {
   player.setEnteredSyntaxAction({ execute: text => {

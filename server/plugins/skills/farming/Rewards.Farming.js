@@ -58,6 +58,10 @@ function current(player) {
 function open(event) {
     const { player, npc } = event;
     if (player.busy() || !player.getLocation().isWithinDistance(npc.getLocation(), 5)) return;
+    // Wiki (Farmer Gricoller's Rewards, 27 January 2021): "Farmer Gricoller's reward shop now has a Bank PIN check."
+    const pin = { player, feature: "tithe-rewards", resume: () => open({ player, npc }) };
+    core.PluginManager.emitCustomEvent("bank-pin:guard", pin);
+    if (pin.locked) return;
     SESSION.set(player, { farm: Patches.farmFor(player), score: Tithe.scoreFor(player), npc });
     sync(player);
     core.PluginManager.emitCustomEvent("omnishop:open", { player, shop: SHOP, handled: false });

@@ -245,7 +245,7 @@ Captured buying a raft from Shipwright Sam at Port Sarim (rev 241, 2026-10-18) a
   - "Sailing level: 15<br>Size: Small (2x5)<br>Player capacity: 5<br>Crew capacity: 2<br>Facility slots: 7<br><br>Comes with a pre-built basic cargo hold."
   - "Sailing level: 50<br>Size: Medium (3x10)<br>Player capacity: 10<br>Crew capacity: 5<br>Facility slots: 13<br><br>Comes with a pre-built basic cargo hold."
 - **Buying** (button_1; the client sends the buy trigger [8548, entry, 1] as well): on the same tick, the coins leave the inventory, the next free slot's varbits are sent (owned 1, a random two-word name, bottle_previous_port 255, stored hp and max hp 20 for a raft), and synth sound 2114 plays. Both modals then close, and the objectbox (193) shows the deed with "Your brand new boat has been delivered to Port Sarim." Continue closes it.
-- Live asked for the bank PIN first (keypad titled "Boat Emporium"); tsps has no bank PINs.
+- Live asked for the bank PIN first: the keypad titled "Boat Emporium", and the shop on the tick of the right PIN. tsps does the same for a PIN this session hasn't entered.
 - **Not captured:** the refusals. tsps says "You need a Sailing level of 15 to buy a skiff." and "You don't have a free boat slot." Slots by Sailing level come from the Wiki (1 at level 1, then 15, 50, 78 and 91).
 
 ## Ports and docking

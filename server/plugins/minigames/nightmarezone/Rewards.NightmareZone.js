@@ -79,6 +79,10 @@ function priceInventory(rows) {
 /** Recorded [1222]: the invs, the modal, the panes' ops and the side panel on the inventory. */
 function open({ player }) {
   if (!Shop.canOpen(player)) return true;
+  // Wiki (Dom Onion's Reward Shop, 17 October 2013): "The Nightmare Zone reward shop now has Bank PIN protection."
+  const pin = { player, feature: "nmz-rewards", resume: () => open({ player }) };
+  Common.api.emitCustomEvent("bank-pin:guard", pin);
+  if (pin.locked) return true;
   const sender = player.getPacketSender();
   const { stockInv, imbueInv, openScript, sideScript } = rewards();
   const { resourcePrices, benefitPrices, imbueThousands } = rewards();

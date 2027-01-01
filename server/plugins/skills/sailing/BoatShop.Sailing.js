@@ -55,6 +55,10 @@ function openShop({ player, npc, definition }) {
   const name = (definition ?? npc.getCurrentDefinition?.(player))?.getName?.() ?? "";
   const dock = content().docks.find((candidate) => candidate.shipwright === name);
   if (!dock) return false;
+  // Live asks for a locked Bank PIN first (a rev 241 recording at Port Sarim); the right one opens the shop on its own tick.
+  const pin = { player, feature: "boat-emporium", resume: () => openShop({ player, npc, definition }) };
+  pluginApi.emitCustomEvent("bank-pin:guard", pin);
+  if (pin.locked) return true;
   buyingAt.set(player, dock);
   pluginApi.emitCustomEvent("omnishop:open", { player, shop: SHOP });
 }

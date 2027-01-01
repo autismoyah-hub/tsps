@@ -1,5 +1,7 @@
 /**
  * The coffer and the reward chest, as captured where recorded:
+ * - a Bank PIN this session hasn't entered is asked for first, titled "Coffer"; the right one shows the coffer's box
+ *   on its own tick (rsprox 428 t1612-1619);
  * - the coffer (Use): an object box with coins, "The coffer is empty. You need at least 1,000
  *   coins to make a deposit." (nothing to deposit) or "The coffer is empty." then the menu
  *   "Coffer (Empty)": Deposit money. / Cancel.; with coins in it "You have 500,000 coins stored in
@@ -139,6 +141,13 @@ function use({ player }) {
   return true;
 }
 
+/** The coffer's Use: the Bank PIN first when it is locked. */
+function guardedUse({ player }) {
+  const pin = { player, feature: "lms-coffer", resume: () => use({ player }) };
+  Common.api.emitCustomEvent("bank-pin:guard", pin);
+  return pin.locked ? true : use({ player });
+}
+
 // ---------------------------------------------------------------- High Stakes
 
 function freeEntry(player) {
@@ -198,7 +207,7 @@ function attachCoffer(api) {
   api.persistAttribute(Common.ATTRIBUTES.winnings, 0);
   api.onCustomEvent("group-ironman:wipe-tradeables", wipeForGroupIronman);
   api.persistAttribute(Common.ATTRIBUTES.freeHighStakes, false);
-  api.onObjectFirstClick([Common.locId("br_coffer")], use);
+  api.onObjectFirstClick([Common.locId("br_coffer")], guardedUse);
   api.onObjectFirstClick([Common.locId("br_reward_chest")], claim);
 }
 

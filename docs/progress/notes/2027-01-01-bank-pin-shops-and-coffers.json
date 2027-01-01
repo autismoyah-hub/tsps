@@ -1,0 +1,46 @@
+{
+  "item": "Economy, trading & banking/Bank PIN",
+  "note": "2027-01-01, Bank PIN follow-ups: a locked PIN is now asked for at the Last Man Standing coffer (title Coffer) and a shipwright's Buy-boat (title Boat Emporium), as recorded, and, as the Wiki lists them, at Dom Onion's and Farmer Gricoller's reward shops and for a withdrawal from the servant's money bag (a deposit needs none). Several clicks on the PIN settings in one tick all count, and an unwatched bot can use the settings. All four task statuses unchanged. Verified by server/tests/bank-pin-shops-and-coffers.test.cjs and server/tests/bank-pin-interruptions.test.cjs.",
+  "implementedIn": [
+    "server/plugins/interface/bankpin/Guard.BankPin.js",
+    "server/tests/bank-pin-shops-and-coffers.test.cjs"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "protected-actions",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "232/428",
+            "visibility": "local",
+            "revision": 232,
+            "captureDate": null,
+            "worldActivity": "normal world 367",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Last Man Standing coffer, clicked t1612 from a tile away: keypad titled Coffer with 907 t1614, right PIN and the coffer's box (193) t1619, its menu after Continue t1621. Busy 12393 is not sent."
+            ]
+          },
+          {
+            "id": "241/1002641",
+            "visibility": "local",
+            "revision": 241,
+            "captureDate": null,
+            "worldActivity": "normal world",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Buy-boat at Port Sarim: keypad titled Boat Emporium t12, busy t13, right PIN and the shop (819, 806) t22."
+            ]
+          }
+        ],
+        "removeUncovered": [
+          "Inferred from the recorded ones: every other protected action (coffers, other reward shops, other storage, pets, STASH units). They, and the Arena recruitment board, still need normal-world checks. Live's Last Man Standing coffer asks for the PIN too, titled Coffer (rsprox.net 428 t1614-1619); ours does not yet. Tool Leprechaun cancellation, deposit routes and busy continuity into storage remain uncaptured or unmatched."
+        ],
+        "uncovered": [
+          "Inferred from the recorded ones: every other protected action (the other coffers, reward shops and storage, pets, STASH units, the servant's money bag). The Wiki's category also holds Death's Coffer, the Clan Coffer and Petrified Pete's Ore Shop without saying when they ask, and lists viewing the Arena recruitment board, which has no View here; none of the four asks. Tool Leprechaun cancellation, deposit routes and busy continuity into storage remain uncaptured or unmatched."
+        ]
+      }
+    ]
+  }
+}
