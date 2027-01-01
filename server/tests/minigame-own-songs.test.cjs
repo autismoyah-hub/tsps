@@ -124,7 +124,7 @@ for (const mode of OWN_MODES) {
     assertOwn(f, 1);
     run.end("left");
     f.turns(12);
-    assert.deepEqual(h.at(f), LOBBY.slice(0, 2));
+    assert.deepEqual(h.at(f), [1801, 9506]); // rsprox.net 1227 t1027
     assertOwn(f);
   });
   test(`Fortis Colosseum, ${mode}: the player's song after a claim and a teleport out`, (t) => {

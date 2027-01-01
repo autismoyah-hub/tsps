@@ -1,6 +1,6 @@
 {
   "item": "Minigames/Fortis Colosseum",
-  "note": "2027-01-01, branch review/fortis-colosseum-r2: a visit follows the normal-world recordings rsprox.net 1227, 1242 and 4108. The trips to and from the lobby bring the screen back two ticks after the teleport, with the minimap hidden and busy set on the way; the arena's teleport comes a tick later. Between waves an item on the floor can be taken through the modifier screen, with the choice warning each time. A claimed chest announces its valuable loot a tick after it opens. The Minimus beside the chest is walked up to, and leaving lands on (1801,9506). Turning the tunnel's warning off is sent to the client (9993). Verified by server/tests/colosseum-visit.test.cjs and server/tests/colosseum.test.cjs, not in a client. Task statuses unchanged.",
+  "note": "2027-01-01, branch review/fortis-colosseum-r2: a visit follows the normal-world recordings rsprox.net 1227, 1242 and 4108. The trips to and from the lobby bring the screen back two ticks after the teleport, with the minimap hidden and busy set on the way; the arena's teleport comes a tick later, and the lobby's song stops with the answer. Between waves an item on the floor can be taken through the modifier screen, with the choice warning each time. A claimed chest announces its valuable loot a tick after it opens. The Minimus beside the chest is walked up to, and leaving lands on (1801,9506). Turning the tunnel's warning off is sent to the client (9993). Verified by server/tests/colosseum-visit.test.cjs and server/tests/colosseum.test.cjs, not in a client. Task statuses unchanged.",
   "implementedIn": [
     "server/tests/colosseum-visit.test.cjs",
     "server/tests/colosseum.test.cjs"
@@ -20,7 +20,7 @@
             "qualifiesForTargetMode": true,
             "covered": [
               "t254-260, down to the lobby: out and busy +0, minimap hidden +1, teleport +2, screen, minimap and busy back +4, fade closed +6.",
-              "t329-339, into the arena: teleport +3, screen and minimap back +4, busy to +10."
+              "t329-339, into the arena: silence (147) with the answer, teleport +3, screen and minimap back +4, busy to +10."
             ],
             "excerptRef": "https://rsprox.net/download/1227"
           },

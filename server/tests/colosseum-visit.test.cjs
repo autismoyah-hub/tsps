@@ -89,7 +89,7 @@ async function enter(t, at) {
     take: () => c.send({ type: "ground_item_action", itemId: MANTA_RAY, x: c.tile()[0], y: c.tile()[1], option: "Take" }),
     /** The trip's rows, counted from the fade out. */
     trip() {
-      const out = log.find(([what]) => what === "out")[1];
+      const out = log.find(([what]) => what === "out")[1]; // what is sent just before the fade has its tick
       return log.filter(([, at]) => at >= out).map(([what, at]) => `${what} +${at - out}`);
     },
   };
@@ -106,6 +106,8 @@ async function enter(t, at) {
     if (fade) note(fade[3] === 0 ? "out" : "in");
     return sendSubInterface.call(this, uid, group, type, options);
   });
+  const sendSong = sender.sendSong;
+  t.mock.method(sender, "sendSong", function (id, ...rest) { note(`song ${id}`); return sendSong.call(this, id, ...rest); });
   const moveTo = player.moveTo;
   t.mock.method(player, "moveTo", function (to) { note(`at ${to.getX()},${to.getY()}`); return moveTo.call(this, to); });
   const sendMessage = player.sendMessage;
@@ -145,7 +147,7 @@ test("into the arena: the teleport comes a tick later, and busy lasts until Mini
   assert.equal(c.sender.getVarbit(WARNING_OFF), 0);
   await c.choose(2);
   await c.ticks(14);
-  assert.deepEqual(sorted(c.trip()), sorted(["busy 1 +0", "out +0", "minimap 2 +1", `at ${ARENA} +3`, "minimap 0 +4", "in +4", "busy 0 +10"]));
+  assert.deepEqual(sorted(c.trip()), sorted(["busy 1 +0", "song 147 +0", "out +0", "minimap 2 +1", `at ${ARENA} +3`, "minimap 0 +4", "in +4", "busy 0 +10"]));
   assert.equal(c.sender.getVarbit(WARNING_OFF), 1, "the tunnel's warning is off");
 });
 
@@ -207,5 +209,5 @@ test("the claimed chest: its loot's lines and busy a tick after it opens, and ou
   await c.choose(1);
   assert.deepEqual(c.tile(), [1829, 3103]);
   await c.ticks(8);
-  assert.deepEqual(sorted(c.trip()), TRIP([1801, 9506]));
+  assert.deepEqual(sorted(c.trip()), sorted([...TRIP([1801, 9506]), "song 811 +4", "song 811 +4", "song 811 +4"]));
 });

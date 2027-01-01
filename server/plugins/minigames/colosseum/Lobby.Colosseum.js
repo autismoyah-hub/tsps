@@ -83,6 +83,8 @@ function enterArena(player, { echoToken = null, asked = false } = {}) {
   // clears when Minimus finishes his greeting.
   player.getPacketSender().setBusyModal(true);
   player.setAttribute(Shared.ATTR.ENTERING, true);
+  // The lobby's song goes with the answer, not with the teleport (rsprox.net 1227 t329, 1242 t372).
+  Shared.playSong(player, Shared.MUSIC.SILENCE, Shared.MUSIC_KILL_TAIL_FADES);
   Shared.fadeMove(player, () => {
     player.setAttribute(Shared.ATTR.ENTERING, false);
     if (died(player)) return player.getPacketSender().setBusyModal(false);
