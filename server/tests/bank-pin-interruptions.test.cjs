@@ -410,7 +410,7 @@ test("expiry repaints the pending layer before Delete PIN becomes available", as
 // Real client bytes: what upstream lets a player do around the PIN still leads where it was asked to go.
 const decode = (...bytes) => require("../dist/net/protocol/ClientProtocol").decodeClientPackets(Buffer.from(bytes));
 const int = n => [n >>> 24, n >>> 16 & 255, n >>> 8 & 255, n & 255];
-const OP1 = 23, OP2 = 25, COUNT = 192, CONTINUE = 252;
+const OP1 = 23, OP2 = 25, NPC1 = 76, COUNT = 192, CONTINUE = 252;
 const click = (uid, op = OP1) => decode(op, ...int(uid), 255, 255, 255, 255);
 const pin = n => decode(COUNT, ...int(n));
 const named = name => h.core.CacheDefinitions.getComponentId(name);
@@ -600,12 +600,30 @@ const ACTS = {
   "a walk": () => [{ type: "move", worldX: 3225, worldY: 3218, modifierFlags: 0 }],
   "a dossier read": () => decode(OP2, ...int(149 << 16), 0, 0, 9589 >>> 8, 9589 & 255),
   "an item dropped": () => [{ type: "inventory_action", itemId: 1511, slot: 1, widgetId: 149 << 16, option: "Drop", optionIndex: 5 }],
-  "a talk": ({ npcs: [npc] }) => [{ type: "npc_option", npcIndex: npc.getIndex(), npcId: npc.getId(), option: 1, optionIndex: 1 }],
+  "a talk": ({ npcs: [npc] }) => decode(NPC1, 0, npc.getIndex() >>> 8, npc.getIndex() + 128 & 255),
   "All Settings": () => click(named("settings_side:settings_open")),
   "equipment stats": () => click((387 << 16) | 1),
   "items kept on death": () => click((387 << 16) | 5),
   "Esc": () => [{ type: "interface_close" }],
 };
+// A packet with a wrong field name presses nothing, and the tests below would pass without it.
+test("each of those clicks does something by itself", async t => {
+  const seen = f => [f.player.getLocation().getX(), f.player.getInterfaceId(), f.sender.getChatboxGroupId(), h.shown(f)?.text ?? null,
+    f.player.getInventory().getAmount(1511), f.animations.length].join();
+  for (const [name, act] of Object.entries(ACTS)) {
+    const f = actor(t, false), { Item, World, ItemOnGroundManager } = h.core;
+    [9589, 1511].forEach((id, slot) => f.player.getInventory().setItem(slot, new Item(id, 1)));
+    spawned.push(h.spawn(f, 3106, [3223, 3219, 0]));
+    if (name === "Esc") f.player.getBank(0).open();
+    h.worldTick(f);
+    const before = seen(f);
+    await turn(f, act(f));
+    for (let i = 0; i < 3; i++) h.worldTick(f);
+    assert.notEqual(seen(f), before, name);
+    for (const item of World.getItems().filter(item => item.getItem().getId() === 1511)) ItemOnGroundManager.deregister(item);
+  }
+});
+
 for (const [name, act] of Object.entries(ACTS)) test(`the right PIN opens the bank once and pays the typed coffer deposit once before ${name}`, async t => {
   const { deposit, balance } = require("../plugins/minigames/bountyhunter/Coffer.BountyHunter");
   const ready = () => {
