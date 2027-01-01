@@ -86,7 +86,7 @@ Minimus's "[rank]" is the Glory title (Wiki):
 | 16,000 | Champion |
 | 20,000 | Grand Champion |
 
-**Trips** (1227 t254, t329 and t1025; 1242 t109 and t372; 660 t199 and t292; 1695 t1723; rsprox.com d53c688b24434f6e8f477502f0e8de91 t2553): the screen fades out and busy (12393) is set; `minimap_state` (6719) is 2 a tick later; the teleport comes at +2, into the arena at +3; the screen fades back in at +4, as the minimap returns and busy clears (in the arena busy goes on until Minimus has greeted). In 4108 t79 and 1695 t8528 the screen was back a tick earlier, at +3.
+**Trips** (1227 t254, t329 and t1025; 1242 t109 and t372; 660 t199 and t292; 1695 t1618, t1723 and t8738; rsprox.com d53c688b24434f6e8f477502f0e8de91 t2553): the screen fades out and busy (12393) is set; `minimap_state` (6719) is 2 a tick later; the teleport comes at +2, into the arena at +3; the screen fades back in at +4, as the minimap returns and busy clears (in the arena busy goes on until Minimus has greeted). In 4108 t79 and 1695 t8528 the screen was back a tick earlier, at +3.
 
 The tunnel's "Yes, and don't ask again." sets `colosseum_entry_warning` (9993) to 1 (1242 t372).
 

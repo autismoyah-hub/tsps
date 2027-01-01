@@ -77,7 +77,7 @@
             "id": "rsprox.com:d53c688b24434f6e8f477502f0e8de91",
             "visibility": "public",
             "revision": 242,
-            "captureDate": null,
+            "captureDate": "2026-11-05",
             "worldActivity": "normal world 547",
             "qualifiesForTargetMode": true,
             "covered": [
@@ -85,7 +85,7 @@
             ]
           }
         ],
-        "notes": "Trips and the tunnel's warning measured on main and here. The screen is back at +3 in two of the nine lobby trips read; ours always takes +4.",
+        "notes": "Trips and the tunnel's warning measured on main and here. The screen is back at +3 in two of the ten lobby trips read; ours always takes +4.",
         "uncovered": [
           "The fade stays open after the trip on main; that is a separate change.",
           "Busy while the tunnel's and Minimus's own menus are up is not sent."
