@@ -129,6 +129,7 @@ module.exports = function registerAKingdomDividedQuest(api) {
   const { talkMaySetOff } = require("../../world/LastClick");
   const CameraShake = require("../../interface/CameraShake.plugin");
   const { memoirPageLost } = require("../OwnedItems.Quests");
+  const { afterArrival } = require("../../objects/ArriveDelay");
   const SCENE_EXIT_ATTRIBUTE = "quest.a_kingdom_divided.judge-exit";
   const { cinematicState, createQuestScenes, holdSceneClicks } = require("../QuestScenes");
   const Scenes = createQuestScenes(api, { recoveryAttribute: SCENE_EXIT_ATTRIBUTE });
@@ -342,6 +343,8 @@ module.exports = function registerAKingdomDividedQuest(api) {
     [JUDGE_OF_YAMA_NPC_ID, ["PROTECT_FROM_MISSILES", "PROTECT_FROM_MAGIC"]],
   ]);
   const LIZARDMAN_BRUTE_QUEST_ID = 10947;
+  /** Where he stood in rsprox.com 9405d6837b8244138374f753124a1f84 (tick 7511) and 2130b79ce0ba4d4b896e94f7ae2bd078 (tick 6728). */
+  const EGG_BRUTE_TILES = [{ x: 1239, y: 3616, z: 0 }, { x: 1239, y: 3618, z: 0 }];
   const ICE_CHUNKS_IDS = new Set([11028, 11029, 11030, 11031, 11142]);
   // The cutscene-only forms the recordings spawn (npc.akd_*_cutscene); names are the cache's.
   const CUTSCENE_TOMAS_ID = NpcIdentifiers.TOMAS_LAWRY_2; // 10928 akd_tomas_lawry_cutscene
@@ -468,7 +471,10 @@ module.exports = function registerAKingdomDividedQuest(api) {
   const UNLOCK_SOUND = 2419;
   const DOOR_SOUND = 54;
   const TEMPLE_DOOR_ID = 42459; // (1323,10080,0)
-  const LIZARD_EGG_OBJECT_IDS = new Set([42460, 42461, 42462]); // correct/center/corner
+  const CORRECT_LIZARD_EGGS_ID = 42460; // (1240,3616,0)
+  const LIZARD_EGG_OBJECT_IDS = new Set([CORRECT_LIZARD_EGGS_ID, 42461, 42462]); // correct/center/corner
+  const TAKE_EGG_SOUND = 2582;
+  const EGG_BRUTE_SOUND = 388;
   const LAB_DOORWAY_ID = 41872; // (3043,5894,0)
   const XAMPHUR_TABLE_ID = 42463; // (3031,5943,0)
   const XAMPHUR_TABLE_TILE = { x: 3031, y: 5943, z: 0 };
@@ -528,7 +534,6 @@ module.exports = function registerAKingdomDividedQuest(api) {
   const ASTEROS_MET_ATTRIBUTE = "quest.a_kingdom_divided.asteros-met";
   const RESPAWN_ATTRIBUTE = "quest.a_kingdom_divided.respawn";
   const FUNERAL_ATTRIBUTE = "quest.a_kingdom_divided.funeral";
-  const EGG_SEARCHED_ATTRIBUTE = "quest.a_kingdom_divided.egg-searched";
   const JORRA_TASK_ATTRIBUTE = "quest.a_kingdom_divided.jorra-task";
   const JORRA_DONE_ATTRIBUTE = "quest.a_kingdom_divided.jorra-assassin-dead";
   const HERBERT_ASKED_ATTRIBUTE = "quest.a_kingdom_divided.herbert-asked";
@@ -2857,7 +2862,6 @@ module.exports = function registerAKingdomDividedQuest(api) {
         return;
       case LIZARDMAN_BRUTE_QUEST_ID:
         removeNpc(killer, "egg-brute");
-        killer.sendMessage("The lizardman brute is dead. Search the egg pile again.");
         return;
       default:
         return;
@@ -3112,24 +3116,31 @@ module.exports = function registerAKingdomDividedQuest(api) {
     player.moveTo(new Location(...XAMPHUR_EXIT));
   }
 
-  function searchLizardEggs(player) {
+  /**
+   * One pile holds the egg, and its first search also draws a brute, who attacks a tick later. The others hold nothing
+   * (rsprox.com 2130b79ce0ba4d4b896e94f7ae2bd078 ticks 6681-6729; 9405d6837b8244138374f753124a1f84 ticks 7505-7512).
+   */
+  function searchLizardEggs(player, objectId) {
     const stage = stageOf(player);
     // A lost egg can be taken again until Kaht B'alam has given his key for it.
     const hasEgg = stage >= STAGE_EGG_TAKEN && amountOwned(player, LIZARDMAN_EGG_ITEM_ID) > 0;
-    if (stage < STAGE_EGG || stage >= STAGE_KEY || hasEgg) {
-      player.sendMessage("The eggs are unremarkable.");
+    if (objectId !== CORRECT_LIZARD_EGGS_ID || stage < STAGE_EGG || stage >= STAGE_KEY || hasEgg) {
+      player.sendMessage("You search the eggs, but find nothing of interest.");
       return;
     }
-    if (!countAttribute(player, EGG_SEARCHED_ATTRIBUTE)) {
-      player.setAttribute(EGG_SEARCHED_ATTRIBUTE, 1);
-      ensureNpc(player, "egg-brute", { id: LIZARDMAN_BRUTE_QUEST_ID, x: 1237, y: 3617, z: 0, wanderRadius: 0 });
-      player.sendMessage("You disturb a lizardman brute! It attacks.");
-      return;
-    }
-    if (give(player, LIZARDMAN_EGG_ITEM_ID, 1, "You find the correct egg.")) {
-      advance(player, STAGE_EGG_TAKEN);
-      player.sendMessage("Take the egg to Kaht B'alam.");
-    }
+    if (!give(player, LIZARDMAN_EGG_ITEM_ID, 1, "Among the eggs, you find one with a small symbol on the bottom. You take it.")) return;
+    player.getPacketSender().sendSoundEffect(TAKE_EGG_SOUND, 1, 0);
+    // Ours, not recorded: nobody minds a lost egg being taken again.
+    if (stage >= STAGE_EGG_TAKEN) return;
+    quest.setStage(player, STAGE_EGG_TAKEN);
+    player.sendMessage("A nearby lizardman doesn't take kindly to you stealing the egg.");
+    const tile = EGG_BRUTE_TILES[Math.floor(Math.random() * EGG_BRUTE_TILES.length)];
+    const brute = ensureNpc(player, "egg-brute", { id: LIZARDMAN_BRUTE_QUEST_ID, ...tile, wanderRadius: 0 });
+    if (!brute) return;
+    brute.forceChat("Hissss!");
+    brute.setPositionToFace(player.getLocation());
+    player.getPacketSender().sendSoundEffect(EGG_BRUTE_SOUND, 1, 0);
+    brute.getCombat().attack(player);
   }
 
   function searchXamphurTable(player) {
@@ -3162,7 +3173,7 @@ module.exports = function registerAKingdomDividedQuest(api) {
     }
     if (LIZARD_EGG_OBJECT_IDS.has(objectId)) {
       event.handled = true;
-      searchLizardEggs(player);
+      afterArrival(api.core, player, () => searchLizardEggs(player, objectId));
       return;
     }
     switch (objectId) {
@@ -3802,7 +3813,6 @@ module.exports = function registerAKingdomDividedQuest(api) {
   api.persistAttribute(TOMAS_MISLED_ATTRIBUTE);
   api.persistAttribute(HERBERT_ASKED_ATTRIBUTE);
   api.persistAttribute(KAHT_ASKED_ATTRIBUTE);
-  api.persistAttribute(EGG_SEARCHED_ATTRIBUTE);
   api.persistAttribute(JORRA_TASK_ATTRIBUTE);
   api.persistAttribute(JORRA_DONE_ATTRIBUTE);
   api.persistAttribute(FORTHOS_NOTE_ATTRIBUTE);

@@ -7,9 +7,8 @@ const h = require("./quest-capture-harness.cjs");
 
 h.key = "a_kingdom_divided";
 const RUINS = [1542, 3886, 0], ICE_CHUNKS = 11142, BY_MARTIN = [1541, 3894, 0], MARTIN = 10890, ASSASSIN = 10940;
-const EGGS = [1237, 3616, 0], EGG_PILE = [42462, [1237, 3617]];
+const EGGS = [1240, 3617, 0], EGG_PILE = [42460, [1240, 3616]];
 const COLD_KEY = 25804, EGG = 25809, NOTES = 25824;
-const SEARCHED = { "quest.a_kingdom_divided.egg-searched": 1 };
 
 before(() => h.setup([[1541, 3893], [1237, 3617]], { definitions: true }));
 after(h.teardown);
@@ -55,7 +54,7 @@ test("Martin draws the assassin out again after a logout", async (t) => {
 });
 
 test("a lost lizardman egg can be taken from the piles again", async (t) => {
-  const f = h.actor(t, { stage: 90, at: EGGS, attributes: SEARCHED });
+  const f = h.actor(t, { stage: 90, at: EGGS });
   await h.clickObject(f, ...EGG_PILE);
   assert.equal(count(f, EGG), 1);
   assert.equal(h.stage(f), 90);
@@ -64,7 +63,7 @@ test("a lost lizardman egg can be taken from the piles again", async (t) => {
 });
 
 test("a banked lizardman egg is not given twice", async (t) => {
-  const f = h.actor(t, { stage: 90, at: EGGS, attributes: SEARCHED });
+  const f = h.actor(t, { stage: 90, at: EGGS });
   bank(f, EGG);
   await h.clickObject(f, ...EGG_PILE);
   assert.equal(count(f, EGG), 0);
