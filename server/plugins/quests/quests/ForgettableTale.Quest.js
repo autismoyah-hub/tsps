@@ -78,6 +78,7 @@ module.exports = function registerForgettableTaleQuest(api) {
   const taleScene = require("../forgettabletale/Tale.ForgettableTale");
   const createPatch = require("../forgettabletale/Patch.ForgettableTale");
   const { talkMaySetOff } = require("../../world/LastClick");
+  const { staying } = require("../../world/Landing");
 
   const PAGE = "Forgettable Tale...";
 
@@ -1400,7 +1401,9 @@ const DEEPER_VARIANT = "exploring-the-closed-tunnel-room-4-entering-the-next-roo
     player.performAnimation(new Animation(TOAST.PLAYER_SEQ, TOAST.DELAY));
     npc?.performAnimation(new Animation(TOAST.GAUSS_SEQ, TOAST.DELAY));
     player.getPacketSender().sendSoundEffect(TOAST.SOUND, 1, TOAST.DELAY, 1);
-    event.wait = (resume) => Talks.later(event, TOAST.TICKS, resume);
+    // They have drunk to it: a window, a step or an item used meanwhile ends the talk, not the gift. A death or a teleport does.
+    const there = staying(player), gift = () => player.isRegistered() && there() && addSeed(player, SEED_GAUSS);
+    event.wait = (resume) => Talks.later(event, TOAST.TICKS, resume, gift);
   }
 
   /** The rest of his tale, for a player who has given him the stout and left before its end (ours). */

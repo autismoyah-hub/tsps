@@ -184,6 +184,23 @@ test("the toast is drunk once, and its seed given once: a second Continue in the
   });
 });
 
+test("the toast's seed comes also when a window, a prompt, a step or another chat ends the talk in it", async () => {
+  const ways = { "a step": CLICKS["a one-tile walk"], "another chat": (f) => X.replaceTalk(f) };
+  for (const [kind, [open]] of Object.entries(X.WINDOWS)) ways[kind] = open;
+  for (const [out, act] of Object.entries(ways)) for (const when of [0, 1, 2]) await each(async (t) => {
+    const f = actor(t, { stage: 3, tile: [2913, 10221, 0], items: () => [I.BEER_GLASS], attributes: { seeds: 1 } });
+    await h.talk(f, h.spawn(f, N.GAUSS, [2914, 10221, 0]));
+    await until(f, "Hurrah for the human!");
+    await h.continueLine(f);
+    await h.continueLine(f);
+    await reply(f);
+    tick(f, when);
+    await act(f);
+    tick(f, 6);
+    assert.deepEqual([f.player.getInventory().getAmount(I.KELDA_SEED), f.player.getAttribute(KEY + "seeds")], [1, 5], `${out}, ${when} ticks in`);
+  });
+});
+
 test("the tale comes in three glimpses, and goes on with a Continue (A t5950-5995, B t14829-14874, C t228-273)", async (t) => {
   const f = await tellTale(t);
   await reply(f);

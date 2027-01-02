@@ -168,11 +168,12 @@ module.exports = function createTalks(api, page) {
     end(event.player, active.get(event.player));
   }
 
-  /** Runs `next` in `ticks` if the talk of `event` still goes on then. */
-  function later({ player }, ticks, next) {
+  /** Runs `next` in `ticks` if the talk of `event` still goes on then, and `otherwise` if not. */
+  function later({ player }, ticks, next, otherwise = null) {
     const talk = active.get(player);
     TaskManager.submit(new CountdownTask({}, ticks, () => {
       if (!talk || (active.get(player) === talk && !over(player, talk))) next();
+      else otherwise?.();
     }));
   }
 
