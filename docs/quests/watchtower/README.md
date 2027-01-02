@@ -118,8 +118,15 @@ the skavid words and the paid gate are server-side, as live keeps them (no varbi
 - **The battlement guards** (2440-2458): their first talk sets 3120; next time the gift talk, "You offer
   the guard a rock cake." in a box and the cake taken with "Well, well, look at this...". After the cake
   their first talk again (6252).
-- **The battlement** (2465-2467): two ticks after arriving, the move over (30/90 cycles) with seq 839 and
-  sound 2453; back the same way for free (6241-6248).
+- **The battlement** (2465-2467): two ticks after the player's last step, and at once for one who was standing, the move
+  over (30/90 cycles) with seq 839 and sound 2453; back the same way for free (6241-6248). Until the guards have their
+  cake the wall answers "A nearby guard calls you over." on those ticks: the player walks to the nearer guard, who talks as
+  they get there. Once the cake is given and his last line continued, the player goes back to (2506,3011) and climbs over by
+  themselves. `Battlement.Watchtower.js`; five normal-world recordings on rsprox.com, revision 243:
+  c526cb2390354bd5854b3d1e4a3718ce (t6579-6633, back t6811-6813), 950ecc9a156649e2a304a68641c635e9 (t17235-17278),
+  34f6e1d09bac451abee0e0fa56a32c06 (t2021-2039), ff8c0d43d434436d80cd6e16bd4dec33 (t1890-1909) and
+  4949afde480443119f8ff0991f42f31e (t420-426). Ours: a step, a teleport or an open window on the way ends it.
+  `watchtower-battlement-guards.test.cjs` plays them.
 - **The gap** (2507-2543): the bridge guard's (4372) talk; paid, "You daringly jump across the chasm.", 20
   coins, 5 Agility XP, seq 5355 and sound 2461 with a 45-cycle move to (2530,3029), then "Phew! I just
   made it."; back to (2531,3026) free with "I'm glad that was easier on the way back!". After the quest the

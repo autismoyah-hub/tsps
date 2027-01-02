@@ -633,6 +633,7 @@ module.exports = function registerWatchtowerQuest(api) {
         take(player, ITEMS.ROCK_CAKE);
         state.setBit(player, BITS.MARKET_GIVEN);
       };
+      request.after = () => battlement.afterCake(player);
       return;
     }
     if (starts(request, LINE.RIDDLE) && stage(player) === STAGES.GUTANOTH) {
@@ -1267,32 +1268,13 @@ module.exports = function registerWatchtowerQuest(api) {
     return true;
   }
 
-  /**
-   * The battlement: from outside only once the guards have their cake; the climb two ticks after
-   * arriving, seq 839 and sound 2453 with the move (t2465-2467, back at t6241-6248).
-   */
-  function climbBattlement(event) {
-    const { player, object } = event;
-    const at = object?.getLocation?.();
-    if (!at || at.getX() !== 2507 || at.getZ() !== 0) return false;
-    if (ObstacleRunner.isBusy(player)) return true;
-    const from = player.getLocation();
-    const fromWest = from.getX() < 2507;
+  /** The battlement and the guards' call (watchtower/Battlement.Watchtower.js). */
+  const battlement = require("../watchtower/Battlement.Watchtower")({
+    core, ObstacleRunner, later, sound, anim: SEQ.BATTLEMENT, climbSound: SOUND.CLIMB_WALL, talk: talkBattlementGuard,
+    guardId: NPCS.BATTLEMENT_GUARD,
     // After the quest "a rock cake and a death rune are no longer necessary" (Wiki, Skavid map).
-    if (fromWest && !complete(player) && !state.hasBit(player, BITS.MARKET_GIVEN)) {
-      const guard = nearestNpc(player, (npc) => npc.getId() === NPCS.BATTLEMENT_GUARD, 8);
-      return talkBattlementGuard({ player, npc: guard });
-    }
-    const y = Math.min(3012, Math.max(3011, from.getY()));
-    const start = [fromWest ? 2506 : 2508, y];
-    const end = [fromWest ? 2508 : 2506, y];
-    ObstacleRunner.run({ player, object }, [
-      { walk: [start], arrive: true }, { wait: 2 },
-      { move: end, anim: SEQ.BATTLEMENT, delay: 30, speed: [30, 90], dir: fromWest ? "east" : "west", ticks: 2 },
-    ]);
-    later(player, 2, () => sound(player, SOUND.CLIMB_WALL));
-    return true;
-  }
+    mayPass: (player) => complete(player) || state.hasBit(player, BITS.MARKET_GIVEN),
+  });
 
   /** The gap: the toll guard's talk north (t2507-2521); back south free (t2525). */
   function jumpGap(event) {
@@ -1780,7 +1762,7 @@ module.exports = function registerWatchtowerQuest(api) {
     const { player, objectId } = event;
     if (!player) return;
     const done = (result) => { if (result) event.handled = true; };
-    if (objectId === LOCS.BATTLEMENT) return done(climbBattlement(event));
+    if (objectId === LOCS.BATTLEMENT) return done(battlement.click(event));
     if (objectId === LOCS.GAP_NORTH || objectId === LOCS.GAP_SOUTH) return done(jumpGap(event));
     if (objectId === LOCS.ROPE_SWING_BACK && (event.option === "Swing-on" || event.clickType === 1)) return crossGrewRiver(event, false);
     if (LOCS.BUSHES.has(objectId)) return done(searchBush(event));

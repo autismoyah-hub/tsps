@@ -1,7 +1,7 @@
 // Run from server/: node --test tests/player-sdk-walk-battlement.test.cjs
 //
 // Watchtower: from Gu'Tanoth's market the way to the broken bridge is over the Battlement (2832) at 2507,3011-3012, once the ogre
-// guards beside it have their rock cake (Watchtower.Quest climbBattlement). The planner had no row for it, so a player who had
+// guards beside it have their rock cake (Battlement.Watchtower). The planner had no row for it, so a player who had
 // left the city found no route back to the bridge.
 "use strict";
 const assert = require("node:assert/strict");

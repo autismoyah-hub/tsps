@@ -1,0 +1,80 @@
+{
+  "item": "Quests/Watchtower",
+  "note": "2027-01-02: The battlement guards. Without the rock cake given, the wall answers \"A nearby guard calls you over.\" and the player walks to the nearer guard, who talks as they get there; with the cake given the player goes back and climbs over by themselves. The wall answers two ticks after the player's last step, and at once to one who was standing. Verified by server/tests/watchtower-battlement-guards.test.cjs. Task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/quests/watchtower/Battlement.Watchtower.js",
+    "server/tests/watchtower-battlement-guards.test.cjs"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "rsprox.com:c526cb2390354bd5854b3d1e4a3718ce",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-14",
+            "worldActivity": "normal world 329",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t6579-6633: the call at the battlement, the walk to the guard, the cake, the walk back and the climb; t6811-6813: the climb back."
+            ]
+          },
+          {
+            "id": "rsprox.com:950ecc9a156649e2a304a68641c635e9",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-30",
+            "worldActivity": "normal world 407",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t17235-17278: the same, the wall clicked on the way to it."
+            ]
+          },
+          {
+            "id": "rsprox.com:34f6e1d09bac451abee0e0fa56a32c06",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-12",
+            "worldActivity": "normal world 358",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t2021-2039: the call with the cake in the pack, the walk back and the climb."
+            ]
+          },
+          {
+            "id": "rsprox.com:ff8c0d43d434436d80cd6e16bd4dec33",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-16",
+            "worldActivity": "normal world 457",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t1890-1909: the call with the cake in the pack, the walk back and the climb."
+            ]
+          },
+          {
+            "id": "rsprox.com:4949afde480443119f8ff0991f42f31e",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-21",
+            "worldActivity": "normal world 404",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t420-426: the climb in the tick of the click by a player who was standing."
+            ]
+          }
+        ],
+        "notes": "The guards' own wandering is the server's.",
+        "uncovered": [
+          "The battlement guards' lava push after \"Okay, okay, I'm going.\" and their line after the cake: no public recording shows them."
+        ],
+        "removeUncovered": [
+          "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+        ]
+      }
+    ]
+  }
+}
