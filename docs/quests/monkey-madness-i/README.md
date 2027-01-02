@@ -53,7 +53,7 @@ world 514), starts at chapter 2 and has the same from the Minder to the scene at
   He never did. **Inferred:** he also nods at the fourth when the player comes back without a monkey, a talk no recording has.
   Everyone near sees him nod: all three get it in the zone's update, not as a message to the talker.
 - Kruk's gate opens, with its sound, on the tick his line closes (A 7767, B 8183); it was a tick later. The first step is
-  still a tick later than live's. The player walks two tiles past the gate, to 2721,2768 (A 7769, B 8185, C 9071, and after the
+  taken on that tick, as in live. The player walks two tiles past the gate, to 2721,2768 (A 7769, B 8185, C 9071, and after the
   quest 545344dee44043a1aa9cb3153306871d 610) or to 2721,2764 the other way (rsprox.net 1440, 7093); it was one.
 
 Left as it was, because the recordings differ: the Minder lets the player out on 2612,3284 in A (7350), on 2609,3280 in B

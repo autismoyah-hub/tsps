@@ -92,7 +92,7 @@
         "uncovered": [
           "The Minder's release lands on 2612,3284 in 317dacf4 (t7350), 2609,3280 in c083e0bc (t7757) and 2603,3275 in 3f908fd3 (t8618); ours is the first. The screen comes back 4, 8 and 1 ticks after Kruk's landing, each time as the client reports its map built; ours takes a fixed 4.",
           "Awowogei's nod at \"Have you brought with you a captive?\" when the player has no monkey: no recording has that talk.",
-          "The first step through Kruk's gate comes a tick after the gate opens; live's comes with it."
+          "Southward through Kruk's gate live's leaves swing onto row 2765 (rsprox.net 1440 tick 7091, revision 224); ours open onto row 2766 both ways."
         ]
       }
     ]
