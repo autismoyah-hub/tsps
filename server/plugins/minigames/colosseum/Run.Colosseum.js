@@ -878,7 +878,8 @@ class ColosseumRun {
         if (!died(player)) restoreStats(player);
         if (!carried) return;
         player.moveTo(Shared.loc(Shared.LOBBY_RETURN));
-        Shared.sound(player, Shared.SOUND.MODIFIER_GLORY);
+        // Our recording of a win (R1) plays it on the way out; a claimed run has none (rsprox.net 1227 t1025-1031).
+        if (this.loot.victoryLoot) Shared.sound(player, Shared.SOUND.MODIFIER_GLORY);
         if (!Shared.ownSong(player)) player.getSession?.()?.setCurrentMusicTrack?.(song);
       }, { back() {
         // Capture, two ticks after the teleport: a song of the lobby's area (R1 5407: 811; rsprox.net 1227 t1029: 787)

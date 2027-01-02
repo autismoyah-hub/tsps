@@ -1,8 +1,9 @@
 {
   "item": "Minigames/Fortis Colosseum",
-  "note": "2027-01-01, branch review/fortis-colosseum-r2: a visit follows the normal-world recordings rsprox.net 1227, 1242 and 4108. The trips to and from the lobby bring the screen back two ticks after the teleport, with the minimap hidden and busy set on the way; the arena's teleport comes a tick later, and the lobby's song stops with the answer. Between waves an item on the floor can be taken through the modifier screen, with the choice warning each time. A claimed chest announces its valuable loot a tick after it opens. The Minimus beside the chest is walked up to, and leaving lands on (1801,9506). Turning the tunnel's warning off is sent to the client (9993). Verified by server/tests/colosseum-visit.test.cjs and server/tests/colosseum.test.cjs, not in a client. Task statuses unchanged.",
+  "note": "2027-01-01, branch review/fortis-colosseum-r2: a visit follows the normal-world recordings rsprox.net 1227, 1242 and 4108. The trips to and from the lobby bring the screen back two ticks after the teleport, with the minimap hidden and busy set on the way; the arena's teleport comes a tick later, and the lobby's song stops with the answer. Between waves an item on the floor can be taken through the modifier screen, with the choice warning for each item taken. A trip begun during another takes over from it, and who has died or been moved in the fade is not carried. The lobby's song is sent as the screen returns. A claimed chest announces its valuable loot a tick after it opens. The Minimus beside the chest is walked up to, and leaving lands on (1801,9506). Turning the tunnel's warning off is sent to the client (9993). Verified by server/tests/colosseum-visit.test.cjs, server/tests/colosseum-visit-second.test.cjs and server/tests/colosseum.test.cjs, not in a client. Task statuses unchanged.",
   "implementedIn": [
     "server/tests/colosseum-visit.test.cjs",
+    "server/tests/colosseum-visit-second.test.cjs",
     "server/tests/colosseum.test.cjs"
   ],
   "parity": {
@@ -19,7 +20,7 @@
             "worldActivity": "normal world",
             "qualifiesForTargetMode": true,
             "covered": [
-              "t254-260, down to the lobby: out and busy +0, minimap hidden +1, teleport +2, screen, minimap and busy back +4, fade closed +6.",
+              "t254-260, down to the lobby: busy -1, out +0, minimap hidden +1, teleport +2, screen, minimap and busy back +4, fade closed +6.",
               "t329-339, into the arena: silence (147) with the answer, teleport +3, screen and minimap back +4, busy to +10."
             ],
             "excerptRef": "https://rsprox.net/download/1227"
@@ -53,7 +54,7 @@
             "id": "660",
             "visibility": "public",
             "revision": 229,
-            "captureDate": null,
+            "captureDate": "2025-03-20",
             "worldActivity": "normal world",
             "qualifiesForTargetMode": true,
             "covered": [
@@ -65,7 +66,7 @@
             "id": "1695",
             "visibility": "public",
             "revision": 226,
-            "captureDate": null,
+            "captureDate": "2024-10-30",
             "worldActivity": "normal world",
             "qualifiesForTargetMode": true,
             "covered": [
@@ -185,11 +186,11 @@
             ]
           }
         ],
-        "notes": "Trips and the tunnel's warning measured on main and here. Live fades in when the client has built the map, at +3 to +7 in the 20 lobby trips read and mostly at +4; ours always takes +4.",
+        "notes": "Trips and the tunnel's warning measured on main and here. Live fades in when the client has built the map, at +3 to +7 in the 29 lobby trips read and mostly at +4; ours always takes +4. The song already playing is sent four times as the screen returns, read in ten lobby trips (rsprox.net 1227, 1242, 660, 1695 and 4108).",
         "uncovered": [
           "The fade stays open after the trip on main; that is a separate change.",
           "Busy while the tunnel's and Minimus's own menus are up is not sent.",
-          "Live changes the song on the lobby trips as the screen returns (+4); ours with the teleport (+2)."
+          "A second trip begun during one, and a death or a teleport in the fade: no recording found."
         ]
       },
       {
@@ -211,7 +212,7 @@
         ],
         "notes": "Items taken between waves follow the recording.",
         "uncovered": [
-          "A take from another tile between waves, one before wave 1 and one by Telekinetic Grab: no recording found."
+          "A take from another tile between waves, one before wave 1, one by Telekinetic Grab, one a full pack refuses and one into a worn quiver: no recording found. Ours warns for whatever is taken between waves, and only then."
         ]
       },
       {
@@ -238,7 +239,7 @@
             "worldActivity": "Leagues VI",
             "qualifiesForTargetMode": false,
             "covered": [
-              "Corroboration only: four claimed chests with the same lines and busy a tick after opening."
+              "Corroboration only: one claimed chest and three wins' chests, with busy a tick after opening and the same line that points the chest out. It has no valuable drop line."
             ],
             "excerptRef": "https://rsprox.net/download/1239"
           }
@@ -260,7 +261,7 @@
             "worldActivity": "normal world",
             "qualifiesForTargetMode": true,
             "covered": [
-              "t1021-1031: Leave on the Minimus beside the chest walks the player to (1829,3103) first, then asks; Yes is a trip to (1801,9506) with the teleport at +2 and the screen, the minimap and the song at +4."
+              "t1021-1031: Leave on the Minimus beside the chest walks the player to (1829,3103) first, then asks; Yes is a trip to (1801,9506) with the teleport at +2 and the screen, the minimap and the song (787, one of the area's two) at +4."
             ],
             "excerptRef": "https://rsprox.net/download/1227"
           }
@@ -268,8 +269,7 @@
         "notes": "Leaving through the Minimus beside the chest follows 1227.",
         "uncovered": [
           "Whether live spreads the landing over several tiles: only Leagues VI recordings show others (1801-1803,9506-9507).",
-          "The song on the way out is 787 in 1227 and 811 in our own recording; ours is always 811.",
-          "Sound 8014 on leaving is not in 1227; ours plays it, from our own recording of a win."
+          "Sound 8014 on leaving is not in 1227, a claimed run, and not played there; after a win it is, from our own recording."
         ]
       }
     ]

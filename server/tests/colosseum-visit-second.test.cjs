@@ -15,7 +15,6 @@ const { PluginManager: PM } = require("../dist/plugins/PluginManager");
 const { ClientConnection } = require("../dist/net/NetworkBuilder");
 const { World } = require("../dist/game/World");
 const { GameEngine } = require("../dist/game/GameEngine");
-const { GameConstants } = require("../dist/game/GameConstants");
 const { NpcDefinitionLoader } = require("../dist/game/definition/loader/impl/NpcDefinitionLoader");
 const Shared = require("../plugins/minigames/colosseum/Shared.Colosseum");
 const Run = require("../plugins/minigames/colosseum/Run.Colosseum");
@@ -168,6 +167,50 @@ test("between waves arrows that go into the worn quiver bring the choice warning
   assert.equal(warnings(c), 1);
 });
 
+/** A server stop that is called off at its last step: who was dying has respawned, and the world goes on. */
+async function stopCalledOff(t) {
+  const exit = t.mock.method(process, "exit", () => {});
+  const objects = t.mock.method(core.ObjectManager, "removePluginObjects", () => 0);
+  const npcs = t.mock.method(PM, "removeUnownedPluginNpcs", () => 0);
+  // The stop reports being called off as an error, which clean-hook-log would count against the test.
+  const report = console.error;
+  const quiet = t.mock.method(console, "error", (...args) => { if (!String(args[0]).includes("shutdown cancelled")) report(...args); });
+  await Server.gracefulShutdown("test", "exit", { afterPersist() { throw Object.assign(new Error("called off"), { planned: true }); } });
+  assert.equal(exit.mock.callCount(), 0, "the stop was called off");
+  for (const mocked of [exit, objects, npcs, quiet]) mocked.mock.restore();
+}
+for (const [trip, from, object] of [
+  ["down to the lobby", CITY, [50749, 1796, 3106]],
+  ["up to the city", LOBBY, [50750, 1796, 9506]],
+  ["into the arena", [1808, 9506], [50751, 1810, 9506]],
+]) test(`${trip}: who dies in the fade and has respawned by a server stop called off is not carried on`, async (t) => {
+  const c = await enter(t, from);
+  c.player.setAttribute("gravestones:met-death", true); // a first death goes to Death's Office
+  c.player.setAttribute(Shared.ATTR.NO_WARNING, true);
+  await c.object(...object);
+  await c.until(() => c.log.some(([what]) => what === "out"), "the fade");
+  c.player.setHitpoints(0);
+  c.player.appendDeath();
+  await c.ticks(1);
+  await stopCalledOff(t);
+  const respawn = c.tile();
+  assert.ok(c.player.getHitpoints() > 0 && ![CITY, LOBBY, ARENA].some((at) => String(at) === String(respawn)), `respawned at ${respawn}`);
+  await c.ticks(14);
+  assert.deepEqual([c.tile(), Run.runOf(c.player) == null, c.sender.getVarbit(BUSY), c.sender.getVarbit(MINIMAP)], [respawn, true, 0, 0]);
+});
+
+// Live sends the area's song as the screen returns, +4, also when it was playing already: rsprox.net 1227 t258, 1242 t113, 660 t203 and t296, 1695 t1622 and t1727.
+for (const [trip, from, object] of [["down to the lobby", CITY, [50749, 1796, 3106]], ["up to the city", LOBBY, [50750, 1796, 9506]]]) {
+  test(`${trip}: the area's song is sent as the screen returns`, async (t) => {
+    const c = await enter(t, from);
+    await c.object(...object);
+    await c.ticks(10);
+    const songs = c.trip().filter((row) => row.startsWith("song "));
+    assert.ok(songs.length > 0, `no song: ${c.trip()}`);
+    assert.deepEqual(songs.filter((row) => !row.endsWith(" +4")), [], `${c.trip()}`);
+  });
+}
+
 /** The fade out of each trip is a click of its own: the entrance, the stairs, or the tunnel with its warning turned off. */
 const DOWN = [50749, 1796, 3106], UP = [50750, 1796, 9506], TUNNEL = [50751, 1810, 9506];
 const screen = (c) => c.log.findLast(([what]) => what === "in" || what === "out")[0];
@@ -241,15 +284,6 @@ test("a lobby trip and the way into the arena begun on any tick of each other: t
   }
 });
 
-/** A server stop whose saves fail: it is called off, who was dying has respawned, and the world goes on. */
-async function stopCalledOff(t) {
-  const exit = t.mock.method(process, "exit", () => {}), error = t.mock.method(console, "error", () => {});
-  const refused = t.mock.method(GameConstants.PLAYER_PERSISTENCE, "refusedAtShutdown", () => Promise.reject(new Error("write failed")));
-  await Server.gracefulShutdown("test");
-  assert.equal(exit.mock.callCount(), 0);
-  for (const mocked of [exit, error, refused]) mocked.mock.restore();
-}
-
 for (const [name, from, begin, ticks] of [
   ["down", CITY, (c) => Lobby.goDown({ player: c.player }), 2],
   ["up", LOBBY, (c) => Lobby.goUp({ player: c.player, objectId: UP[0] }), 2],
@@ -306,4 +340,16 @@ test("between waves an item taken by Telekinetic Grab brings the choice warning 
   const next = core.World.getItems().find((one) => one.getItem().getId() === MANTA_RAY);
   assert.equal(core.ItemOnGroundManager.transferToInventory(c.player, next, "telegrab"), 0);
   assert.equal(warnings(c), 1);
+});
+
+test("the way out plays its sound (8014) after a win only, as the player lands", async (t) => {
+  for (const won of [true, false]) {
+    const c = await enter(t, LOBBY), run = Run.start(c.player), sounds = [];
+    await c.ticks(12);
+    if (won) run.loot.victoryLoot = [];
+    t.mock.method(c.sender, "sendSound", function (id) { if (id === 8014) sounds.push(String(c.tile())); return this; });
+    run.end("left");
+    await c.ticks(8);
+    assert.deepEqual(sounds, won ? ["1801,9506"] : []);
+  }
 });

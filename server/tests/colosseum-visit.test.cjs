@@ -224,8 +224,10 @@ test("the claimed chest: its loot's lines and busy a tick after it opens, and ou
   assert.equal(c.sender.getVarbit(BUSY), 0);
   assert.notEqual(c.sender.getChatboxGroupId(), 219);
   c.log.length = 0;
+  const sounds = t.mock.method(c.sender, "sendSound");
   await c.choose(1);
   assert.deepEqual(c.tile(), [1829, 3103]);
   await c.ticks(8);
   assertTrip(c, [1801, 9506], 3);
+  assert.deepEqual(sounds.mock.calls.filter(({ arguments: [id] }) => id === 8014), [], "a win's sound");
 });

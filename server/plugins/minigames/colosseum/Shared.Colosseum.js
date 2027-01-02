@@ -404,7 +404,7 @@ function fadeMove(player, land, { moveTicks = MOVE_TICKS, back = () => {} } = {}
   sender.sendVarbit(VARBIT.BUSY, 1);
   const writes = sender.getBusyWrites();
   fade(player, true);
-  later(player, 1, () => { if (newest()) sender.sendVarbit(MINIMAP_STATE_VARBIT, 2); });
+  later(player, 1, () => sender.sendVarbit(MINIMAP_STATE_VARBIT, 2));
   later(player, moveTicks, () => {
     const carried = newest() && there();
     land(carried);

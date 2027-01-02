@@ -25,7 +25,7 @@ function ownRun(event) {
 
 /**
  * Between waves Minimus answers from anywhere in the arena: no walking up to him (as live). The one beside the
- * chest is walked up to (rsprox.net 1227 t1021-1022, a normal world: two tiles at a run, the question on arrival).
+ * chest is walked up to (rsprox.net 1227 t1021-1022, a normal world: two ticks at a run, the question on arrival).
  */
 const MINIMUS_REACH = 64;
 
