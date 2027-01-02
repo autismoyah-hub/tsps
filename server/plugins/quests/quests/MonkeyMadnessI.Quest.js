@@ -92,6 +92,7 @@ module.exports = function registerMonkeyMadnessIQuest(api) {
     CountdownTask,
     DialogueChainBuilder,
     Equipment,
+    GameObject,
     HitDamage,
     HitMask,
     Item,
@@ -213,6 +214,7 @@ module.exports = function registerMonkeyMadnessIQuest(api) {
   // 5264 is the matching "Awowogei" NPC definition, used as the chathead.
   const AWOWOGEI_OBJECT_ID = ObjectIdentifiers.AWOWOGEI; // 4771
   const AWOWOGEI_CHATHEAD_ID = NpcIdentifiers.AWOWOGEI_3; // 5264
+  const AWOWOGEI_THRONE = new GameObject(AWOWOGEI_OBJECT_ID, new Location(2802, 2765, 0), 10, 0, null);
 
   // The wiki's requirement list: The Grand Tree and Tree Gnome Village must be
   // finished before Narnode asks for help. The quest has no skill requirement.
@@ -483,6 +485,18 @@ module.exports = function registerMonkeyMadnessIQuest(api) {
   const MINDER_INTRODUCED_LINE = "Yes, you wouldn't have.";
   const MINDER_LAST_LINE = "I must be imagining things ... monkeys can't talk.";
   const AWOWOGEI_MET_ATTRIBUTE = "quest.monkey_madness_i.awowogei-met";
+  /**
+   * The lines at which Awowogei nods on his throne. rsprox.com 317dacf489ae4a2db13f59e894d3a491 ticks 8100, 8125, 8167,
+   * 8184, 8193; c083e0bca0444119b7e065a14d8b64d3 and 3f908fd3c76e4d478418e3a62a74bd61 nod at the same five and no other.
+   */
+  const NOD_LINES = new Set([
+    "Greetings, visitor. What brings you to my island?",
+    "What is your opinion, Murowoi?",
+    "This is for you to decide, visitor.",
+    "Have you brought with you a captive?",
+    "Well done!",
+  ]);
+  const NOD_ANIMATION = 1398; // m_monkey_ape_ruler_nod
   const MONKEY_DELIVERED_ATTRIBUTE = "quest.monkey_madness_i.monkey-delivered";
   const TRAINING_CLAIMED_ATTRIBUTE = "quest.monkey_madness_i.training-claimed";
 
@@ -1640,6 +1654,9 @@ module.exports = function registerMonkeyMadnessIQuest(api) {
     if (effect) progress.afterLine(event, () => effect.run(player, event));
     progress.line(event);
     if (MONKEY_MINDER_IDS.has(npcId)) handleMinderLine(event);
+    if (npcId === AWOWOGEI_CHATHEAD_ID && NOD_LINES.has(text)) {
+      event.before = () => player.getPacketSender().sendObjectAnimation(AWOWOGEI_THRONE, new Animation(NOD_ANIMATION));
+    }
     if (ZOOKNOCK_IDS.has(npcId) && text.endsWith(AMULET_SPELL_LINE_END)) {
       event.pauseTicks = spell.ticks;
       progress.afterLine(event, () => spell.begin(player, event.npc, giveEnchantedBar));
