@@ -8,6 +8,8 @@ const assert = require("node:assert/strict");
 const { before, after, test } = require("node:test");
 const h = require("./quest-capture-harness.cjs");
 const STATE = require("../plugins/quests/ghostsahoy/State.GhostsAhoy");
+const { Server } = require("../dist/Server");
+const { PlayerSave } = require("../dist/game/entity/impl/player/persistence/PlayerSave");
 
 const DEFAULT_HEAD = 589, SCROLL = 153, MESSAGE_BOX = 229;
 const TEMPLE = [3658, 3517, 0], TOWN = [3679, 3511, 0], KEY = 4272, KEY_TICKS = 200;
@@ -101,26 +103,83 @@ test("two Continues of the key's box in one tick drop one key", async (t) => {
   assert.equal(onFloor(f, KEY).length, 1);
 });
 
-/** Ways to leave a box: none may cost the player the key, which Necrovarus drops once. */
+/** The player of a save as the next login has them, where they left. */
+function loggedIn(t, f, save) {
+  const at = f.player.getLocation(), g = h.actor(t, { at: [at.getX(), at.getY(), at.getZ()], done: [] });
+  save.applyToPlayer(g.player);
+  h.PM.emitPlayerLogin({ player: g.player, username: g.player.getUsername() });
+  h.ticks(g, 2);
+  return g;
+}
+
+/** The server's own stop, up to the save of every player; `calledOff`: it fails after that and the world goes on. Gives the save. */
+async function serverStop(t, f, { calledOff = false } = {}) {
+  let save;
+  const { error } = console;
+  console.error = (...args) => { if (!String(args[0]).startsWith("[shutdown] afterPersist hook failed")) error(...args); };
+  const exit = t.mock.method(process, "exit", () => {});
+  t.mock.method(core.ObjectManager, "removePluginObjects", () => 0);
+  t.mock.method(h.PM, "removeUnownedPluginNpcs", () => 0);
+  try {
+    await Server.gracefulShutdown("test", "exit", { afterPersist() { save = PlayerSave.fromPlayer(f.player); if (calledOff) throw new Error("called off"); } });
+    assert.equal(exit.mock.callCount(), calledOff ? 0 : 1);
+  } finally {
+    console.error = error;
+    Server.shuttingDown = false;
+    require("../dist/game/GameConstants").GameConstants.PLAYER_PERSISTENCE.resumeSaves();
+    t.mock.restoreAll();
+  }
+  return save;
+}
+
+/** Ways to leave a box, each giving whom to play on with: none may cost the player the key, which Necrovarus drops once. */
 const LEAVE = {
-  "walking off": (f) => f.connection.dispatch([{ type: "move", worldX: f.player.getLocation().getX(), worldY: f.player.getLocation().getY() - 1, modifierFlags: 0, run: false }]),
-  "a teleport": (f) => { f.player.moveTo(new core.Location(3222, 3218, 0)); f.player.getPacketSender().sendInterfaceRemoval(); },
-  "a logout": (f) => h.PM.emitPlayerLogout({ player: f.player, username: f.player.getUsername() }),
+  "walking off": async (t, f) => {
+    await f.connection.dispatch([{ type: "move", worldX: f.player.getLocation().getX(), worldY: f.player.getLocation().getY() - 1, modifierFlags: 0, run: false }]);
+    return f;
+  },
+  "a teleport": async (t, f) => {
+    f.player.moveTo(new core.Location(3222, 3218, 0));
+    f.player.getPacketSender().sendInterfaceRemoval();
+    return f;
+  },
+  "a logout": async (t, f) => {
+    f.player.onLogout();
+    return loggedIn(t, f, PlayerSave.fromPlayer(f.player));
+  },
+  "a server stop": async (t, f) => loggedIn(t, f, await serverStop(t, f)),
 };
-for (const box of [ASHES_BOX, KEY_BOX]) for (const [how, leave] of Object.entries(LEAVE)) {
-  test(`${how} at "${box}" leaves one bone key`, async (t) => {
-    const f = await petition(t, box);
-    await leave(f);
-    h.ticks(f, 3);
-    assert.equal(onFloor(f, KEY).length + count(f, KEY), 1);
-    if (how === "a logout") assert.equal(count(f, KEY), 1, "in the pack, which is saved");
+const keys = (...players) => players.reduce((sum, f) => sum + onFloor(f, KEY).length + count(f, KEY), 0);
+
+for (const box of [ASHES_BOX, KEY_BOX]) for (const full of [false, true]) {
+  const pack = full ? " with a full pack" : "";
+  for (const [how, leave] of Object.entries(LEAVE)) test(`${how} at "${box}"${pack} leaves one bone key`, async (t) => {
+    const f = await petition(t, box, { full }), g = await leave(t, f);
+    h.ticks(g, 3);
+    assert.equal(keys(...new Set([f, g])) - (f === g ? 0 : count(f, KEY)), 1);
+    if (f === g) return;
+    assert.equal(count(g, KEY), full ? 0 : 1, "in the pack when it has room");
+    // The next logout has nothing left to give.
+    g.player.onLogout();
+    assert.equal(count(loggedIn(t, g, PlayerSave.fromPlayer(g.player)), KEY), full ? 0 : 1);
+  });
+
+  test(`a server stop called off at "${box}"${pack} leaves one bone key, and its save has it too`, async (t) => {
+    const f = await petition(t, box, { full }), save = await serverStop(t, f, { calledOff: true });
+    assert.ok(h.shown(f).text.includes(box), "the box still stands");
+    for (let i = 0; i < 3 && h.shown(f); i++) await h.continueLine(f);
+    assert.equal(h.shown(f), null);
+    assert.equal(keys(f), 1);
+    assert.equal(count(f, KEY), full ? 0 : 1);
+    f.player.onLogout();
+    assert.equal(count(loggedIn(t, f, PlayerSave.fromPlayer(f.player)), KEY), full ? 0 : 1, "nothing more at the next login");
+    assert.equal(keys(loggedIn(t, f, save)), 1);
   });
 }
 
-test("a logout at the key's box with a full pack leaves the key on the floor", async (t) => {
-  const f = await petition(t, KEY_BOX, { full: true });
-  LEAVE["a logout"](f);
-  assert.equal(onFloor(f, KEY).length, 1);
+test("a save in the middle of Necrovarus's boxes, with no logout after it, still gives the key", async (t) => {
+  const f = await petition(t, ASHES_BOX);
+  assert.equal(count(loggedIn(t, f, PlayerSave.fromPlayer(f.player)), KEY), 1);
 });
 
 test("a player who has the bone key gets no second one", async (t) => {
@@ -161,7 +220,7 @@ for (const full of [false, true]) test(`the quest completes on the Continue of h
 
 test("leaving Velorina's last line completes nothing, and she says it all again", async (t) => {
   const f = await thanks(t, REMEMBER);
-  await LEAVE["walking off"](f);
+  await LEAVE["walking off"](t, f);
   h.ticks(f, 3);
   await f.connection.dispatch([{ type: "dialogue_continue", widgetId: (231 << 16) | 5, childIndex: -1 }]);
   h.tick(f);
@@ -560,11 +619,12 @@ test("two clicks on Robin in one tick after a win play one reply", async (t) => 
   assert.deepEqual([h.shown(f), count(f, I.SIGNED_OAK_BOW)], [null, 1]);
 });
 
-test("a reply left by walking off or logging out is there at the next talk", async (t) => {
-  for (const leave of [LEAVE["walking off"], LEAVE["a teleport"], LEAVE["a logout"]]) {
-    const { f, robin } = await fourthWin(t);
+test("the fourth win's reply, left by walking off, a teleport, a logout or a server stop, is there at the next talk", async (t) => {
+  for (const leave of Object.values(LEAVE)) {
+    const won = await fourthWin(t), { robin } = won;
+    let { f } = won;
     await h.talk(f, robin);
-    await leave(f);
+    f = await leave(t, f);
     for (let i = 0; i < 3; i++) h.tick(f);
     f.player.moveTo(new core.Location(...PEOPLE.ROBIN[2]));
     await h.talk(f, robin);
@@ -575,11 +635,11 @@ test("a reply left by walking off or logging out is there at the next talk", asy
 
 test("Robin's signing box left before its Continue: Ak-Haranu still takes the bow, and Robin signs no second one", async (t) => {
   for (const leave of Object.values(LEAVE)) {
-    const { f, robin } = await fourthWin(t);
+    const won = await fourthWin(t), { robin } = won;
+    let { f } = won;
     await h.talk(f, robin);
     await until(f, SIGNED);
-    await leave(f);
-    f.player.getPacketSender().sendInterfaceRemoval();
+    f = await leave(t, f);
     for (let i = 0; i < 3; i++) h.tick(f);
     f.player.moveTo(new core.Location(...PEOPLE.ROBIN[2]));
     await h.talk(f, robin);
@@ -589,5 +649,19 @@ test("Robin's signing box left before its Continue: Ak-Haranu still takes the bo
     await h.talk(f, h.spawn(f, id, [x, y, z]));
     await until(f, "Ak-Haranu gives you a translation manual");
     assert.deepEqual([count(f, I.SIGNED_OAK_BOW), count(f, I.TRANSLATION_MANUAL), STATE.get(f.player, STATE.VARBIT.BOW)], [0, 1, 8]);
+  }
+});
+
+test("the innkeeper's bedsheet goes to Robin after a game before Ak-Haranu's errand, and his reply to that game comes first", async (t) => {
+  for (const result of ["won", "lost"]) {
+    const f = visitor(t, "ROBIN", { bow: 0 }), robin = h.spawn(f, ...PEOPLE.ROBIN.slice(0, 2));
+    f.player.getInventory().deleteNumber(I.OAK_LONGBOW, 1);
+    await runedraw(t, f, robin, result);
+    give(f, I.BEDSHEET);
+    await h.talk(f, robin);
+    assert.match(h.shown(f).text, result === "won" ? /^So are you going to pay up then\?/ : /^Well done, you beat me\./, "the board was still open");
+    f.player.getPacketSender().sendInterfaceRemoval();
+    await h.talk(f, robin);
+    assert.equal(h.shown(f).text, "I've brought you a clean bedsheet, Robin.");
   }
 });

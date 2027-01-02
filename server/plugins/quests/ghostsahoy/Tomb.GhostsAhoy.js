@@ -122,29 +122,51 @@ function searchCoffin(event) {
   return true;
 }
 
-/** Players whose petition is burned and whose key hasn't fallen yet: between the burning's box and the key's Continue. */
-const owed = new WeakSet();
+/** The petition is burned and its key hasn't fallen yet: from the burning's box to the key's Continue. Saved, as the petition is gone. */
+const KEY_OWED_ATTRIBUTE = "ghosts-ahoy:bone-key-owed";
 const KEY_TICKS = 200;
 const MESSAGE_BOX = 229;
 
-const oweBoneKey = (player) => owed.add(player);
+const owesKey = (player) => player.getAttribute(KEY_OWED_ATTRIBUTE) === 1;
+const oweBoneKey = (player) => player.setAttribute(KEY_OWED_ATTRIBUTE, 1);
 
 /** The bone key falls at the player's feet, once. */
 function dropBoneKey(player) {
-  if (!owed.delete(player)) return;
+  if (!owesKey(player)) return;
+  player.setAttribute(KEY_OWED_ATTRIBUTE, 0);
   const at = player.getLocation();
   api.getItemOnGroundManager().registerLocation(player, new core.Item(ids.BONE_KEY, 1),
     new core.Location(at.getX(), at.getY(), at.getZ()), player.getPrivateArea(), { goesGlobal: false, despawnDelay: KEY_TICKS });
 }
 
-/** Ours: a player who walks off, teleports or dies with either box up still gets the key; it can't be had again. */
+/**
+ * Ours: a player who walks off, teleports or dies with either box up still gets the key; it can't be had again. One who is
+ * leaving the world has it in the pack: a logout closes the chat first, and the floor is not saved.
+ */
 function chatClosed({ player, interfaceId }) {
-  if (interfaceId === MESSAGE_BOX) dropBoneKey(player);
+  if (interfaceId !== MESSAGE_BOX) return;
+  if (player.isLeavingWorld() || player.isQueuedToLeave()) leave({ player });
+  else dropBoneKey(player);
 }
 
-/** Ours: one who leaves the world with a box up has it in the pack, or on the floor with no room. */
+/** Into the pack before the save. With no room it stays owed: the next login gives it, or the box's Continue if a stop is called off. */
 function leave({ player }) {
-  if (owed.delete(player)) player.getInventory().forceAdd(player, new core.Item(ids.BONE_KEY, 1));
+  if (!owesKey(player) || player.getInventory().getFreeSlots() === 0) return;
+  player.setAttribute(KEY_OWED_ATTRIBUTE, 0);
+  player.getInventory().adds(ids.BONE_KEY, 1);
+}
+
+/** A server stop runs no logout hook. */
+function serverStops() {
+  for (const player of core.World.getPlayers()) if (player) leave({ player });
+}
+
+/** A key still owed at login comes as any item kept for it does: in the pack, or on the floor with a message (OpenWindowItems). */
+function login({ player }) {
+  if (!owesKey(player)) return;
+  player.setAttribute(KEY_OWED_ATTRIBUTE, 0);
+  player.keepForNextLogin([new core.Item(ids.BONE_KEY, 1)]);
+  api.emitCustomEvent("window-items:return", { player });
 }
 
 function attach(registry, shared) {
@@ -152,6 +174,8 @@ function attach(registry, shared) {
   core = registry.core;
   ({ ids, quest, box } = shared);
   ({ startTranscript } = require("../QuestRuntime"));
+  api.persistAttribute(KEY_OWED_ATTRIBUTE, 0);
+  api.onServerShutdown(serverStops);
 }
 
-module.exports = { attach, toggleDoor, keyOnDoor, openCoffin, closeCoffin, searchCoffin, oweBoneKey, dropBoneKey, chatClosed, leave, DOOR, MESSAGE };
+module.exports = { attach, toggleDoor, keyOnDoor, openCoffin, closeCoffin, searchCoffin, oweBoneKey, dropBoneKey, chatClosed, leave, login, DOOR, MESSAGE };

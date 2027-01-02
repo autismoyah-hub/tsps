@@ -315,7 +315,7 @@ module.exports = function registerGhostsAhoyQuest(api) {
     if (npcId === NPC.ROBIN) {
       const bow = State.get(player, State.VARBIT.BOW);
       if (bowSigned(player)) return "something-to-translate-the-book-of-haricanto-talking-to-robin-talking-to-robin-after-getting-the-bow-signed";
-      if (bow === 0 && held(player, ids.BEDSHEET)) return "robes-of-necrovarus-talking-to-the-ghost-innkeeper-talking-to-robin-with-the-innkeeper-s-task";
+      if (bringsBedsheet(player)) return "robes-of-necrovarus-talking-to-the-ghost-innkeeper-talking-to-robin-with-the-innkeeper-s-task";
       return "something-to-translate-the-book-of-haricanto-talking-to-robin";
     }
     if (npcId === NPC.OLD_MAN) {
@@ -855,6 +855,9 @@ module.exports = function registerGhostsAhoyQuest(api) {
     return Number(player.getAttribute(RUNEDRAW_WINS_ATTRIBUTE)) | 0;
   }
 
+  /** The innkeeper's errand, before Ak-Haranu's: Robin takes the clean bedsheet (Wiki). */
+  const bringsBedsheet = (player) => State.get(player, State.VARBIT.BOW) === 0 && held(player, ids.BEDSHEET);
+
   /** Robin has signed. Ours: the bow comes with his box and the varbit on its Continue, so a box left early counts by the bow. */
   function bowSigned(player) {
     const bow = State.get(player, State.VARBIT.BOW);
@@ -930,11 +933,13 @@ module.exports = function registerGhostsAhoyQuest(api) {
    */
   function talkToRobin(event) {
     const { player } = event;
-    const result = player.getAttribute(RUNEDRAW_LAST_ATTRIBUTE);
-    if (result !== Runedraw.RESULT.LOST && result !== Runedraw.RESULT.WON) return false;
-    if (bowSigned(player)) return false;
     const line = player.getDialogueManager().getCurrent();
     if (line && line === replies.get(player)) return true;
+    // The fourth win is in the saved varbit: he owes 100 coins and signs for them (Wiki), also after a logout.
+    const owes100 = State.get(player, State.VARBIT.BOW) === 6 && held(player, ids.OAK_LONGBOW);
+    const result = player.getAttribute(RUNEDRAW_LAST_ATTRIBUTE) ?? (owes100 ? Runedraw.RESULT.WON : null);
+    if (result !== Runedraw.RESULT.LOST && result !== Runedraw.RESULT.WON) return false;
+    if (bowSigned(player) || bringsBedsheet(player)) return false;
     startTranscript(api, player, NPC.ROBIN, PAGE, ROBIN_VARIANT, () => resultSteps(player, result), event.npc);
     return true;
   }
@@ -1256,6 +1261,7 @@ module.exports = function registerGhostsAhoyQuest(api) {
   function handleLogin({ player }) {
     State.migrateLegacy(player, held(player, ids.PETITION_FORM));
     State.replay(player);
+    Tomb.login({ player });
     refreshQuestList(player);
     player.getPacketSender().sendVarbit(QUESTVAR, stage(player));
   }

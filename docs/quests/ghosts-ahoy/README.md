@@ -97,7 +97,8 @@ bedsheet.").
 rage, Necrovarus drops a key on the floor." are message boxes (1642-1643). The ashes take the
 form's slot with the first; the key falls at the player's feet on the second's Continue, for that
 player alone and for 200 ticks (below). Ours: a player who leaves either box some other way gets the
-key too, since it can't be had again: on the floor, or in the pack at a logout. The locked door (3656,3514,1) brings a Ghost disciple's "What are you
+key too, since it can't be had again: on the floor, or in the pack at a logout or a server stop, which
+save no floor. With no room in the pack it is saved as owed (`ghosts-ahoy:bone-key-owed`) and comes with the next login. The locked door (3656,3514,1) brings a Ghost disciple's "What are you
 doing going in there?" (1668). The bone key on it: spam "You unlock the door." and the key is kept
 (1689). Open: inviswall 38848 on the door tile, the open door on the tile west, sound 56, back two
 ticks later (1691-1693). The coffin: "The coffin creaks open..." (1696), Search gives the robes in
@@ -157,8 +158,9 @@ Normal-world recordings of revision 243 on rsprox.com. A talk's lines come with 
 | `7f7b9c0157d144349b9f966b3d23d567` | 536 | the tenth signature (26), the petition and the key (75-109), the hand-in (242), the command (399), the finish (488-512) |
 
 **Robin's reply.** Both players click Robin with the board still open after each of their games (10 in the first
-recording, 15 in the second): the click closes it and his reply to that game plays, once. Ours: a reply left early is there at the next talk, after a win as
-after a loss (1274), and a signing box left before its Continue counts as signed.
+recording, 15 in the second): the click closes it and his reply to that game plays, once. Ours: a reply left early is there at the next talk until the player logs out, after a win as
+after a loss (1274); the fourth win's also after a logout, since he owes 100 coins then and signs for them (Wiki). The innkeeper's
+bedsheet goes before a later reply. A signing box left before its Continue counts as signed.
 
 ## Not covered
 
