@@ -81,7 +81,7 @@ the ghost is not spoken to twice in a row"). A support answer is one line, then 
 transcript's answers 2-4 are "same as above" back to the first one's box). Bribes name 1-3 ecto-tokens
 (Transcript: "Oh, it'll cost you [1-3] ecto-tokens.") and take what they name; the capture's three
 asks were all 2 (1528-1533). Each signature is an item box "The ghost
-signs your petition. You have obtained N signature(s) so far." The tenth is "You have succeeded in
+signs your petition." and, on its own row, "You have obtained N signature(s) so far." The tenth is "You have succeeded in
 obtaining 10 signatures on the petition form!" (1609). "My answer is no." is one of the refusals
 (1538).
 
@@ -143,11 +143,28 @@ overlay closes two ticks after that (1115-1122, 1160-1167).
 **Dragontooth.** Digging at 3803,3530 with the map gives the item box "You unearth the Book of
 Haricanto." three ticks after the dig; the map is kept (1138-1141).
 
+## The talks, from public recordings
+
+Normal-world recordings of revision 243 on rsprox.com. A talk's lines come with their chat animation
+(`server/plugins/quests/ghostsahoy/data/chatheads.json`; a line none of them has keeps the default,
+589) and a few with a row break of their own (`Words.GhostsAhoy.js`).
+
+| Recording | World | What it has |
+| --- | --- | --- |
+| `34cd9f482a494b92b70d8d7e5cc2a9a3` | 378 | the start (1804), Necrovarus's refusal (1892), the stage with Velorina's menu (1971-1977), the crone's two talks (2302, 2348), the old man (3534), Ak-Haranu (5480, 6009), Robin and his games (5546-5980), the innkeeper (6063), Gravingas (6196), signatures one to five (6228-6673) |
+| `f0203e324ab642e99ea9a4181a439e6a` | 501 | the same talks: 1425, 1501, 1573-1577, 1852, 1901, 2798, 4507 and 5202, 4571-5168, 5246, 5366, 5387-5805 |
+| `c68244c56afa409ab981e8f49c64a2d3` | 340 | signatures six to ten (18-214), the petition burned and the key (259-297), the hand-in (437), the command (600), the finish (690-714) |
+| `7f7b9c0157d144349b9f966b3d23d567` | 536 | the tenth signature (26), the petition and the key (75-109), the hand-in (242), the command (399), the finish (488-512) |
+
+**Robin's reply.** Both players click Robin with the board still open after each of their games (10 in the first
+recording, 15 in the second): the click closes it and his reply to that game plays, once. Ours: a reply left early is there at the next talk, after a win as
+after a loss (1274), and a signing box left before its Continue counts as signed.
+
 ## Not covered
 
 - Ours: the rock fall chance (the capture fell once in ten jumps), the wind's gust lengths
   (drawn evenly from the captured 2-25 ticks) and the Runedraw shuffle.
-- Not captured: Robin's lines after a loss while he owes coins (the transcript's are used), the
+- Not captured: the
   Gravingas line for 2-3 signatures (Ours: his one-signature line; the transcript has none) and
   the treasure map's Read (Ours: "This map is for use elsewhere.").
 - Any change to the villagers' answers without the bedsheet (the capture always wore it).

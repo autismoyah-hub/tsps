@@ -393,7 +393,7 @@ test('Runedraw: the board, Robin\'s draws, the wins that move the bow and the si
       p.getPacketSender().sendInterfaceRemoval();
       const shown = play(p);
       if (game < 3) {
-        assert.equal(lines.get(p)[0], `So are you going to pay up then? You owe me ${expected[game]} gold coins!`);
+        assert.equal(lines.get(p)[0], `So are you going to pay up then?<br>You owe me ${expected[game]} gold coins!`);
         assert.equal(shown.at(-1).options.at(-1), "No, you didn't pay up the last time you lost.");
         play(p, ["No, you didn't pay up the last time you lost."]);
       } else {
@@ -447,7 +447,7 @@ test('villagers: a ghost asked once has had its say, the bribe is the 1-3 it nam
   lines.set(p, []);
   talk(p, ghost);
   play(p);
-  assert.deepEqual(lines.get(p), ['Would you sign this petition form, please?', "You only just asked me the same thing! Leave me alone - I've had my say!"]);
+  assert.deepEqual(lines.get(p), ['Would you sign this petition form, please?', "You only just asked me the same thing!<br>Leave me alone - I've had my say!"]);
 });
 
 test('villagers: only the ghost asked last refuses; asking another in between lets it answer again (ticks 1541-1570, issue #6497)', (t) => {
@@ -457,7 +457,7 @@ test('villagers: only the ghost asked last refuses; asking another in between le
   STATE.set(p, STATE.VARBIT.SIGNATURES, STATE.SIGNATURES_FORM + 3);
   const first = spawn(t, core.NpcIdentifiers.GHOST_VILLAGER, 3662, 3497);
   const second = spawn(t, core.NpcIdentifiers.GHOST_VILLAGER, 3660, 3497);
-  const ONLY = "You only just asked me the same thing! Leave me alone - I've had my say!";
+  const ONLY = "You only just asked me the same thing!<br>Leave me alone - I've had my say!";
   const ask = (npc) => {
     lines.set(p, []);
     talk(p, npc);
@@ -490,7 +490,7 @@ test('villagers: every support answer is one line, then the signature box (ticks
     const shown = play(p);
     assert.deepEqual(lines.get(p), ['Would you sign this petition form, please?', answer], `support answer ${index + 1}`);
     assert.equal(shown.find((s) => s.kind === 'item')?.text,
-      `The ghost signs your petition. You have obtained ${index + 1} signature${index ? 's' : ''} so far.`);
+      `The ghost signs your petition.<br>You have obtained ${index + 1} signature${index ? 's' : ''} so far.`);
   });
 });
 

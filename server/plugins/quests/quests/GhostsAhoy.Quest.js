@@ -27,6 +27,7 @@ module.exports = function registerGhostsAhoyQuest(api) {
   const Voyage = require("../ghostsahoy/Voyage.GhostsAhoy");
   const Tomb = require("../ghostsahoy/Tomb.GhostsAhoy");
   const Bedsheet = require("../ghostsahoy/Bedsheet.GhostsAhoy");
+  const Words = require("../ghostsahoy/Words.GhostsAhoy");
 
   const PAGE = "Ghosts Ahoy";
   const NPC = Object.freeze({
@@ -307,13 +308,13 @@ module.exports = function registerGhostsAhoyQuest(api) {
     if (npcId === NPC.AK_HARANU) {
       const bow = State.get(player, State.VARBIT.BOW);
       if (bow >= 8) return "something-to-translate-the-book-of-haricanto-talking-to-ak-haranu-after-getting-the-bow-signed-subsequent-dialogue-with-ak-haranu";
-      if (bow === 7 && held(player, ids.SIGNED_BOW)) return "something-to-translate-the-book-of-haricanto-talking-to-ak-haranu-after-getting-the-bow-signed";
+      if (bowSigned(player) && held(player, ids.SIGNED_BOW)) return "something-to-translate-the-book-of-haricanto-talking-to-ak-haranu-after-getting-the-bow-signed";
       if (bow >= 1) return "something-to-translate-the-book-of-haricanto-talking-to-ak-haranu-subsequent-dialogue-with-ak-haranu";
       return "something-to-translate-the-book-of-haricanto-talking-to-ak-haranu";
     }
     if (npcId === NPC.ROBIN) {
       const bow = State.get(player, State.VARBIT.BOW);
-      if (bow >= 7) return "something-to-translate-the-book-of-haricanto-talking-to-robin-talking-to-robin-after-getting-the-bow-signed";
+      if (bowSigned(player)) return "something-to-translate-the-book-of-haricanto-talking-to-robin-talking-to-robin-after-getting-the-bow-signed";
       if (bow === 0 && held(player, ids.BEDSHEET)) return "robes-of-necrovarus-talking-to-the-ghost-innkeeper-talking-to-robin-with-the-innkeeper-s-task";
       return "something-to-translate-the-book-of-haricanto-talking-to-robin";
     }
@@ -555,6 +556,7 @@ module.exports = function registerGhostsAhoyQuest(api) {
       villagerLine(request, text);
     }
     fillBlanks(request, text);
+    if (request.playing?.page === PAGE) Words.showLine(request);
   }
 
   /** The tea is drunk as the player offers it (tick 409): the cup goes, the crone helps. */
@@ -728,13 +730,13 @@ module.exports = function registerGhostsAhoyQuest(api) {
     State.set(player, State.VARBIT.SIGNATURES, count);
     const obtained = count - State.SIGNATURES_FORM;
     event.box = { items: [ids.PETITION_FORM] };
-    event.text = count >= State.SIGNATURES_FULL
+    event.text = Words.rows(count >= State.SIGNATURES_FULL
       ? findNode(variantSteps("robes-of-necrovarus-talking-to-the-ghost-villagers"), "xKEU0g")?.text ?? event.text
-      : String(event.text).replace("[#]", String(obtained)).replace("signature[s]", obtained === 1 ? "signature" : "signatures");
+      : String(event.text).replace("[#]", String(obtained)).replace("signature[s]", obtained === 1 ? "signature" : "signatures"));
   }
 
   function tradeBow(player) {
-    if (State.get(player, State.VARBIT.BOW) !== 7 || !held(player, ids.SIGNED_BOW)) return;
+    if (!bowSigned(player) || State.get(player, State.VARBIT.BOW) >= 8 || !held(player, ids.SIGNED_BOW)) return;
     player.getInventory().deleteNumber(ids.SIGNED_BOW, 1);
     player.getInventory().adds(ids.TRANSLATION_MANUAL, 1);
     State.set(player, State.VARBIT.BOW, 8);
@@ -853,6 +855,12 @@ module.exports = function registerGhostsAhoyQuest(api) {
     return Number(player.getAttribute(RUNEDRAW_WINS_ATTRIBUTE)) | 0;
   }
 
+  /** Robin has signed. Ours: the bow comes with his box and the varbit on its Continue, so a box left early counts by the bow. */
+  function bowSigned(player) {
+    const bow = State.get(player, State.VARBIT.BOW);
+    return bow >= 7 || (bow === 6 && held(player, ids.SIGNED_BOW));
+  }
+
   const robinDebt = (player) => RUNEDRAW_FEE * robinWins(player);
 
   /** "Yes, I'll give you a game." (tick 1232): 25 coins, and the first game moves the bow on. */
@@ -907,17 +915,27 @@ module.exports = function registerGhostsAhoyQuest(api) {
     return withoutMessage(findNode(steps, robinDebt(player) > 0 ? "DXMtvO" : "PxJuD9"));
   }
 
+  /** The line Robin's reply opened with, for a click on him that is still on its way. */
+  const replies = new WeakMap();
+
   function robinReplies(player, npc, result) {
     if (!player.isRegistered?.()) return;
     startTranscript(api, player, NPC.ROBIN, PAGE, ROBIN_VARIANT, () => resultSteps(player, result), npc);
+    replies.set(player, player.getDialogueManager().getCurrent());
   }
 
-  /** After a loss, talking to Robin starts with the loss lines again (tick 1274). */
+  /**
+   * After a game, talking to Robin starts with its result (tick 1274; rsprox.com 34cd9f48 t5607-5973). The recordings'
+   * players click him with the board still open: the click closes it, which starts the reply, and then arrives.
+   */
   function talkToRobin(event) {
     const { player } = event;
-    if (player.getAttribute(RUNEDRAW_LAST_ATTRIBUTE) !== Runedraw.RESULT.LOST) return false;
-    if (State.get(player, State.VARBIT.BOW) >= 7) return false;
-    startTranscript(api, player, NPC.ROBIN, PAGE, ROBIN_VARIANT, () => resultSteps(player, Runedraw.RESULT.LOST), event.npc);
+    const result = player.getAttribute(RUNEDRAW_LAST_ATTRIBUTE);
+    if (result !== Runedraw.RESULT.LOST && result !== Runedraw.RESULT.WON) return false;
+    if (bowSigned(player)) return false;
+    const line = player.getDialogueManager().getCurrent();
+    if (line && line === replies.get(player)) return true;
+    startTranscript(api, player, NPC.ROBIN, PAGE, ROBIN_VARIANT, () => resultSteps(player, result), event.npc);
     return true;
   }
 

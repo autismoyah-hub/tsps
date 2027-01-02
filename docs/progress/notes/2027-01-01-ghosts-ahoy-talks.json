@@ -1,0 +1,158 @@
+{
+  "item": "Quests/Ghosts Ahoy",
+  "note": "2027-01-01, branch fix/ghosts-ahoy-rsprox-parity: the quest's talks play as four public normal-world recordings of revision 243 have them. Each recorded line has its chat animation and live's own row breaks; Velorina's stage 3 comes with the menu after \"She fled before...\", and the quest completes on the Continue of her last line; the petition's ashes take its slot and Necrovarus's key falls on the Continue of its box, for its player alone and for 200 ticks; a click on Robin with the Runedraw board still open plays his reply to that game, so the fourth win gets the bow signed. Ours: a player who leaves Necrovarus's boxes early still gets the key, and a signing box left early counts as signed. No saved state changes. Verified by server/tests/ghosts-ahoy-rsprox-parity.test.cjs and ghosts-ahoy-capture.test.cjs; no live client run. Task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/quests/ghostsahoy/Words.GhostsAhoy.js",
+    "server/plugins/quests/ghostsahoy/Tomb.GhostsAhoy.js",
+    "server/plugins/quests/quests/GhostsAhoy.Quest.js",
+    "server/tests/ghosts-ahoy-rsprox-parity.test.cjs"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-dialogue-branches",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "rsprox.com:34cd9f482a494b92b70d8d7e5cc2a9a3",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-08",
+            "worldActivity": "normal world 378",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Chat animation, words and row breaks of the talks with Velorina (t1804-t1977), Necrovarus (t1892), the Old crone (t2302, t2348), the old man (t3534-t3561), Ak-Haranu (t5480-t5517, t6009-t6024), Robin (t5546-t5973), the Ghost innkeeper (t6063-t6091), Gravingas (t6196-t6208) and the villagers (t6228-t6673).",
+              "A click on Robin with the Runedraw board open closes it and plays his reply to that game (ten games, t5607-t5961)."
+            ]
+          },
+          {
+            "id": "rsprox.com:f0203e324ab642e99ea9a4181a439e6a",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-12",
+            "worldActivity": "normal world 501",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The same talks, line for line: t1425, t1501, t1573, t1852, t1901, t2798-t2821, t4507-t4540, t4571-t5161, t5202-t5217, t5246-t5270, t5366-t5378, t5387-t5805.",
+              "The click on Robin with the board open, fifteen games (t4613-t5150)."
+            ]
+          },
+          {
+            "id": "rsprox.com:c68244c56afa409ab981e8f49c64a2d3",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-08",
+            "worldActivity": "normal world 340",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Chat animation, words and row breaks of the villagers' talks for signatures six to ten (t18-t214), the petition (t259-t290), the hand-in (t437-t456), the command (t600-t642) and the finish (t690-t712)."
+            ]
+          },
+          {
+            "id": "rsprox.com:7f7b9c0157d144349b9f966b3d23d567",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-12",
+            "worldActivity": "normal world 536",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The same talks: t27-t45, t75-t103, t242, t399, t488-t508."
+            ]
+          }
+        ],
+        "notes": "Every recorded line has its recorded chat animation and rows.",
+        "uncovered": [
+          "The chat animations of the lines no public recording has (the players' questions, the villagers' other refusals, the talks after the quest): they keep the default.",
+          "The villagers, the innkeeper and Gravingas without ghostspeak: no public recording of them has been compared."
+        ]
+      },
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "rsprox.com:34cd9f482a494b92b70d8d7e5cc2a9a3",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-08",
+            "worldActivity": "normal world 378",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Questvar 2 to 3 with the menu after \"She fled before...\" (t1971-t1977)."
+            ]
+          },
+          {
+            "id": "rsprox.com:f0203e324ab642e99ea9a4181a439e6a",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-12",
+            "worldActivity": "normal world 501",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The same: t1573-t1577."
+            ]
+          },
+          {
+            "id": "rsprox.com:c68244c56afa409ab981e8f49c64a2d3",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-08",
+            "worldActivity": "normal world 340",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The ashes in the petition's slot with the first box (t290); the key on the floor on the second box's Continue, private, 200 ticks (t293-t297)."
+            ]
+          },
+          {
+            "id": "rsprox.com:7f7b9c0157d144349b9f966b3d23d567",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-12",
+            "worldActivity": "normal world 536",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The same: t103-t109."
+            ]
+          }
+        ],
+        "notes": "The stage, the ashes and the key come on the recorded ticks.",
+        "uncovered": [
+          "The ghost captain's boat fades in six ticks after the fade out and closes at eight (34cd9f48 t3826-t3834, f0203e32 t3135-t3143); ours at five and seven.",
+          "Inspecting the repaired toy boat shows each part on a row of its own (34cd9f48 t3214, f0203e32 t2559); ours joins them with spaces."
+        ]
+      },
+      {
+        "id": "implement-journal-rewards-and-completion",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "rsprox.com:c68244c56afa409ab981e8f49c64a2d3",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-08",
+            "worldActivity": "normal world 340",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The quest completes on the Continue of Velorina's last line (t710-t714)."
+            ]
+          },
+          {
+            "id": "rsprox.com:7f7b9c0157d144349b9f966b3d23d567",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-12",
+            "worldActivity": "normal world 536",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The same: t508-t512."
+            ]
+          }
+        ],
+        "notes": "The quest completes on the Continue of Velorina's last line.",
+        "uncovered": [
+          "The journal's pages: no public recording of them has been compared."
+        ]
+      }
+    ]
+  }
+}

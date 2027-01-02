@@ -1,0 +1,156 @@
+{
+  "Ghost villager": {
+    "player": {
+      "Would you sign this petition form, please?": 554,
+      "How much?": 571,
+      "Okay, if you insist.": 562
+    },
+    "npc": {
+      "Most certainly, I will.": 588,
+      "I'll do anything that annoys Necrovarus.": 588,
+      "I will have you know that I am a fervent supporter of Necrovarus.": -1,
+      "I will if you make it worth my while...": 588,
+      "Oh, it'll cost you [1-3] ecto-tokens.": 588,
+      "You scratch my back and I'll scratch yours...": 588,
+      "It'll cost you...": 588,
+      "I don't have time for this nonsense.": -1,
+      "Get lost.": -1,
+      "How dare you accost me in the street?": -1,
+      "My answer is no.": -1,
+      "Yes, of course.": 588
+    }
+  },
+  "Necrovarus": {
+    "player": {
+      "It says that the citizens of Port Phasmatys should have the right to choose whether they pass over into the next world or not, and not have this decided by the powers that be on their behalf.": 591,
+      "So you will let them pass over if they wish?": 588,
+      "Really?": 592,
+      "No, Necrovarus, I am not insane. With this enchanted amulet of ghostspeak I have the power to command you to do my will!": 590,
+      "Carry on...": 588,
+      "Yes?": 588,
+      "I think we're almost getting there...": 588,
+      "I must speak with you on behalf of Velorina.": 588,
+      "She wants to pass-": 596,
+      "But she-": 596
+    },
+    "npc": {
+      "I see.": 588,
+      "Oh yes.": 588,
+      "I - will - let ...": 588,
+      "... any ...": 588,
+      "... ghost who so wishes ...": 588,
+      "... pass into the next world.": 588,
+      "You dare to speak that name in this place?????": 588
+    }
+  },
+  "Old crone": {
+    "player": {
+      "I have something for you.": 588,
+      "Were you once a disciple of Necrovarus in the Temple of Phasmatys, old woman?": 555,
+      "Is there anything that can help to refresh your memory?": 555,
+      "Here's some tea for you, like you asked.": 588,
+      "I see. Can I have this special cup, then?": 588,
+      "I have come from Velorina. She needs your help.": 588,
+      "She's a ghost, I'm afraid.": 588,
+      "She and many others want to pass on into the next world, but Necrovarus will not let them. Do you know of any way to help them?": 590,
+      "Yes, I'm wearing one right now.": 588,
+      "What do you need to perform the enchantment?": 588,
+      "You are doing so much for me - is there anything I can do for you?": 555,
+      "That's the second saddest story I have heard today.": 610,
+      "Was this his boat?": 588,
+      "If I find him, I will pass it on.": 588
+    },
+    "npc": {
+      "Good - the robes of Necrovarus.": 588,
+      "A translation manual - yes, this should do the job.": 588,
+      "Wonderful; that's everything I need.": 588,
+      "I will now perform the ritual of enchantment.": 588,
+      "Yes, I would love a nice hot cup of nettle tea.": 588,
+      "Velorina? That name sounds familiar...": 588,
+      "They are all dead, then. Even Velorina. I should have done something to stop what was happening, instead of running away.": 590,
+      "There might be one way...": 588,
+      "Do you have such a thing as a ghostspeak amulet?": 588,
+      "Well, that's a stroke of luck.": 588,
+      "There is an enchantment that I can perform on such an amulet that will give it the power of command over ghosts. It will work only once, but it will enable you to command Necrovarus to let the ghosts pass on.": 591,
+      "Necrovarus had a magical robe for which he must have no more use. Only these robes hold the power needed to perform the enchantment.": 590,
+      "All his rituals came from a book written by an ancient sorcerer from the East called Haricanto. Bring me this strange book.": 590,
+      "I have lived here on my own for many years, but not always. When I left Port Phasmatys, I took my son with me. He grew up to be a fine boy, always in love with the sea.": 591,
+      "Yes, he made it himself. It is a model of the very ship in which he sailed away. The paint has peeled off and it has lost its flag, but I could never throw it away.": 590
+    }
+  },
+  "Velorina": {
+    "npc": {
+      "This is an Ectophial. If you ever want to come back to Port Phasmatys, empty this on the floor beneath your feet, and you will be instantly teleported to the temple - the source of its power.": 591,
+      "Do you know the history of our town?": 588,
+      "Oh, thank you!": 588,
+      "Necrovarus will not listen to those of us who are already dead. He might rethink his position if someone with a mortal soul pleaded our cause.": 590,
+      "If he declines, there may yet be another way.": 588,
+      "It is only a small chance. During the building of the Ectofuntus one of Necrovarus's disciples spoke out against him. It is such a long time ago I cannot remember her name, although I knew her as a friend.": 591,
+      "She fled before the Ectofuntus took control over us, but being a disciple of Necrovarus she would have been privy to many of his darkest secrets. She may know of a way to aid us without Necrovarus.": 591
+    },
+    "player": {
+      "Only happy to help out.": 588,
+      "Why, what is the matter?": 554,
+      "Yes, I do. It is a very sad story.": 588,
+      "I'm sorry, but Necrovarus will not let you go.": 610,
+      "You spoke of another way.": 554
+    }
+  },
+  "Old man": {
+    "player": {
+      "Is this your toy boat?": 588,
+      "Your mother gave it to me to pass on to you.": 588,
+      "Yes, in a shack to the west of here.": 588,
+      "Can I have the key to the chest, then?": 588
+    },
+    "npc": {
+      "My mother? She still lives?": 588,
+      "After all these years ...": 588,
+      "Hang on, let me ask the Captain ...": 588,
+      "The Captain says yes.": 588
+    }
+  },
+  "Ak-Haranu": {
+    "player": {
+      "It's nice to see a human face around here.": 588,
+      "You come from the lands of the East? Do you have anything that can help me translate a book that is scribed in your language?": 590,
+      "How much do you want for it?": 588,
+      "What would you like me to do?": 588,
+      "Okay, wait here - I'll get you your bow.": 588,
+      "I have your signed longbow for you.": 588
+    },
+    "npc": {
+      "Ak-Haranu not want money for this book, as is such small thing. But there may be something you could do for me. I am big admirer of Robin, Master Bowman. He staying in village inn.": 591,
+      "Please get Master Bowman sign an oak longbow for me, so Ak-Haranu can show family and friends when returning home and become much admired. Then I give you book in exchange.": 591,
+      "May honour be bestowed upon you and your family!": 588
+    }
+  },
+  "Robin": {
+    "player": {
+      "Would you sign this oak longbow for me?": 554,
+      "Yes, I'll give you a game.": 588,
+      "Well done, you beat me.": 588,
+      "So are you going to pay up then? You owe me [#] gold coins!": 555,
+      "What if you lose again?": 554,
+      "I've had enough of you not paying up - you owe me 100 gold coins. I'm going to tell the ghosts what you're doing.": 616,
+      "How about you signing my longbow then?": 588
+    },
+    "npc": {
+      "I'm sorry, I don't sign autographs.": 588,
+      "While you're here, though, why don't you have a game of Runedraw with me? If you've got 25 gold pieces I've got a bag of runes we can use.": 590,
+      "How about another game?": 588,
+      "Er ... we'll deal with that when we come to it.": 588,
+      "Yes, anything!!!": 588
+    }
+  },
+  "Ghost innkeeper": {
+    "player": {
+      "Hello there!": 567,
+      "Do you have any jobs I can do?": 588,
+      "Yes, I'd be delighted.": 567
+    },
+    "npc": {
+      "Yes, actually, I do. We have a very famous Master Bowman named Robin staying with us at the moment. Could you take him some clean bed linen for me?": 590
+    }
+  }
+}
