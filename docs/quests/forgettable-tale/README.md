@@ -120,13 +120,23 @@ A box, and with its Continue the paper (B 15887-15921, C 1195-1229): the employe
 report in 8915. Once the records are found, the other 21 bookcases have "no other books about the Red Axe" (A 13133-13137, the one at
 1907,4967). The crate of lists (8916) is not needed to go on (C 1232).
 
+### The scenes
+
+`Scenes.ForgettableTale.js` plays them, `Opening.` and `Tale.` beside it have their ticks. Every recording that has one agrees on them.
+
+| Scene | Ticks |
+| --- | --- |
+| From Veldaban past the statue to the drunken dwarf's door, with jingle 106 and the two title cards | A 1497-1565, B 10459-10527, D 1399-1477 (5 later from the second move on and 10 from the door on, as its client took longer over each map) |
+| The toast with Gauss; the seed comes with his next line, three ticks on | A 2569-2572, B 11417-11420, F 3519-3522 |
+| The drunken dwarf's tale, three glimpses between fades | A 5950-5995, B 14829-14874, C 228-273 |
+
+Keldagrim's song comes as the line at the door closes (A 1566, D 1482).
+
 ## Not as live
 
-- **Still to come**, compared with the recordings and not built yet:
-  - as scenes, which are lines and moves here: the way from Veldaban past the statue to the drunken dwarf's door (A 1497-1565, B
-    10459-10527, D 1399-1477), the toast with Gauss (A 2566-2572, B 11415-11420) and the drunken dwarf's tale (A 5948-5995, C 227-273);
-  - as scenes, which are lines and a move here: the Red Axe's meeting (B 16283-16476, C 1527-1718) and the end in the Laughing Miner (B
-    16691-16859, C 1936-2102, E 11662-11830).
+- **Still to come**, compared with the recordings and not built yet, as scenes, which are lines and a move here: the Red Axe's meeting
+  (B 16283-16476, C 1527-1718) and the end in the Laughing Miner (B 16691-16859, C 1936-2102, E 11662-11830).
+- **The opening** plays in a private copy of the map, as The Giant Dwarf's does; live has the real one, with the city's people in the picture.
 - **The patch and the stout:** a swing of the rake that pulls nothing (A 2661-2669) is not there. The archive book's later pages, which B and C do not open, are the
   Wiki's words.
 - **The closed tunnel** between the cart ride in and the last chasm has its junctions, platforms and boxes
@@ -149,6 +159,9 @@ report in 8915. Once the records are found, the other 21 bookcases have "no othe
   - the stout's odds: even for the third and the fourth growth tick, and for the ones before it for the second stage. The three runs show
     only that both vary;
   - another bookcase of the archive, searched before the records are found, answers as any plain bookcase does; what live says is not recorded;
+  - no recording has a scene left early. The opening and the tale hold the player, and a click, a tab or Escape does nothing in them. A death, a
+    teleport, a move, a shove, a logout or another chat ends them; a window or a prompt does not. The quest has begun by then: an opening cut short
+    leaves the player at the drunken dwarf's door, or in its first four ticks with Veldaban;
   - the walk away is recorded. Extending cancellation to other interruptions is local. A tale broken off is told again without another stout until the player logs out; after that the barmaid
     gives another;
   - Kelda seeds lost after Rind's leave come back from the drunken dwarf, one a talk, up to the four given; the Wiki has that talk before the

@@ -1,8 +1,8 @@
 // Run after `yarn build`: node --test tests/forgettable-tale-scenes.test.cjs
 //
 // Forgettable Tale...'s held scenes on their recorded ticks: the opening (rsprox.com A 3038ef54154c46ea9989051591be23bb from t1497,
-// B f0da29f3acf84751a16bf9cf54d3e906 from t10459), the toast (A t2566, B t11415), and the drunken dwarf's tale (A t5950,
-// C 327b24a21c014aa1ae5d4efdccc117b8 t228). Then each left in every way at every few ticks. Real packets, every plugin, the client's messages read as it gets them.
+// B f0da29f3acf84751a16bf9cf54d3e906 from t10459), the toast (A t2569, B t11417,
+// F 462c4b27737d454a9931ec754ad71435 t3519), and the drunken dwarf's tale (A t5950, B t14829, C 327b24a21c014aa1ae5d4efdccc117b8 t228). Then each left in every way at every few ticks. Real packets, every plugin, the client's messages read as it gets them.
 const assert = require("node:assert/strict");
 const { before, after, test } = require("node:test");
 require("./helpers/clean-hook-log.cjs");
@@ -134,7 +134,7 @@ test("the line at the door left unread: a walk, a spell or a death brings the so
   });
 });
 
-test("the toast takes three ticks, and the seed comes with Gauss's next line (A t2566-2572, B t11415-11420)", async (t) => {
+test("the toast takes three ticks, and the seed comes with Gauss's next line (A t2569-2572, B t11417-11420, F t3519-3522)", async (t) => {
   const f = actor(t, { stage: 3, tile: [2913, 10221, 0], items: () => [I.BEER_GLASS], attributes: { seeds: 1 } });
   const gauss = h.spawn(f, N.GAUSS, [2914, 10221, 0]);
   await h.talk(f, gauss);
@@ -184,7 +184,7 @@ test("the toast is drunk once, and its seed given once: a second Continue in the
   });
 });
 
-test("the tale comes in three glimpses, and goes on with a Continue (A t5950-5995, C t228-273)", async (t) => {
+test("the tale comes in three glimpses, and goes on with a Continue (A t5950-5995, B t14829-14874, C t228-273)", async (t) => {
   const f = await tellTale(t);
   await reply(f);
   const zero = first(f, "dark");

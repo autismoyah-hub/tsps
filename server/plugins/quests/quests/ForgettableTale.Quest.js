@@ -1394,7 +1394,7 @@ const DEEPER_VARIANT = "exploring-the-closed-tunnel-room-4-entering-the-next-roo
     play(player, COMMANDER_VELDABAN_2, OFFER_VARIANT, { select: () => continuationSteps(OFFER_VARIANT, "Well, here I am...") });
   }
 
-  /** Both drink, and the seed comes with Gauss's next line, three ticks on (A t2569-2572, B t11417-11420). */
+  /** Both drink, and the seed comes with Gauss's next line, three ticks on (A t2569-2572, B t11417-11420, F t3519-3522). */
   function toast(event) {
     const { player, npc } = event;
     player.performAnimation(new Animation(TOAST.PLAYER_SEQ, TOAST.DELAY));

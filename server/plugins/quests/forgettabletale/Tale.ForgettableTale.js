@@ -2,7 +2,8 @@
 
 /**
  * The drunken dwarf's tale, told in three glimpses between fades, on the same ticks in rsprox.com
- * A 3038ef54154c46ea9989051591be23bb (from t5950) and C 327b24a21c014aa1ae5d4efdccc117b8 (from t228).
+ * A 3038ef54154c46ea9989051591be23bb (from t5950), B f0da29f3acf84751a16bf9cf54d3e906 (from t14829) and
+ * C 327b24a21c014aa1ae5d4efdccc117b8 (from t228).
  */
 const SHOCKED = 571, HAPPY = 567; // chatshock1, chathap1
 /** [the glimpse's first tick, its line's, his head, his words, the next fade's]. */
