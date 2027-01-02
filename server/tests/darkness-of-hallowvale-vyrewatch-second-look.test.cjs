@@ -118,6 +118,23 @@ test("rsprox.net 395 t9670-9986: the time left alone does not run out under an o
   assert.equal(varbit(f, VARBIT.VAMP_HASSLE), 2, "t9981, 311 ticks on");
 });
 
+test("rsprox.com 0df91603 t3625-4225: the rest ends 600 ticks after the bite for a player who spent 277 of them in the town", async (t) => {
+  const f = asked(t, [3597, 3186, 0], [3595, 3183, 0]);
+  await send(f, frame.choose(1));
+  for (let i = 0; i < 20 && varbit(f, VARBIT.VAMP_HASSLE) !== 2; i++) h.tick(f);
+  assert.equal(varbit(f, VARBIT.VAMP_HASSLE), 2);
+  const stay = (ticks, where) => dice(0.99, () => { // 0.99: nobody is noticed
+    if (where) f.player.moveTo(new h.core.Location(...where));
+    h.ticks(f, ticks);
+  });
+  stay(275); // t3900: down to the hideout
+  assert.equal(varbit(f, VARBIT.VAMP_HASSLE), 2);
+  stay(323, [3222, 3218, 0]); // t4223: back
+  assert.equal(varbit(f, VARBIT.VAMP_HASSLE), 2, "not while away");
+  stay(3, [3607, 3199, 0]);
+  assert.equal(varbit(f, VARBIT.VAMP_HASSLE), 0);
+});
+
 test("rsprox.net 395 t1790, 401 t5356: 2582 is back to 0 in the tick a distraction is picked", async (t) => {
   const f = asked(t, [3597, 3186, 0], [3595, 3183, 0]);
   await dice(0, () => send(f, frame.choose(3)));
