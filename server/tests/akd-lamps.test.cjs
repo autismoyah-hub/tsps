@@ -92,7 +92,11 @@ async function send(f, packet) {
   f.c.processTurnPackets();
 }
 
-const lamp = () => I.ANTIQUE_LAMP_24;
+/** The quest's own lamp, and the second one (the removed Architectural Alliance's). */
+const LAMPS = () => [I.ANTIQUE_LAMP_24, I.ANTIQUE_LAMP_22];
+/** The next one held, for a click. */
+const lamp = (f) => LAMPS().find((id) => f.inv.getAmount(id) > 0) ?? LAMPS()[0];
+const lamps = (f, count = (id) => f.inv.getAmount(id)) => LAMPS().reduce((sum, id) => sum + count(id), 0);
 const book = () => I.BOOK_OF_THE_DEAD;
 const item = (id, amount = 1) => new core.Item(id, amount);
 const slotOf = (f, id) => f.inv.getItems().findIndex((held) => held?.getId() === id);
@@ -151,8 +155,9 @@ function dragToTab(f, id, tab) {
 }
 
 /** Moves `count` held copies into a bank tab: lamps banked before the bank refused them (unbankable-rewards.test.cjs). */
-function bankedBefore(f, id, count, tab) {
+function bankedBefore(f, count, tab) {
   for (let i = 0; i < count; i++) {
+    const id = lamp(f);
     f.inv.deleteNumber(id, 1);
     f.p.getBank(tab).add(item(id), false);
   }
@@ -164,8 +169,8 @@ function xpSlot(skill) {
 }
 
 async function rub(f) {
-  const slot = slotOf(f, lamp());
-  await send(f, { type: "inventory_action", slot, itemId: lamp(), widgetId: 3214, option: "Rub" });
+  const slot = slotOf(f, lamp(f));
+  await send(f, { type: "inventory_action", slot, itemId: lamp(f), widgetId: 3214, option: "Rub" });
   await send(f, { type: "dialogue_continue", widgetId: 240 << 16, childIndex: xpSlot(core.Skill.ATTACK) });
   closeUi(f);
 }
@@ -173,61 +178,61 @@ async function rub(f) {
 test("control: Fullore gives two lamps once, and they pay 20,000 XP between them", async (t) => {
   const f = actor(t);
   await talk(t, f);
-  assert.equal(f.inv.getAmount(lamp()), 2, "two lamps");
+  assert.equal(lamps(f), 2, "two lamps");
   await talk(t, f);
-  assert.equal(f.inv.getAmount(lamp()), 2, "none more while holding both");
+  assert.equal(lamps(f), 2, "none more while holding both");
   const start = attack(f);
   await rub(f);
   await rub(f);
   assert.equal(attack(f) - start, 2 * LAMP_XP, "two lamps' XP");
-  assert.equal(f.inv.getAmount(lamp()), 0, "both consumed");
+  assert.equal(lamps(f), 0, "both consumed");
   await talk(t, f);
-  assert.equal(f.inv.getAmount(lamp()), 0, "rubbed lamps aren't replaced");
+  assert.equal(lamps(f), 0, "rubbed lamps aren't replaced");
 });
 
 test("a destroyed lamp is replaced, and the total stays two (Wiki)", async (t) => {
   const f = actor(t);
   await talk(t, f);
-  await send(f, { type: "inventory_action", slot: slotOf(f, lamp()), itemId: lamp(), widgetId: 3214, option: "Destroy" });
+  await send(f, { type: "inventory_action", slot: slotOf(f, lamp(f)), itemId: lamp(f), widgetId: 3214, option: "Destroy" });
   await send(f, { type: "dialogue_continue", widgetId: 584 << 16, childIndex: 1 });
   closeUi(f);
-  assert.equal(f.inv.getAmount(lamp()), 1, "one destroyed");
+  assert.equal(lamps(f), 1, "one destroyed");
   await talk(t, f);
-  assert.equal(owned(f, lamp()), 2, "only that one comes back");
+  assert.equal(lamps(f, (id) => owned(f, id)), 2, "only that one comes back");
 });
 
 test("banked lamps count: Fullore doesn't top up past two", async (t) => {
   const f = actor(t);
   await talk(t, f);
-  assert.equal(f.inv.getAmount(lamp()), 2, "control: two lamps");
-  bankedBefore(f, lamp(), 2, 0);
-  assert.equal(banked(f, lamp()), 2, "both really reached the bank");
+  assert.equal(lamps(f), 2, "control: two lamps");
+  bankedBefore(f, 2, 0);
+  assert.equal(lamps(f, (id) => banked(f, id)), 2, "both really reached the bank");
   await talk(t, f);
-  assert.equal(owned(f, lamp()), 2, "no more lamps");
+  assert.equal(lamps(f, (id) => owned(f, id)), 2, "no more lamps");
 });
 
 test("lamps in any bank tab count", async (t) => {
   const f = actor(t);
   await talk(t, f);
-  bankedBefore(f, lamp(), 1, 3);
-  assert.equal(f.inv.getAmount(lamp()), 1, "control: one lamp left the inventory");
-  assert.equal(f.p.getBank(0).getAmount(lamp()), 0, "not in the first tab");
-  assert.equal(banked(f, lamp()), 1, "but in the bank");
+  bankedBefore(f, 1, 3);
+  assert.equal(lamps(f), 1, "control: one lamp left the inventory");
+  assert.equal(lamps(f, (id) => f.p.getBank(0).getAmount(id)), 0, "not in the first tab");
+  assert.equal(lamps(f, (id) => banked(f, id)), 1, "but in the bank");
   await talk(t, f);
-  assert.equal(owned(f, lamp()), 2, "no third lamp");
+  assert.equal(lamps(f, (id) => owned(f, id)), 2, "no third lamp");
 });
 
 test("lamps already stockpiled pay for two rubs in all, and the spares are kept", async (t) => {
   const f = actor(t);
-  for (let i = 0; i < 4; i++) f.inv.add(item(lamp()), false);
+  for (let i = 0; i < 4; i++) f.inv.add(item(LAMPS()[0]), false);
   const start = attack(f);
   await rub(f);
   await rub(f);
   assert.equal(attack(f) - start, 2 * LAMP_XP, "control: the first two pay");
-  assert.equal(f.inv.getAmount(lamp()), 2, "control: and are consumed");
+  assert.equal(lamps(f), 2, "control: and are consumed");
   await rub(f);
   assert.equal(attack(f) - start, 2 * LAMP_XP, "a third pays nothing");
-  assert.equal(f.inv.getAmount(lamp()), 2, "and isn't consumed");
+  assert.equal(lamps(f), 2, "and isn't consumed");
 });
 
 test("the rubbed count survives a real save and reload", async (t) => {
@@ -235,13 +240,13 @@ test("the rubbed count survives a real save and reload", async (t) => {
   await talk(t, f);
   await rub(f);
   const g = reload(t, f);
-  assert.equal(g.inv.getAmount(lamp()), 1, "control: the other lamp is still held");
+  assert.equal(lamps(g), 1, "control: the other lamp is still held");
   await talk(t, g);
-  assert.equal(g.inv.getAmount(lamp()), 1, "no replacement for the rubbed one");
+  assert.equal(lamps(g), 1, "no replacement for the rubbed one");
   const start = attack(g);
   await rub(g);
   assert.equal(attack(g) - start, LAMP_XP, "the second lamp pays");
-  g.inv.add(item(lamp()), false);
+  g.inv.add(item(LAMPS()[0]), false);
   await rub(g);
   assert.equal(attack(g) - start, LAMP_XP, "a third pays nothing after the reload");
 });

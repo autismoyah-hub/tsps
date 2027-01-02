@@ -104,7 +104,8 @@
  *    QuestRuntime answers from this quest's completion stage.
  *  - The Architectural Alliance miniquest has no plugin here (only league-deed
  *    references), so both lamps are always claimable; the wiki's one-lamp exception
- *    cannot trigger.
+ *    cannot trigger. Live's second lamp is that miniquest's own (23082), which the
+ *    quest has given since it was removed (Wiki, 10 January 2024).
  */
 const { rewardSlot } = require("../../interface/RewardItem");
 
@@ -406,7 +407,8 @@ module.exports = function registerAKingdomDividedQuest(api) {
   const DARK_NULLIFIER_ITEM_ID = ItemIdentifiers.DARK_NULLIFIER; // 25815
   const SHAYZIEN_JOURNAL_ITEM_ID = ItemIdentifiers.SHAYZIEN_JOURNAL; // 25816
   const BOOK_OF_THE_DEAD_ITEM_ID = ItemIdentifiers.BOOK_OF_THE_DEAD; // 25818
-  const ANTIQUE_LAMP_ITEM_ID = ItemIdentifiers.ANTIQUE_LAMP_24; // 25820
+  /** One of each at completion (rsprox.com 9405d6837b8244138374f753124a1f84 tick 16080, 2130b79ce0ba4d4b896e94f7ae2bd078 tick 13975). */
+  const ANTIQUE_LAMP_ITEM_IDS = [ItemIdentifiers.ANTIQUE_LAMP_24, ItemIdentifiers.ANTIQUE_LAMP_22]; // 25820, 23082
   const RESEARCH_NOTES_ITEM_ID = ItemIdentifiers.RESEARCH_NOTES_2; // 25824
   const TATTY_NOTE_ITEM_ID = ItemIdentifiers.TATTY_NOTE; // 23007
   /** Note interface 291, line1-line12 (rsprox 243/970867 tick 6830). */
@@ -1482,7 +1484,27 @@ module.exports = function registerAKingdomDividedQuest(api) {
     return false;
   }
 
-  /** Post-quest Fullore: the Book of the Dead and the two antique lamps. */
+  /** Lamps can be destroyed and reclaimed until they have been rubbed (wiki): rubbed ones count, and any still owned. */
+  function lampsHad(player) {
+    return ANTIQUE_LAMP_ITEM_IDS.reduce((sum, id) => sum + amountOwned(player, id), countAttribute(player, LAMPS_ATTRIBUTE));
+  }
+
+  /** The lamp to hand over next: the one of the pair the player has none of. */
+  function nextLamp(player) {
+    return ANTIQUE_LAMP_ITEM_IDS.find((id) => amountOwned(player, id) === 0);
+  }
+
+  /** Live gives both lamps with the book, as the quest completes. Ours: one that does not fit waits with Fullore (Wiki: she gives them). */
+  function handleQuestCompleted({ player, key }) {
+    if (key !== "a_kingdom_divided" || quest.experienceWithheld(player)) return;
+    const inventory = player.getInventory();
+    while (lampsHad(player) < LAMP_CLAIMS && !inventory.isFull()) inventory.adds(nextLamp(player), 1);
+    if (lampsHad(player) < LAMP_CLAIMS) {
+      player.sendMessage("Speak to Commander Fullore for any antique lamp you had no room for.");
+    }
+  }
+
+  /** Post-quest Fullore: a lost Book of the Dead, and the antique lamps the player has not had. */
   function handleFullorePostQuest(player, npcId) {
     playPage(player, npcId, FULLORE_PAGE, "standard-dialogue-after-completing-a-kingdom-divided");
     if (amountOwned(player, BOOK_OF_THE_DEAD_ITEM_ID) === 0) {
@@ -1490,11 +1512,9 @@ module.exports = function registerAKingdomDividedQuest(api) {
     }
     // A quest completed without experience (a league quest pack) has no lamps to claim.
     if (quest.experienceWithheld(player)) return;
-    // Lamps can be destroyed and reclaimed until they have been rubbed (wiki), so
-    // the claim count is rubbed lamps plus any still owned.
-    let claimed = countAttribute(player, LAMPS_ATTRIBUTE) + amountOwned(player, ANTIQUE_LAMP_ITEM_ID);
+    let claimed = lampsHad(player);
     while (claimed < LAMP_CLAIMS) {
-      if (!give(player, ANTIQUE_LAMP_ITEM_ID, 1)) break;
+      if (!give(player, nextLamp(player), 1)) break;
       claimed++;
       player.sendMessage(claimed === 1
         ? "Lydia gives you an antique lamp. Rub it to claim 10,000 experience in a skill level 40 or above."
@@ -3281,7 +3301,7 @@ module.exports = function registerAKingdomDividedQuest(api) {
     const { player, item, itemId, option } = event;
     if (!player || typeof player.getAttribute !== "function") return;
     const action = String(option ?? "").toLowerCase();
-    if (itemId === ANTIQUE_LAMP_ITEM_ID) {
+    if (ANTIQUE_LAMP_ITEM_IDS.includes(itemId)) {
       if (action !== "rub") return;
       event.handled = true;
       // Our wording: the quest pays two lamps' experience, however many lamps a player holds.
@@ -3295,7 +3315,7 @@ module.exports = function registerAKingdomDividedQuest(api) {
         title: "Choose the stat you wish to be advanced!",
         onConfirm: (skill, name) => {
           if (countAttribute(player, LAMPS_ATTRIBUTE) >= LAMP_CLAIMS) return null;
-          const slot = rewardSlot(player, item, ANTIQUE_LAMP_ITEM_ID);
+          const slot = rewardSlot(player, item, itemId);
           if (slot < 0) return null;
           const before = player.getSkillManager().getExperience(skill);
           player.getSkillManager().addExperience(skill, LAMP_XP, true);
@@ -3734,12 +3754,8 @@ module.exports = function registerAKingdomDividedQuest(api) {
     ];
   }
 
-  function grantReward(player, _quest, options) {
-    const sender = player.getPacketSender();
-    sender.sendVarbit(VARBIT_ARCEUUS_SPELLBOOK_UNLOCKED, 1);
-    if (options?.autoCompleted === true) return;
-    player.sendMessage("You can now use the new Arceuus spells and fight Yama.");
-    player.sendMessage("Speak to Commander Fullore for the Book of the Dead and your antique lamps.");
+  function grantReward(player) {
+    player.getPacketSender().sendVarbit(VARBIT_ARCEUUS_SPELLBOOK_UNLOCKED, 1);
   }
 
   function pickpocketIceChunks(event) {
@@ -3842,6 +3858,7 @@ module.exports = function registerAKingdomDividedQuest(api) {
   api.onCustomEvent("npc-dialogue:line", handleLine);
   api.onCustomEvent("npc-dialogue:action", handleAction);
   api.onCustomEvent("quest:stage-changed", handleStageChanged);
+  api.onCustomEvent("quest:completed", handleQuestCompleted);
   api.onObjectInteraction(handleObjectInteraction);
   api.onItemAction(handleItemAction);
   api.onItemOnItem(handleItemOnItem);

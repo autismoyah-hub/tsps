@@ -80,6 +80,7 @@ const CALLERS = [
   { name: "the lamp of knowledge", item: 23516 },
   { name: "the Sins of the Father tome", item: 24690, done: ["sins_of_the_father"], last: { "quest.sins_of_the_father.tome-chapters": 5 } },
   { name: "A Kingdom Divided's lamp", item: 25820 },
+  { name: "A Kingdom Divided's second lamp", item: 23082 },
   { name: "The Blood Moon Rises' tome", item: 33715, done: ["the_blood_moon_rises"], last: { "quest.the_blood_moon_rises.tome-uses": 5 } },
   { name: "Ellen's training", npc: ELLEN, done: ["dragon_slayer_ii"] },
 ];
