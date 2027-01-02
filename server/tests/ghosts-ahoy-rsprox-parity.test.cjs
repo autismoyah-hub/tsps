@@ -159,15 +159,15 @@ for (const box of [ASHES_BOX, KEY_BOX]) for (const full of [false, true]) {
     if (f === g) return assert.equal(keys(f), 1);
     assert.equal(onFloor(f, KEY).length + onFloor(g, KEY).length, 0, "never on the floor, which is not saved");
     assert.equal(count(g, KEY), full ? 0 : 1, "in the pack when it has room");
-    // Still full at the next logout: still owed, and no other box drops it. It comes once there is room, and only once.
+    if (full) {
+      // Still owed: no other box drops it, and room alone doesn't bring it. The next login with room does.
+      h.PM.emitCustomEvent("interface:closed", { player: g.player, interfaceId: MESSAGE_BOX });
+      g.player.getInventory().deleteNumber(I.LOBSTER, 2);
+      h.ticks(g, 3);
+      assert.equal(keys(g), 0);
+    }
     g.player.onLogout();
     const last = loggedIn(t, g, PlayerSave.fromPlayer(g.player));
-    if (full) {
-      h.PM.emitCustomEvent("interface:closed", { player: last.player, interfaceId: MESSAGE_BOX });
-      assert.equal(keys(last), 0);
-      last.player.getInventory().deleteNumber(I.LOBSTER, 2);
-      h.ticks(last, 3);
-    }
     assert.equal(count(last, KEY), 1);
     last.player.onLogout();
     assert.equal(keys(loggedIn(t, last, PlayerSave.fromPlayer(last.player))), 1);
@@ -182,12 +182,42 @@ for (const box of [ASHES_BOX, KEY_BOX]) for (const full of [false, true]) {
     assert.equal(count(f, KEY), full ? 0 : 1);
     f.player.onLogout();
     assert.equal(count(loggedIn(t, f, PlayerSave.fromPlayer(f.player)), KEY), full ? 0 : 1, "nothing more at the next login");
-    const saved = loggedIn(t, f, save);
-    if (full) saved.player.getInventory().deleteNumber(I.LOBSTER, 1);
-    h.ticks(saved, 2);
-    assert.equal(count(saved, KEY), 1);
+    if (full) save.applyToPlayer(f.player), f.player.getInventory().deleteNumber(I.LOBSTER, 1);
+    assert.equal(count(loggedIn(t, f, full ? PlayerSave.fromPlayer(f.player) : save), KEY), 1);
   });
 }
+
+const NO_ROOM = "You don't have enough inventory space for the bone key.";
+/** Logged in with a full pack and the key owed, told so at the login. */
+async function owedAtLogin(t) {
+  const f = await petition(t, ASHES_BOX, { full: true });
+  f.player.onLogout();
+  const g = loggedIn(t, f, PlayerSave.fromPlayer(f.player));
+  assert.equal(g.messages.filter((m) => m.text === NO_ROOM).length, 1);
+  return g;
+}
+
+for (const [where, click] of Object.entries({
+  "Necrovarus": (f) => h.talk(f, f.necrovarus ??= h.spawn(f, ...NECROVARUS)),
+  "the locked tomb door": async (f) => {
+    f.player.getPacketSender().sendInterfaceRemoval();
+    if (f.player.getLocation().getZ() !== 1) f.player.setLocation(new core.Location(3655, 3514, 1));
+    await h.clickObject(f, core.ObjectIdentifiers.DOOR_144, [3656, 3514]);
+    assert.equal(STATE.get(f.player, STATE.VARBIT.TEMPLE_DOOR), 0);
+  },
+})) test(`a key owed since a login comes at ${where} once there is room, and only once`, async (t) => {
+  const f = await owedAtLogin(t);
+  await click(f);
+  assert.equal(keys(f), 0);
+  assert.equal(f.messages.filter((m) => m.text === NO_ROOM).length, 2);
+  f.player.getPacketSender().sendInterfaceRemoval();
+  f.player.getInventory().deleteNumber(I.LOBSTER, 2);
+  await click(f);
+  assert.equal(count(f, KEY), 1);
+  await click(f);
+  h.ticks(f, 2);
+  assert.equal(keys(f), 1);
+});
 
 test("a save in the middle of Necrovarus's boxes, with no logout after it, still gives the key", async (t) => {
   const f = await petition(t, ASHES_BOX);

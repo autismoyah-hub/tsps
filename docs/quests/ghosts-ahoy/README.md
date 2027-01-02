@@ -99,8 +99,9 @@ form's slot with the first; the key falls on Necrovarus's own tile on the second
 player alone and for 200 ticks (below). Ours: a player who leaves either box some other way gets the
 key too, since it can't be had again: at their feet, or in the pack at a logout or a server stop, which
 save no floor. With no room in the pack it is saved as owed
-(`ghosts-ahoy:bone-key-owed`) until it is in the pack: after a login it comes as soon as there is room,
-never on the floor. The locked door (3656,3514,1) brings a Ghost disciple's "What are you
+(`ghosts-ahoy:bone-key-owed`) until it is in the pack. It comes at a login,
+at a talk with Necrovarus or at the locked tomb door, when there is room; without room the player is told.
+Never on the floor. The locked door (3656,3514,1) brings a Ghost disciple's "What are you
 doing going in there?" (1668). The bone key on it: spam "You unlock the door." and the key is kept
 (1689). Open: inviswall 38848 on the door tile, the open door on the tile west, sound 56, back two
 ticks later (1691-1693). The coffin: "The coffin creaks open..." (1696), Search gives the robes in

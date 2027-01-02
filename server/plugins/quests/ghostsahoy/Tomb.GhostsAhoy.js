@@ -17,6 +17,7 @@
  */
 
 const State = require("./State.GhostsAhoy");
+const { ownsAnywhere } = require("../OwnedItems.Quests");
 
 const DOOR = Object.freeze({ x: 3656, y: 3514, z: 1 });
 const PAGE = "Ghosts Ahoy";
@@ -33,6 +34,7 @@ const MESSAGE = Object.freeze({
   COFFIN_CLOSE: "You close the coffin.",
   ROBES: "You take the Robes of Necrovarus from the remains of his mortal body.",
   NOTHING: "Nothing interesting happens.",
+  NO_ROOM: "You don't have enough inventory space for the bone key.", // Ours
 });
 
 let api;
@@ -62,6 +64,7 @@ function toggleDoor(request) {
   if (request.handled || !isDoor(request.location) || request.objectId !== ids.TOMB_DOOR) return;
   const { player } = request;
   if (State.get(player, State.VARBIT.TEMPLE_DOOR) === 1) return;
+  giveOwedKey(player);
   request.handled = true;
   const disciple = nearestDisciple(player);
   startTranscript(api, player, ids.GHOST_DISCIPLE, PAGE, TOMB_VARIANT,
@@ -128,7 +131,6 @@ const KEY_TICKS = 200;
 const MESSAGE_BOX = 229;
 
 const owesKey = (player) => player.getAttribute(KEY_OWED_ATTRIBUTE) === 1;
-const oweBoneKey = (player) => player.setAttribute(KEY_OWED_ATTRIBUTE, 1);
 
 /** The bone key falls once: on Necrovarus's tile (both recordings), or at the player's feet when they leave the talk. */
 function dropBoneKey(player, npc = null) {
@@ -144,14 +146,14 @@ function dropBoneKey(player, npc = null) {
  * leaving the world has it in the pack: a logout closes the chat first, and the floor is not saved.
  */
 function chatClosed({ player, interfaceId }) {
-  if (interfaceId !== MESSAGE_BOX) return;
+  if (interfaceId !== MESSAGE_BOX || owedSinceLogin.has(player)) return;
   if (player.isLeavingWorld() || player.isQueuedToLeave()) leave({ player });
-  else if (!waitingForRoom.has(player)) dropBoneKey(player);
+  else dropBoneKey(player);
 }
 
-/** Into the pack. With no room it stays owed: a login gives it once there is room, or the box's Continue if a stop is called off. */
+/** Into the pack before the save. With no room it stays owed: the next login gives it, or the box's Continue if a stop is called off. */
 function leave({ player }) {
-  if (!owesKey(player) || player.getInventory().getFreeSlots() === 0) return;
+  if (!owesKey(player) || owedSinceLogin.has(player) || player.getInventory().getFreeSlots() === 0) return;
   player.setAttribute(KEY_OWED_ATTRIBUTE, 0);
   player.getInventory().adds(ids.BONE_KEY, 1);
 }
@@ -161,23 +163,38 @@ function serverStops() {
   for (const player of core.World.getPlayers()) if (player) leave({ player });
 }
 
-/** Players owed the key since their login: no box is up for it, so closing some other one doesn't drop it. */
-const waitingForRoom = new WeakSet();
+/** Players who logged in owed the key: no box is up for it. Until they have it, only a login, Necrovarus and the tomb door give it. */
+const owedSinceLogin = new WeakSet();
 
-/** A key still owed at login comes into the pack, as soon as it has room. Never on the floor, which a logout or a stop would lose. */
+function oweBoneKey(player) {
+  owedSinceLogin.delete(player);
+  player.setAttribute(KEY_OWED_ATTRIBUTE, 1);
+}
+
+/** Nothing is owed any more to a player who has the key, or is past the door it opens. */
+const keySettled = (player) => ownsAnywhere(api, player, ids.BONE_KEY)
+  || State.get(player, State.VARBIT.TEMPLE_DOOR) === 1 || quest.isComplete(player);
+
+/** Ours: the key owed since a login, into the pack. Never on the floor, which a logout or a stop would lose. */
+function giveOwedKey(player) {
+  if (!owesKey(player) || !owedSinceLogin.has(player)) return;
+  const settled = keySettled(player);
+  if (!settled && player.getInventory().getFreeSlots() === 0) {
+    player.sendMessage(MESSAGE.NO_ROOM);
+    return;
+  }
+  player.setAttribute(KEY_OWED_ATTRIBUTE, 0);
+  if (!settled) player.getInventory().adds(ids.BONE_KEY, 1);
+}
+
+/** A tick after the login, once every login hook has put the pack right (as OpenWindowItems). Inside an instance the pack may be a lent one. */
 function login({ player }) {
-  leave({ player });
   if (!owesKey(player)) return;
-  const { Task, TaskManager } = core;
-  waitingForRoom.add(player);
-  TaskManager.submit(new (class BoneKeyTask extends Task {
-    execute() {
-      if (!player.isFinishingDeath() && !player.isQueuedToLeave()) leave({ player });
-      if (owesKey(player)) return;
-      waitingForRoom.delete(player);
-      this.stop();
-    }
-  })(1, player));
+  owedSinceLogin.add(player);
+  core.TaskManager.submit(new core.CountdownTask(player, 1, () => {
+    const area = player.getPrivateArea();
+    if (!player.isQueuedToLeave() && !player.isFinishingDeath() && (!area || area.countsAsMainWorld?.())) giveOwedKey(player);
+  }));
 }
 
 function attach(registry, shared) {
@@ -189,4 +206,4 @@ function attach(registry, shared) {
   api.onServerShutdown(serverStops);
 }
 
-module.exports = { attach, toggleDoor, keyOnDoor, openCoffin, closeCoffin, searchCoffin, oweBoneKey, dropBoneKey, chatClosed, leave, login, DOOR, MESSAGE };
+module.exports = { attach, toggleDoor, keyOnDoor, openCoffin, closeCoffin, searchCoffin, oweBoneKey, dropBoneKey, chatClosed, leave, login, giveOwedKey, DOOR, MESSAGE };

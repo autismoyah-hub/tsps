@@ -1124,6 +1124,7 @@ module.exports = function registerGhostsAhoyQuest(api) {
     const option = interactionOption(event);
     const { npcId } = event;
     let claimed = false;
+    if (npcId === NPC.NECROVARUS && option === "talk-to") Tomb.giveOwedKey(event.player);
     if (npcId === NPC.GHOST_CAPTAIN && option === "travel") claimed = travel(event);
     else if (option !== "talk-to") return;
     else if ((npcId === NPC.VELORINA || npcId === NPC.NECROVARUS) && !wearingAmulet(event.player) && !quest.isComplete(event.player)) {
