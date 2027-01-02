@@ -113,6 +113,46 @@ test("the second guard turns back to the player two or three ticks after Zanik's
   assert.ok(f.tick - shot <= 3, `${f.tick - shot} ticks after the shot; recorded 3 and 2`);
 });
 
+// Recorded: a guard's first 0 follows her first shot at him by two ticks (A 7708 and 7710, B 4830 and 4832).
+/** The first guard she shoots falls `wait` ticks after it; from her first shot at the next one to his first 0, in ticks. */
+function nextGuardsFirstHit(f, wait, next) {
+  const blocked = new Map(), shot = new Map(), her = zanik(f), shoot = her.performAnimation.bind(her), all = guards(f);
+  let loosed = false;
+  her.performAnimation = (animation) => { loosed = animation?.getId() === SHOT; return shoot(animation); };
+  for (const npc of all) {
+    const queue = npc.getCombat().getHitQueue(), add = queue.addPendingDamage.bind(queue), move = npc.performAnimation.bind(npc);
+    queue.addPendingDamage = (hits) => { if (!blocked.has(npc) && hits.some((hit) => hit.getDamage() === 0)) blocked.set(npc, f.tick); return add(hits); };
+    // The one she shoots at raises his guard in the same call.
+    npc.performAnimation = (animation) => { if (loosed && !shot.has(npc)) shot.set(npc, f.tick); loosed = false; return move(animation); };
+  }
+  const unhurt = () => { f.player.setHitpoints(90); for (const npc of all) if (npc.getHitpoints() > 0) npc.setHitpoints(40); go(f); };
+  for (let i = 0; i < 30 && !shot.size; i++) unhurt();
+  const [first] = shot.keys();
+  for (let i = 0; i < wait; i++) unhurt();
+  first.getCombat().addDamage(f.player, first.getHitpoints());
+  first.setHitpoints(0);
+  first.appendDeath();
+  const second = all.find((npc) => npc !== first && next(npc));
+  assert.ok(second, "the next guard is there");
+  for (let i = 0; i < 20 && !(shot.has(second) && blocked.has(second)); i++) unhurt();
+  assert.ok(shot.has(second), "she shoots him too");
+  return blocked.get(second) - shot.get(second);
+}
+for (const [when, wait] of [["on the tick of", 0], ["on the tick after", 1]]) {
+  test(`a guard who falls ${when} her shot: the next one is hit by no bolt but his own`, async (t) => {
+    const f = await back(t);
+    await runTo(f, 2010);
+    assert.equal(nextGuardsFirstHit(f, wait, (npc) => Math.abs(at(f, npc)[0] - 2010) <= 2), 2);
+  });
+  test(`and so in the fight after Sigmund's speech: a guard who falls ${when} her shot`, async (t) => {
+    const f = await back(t, { mask: 0 });
+    await walk(f, 2003, 5087);
+    until(f, () => text(f), "the confrontation");
+    for (let i = 0; i < 4 && text(f); i++) { await goOn(f); go(f); }
+    assert.equal(nextGuardsFirstHit(f, wait, () => true), 2);
+  });
+}
+
 test("with the guards dead Zanik goes to Sigmund by herself, and the player need not (B 4898 to 4904)", async (t) => {
   // B: the player stands on (2006, 5088) until 4901. She is beside them, and walks at 4899 and 4900, past them at 4901.
   const f = await back(t);

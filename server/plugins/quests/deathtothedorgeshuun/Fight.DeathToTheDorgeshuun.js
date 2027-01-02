@@ -190,6 +190,7 @@ function createFight(api, ctx, cellarOf) {
     const beat = state.beat = ((state.beat ?? -1) + 1) % ZANIK_COOLDOWN;
     const from = here(zanik), to = here(target);
     if (beat === 0) {
+      state.shotAt = target;
       const end = 41 + 5 * Math.max(1, distance);
       zanik.setPositionToFace(target.getLocation());
       stagehand.anim(zanik, ANIM.ZANIK_SHOT);
@@ -204,7 +205,8 @@ function createFight(api, ctx, cellarOf) {
       stagehand.anim(zanik, ANIM.ZANIK_BLOCK);
       stagehand.areaSound(player, SOUND.GUARD, [to.x, to.y, 0]);
     } else if (beat === 2) {
-      strike(target, 0);
+      // Captured: a guard's first 0 comes two ticks after her first shot at him (world 473: 7708 and 7710, 620: 4830 and 4832).
+      if (target === state.shotAt) strike(target, 0);
       if (!struck || !reached) return;
       strike(zanik, Math.floor(Math.random() * (GUARD_MAX_HIT + 1)));
       stagehand.areaSound(player, SOUND.ZANIK_HIT, [from.x, from.y, 0]);
