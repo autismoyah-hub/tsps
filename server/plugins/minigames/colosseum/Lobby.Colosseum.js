@@ -107,7 +107,7 @@ function enterArena(player, { echoToken = null, asked = false } = {}) {
     player.setAttribute(Shared.ATTR.ENTERING, false);
     if (!carried) return player.getPacketSender().setBusyModal(false);
     Run.start(player, { echoToken });
-  }, { moveTicks: Shared.ARENA_MOVE_TICKS });
+  }, { moveTicks: Shared.ARENA_MOVE_TICKS, closeTicks: Shared.ARENA_FADE_CLOSE_TICKS });
 }
 
 function confirmEntry(player) {

@@ -7,6 +7,7 @@
  * docs/fortis-colosseum.md records the live capture these ids and tiles come from.
  */
 
+const { closeFade } = require("../../world/AtmosphereOverlay");
 const { playsOwnSong } = require("../../quests/QuestScenes");
 const { onTheWay } = require("../../world/Landing");
 
@@ -209,6 +210,9 @@ const FADE_CYCLES = 50;
 const MOVE_TICKS = 2;
 const ARENA_MOVE_TICKS = 3;
 const FADE_IN_TICKS = 4;
+/** The fade closes this long after the screen opens; into the arena, as Minimus has spoken (rsprox.net 1227 t258, t333 and t1029, 1242 t113 and t376, normal world). */
+const FADE_CLOSE_TICKS = 2;
+const ARENA_FADE_CLOSE_TICKS = 6;
 
 function loc({ x, y, z = 0 }) {
   const { Location } = core();
@@ -372,11 +376,12 @@ function minimusSays(player, variant, npc = null) {
   return request.handled;
 }
 
-function fade(player, out) {
+function fade(player, out, closeTicks = FADE_CLOSE_TICKS) {
   const args = out ? [0, 255, 0, 0, FADE_CYCLES] : [0, 0, 0, 255, FADE_CYCLES];
   player.getPacketSender().sendSubInterface(OVERLAY_ATMOSPHERE_UID, FADE_OVERLAY, 1, {
     postScripts: [{ scriptId: SCRIPT.FADE, args }],
   });
+  if (!out) closeFade(core(), player, closeTicks);
 }
 
 /** One of the songs of the lobby's area, which is the city's too. */
@@ -396,7 +401,7 @@ const trips = new WeakMap();
  * `land(carried)` runs at the teleport: `carried` is false for who has died, respawned or been teleported since, and for
  * who has begun another trip. `back` runs as the screen returns, for who is still where the trip has put them.
  */
-function fadeMove(player, land, { moveTicks = MOVE_TICKS, back = () => {} } = {}) {
+function fadeMove(player, land, { moveTicks = MOVE_TICKS, closeTicks = FADE_CLOSE_TICKS, back = () => {} } = {}) {
   const sender = player.getPacketSender(), trip = {};
   trips.set(player, trip);
   const newest = () => trips.get(player) === trip;
@@ -414,14 +419,14 @@ function fadeMove(player, land, { moveTicks = MOVE_TICKS, back = () => {} } = {}
     if (!newest()) return;
     sender.sendVarbit(MINIMAP_STATE_VARBIT, 0);
     if (sender.getBusyWrites() === writes && !sender.isBusyModal()) sender.sendVarbit(VARBIT.BUSY, 0);
-    fade(player, false);
+    fade(player, false, closeTicks);
     if (there()) back();
   });
 }
 
 module.exports = {
   bind, core, api,
-  ARENA_MOVE_TICKS, FADE_IN_TICKS,
+  ARENA_MOVE_TICKS, FADE_IN_TICKS, ARENA_FADE_CLOSE_TICKS,
   LOBBY, CITY, LOBBY_RESPAWN, LOBBY_RETURN, ARENA, ARENA_START, MINIMUS_START, ARRIVAL_WALK, ARRIVAL_FACE, SOL_SEAT,
   NPC, OBJECT, VARP, VARBIT, INTERFACE, COMPONENT, SCRIPT, RANKS, BANK_GLORY,
   FINAL_WAVE, WAVES_BEFORE_SOL, ATTR, SOUND, MUSIC, MUSIC_WAVE_FADES, MUSIC_NO_FADES,
