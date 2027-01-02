@@ -13,7 +13,7 @@ let core;
 
 before(async () => {
   h.key = "regicide";
-  await h.setup([[2235, 3181], [3213, 3424]]);
+  await h.setup([[2235, 3181], [2200, 3169], [3213, 3424]]);
   core = h.core;
 });
 after(() => h.teardown());
@@ -119,17 +119,16 @@ test("four failures one after the other count four, then a pass counts none (bc5
   assert.deepEqual([x(f), failures(f), said(f, PASSED)], [2234, 4, 1]);
 });
 
-test("stepping onto the sticks and clicking Pass from there: the walk does not spring them (2972 t8037-t8042)", (t) => {
-  const f = actor(t);
-  f.roll.value = 0;
-  tick(f, { type: "move", worldX: 2237, worldY: 3181, modifierFlags: 0, run: false });
-  for (let i = 0; i < 3 && x(f) !== 2237; i++) tick(f);
-  assert.equal(x(f), 2237);
-  tick(f, PASS);
-  for (let i = 0; i < 8; i++) tick(f);
-  assert.deepEqual([x(f), said(f, SPRUNG), said(f, PASSED), f.player.getHitpoints()], [2234, 0, 1, 40]);
-  free(f);
-});
+for (const [when, clicks] of [["in the same tick", (step, pass) => [[step, pass]]], ["in the tick after the step", (step, pass) => [[step], [pass]]]]) {
+  test(`stepping onto the sticks and clicking Pass from there, ${when}: the walk does not spring them (2972 t8037-t8042)`, (t) => {
+    const f = actor(t, { at: [2199, 3169, 0] });
+    f.roll.value = 0;
+    for (const packets of clicks({ type: "move", worldX: 2200, worldY: 3169, modifierFlags: 0, run: false }, { ...PASS, x: 2200, y: 3169 })) tick(f, ...packets);
+    for (let i = 0; i < 8; i++) tick(f);
+    assert.deepEqual([tile(f), said(f, SPRUNG), said(f, PASSED), f.player.getHitpoints()], [[2202, 3169, 0], 0, 1, 40]);
+    free(f);
+  });
+}
 
 /** In the tick between the answer and the step. */
 const GONE = {
