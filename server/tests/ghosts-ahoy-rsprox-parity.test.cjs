@@ -156,12 +156,21 @@ for (const box of [ASHES_BOX, KEY_BOX]) for (const full of [false, true]) {
   for (const [how, leave] of Object.entries(LEAVE)) test(`${how} at "${box}"${pack} leaves one bone key`, async (t) => {
     const f = await petition(t, box, { full }), g = await leave(t, f);
     h.ticks(g, 3);
-    assert.equal(keys(...new Set([f, g])) - (f === g ? 0 : count(f, KEY)), 1);
-    if (f === g) return;
+    if (f === g) return assert.equal(keys(f), 1);
+    assert.equal(onFloor(f, KEY).length + onFloor(g, KEY).length, 0, "never on the floor, which is not saved");
     assert.equal(count(g, KEY), full ? 0 : 1, "in the pack when it has room");
-    // The next logout has nothing left to give.
+    // Still full at the next logout: still owed, and no other box drops it. It comes once there is room, and only once.
     g.player.onLogout();
-    assert.equal(count(loggedIn(t, g, PlayerSave.fromPlayer(g.player)), KEY), full ? 0 : 1);
+    const last = loggedIn(t, g, PlayerSave.fromPlayer(g.player));
+    if (full) {
+      h.PM.emitCustomEvent("interface:closed", { player: last.player, interfaceId: MESSAGE_BOX });
+      assert.equal(keys(last), 0);
+      last.player.getInventory().deleteNumber(I.LOBSTER, 2);
+      h.ticks(last, 3);
+    }
+    assert.equal(count(last, KEY), 1);
+    last.player.onLogout();
+    assert.equal(keys(loggedIn(t, last, PlayerSave.fromPlayer(last.player))), 1);
   });
 
   test(`a server stop called off at "${box}"${pack} leaves one bone key, and its save has it too`, async (t) => {
@@ -173,7 +182,10 @@ for (const box of [ASHES_BOX, KEY_BOX]) for (const full of [false, true]) {
     assert.equal(count(f, KEY), full ? 0 : 1);
     f.player.onLogout();
     assert.equal(count(loggedIn(t, f, PlayerSave.fromPlayer(f.player)), KEY), full ? 0 : 1, "nothing more at the next login");
-    assert.equal(keys(loggedIn(t, f, save)), 1);
+    const saved = loggedIn(t, f, save);
+    if (full) saved.player.getInventory().deleteNumber(I.LOBSTER, 1);
+    h.ticks(saved, 2);
+    assert.equal(count(saved, KEY), 1);
   });
 }
 

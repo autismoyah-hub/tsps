@@ -146,10 +146,10 @@ function dropBoneKey(player, npc = null) {
 function chatClosed({ player, interfaceId }) {
   if (interfaceId !== MESSAGE_BOX) return;
   if (player.isLeavingWorld() || player.isQueuedToLeave()) leave({ player });
-  else dropBoneKey(player);
+  else if (!waitingForRoom.has(player)) dropBoneKey(player);
 }
 
-/** Into the pack before the save. With no room it stays owed: the next login gives it, or the box's Continue if a stop is called off. */
+/** Into the pack. With no room it stays owed: a login gives it once there is room, or the box's Continue if a stop is called off. */
 function leave({ player }) {
   if (!owesKey(player) || player.getInventory().getFreeSlots() === 0) return;
   player.setAttribute(KEY_OWED_ATTRIBUTE, 0);
@@ -161,12 +161,23 @@ function serverStops() {
   for (const player of core.World.getPlayers()) if (player) leave({ player });
 }
 
-/** A key still owed at login comes as any item kept for it does: in the pack, or on the floor with a message (OpenWindowItems). */
+/** Players owed the key since their login: no box is up for it, so closing some other one doesn't drop it. */
+const waitingForRoom = new WeakSet();
+
+/** A key still owed at login comes into the pack, as soon as it has room. Never on the floor, which a logout or a stop would lose. */
 function login({ player }) {
+  leave({ player });
   if (!owesKey(player)) return;
-  player.setAttribute(KEY_OWED_ATTRIBUTE, 0);
-  player.keepForNextLogin([new core.Item(ids.BONE_KEY, 1)]);
-  api.emitCustomEvent("window-items:return", { player });
+  const { Task, TaskManager } = core;
+  waitingForRoom.add(player);
+  TaskManager.submit(new (class BoneKeyTask extends Task {
+    execute() {
+      if (!player.isFinishingDeath() && !player.isQueuedToLeave()) leave({ player });
+      if (owesKey(player)) return;
+      waitingForRoom.delete(player);
+      this.stop();
+    }
+  })(1, player));
 }
 
 function attach(registry, shared) {
