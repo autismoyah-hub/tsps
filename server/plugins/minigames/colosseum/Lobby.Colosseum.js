@@ -17,7 +17,6 @@
 
 const Shared = require("./Shared.Colosseum");
 const Run = require("./Run.Colosseum");
-const { died } = require("../../world/Landing");
 
 const LOBBY_STAIRS_ID = 50750;
 const TUNNEL_ID = 50751;
@@ -49,14 +48,33 @@ function syncGloryOnLogin({ player }) {
   Shared.syncGlory(player);
 }
 
+/**
+ * Between the city and the lobby, one music area. As the screen returns live sends its song four times, the one already
+ * playing too (rsprox.net 1227 t258, 1242 t113).
+ */
+function lobbyTrip(player, to) {
+  Shared.fadeMove(player, (carried) => { if (carried) player.moveTo(Shared.loc(to)); }, {
+    back() {
+      const song = areaSong(player);
+      for (let i = 0; i < 4; i++) Shared.playSong(player, song, Shared.MUSIC_WAVE_FADES);
+    },
+  });
+}
+
+/** The song playing, if it is one of the area's, or else one of those. */
+function areaSong(player) {
+  const { x, y, z } = Shared.LOBBY, playing = player.getSession().getCurrentMusicTrack();
+  return Shared.core().Music.tracksAt(x, y, z).includes(playing) ? playing : Shared.lobbySong();
+}
+
 function goDown({ player }) {
-  Shared.fadeMove(player, () => died(player) || player.moveTo(Shared.loc(Shared.LOBBY)));
+  lobbyTrip(player, Shared.LOBBY);
   return true;
 }
 
 function goUp(event) {
   if (event.objectId !== LOBBY_STAIRS_ID) return false;
-  Shared.fadeMove(event.player, () => died(event.player) || event.player.moveTo(Shared.loc(Shared.CITY)));
+  lobbyTrip(event.player, Shared.CITY);
   return true;
 }
 
@@ -72,7 +90,7 @@ function entryRefused(player) {
 }
 
 function enterArena(player, { echoToken = null, asked = false } = {}) {
-  if (Run.runOf(player)) return;
+  if (Run.runOf(player) || player.getAttribute(Shared.ATTR.ENTERING) === true) return; // already in, or on the way
   if (entryRefused(player)) return;
   if (!echoToken && !asked) {
     const entry = { player, boss: "sol-heredit", enter: () => enterArena(player, { asked: true }), handled: false };
@@ -85,11 +103,11 @@ function enterArena(player, { echoToken = null, asked = false } = {}) {
   player.setAttribute(Shared.ATTR.ENTERING, true);
   // The lobby's song goes with the answer, not with the teleport (rsprox.net 1227 t329, 1242 t372).
   Shared.playSong(player, Shared.MUSIC.SILENCE, Shared.MUSIC_KILL_TAIL_FADES);
-  Shared.fadeMove(player, () => {
+  Shared.fadeMove(player, (carried) => {
     player.setAttribute(Shared.ATTR.ENTERING, false);
-    if (died(player)) return player.getPacketSender().setBusyModal(false);
+    if (!carried) return player.getPacketSender().setBusyModal(false);
     Run.start(player, { echoToken });
-  }, Shared.ARENA_MOVE_TICKS);
+  }, { moveTicks: Shared.ARENA_MOVE_TICKS });
 }
 
 function confirmEntry(player) {
@@ -220,6 +238,8 @@ module.exports = function registerColosseumLobby(api) {
   api.onPlayerLogin(syncGloryOnLogin);
 };
 
+module.exports.goDown = goDown;
+module.exports.goUp = goUp;
 module.exports.tunnel = tunnel;
 module.exports.enterArena = enterArena;
 module.exports.bankChest = bankChest;

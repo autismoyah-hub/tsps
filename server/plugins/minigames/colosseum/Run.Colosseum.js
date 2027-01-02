@@ -29,6 +29,7 @@ const EchoSol = require("./Echo.Colosseum");
 const { ModifierSet, byKey } = require("./Modifiers.Colosseum");
 const CombatAchievements = require("./CombatAchievements.Colosseum");
 const Scoreboard = require("./Scoreboard.Colosseum");
+const { died } = require("../../world/Landing");
 const { sendBossKillCount } = require("../../interface/BossKillCount.plugin");
 const { blockNow } = require("../../combat/effects/DinhsBulwark.EquipmentEffects");
 
@@ -56,8 +57,6 @@ const MANTICORE_SPAWN_ANIM = 10871;
 /** The intermission screen's three offer slots: varps if4, if5 and if6 (capture). */
 const OFFER_VARPS = [264, 265, 266];
 const OP1 = 1 << 1;
-/** The lobby's own track (capture: 811, civitas_illa_fortis_2, on the way out). */
-const LOBBY_TRACK = 811;
 /** Interface 865's clickable lists (capture: if_setevents on open). */
 const INTERMISSION_EVENTS = [[8, 0, 3], [39, 0, 3], [34, 0, 26], [37, 0, 30]];
 /** Live's plain game message when Minimus is clicked with a between-wave choice still pending. */
@@ -873,20 +872,21 @@ class ColosseumRun {
       // instance left, the music area re-resolves to the building's own track (782); marking it
       // as playing keeps the engine quiet until the teleport.
       if (!Shared.ownSong(player)) player.getSession?.()?.setCurrentMusicTrack?.(Shared.MUSIC.COLOSSEUM);
-      Shared.fadeMove(player, () => {
-        player.moveTo(Shared.loc(Shared.LOBBY_RETURN));
+      const song = Shared.lobbySong();
+      Shared.fadeMove(player, (carried) => {
         Shared.api().emitCustomEvent("boss-hud:reset", { player });
+        if (!died(player)) restoreStats(player);
+        if (!carried) return;
+        player.moveTo(Shared.loc(Shared.LOBBY_RETURN));
         Shared.sound(player, Shared.SOUND.MODIFIER_GLORY);
-        if (!Shared.ownSong(player)) player.getSession?.()?.setCurrentMusicTrack?.(LOBBY_TRACK);
-        restoreStats(player);
-      });
-      Shared.later(player, Shared.FADE_IN_TICKS, () => {
-        // Capture (R1 5407, two ticks after the teleport, as rsprox.net 1227 t1029): civitas_illa_fortis_2
-        // (811) three times on the way out - once without fades, then twice fading out and in.
-        Shared.playSong(player, LOBBY_TRACK, Shared.MUSIC_NO_FADES);
-        Shared.playSong(player, LOBBY_TRACK, Shared.MUSIC_WAVE_FADES);
-        Shared.playSong(player, LOBBY_TRACK, Shared.MUSIC_WAVE_FADES);
-      });
+        if (!Shared.ownSong(player)) player.getSession?.()?.setCurrentMusicTrack?.(song);
+      }, { back() {
+        // Capture, two ticks after the teleport: a song of the lobby's area (R1 5407: 811; rsprox.net 1227 t1029: 787)
+        // three times - once without fades, then twice fading out and in.
+        Shared.playSong(player, song, Shared.MUSIC_NO_FADES);
+        Shared.playSong(player, song, Shared.MUSIC_WAVE_FADES);
+        Shared.playSong(player, song, Shared.MUSIC_WAVE_FADES);
+      } });
     }
   }
 }

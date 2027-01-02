@@ -8,6 +8,7 @@
  */
 
 const { playsOwnSong } = require("../../quests/QuestScenes");
+const { onTheWay } = require("../../world/Landing");
 
 const state = { api: null, core: null };
 
@@ -378,24 +379,43 @@ function fade(player, out) {
   });
 }
 
+/** One of the songs of the lobby's area, which is the city's too. */
+function lobbySong() {
+  return core().Music.areaTrackAt(LOBBY.x, LOBBY.y, LOBBY.z);
+}
+
+/** Each player's newest trip. One begun before the last has ended takes over: the older one's landing and end do nothing. */
+const trips = new WeakMap();
+
 /**
  * A trip. Live (normal worlds: rsprox.net 1227 t254, t329 and t1025, 1242 t109 and t372; rsprox.com
- * d53c688b24434f6e8f477502f0e8de91 t2553): out and busy, the minimap gone a tick later, the teleport
- * (`action`) at +2, or +3 into the arena, and the screen and the minimap mostly back at +4. Busy ends with it,
- * unless something else has set it meanwhile (a bank opened on the way), or the run's own lock goes on (the
- * arrival in the arena).
+ * d53c688b24434f6e8f477502f0e8de91 t2553): out and busy, the minimap gone a tick later, the teleport at +2, or +3
+ * into the arena, and the screen and the minimap mostly back at +4. Busy ends with it, unless something else has set
+ * it meanwhile (a bank opened on the way), or the run's own lock goes on (the arrival in the arena).
+ *
+ * `land(carried)` runs at the teleport: `carried` is false for who has died, respawned or been teleported since, and for
+ * who has begun another trip. `back` runs as the screen returns, for who is still where the trip has put them.
  */
-function fadeMove(player, action, moveTicks = MOVE_TICKS) {
-  const sender = player.getPacketSender();
+function fadeMove(player, land, { moveTicks = MOVE_TICKS, back = () => {} } = {}) {
+  const sender = player.getPacketSender(), trip = {};
+  trips.set(player, trip);
+  const newest = () => trips.get(player) === trip;
+  let there = onTheWay(player);
   sender.sendVarbit(VARBIT.BUSY, 1);
   const writes = sender.getBusyWrites();
   fade(player, true);
-  later(player, 1, () => sender.sendVarbit(MINIMAP_STATE_VARBIT, 2));
-  later(player, moveTicks, action);
+  later(player, 1, () => { if (newest()) sender.sendVarbit(MINIMAP_STATE_VARBIT, 2); });
+  later(player, moveTicks, () => {
+    const carried = newest() && there();
+    land(carried);
+    there = carried ? onTheWay(player) : () => false;
+  });
   later(player, FADE_IN_TICKS, () => {
+    if (!newest()) return;
     sender.sendVarbit(MINIMAP_STATE_VARBIT, 0);
     if (sender.getBusyWrites() === writes && !sender.isBusyModal()) sender.sendVarbit(VARBIT.BUSY, 0);
     fade(player, false);
+    if (there()) back();
   });
 }
 
@@ -406,6 +426,6 @@ module.exports = {
   NPC, OBJECT, VARP, VARBIT, INTERFACE, COMPONENT, SCRIPT, RANKS, BANK_GLORY,
   FINAL_WAVE, WAVES_BEFORE_SOL, ATTR, SOUND, MUSIC, MUSIC_WAVE_FADES, MUSIC_NO_FADES,
   MUSIC_KILL_TAIL_FADES, MUSIC_REFRESH_SILENCE_FADES, MUSIC_REFRESH_TICKS, HEAL_SPLAT, SCRIPT_FORCE_ANGLE, MINIMAP_STATE_VARBIT,
-  loc, inArena, gloryOf, syncGlory, rankOf, later, afterInput, flushAfterInput, repeat, statement, options, minimusSays, fade, fadeMove,
+  loc, inArena, gloryOf, syncGlory, rankOf, later, afterInput, flushAfterInput, repeat, statement, options, minimusSays, fade, fadeMove, lobbySong,
   npcSay, sound, areaSound, forceAngle, ownSong, playSong, playJingle, playVictoryJingle,
 };

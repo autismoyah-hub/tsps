@@ -15,9 +15,11 @@ const { PluginManager: PM } = require("../dist/plugins/PluginManager");
 const { ClientConnection } = require("../dist/net/NetworkBuilder");
 const { World } = require("../dist/game/World");
 const { GameEngine } = require("../dist/game/GameEngine");
+const { GameConstants } = require("../dist/game/GameConstants");
 const { NpcDefinitionLoader } = require("../dist/game/definition/loader/impl/NpcDefinitionLoader");
 const Shared = require("../plugins/minigames/colosseum/Shared.Colosseum");
 const Run = require("../plugins/minigames/colosseum/Run.Colosseum");
+const Lobby = require("../plugins/minigames/colosseum/Lobby.Colosseum");
 
 const BUSY = 12393, MINIMAP = 6719, WARNING_OFF = 9993;
 const SCREEN = 865, CHEST = 864, MANTA_RAY = 391, SPLINTERS = 28924;
@@ -124,6 +126,7 @@ async function betweenWaves(t) {
   return { ...c, run };
 }
 
+const sorted = (rows) => [...rows].sort();
 const warnings = (c) => c.lines.filter(([text]) => text === CHOICE).length;
 
 test("the entrance clicked again as the player lands in the city: the screen stays black until the second trip has landed", async (t) => {
@@ -162,5 +165,145 @@ test("between waves arrows that go into the worn quiver bring the choice warning
   await c.send({ type: "ground_item_action", itemId: DRAGON_ARROW, x: c.tile()[0], y: c.tile()[1], option: "Take" });
   await c.ticks(3);
   assert.equal(c.player.getAttribute(Quiver.ATTRIBUTE).amount, 15, "the arrows are in the quiver");
+  assert.equal(warnings(c), 1);
+});
+
+/** The fade out of each trip is a click of its own: the entrance, the stairs, or the tunnel with its warning turned off. */
+const DOWN = [50749, 1796, 3106], UP = [50750, 1796, 9506], TUNNEL = [50751, 1810, 9506];
+const screen = (c) => c.log.findLast(([what]) => what === "in" || what === "out")[0];
+/** Nothing of a trip is left: the screen and the minimap are back, and they can walk. */
+const settled = (c) => [screen(c), c.sender.getVarbit(MINIMAP), c.sender.getVarbit(BUSY), c.player.getAttribute(Shared.ATTR.ENTERING) === true];
+
+/** `count` trips from `from`, each begun by `begin` as many ticks after the last as `gap`: what each tick of the last one showed. */
+async function tripsOnTop(t, from, begin, gap, count) {
+  const c = await enter(t, from);
+  for (let i = 0; i < count; i++) {
+    if (i > 0) await c.ticks(gap);
+    c.log.length = 0;
+    begin(c.player);
+  }
+  await c.ticks(8);
+  return c;
+}
+
+for (const [name, from, begin, to] of [
+  ["down", CITY, (player) => Lobby.goDown({ player }), LOBBY],
+  ["up", LOBBY, (player) => Lobby.goUp({ player, objectId: UP[0] }), CITY],
+]) test(`${name}: a second and a third trip begun on any tick of the one before run their own time, and only the newest ends`, async (t) => {
+  for (const count of [2, 3]) for (const gap of [0, 1, 2, 3, 4, 5]) {
+    const c = await tripsOnTop(t, from, begin, gap, count), what = `${count} trips ${gap} apart: ${c.trip()}`;
+    const rows = c.trip().filter((row) => /^(in|at|minimap 0|busy 0)/.test(row));
+    assert.deepEqual(sorted(rows), sorted([`at ${to} +2`, "minimap 0 +4", "busy 0 +4", "in +4"]), what);
+    assert.deepEqual([c.tile(), ...settled(c)], [to, "in", 0, 0, false], what);
+  }
+});
+
+test("there and back: a trip the other way begun on any tick of one ends where it goes", async (t) => {
+  const down = (player) => Lobby.goDown({ player }), up = (player) => Lobby.goUp({ player, objectId: UP[0] });
+  for (const [from, first, second, to] of [[CITY, down, up, CITY], [LOBBY, up, down, LOBBY]]) for (const gap of [0, 1, 2, 3, 4]) {
+    const c = await enter(t, from), what = `${gap} ticks into the one to ${from === CITY ? "the lobby" : "the city"}`;
+    first(c.player);
+    await c.ticks(gap);
+    c.log.length = 0;
+    second(c.player);
+    await c.ticks(8);
+    assert.deepEqual(c.trip().filter((row) => row.startsWith("in")), ["in +4"], `${what}: ${c.trip()}`);
+    assert.deepEqual([c.tile(), ...settled(c)], [to, "in", 0, 0, false], what);
+  }
+});
+
+test("a click on the stairs or the tunnel on any tick of the way into the arena changes nothing of it", async (t) => {
+  for (const object of [UP, TUNNEL]) for (const gap of [0, 1, 2, 3]) {
+    const c = await enter(t, [1808, 9506]), what = `${object[0]}, ${gap} ticks in`;
+    c.player.setAttribute(Shared.ATTR.NO_WARNING, true);
+    await c.object(...TUNNEL);
+    await c.until(() => c.log.some(([row]) => row === "out"), "the fade");
+    await c.ticks(gap);
+    await c.object(...object);
+    await c.ticks(14 - gap);
+    assert.deepEqual(c.trip().filter((row) => /^(out|in|at)/.test(row)), ["out +0", `at ${ARENA} +3`, "in +4"], what);
+    assert.ok(Run.runOf(c.player), what);
+    assert.deepEqual(settled(c), ["in", 0, 0, false], what);
+  }
+});
+
+test("a lobby trip and the way into the arena begun on any tick of each other: the newest is the player's", async (t) => {
+  const up = (player) => Lobby.goUp({ player, objectId: UP[0] }), arena = (player) => Lobby.enterArena(player);
+  for (const [first, second, run] of [[up, arena, true], [arena, up, false], [arena, arena, true]]) for (const gap of [0, 1, 2]) {
+    const c = await enter(t, LOBBY), what = `${first === up ? "up" : "arena"}, ${second === up ? "up" : "arena"} ${gap} later`;
+    first(c.player);
+    await c.ticks(gap);
+    second(c.player);
+    await c.ticks(16);
+    assert.equal(Boolean(Run.runOf(c.player)), run, what);
+    if (!run) assert.deepEqual(c.tile(), CITY, what);
+    assert.deepEqual(settled(c), ["in", 0, 0, false], what);
+  }
+});
+
+/** A server stop whose saves fail: it is called off, who was dying has respawned, and the world goes on. */
+async function stopCalledOff(t) {
+  const exit = t.mock.method(process, "exit", () => {}), error = t.mock.method(console, "error", () => {});
+  const refused = t.mock.method(GameConstants.PLAYER_PERSISTENCE, "refusedAtShutdown", () => Promise.reject(new Error("write failed")));
+  await Server.gracefulShutdown("test");
+  assert.equal(exit.mock.callCount(), 0);
+  for (const mocked of [exit, error, refused]) mocked.mock.restore();
+}
+
+for (const [name, from, begin, ticks] of [
+  ["down", CITY, (c) => Lobby.goDown({ player: c.player }), 2],
+  ["up", LOBBY, (c) => Lobby.goUp({ player: c.player, objectId: UP[0] }), 2],
+  ["into the arena", LOBBY, (c) => Lobby.enterArena(c.player), 3],
+  ["out of the arena", LOBBY, async (c) => { const run = Run.start(c.player); await c.ticks(12); run.end("left"); }, 2],
+]) test(`${name}: who dies in the fade stays at the respawn, also when a server stop called off ends the death early`, async (t) => {
+  for (let fell = 0; fell < ticks; fell++) for (let stop = fell; stop <= ticks; stop++) {
+    const c = await enter(t, from), what = `fell at +${fell}, ${stop === ticks ? "no stop" : `stop at +${stop}`}`;
+    PM.emitCustomEvent("gravestones:met-death", { player: c.player }); // a first death goes to a Death's Office of their own
+    await begin(c);
+    await c.ticks(fell);
+    c.player.setHitpoints(0);
+    c.player.appendDeath();
+    await c.ticks(stop - fell);
+    if (stop < ticks) await stopCalledOff(t);
+    await c.ticks(16);
+    assert.deepEqual([c.tile(), c.player.getHitpoints() > 0, Run.runOf(c.player) == null, ...settled(c)], [[3222, 3218], true, true, "in", 0, 0, false], what);
+  }
+});
+
+test("a teleport that takes the player away in the fade is the last word", async (t) => {
+  const c = await enter(t, CITY);
+  await c.object(...DOWN);
+  await c.until(() => c.log.some(([what]) => what === "out"), "the trip");
+  c.player.moveTo(new core.Location(3222, 3218, 0));
+  await c.ticks(8);
+  assert.deepEqual([c.tile(), ...settled(c)], [[3222, 3218], "in", 0, 0, false]);
+});
+
+// Live sends the area's song as the screen returns, also the one already playing: rsprox.net 1227 t258 (811), 1242 t113 (787).
+test("the lobby's song comes four times as the screen returns: the one playing, or one of the area's after another", async (t) => {
+  for (const [from, object] of [[CITY, DOWN], [LOBBY, UP]]) for (const playing of [811, 787, 76]) {
+    const c = await enter(t, from);
+    c.player.getSession().setCurrentMusicTrack(playing);
+    await c.object(...object);
+    await c.ticks(10);
+    const songs = c.trip().filter((row) => row.startsWith("song "));
+    assert.equal(songs.length, 4, `${c.trip()}`);
+    assert.equal(new Set(songs).size, 1);
+    assert.match(songs[0], playing === 76 ? /^song (811|787) \+4$/ : new RegExp(`^song ${playing} \\+4$`));
+  }
+});
+
+test("between waves an item taken by Telekinetic Grab brings the choice warning too, and one it can't take does not", async (t) => {
+  const c = await betweenWaves(t), at = c.player.getLocation().clone();
+  core.ItemOnGroundManager.registerLocation(c.player, new core.Item(MANTA_RAY, 1), at);
+  await c.ticks(2);
+  const item = core.ItemOnGroundManager.getGroundItem?.(c.player, MANTA_RAY, at) ?? core.World.getItems().find((one) => one.getItem().getId() === MANTA_RAY);
+  assert.equal(core.ItemOnGroundManager.transferToInventory(c.player, item, "telegrab"), 1);
+  assert.equal(warnings(c), 1);
+  for (let slot = 0; slot < 28; slot++) c.player.getInventory().setItem(slot, new core.Item(1931, 1));
+  core.ItemOnGroundManager.registerLocation(c.player, new core.Item(MANTA_RAY, 1), at);
+  await c.ticks(2);
+  const next = core.World.getItems().find((one) => one.getItem().getId() === MANTA_RAY);
+  assert.equal(core.ItemOnGroundManager.transferToInventory(c.player, next, "telegrab"), 0);
   assert.equal(warnings(c), 1);
 });

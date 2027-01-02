@@ -181,16 +181,18 @@ test("Fortis Colosseum, Area: the run's song, sent again at later waves, runs ou
   assert.deepEqual(until(2215), [[1654, 147], [1656, 782], [2206, 147], [2208, 782]]);
 });
 test("Fortis Colosseum, Area: the lobby's song, sent once without fades and twice with them on the way out, plays its length and a tick", (t) => {
-  const f = colosseum(t, "Area"), { Music } = h.core, LOBBY_SONG = 811, session = f.player.getSession();
+  const f = colosseum(t, "Area"), { Music } = h.core, session = f.player.getSession();
   f.heard();
   f.run.end("left");
   let sentAt = -1;
   for (let i = 0; i < 12; i++) {
     f.turns(1);
-    if (sentAt < 0 && f.music.includes(LOBBY_SONG)) sentAt = session.musicTick;
+    if (sentAt < 0 && f.music.length > 0) sentAt = session.musicTick;
   }
-  assert.deepEqual(f.heard(), [LOBBY_SONG, LOBBY_SONG, LOBBY_SONG]);
-  assert.equal(session.musicTrackEndsAt, sentAt + Music.lengthTicks(LOBBY_SONG) + 1);
+  const heard = f.heard(), [song] = heard;
+  assert.ok([811, 787].includes(song), `a song of the lobby's area: ${song}`);
+  assert.deepEqual(heard, [song, song, song]);
+  assert.equal(session.musicTrackEndsAt, sentAt + Music.lengthTicks(song) + 1);
 });
 test("Skotizo's song, which the area does not know, comes back after a volume raised from 0, held music or not", (t) => {
   const f = listener(t, "Area", [3222, 3218, 0]), { SILENCE_TRACK } = h.core.Music, session = f.player.getSession();

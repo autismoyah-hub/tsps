@@ -124,7 +124,6 @@ function fakeApi() {
     onBeforeObjectInteraction: (handler) => (hooks.beforeObject ??= []).push(handler),
     onNpcInteraction: (name, actions) => { hooks.npcs[name] = actions; },
     onNpcRoute: (handler) => (hooks.npcRoute ??= []).push(handler),
-    onGroundItemPickup: (handler) => (hooks.pickup ??= []).push(handler),
     onCanUnequip: () => {},
     onCombatHitRoll: () => {},
     onCombatHitResolved: (handler) => (hooks.hitResolved ??= []).push(handler),

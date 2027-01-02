@@ -66,8 +66,8 @@ function refuseWorldInputWhileIntermission(event) {
 }
 
 /** Every item taken with the choice still pending brings its warning, the screen open or not (rsprox.net 1227 t1001-1005). */
-function warnOnPickup(event) {
-  if (event.source !== "telegrab") Run.runOf(event.player)?.warnOfChoice();
+function warnOnTake({ player }) {
+  Run.runOf(player)?.warnOfChoice();
 }
 
 /** The packets that walk the player. */
@@ -208,7 +208,7 @@ module.exports = function registerColosseumArena(api) {
   Shared.bind(api);
   api.persistAttribute(Run.ATTR_RUN, undefined, { boundToPlace: true });
   api.onNpcRoute(reachMinimus);
-  api.onGroundItemPickup(warnOnPickup);
+  api.onCustomEvent("ground-items:taken", warnOnTake);
   api.onNpcInteraction("Minimus", { "Start-wave": startWave, Leave: leave });
   api.onInterfaceActionButton(MOD_BUTTONS, pickModifier);
   api.onInterfaceActionButton(CONFIRM_BUTTON, confirm);

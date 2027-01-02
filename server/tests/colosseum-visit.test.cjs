@@ -127,16 +127,23 @@ async function betweenWaves(t) {
 
 const sorted = (rows) => [...rows].sort();
 const TRIP = (to) => sorted(["busy 1 +0", "out +0", "minimap 2 +1", `at ${to} +2`, "minimap 0 +4", "busy 0 +4", "in +4"]);
+/** The trip's rows with its song, one of the two of the lobby's area, sent `times` times as the screen returns. */
+function assertTrip(c, to, times) {
+  const rows = c.trip(), songs = rows.filter((row) => row.startsWith("song "));
+  assert.deepEqual(sorted(rows.filter((row) => !songs.includes(row))), TRIP(to));
+  assert.match(songs[0], /^song (811|787) \+4$/);
+  assert.deepEqual(songs, Array(times).fill(songs[0]));
+}
 
 test("down to the lobby and back up: the teleport two ticks after the fade out, the screen back two later", async (t) => {
   const c = await enter(t, CITY);
   await c.object(50749, 1796, 3106);
   await c.ticks(8);
-  assert.deepEqual(sorted(c.trip()), TRIP(LOBBY));
+  assertTrip(c, LOBBY, 4);
   c.log.length = 0;
   await c.object(50750, 1796, 9506);
   await c.ticks(10);
-  assert.deepEqual(sorted(c.trip()), TRIP(CITY));
+  assertTrip(c, CITY, 4);
 });
 
 test("a bank opened on the way to the lobby stays busy when the screen returns", async (t) => {
@@ -220,5 +227,5 @@ test("the claimed chest: its loot's lines and busy a tick after it opens, and ou
   await c.choose(1);
   assert.deepEqual(c.tile(), [1829, 3103]);
   await c.ticks(8);
-  assert.deepEqual(sorted(c.trip()), sorted([...TRIP([1801, 9506]), "song 811 +4", "song 811 +4", "song 811 +4"]));
+  assertTrip(c, [1801, 9506], 3);
 });
