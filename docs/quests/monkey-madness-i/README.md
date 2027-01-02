@@ -34,6 +34,24 @@ been played in a client.
 
 ## Findings
 
+### 2027-01-02 · chapter 3 read in both recordings
+
+From the second and third greegree to the scene after Awowogei has the monkey: A (317dacf489ae4a2db13f59e894d3a491) 6687-8268 and
+B (c083e0bca0444119b7e065a14d8b64d3) 7640-8684. The words of every talk matched but for one line. What changed:
+
+- 93 lines are sent with the chat head live gives them (`data/monkey-madness-i-chatheads.json`); nearly all had the
+  default 589. Kruk's word at the gate is 614 (A 7761, B 8178). Where both have a line, they agree. A line neither has keeps the
+  default.
+- The player greets Kruk with "Hello?" before asking for the audience (A 8054, B 8468). The Wiki's transcript leaves it out.
+- The ook (sound 1679) plays as Awowogei takes the monkey (A 8193, B 8609).
+- The Minder shakes his head (856) as his last line opens (A 7254, B 7662). The player did it here, a line later.
+- Kruk's gate opens, with its sound, on the tick his line closes (A 7767, B 8183); it was a tick later. The first step is
+  still a tick later than live's.
+
+Left as it was, because the recordings differ: the Minder lets the player out on 2612,3284 in A (7350) and on 2609,3280 in B
+(7757), both from 2606,3280; ours is A's. After Kruk's escort the screen comes back 4 ticks after the landing in A (8081 to 8085)
+and 8 in B (8494 to 8502); ours takes 4.
+
 ### 2026-12-23 · dead ends and talks
 
 - **fixed** A player who left the zoo's pen without the Monkey minder (a teleport, a death) could never be caught again, so

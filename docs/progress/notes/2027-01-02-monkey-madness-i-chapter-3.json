@@ -1,0 +1,75 @@
+{
+  "item": "Quests/Monkey Madness I",
+  "note": "2027-01-02, branch fix/monkey-madness-i-chapter-3: chapter 3 read in rsprox.com 317dacf489ae4a2db13f59e894d3a491 (t6687-t8268) and c083e0bca0444119b7e065a14d8b64d3 (t7640-t8684). 93 lines and Kruk's word at the gate have their recorded chat heads, the player greets Kruk, the monkey's ook plays at the hand-in, the Minder (not the player) shakes his head, and the gate opens on the tick Kruk's line closes. Verified by server/tests/monkey-madness-i-chapter-3.test.cjs. Task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/quests/monkeymadnessi/ChatHeads.MonkeyMadnessI.js",
+    "server/plugins/quests/data/monkey-madness-i-chatheads.json",
+    "server/tests/monkey-madness-i-chapter-3.test.cjs"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-dialogue-branches",
+        "rsprox": [
+          {
+            "id": "rsprox.com:317dacf489ae4a2db13f59e894d3a491",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-14",
+            "worldActivity": "normal world 573",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Chapter 3's talks with their chat heads: another greegree, the Minder, the zoo monkey, Garkor, the Elder Guard, Kruk, Awowogei, the hand-in and Garkor after it (t6687-t8268)."
+            ]
+          },
+          {
+            "id": "rsprox.com:c083e0bca0444119b7e065a14d8b64d3",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-17",
+            "worldActivity": "normal world 591",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Chapter 3's talks with their chat heads, from the Minder to Garkor after the hand-in (t7640-t8684)."
+            ]
+          }
+        ],
+        "uncovered": [
+          "The chat heads of chapter 3's other talks (the wrong greegree, Kruk before Garkor's order, Muruwoi and Uwogo spoken to, a wait for the monkey, poking it) are the default: neither whole-quest recording has them.",
+          "The talk of the scene after the hand-in was not compared (c083e0bc t8701-t8790)."
+        ]
+      },
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "rsprox": [
+          {
+            "id": "rsprox.com:317dacf489ae4a2db13f59e894d3a491",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-14",
+            "worldActivity": "normal world 573",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Kruk's gate (t7761-t7768) and escort (t8077-t8085), the Minder's pen (t7254-t7262) and release (t7346-t7355), the monkey handed over with its ook (t8193)."
+            ]
+          },
+          {
+            "id": "rsprox.com:c083e0bca0444119b7e065a14d8b64d3",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-17",
+            "worldActivity": "normal world 591",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Kruk's gate (t8178-t8185) and escort (t8490-t8502), the Minder's pen (t7662-t7669) and release (t7752-t7762), the monkey handed over with its ook (t8609)."
+            ]
+          }
+        ],
+        "uncovered": [
+          "The Minder's release lands on 2612,3284 in 317dacf4 (t7350) and on 2609,3280 in c083e0bc (t7757); ours is the first. The screen comes back 4 ticks after Kruk's landing in the one and 8 in the other; ours takes 4.",
+          "The first step through Kruk's gate comes a tick after the gate opens; live's comes with it."
+        ]
+      }
+    ]
+  }
+}
