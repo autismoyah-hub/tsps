@@ -356,3 +356,52 @@ test("the way out plays its sound (8014) after a win only, as the player lands",
     assert.deepEqual(sounds, won ? ["1801,9506"] : []);
   }
 });
+
+/**
+ * Sound 8014 goes with a best Glory that is beaten, not with a win. Leagues VI, the only recordings of it: rsprox.net 1150 beats
+ * the best (4130) on seven ways out and plays it on all seven, two of them deaths (t12277, t13184); 27 wins that don't beat it
+ * (1150 from t27095, 1156, 1239, 1247, 4119) are silent. In a normal world 1227 has a first best (0 to 200, a claim) without it.
+ */
+async function wonRun(t, best) {
+  const c = await enter(t, LOBBY), run = Run.start(c.player);
+  await c.ticks(12);
+  c.player.setAttribute(Shared.ATTR.GLORY, best);
+  run.wave = 11;
+  run.completeWave();
+  await c.until(() => run.stage === "finished", "the chest", 30);
+  const { sendSound } = c.sender;
+  t.mock.method(c.sender, "sendSound", function (id, ...rest) { if (id === 8014) c.log.push(["8014", c.log.at(-1)?.[1]]); return sendSound.call(this, id, ...rest); });
+  c.log.length = 0;
+  return { ...c, run };
+}
+
+test("a win that does not beat the best Glory leaves without sound 8014", async (t) => {
+  const c = await wonRun(t, 1_000_000_000);
+  c.run.end("left");
+  await c.ticks(8);
+  assert.deepEqual(c.tile(), [1801, 9506]);
+  assert.deepEqual(c.trip().filter((row) => row.startsWith("8014")), []);
+});
+
+test("a win that beats an earlier best Glory plays sound 8014 as the screen returns, two ticks after the teleport", async (t) => {
+  const c = await wonRun(t, 1);
+  c.run.end("left");
+  await c.ticks(8);
+  assert.deepEqual(c.trip().filter((row) => row.startsWith("8014")), ["8014 +4"]); // 1150 t15080 out, t15082 teleport, t15084
+});
+
+test("a death in a run that beats an earlier best Glory plays sound 8014 as the player lands in the lobby", async (t) => {
+  const c = await enter(t, LOBBY), run = Run.start(c.player), heard = [];
+  PM.emitCustomEvent("gravestones:met-death", { player: c.player });
+  await c.ticks(12);
+  c.player.setAttribute(Shared.ATTR.GLORY, 1);
+  run.glory = 2000;
+  const { sendSound } = c.sender;
+  let n = 0, landed = null;
+  t.mock.method(c.sender, "sendSound", function (id, ...rest) { if (id === 8014) heard.push(n); return sendSound.call(this, id, ...rest); });
+  c.player.setHitpoints(0);
+  c.player.appendDeath();
+  for (; n < 14; n++) { await c.ticks(); if (landed === null && !Run.runOf(c.player)) landed = n; }
+  assert.equal(c.player.getAttribute(Shared.ATTR.GLORY), 2000, "the best is beaten");
+  assert.deepEqual(heard, [landed]);
+});
