@@ -36,9 +36,9 @@ been played in a client.
 
 ### 2027-01-02 · chapter 3 read in three recordings
 
-From the second and third greegree to the scene after Awowogei has the monkey: A (317dacf489ae4a2db13f59e894d3a491) 6687-8268 and
-B (c083e0bca0444119b7e065a14d8b64d3) 7640-8684. A third whole-quest recording, C (3f908fd3c76e4d478418e3a62a74bd61, normal
-world 514), has the same from the Minder to the scene at 8483-9686, with the same 85 heads. The words of every talk matched but for one line. What changed:
+From the second greegree to the scene after Awowogei has the monkey: A (317dacf489ae4a2db13f59e894d3a491) 6687-8268 and
+B (c083e0bca0444119b7e065a14d8b64d3) 7640-8684. A third recording, C (3f908fd3c76e4d478418e3a62a74bd61, normal
+world 514), starts at chapter 2 and has the same from the Minder to the scene at 8485-9686, with the same 85 heads. The words of every talk compared matched but for one line. What changed:
 
 - 93 lines are sent with the chat head live gives them (`data/monkey-madness-i-chatheads.json`); nearly all had the
   default 589. Kruk's word at the gate is 614 (A 7761, B 8178). Where more than one has a line, they agree. A line none has keeps the
@@ -53,11 +53,15 @@ world 514), has the same from the Minder to the scene at 8483-9686, with the sam
   He never did. **Inferred:** he also nods at the fourth when the player comes back without a monkey, a talk no recording has.
   Only the talking player is sent the nod; what bystanders see is not recorded.
 - Kruk's gate opens, with its sound, on the tick his line closes (A 7767, B 8183); it was a tick later. The first step is
-  still a tick later than live's.
+  still a tick later than live's, and live walks one tile further, to 2721,2768 (A 7769, B 8185, C 9071).
 
 Left as it was, because the recordings differ: the Minder lets the player out on 2612,3284 in A (7350), on 2609,3280 in B
 (7757), both from 2606,3280, and on 2603,3275 in C (8618, from 2601,3276); ours is A's. After Kruk's escort the screen comes back
-4 ticks after the landing in A (8081 to 8085), 8 in B (8494 to 8502) and 1 in C (9495 to 9496); ours takes 4.
+4 ticks after the landing in A (8081 to 8085), 8 in B (8494 to 8502) and 1 in C (9495 to 9496); ours takes 4. In each it is the tick the client
+reports its map built (`map_build_complete`: A 8085, B 8501, C 9496).
+
+Recorded but left at the default heads: the Minder's talk with a human (C 8427-8464) and Zooknock making the next greegree
+(A 6711-6751). The Minder answers "Hello." there (C 8430); the Wiki's transcript has "Hello, sir."
 
 ### 2026-12-23 · dead ends and talks
 

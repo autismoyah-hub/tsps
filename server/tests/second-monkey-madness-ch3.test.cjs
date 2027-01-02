@@ -1,6 +1,6 @@
 // Run after `yarn build`: node --test tests/second-monkey-madness-ch3.test.cjs
 // Second look at Monkey Madness I, chapter 3: Awowogei's throne (loc 4771 at 2802,2765) nods, loc animation 1398
-// (m_monkey_ape_ruler_nod), on the tick five of his lines open and on no other. The three whole-quest recordings agree:
+// (m_monkey_ape_ruler_nod), on the tick five of his lines open and on no other. Three recordings agree:
 // rsprox.com 317dacf489ae4a2db13f59e894d3a491 ticks 8100, 8125, 8167, 8184, 8193; c083e0bca0444119b7e065a14d8b64d3 ticks
 // 8516, 8541, 8581, 8601, 8609; 3f908fd3c76e4d478418e3a62a74bd61 ticks 9510, 9538, 9588, 9604, 9611.
 "use strict";

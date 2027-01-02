@@ -1,6 +1,6 @@
 {
   "item": "Quests/Monkey Madness I",
-  "note": "2027-01-02, branch fix/monkey-madness-i-chapter-3: chapter 3 read in rsprox.com 317dacf489ae4a2db13f59e894d3a491 (t6687-t8268) and c083e0bca0444119b7e065a14d8b64d3 (t7640-t8684); 3f908fd3c76e4d478418e3a62a74bd61 (t8483-t9686) agrees. 93 lines and Kruk's word at the gate have their recorded chat heads, the player greets Kruk, the monkey's ook plays at the hand-in, the Minder (not the player) shakes his head, Awowogei nods on his throne at five lines, and the gate opens on the tick Kruk's line closes. Verified by server/tests/monkey-madness-i-chapter-3.test.cjs and server/tests/second-monkey-madness-ch3.test.cjs. Task statuses unchanged.",
+  "note": "2027-01-02, branch fix/monkey-madness-i-chapter-3: chapter 3 read in rsprox.com 317dacf489ae4a2db13f59e894d3a491 (t6687-t8268) and c083e0bca0444119b7e065a14d8b64d3 (t7640-t8684); 3f908fd3c76e4d478418e3a62a74bd61 (t8485-t9686) agrees. 93 lines and Kruk's word at the gate have their recorded chat heads, the player greets Kruk, the monkey's ook plays at the hand-in, the Minder (not the player) shakes his head, Awowogei nods on his throne at five lines, and the gate opens on the tick Kruk's line closes. Verified by server/tests/monkey-madness-i-chapter-3.test.cjs and server/tests/second-monkey-madness-ch3.test.cjs. Task statuses unchanged.",
   "implementedIn": [
     "server/plugins/quests/monkeymadnessi/ChatHeads.MonkeyMadnessI.js",
     "server/plugins/quests/data/monkey-madness-i-chatheads.json",
@@ -42,12 +42,13 @@
             "worldActivity": "normal world 514",
             "qualifiesForTargetMode": true,
             "covered": [
-              "Chapter 3's talks with their chat heads, from the Minder to Garkor after the hand-in (t8483-t9686)."
+              "Chapter 3's talks with their chat heads, from the Minder to Garkor after the hand-in (t8485-t9686)."
             ]
           }
         ],
         "uncovered": [
-          "The chat heads of chapter 3's other talks (the wrong greegree, Kruk before Garkor's order, Muruwoi and Uwogo spoken to, a wait for the monkey, poking it) are the default, except for the lines they share word for word with a recorded talk (\"Hello?\" and \"What brings you up here, monkey?\" to and from Kruk), which take that talk's head: none of the three whole-quest recordings has these talks.",
+          "The chat heads of chapter 3's other talks (the wrong greegree, Kruk before Garkor's order, Muruwoi and Uwogo spoken to, a wait for the monkey, poking it) are the default, except for the lines they share word for word with a recorded talk (\"Hello?\" and \"What brings you up here, monkey?\" to and from Kruk), which take that talk's head: none of the three recordings has these talks.",
+          "Recorded but left at the default heads: the Minder's talk with a human (3f908fd3 t8427-t8464) and Zooknock making the next greegree (317dacf4 t6711-t6751).",
           "The talk of the scene after the hand-in was not compared (c083e0bc t8701-t8790, 3f908fd3 from t9696)."
         ]
       },
@@ -89,9 +90,9 @@
           }
         ],
         "uncovered": [
-          "The Minder's release lands on 2612,3284 in 317dacf4 (t7350), 2609,3280 in c083e0bc (t7757) and 2603,3275 in 3f908fd3 (t8618); ours is the first. The screen comes back 4, 8 and 1 ticks after Kruk's landing; ours takes 4.",
+          "The Minder's release lands on 2612,3284 in 317dacf4 (t7350), 2609,3280 in c083e0bc (t7757) and 2603,3275 in 3f908fd3 (t8618); ours is the first. The screen comes back 4, 8 and 1 ticks after Kruk's landing, each time as the client reports its map built; ours takes a fixed 4.",
           "Awowogei's nod at \"Have you brought with you a captive?\" when the player has no monkey, and whether bystanders see his nods: no recording shows either.",
-          "The first step through Kruk's gate comes a tick after the gate opens; live's comes with it."
+          "The first step through Kruk's gate comes a tick after the gate opens; live's comes with it. Live walks on to 2721,2768; ours stops on 2721,2767."
         ]
       }
     ]
