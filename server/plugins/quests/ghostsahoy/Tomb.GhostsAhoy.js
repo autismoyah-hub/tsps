@@ -175,9 +175,20 @@ function oweBoneKey(player) {
 const keySettled = (player) => ownsAnywhere(api, player, ids.BONE_KEY)
   || State.get(player, State.VARBIT.TEMPLE_DOOR) === 1 || quest.isComplete(player);
 
+/** A DeathOnTheIsle.Quest attribute: the Head Butler holds the player's things, also after they left the villa with its pack. */
+const VILLA_HOLDS_ATTRIBUTE = "death-on-the-isle:held-gear";
+
+/** A lent pack goes with the key in it: inside an instance, where the exchange is refused for that, or the villa's. */
+function packIsOwn(player) {
+  const area = player.getPrivateArea(), place = { player, allow: true };
+  if ((area && !area.countsAsMainWorld?.()) || player.getAttribute(VILLA_HOLDS_ATTRIBUTE)) return false;
+  api.emitCustomEvent("grand-exchange:can-open", place);
+  return place.allow;
+}
+
 /** Ours: the key owed since a login, into the pack. Never on the floor, which a logout or a stop would lose. */
 function giveOwedKey(player) {
-  if (!owesKey(player) || !owedSinceLogin.has(player)) return;
+  if (!owesKey(player) || !owedSinceLogin.has(player) || !packIsOwn(player)) return;
   const settled = keySettled(player);
   if (!settled && player.getInventory().getFreeSlots() === 0) {
     player.sendMessage(MESSAGE.NO_ROOM);
@@ -187,20 +198,12 @@ function giveOwedKey(player) {
   if (!settled) player.getInventory().adds(ids.BONE_KEY, 1);
 }
 
-/** The pack may be a lent one, which goes with the key in it: inside an instance, and where the exchange is refused for that. */
-function packIsOwn(player) {
-  const area = player.getPrivateArea(), place = { player, allow: true };
-  if (area && !area.countsAsMainWorld?.()) return false;
-  api.emitCustomEvent("grand-exchange:can-open", place);
-  return place.allow;
-}
-
 /** A tick after the login, once every login hook has put the pack right (as OpenWindowItems). */
 function login({ player }) {
   if (!owesKey(player)) return;
   owedSinceLogin.add(player);
   core.TaskManager.submit(new core.CountdownTask(player, 1, () => {
-    if (!player.isQueuedToLeave() && !player.isFinishingDeath() && packIsOwn(player)) giveOwedKey(player);
+    if (!player.isQueuedToLeave() && !player.isFinishingDeath()) giveOwedKey(player);
   }));
 }
 

@@ -101,7 +101,7 @@ key too, since it can't be had again: at their feet, or in the pack at a logout 
 save no floor. With no room in the pack it is saved as owed
 (`ghosts-ahoy:bone-key-owed`) until it is in the pack. It comes at a login,
 at a talk with Necrovarus or at the locked tomb door, when there is room; without room the player is told.
-Never on the floor, nor at a login where the pack may be a lent one. The locked door (3656,3514,1) brings a Ghost disciple's "What are you
+Never on the floor, nor into a pack that is lent to the player. The locked door (3656,3514,1) brings a Ghost disciple's "What are you
 doing going in there?" (1668). The bone key on it: spam "You unlock the door." and the key is kept
 (1689). Open: inviswall 38848 on the door tile, the open door on the tile west, sound 56, back two
 ticks later (1691-1693). The coffin: "The coffin creaks open..." (1696), Search gives the robes in
