@@ -2114,7 +2114,6 @@ const DEEPER_VARIANT = "exploring-the-closed-tunnel-room-4-entering-the-next-roo
   api.onItemOnObject(handleItemOnObject, { noted: false });
   api.onItemAction(handleItemAction);
   api.onCanUseItem(interceptPubMeal);
-  api.onPlayerLogout(Director.loggedOut);
   api.onPlayerLogin(handleLogin);
   api.onPlayerLogout(handleLogout);
   settleAtShutdown(api, Patch.settlePlanting);

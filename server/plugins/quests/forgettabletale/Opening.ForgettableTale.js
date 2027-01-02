@@ -26,7 +26,7 @@ module.exports = (finished) => ({
   write({ at, stage }) {
     at(0, () => stage.fadeOut());
     at(4, () => {
-      stage.copy({ ...COPY, at: BY_THE_STATUE, exit: HOUSE });
+      stage.copy({ ...COPY, at: BY_THE_STATUE });
       stage.cutscene();
     });
     at(6, () => stage.place(BY_THE_PUB));
@@ -54,7 +54,7 @@ module.exports = (finished) => ({
       stage.titles(false);
       stage.fadeOut();
     });
-    at(63, () => stage.leaveCopy(HOUSE));
+    at(63, () => stage.leaveCopy());
     at(65, () => {
       stage.release();
       stage.hush();

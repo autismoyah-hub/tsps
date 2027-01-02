@@ -6,24 +6,20 @@
  * counts its ticks from the first fade.
  *
  * - No line of a scene has a "Click here to continue": each stays up until the next, or until an empty box takes its place, and
- *   the scene never waits for the player. A speaker's words also come over their head, in the recorded pieces, three ticks apart.
+ *   the scene never waits for the player.
  * - The player is held, and a click, a tab or Escape does nothing.
  *
  * Ours: live plays the opening on the real map; here a scene with a camera plays in a private copy of it, as The Giant Dwarf's
  * does, so that nobody sees or meets the player where the camera needs them. A scene is over at once for a player who dies, logs out
- * or is moved out of it, and when something else takes their screen or chatbox; they are then where its script leaves them, and
- * what took its place stays.
+ * or is moved out of it, and when another chat takes the place of its own, which stays; they are then where its script leaves them.
+ * A window or a prompt that comes up over it does not end it.
  */
 const { createQuestScenes, holdSceneClicks } = require("../QuestScenes");
 const { taken } = require("../../world/Landing");
 
-const TOPLEVEL = 161 << 16;
-const ATMOSPHERE_UID = TOPLEVEL | 1;
-const HUD_UID = TOPLEVEL | 8;
-const MODAL_UID = TOPLEVEL | 16;
+const HUD_UID = (161 << 16) | 8;
 const TITLES = 152; // keldagrim_titles
-const SHOUT_TICKS = 3;
-/** The core's: no area song starts over the scene's jingle, and either of Keldagrim's does as it is let go (395 in A and C, 396 in B). */
+/** The core's: no area song starts over the scene's jingle, nor over the line it ends on (D 138051431dec44398b88a3d836df84a0 t1482). */
 const MUSIC_HOLD_ATTRIBUTE = "music:hold";
 const RECOVERY_ATTRIBUTE = "quest.forgettable_tale.scene-exit";
 /** Live's view and sound beside cutscene_status: the field of view, the draw distance, area sounds at 25%. */
@@ -38,12 +34,14 @@ const NO_FADES = { fadeOutDelay: 0, fadeOutSpeed: 0, fadeInDelay: 0, fadeInSpeed
 /** An instant cut, as the recorded cameras have it. */
 const CUT = [232, 232];
 
-/** `drop`: Talk.ForgettableTale's, which leaves a make menu up. */
-module.exports = function createDirector(api, { drop }) {
-  const { ActionDialogue, Animation, DialogueChainBuilder, Flag, Graphic, Location, NpcDialogue, PlayerDialogue, Projectile, StatementDialogue, Task, TaskManager } = api.core;
+/** `drop` and `windowUp`: Talk.ForgettableTale's. The first leaves a make menu up. */
+module.exports = function createDirector(api, { drop, windowUp }) {
+  const { ActionDialogue, DialogueChainBuilder, Location, NpcDialogue, StatementDialogue, Task, TaskManager } = api.core;
   const Scenes = createQuestScenes(api, { onEnd: copyEnded, recoveryAttribute: RECOVERY_ATTRIBUTE });
-  /** Player -> their scene: { script, tick, chat, fade, titles, serial, stance }. */
+  /** Player -> their scene: { script, tick, held, boxed, fade, titles, serial }. */
   const runs = new Map();
+  /** Players who still read the line their scene ended on. */
+  const reading = new WeakSet();
 
   const isPlaying = (player) => runs.has(player);
 
@@ -68,6 +66,7 @@ module.exports = function createDirector(api, { drop }) {
   function holdsChat(run) {
     const manager = run.player.getDialogueManager(), sender = run.player.getPacketSender();
     if (!manager.isActive() || manager.getOwner() !== run.owner || manager.getCurrent() !== run.held) return false;
+    if (run.player.getCreationMenu?.() != null) return false; // it takes the chatbox too
     return run.boxed
       ? sender.getChatboxGroupId() >= 0 && sender.getChatboxOwner() === run.owner
       : sender.getChatboxGroupId() < 0;
@@ -82,14 +81,6 @@ module.exports = function createDirector(api, { drop }) {
   }
 
   // ------------------------------------------------------------------ the screen
-
-  function ownsScreen(run) {
-    const sender = run.player.getPacketSender();
-    return !sender.hasInputPrompt?.() && run.player.getCreationMenu?.() == null && [ATMOSPHERE_UID, HUD_UID, MODAL_UID].every((uid) => {
-      const mount = sender.getSubInterfaceAt(uid);
-      return !mount || mount === run.fade || mount === run.titles;
-    });
-  }
 
   function closeMounts(run) {
     for (const name of ["fade", "titles"]) {
@@ -113,25 +104,18 @@ module.exports = function createDirector(api, { drop }) {
       player.getPacketSender().sendCameraReset();
     }
     run.cutscene = false;
-    player.getMovementQueue().clearHeldStep().setBlockMovement(false);
-  }
-
-  function stand(run) {
-    const { player } = run;
-    if (run.stance === undefined) return;
-    if (player.getRenderAnimations() === run.stance) player.setRenderAnimations(run.before);
-    run.stance = undefined;
-    player.performAnimation(Animation.DEFAULT_RESET_ANIMATION);
-    player.getUpdateFlag().flag(Flag.APPEARANCE);
+    player.getMovementQueue().setBlockMovement(false);
   }
 
   // ------------------------------------------------------------------ what a script's steps use
 
   function stageFor(run) {
     const { player } = run, sender = player.getPacketSender();
-    const scene = () => Scenes.get(player);
-    const stage = {
-      player,
+    const aim = (send, [x, y, height], [rate, rate2]) => {
+      const at = Scenes.tileFor(Scenes.get(player), [x, y, 0]);
+      sender[send](at.getX(), at.getY(), height, { rate, rate2 });
+    };
+    return {
       fadeOut() { run.fade = Scenes.fade(player, true); },
       fadeIn() { run.fade = Scenes.fade(player, false); },
       /** cutscene_status, no minimap, tabs or menus, and the cutscenes' view. */
@@ -141,9 +125,10 @@ module.exports = function createDirector(api, { drop }) {
         view(player, true);
       },
       /** The scene's own copy of the map, the player at `at` in it. */
-      copy({ sourceChunk, size, bounds, at, exit }) {
+      copy({ sourceChunk, size, bounds, at }) {
         run.moving = true;
-        Scenes.open(player, run.script.name, bounds, { barsFollowers: true, allowSummonPet: false }, { instance: { sourceChunk, size }, at, exit });
+        Scenes.open(player, run.script.name, bounds, { barsFollowers: true, allowSummonPet: false },
+          { instance: { sourceChunk, size }, at, exit: run.script.exit });
         run.moving = false;
         run.serial = player.getTeleportSerial();
         run.copied = true;
@@ -153,11 +138,11 @@ module.exports = function createDirector(api, { drop }) {
         Scenes.place(player, at);
         run.serial = player.getTeleportSerial();
       },
-      /** Out of the copy, onto the real map; the screen is still dark and the player still held. */
-      leaveCopy(at) {
+      /** Out of the copy to the scene's way out on the real map; the screen is still dark and the player still held. */
+      leaveCopy() {
         run.moving = true;
         Scenes.end(player, false, { release: false });
-        player.moveTo(new Location(...at));
+        player.moveTo(new Location(...run.script.exit));
         run.moving = false;
         run.copied = false;
         run.serial = player.getTeleportSerial();
@@ -168,21 +153,13 @@ module.exports = function createDirector(api, { drop }) {
         player.getMovementQueue().setBlockMovement(true); // until the scene is over
       },
       hush() { holdChat(run); },
-      /** Live's empty box between two lines. */
+      /** Live's empty box. */
       blank() { holdChat(run, () => StatementDialogue.send(player, " ", false)); },
-      say(text, head) { holdChat(run, () => new PlayerDialogue(0, text, head).sendHeld(player)); },
       npcSays(npcId, name, text, head) { holdChat(run, () => new NpcDialogue(0, npcId, text, name, head).sendHeld(player)); },
       silence() { sender.sendSong(SILENCE, NO_FADES); },
       jingle(id, length) { sender.sendJingle(id, length); },
-      sound(id, { loops = 1, delay = 0 } = {}) { sender.sendSoundEffect(id, loops, delay, 1); },
-      cameraTo([x, y, height], [rate, rate2] = CUT) {
-        const at = Scenes.tileFor(scene(), [x, y, 0]);
-        sender.sendCameraMoveTo(at.getX(), at.getY(), height, { rate, rate2 });
-      },
-      lookAt([x, y, height], [rate, rate2] = CUT) {
-        const at = Scenes.tileFor(scene(), [x, y, 0]);
-        sender.sendCameraLookAt(at.getX(), at.getY(), height, { rate, rate2 });
-      },
+      cameraTo(tile, rates = CUT) { aim("sendCameraMoveTo", tile, rates); },
+      lookAt(tile, rates = CUT) { aim("sendCameraLookAt", tile, rates); },
       titles(open) {
         if (open) run.titles = sender.mountSubInterface(HUD_UID, TITLES, 1);
         else if (run.titles) {
@@ -191,62 +168,23 @@ module.exports = function createDirector(api, { drop }) {
         }
       },
       title(layer, shown) { sender.sendInterfaceDisplayState((TITLES << 16) | layer, !shown); },
-      actor(id, at, facing) { return Scenes.actor(scene(), id, at, facing); },
-      loc(object) { return Scenes.loc(scene(), object); },
-      removeLoc(object) { api.core.ObjectManager.deregister(object, true); },
-      face(mobile, at) { Scenes.face(mobile, at); },
-      walk(mobile, at) {
-        mobile.setPositionToFace(null);
-        Scenes.walk(mobile, at);
-      },
-      /** One tile on from where they stand. */
-      nudge(mobile, dx, dy) {
-        const at = mobile.getLocation();
-        mobile.setPositionToFace(null);
-        Scenes.walk(mobile, new Location(at.getX() + dx, at.getY() + dy, at.getZ()));
-      },
-      step(dx, dy) {
-        player.setPositionToFace(null);
-        player.getMovementQueue().stepWhileHeld(dx, dy);
-      },
-      animate(mobile, seq, delay = 0) { mobile.performAnimation(new Animation(seq, delay)); },
-      cast(mobile, seq, spotanim, height) {
-        mobile.performAnimation(new Animation(seq));
-        mobile.performGraphic(Graphic.atHeight(spotanim, height));
-      },
-      bolt(from, { id, start, end, startHeight, endHeight, angle, progress }) {
-        Projectile.createProjectile(from, player, id, start, end, startHeight, endHeight).withAngle(angle).withProgress(progress).sendProjectile();
-      },
-      /** How the player stands, by the seven stance animations. */
-      stance(animations) {
-        if (run.stance === undefined) run.before = player.getRenderAnimations();
-        run.stance = animations;
-        player.setRenderAnimations(animations);
-        player.getUpdateFlag().flag(Flag.APPEARANCE);
-      },
-      stand() { stand(run); },
     };
-    return stage;
   }
 
-  /** A script's steps by tick, with the pieces of what is said over a speaker's head on theirs. */
+  /** A script's steps by tick. */
   function schedule(script, stage) {
     const steps = new Map();
-    const at = (tick, step) => steps.set(tick, [...(steps.get(tick) ?? []), step]);
-    /** `pieces`: the words as they come over the speaker's head; `speaker()`: who. */
-    const shout = (tick, speaker, pieces) => pieces.forEach((piece, index) =>
-      at(tick + index * SHOUT_TICKS, () => speaker()?.forceChat(piece.replaceAll("[player name]", () => stage.player.getDisplayName()))));
-    script.write({ at, shout, stage });
+    script.write({ at: (tick, step) => steps.set(tick, [...(steps.get(tick) ?? []), step]), stage });
     return steps;
   }
 
   // ------------------------------------------------------------------ playing
 
-  /** Whether the player is still where the scene has them, with its chat and its screen as it left them. */
+  /** Whether the player is still where the scene has them, with its chat as it left it. */
   function goesOn(run) {
     const { player } = run;
     return player.isRegistered?.() !== false && !taken(player) && player.getForceMovement?.() == null
-      && player.getTeleportSerial() === run.serial && (!run.copied || !!Scenes.get(player)) && holdsChat(run) && ownsScreen(run);
+      && player.getTeleportSerial() === run.serial && (!run.copied || !!Scenes.get(player)) && holdsChat(run);
   }
 
   function step(run) {
@@ -259,13 +197,14 @@ module.exports = function createDirector(api, { drop }) {
   }
 
   /**
-   * Plays `script` from its first tick: { name, ticks, exit, write({ at, shout, stage }), finished(player), broken?(player) }.
+   * Plays `script` from its first tick: { name, ticks, exit, music, write({ at, stage }), finished(player) }.
    * False, and nothing done, for a player something else has.
    */
   function play(player, script) {
     if (isPlaying(player) || player.getPrivateArea?.() || taken(player)) return false;
     const run = { player, script, tick: 0, owner: Object.freeze({}), fade: null, titles: null, serial: player.getTeleportSerial(), cutscene: false };
-    if (!ownsScreen(run)) return false;
+    // One the talk went on beside, such as All Settings: it could not be closed in the scene.
+    if ((player.getInterfaceId?.() ?? -1) > 0) player.getPacketSender().sendInterfaceRemoval();
     runs.set(player, run);
     player.getMovementQueue().reset().setBlockMovement(true);
     if (script.music) player.setAttribute(MUSIC_HOLD_ATTRIBUTE, true);
@@ -287,19 +226,28 @@ module.exports = function createDirector(api, { drop }) {
     return true;
   }
 
-  /** Lets go of everything the scene still holds. */
+  /** Lets go of everything the scene still holds, but its silence. */
   function letGo(run) {
     runs.delete(run.player);
     dropChat(run);
     closeMounts(run);
-    stand(run);
     release(run);
-    if (run.script.music) run.player.setAttribute(MUSIC_HOLD_ATTRIBUTE, false);
   }
 
+  const sing = (player) => player.setAttribute(MUSIC_HOLD_ATTRIBUTE, false);
+
   function finish(run) {
+    const { player, script } = run;
     letGo(run);
-    run.script.finished(run.player);
+    if (script.music) reading.add(player);
+    // The quest's talks end under a window or a prompt, so none begins under one.
+    if (!windowUp(player)) script.finished(player);
+    lineClosed({ player });
+  }
+
+  /** The area's song comes as the line the scene ended on closes, whatever closes it. */
+  function lineClosed({ player }) {
+    if (reading.has(player) && player.getPacketSender().getChatboxGroupId() < 0 && reading.delete(player)) sing(player);
   }
 
   const dead = (player) => (player.getHitpoints?.() ?? 1) <= 0 || player.isDyingReturn?.() === true;
@@ -310,13 +258,11 @@ module.exports = function createDirector(api, { drop }) {
     if (runs.get(player) !== run) return;
     const inCopy = run.copied && !!Scenes.get(player);
     letGo(run);
-    if (inCopy) {
-      player.setForceMovement(null); // one begun in the copy would land on the copy's coordinates
-      Scenes.end(player, logout);
-      if (!logout && (dead(player) || !taken(player))) player.moveTo(new Location(...run.script.exit));
-    }
-    if (logout) return;
-    run.script.broken?.(player);
+    if (run.script.music) sing(player);
+    if (!inCopy) return;
+    player.setForceMovement(null); // one begun in the copy would land on the copy's coordinates
+    Scenes.end(player, logout);
+    if (!logout && (dead(player) || !taken(player))) player.moveTo(new Location(...run.script.exit));
   }
 
   /** The copy has lost its player (a teleport, a move by something else, a logout). */
@@ -338,6 +284,8 @@ module.exports = function createDirector(api, { drop }) {
   }
 
   holdSceneClicks(api, isPlaying, died);
+  api.onCustomEvent("interface:closed", lineClosed);
+  api.onPlayerLogout(loggedOut);
 
-  return { play, isPlaying, loggedOut };
+  return { play, isPlaying };
 };

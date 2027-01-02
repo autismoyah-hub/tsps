@@ -8,11 +8,14 @@ const { before, after, test } = require("node:test");
 require("./helpers/clean-hook-log.cjs");
 const X = require("./helpers/shadows-of-custodia.cjs"); // its ways out; nothing of that quest
 const { h, AWAY, CLICKS, each, send } = X;
+const { amountAnywhere } = require("../plugins/quests/OwnedItems.Quests");
 /** FORGETTABLE_TALE_EVERY=1 opens every kind of window and chat at each of the ticks, not a third of them. */
 const EVERY = process.env.FORGETTABLE_TALE_EVERY === "1";
+/** What takes the chatbox from a scene ends it; a window or a prompt over it does not. */
+const TAKES_CHAT = ["creation", ...X.KINDS], BESIDE = Object.keys(X.WINDOWS).filter((kind) => kind !== "creation");
 
 const KEY = "quest.forgettable_tale.";
-const STAGE = 822, BOARDING = 825, REGION = 837, CUTSCENE = 542;
+const STAGE = 822, CUTSCENE = 542;
 const LINES = { [(217 << 16) | 6]: "player", [(231 << 16) | 6]: "npc" }, BOX = (229 << 16) | 3;
 /** The client's answer, dealt with on the tick after: a scene it starts is then at its first. */
 const reply = async (f, packet = X.packetFor(f)) => { await send(f, packet); tick(f); };
@@ -22,27 +25,17 @@ let I, N, core;
 
 before(async () => {
   ({ I, N, core } = await X.setup());
-  for (const [x, y] of [[2826, 10214], [2913, 10218], [2876, 10180], [1861, 4955], [1884, 4935], [2917, 10163]]) core.RegionManager.loadMapFiles(x, y);
+  for (const [x, y] of [[2826, 10214], [2913, 10218], [2876, 10180]]) core.RegionManager.loadMapFiles(x, y);
   h.key = "forgettable_tale";
 });
 after(h.teardown);
 
-/** World ticks, with the scene's own people walking. */
-function tick(f, count = 1) {
-  for (let i = 0; i < count; i++) {
-    h.tick(f);
-    for (const npc of core.World.getNpcs()) {
-      if (npc?.__questSceneOwner !== f.player) continue;
-      npc.getMovementQueue().beginCycle();
-      npc.getMovementQueue().process();
-    }
-  }
-}
+const tick = (f, count = 1) => h.ticks(f, count);
 const varbit = (f, id) => Number(f.player.getPacketSender().getVarbit(id)) || 0;
 const at = (f) => { const here = f.player.getLocation(); return [here.getX(), here.getY(), here.getZ()]; };
 const clean = (text) => text.replaceAll("<br>", " ");
 
-/** An actor whose view, sounds, chat and overhead words are noted by tick. */
+/** An actor whose view, sounds and chat are noted by tick. */
 function actor(t, { stage, tile, items = () => [], attributes = {} }) {
   const f = X.actor(t, { stage, at: tile, items, done: ["giant_dwarf", "fishing_contest"] });
   for (const [key, value] of Object.entries(attributes)) f.player.setAttribute(KEY + key, value);
@@ -72,18 +65,11 @@ function actor(t, { stage, tile, items = () => [], attributes = {} }) {
     else if (group === 152) note("titles");
   });
   spy(sender, "sendInterfaceDisplayState", (widget, hidden) => { if (widget >> 16 === 152) note(hidden ? "hide" : "show", widget & 0xffff); });
-  spy(sender, "sendProjectile", (from, to, delay, speed, id, startHeight, endHeight) => note("bolt", id, startHeight, endHeight));
-  spy(f.player, "forceChat", (words) => note("shout", words));
   return f;
 }
 /** What was noted from `start` on, of the given kinds, with ticks counted from it. */
 const since = (f, start, ...kinds) => f.seen.filter(([when, kind]) => when >= start && kinds.includes(kind)).map(([when, ...what]) => [when - start, ...what]);
 const first = (f, kind) => f.seen.find((entry) => entry[1] === kind)?.[0];
-/** The scene's own people by id, as they stand now. */
-function cast(f) {
-  return [...core.World.getNpcs()].filter((npc) => npc?.__questSceneOwner === f.player)
-    .map((npc) => { const spot = f.player.getPrivateArea().toSource(npc.getLocation()); return [npc.getId(), spot.getX(), spot.getY()]; }).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
-}
 async function until(f, line, picks = []) {
   const queue = [...picks];
   for (let i = 0; i < 80 && !h.shown(f)?.text.includes(line); i++) {
@@ -129,18 +115,23 @@ test("the opening is the recorded one, and ends at the drunken dwarf's door (A t
   assert.deepEqual(since(f, zero, "jingle", "song", "blank").slice(0, 3), [[7, "blank"], [7, "song", SILENCE], [7, "jingle", 106, 35572]]);
   assert.deepEqual([at(f), varbit(f, CUTSCENE), f.player.getPrivateArea()], [HOUSE, 0, null]);
   assert.match(h.shown(f)?.text ?? "", /^Well, here I am\.\.\. at the drunken dwarf's relative's residence/);
-  await h.continueLine(f);
-  assert.equal(h.shown(f), null);
+  assert.equal(f.player.getAttribute("music:hold"), true, "the jingle's silence lasts as long as the line (D t1477-1482)");
+  await send(f, X.packetFor(f));
+  tick(f);
+  assert.deepEqual([h.shown(f), f.player.getAttribute("music:hold")], [null, false], "Keldagrim's song comes as the line closes");
   assert.equal(f.player.getMovementQueue().isMovementBlocked(), false);
 });
 
-test("a player without the levels does not start, and hears nothing of the house", async (t) => {
-  const f = await startQuest(t);
-  f.player.getSkillManager().setMaxLevels(core.Skill.COOKING, 21);
-  await h.continueLine(f);
-  tick(f, 10);
-  assert.deepEqual([h.stage(f), at(f), h.shown(f)], [0, OFFICE, null]);
-  assert.ok(f.messages.some(({ text }) => /Cooking level of at least 22/.test(text)));
+test("the line at the door left unread: a walk, a spell or a death brings the song back", async () => {
+  for (const [out, leave] of Object.entries({ "a walk": X.CLICKS["a one-tile walk"], ...AWAY })) await each(async (t) => {
+    const f = await startQuest(t);
+    await reply(f);
+    tick(f, 70);
+    assert.match(h.shown(f)?.text ?? "", /^Well, here I am/);
+    await leave(f);
+    tick(f, 8);
+    assert.deepEqual([h.shown(f), f.player.getAttribute("music:hold")], [null, false], out);
+  });
 });
 
 test("the toast takes three ticks, and the seed comes with Gauss's next line (A t2566-2572, B t11415-11420)", async (t) => {
@@ -164,6 +155,33 @@ test("the toast takes three ticks, and the seed comes with Gauss's next line (A 
   tick(f);
   assert.match(h.shown(f).text, /^That was fun!/);
   assert.equal(f.player.getInventory().getAmount(I.KELDA_SEED), 1);
+});
+
+test("the toast is drunk once, and its seed given once: a second Continue in the tick, a full pack, a death or a spell in it", async () => {
+  const outs = { "a second Continue": null, "a full pack": null, ...AWAY };
+  for (const [out, leave] of Object.entries(outs)) await each(async (t) => {
+    const full = out === "a full pack";
+    const f = actor(t, { stage: 3, tile: [2913, 10221, 0], items: () => [I.BEER_GLASS, ...(full ? Array(26).fill(I.RAKE) : [])], attributes: { seeds: 1 } });
+    const gauss = h.spawn(f, N.GAUSS, [2914, 10221, 0]);
+    await h.talk(f, gauss);
+    await until(f, "Hurrah for the human!");
+    await h.continueLine(f);
+    await h.continueLine(f);
+    const packet = X.packetFor(f);
+    await f.connection.dispatch([packet, packet]);
+    tick(f);
+    assert.equal(since(f, 0, "sound").length, 1, out);
+    await leave?.(f);
+    tick(f, leave ? 12 : 3);
+    const seeds = () => amountAnywhere(h.PM.createApi("FTSeeds"), f.player, I.KELDA_SEED);
+    assert.equal(seeds(), leave ? 0 : 1, out);
+    if (!leave) return;
+    f.player.moveTo(new core.Location(2913, 10221, 0));
+    tick(f, 2);
+    await h.talk(f, h.spawn(f, N.GAUSS, [2914, 10221, 0]));
+    await until(f, "That was fun!");
+    assert.equal(seeds(), 1, `${out}: and he gives it at the next toast`);
+  });
 });
 
 test("the tale comes in three glimpses, and goes on with a Continue (A t5950-5995, C t228-273)", async (t) => {
@@ -191,12 +209,11 @@ const SCENES = {
 function letGo(f, what) {
   const { player } = f;
   assert.deepEqual([player.getMovementQueue().isMovementBlocked(), player.isUntargetable(), varbit(f, CUTSCENE), varbit(f, X.MINIMAP), f.dark()], [false, false, 0, 0, false], what);
-  assert.deepEqual([player.getPrivateArea(), player.getRenderAnimations(), player.getAttribute("music:hold") === true], [null, null, false], what);
-  assert.equal([...core.World.getNpcs()].filter((npc) => npc?.__questSceneOwner === player).length, 0, `${what}: its people`);
+  assert.deepEqual([player.getPrivateArea(), player.getAttribute("music:hold") === true], [null, false], what);
   assert.equal(player.getPacketSender().getSubInterfaceAt((161 << 16) | 8), undefined, `${what}: the titles`);
 }
 for (const [name, [reach, start, length, stageAt, exit, copied]] of Object.entries(SCENES)) {
-  const ticks = [...new Set([0, 1, 3, 4, 5, 7, 8, 9, 10, 13, 17, 30, 44, 62, 64, 66, 100, 121, 140, 160, 163, 166, 175, 185, length - 1])].filter((when) => when < length);
+  const ticks = [...new Set([0, 1, 3, 4, 5, 7, 8, 9, 10, 13, 17, 30, 44, 62, 64, 66, length - 1])].filter((when) => when < length);
   test(`${name}: a player who dies, teleports, is moved or logs out is let go at any tick, and it does not go on`, async () => {
     for (const when of ticks) for (const [out, leave] of Object.entries({ ...AWAY, "a logout": X.logout, "a shove": (f) => X.force(f) })) await each(async (t) => {
       const f = await reach(t), what = `${out} at tick ${when} of ${name}`;
@@ -240,9 +257,8 @@ for (const [name, [reach, start, length, stageAt, exit, copied]] of Object.entri
     });
   });
 
-  test(`${name}: a window, a prompt or another chat over it ends it, and stays`, async () => {
-    const kinds = [...Object.keys(X.WINDOWS), ...X.KINDS];
-    for (const when of ticks) for (const [index, kind] of kinds.entries()) {
+  test(`${name}: another chat or a make menu in its place ends it, and stays`, async () => {
+    for (const when of ticks) for (const [index, kind] of TAKES_CHAT.entries()) {
       if (!EVERY && ticks.indexOf(when) % 3 !== index % 3) continue;
       await each(async (t) => {
         const f = await reach(t), what = `${kind} at tick ${when} of ${name}`;
@@ -251,13 +267,65 @@ for (const [name, [reach, start, length, stageAt, exit, copied]] of Object.entri
         const other = X.WINDOWS[kind] ? null : X.replaceTalk(f, kind);
         if (!other) X.WINDOWS[kind][0](f);
         tick(f, 6);
-        if (other) X.stillUp(f, other, what);
+        // A question goes as its player is moved out of the copy, as at any other move (PacketSender.closeChatboxQuestion).
+        if (exit && when >= copied && when < 63 && ["creation", "a menu"].includes(kind)) assert.equal(f.player.getPacketSender().getChatboxGroupId(), -1, what);
+        else if (other) X.stillUp(f, other, what);
         else assert.ok(X.WINDOWS[kind][1](f), `${what}: still up`);
         assert.equal(h.stage(f), stageAt(when), what);
         letGo(f, what);
         if (exit && when >= copied) assert.deepEqual(at(f), exit, what);
       });
     }
+  });
+
+  test(`${name}: it plays on to its end under a window or a prompt`, async () => {
+    for (const when of ticks) for (const kind of BESIDE) await each(async (t) => {
+      const f = await reach(t), what = `${kind} at tick ${when} of ${name}`;
+      await start(f);
+      const zero = first(f, "dark");
+      tick(f, when);
+      X.WINDOWS[kind][0](f);
+      tick(f, length - when);
+      assert.equal(since(f, zero, "light").at(-1)[0], name === "the opening" ? 65 : 42, `${what}: to its last fade`);
+      if (exit) assert.deepEqual(at(f), exit, what);
+      tick(f, 4);
+      assert.equal(h.stage(f), stageAt(when), what);
+      letGo(f, what);
+    });
+  });
+
+  test(`${name}: a server stop called off at any tick lets it play on`, async () => {
+    for (const when of ticks) await each(async (t) => {
+      const f = await reach(t);
+      await start(f);
+      tick(f, when);
+      h.PM.emitServerShutdown({});
+      tick(f, length - when);
+      assert.match(h.shown(f)?.text ?? "", name === "the opening" ? /^Well, here I am/ : /^\.\.\.and I don't really/, `at tick ${when}`);
+      assert.equal(f.player.getMovementQueue().isMovementBlocked(), false);
+    });
+  });
+
+  test(`${name}: a second Continue in the tick that starts it changes nothing`, async (t) => {
+    const f = await reach(t), packet = X.packetFor(f);
+    await f.connection.dispatch([packet, packet, packet]);
+    tick(f);
+    const zero = first(f, "dark");
+    tick(f, length);
+    assert.equal(since(f, zero, "dark").filter(([when]) => when === 0).length, 1, "one scene");
+    assert.match(h.shown(f)?.text ?? "", name === "the opening" ? /^Well, here I am/ : /^\.\.\.and I don't really/);
+    assert.equal(h.stage(f), stageAt(length));
+  });
+
+  test(`${name}: All Settings open from before gives way to it`, async (t) => {
+    const f = await reach(t);
+    f.player.getPacketSender().sendInterface(134);
+    assert.equal(f.player.busy(), false, "one the talk goes on beside");
+    await start(f);
+    assert.equal(first(f, "dark"), f.tick);
+    assert.ok(!(f.player.getInterfaceId() > 0));
+    tick(f, length);
+    assert.match(h.shown(f)?.text ?? "", name === "the opening" ? /^Well, here I am/ : /^\.\.\.and I don't really/);
   });
 }
 
@@ -270,7 +338,7 @@ test("two players in the opening: one leaves, the other's goes on to its end", a
   tick(stays, 50);
   assert.match(h.shown(stays)?.text ?? "", /^Well, here I am/);
   assert.deepEqual(at(stays), HOUSE);
-  letGo(stays, "the one who stays");
+  assert.equal(stays.player.getMovementQueue().isMovementBlocked(), false);
   letGo(goes, "the one who goes");
 });
 

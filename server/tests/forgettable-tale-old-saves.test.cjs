@@ -1,6 +1,6 @@
 // Run after `yarn build`: node --test tests/forgettable-tale-old-saves.test.cjs
 //
-// Forgettable Tale...: a save made before the quest's talks and patch and scenes were live's goes on from where it was, through the real save, load and
+// Forgettable Tale...: a save made before the quest's talks, patch and scenes were live's goes on from where it was, through the real save, load and
 // login, and so does one made in the middle of a talk now. The talks save nothing new.
 const assert = require("node:assert/strict");
 const { before, after, test } = require("node:test");
