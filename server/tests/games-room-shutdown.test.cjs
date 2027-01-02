@@ -215,14 +215,14 @@ test("Games Room lifecycle: a notice ends no game, and a notice, a side panel or
   assert.equal(match.state.result.reason, "Resigned.");
 });
 
-// A swing of the bullroarer, a dossier read and bones buried each hold the player for some ticks. Official client bytes.
+// A swing of the bullroarer, a dossier read and bones buried each take some ticks. All but the dossier hold the player. Official client bytes.
 const HOLDS = { "a bullroarer": [716, 2], "a dossier": [9589, 2], "buried bones": [610, 1] };
 const ENDINGS = [
   ...Object.keys(HOLDS).flatMap((held) => [[held, "one", "runelink"], [held, "both", "runelink"]]),
   ["a dossier", "one, the other leaving", "runelink"], ["buried bones", "one, the other leaving", "runelink"],
   ...["draughts", "runesquares", "runeversi"].map((game) => ["a bullroarer", "both", game]),
 ];
-for (const [held, who, game] of ENDINGS) test(`Games Room lifecycle: a game of ${game} that ends with ${held} holding ${who} keeps the result and the pairing`, async () => {
+for (const [held, who, game] of ENDINGS) test(`Games Room lifecycle: a game of ${game} that ends with ${held} used by ${who} keeps the result and the pairing`, async () => {
   const room = require("../plugins/minigames/gamesroom/Runtime.GamesRoom");
   const access = require("../plugins/minigames/gamesroom/Access.GamesRoom");
   const { decodeClientPackets } = require("../dist/net/protocol/ClientProtocol");
@@ -259,8 +259,8 @@ for (const [held, who, game] of ENDINGS) test(`Games Room lifecycle: a game of $
   } else await b.connection.dispatch(button(component(`boardgames_${game}:resign`)));
   await ticks(1);
   assert.ok(match.finished);
-  assert.ok(holding.every(blocked), "held as the game ends");
-  assert.ok(holding.every(({ player }) => player.getLocation().equals(match.seats[match.players.indexOf(player)])), "still on the stool");
+  assert.equal(holding.every(blocked), held !== "a dossier", "held as the game ends");
+  if (held !== "a dossier") assert.ok(holding.every(({ player }) => player.getLocation().equals(match.seats[match.players.indexOf(player)])), "still on the stool");
   const said = c.player.sendMessage = ((send) => { const fn = (text) => { fn.lines.push(String(text)); return send(text); }; fn.lines = []; return fn; })(c.player.sendMessage.bind(c.player));
   const outsider = async (to, refused) => {
     said.lines.length = 0;

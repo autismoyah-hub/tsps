@@ -494,12 +494,11 @@ test("a lamp dragged and then gone pays nothing, and an equal one does not stand
   assert.equal(f.player.getInventory().getAmount(lamp), 1);
 });
 
-// Read on the dossier holds the player for some ticks (IF_BUTTON2). Main opens the lamp's box all the same.
-test("the lamp rubbed while a dossier holds the player still asks and pays", async t => {
+// Read on the dossier (IF_BUTTON2) counts down in a box of its own. The lamp's box opens all the same.
+test("the lamp rubbed while a dossier counts down still asks and pays", async t => {
   const dossier = 9589;
-  const f = actor(t, [lamp, dossier]), queue = f.player.getMovementQueue(), before = xp(f);
+  const f = actor(t, [lamp, dossier]), before = xp(f);
   await send(f, ...decodeClientPackets(frame(25, 149 << 16, 1, dossier)), ...rubFrame());
-  assert.ok(queue.isMovementBlocked(), "the dossier holds the player");
   assert.equal(mount(f)?.groupId, 193);
   assert.match(h.shown(f).text, /Giant Champion.*2,800 XP/);
   await send(f, { ...line });

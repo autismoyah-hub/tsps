@@ -143,7 +143,7 @@ const window = ([group, frame], close = false) => async (f) => {
   if (close) await bytes(f, CLOSE);
 };
 
-// Each from the last backpack slot (IF_BUTTON2 on 149:0): these hold the player on their tile for a few ticks.
+// Each from the last backpack slot (IF_BUTTON2 on 149:0): these take a few ticks, and all but the dossier hold the player on their tile.
 const HOLDS = {
   "a bullroarer swung": [716, "1900950000001b02cc"],
   "a dossier read": [9589, "1900950000001b2575"],
@@ -153,7 +153,7 @@ const hold = ([id, frame]) => async (f) => {
   const queue = f.player.getMovementQueue(), before = queue.getBlockMovementGeneration();
   f.player.getInventory().setItem(27, new h.core.Item(id, 1));
   await bytes(f, frame);
-  assert.notEqual(queue.getBlockMovementGeneration(), before, "the item holds the player");
+  if (id !== 9589) assert.notEqual(queue.getBlockMovementGeneration(), before, "the item holds the player");
 };
 
 const DISTURBANCES = {

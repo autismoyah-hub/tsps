@@ -153,18 +153,18 @@ test("a message box or an amount prompt over the open shop leaves it usable", as
   }
 });
 
-// Op 2 of an item in the pack: Swing on the toy horsey, Read on the dossier. Both hold the player for some ticks.
+// Op 2 of an item in the pack: Swing on the toy horsey, Read on the dossier. The toy holds the player for some ticks; the dossier does not.
 const HOLDS = { "a swung toy": 716, "a dossier": 9589 };
 const op2 = (slot, id) => `1900950000${slot.toString(16).padStart(4, "0")}${id.toString(16).padStart(4, "0")}`;
 
 async function held(f, id) {
   f.player.getInventory().adds(id, 1);
   await bytes(f, op2(f.player.getInventory().getSlotForItemId(id), id));
-  assert.ok(f.player.getMovementQueue().isMovementBlocked(), "the item holds the player");
+  assert.equal(f.player.getMovementQueue().isMovementBlocked(), id !== 9589, "only the toy holds the player");
 }
 
 for (const [name, id] of Object.entries(HOLDS)) {
-  test(`${name} that holds the player leaves the open shop usable`, async t => {
+  test(`${name} used in front of the open shop leaves it usable`, async t => {
     const f = await approach(t, "Get-rewards");
     for (let i = 0; i < 4 && f.player.getInterfaceId() !== 491; i++) h.tick(f);
     await held(f, id);

@@ -2715,7 +2715,7 @@ for (const [name, interrupt] of Object.entries({
   });
 }
 
-/** The three items that hold the player for a few ticks anywhere, each from the last backpack slot. */
+/** Three items that take a few ticks anywhere, each from the last backpack slot. All but the dossier hold the player. */
 const useItem = (f, id, option) => {
   f.p.getInventory().setItem(27, new core.Item(id, 1));
   return f.send({ type: 'inventory_action', itemId: id, slot: 27, widgetId: 149 << 16, option });
@@ -2728,7 +2728,7 @@ const holdingItems = {
 for (const [name, use] of Object.entries(holdingItems)) holdingItems[name] = async f => {
   const queue = f.p.getMovementQueue(), before = queue.getBlockMovementGeneration();
   await use(f);
-  assert.notEqual(queue.getBlockMovementGeneration(), before, 'the item holds the player');
+  if (name !== 'a dossier read') assert.notEqual(queue.getBlockMovementGeneration(), before, 'the item holds the player');
 };
 
 const playOn = {

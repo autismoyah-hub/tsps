@@ -324,7 +324,7 @@ for (const [name, id, option] of [["a bullroarer swung", 716, "Swing"], ["a doss
     const before = queue.getBlockMovementGeneration();
     await World.clickItem(p, id, option);
     World.tick();
-    assert.ok(queue.getBlockMovementGeneration() > before, "it holds the player still");
+    assert.equal(queue.getBlockMovementGeneration() > before, id === 716, "only the bullroarer holds the player still");
     await answer(p);
     assert.deepEqual([held(p), banked(p)], [33, 7]);
   });

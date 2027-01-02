@@ -1,0 +1,70 @@
+{
+  "item": "Quests/Black Knights' Fortress",
+  "note": "2027-01-02, branch fix/dossier-closes-its-own-box: reading the dossier no longer closes or replaces a scene line, talk, menu or window that is not its own, and no longer holds the player. Walking or clicking an item during the countdown stops it and keeps the dossier, as recorded and as the Wiki says. Verified by server/tests/dossier-closes-its-own-box.test.cjs. Task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/quests/quests/BlackKnightsFortress.Quest.js",
+    "server/tests/dossier-closes-its-own-box.test.cjs"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "rsprox.com:262164b03a6948189f514195b39ca1a2",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-21",
+            "worldActivity": "normal world 612",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The reader's own client: the box opens at t12388 with busy on, counts at t12390 and t12392, and a second Read at t12393 closes it and clears busy on that tick. The dossier is still held at t12395."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/262164b03a6948189f514195b39ca1a2/?from=12385&to=12397"
+          },
+          {
+            "id": "rsprox.com:950ecc9a156649e2a304a68641c635e9",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-30",
+            "worldActivity": "normal world 407",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Another player reads at t13164 and walks off from t13167: no explosion. They read again at t13187 and it explodes at t13195."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/950ecc9a156649e2a304a68641c635e9/?from=13160&to=13197"
+          },
+          {
+            "id": "rsprox.com:76224f498a3f477ba7cd59ff7be580f8",
+            "visibility": "public",
+            "revision": 242,
+            "captureDate": "2026-11-17",
+            "worldActivity": "normal world 307",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Another player reads at t6173 and walks off at t6175: no explosion."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/76224f498a3f477ba7cd59ff7be580f8/?from=6170&to=6185"
+          },
+          {
+            "id": "rsprox.com:01d2a3be9fc64fe7ad346ea9a6b14f6e",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-04",
+            "worldActivity": "normal world 351",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "An undisturbed read explodes after eight ticks (t32679 to t32687)."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/01d2a3be9fc64fe7ad346ea9a6b14f6e/?from=32675&to=32690"
+          }
+        ],
+        "notes": "Dossier: oldid 15320489 of its Wiki page says that clicking away to move cancels the destruction. What else ends the countdown (another talk, scene line, menu or window in its box's place) follows the server's own rule for items; no recording or Wiki text speaks of it.",
+        "uncovered": [
+          "Dossier: no recording shows one read while a scene, a talk or a window is open, and none shows a death, a trade or a teleport during the countdown."
+        ]
+      }
+    ]
+  }
+}

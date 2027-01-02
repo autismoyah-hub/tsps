@@ -220,7 +220,7 @@ test("what leaves the chest open does not stop a purchase", async t => {
   }
 });
 
-// IF_BUTTON2 on the last backpack slot (149:0), as the client sends it. Each holds the player for a few ticks.
+// IF_BUTTON2 on the last backpack slot (149:0), as the client sends it. Each takes a few ticks. All but the dossier hold the player.
 for (const [name, id, hex] of [
   ["a Zadimus corpse buried", 610, "1900950000001b0262"],
   ["a bullroarer swung", 716, "1900950000001b02cc"],
@@ -230,7 +230,7 @@ for (const [name, id, hex] of [
     const f = chest(t), use = async () => {
       f.inventory.setItem(27, new core.Item(id, 1));
       await f.send(Buffer.from(hex, "hex"));
-      assert.equal(f.player.getMovementQueue().isMovementBlocked(), true, "the item holds the player");
+      assert.equal(f.player.getMovementQueue().isMovementBlocked(), id !== 9589, "all but the dossier hold the player");
     };
     const opened = f.mount();
     await f.click("resources", 5, 0);

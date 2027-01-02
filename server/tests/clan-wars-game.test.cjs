@@ -9069,7 +9069,7 @@ test('Clan Wars ordinary play: a level-up box on the other captain does not refu
   assert.equal(C.negotiations.get(a)?.stage, 'setup');
 });
 
-/** Items whose option holds the player still for a few ticks without moving them. */
+/** Items whose option takes a few ticks without moving the player. The bullroarer also holds them still. */
 const heldItems = [[716, 'Swing'], [9589, 'Read']];
 let heldRegistered = false;
 function registerHolds() {
@@ -9085,7 +9085,7 @@ async function hold(p, [itemId, option]) {
   await p.connection.dispatch([{ type: 'inventory_action', widgetId: MAIN_INVENTORY_WIDGET_UID,
     itemId, slot: p.getInventory().getSlotForItemId(itemId), option }]);
   p.connection.processTurnPackets();
-  assert.equal(p.getMovementQueue().isMovementBlocked(), true, `${option} holds the player`);
+  assert.equal(p.getMovementQueue().isMovementBlocked(), itemId !== 9589, `only Swing holds the player, not ${option}`);
 }
 for (const item of heldItems) {
   test(`Clan Wars ordinary play: ${item[1]} ${item[0]} after a Challenge leaves it to be answered`, async () => {

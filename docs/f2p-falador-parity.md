@@ -29,7 +29,7 @@ All three fittings use private template instances with the two generals and Grub
 
 ## Black Knights' Fortress
 
-The 12 Quest point requirement is enforced; the low-combat warning is advisory. The dossier arrives with Sir Amik's recorded start line. Its native countdown repeats three at +2, then two at +4 and one at +6, exploding at +8 with animations 4549/4551 and graphic 770. Reading does not advance the investigation. The four saved story stages remain unchanged.
+The 12 Quest point requirement is enforced; the low-combat warning is advisory. The dossier arrives with Sir Amik's recorded start line. Its native countdown repeats three at +2, then two at +4 and one at +6, exploding at +8 with animations 4549/4551 and graphic 770. Walking off, or anything else that closes or replaces its box, stops it and keeps the dossier. Reading does not advance the investigation. The four saved story stages remain unchanged.
 
 Listening uses animations 4195/4552 and advances only after the final overheard line, then stands with 4197. Speaker portraits are preserved rather than flattened to the witch. The banquet warning stores each player's pending crossing separately. Normal cabbage starts a private sabotage scene; a Draynor cabbage is retained and refused. The scene includes the throw animation/graphic, both cabbage projectiles, cauldron bubbles and morph, actors and their recorded ambient walks, fades, camera and timed dialogue transitions. Progress advances on returning from the scene, not when using the cabbage. Logout restores the original hole tile and controls. The recorded post-quest Sir Amik greeting is supplied without replacing active Wanted! dialogue.
 
