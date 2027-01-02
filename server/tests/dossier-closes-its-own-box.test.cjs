@@ -58,7 +58,7 @@ async function goOn(f, limit, done) {
     else h.tick(f);
   }
 }
-/** Rock, paper, scissors with Burntof, at the tick its room opens: five ticks to the first line. */
+/** Rock, paper, scissors with Burntof, at the tick its room opens, before the first line. */
 async function rockPaperScissors(t, item) {
   const f = actor(t, { stage: 1, at: [2956, 3368, 0], items: [item], attributes: { [RECRUIT + "burntof"]: 15 } });
   h.QuestRuntime.startTranscript(h.PM.createApi("DossierTest"), f.player, ...RPS);
@@ -67,25 +67,36 @@ async function rockPaperScissors(t, item) {
   return f;
 }
 
-for (const wait of [0, 1, 2, 3]) test(`read ${wait} ticks into the wait of Burntof's room, the scene goes on to its end`, async (t) => {
-  const f = await rockPaperScissors(t, DOSSIER);
-  h.ticks(f, wait);
-  await read(f);
-  h.tick(f);
-  assert.deepEqual(boxes(f).map(([, count]) => count), [3], "the item click is taken");
-  await goOn(f, 150, () => !f.player.getPrivateArea());
-  assert.ok(!f.player.getPrivateArea(), "back in the inn"); // never equal(): it would print the whole area
-  await goOn(f, 30, () => f.player.getAttribute(RECRUIT + "burntof") === 40);
-  assert.equal(f.player.getAttribute(RECRUIT + "burntof"), 40, "recruited");
-  stopped(f);
+/** Ticks from the room to the scene's first line. */
+function untilLine(f) {
+  let ticks = 0;
+  for (; ticks < 20 && !/^The rulesh/.test(h.shown(f)?.text ?? ""); ticks++) h.tick(f);
+  assert.ok(ticks > 1 && ticks < 20, "the scene waits before its first line");
+  return ticks;
+}
+
+// The last tick of the wait is the line's own: the click lands on the open line, as in the test below.
+test("read at any tick of the wait in Burntof's room, the scene goes on to its end", async (t) => {
+  const last = untilLine(await rockPaperScissors(t, SHARK)) - 2;
+  for (let wait = 0; wait <= last; wait++) await t.test("+" + wait, async (t) => {
+    const f = await rockPaperScissors(t, DOSSIER);
+    h.ticks(f, wait);
+    await read(f);
+    h.tick(f);
+    assert.deepEqual(boxes(f).map(([, count]) => count), [3], "the item click is taken");
+    await goOn(f, 150, () => !f.player.getPrivateArea());
+    assert.ok(!f.player.getPrivateArea(), "back in the inn"); // never equal(): it would print the whole area
+    await goOn(f, 30, () => f.player.getAttribute(RECRUIT + "burntof") === 40);
+    assert.equal(f.player.getAttribute(RECRUIT + "burntof"), 40, "recruited");
+    stopped(f);
+  });
 });
 
 test("read on the scene's open line, it does what any item there does", async (t) => {
   const after = [];
   for (const item of [DOSSIER, SHARK]) {
     const f = await rockPaperScissors(t, item);
-    h.ticks(f, 5);
-    assert.match(h.shown(f).text, /^The rulesh/);
+    untilLine(f);
     await pack(f, item, 2);
     h.ticks(f, 15);
     after.push([!!f.player.getPrivateArea(), h.shown(f), held(f), out(f).getVarbit(BUSY), out(f).getChatboxGroupId()]);
