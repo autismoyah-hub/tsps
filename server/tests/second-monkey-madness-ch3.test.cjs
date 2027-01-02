@@ -15,8 +15,8 @@ const quest = (name) => `quest.monkey_madness_i.${name}`;
 before(() => h.setup([[2802, 2762]]));
 after(() => h.teardown());
 
-/** The lines over which the throne nodded, in order, while a Karamjan monkey talks to Awowogei. */
-async function nods(t, { items = [], attributes = {} } = {}) {
+/** The lines over which the throne nodded on the screen of the talker, or of `watcher`, in order, while a Karamjan monkey talks to Awowogei. */
+async function nods(t, { items = [], attributes = {}, watcher = null } = {}) {
   const f = h.actor(t, { at: [2760, 2780, 0], stage: 8, items: [...items, SPEAK_AMULET, GREEGREE], done: [], attributes: {
     [quest("garkor-asked")]: true, [quest("garkor-met")]: true, [quest("garkor-disguised")]: true, [quest("zooknock-met")]: true, ...attributes } });
   for (const [itemId, option] of [[SPEAK_AMULET, "Wear"], [GREEGREE, "Hold"]]) {
@@ -25,7 +25,7 @@ async function nods(t, { items = [], attributes = {} } = {}) {
   }
   f.player.setLocation(new h.core.Location(2802, 2763, 0));
   h.ticks(f, 2);
-  const sender = f.player.getPacketSender(), animate = sender.sendObjectAnimation, ticks = [], lines = [];
+  const sender = (watcher ?? f).player.getPacketSender(), animate = sender.sendObjectAnimation, ticks = [], lines = [];
   sender.sendObjectAnimation = function (object, animation) {
     if (object.getId() === THRONE && animation.getId() === NOD) ticks.push(f.tick);
     return animate.call(this, object, animation);
@@ -46,4 +46,10 @@ test("the throne nods at three of Awowogei's lines to the envoy", async (t) => {
 
 test("the throne nods at the first two of Awowogei's lines at the hand-in", async (t) => {
   assert.deepEqual(await nods(t, { items: [MONKEY], attributes: { [quest("awowogei-met")]: true } }), ["Have you brought with you a captive?", "Well done!"]);
+});
+
+// Live sends the nod as a loc_anim in the zone update of zone 2800,2760 (all three recordings), not as a message to the talker.
+test("a player standing by sees the throne nod too", async (t) => {
+  const watcher = h.actor(t, { at: [2804, 2762, 0], stage: 8, done: [] });
+  assert.deepEqual(await nods(t, { watcher }), ["Greetings, visitor. What brings you to my island?", "What is your opinion, Murowoi?", "This is for you to decide, visitor."]);
 });
