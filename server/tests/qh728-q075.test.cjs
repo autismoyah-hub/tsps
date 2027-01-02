@@ -1002,16 +1002,17 @@ test('Monkey Madness I: the Bamboo Gate crosses through its one gap', () => {
   const { h, p } = monkeyMadness();
   h.quest.setStage(p, 8);
   equip(p, core.Equipment.WEAPON_SLOT, I.KARAMJAN_MONKEY_GREEGREE); // only a monkey passes
-  // The gap is x 2721 (capture local 1003132: 2721,2765 -> 2721,2767), after Kruk's word to the archers.
+  // The gap is x 2721 (capture local 1003132), after Kruk's word to the archers. The walk ends two tiles past it: rsprox.com
+  // 317dacf489ae4a2db13f59e894d3a491 tick 7769, and the other way rsprox.net 1440 tick 7093.
   p.moveTo(new core.Location(2721, 2765, 0));
   assert.equal(h.object(p, O.BAMBOO_GATE, 'Open').handled, true);
   continueDialogue(p);
   ticks(6);
-  assert.deepEqual([p.getLocation().getX(), p.getLocation().getY()], [2721, 2767]);
+  assert.deepEqual([p.getLocation().getX(), p.getLocation().getY()], [2721, 2768]);
   h.object(p, O.BAMBOO_GATE_2, 'Open');
   continueDialogue(p);
   ticks(6);
-  assert.deepEqual([p.getLocation().getX(), p.getLocation().getY()], [2721, 2765]);
+  assert.deepEqual([p.getLocation().getX(), p.getLocation().getY()], [2721, 2764]);
 });
 
 test('Monkey Madness I owns the temple trapdoor and denture doorway before the Doors plugin', () => {
