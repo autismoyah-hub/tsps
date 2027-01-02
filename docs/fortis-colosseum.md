@@ -153,7 +153,7 @@ Live OSRS draws the arena's map square as an instanced region. Here the arena is
 **Leaving and dying:**
 - Minimus's Leave before wave 1: "Are you sure you wish to leave?" (Yes./No.).
 - Leave after wave 1: his forfeit warning and "Are you sure you wish to leave early?" (both from the transcript). Yes brings out the rewards chest (see Rewards).
-- Leaving through Minimus restores every stat to its level (Wiki). You land in the lobby at (1801, 9506) (1227 t1027); a song of the lobby's area is sent three times as the screen fades back in (R1 t5407: 811; 1227 t1029: 787; ours picks one of the two).
+- Leaving through Minimus restores every stat to its level (Wiki). You land in the lobby at (1801, 9506) (1227 t1027); a song of the lobby's area is sent three times as the screen fades back in (1227 t1029: 787; our own private recording R1, t5407: 811; ours picks one of the two).
 - Teleporting or logging out ends the run and loses its loot and Glory.
 - Dying (capture) shows "Oh dear, you are dead!" and puts you in the lobby at (1804, 9508). The loot is lost; the run's Glory is kept (Wiki). The Wiki's grave is in the lobby; this server has no graves, so what would drop lands there.
 
@@ -419,7 +419,7 @@ The clean capture's own sounds, by id (all sent through `Shared.sound`/`Shared.a
 | 8095 | `varl_colossi_back_break_02` | the cape grapple |
 | 7970 / 7992 | `varl_audio_modifier_volatility_02` / `_large_02` (area, 8 tiles) | a Volatility explosion - 7970 at tier I, 7992 from tier II, whatever the enemy's size |
 
-**Still different: sound 8014.** In Leagues VI recordings it goes with a beaten best Glory (varp 4130), not with a win. All seven exits that beat an earlier best play it, two of them deaths (1150: wins t15084, t23610, t24655, t25476 and t26244, deaths t12277 and t13184); 27 wins that beat nothing are silent (1150, 1156, 1239, 1245, 1247 and 4119). After a win it comes two ticks after the teleport, as 4130 is sent. The one normal-world recording, 1227, is a silent claim that sets a first best (t1029, 0 to 200), so no normal-world recording shows a beaten best. TSPS therefore plays it at the teleport after a win, beaten best or not, and when the run is left without a claim, and not after a death in the run. That is not recorded.
+**Still different: sound 8014.** In Leagues VI recordings it goes with a beaten best Glory (varp 4130), not with a win. All seven exits that beat an earlier best play it, two of them deaths (1150: wins t15084, t23610, t24655, t25476 and t26244, deaths t12277 and t13184); 27 wins that beat nothing are silent (1150, 1156, 1239, 1247 and 4119). After a win it comes two ticks after the teleport, as 4130 is sent. The one normal-world recording, 1227, is a silent claim that sets a first best (t1029, 0 to 200), so no normal-world recording shows a beaten best. TSPS therefore plays it at the teleport after a win, beaten best or not, and when the run is left without a claim, and not after a death in the run. That is not recorded.
 
 ## Rewards and Glory
 

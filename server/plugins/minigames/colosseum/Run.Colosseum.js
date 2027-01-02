@@ -884,7 +884,7 @@ class ColosseumRun {
         if (!died(player)) restoreStats(player);
         if (carried && !Shared.ownSong(player)) player.getSession?.()?.setCurrentMusicTrack?.(song);
       }, { back() {
-        // Capture, two ticks after the teleport: a song of the lobby's area (R1 5407: 811; rsprox.net 1227 t1029: 787)
+        // Capture, two ticks after the teleport: a song of the lobby's area (rsprox.net 1227 t1029: 787; our own private recording R1 t5407: 811)
         // three times - once without fades, then twice fading out and in.
         Shared.playSong(player, song, Shared.MUSIC_NO_FADES);
         Shared.playSong(player, song, Shared.MUSIC_WAVE_FADES);
