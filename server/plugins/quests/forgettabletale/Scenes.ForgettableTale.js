@@ -20,7 +20,7 @@ const { taken } = require("../../world/Landing");
 const HUD_UID = (161 << 16) | 8;
 const TITLES = 152; // keldagrim_titles
 /** The core's: no area song starts over the scene's jingle, nor over the line it ends on (D 138051431dec44398b88a3d836df84a0 t1482). */
-const MUSIC_HOLD_ATTRIBUTE = "music:hold";
+const MUSIC_HOLD = "music:hold";
 const RECOVERY_ATTRIBUTE = "quest.forgettable_tale.scene-exit";
 /** Live's view and sound beside cutscene_status: the field of view, the draw distance, area sounds at 25%. */
 const FOV_CLAMP_VARBIT = 4606;
@@ -207,7 +207,7 @@ module.exports = function createDirector(api, { drop, windowUp }) {
     if ((player.getInterfaceId?.() ?? -1) > 0) player.getPacketSender().sendInterfaceRemoval();
     runs.set(player, run);
     player.getMovementQueue().reset().setBlockMovement(true);
-    if (script.music) player.setAttribute(MUSIC_HOLD_ATTRIBUTE, true);
+    if (script.music) player.setAttribute(MUSIC_HOLD, true);
     holdChat(run);
     run.steps = schedule(script, stageFor(run));
     step(run);
@@ -234,7 +234,7 @@ module.exports = function createDirector(api, { drop, windowUp }) {
     release(run);
   }
 
-  const sing = (player) => player.setAttribute(MUSIC_HOLD_ATTRIBUTE, false);
+  const sing = (player) => player.setAttribute(MUSIC_HOLD, false);
 
   function finish(run) {
     const { player, script } = run;
