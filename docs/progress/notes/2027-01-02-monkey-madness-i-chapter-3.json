@@ -46,7 +46,7 @@
           }
         ],
         "uncovered": [
-          "The chat heads of chapter 3's other talks (the wrong greegree, Kruk before Garkor's order, Muruwoi and Uwogo spoken to, a wait for the monkey, poking it) are the default: none of the three whole-quest recordings has them.",
+          "The chat heads of chapter 3's other talks (the wrong greegree, Kruk before Garkor's order, Muruwoi and Uwogo spoken to, a wait for the monkey, poking it) are the default, except for the lines they share word for word with a recorded talk (\"Hello?\" and \"What brings you up here, monkey?\" to and from Kruk), which take that talk's head: none of the three whole-quest recordings has these talks.",
           "The talk of the scene after the hand-in was not compared (c083e0bc t8701-t8790, 3f908fd3 from t9696)."
         ]
       },
