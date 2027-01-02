@@ -74,8 +74,12 @@ const SOLUS_OFFSETS = {
   19: [[-1, -2]], // D 3221,9552 -> 3220,9550
 };
 const DEFAULT_SOLUS_OFFSET = [-1, 0];
-/** The summoned Black Knight's from the player, any of them at any stop (ours; each stop has one sample): Yanille 2551,3082 -> 2553,3081; Castle Wars (B) 2442,3090 -> 2443,3089; the Slayer Tower (D) 3429,3535 -> 3428,3536. */
-const KNIGHT_OFFSETS = [[2, -1], [1, -1], [-1, 1]];
+/**
+ * The summoned Black Knight's from the player, any of them at any stop (ours): Yanille 2551,3082 -> 2553,3081; Castle Wars (B) 2442,3090 -> 2443,3089
+ * and Draynor Market (recording 41540593, tick 1363) 3082,3248 -> 3083,3247; the Slayer Tower (D) 3429,3535 -> 3428,3536; Rellekka
+ * (recording df15d3ca, tick 549) 2659,3657 -> 2660,3655. 41540593 and df15d3ca are a bystander's, and show nothing of Solus.
+ */
+const KNIGHT_OFFSETS = [[2, -1], [1, -1], [-1, 1], [1, -2]];
 
 const CAMELOT = [2756, 3479, 0];
 const FLAMES_LEAVE = 10;

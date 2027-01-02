@@ -98,9 +98,13 @@ player, then to the player's own. The draw and both fallbacks are ours:
 | Draynor Market, Yanille pub | -1,+1; -1,+0 (P) |
 | McGrubor's Wood, Castle Wars | +2,-2; +1,+0 (B) |
 | Musa Point, Lumbridge Swamp Caves, Slayer Tower | -3,+0; -1,-2; +0,-1 (D) |
-| The summoned Black Knight | +2,-1 (P); +1,-1 (B); -1,+1 (D) |
+| The summoned Black Knight | +2,-1 (P); +1,-1 (B); -1,+1 (D); +1,-1 (41540593); +1,-2 (df15d3ca) |
 
-The knight's three offsets are one sample from each of three stops; the plugin draws from all three at any stop (ours).
+The knight's offsets are samples from five stops, +1,-1 at two of them; the plugin draws from all four at any stop (ours). Draynor Market is
+[41540593](https://rsprox.com/recordings/4154059313f5445ea7d5f2ae07535394/?from=1360&to=1372) (world 322) and Rellekka
+[df15d3ca](https://rsprox.com/recordings/df15d3caf24548d79667eb169be46905/?from=545&to=560) (world 330), each made by a bystander, who sees the
+knight and nothing of Solus. [5c8ae8c8](https://rsprox.com/recordings/5c8ae8c829da478b939bae20312d2231/?from=3228&to=3240) has the knight at
+Ardougne Market, already in the fight.
 
 The unmasked maiden walks off away from the player, so each walk goes with its tile: north-west (P), south-west (D
 1421-1436), or a step west and back with a wall behind her (B 1094-1102). On any other tile, a fallback one included, she
@@ -146,7 +150,7 @@ scenes or every Playback menu.
 
 ## Not covered
 
-- No public recording shows Goblin Village, Ardougne Market, the Grand Tree, the shrine of Scorpius, Ali Morrisane, the
+- No public recording shows Solus at Goblin Village, Ardougne Market, the Grand Tree, the shrine of Scorpius, Ali Morrisane, the
   Wizards' Tower or Rellekka: Solus stands a tile west of the player there, or on the player's own tile where that is blocked
   (ours). How live picks his tile is not known.
 - Lines in a form no public recording has keep the default head and breaks: those for a player who is not "boy" and "sirrah", a

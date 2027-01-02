@@ -260,6 +260,23 @@ test("the sixth stop: the knight comes on the continue, and its death hands over
   assert.equal(log.continues.at(-1).text, "Click here to continue");
 });
 
+test("the sixth stop's knight comes on each tile he was seen on", (t) => {
+  let draw = 0;
+  t.mock.method(Math, "random", () => draw);
+  // Yanille; Castle Wars and Draynor Market (4154059313f5, tick 1363); the Slayer Tower; Rellekka (df15d3caf245, tick 549).
+  const SEEN = [[2, -1], [1, -1], [-1, 1], [1, -2]];
+  for (const [index, [dx, dy]] of SEEN.entries()) {
+    const { player } = actor(t, [2442, 3090], { position: 6, destination: 14 });
+    draw = (index + 0.5) / SEEN.length;
+    scan(player);
+    tick(ScenesModule.POSITION_SCENES[6].off);
+    player.getDialogueManager().advance();
+    tick(1);
+    const at = owned(player, 4959).getLocation();
+    assert.deepEqual([at.getX() - 2442, at.getY() - 3090], [dx, dy]);
+  }
+});
+
 test("a dialogue that replaces a scene's last line ends the scene: the next scan answers again, with no knight", (t) => {
   const { player, log } = actor(t, [2551, 3082], { position: 6, destination: 18 });
   scan(player);
