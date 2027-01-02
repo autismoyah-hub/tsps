@@ -1130,7 +1130,7 @@ module.exports = function registerWantedQuest(api) {
   const optionOf = (steps, text) => steps.find((step) => step.type === "choice")?.options?.find((option) => option.text === text);
 
   /**
-   * Started, and asked about the quest at once: Tiffy's whole briefing (recordings 2223ad18, ticks 275-290, and 714ad099). The
+   * Started, and asked about the quest at once: Tiffy's whole briefing (recordings 2223ad18, tick 287, and 714ad099, tick 589). The
    * transcript's jump leads to his reminder instead, which leaves out the plan Sir Amik asks for.
    */
   function withBriefing(steps) {
