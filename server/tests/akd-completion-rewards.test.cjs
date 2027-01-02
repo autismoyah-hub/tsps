@@ -22,7 +22,7 @@ const onFloor = (f) => h.core.ItemOnGroundManager.ownedBy(f.player.getUsername()
 const fill = (f, free) => { while (f.player.getInventory().getFreeSlots() > free) f.player.getInventory().add(new h.core.Item(FILLER, 1), false); };
 
 /** Talks to Fullore at the last stage and continues the whole coronation, up to the line the quest completes on. */
-async function complete(t, { free = 28, attributes } = {}) {
+async function complete(t, { free = 28, attributes, presses = 1 } = {}) {
   const f = h.actor(t, { stage: 148, at: CASTLE, attributes });
   fill(f, free);
   const lydia = h.spawn(f, LYDIA, [1612, 3669, 0]);
@@ -31,7 +31,9 @@ async function complete(t, { free = 28, attributes } = {}) {
   assert.equal(h.shown(f)?.text, LAST_LINE);
   assert.equal(h.stage(f), 148);
   f.messages.length = 0;
-  await h.continueLine(f);
+  const press = { type: "dialogue_continue", widgetId: (231 << 16) | 5, childIndex: -1 };
+  await f.connection.dispatch(Array(presses).fill(press));
+  h.tick(f);
   assert.equal(h.stage(f), 150);
   return { f, lydia };
 }
@@ -59,6 +61,12 @@ test("her last Continue gives the book, then one of each lamp, with the scroll a
   // The music lines are for the songs of the stages this player was set past.
   const said = f.messages.map(({ text }) => text.replace(/<[^>]*>/g, "")).filter((text) => !text.startsWith("You have unlocked a new music track"));
   assert.deepEqual(said, ["Congratulations, you've completed a quest: A Kingdom Divided"]);
+});
+
+test("Continue pressed twice in one tick gives one of each", async (t) => {
+  const { f } = await complete(t, { presses: 2 });
+  h.tick(f);
+  assert.deepEqual([count(f, BOOK), ...lamps(f)], [1, 1, 1]);
 });
 
 test("she has nothing more for a player who has all three", async (t) => {
