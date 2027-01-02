@@ -18,6 +18,9 @@
               "t313-314: Pay on Cap'n Izzy with 5,000 coins carried leaves 4,800, sets agilityarena_canenter (5964) and opens the coins' item box."
             ]
           }
+        ],
+        "uncovered": [
+          "Cap'n Izzy's talk about the fee: no public recording plays it, so what he says to a player who has already paid is not known."
         ]
       },
       {
@@ -35,6 +38,10 @@
               "t475-477: the dispenser at (2783,9546) is clicked and tagged: \"Your Agility Arena Total Ticket count is: 1.\" as a game message, then the ticket's line as spam and the item box (193)."
             ]
           }
+        ],
+        "uncovered": [
+          "Whether a double award counts as two.",
+          "At tick 477 the collection log's and the diary's lines come before the count; the server sends the count first."
         ]
       }
     ]
