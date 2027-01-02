@@ -73,3 +73,29 @@ test("Robin takes the innkeeper's bedsheet after a game won before Ak-Haranu's e
   await h.talk(f, h.spawn(f, 2995, [3671, 3493, 0]));
   assert.equal(h.shown(f).text, "I've brought you a clean bedsheet, Robin.");
 });
+
+for (const way of ["logout", "server stop"]) {
+  test(`a bone key owed to a full pack outlasts a second ${way}, as it lies on no floor`, async (t) => {
+    const leave = (f) => {
+      if (way === "logout") f.player.onLogout();
+      else h.PM.emitServerShutdown({ timestamp: Date.now(), waitUntil() {} });
+    };
+    const login = (f) => {
+      const g = relogged(t, f, TEMPLE);
+      h.PM.emitPlayerLogin({ player: g.player, username: g.player.getUsername() });
+      h.ticks(g, 3);
+      return g;
+    };
+    const f = actor(t, { at: TEMPLE, items: [I.PETITION_FORM, ...Array(27).fill(I.LOBSTER)] });
+    STATE.set(f.player, STATE.VARBIT.SIGNATURES, STATE.SIGNATURES_FULL);
+    await h.talk(f, h.spawn(f, 2986, [3660, 3517, 0]));
+    for (let i = 0; i < 40 && !h.shown(f).text.includes("turns to ashes"); i++) await h.continueLine(f);
+    leave(f);
+    const full = login(f);
+    assert.equal(count(full, KEY), 0, "no room yet");
+    leave(full);
+    // With room at last.
+    full.player.getInventory().deleteNumber(I.LOBSTER, 5);
+    assert.equal(count(login(full), KEY), 1);
+  });
+}
