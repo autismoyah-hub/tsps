@@ -1,0 +1,42 @@
+{
+  "item": "Quests/Misthalin Mystery",
+  "note": "2027-01-02, branch fix/misthalin-mystery-fuse: The manor wall blows when the player leaves the fuse's room by its north door too, not only by the ruby door (OSRS Wiki oldid 15367068: \"Exit the room to trigger the explosion\"). A teleport that lands during the blast no longer leaves the screen black and shaking, and the rowboat taken straight back from the landing no longer leaves the camera shaking and the player untargetable. The ruby door's timing is unchanged and matches seven recorded runs. Verified by server/tests/misthalin-mystery-fuse.test.cjs. Task statuses unchanged.",
+  "implementedIn": [
+    "server/tests/misthalin-mystery-fuse.test.cjs"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "rsprox.com:010163dc49cc4ea598fddb9a6f7a612f",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2027-01-01",
+            "worldActivity": "normal world 514",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The fuse is lit at t11187. Out by the ruby door at t11198: black t11199, busy and shake t11200, sound 1487 and the fade in t11202, busy and shake off t11203, overlay closed t11204."
+            ]
+          },
+          {
+            "id": "rsprox.com:3dbbd0ed20244e8bbb768da411822849",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-09",
+            "worldActivity": "normal world 567",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The fuse is lit at t2690 and the player stays in the room until t2718 with no explosion. Out by the ruby door at t2718, stage 65 at t2722."
+            ]
+          }
+        ],
+        "uncovered": [
+          "No public recording leaves the fuse's room by its north door, by a teleport or by a logout while the fuse is lit. The north door follows the Wiki; the explosion at the landing after a teleport is this server's own behaviour."
+        ]
+      }
+    ]
+  }
+}

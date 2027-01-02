@@ -104,7 +104,7 @@ how to record the result is in [_template/README.md](_template/README.md).
 | [Making History](making-history/README.md) | ⚠️ passed with issues | 2026-11-11 | agent | claude-opus-5-5 |  |
 | [Meat and Greet](meat-and-greet/README.md) | ✅ passed |  | agent |  |  |
 | [Merlin's Crystal](merlins-crystal/README.md) | ⚠️ passed with issues | 2026-11-26 | agent | claude-opus-5-5 | 2 |
-| [Misthalin Mystery](misthalin-mystery/README.md) | 🔁 needs recheck | 2026-12-14 | agent | claude-opus-5-5 | 3 |
+| [Misthalin Mystery](misthalin-mystery/README.md) | 🔁 needs recheck | 2026-12-14 | agent | claude-opus-5-5 | 2 |
 | [Monk's Friend](monks-friend/README.md) | 🔁 needs recheck | 2026-12-05 | agent | claude-opus-5-5 |  |
 | [Monkey Madness I](monkey-madness-i/README.md) | 🔁 needs recheck | 2026-12-17 | agent | claude-opus-5-5 | 5 |
 | [Monkey Madness II](monkey-madness-ii/README.md) | untested |  |  |  |  |

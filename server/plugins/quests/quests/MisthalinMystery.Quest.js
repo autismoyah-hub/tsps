@@ -291,10 +291,11 @@ module.exports = function registerMisthalinMysteryQuest(api) {
       if((stage===STAGE_BRIEFED||stage===15)&&at.getX()<=1618&&at.getY()>=4827){quest.setStage(actor,15);murderScene(actor,"sid");}
       if(stage===STAGE_SAPPHIRE_ROOM_OPEN&&at.getX()<=1627&&at.getX()>=1620&&at.getY()>=4826&&at.getY()<=4833)murderScene(actor,"intro");
       if(stage===STAGE_WALL_BLOWN&&at.getY()>=4847&&at.getX()<=1636)murderScene(actor,"lacey");
-      if(stage===STAGE_FUSE_LIT&&at.getX()<=1640&&!this.exploding)explodeWall(this);
+      // "Exit the room to trigger the explosion" (OSRS Wiki, oldid 15367068): by the ruby door, or north into the fireplace room.
+      if(stage===STAGE_FUSE_LIT&&(at.getX()<=1640||at.getY()>=4833)&&!this.exploding&&!rowingPlayers.has(actor))explodeWall(this);
     }
     postLeave(actor,logout){
-      if(actor===this.owner){finishMirrorPush(this);TaskManager.cancelTasks(this);if(this.cameraKey)TaskManager.cancelTasks(this.cameraKey);if(this.resetKey)TaskManager.cancelTasks(this.resetKey);islands.delete(actor);const mandy=mandyByPlayer.get(actor);if(mandy)api.removeNpc(mandy);mandyByPlayer.delete(actor);if(!rowingPlayers.has(actor)){if((this.scene||this.leaving)&&!logout){cutsceneInterface(actor,false);actor.getPacketSender().closeSubInterface(FADE_UID);}controls(actor,false);actor.getPacketSender().sendInterfaceRemoval();}}
+      if(actor===this.owner){finishMirrorPush(this);TaskManager.cancelTasks(this);if(this.cameraKey)TaskManager.cancelTasks(this.cameraKey);if(this.resetKey)TaskManager.cancelTasks(this.resetKey);islands.delete(actor);const mandy=mandyByPlayer.get(actor);if(mandy)api.removeNpc(mandy);mandyByPlayer.delete(actor);if(!rowingPlayers.has(actor)){if((this.scene||this.leaving)&&!logout){cutsceneInterface(actor,false);actor.getPacketSender().closeSubInterface(FADE_UID);}if(this.exploding)stopExplosion(actor);controls(actor,false);actor.getPacketSender().sendInterfaceRemoval();}}
       super.postLeave(actor,logout);
     }
     destroy(){if(this.isDestroyed())return;finishMirrorPush(this);for(const npc of this.actors.values())api.removeNpc(npc);super.destroy();}
@@ -308,7 +309,11 @@ module.exports = function registerMisthalinMysteryQuest(api) {
     });
     // Rsprox 1001334, 4580-4581: busy clears a tick before the fade closes, with no camera reset.
     later(area,5,()=>{controls(player,false,false);CameraShake.send(player.getPacketSender(), "atmospheric", 4,0);});
-    later(area,6,()=>player.getPacketSender().closeSubInterface(FADE_UID));
+    later(area,6,()=>{area.exploding=false;player.getPacketSender().closeSubInterface(FADE_UID);});
+  }
+  // A teleport that lands before the blast is over: the steps that end the shake and the black are gone with the area.
+  function stopExplosion(player){
+    CameraShake.send(player.getPacketSender(), "atmospheric", 4,0);player.getPacketSender().closeSubInterface(FADE_UID);
   }
   function island(player){return islands.get(player)??null;}
   function spawnActor(area,key,id,x,y){
@@ -1156,6 +1161,8 @@ module.exports = function registerMisthalinMysteryQuest(api) {
   function boardRowboat(event) {
     const { player, objectId } = event;
     if (rowingPlayers.has(player)) return;
+    // Someone who left with the fuse lit meets the blast at the landing; the boat waits for it.
+    if (island(player)?.exploding && quest.getStage(player) === STAGE_FUSE_LIT) return;
     if (objectId === ObjectIdentifiers.ROWBOAT_9) {
       if (quest.getStage(player) < STAGE_BRIEFED) {
         startTranscript(
@@ -1185,7 +1192,8 @@ module.exports = function registerMisthalinMysteryQuest(api) {
       player.getMovementQueue().setBlockMovement(false);
       player.getPacketSender().sendVarbit(12393,0).sendSubInterface((161<<16)|1,174,1,{postScripts:[{scriptId:948,args:[0,0,0,255,50]}]});
     });
-    later(player,5,()=>player.getPacketSender().closeSubInterface((161<<16)|1));
+    // A blast that began at the landing has the overlay by now, and closes it itself.
+    later(player,5,()=>{if(!island(player)?.exploding)player.getPacketSender().closeSubInterface((161<<16)|1);});
   }
 
   function searchBarrel(event) {
