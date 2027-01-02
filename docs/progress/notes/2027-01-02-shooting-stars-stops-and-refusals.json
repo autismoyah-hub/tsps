@@ -35,7 +35,8 @@
         "uncovered": [
           "An item used on a neighbouring object or NPC while mining a star: no public recording found.",
           "The two refusal boxes on a normal world: no public recording found.",
-          "A walk away from the star still sends an animation reset (rsprox.net 3142 t5001 shows none)."
+          "A walk away from the star still sends an animation reset (rsprox.net 3142 t5001 shows none).",
+          "Whether an NPC, another kind of object or an item used on one takes the miner over without an animation reset: inferred from the rock and Prospect."
         ]
       }
     ]
