@@ -1,6 +1,6 @@
 {
   "item": "Quests/Forgettable Tale...",
-  "note": "2027-01-01, branch fix/forgettable-tale-opening-and-tale: the way from Commander Veldaban past the statue to the drunken dwarf's door, the toast with Gauss and the drunken dwarf's tale play on their recorded ticks, with the recorded fades, cameras, title cards, jingle, sounds and heads (rsprox.com 3038ef54154c46ea9989051591be23bb ticks 1497-1566, 2569-2572 and 5950-5995; f0da29f3acf84751a16bf9cf54d3e906 ticks 10459-10527, 11417-11420 and 14829-14874; 327b24a21c014aa1ae5d4efdccc117b8 ticks 228-273; 138051431dec44398b88a3d836df84a0 ticks 1399-1482; 462c4b27737d454a9931ec754ad71435 ticks 3519-3522). They were lines and a move. A scene lets go of a player who dies, teleports, is moved or logs out, and ends when another chat takes the place of its own. The opening plays in a private copy of the map (ours; live has the real one). Saved: scene-exit, only while the opening is in its copy. Verified by server/tests/forgettable-tale-scenes.test.cjs and forgettable-tale-old-saves.test.cjs. Task statuses unchanged.",
+  "note": "2027-01-01, branch fix/forgettable-tale-opening-and-tale: the way from Commander Veldaban past the statue to the drunken dwarf's door, the toast with Gauss and the drunken dwarf's tale play on their recorded ticks, with the recorded fades, cameras, title cards, jingle, sounds and heads (rsprox.com 3038ef54154c46ea9989051591be23bb ticks 1497-1566, 2569-2572 and 5950-5995; f0da29f3acf84751a16bf9cf54d3e906 ticks 10459-10527, 11417-11420 and 14829-14874; 327b24a21c014aa1ae5d4efdccc117b8 ticks 228-273; 138051431dec44398b88a3d836df84a0 ticks 1399-1482; 462c4b27737d454a9931ec754ad71435 ticks 3519-3522). They were lines and a move. A scene lets go of a player who dies, teleports, is moved or logs out, and ends when another chat, a window or a prompt comes up over it, as the quest's talks do (ours). A window, a step or an item used in the toast's three ticks ends the talk, not the gift (ours). The opening plays in a private copy of the map (ours; live has the real one). Nothing new is saved. Verified by server/tests/forgettable-tale-scenes.test.cjs. Task statuses unchanged.",
   "implementedIn": [
     "server/plugins/quests/forgettabletale/Scenes.ForgettableTale.js",
     "server/plugins/quests/forgettabletale/Opening.ForgettableTale.js",
@@ -58,7 +58,7 @@
             "worldActivity": "normal world 531",
             "qualifiesForTargetMode": true,
             "covered": [
-              "The opening as a scene, t1399-1477, five ticks later from the second move on and ten from the door on: its client took longer over each map. The line at the door closes at t1482 and the song starts with it."
+              "The opening as a scene, t1399-1477, five ticks later from the second move (t1410) to the move to the door (t1467) and ten from the fade in there (t1474): its client took longer over each map. Two minimap clicks do nothing (t1401-1404). The line at the door closes at t1482 and the song starts with it."
             ]
           },
           {
@@ -73,10 +73,10 @@
             ]
           }
         ],
-        "notes": "The opening, the toast and the drunken dwarf's tale are scenes on their recorded ticks. Every public recording that has one agrees: [the opening](https://rsprox.com/recordings/3038ef54154c46ea9989051591be23bb/?from=1497&to=1566), [the toast](https://rsprox.com/recordings/462c4b27737d454a9931ec754ad71435/?from=3519&to=3522), [the tale](https://rsprox.com/recordings/f0da29f3acf84751a16bf9cf54d3e906/?from=14829&to=14874).",
+        "notes": "The opening, the toast and the drunken dwarf's tale are scenes on their recorded ticks. The recordings of the toast and the tale agree to the tick, and so do two of the opening; the third has the same steps, later from the second move on: [the opening](https://rsprox.com/recordings/3038ef54154c46ea9989051591be23bb/?from=1497&to=1566), [the toast](https://rsprox.com/recordings/462c4b27737d454a9931ec754ad71435/?from=3519&to=3522), [the tale](https://rsprox.com/recordings/f0da29f3acf84751a16bf9cf54d3e906/?from=14829&to=14874).",
         "uncovered": [
-          "The opening plays in a private copy of the map, without the city's people; live plays it on the real one.",
-          "What ends the opening or the tale early: none of the recordings that have them shows one left. Here a death, a teleport, a move, a logout or another chat does, and a window or a prompt does not."
+          "The opening plays in a private copy of the map, without the city's people; live plays it on the real one. hidelocops, scripts 5485 and 5487 and the XP drops closing are not sent with it (rsprox.com 3038ef54 t1501, t1562), nor script 5931 (t1562).",
+          "What ends the opening or the tale early: none of the recordings that have them shows one left. Here a death, a teleport, a move, a logout, another chat, a window or a prompt does. In the toast's three ticks a window, a step or an item ends the talk and the seed still comes (ours)."
         ],
         "removeUncovered": [
           "Compared and not built: the opening (rsprox.com 3038ef54 t1497-1565, f0da29f3 t10459-10527, 138051431 t1399-1477), the toast (3038ef54 t2566-2572) and the drunken dwarf's tale (3038ef54 t5948-5995, 327b24a2 t227-273) as scenes; they are lines and a move."

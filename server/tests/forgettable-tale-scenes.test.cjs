@@ -11,8 +11,10 @@ const { h, AWAY, CLICKS, each, send } = X;
 const { amountAnywhere } = require("../plugins/quests/OwnedItems.Quests");
 /** FORGETTABLE_TALE_EVERY=1 opens every kind of window and chat at each of the ticks, not a third of them. */
 const EVERY = process.env.FORGETTABLE_TALE_EVERY === "1";
-/** What takes the chatbox from a scene ends it; a window or a prompt over it does not. */
-const TAKES_CHAT = ["creation", ...X.KINDS], BESIDE = Object.keys(X.WINDOWS).filter((kind) => kind !== "creation");
+const OVER_IT = [...Object.keys(X.WINDOWS), ...X.KINDS];
+const { encodePlaySong, encodePlayJingle } = require("../dist/net/protocol/ClientProtocol");
+const { TradeRequestPacketListener } = require("../dist/net/packet/impl/TradeRequestPacketListener");
+const { PlayerSave } = require("../dist/game/entity/impl/player/persistence/PlayerSave");
 
 const KEY = "quest.forgettable_tale.";
 const STAGE = 822, CUTSCENE = 542;
@@ -112,8 +114,8 @@ test("the opening is the recorded one, and ends at the drunken dwarf's door (A t
     [25, "look", 2914, 10220, 700, 2, 2], [49, "move", 2909, 10214, 1200, 2, 2],
   ]);
   assert.deepEqual(since(f, zero, "titles", "show", "hide"), [[29, "titles"], [29, "show", 13], [39, "hide", 13], [43, "show", 16], [55, "hide", 16]]);
-  assert.deepEqual(since(f, zero, "jingle", "song", "blank").slice(0, 3), [[7, "blank"], [7, "song", SILENCE], [7, "jingle", 106, 35572]]);
-  assert.deepEqual([at(f), varbit(f, CUTSCENE), f.player.getPrivateArea()], [HOUSE, 0, null]);
+  assert.deepEqual(since(f, zero, "jingle", "blank").slice(0, 2), [[7, "blank"], [7, "jingle", 106, 35572]]);
+  assert.deepEqual([at(f), varbit(f, CUTSCENE), !!f.player.getPrivateArea()], [HOUSE, 0, false]);
   assert.match(h.shown(f)?.text ?? "", /^Well, here I am\.\.\. at the drunken dwarf's relative's residence/);
   assert.equal(f.player.getAttribute("music:hold"), true, "the jingle's silence lasts as long as the line (D t1477-1482)");
   await send(f, X.packetFor(f));
@@ -217,6 +219,55 @@ test("the tale comes in three glimpses, and goes on with a Continue (A t5950-599
   assert.equal(varbit(f, STAGE), 70);
 });
 
+test("the jingle plays over silence, and Keldagrim's song is sent as the line at the door closes (A t1504, t1566; B t10466, t10529; D t1411, t1482)", async (t) => {
+  const f = await startQuest(t), session = f.player.getSession(), sent = session.sendClientPacket.bind(session);
+  const SONG = encodePlaySong(0)[0], JINGLE = encodePlayJingle(0)[0], heard = [];
+  const zero = f.tick + 1;
+  session.sendClientPacket = (packet, ...rest) => {
+    if (packet[0] === SONG) heard.push([f.tick - zero, packet.readUInt16BE(packet.length - 10)]);
+    if (packet[0] === JINGLE) heard.push([f.tick - zero, `jingle ${packet.readUInt16BE(packet.length - 5)}`]);
+    return sent(packet, ...rest);
+  };
+  await reply(f);
+  tick(f, 72);
+  assert.match(h.shown(f)?.text ?? "", /^Well, here I am/);
+  assert.deepEqual(heard, [[7, SILENCE], [7, "jingle 106"]]);
+  heard.length = 0;
+  await reply(f);
+  tick(f, 2);
+  assert.equal(heard.length, 1);
+  assert.ok([395, 396].includes(heard[0][1]), `Keldagrim's: ${heard}`);
+});
+
+test("a teleport or a move at any tick of the opening ends where it was going", async () => {
+  const { TeleportType } = core, to = () => new core.Location(...X.LUMBRIDGE);
+  const move = ["::teletome", (f) => f.player.moveTo(to())];
+  const teleports = ["NORMAL", "TELE_TAB", "ANCIENT", "TELE_SCROLL"].map((type) => [type, (f) => core.TeleportHandler.teleport(f.player, to(), TeleportType[type], false)]);
+  for (let when = 0; when < 68; when++) for (const [out, leave] of [move, teleports[when % teleports.length]]) await each(async (t) => {
+    const f = await startQuest(t), what = `${out} at tick ${when}`;
+    await reply(f);
+    tick(f, when);
+    leave(f);
+    tick(f, 14);
+    assert.ok(X.near(f, X.LUMBRIDGE, out === "::teletome" ? 0 : 3), `${what}: at ${at(f)}`);
+    letGo(f, what);
+  });
+});
+
+test("a server stop completed in the opening: the login is at home, as out of any copy that is gone, free and with the quest begun", async () => {
+  for (const when of [4, 20, 62]) await each(async (t) => {
+    const f = await startQuest(t);
+    await reply(f);
+    tick(f, when);
+    h.PM.emitServerShutdown({});
+    const save = PlayerSave.fromPlayer(f.player), back = h.actor(t, { at: [3200, 3200, 0], stage: 0, done: [] });
+    save.applyToPlayer(back.player);
+    h.PM.emitPlayerLogin({ player: back.player, username: back.player.getUsername(), isNewAccount: false });
+    assert.ok(at(back)[0] < 6400, `tick ${when}: at ${at(back)}`);
+    assert.deepEqual([h.stage(back), back.player.getMovementQueue().isMovementBlocked()], [1, false]);
+  });
+});
+
 /** Scene -> [how it is reached, how it starts, its length, the stage once it is cut short from tick `from` on, where it leaves them]. */
 const SCENES = {
   "the opening": [startQuest, (f) => reply(f), 68, () => 1, HOUSE, 4],
@@ -226,7 +277,7 @@ const SCENES = {
 function letGo(f, what) {
   const { player } = f;
   assert.deepEqual([player.getMovementQueue().isMovementBlocked(), player.isUntargetable(), varbit(f, CUTSCENE), varbit(f, X.MINIMAP), f.dark()], [false, false, 0, 0, false], what);
-  assert.deepEqual([player.getPrivateArea(), player.getAttribute("music:hold") === true], [null, false], what);
+  assert.deepEqual([!!player.getPrivateArea(), player.getAttribute("music:hold") === true], [false, false], what);
   assert.equal(player.getPacketSender().getSubInterfaceAt((161 << 16) | 8), undefined, `${what}: the titles`);
 }
 for (const [name, [reach, start, length, stageAt, exit, copied]] of Object.entries(SCENES)) {
@@ -252,7 +303,7 @@ for (const [name, [reach, start, length, stageAt, exit, copied]] of Object.entri
       }
       letGo(f, what);
       if (out === "a shove" && inCopy) assert.deepEqual(at(f), exit, `${what}: not where it would have landed in the copy`);
-      if (out === "a move by the server") assert.ok(X.near(f, X.LUMBRIDGE) || (exit && at(f).join() === exit.join()), `${what}: at ${at(f)}`);
+      if (out === "a move by the server") assert.deepEqual(at(f), X.LUMBRIDGE, what);
       assert.ok(at(f)[0] < 6400, `${what}: at ${at(f)}`);
     });
   });
@@ -274,8 +325,8 @@ for (const [name, [reach, start, length, stageAt, exit, copied]] of Object.entri
     });
   });
 
-  test(`${name}: another chat or a make menu in its place ends it, and stays`, async () => {
-    for (const when of ticks) for (const [index, kind] of TAKES_CHAT.entries()) {
+  test(`${name}: a window, a prompt or another chat over it ends it, and stays`, async () => {
+    for (const when of ticks) for (const [index, kind] of OVER_IT.entries()) {
       if (!EVERY && ticks.indexOf(when) % 3 !== index % 3) continue;
       await each(async (t) => {
         const f = await reach(t), what = `${kind} at tick ${when} of ${name}`;
@@ -295,20 +346,27 @@ for (const [name, [reach, start, length, stageAt, exit, copied]] of Object.entri
     }
   });
 
-  test(`${name}: it plays on to its end under a window or a prompt`, async () => {
-    for (const when of ticks) for (const kind of BESIDE) await each(async (t) => {
-      const f = await reach(t), what = `${kind} at tick ${when} of ${name}`;
+  test(`${name}: a bank, or a trade a second player accepts, closes with Escape and leaves nobody held`, async () => {
+    for (const when of ticks) for (const window of ["bank", "trade"]) {
+      if (window === "trade" && (!when || when >= copied)) continue; // nobody else is in the copy
+      await each(async (t) => {
+      const f = await reach(t), what = `${window} at tick ${when} of ${name}`;
+      const other = window === "trade" && actor(t, { stage: 0, tile: [at(f)[0], at(f)[1] - 1, 0] });
+      if (other) f.player.getTrading().requestTrade(other.player);
       await start(f);
-      const zero = first(f, "dark");
       tick(f, when);
-      X.WINDOWS[kind][0](f);
-      tick(f, length - when);
-      assert.equal(since(f, zero, "light").at(-1)[0], name === "the opening" ? 65 : 42, `${what}: to its last fade`);
-      if (exit) assert.deepEqual(at(f), exit, what);
-      tick(f, 4);
-      assert.equal(h.stage(f), stageAt(when), what);
+      if (other) {
+        if (!other.player.getLocalPlayers().includes(f.player)) other.player.getLocalPlayers().push(f.player);
+        TradeRequestPacketListener.sendRequest(other.player, f.player);
+        assert.equal(f.player.getInterfaceId(), 335, `${what}: it is up`);
+      } else f.player.getBank(0).open();
+      tick(f);
+      await send(f, { type: "interface_close" });
+      tick(f);
+      assert.equal(f.player.getInterfaceId(), -1, what);
       letGo(f, what);
-    });
+      });
+    }
   });
 
   test(`${name}: a server stop called off at any tick lets it play on`, async () => {

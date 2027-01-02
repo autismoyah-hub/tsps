@@ -122,29 +122,34 @@ report in 8915. Once the records are found, the other 21 bookcases have "no othe
 
 ### The scenes
 
-`Scenes.ForgettableTale.js` plays them, `Opening.` and `Tale.` beside it have their ticks. Every recording that has one agrees on them.
+`Scenes.ForgettableTale.js` plays them, `Opening.` and `Tale.` beside it have their ticks. The recordings of the
+toast and the tale agree to the tick, and so do A and B on the opening. D has the opening's same steps, later from the second move on.
 
 | Scene | Ticks |
 | --- | --- |
-| From Veldaban past the statue to the drunken dwarf's door, with jingle 106 and the two title cards | A 1497-1565, B 10459-10527, D 1399-1477 (5 later from the second move on and 10 from the door on, as its client took longer over each map) |
+| From Veldaban past the statue to the drunken dwarf's door, with jingle 106 and the two title cards | A 1497-1565, B 10459-10527, D 1399-1477 (5 later from the second move, 1410, to the move to the door, 1467, and 10 from the fade in there, 1474: its client took longer over each map) |
 | The toast with Gauss; the seed comes with his next line, three ticks on | A 2569-2572, B 11417-11420, F 3519-3522 |
 | The drunken dwarf's tale, three glimpses between fades | A 5950-5995, B 14829-14874, C 228-273 |
 
-Keldagrim's song comes as the line at the door closes (A 1566, D 1482).
+One of Keldagrim's songs comes as the line at the door closes (395 in A 1566, 396 in B 10529 and D 1482). Two minimap clicks in the opening do
+nothing (D 1401-1404). The Wiki's quick guide (oldid 15315355) says of the click that starts it: "If you click the east side of the bridge directly as
+the cutscene begins your avatar will migrate east during the cutscene". D shows none of that from its second tick on, and is followed here from
+the first; no recording has a click in the first two.
 
 ## Not as live
 
 - **Still to come**, compared with the recordings and not built yet, as scenes, which are lines and a move here: the Red Axe's meeting
   (B 16283-16476, C 1527-1718) and the end in the Laughing Miner (B 16691-16859, C 1936-2102, E 11662-11830).
-- **The opening** plays in a private copy of the map, as The Giant Dwarf's does; live has the real one, with the city's people in the picture.
-- **The patch and the stout:** a swing of the rake that pulls nothing (A 2661-2669) is not there. The archive book's later pages, which B and C do not open, are the
+- **The opening** plays in a private copy of the map, as The Giant Dwarf's does; live has the real one, with the city's people in the picture. Not
+  sent with it: `hidelocops`, scripts 5485 and 5487, and the XP drops closing (A 1501, 1562). Live's fade overlay stays up longer after each fade
+  in, in the tale too.- **The patch and the stout:** a swing of the rake that pulls nothing (A 2661-2669) is not there. The archive book's later pages, which B and C do not open, are the
   Wiki's words.
 - **The closed tunnel** between the cart ride in and the last chasm has its junctions, platforms and boxes
   (`Junctions.ForgettableTale.js`), but each ride is a move to its end, the Red Axe's first talk is a talk and not a scene that is
   listened to, and the camera over each chasm is not there. Live refuses a teleport down there ("You cannot teleport from down here,
   you need to go back up to Keldagrim first.", A 7136, G 9783); here it is the only way out before the end, so it is allowed.
 - **Not sent**, all shared code: busy (varbit 12393) with the talks, boxes and scenes; varbit 16741 to 0 and back on recorded stage changes; client
-  script 4871 as the quest starts; and at the reward varp 456 (0 to -50 to 0) and scripts 5931 and 4871 (B 16859, E 11830).
+  script 4871 as the quest starts; script 5931 as the opening gives the tabs back (A 1562, B 10524, D 1474); and at the reward varp 456 (0 to -50 to 0) and scripts 5931 and 4871 (B 16859, E 11830).
 - **Not seen in the public samples checked**, so the Wiki's words without a quest-specific override (Transcript:Forgettable Tale..., revid 15278851):
   Veldaban's refusals, his repeats and his words after the quest; the drunken dwarf without a beer the second time; Khorvak's and Gauss's second talks; Rind's later talks, his letter and Elstan; what is said of lost
   seeds, hops and stout; the crate of lists; the barmaid's and the barman's talks. The journal's words are ours.
@@ -159,9 +164,11 @@ Keldagrim's song comes as the line at the door closes (A 1566, D 1482).
   - the stout's odds: even for the third and the fourth growth tick, and for the ones before it for the second stage. The three runs show
     only that both vary;
   - another bookcase of the archive, searched before the records are found, answers as any plain bookcase does; what live says is not recorded;
-  - no recording has a scene left early. The opening and the tale hold the player, and a click, a tab or Escape does nothing in them. A death, a
-    teleport, a move, a shove, a logout or another chat ends them; a window or a prompt does not. The quest has begun by then: an opening cut short
-    leaves the player at the drunken dwarf's door, or in its first four ticks with Veldaban;
+  - no recording has a scene left early. A tab or Escape does nothing in the opening and the tale, nor a click in the tale. A death, a teleport, a
+    move, a shove, a logout, another chat, a window or a prompt ends them, as it ends the quest's talks. The quest has begun by then: an opening
+    cut short leaves the player at the drunken dwarf's door, or in its first four ticks with Veldaban;
+  - a window, a step or an item used in the toast's three ticks ends the talk, not the gift: the seed still comes. A death, a teleport or a logout
+    in them gives none, and the toast is drunk again with the same glass;
   - the walk away is recorded. Extending cancellation to other interruptions is local. A tale broken off is told again without another stout until the player logs out; after that the barmaid
     gives another;
   - Kelda seeds lost after Rind's leave come back from the drunken dwarf, one a talk, up to the four given; the Wiki has that talk before the

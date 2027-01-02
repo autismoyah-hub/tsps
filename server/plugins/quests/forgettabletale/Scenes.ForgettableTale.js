@@ -5,23 +5,22 @@
  * A 3038ef54154c46ea9989051591be23bb, B f0da29f3acf84751a16bf9cf54d3e906, C 327b24a21c014aa1ae5d4efdccc117b8). Each script
  * counts its ticks from the first fade.
  *
- * - No line of a scene has a "Click here to continue": each stays up until the next, or until an empty box takes its place, and
- *   the scene never waits for the player.
- * - The player is held, and a click, a tab or Escape does nothing.
+ * - No line of a scene has a "Click here to continue": each stays up until the next fade, which closes the chatbox, and the scene
+ *   never waits for the player. The opening has an empty box instead of lines.
+ * - The player is held: two minimap clicks in the opening do nothing (D 138051431dec44398b88a3d836df84a0 t1401-1404).
  *
  * Ours: live plays the opening on the real map; here a scene with a camera plays in a private copy of it, as The Giant Dwarf's
- * does, so that nobody sees or meets the player where the camera needs them. A scene is over at once for a player who dies, logs out
- * or is moved out of it, and when another chat takes the place of its own, which stays; they are then where its script leaves them.
- * A window or a prompt that comes up over it does not end it.
+ * does, so that nobody sees or meets the player where the camera needs them. A tab or Escape does nothing either, nor a click in the
+ * tale. A scene is over at once for a player who dies, logs out or is moved, and when another chat, a window or a prompt comes up
+ * over it, which stays, as with the quest's talks. They are then where its script leaves them, or where they were moved.
  */
 const { createQuestScenes, holdSceneClicks } = require("../QuestScenes");
 const { taken } = require("../../world/Landing");
 
 const HUD_UID = (161 << 16) | 8;
 const TITLES = 152; // keldagrim_titles
-/** The core's: no area song starts over the scene's jingle, nor over the line it ends on (D 138051431dec44398b88a3d836df84a0 t1482). */
+/** The core's: no area song starts over the scene's jingle, nor over the line it ends on (D t1482). */
 const MUSIC_HOLD = "music:hold";
-const RECOVERY_ATTRIBUTE = "quest.forgettable_tale.scene-exit";
 /** Live's view and sound beside cutscene_status: the field of view, the draw distance, area sounds at 25%. */
 const FOV_CLAMP_VARBIT = 4606;
 const DRAW_DISTANCE_OVERRIDE_VARBIT = 18141;
@@ -29,15 +28,13 @@ const AREA_SOUNDS_VOLUME_VARP = 5589;
 const AREA_SOUNDS_OVERRIDE_VARP = 5588;
 const AREA_SOUNDS_VOLUME = 25;
 const SET_DRAW_DISTANCE_SCRIPT = 6021;
-const SILENCE = 147;
-const NO_FADES = { fadeOutDelay: 0, fadeOutSpeed: 0, fadeInDelay: 0, fadeInSpeed: 0 };
 /** An instant cut, as the recorded cameras have it. */
 const CUT = [232, 232];
 
 /** `drop` and `windowUp`: Talk.ForgettableTale's. The first leaves a make menu up. */
 module.exports = function createDirector(api, { drop, windowUp }) {
   const { ActionDialogue, DialogueChainBuilder, Location, NpcDialogue, StatementDialogue, Task, TaskManager } = api.core;
-  const Scenes = createQuestScenes(api, { onEnd: copyEnded, recoveryAttribute: RECOVERY_ATTRIBUTE });
+  const Scenes = createQuestScenes(api, { onEnd: copyEnded });
   /** Player -> their scene: { script, tick, held, boxed, fade, titles, serial }. */
   const runs = new Map();
   /** Players who still read the line their scene ended on. */
@@ -66,7 +63,6 @@ module.exports = function createDirector(api, { drop, windowUp }) {
   function holdsChat(run) {
     const manager = run.player.getDialogueManager(), sender = run.player.getPacketSender();
     if (!manager.isActive() || manager.getOwner() !== run.owner || manager.getCurrent() !== run.held) return false;
-    if (run.player.getCreationMenu?.() != null) return false; // it takes the chatbox too
     return run.boxed
       ? sender.getChatboxGroupId() >= 0 && sender.getChatboxOwner() === run.owner
       : sender.getChatboxGroupId() < 0;
@@ -156,8 +152,8 @@ module.exports = function createDirector(api, { drop, windowUp }) {
       /** Live's empty box. */
       blank() { holdChat(run, () => StatementDialogue.send(player, " ", false)); },
       npcSays(npcId, name, text, head) { holdChat(run, () => new NpcDialogue(0, npcId, text, name, head).sendHeld(player)); },
-      silence() { sender.sendSong(SILENCE, NO_FADES); },
-      jingle(id, length) { sender.sendJingle(id, length); },
+      /** Over silence. */
+      jingle(id, length) { sender.sendJingle(id, length, { silenceFirst: true }); },
       cameraTo(tile, rates = CUT) { aim("sendCameraMoveTo", tile, rates); },
       lookAt(tile, rates = CUT) { aim("sendCameraLookAt", tile, rates); },
       titles(open) {
@@ -180,11 +176,11 @@ module.exports = function createDirector(api, { drop, windowUp }) {
 
   // ------------------------------------------------------------------ playing
 
-  /** Whether the player is still where the scene has them, with its chat as it left it. */
+  /** Whether the player is still where the scene has them, with its chat as it left it and nothing over it. */
   function goesOn(run) {
     const { player } = run;
     return player.isRegistered?.() !== false && !taken(player) && player.getForceMovement?.() == null
-      && player.getTeleportSerial() === run.serial && (!run.copied || !!Scenes.get(player)) && holdsChat(run);
+      && player.getTeleportSerial() === run.serial && (!run.copied || !!Scenes.get(player)) && holdsChat(run) && !windowUp(player);
   }
 
   function step(run) {
@@ -240,8 +236,7 @@ module.exports = function createDirector(api, { drop, windowUp }) {
     const { player, script } = run;
     letGo(run);
     if (script.music) reading.add(player);
-    // The quest's talks end under a window or a prompt, so none begins under one.
-    if (!windowUp(player)) script.finished(player);
+    script.finished(player);
     lineClosed({ player });
   }
 
@@ -252,17 +247,16 @@ module.exports = function createDirector(api, { drop, windowUp }) {
 
   const dead = (player) => (player.getHitpoints?.() ?? 1) <= 0 || player.isDyingReturn?.() === true;
 
-  /** Cut short: the player is put where the script leaves them, the dead too, unless a teleport has them. */
+  /** Cut short: a player still in the copy is put where the script leaves them, the dead too, unless a teleport has them. */
   function stop(run, logout = false) {
     const { player } = run;
     if (runs.get(player) !== run) return;
-    const inCopy = run.copied && !!Scenes.get(player);
+    const scene = run.copied ? Scenes.get(player) : null, inCopy = scene?.area?.contains(player.getLocation()) === true;
     letGo(run);
     if (run.script.music) sing(player);
-    if (!inCopy) return;
-    player.setForceMovement(null); // one begun in the copy would land on the copy's coordinates
-    Scenes.end(player, logout);
-    if (!logout && (dead(player) || !taken(player))) player.moveTo(new Location(...run.script.exit));
+    if (inCopy) player.setForceMovement(null); // one begun in the copy would land on the copy's coordinates
+    if (scene) Scenes.end(player, logout);
+    if (inCopy && !logout && (dead(player) || !taken(player))) player.moveTo(new Location(...run.script.exit));
   }
 
   /** The copy has lost its player (a teleport, a move by something else, a logout). */

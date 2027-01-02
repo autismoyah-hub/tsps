@@ -1402,6 +1402,7 @@ const DEEPER_VARIANT = "exploring-the-closed-tunnel-room-4-entering-the-next-roo
     npc?.performAnimation(new Animation(TOAST.GAUSS_SEQ, TOAST.DELAY));
     player.getPacketSender().sendSoundEffect(TOAST.SOUND, 1, TOAST.DELAY, 1);
     // They have drunk to it: a window, a step or an item used meanwhile ends the talk, not the gift. A death or a teleport does.
+    // (Ours: no recording has one in these three ticks. Without a toast main gave the seed at once.)
     const there = staying(player), gift = () => player.isRegistered() && there() && addSeed(player, SEED_GAUSS);
     event.wait = (resume) => Talks.later(event, TOAST.TICKS, resume, gift);
   }

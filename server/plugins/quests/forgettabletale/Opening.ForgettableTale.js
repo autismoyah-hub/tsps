@@ -32,7 +32,6 @@ module.exports = (finished) => ({
     at(6, () => stage.place(BY_THE_PUB));
     at(7, () => {
       stage.blank();
-      stage.silence();
       stage.jingle(JINGLE.id, JINGLE.length);
       stage.fadeIn();
     });
