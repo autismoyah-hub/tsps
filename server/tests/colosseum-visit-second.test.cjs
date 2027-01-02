@@ -345,14 +345,24 @@ test("between waves an item taken by Telekinetic Grab brings the choice warning 
   assert.equal(warnings(c), 1);
 });
 
-test("the way out plays its sound (8014) after a win only, as the player lands", async (t) => {
-  for (const won of [true, false]) {
-    const c = await enter(t, LOBBY), run = Run.start(c.player), sounds = [];
-    await c.ticks(12);
-    if (won) run.loot.victoryLoot = [];
-    t.mock.method(c.sender, "sendSound", function (id) { if (id === 8014) sounds.push(String(c.tile())); return this; });
-    run.end("left");
-    await c.ticks(8);
-    assert.deepEqual(sounds, won ? ["1801,9506"] : []);
-  }
+// The sound of the way out, 8014, is unchanged: with the teleport, whenever a player leaves through Minimus. No recording is behind that. Only the
+// silence of a run ended with Claim is recorded in a normal world (rsprox.net 1227 t1025-1031).
+for (const [way, ready, end, heard] of [
+  ["before wave 1", () => {}, (run) => run.end("left"), [2]],
+  ["between waves, the rest given up through Minimus", async (c, run) => { run.completeWave(); await c.ticks(6); run.finish(); await c.ticks(2); }, (run) => run.end("left"), [2]],
+  ["after a win", (c, run) => { run.loot.victoryLoot = []; }, (run) => run.end("left"), [2]],
+  ["a death in the fade", () => {}, (run, c) => { run.end("left"); c.player.setHitpoints(0); c.player.appendDeath(); }, [2]],
+  ["a teleport in the fade", () => {}, (run, c) => { run.end("left"); c.player.moveTo(new core.Location(3222, 3218, 0)); }, [2]],
+  ["a death in the run", () => {}, (run) => run.end("death"), []],
+  ["a teleport out of the run", () => {}, (run, c) => c.player.moveTo(new core.Location(3222, 3218, 0)), []],
+  ["after Claim", async (c, run) => { run.completeWave(); await c.until(() => c.player.getInterfaceId() === SCREEN, "the screen"); assert.ok(run.claim()); await c.ticks(3); }, (run) => run.end("left"), []],
+]) test(`the way out, ${way}: sound 8014 ${heard.length ? "with the teleport, kept as it was" : "is not played"}`, async (t) => {
+  const c = await enter(t, LOBBY), run = Run.start(c.player), sounds = [];
+  await c.ticks(12);
+  await ready(c, run);
+  let tick = 0;
+  t.mock.method(c.sender, "sendSound", function (id) { if (id === 8014) sounds.push(tick); return this; });
+  end(run, c);
+  for (tick = 1; tick <= 8; tick++) await c.ticks();
+  assert.deepEqual(sounds, heard);
 });

@@ -242,6 +242,8 @@ class ColosseumRun {
     /** The loot so far and this run's Glory. */
     this.loot = null;
     this.glory = 0;
+    /** Ended with the intermission screen's Claim. */
+    this.claimed = false;
     /** The view distance and the client's normal-health-overlay setting, put back when the run ends. */
     this.previousNpcViewDistance = null;
     this.previousStandardHud = 0;
@@ -784,6 +786,7 @@ class ColosseumRun {
     this.closeIntermission();
     // Capture: Minimus, the silence and the line come on the click's tick and the chest on the next.
     this.stage = "claimed";
+    this.claimed = true;
     Rewards.announceClaim(this);
     Shared.later(this, 1, () => this.finish());
     return true;
@@ -874,13 +877,12 @@ class ColosseumRun {
       if (!Shared.ownSong(player)) player.getSession?.()?.setCurrentMusicTrack?.(Shared.MUSIC.COLOSSEUM);
       const song = Shared.lobbySong();
       Shared.fadeMove(player, (carried) => {
+        if (carried) player.moveTo(Shared.loc(Shared.LOBBY_RETURN));
         Shared.api().emitCustomEvent("boss-hud:reset", { player });
+        // A claimed run leaves without it (rsprox.net 1227 t1025-1031).
+        if (!this.claimed) Shared.sound(player, Shared.SOUND.MODIFIER_GLORY);
         if (!died(player)) restoreStats(player);
-        if (!carried) return;
-        player.moveTo(Shared.loc(Shared.LOBBY_RETURN));
-        // Our recording of a win (R1) plays it on the way out; a claimed run has none (rsprox.net 1227 t1025-1031).
-        if (this.loot.victoryLoot) Shared.sound(player, Shared.SOUND.MODIFIER_GLORY);
-        if (!Shared.ownSong(player)) player.getSession?.()?.setCurrentMusicTrack?.(song);
+        if (carried && !Shared.ownSong(player)) player.getSession?.()?.setCurrentMusicTrack?.(song);
       }, { back() {
         // Capture, two ticks after the teleport: a song of the lobby's area (R1 5407: 811; rsprox.net 1227 t1029: 787)
         // three times - once without fades, then twice fading out and in.
