@@ -1,0 +1,88 @@
+{
+  "item": "Quests/Wanted!",
+  "note": "2027-01-02, branch fix/wanted-recorded-lines-and-chase: the quest moves on the line that moves it in the public recording 2223ad18: squireship declined (varbit 1051 = 4) on \"You are a strange one\", the crisis (5) on \"You know... Is all this back and forth\", deputised (6) on \"Very well then; In the name of King Valence\", Savant known (varbit 1054 = 1) on \"Well, hello!\", her records (1053) on \"No, that would take far too long\", Daquarius's hint (1055 = 1) on the player's \"Understood.\", the hint's second step (1055 = 2) when his \"Stop!\" is continued (the kill itself counts at once, as before), what he knew (1058) on \"Yes, it is, but back to the task at hand\", and the mage's price (1056 = 1) on \"Twenty parts of rune essence\". Before, the stage moved as the talk opened or at the menu before the line. A talk left before its line can be had again. Asked about the quest as soon as it is started, Sir Tiffy gives his whole briefing (varbit 1051 = 3 on \"Okaaaay....\", 2223ad18 tick 287 and 714ad099 tick 589) where the transcript's jump gave his reminder, so Sir Amik offers the squireship on the first visit. The accepted-squire lines keep the ticks of the earlier private capture. Tests: wanted-stages.",
+  "implementedIn": [
+    "server/plugins/quests/quests/Wanted.Quest.js",
+    "server/tests/wanted-stages.test.cjs",
+    "server/tests/wanted-hunt.test.cjs"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "register-quest-state-and-requirements",
+        "name": "Register quest state and requirements",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "rsprox.com:2223ad1821da4387a8efbe66990ffa27",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-13",
+            "worldActivity": "normal world 503",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Varbit 1051 from 1 to 9 and varbits 1053 to 1056 and 1058, each on its line; the squireship is declined."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/2223ad1821da4387a8efbe66990ffa27/?from=248&to=438"
+          },
+          {
+            "id": "rsprox.com:8f6aed1f6b034e76b626a22a85691089",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-13",
+            "worldActivity": "normal world 503",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The hunt's varbit 1065 (t167), then 1051 = 10 (t1604) and 11 (t1714) and 1057 (t1362)."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/8f6aed1f6b034e76b626a22a85691089/?from=167&to=357"
+          },
+          {
+            "id": "rsprox.com:714ad09975114f47b710266889eabb3c",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-21",
+            "worldActivity": "normal world 567",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The same steps to Lord Daquarius, on the same lines."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/714ad09975114f47b710266889eabb3c/?from=551&to=741"
+          },
+          {
+            "id": "rsprox.com:ded1bb523885410ba52cb3244a26cbc3",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-22",
+            "worldActivity": "normal world 567",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The hunt's start (t443), 10 (t1877), 11 (t1989) and 1057 (t1656)."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/ded1bb523885410ba52cb3244a26cbc3/?from=443&to=633"
+          },
+          {
+            "id": "rsprox.com:5eaa3344c7794523804767fa4a0925b8",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-22",
+            "worldActivity": "normal world 462",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Varbits 1056 = 1 (t263) and 2 (t292) and 1051 = 9 (t338), on the same lines as 2223ad18."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/5eaa3344c7794523804767fa4a0925b8/?from=263&to=338"
+          }
+        ],
+        "uncovered": [
+          "The refusal of a player without the requirements has no public recording.",
+          "The accepted squireship (varbit 1052) is known from an earlier private capture alone (revision 242.1).",
+          "A talk left before the line that moves the quest has no public recording; the same talk can be had again, ours."
+        ],
+        "removeUncovered": [
+          "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+        ]
+      }
+    ]
+  }
+}

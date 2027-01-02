@@ -488,9 +488,9 @@ module.exports = function createWantedScenes(api, recordedLines, hooks) {
 
   /**
    * Flames of Zamorak at the fourth stop: every recorded hit left 10 Hitpoints: 59 from 69 (capture tick 3290), 64 from 74
-   * (recording 8f6aed1f, tick 807) and 63 (recording ded1bb52, tick 1141), each with the player's hurt voice (518, 521). That it
-   * leaves 10 from any other number is inferred; the Wiki's quick guide calls it a percentage and never fatal. No recording has a
-   * player with 10 or fewer; ours: they are not hit at all, not even for 0.
+   * (recording 8f6aed1f, tick 807) and 63 (recording ded1bb52, tick 1141), each with the player's hurt voice (518, 521). The Wiki's
+   * quest page has 111 from 121, and calls it a percentage that never kills; no one percentage gives all of these. No source has a
+   * player with 10 or fewer; ours: they are not hit.
    */
   function flames(player) {
     const damage = player.getHitpoints() - FLAMES_LEAVE;

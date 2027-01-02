@@ -1,9 +1,0 @@
-{
-  "item": "Quests/Wanted!",
-  "note": "2026-12-26, branch fix/wanted-rsprox-parity: the 406 lines the public recordings 2223ad18, 8f6aed1f, 714ad099, ded1bb52 and 5eaa3344 show (766 chatheads) break where live breaks them and use live's head animation. Each belongs to the NPC talked to (or the CommOrb's scenes), the speaker and the words as the player reads them: another form (\"Well old gal\"), another speaker, or a name that fills a number of rows no recording shows keeps the default. In the essence mine Solus says each taunt in the chatbox too, held and whole, with the first part of his overhead (8f6aed1f ticks 1483-1543); \"YOU DIE NOW!\" is overhead alone. The worm clue's line reads \"a very specific kind of worm\". Lines no public recording shows keep the transcript's words and the heads they had. Tests: wanted-lines, which checks each recorded line as it is sent.",
-  "implementedIn": [
-    "server/plugins/quests/wanted/Lines.Wanted.js",
-    "server/plugins/quests/wanted/data/lines.json",
-    "server/plugins/quests/wanted/Scenes.Wanted.js"
-  ]
-}

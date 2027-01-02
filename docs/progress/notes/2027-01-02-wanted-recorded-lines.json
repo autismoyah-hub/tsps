@@ -1,0 +1,88 @@
+{
+  "item": "Quests/Wanted!",
+  "note": "2027-01-02, branch fix/wanted-recorded-lines-and-chase: the 406 lines the public recordings 2223ad18, 8f6aed1f, 714ad099, ded1bb52 and 5eaa3344 show (766 chatheads) break where live breaks them and use live's head animation. Each belongs to the NPC talked to (or the CommOrb's scenes), the speaker and the words as the player reads them: another form (\"Well old gal\"), another speaker, or a name that fills a number of rows no recording shows keeps the default. In the essence mine Solus says each taunt in the chatbox too, held and whole, with the first part of his overhead (8f6aed1f ticks 1483-1543); \"YOU DIE NOW!\" is overhead alone. The worm clue's line reads \"a very specific kind of worm\". Lines no public recording shows keep the transcript's words and the heads they had. Tests: wanted-lines, which checks each recorded line as it is sent.",
+  "implementedIn": [
+    "server/plugins/quests/wanted/Lines.Wanted.js",
+    "server/plugins/quests/wanted/data/lines.json",
+    "server/plugins/quests/wanted/Scenes.Wanted.js"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-dialogue-branches",
+        "name": "Implement dialogue branches",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "rsprox.com:2223ad1821da4387a8efbe66990ffa27",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-13",
+            "worldActivity": "normal world 503",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The talks from the start to Savant's call from Canifis, with their breaks and heads."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/2223ad1821da4387a8efbe66990ffa27/?from=159&to=349"
+          },
+          {
+            "id": "rsprox.com:8f6aed1f6b034e76b626a22a85691089",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-13",
+            "worldActivity": "normal world 503",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "That call, the hunt's lines and clues, the essence mine and Sir Amik's armoury talk."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/8f6aed1f6b034e76b626a22a85691089/?from=10&to=200"
+          },
+          {
+            "id": "rsprox.com:714ad09975114f47b710266889eabb3c",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-21",
+            "worldActivity": "normal world 567",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The first part again: every line has the same breaks and head."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/714ad09975114f47b710266889eabb3c/?from=420&to=610"
+          },
+          {
+            "id": "rsprox.com:ded1bb523885410ba52cb3244a26cbc3",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-22",
+            "worldActivity": "normal world 567",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The second part again, with the clues to Musa Point, the Lumbridge Swamp Caves and the Slayer Tower."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/ded1bb523885410ba52cb3244a26cbc3/?from=443&to=633"
+          },
+          {
+            "id": "rsprox.com:5eaa3344c7794523804767fa4a0925b8",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-22",
+            "worldActivity": "normal world 462",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The Mage of Zamorak's price, its payment and Savant's conclusion again: every line has the same breaks and head."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/5eaa3344c7794523804767fa4a0925b8/?from=184&to=338"
+          }
+        ],
+        "uncovered": [
+          "406 of the quest's lines have their recorded breaks and head, each for the NPC talked to, the speaker and the words recorded. The others are in no public recording and keep the heads they had: the accepted squireship, the CommOrb made, the clues to the stops no public recording visits, the replacements of a lost CommOrb or hat, the forms for a player who is not \"boy\" and \"sirrah\", and a name that fills another number of rows.",
+          "Bringing Sir Amik the Asgarnian Ale is not built, nor are Sir Tiffy's lines between hearing what the CommOrb needs and making it.",
+          "No public recording opens Playback; its menus and message boxes are ours."
+        ],
+        "removeUncovered": [
+          "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+        ]
+      }
+    ]
+  }
+}

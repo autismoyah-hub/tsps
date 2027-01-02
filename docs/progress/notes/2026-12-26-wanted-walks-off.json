@@ -1,7 +1,0 @@
-{
-  "item": "Quests/Wanted!",
-  "note": "2026-12-26, branch fix/wanted-rsprox-parity: at the Dorgesh-Kaan mine the unmasked Solus walks off by the recorded way of the tile he appeared on, away from the player: west by north from +48 when he stood at -1,+1 from them (private capture), west by south at -1,-1 (ded1bb52, ticks 1421-1436), and a step west and back (+48, +56) at +0,-1 (8f6aed1f, ticks 1094-1102). New tiles from ded1bb52: Canifis +0,-3, the Champions' Guild +1,+0, Musa Point -3,+0, the Slayer Tower +0,-1, the Lumbridge Swamp Caves -1,-2, and the Black Knight at -1,+1. Its Flames of Zamorak took 63 and left 10 Hitpoints (tick 1141), as the others do. Ours: a maiden on another tile, a fallback for a blocked one included, stands still, as no recording has one. Tests: wanted-scenes.",
-  "implementedIn": [
-    "server/plugins/quests/wanted/Scenes.Wanted.js"
-  ]
-}

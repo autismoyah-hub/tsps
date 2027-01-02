@@ -202,7 +202,7 @@ test("the maiden walks off away from the player, each recorded way", (t) => {
   }
 });
 
-test("the fourth stop: Flames of Zamorak leave 10 HP, from 69 as from 73 and 74, and no hit kills, and Savant wakes the player outside Falador Castle", (t) => {
+test("the fourth stop: Flames of Zamorak leave 10 HP, from 69, 73 and 74 as recorded and from the Wiki's 121, and no hit kills, and Savant wakes the player outside Falador Castle", (t) => {
   const { player } = actor(t, [2797, 3163], { position: 4, destination: 13 });
   player.getSkillManager().setCurrentLevel?.(core.Skill.HITPOINTS, 69);
   player.setHitpoints?.(69);
@@ -225,8 +225,8 @@ test("the fourth stop: Flames of Zamorak leave 10 HP, from 69 as from 73 and 74,
     assert.equal(other.getHitpoints(), 10, `from ${hitpoints}`);
   }
 
-  // The hit sent at +50: at 10 or fewer none, not one of 0.
-  for (const [hitpoints, hits] of [[1, []], [10, []], [11, [1]], [73, [63]]]) {
+  // The hit sent at +50: at 10 or fewer none, not one of 0. The Wiki's quest page has 111 from 121.
+  for (const [hitpoints, hits] of [[1, []], [10, []], [11, [1]], [73, [63]], [121, [111]]]) {
     const low = actor(t, [2797, 3163], { position: 4, destination: 13 }).player, sent = [];
     low.getSkillManager().setCurrentLevel?.(core.Skill.HITPOINTS, hitpoints);
     low.setHitpoints?.(hitpoints);

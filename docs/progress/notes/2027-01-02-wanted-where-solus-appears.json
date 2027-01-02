@@ -1,0 +1,77 @@
+{
+  "item": "Quests/Wanted!",
+  "note": "2027-01-02, branch fix/wanted-recorded-lines-and-chase: Solus appears at one of the offsets from the player that recordings have shown for the stop, drawn at random: Canifis +0,-4, +1,-2, +0,+4, +1,+2 or +1,+3; the Champions' Guild +3,-1 or -1,-2; the Brimhaven pub +0,-1 or -4,+0; McGrubor's Wood +2,-2; Castle Wars +1,+0. The summoned Black Knight comes at +2,-1 or +1,-1. New samples are public recording 8f6aed1f's. The draw is ours: how live picks the tile is not known. So are the fallbacks: a blocked tile gives way to the next offset, then to the tile west of the player, then to the player's own; a stop no recording shows has the last two alone. The knight's offsets, one sample from each of the stops, are drawn from at all of them. Tests: wanted-scenes.",
+  "implementedIn": [
+    "server/plugins/quests/wanted/Scenes.Wanted.js"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "name": "Implement objectives and world interactions",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "rsprox.com:2223ad1821da4387a8efbe66990ffa27",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-13",
+            "worldActivity": "normal world 503",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Lord Daquarius's hint, the Black Knight's death (t1284-t1290) and what he knew."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/2223ad1821da4387a8efbe66990ffa27/?from=1245&to=1341"
+          },
+          {
+            "id": "rsprox.com:8f6aed1f6b034e76b626a22a85691089",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-13",
+            "worldActivity": "normal world 503",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The scans at Canifis, the Brimhaven pub, the Champions' Guild, McGrubor's Wood, the Dorgesh-Kaan mine and Castle Wars, and the essence mine."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/8f6aed1f6b034e76b626a22a85691089/?from=167&to=357"
+          },
+          {
+            "id": "rsprox.com:714ad09975114f47b710266889eabb3c",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-21",
+            "worldActivity": "normal world 567",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The same hint, death and talk."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/714ad09975114f47b710266889eabb3c/?from=1595&to=1687"
+          },
+          {
+            "id": "rsprox.com:ded1bb523885410ba52cb3244a26cbc3",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-22",
+            "worldActivity": "normal world 567",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The scans at Canifis, Musa Point, the Champions' Guild, the Lumbridge Swamp Caves, the Dorgesh-Kaan mine and the Slayer Tower, and the essence mine."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/ded1bb523885410ba52cb3244a26cbc3/?from=443&to=633"
+          }
+        ],
+        "uncovered": [
+          "Goblin Village, Ardougne Market, the Grand Tree, the shrine of Scorpius, Ali Morrisane, the Wizards' Tower and Rellekka are in no public recording; Solus stands a tile west of the player there, or on the player's own tile where that is blocked, ours. Draynor Market and the Yanille pub are known from an earlier private capture alone.",
+          "How live picks Solus's tile is not known; ours draws one of the offsets recorded for the stop, then tries the others, the tile west of the player and the player's own. The summoned Black Knight's three offsets are one sample from each of three stops, drawn from at any of them, ours. The unmasked maiden stands still on a tile no recording has her on, ours.",
+          "Live's copy of the essence mine is turned a quarter; ours is not.",
+          "The Flames of Zamorak leave 10 Hitpoints in both public recordings and at the 121 Hitpoints the Wiki gives. A player with 10 or fewer is in none of them; ours are not hit. The fade and the hidden Hitpoints display a tick after the hit are not built.",
+          "The Wiki has a rule about leaving Lord Daquarius's room after the kill; not built, no public recording shows it.",
+          "A scene, a fight or the essence mine left early has no public recording; nothing about that changed here."
+        ],
+        "removeUncovered": [
+          "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+        ]
+      }
+    ]
+  }
+}
