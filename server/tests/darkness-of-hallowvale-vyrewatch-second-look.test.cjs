@@ -1,6 +1,6 @@
 // Run after `yarn build`: node --test tests/darkness-of-hallowvale-vyrewatch-second-look.test.cjs
 //
-// Second look at 5b11ef02a7. Both tests fail there. The places and ticks are the recordings' own; clicks are client bytes.
+// Second look at 5b11ef02a7. Every test fails there. The places and ticks are the recordings' own; clicks are client bytes.
 const assert = require("node:assert/strict");
 const { after, before, test } = require("node:test");
 const h = require("./quest-capture-harness.cjs");
@@ -26,10 +26,10 @@ const text = (f) => h.shown(f)?.text ?? null;
 function dice(value, fn) { const random = Math.random; Math.random = () => value; try { return fn(); } finally { Math.random = random; } }
 
 /** A player beside the 3x3 of a flying vyrewatch (its south-west tile is `vyre`), up to the question. */
-function asked(t, where, vyre) {
+function asked(t, where, vyre, done = []) {
   h.key = "darkness_of_hallowvale";
   const stage = STAGE.COMPLETE;
-  const f = h.actor(t, { at: where, stage, done: [], attributes: { [SAVE_VERSION_ATTRIBUTE]: 1, [VARS_ATTRIBUTE]: impliedVarbits(stage) } });
+  const f = h.actor(t, { at: where, stage, done, attributes: { [SAVE_VERSION_ATTRIBUTE]: 1, [VARS_ATTRIBUTE]: impliedVarbits(stage) } });
   const skills = f.player.getSkillManager(), { THIEVING } = h.core.Skill;
   skills.setMaxLevels(THIEVING, 99);
   skills.setCurrentLevel(THIEVING, 99, false);
@@ -73,4 +73,68 @@ test("a ladder at hand is no way out of the question: nobody climbs away from th
   h.ticks(f, 3);
   assert.deepEqual(at(f), [3623, 3218, 0]);
   assert.match(String(text(f)), /^Hey, food sack/);
+});
+
+/** The distraction taken, its line clicked, and the run: 8 ticks on the player is free. */
+async function escaped(f, where) {
+  const random = Math.random;
+  let calls = 0;
+  Math.random = () => (calls++ === 0 ? 0 : random()); // fooled; every later roll is a real one
+  try {
+    await send(f, frame.choose(3));
+    h.tick(f);
+    await send(f, frame.proceed(217));
+    h.tick(f);
+    h.ticks(f, 6);
+  } finally { Math.random = random; }
+  const [x, y] = at(f);
+  return [x - where[0], y - where[1]];
+}
+
+test("rsprox.net 395 t1791-1796, 401 t5362-5367, 395 t9665-9670: an escape is no fixed line away from the vyre", async (t) => {
+  // Live's six: -4,-2 (past the vyre), -4,+1, +1,+4, +4,0, 0,+4 and -3,+4: always four tiles, four times off the eight straight lines.
+  const ends = new Set();
+  for (let i = 0; i < 12; i++) {
+    const where = [3597, 3186, 0];
+    const f = asked(t, where, [3595, 3183, 0]);
+    const moved = await escaped(f, where);
+    assert.equal(Math.max(...moved.map(Math.abs)), 4);
+    ends.add(moved.join());
+    h.leave(f);
+  }
+  assert.ok(ends.size > 1, `twelve escapes, one end: ${[...ends].join(" ")}`);
+});
+
+test("rsprox.net 395 t9670-9986: the time left alone does not run out under an open chatbox", async (t) => {
+  const f = asked(t, [3597, 3186, 0], [3595, 3183, 0]);
+  await escaped(f, [3597, 3186]);
+  for (let i = 0; i < 5 && varbit(f, VARBIT.VAMP_HASSLE) !== 2; i++) h.tick(f);
+  assert.equal(varbit(f, VARBIT.VAMP_HASSLE), 2);
+  h.ticks(f, 251); // t9921: a citizen's menu opens
+  h.core.MultiChatboxPrompt.showPrompt("second-look", f.player, "Select an option", ["What do you do here?", () => {}, "Okay, thanks.", () => {}]);
+  assert.equal(h.shown(f)?.who, "menu");
+  h.ticks(f, 60);
+  assert.equal(h.shown(f)?.who, "menu", "still open");
+  assert.equal(varbit(f, VARBIT.VAMP_HASSLE), 2, "t9981, 311 ticks on");
+});
+
+test("rsprox.net 395 t1790, 401 t5356: 2582 is back to 0 in the tick a distraction is picked", async (t) => {
+  const f = asked(t, [3597, 3186, 0], [3595, 3183, 0]);
+  await dice(0, () => send(f, frame.choose(3)));
+  h.ticks(f, 3); // main sets it a tick later
+  assert.equal(varbit(f, VARBIT.CHAT_VALUE), 0);
+});
+
+test("rsprox.net 401 t5348, 395 t1781: after A Taste of Hope the question has the fight, third of four", (t) => {
+  const f = asked(t, [3597, 3186, 0], [3595, 3183, 0], ["taste_of_hope"]);
+  assert.match(JSON.stringify(h.shown(f)), /Fight to the death/);
+});
+
+test("rsprox.net 401 t5885: after Sins of the Father a Talk-to offers the fight, second of three", async (t) => {
+  h.key = "darkness_of_hallowvale";
+  const stage = STAGE.COMPLETE;
+  const f = h.actor(t, { at: [3597, 3186, 0], stage, done: ["taste_of_hope", "sins_of_the_father"], attributes: { [SAVE_VERSION_ATTRIBUTE]: 1, [VARS_ATTRIBUTE]: impliedVarbits(stage) } });
+  const npc = h.spawn(f, 3730, [3595, 3183, 0]);
+  const said = await dice(0.99, () => h.converse(f, () => h.talk(f, npc))); // 0.99: nobody is noticed
+  assert.match(said.at(-1) ?? "", /Let's fight, you evil bloodsucker!/, JSON.stringify(said));
 });

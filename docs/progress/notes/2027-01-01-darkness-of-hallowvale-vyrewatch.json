@@ -72,7 +72,10 @@
           }
         ],
         "uncovered": [
-          "An object clicked on the menu is answered in its tick and moves nobody (712c716e t1613-1638); the plugin lets the player walk and answers a tick later."
+          "An object clicked on the menu is answered in its tick and moves nobody (712c716e t1613-1638); the plugin lets the player walk and answers a tick later.",
+          "An escape runs four tiles to no fixed side, past the vyrewatch in four of six (395 t1791, 393 t3757 and t4655, 404 t153); the plugin always runs straight away from it.",
+          "The rest after a tithe or an escape waits for an open chatbox (395 t9670-9986, 316 ticks); the plugin ends it at 300.",
+          "The fight: third of four on the question after A Taste of Hope (401 t5348), second of three on Talk-to after Sins of the Father (401 t5885); neither is offered."
         ]
       }
     ]
