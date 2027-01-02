@@ -879,8 +879,8 @@ class ColosseumRun {
       Shared.fadeMove(player, (carried) => {
         if (carried) player.moveTo(Shared.loc(Shared.LOBBY_RETURN));
         Shared.api().emitCustomEvent("boss-hud:reset", { player });
-        // A claimed run leaves without it (rsprox.net 1227 t1025-1031).
-        if (!this.claimed) Shared.sound(player, Shared.SOUND.MODIFIER_GLORY);
+        // For who arrives; a claimed run leaves without it (rsprox.net 1227 t1025-1031).
+        if (carried && !this.claimed) Shared.sound(player, Shared.SOUND.MODIFIER_GLORY);
         if (!died(player)) restoreStats(player);
         if (carried && !Shared.ownSong(player)) player.getSession?.()?.setCurrentMusicTrack?.(song);
       }, { back() {

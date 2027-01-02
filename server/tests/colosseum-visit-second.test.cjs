@@ -345,14 +345,15 @@ test("between waves an item taken by Telekinetic Grab brings the choice warning 
   assert.equal(warnings(c), 1);
 });
 
-// The sound of the way out, 8014, is unchanged: with the teleport, whenever a player leaves through Minimus. No recording is behind that. Only the
-// silence of a run ended with Claim is recorded in a normal world (rsprox.net 1227 t1025-1031).
+// The sound of the way out, 8014, is unchanged: with the teleport, whenever a player leaves through Minimus and arrives. No recording is behind
+// that, or behind the silence for who dies or teleports in the fade. Only the silence of a run ended with Claim is recorded in a normal world
+// (rsprox.net 1227 t1025-1031).
 for (const [way, ready, end, heard] of [
   ["before wave 1", () => {}, (run) => run.end("left"), [2]],
   ["between waves, the rest given up through Minimus", async (c, run) => { run.completeWave(); await c.ticks(6); run.finish(); await c.ticks(2); }, (run) => run.end("left"), [2]],
   ["after a win", (c, run) => { run.loot.victoryLoot = []; }, (run) => run.end("left"), [2]],
-  ["a death in the fade", () => {}, (run, c) => { run.end("left"); c.player.setHitpoints(0); c.player.appendDeath(); }, [2]],
-  ["a teleport in the fade", () => {}, (run, c) => { run.end("left"); c.player.moveTo(new core.Location(3222, 3218, 0)); }, [2]],
+  ["a death in the fade", () => {}, (run, c) => { run.end("left"); c.player.setHitpoints(0); c.player.appendDeath(); }, []],
+  ["a teleport in the fade", () => {}, (run, c) => { run.end("left"); c.player.moveTo(new core.Location(3222, 3218, 0)); }, []],
   ["a death in the run", () => {}, (run) => run.end("death"), []],
   ["a teleport out of the run", () => {}, (run, c) => c.player.moveTo(new core.Location(3222, 3218, 0)), []],
   ["after Claim", async (c, run) => { run.completeWave(); await c.until(() => c.player.getInterfaceId() === SCREEN, "the screen"); assert.ok(run.claim()); await c.ticks(3); }, (run) => run.end("left"), []],
