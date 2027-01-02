@@ -31,7 +31,7 @@
             "worldActivity": "normal world 309",
             "qualifiesForTargetMode": true,
             "covered": [
-              "A vyrewatch's stop answered with the tithe (t1598-1660)."
+              "A vyrewatch's stop: three clicks on a door with the menu open, the fourth the tithe (t1598-1660)."
             ]
           },
           {
@@ -72,7 +72,7 @@
           }
         ],
         "uncovered": [
-          "A vyrewatch stops a player from two or three tiles off; the plugin has it fly up beside them (98a0c03b t2495)."
+          "An object clicked on the menu is answered in its tick and moves nobody (712c716e t1613-1638); the plugin lets the player walk and answers a tick later."
         ]
       }
     ]
