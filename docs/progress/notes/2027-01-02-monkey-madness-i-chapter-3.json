@@ -1,10 +1,11 @@
 {
   "item": "Quests/Monkey Madness I",
-  "note": "2027-01-02, branch fix/monkey-madness-i-chapter-3: chapter 3 read in rsprox.com 317dacf489ae4a2db13f59e894d3a491 (t6687-t8268) and c083e0bca0444119b7e065a14d8b64d3 (t7640-t8684); 3f908fd3c76e4d478418e3a62a74bd61 (t8483-t9686) agrees. 93 lines and Kruk's word at the gate have their recorded chat heads, the player greets Kruk, the monkey's ook plays at the hand-in, the Minder (not the player) shakes his head, and the gate opens on the tick Kruk's line closes. Verified by server/tests/monkey-madness-i-chapter-3.test.cjs. Task statuses unchanged.",
+  "note": "2027-01-02, branch fix/monkey-madness-i-chapter-3: chapter 3 read in rsprox.com 317dacf489ae4a2db13f59e894d3a491 (t6687-t8268) and c083e0bca0444119b7e065a14d8b64d3 (t7640-t8684); 3f908fd3c76e4d478418e3a62a74bd61 (t8483-t9686) agrees. 93 lines and Kruk's word at the gate have their recorded chat heads, the player greets Kruk, the monkey's ook plays at the hand-in, the Minder (not the player) shakes his head, Awowogei nods on his throne at five lines, and the gate opens on the tick Kruk's line closes. Verified by server/tests/monkey-madness-i-chapter-3.test.cjs and server/tests/second-monkey-madness-ch3.test.cjs. Task statuses unchanged.",
   "implementedIn": [
     "server/plugins/quests/monkeymadnessi/ChatHeads.MonkeyMadnessI.js",
     "server/plugins/quests/data/monkey-madness-i-chatheads.json",
-    "server/tests/monkey-madness-i-chapter-3.test.cjs"
+    "server/tests/monkey-madness-i-chapter-3.test.cjs",
+    "server/tests/second-monkey-madness-ch3.test.cjs"
   ],
   "parity": {
     "aspects": [
@@ -61,7 +62,7 @@
             "worldActivity": "normal world 573",
             "qualifiesForTargetMode": true,
             "covered": [
-              "Kruk's gate (t7761-t7768) and escort (t8077-t8085), the Minder's pen (t7254-t7262) and release (t7346-t7355), the monkey handed over with its ook (t8193)."
+              "Kruk's gate (t7761-t7768) and escort (t8077-t8085), the Minder's pen (t7254-t7262) and release (t7346-t7355), the monkey handed over with its ook (t8193), the throne's nods (t8100, t8125, t8167, t8184, t8193)."
             ]
           },
           {
@@ -72,7 +73,7 @@
             "worldActivity": "normal world 591",
             "qualifiesForTargetMode": true,
             "covered": [
-              "Kruk's gate (t8178-t8185) and escort (t8490-t8502), the Minder's pen (t7662-t7669) and release (t7752-t7762), the monkey handed over with its ook (t8609)."
+              "Kruk's gate (t8178-t8185) and escort (t8490-t8502), the Minder's pen (t7662-t7669) and release (t7752-t7762), the monkey handed over with its ook (t8609), the throne's nods (t8516, t8541, t8581, t8601, t8609)."
             ]
           },
           {
@@ -83,12 +84,13 @@
             "worldActivity": "normal world 514",
             "qualifiesForTargetMode": true,
             "covered": [
-              "Kruk's gate (t9064-t9071) and escort (t9491-t9496), the Minder's pen and release (t8509-t8623)."
+              "Kruk's gate (t9064-t9071) and escort (t9491-t9496), the Minder's pen and release (t8509-t8623), the throne's nods (t9510, t9538, t9588, t9604, t9611)."
             ]
           }
         ],
         "uncovered": [
           "The Minder's release lands on 2612,3284 in 317dacf4 (t7350), 2609,3280 in c083e0bc (t7757) and 2603,3275 in 3f908fd3 (t8618); ours is the first. The screen comes back 4, 8 and 1 ticks after Kruk's landing; ours takes 4.",
+          "Awowogei's nod at \"Have you brought with you a captive?\" when the player has no monkey, and whether bystanders see his nods: no recording shows either.",
           "The first step through Kruk's gate comes a tick after the gate opens; live's comes with it."
         ]
       }

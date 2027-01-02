@@ -42,10 +42,16 @@ world 514), has the same from the Minder to the scene at 8483-9686, with the sam
 
 - 93 lines are sent with the chat head live gives them (`data/monkey-madness-i-chatheads.json`); nearly all had the
   default 589. Kruk's word at the gate is 614 (A 7761, B 8178). Where more than one has a line, they agree. A line none has keeps the
-  default.
+  default; "Hello?" and "What brings you up here, monkey?" in Kruk's two unrecorded talks share the words of the recorded one,
+  and so its 554.
 - The player greets Kruk with "Hello?" before asking for the audience (A 8054, B 8468). The Wiki's transcript leaves it out.
 - The ook (sound 1679) plays as Awowogei takes the monkey (A 8193, B 8609).
 - The Minder shakes his head (856) as his last line opens (A 7254, B 7662). The player did it here, a line later.
+- Awowogei nods on his throne (loc 4771, 1398) as five of his lines open, and at no other: "Greetings, visitor. What brings
+  you to my island?" (A 8100, B 8516, C 9510), "What is your opinion, Murowoi?" (8125, 8541, 9538), "This is for you to decide,
+  visitor." (8167, 8581, 9588), "Have you brought with you a captive?" (8184, 8601, 9604) and "Well done!" (8193, 8609, 9611).
+  He never did. **Inferred:** he also nods at the fourth when the player comes back without a monkey, a talk no recording has.
+  Only the talking player is sent the nod; what bystanders see is not recorded.
 - Kruk's gate opens, with its sound, on the tick his line closes (A 7767, B 8183); it was a tick later. The first step is
   still a tick later than live's.
 
