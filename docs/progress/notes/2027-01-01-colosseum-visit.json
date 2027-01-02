@@ -17,7 +17,7 @@
             "visibility": "public",
             "revision": 238,
             "captureDate": "2026-05-10",
-            "worldActivity": "normal world",
+            "worldActivity": "normal world 367",
             "qualifiesForTargetMode": true,
             "covered": [
               "t254-260, down to the lobby: busy -1, out +0, minimap hidden +1, teleport +2, screen, minimap and busy back +4, fade closed +6.",
@@ -30,7 +30,7 @@
             "visibility": "public",
             "revision": 238,
             "captureDate": "2026-05-12",
-            "worldActivity": "normal world",
+            "worldActivity": "normal world 367",
             "qualifiesForTargetMode": true,
             "covered": [
               "t109-115, down to the lobby: out and busy +0, minimap hidden +1, teleport +2, screen, minimap and busy back +4, fade closed +6.",
@@ -202,7 +202,7 @@
             "visibility": "public",
             "revision": 238,
             "captureDate": "2026-05-10",
-            "worldActivity": "normal world",
+            "worldActivity": "normal world 367",
             "qualifiesForTargetMode": true,
             "covered": [
               "t1000-1007: five items taken from the player's own tile between waves, the first through the open modifier screen; each brings \"You must make a choice before continuing!\". Start-wave then opens the same offer."
@@ -224,7 +224,7 @@
             "visibility": "public",
             "revision": 238,
             "captureDate": "2026-05-10",
-            "worldActivity": "normal world",
+            "worldActivity": "normal world 367",
             "qualifiesForTargetMode": true,
             "covered": [
               "t1011-1021: the claim's line in highlight green; the chest opens t1017, \"Valuable drop: 80 x Sunfire splinters\", the collection log line and busy at t1018; Bank-all; busy clears as it closes."
@@ -258,7 +258,7 @@
             "visibility": "public",
             "revision": 238,
             "captureDate": "2026-05-10",
-            "worldActivity": "normal world",
+            "worldActivity": "normal world 367",
             "qualifiesForTargetMode": true,
             "covered": [
               "t1021-1031: Leave on the Minimus beside the chest walks the player to (1829,3103) first, then asks; Yes is a trip to (1801,9506) with the teleport at +2 and the screen, the minimap and the song (787, one of the area's two) at +4."
