@@ -229,6 +229,17 @@ test("a make menu opened in the countdown stays", async (t) => {
   assert.equal(out(f).getSubInterfaceAt(CHAT).groupId, MAKE_MENU);
 });
 
+test("another message box in the countdown's place stays, though it is the same interface", async (t) => {
+  const f = actor(t);
+  await read(f);
+  h.tick(f);
+  h.core.StatementDialogue.send(f.player, "Another message.");
+  const box = out(f).getSubInterfaceAt(CHAT);
+  stopped(f);
+  assert.ok(out(f).getSubInterfaceAt(CHAT) === box, "the same box is still up");
+  assert.equal(boxes(f).length, 1);
+});
+
 test("a trade opened in the countdown stays open on both sides", async (t) => {
   const f = actor(t, { items: [DOSSIER, LOGS] }), g = actor(t, { at: [3223, 3218, 0], items: [OAK_LOGS] });
   await read(f);
