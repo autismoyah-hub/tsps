@@ -1009,6 +1009,7 @@ test('Monkey Madness I: the Bamboo Gate crosses through its one gap', () => {
   continueDialogue(p);
   ticks(6);
   assert.deepEqual([p.getLocation().getX(), p.getLocation().getY()], [2721, 2768]);
+  p.moveTo(new core.Location(2721, 2767, 0)); // where a click on the gate walks to
   h.object(p, O.BAMBOO_GATE_2, 'Open');
   continueDialogue(p);
   ticks(6);
