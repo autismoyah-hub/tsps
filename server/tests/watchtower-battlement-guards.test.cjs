@@ -215,6 +215,11 @@ test("walked off, or taken off, while the guard is about to call: no call; click
   await clickWall(twice);
   ticks(twice, 5);
   assert.equal(twice.messages.filter((m) => m.text === CALL).length, 1);
+  const impatient = actor(t, { at: [2505, 3011], guards: [[2503, 3010]], asked: false });
+  for (let i = 0; i < 2; i++) { await clickWall(impatient); ticks(impatient, 1); }
+  ticks(impatient, 5);
+  assert.equal(impatient.messages.filter((m) => m.text === CALL).length, 1, "clicked again during the wait");
+  assert.equal(h.shown(impatient)?.text, FIRST);
   const over = actor(t, { at: [2506, 3011], fed: true });
   await clickWall(over);
   await clickWall(over);

@@ -18,12 +18,16 @@ module.exports = ({ core, ObstacleRunner, later, sound, anim, climbSound, guardI
 
   const gone = (player) => player.isRegistered?.() === false || player.isDyingReturn?.() === true || player.getHitpoints() <= 0;
 
+  /** The wait each player is in: clicked again during it, only the last click answers. */
+  const waits = new WeakMap();
   /** Runs `act` after `ticks`, unless the player has gone, moved on or opened something by then. */
   function unlessLeft(player, ticks, act) {
+    const wait = {};
+    waits.set(player, wait);
     if (ticks === 0) return act();
     const at = player.getLocation().clone(), teleports = player.getTeleportSerial();
     later(player, ticks, () => {
-      if (gone(player) || player.busy() || player.getTeleportSerial() !== teleports || !player.getLocation().equals(at)) return;
+      if (waits.get(player) !== wait || gone(player) || player.busy() || player.getTeleportSerial() !== teleports || !player.getLocation().equals(at)) return;
       act();
     });
   }
