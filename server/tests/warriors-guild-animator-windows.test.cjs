@@ -111,11 +111,11 @@ const MEANWHILE = {
   }, then: (f) => assert.equal(f.player.getInventory().contains(core.ItemIdentifiers.ASTRAL_RUNE), false, "cast") },
   "a level-up": { act: (f) => f.player.getSkillManager().addExperiences(core.Skill.STRENGTH, 5000, false) },
   "a bullroarer swing": { act: (f) => useItem(f, 716) },
-  "reading a dossier": { act: (f) => useItem(f, 9589), busy: 1 },
+  "reading a dossier": { act: (f) => useItem(f, 9589) },
   "a lost connection": { act: (f) => { f.link.open = false; } },
 };
 
-for (const [name, { act, window = -1, busy = 0, then }] of Object.entries(MEANWHILE)) {
+for (const [name, { act, window = -1, then }] of Object.entries(MEANWHILE)) {
   test(name + " on any tick of a summon does not end it", async (t) => {
     for (let at = 0; at <= 4; at++) await t.test("+" + at, async (t) => {
       const f = await summon(t);
@@ -127,7 +127,7 @@ for (const [name, { act, window = -1, busy = 0, then }] of Object.entries(MEANWH
       ticks(6 - at);
       fights(f, name);
       // A hit closes a window; the setup holds the busy bit while it is up.
-      assert.equal(f.out.getVarbit(BUSY), f.player.getInterfaceId() === XP_DROPS_SETUP ? 1 : busy);
+      assert.equal(f.out.getVarbit(BUSY), f.player.getInterfaceId() === XP_DROPS_SETUP ? 1 : 0);
       then?.(f);
     });
   });
