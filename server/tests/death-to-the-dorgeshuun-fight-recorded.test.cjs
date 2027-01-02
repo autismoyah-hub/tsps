@@ -268,6 +268,25 @@ test("with the guards dead she comes along, and Sigmund prays as she shoots him 
   until(f, () => h.stage(f) === STAGE.SIGMUND_DEFEATED, "the end of the fight", 5);
 });
 
+// Recorded: every shot at him is from three tiles (A 7752 to 7804, B 4904 to 4964). He never leaves his place there.
+test("Sigmund follows the player up the corridor: Zanik comes within three tiles of him before she shoots again", async (t) => {
+  const f = await back(t), shots = bolts(f), him = sigmund(f);
+  await runTo(f, 2010);
+  for (let left = 3; left > 0; left--) kill(f, guards(f)[0]);
+  await runTo(f, 2001, 5086);
+  const first = shots.length;
+  until(f, () => shots.length > first, "her first shot at him");
+  await attack(f, him);
+  const on = () => { f.player.setHitpoints(90); him.setHitpoints(200); go(f); };
+  for (let i = 0; i < 12 && him.getCombat().getTarget() !== f.player; i++) on();
+  await walk(f, 2020, 5088);
+  for (let i = 0; i < 50; i++) on();
+  assert.ok(at(f, him)[0] >= 2018, `he has followed the player: ${at(f, him)}`);
+  const his = shots.slice(first);
+  assert.deepEqual(his.filter(([, tiles]) => tiles > 3), [], "shots from farther, as [tick, tiles]");
+  assert.ok(his.filter(([tick]) => tick > f.tick - 12).length >= 3, "beside him she shoots every four ticks again");
+});
+
 test("a real death in the cellar, and down again: the same fight, twice over", async (t) => {
   const f = await back(t);
   for (const round of [1, 2]) {

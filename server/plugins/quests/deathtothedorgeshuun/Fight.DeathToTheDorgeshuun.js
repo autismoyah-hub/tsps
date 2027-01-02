@@ -148,7 +148,10 @@ function createFight(api, ctx, cellarOf) {
       state.alone = true;
       state.beat = undefined;
     }
-    const target = state.alone ? sigmund
+    // Ours: no recording has him leave her reach. She walks after him once her next shot is due.
+    const due = state.beat === undefined || state.beat === ZANIK_COOLDOWN - 1;
+    const inReach = !due || apart(here(zanik), here(sigmund)) <= ZANIK_RANGE;
+    const target = state.alone ? (inReach ? sigmund : null)
       : state.drawn ?? guards.find((guard) => guard.getCombat().getTarget() === player && apart(at, here(guard)) <= ZANIK_HELPS
         && apart(here(zanik), here(guard)) <= ZANIK_SHOOTS);
     const stands = alive(target);
