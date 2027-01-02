@@ -4,8 +4,9 @@
  * Necrovarus's tomb in the Temple of Phasmatys, as the user's revision 242 capture plays it
  * (20261112T092603-5ab63b4, ticks 1642-1713):
  *
- * - The petition burned, Necrovarus drops the bone key on the floor at the player's feet
- *   (messagebox "In his rage, Necrovarus drops a key on the floor.", tick 1643).
+ * - The petition burned, Necrovarus drops the bone key on the floor at the player's feet, on the
+ *   Continue of the messagebox "In his rage, Necrovarus drops a key on the floor.": the player's
+ *   alone for its whole 200 ticks (normal-world recordings, docs/quests/ghosts-ahoy/README.md).
  * - The tomb door (3656,3514,1) while locked: a Ghost disciple asks "What are you doing going
  *   in there?" (1668, 1675, 1682). The bone key on it: "You unlock the door." (spam, 1689),
  *   ahoy_templedoor_unlocked; the key is kept. Once unlocked it is a pass-through door
@@ -121,16 +122,29 @@ function searchCoffin(event) {
   return true;
 }
 
-/** The bone key falls at the player's feet, theirs to pick up (tick 1648 took it from 3660,3517). */
+/** Players whose petition is burned and whose key hasn't fallen yet: between the burning's box and the key's Continue. */
+const owed = new WeakSet();
+const KEY_TICKS = 200;
+const MESSAGE_BOX = 229;
+
+const oweBoneKey = (player) => owed.add(player);
+
+/** The bone key falls at the player's feet, once. */
 function dropBoneKey(player) {
-  const { Item, Location } = core;
+  if (!owed.delete(player)) return;
   const at = player.getLocation();
-  const ground = api.getItemOnGroundManager?.();
-  if (!ground) {
-    player.getInventory().adds(ids.BONE_KEY, 1);
-    return;
-  }
-  ground.registerLocation(player, new Item(ids.BONE_KEY, 1), new Location(at.getX(), at.getY(), at.getZ()));
+  api.getItemOnGroundManager().registerLocation(player, new core.Item(ids.BONE_KEY, 1),
+    new core.Location(at.getX(), at.getY(), at.getZ()), player.getPrivateArea(), { goesGlobal: false, despawnDelay: KEY_TICKS });
+}
+
+/** Ours: a player who walks off, teleports or dies with either box up still gets the key; it can't be had again. */
+function chatClosed({ player, interfaceId }) {
+  if (interfaceId === MESSAGE_BOX) dropBoneKey(player);
+}
+
+/** Ours: one who leaves the world with a box up has it in the pack, or on the floor with no room. */
+function leave({ player }) {
+  if (owed.delete(player)) player.getInventory().forceAdd(player, new core.Item(ids.BONE_KEY, 1));
 }
 
 function attach(registry, shared) {
@@ -140,4 +154,4 @@ function attach(registry, shared) {
   ({ startTranscript } = require("../QuestRuntime"));
 }
 
-module.exports = { attach, toggleDoor, keyOnDoor, openCoffin, closeCoffin, searchCoffin, dropBoneKey, DOOR, MESSAGE };
+module.exports = { attach, toggleDoor, keyOnDoor, openCoffin, closeCoffin, searchCoffin, oweBoneKey, dropBoneKey, chatClosed, leave, DOOR, MESSAGE };

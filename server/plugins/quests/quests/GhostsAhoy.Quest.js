@@ -652,18 +652,16 @@ module.exports = function registerGhostsAhoyQuest(api) {
       }
       e.after = () => State.set(e.player, State.VARBIT.BOW, 7);
     },
-    // Necrovarus burns the petition and drops the key (1642-1643).
+    // Necrovarus burns the petition, the ashes in its slot, and drops the key on the second box's Continue.
     "0aJAGM": (e) => {
       e.box = { statement: true };
-      if (held(e.player, ids.PETITION_FORM)) {
-        e.player.getInventory().deleteNumber(ids.PETITION_FORM, 1);
-        e.player.getInventory().adds(ids.ASHES, 1);
-      }
+      if (held(e.player, ids.PETITION_FORM)) swapInSlot(e.player, ids.PETITION_FORM, ids.ASHES);
       State.set(e.player, State.VARBIT.SIGNATURES, State.SIGNATURES_BURNED);
+      if (!held(e.player, ids.BONE_KEY)) Tomb.oweBoneKey(e.player);
     },
     "wxm-9t": (e) => {
       e.box = { statement: true };
-      if (!held(e.player, ids.BONE_KEY)) Tomb.dropBoneKey(e.player);
+      e.after = () => Tomb.dropBoneKey(e.player);
     },
     // The command (1939-1940): the amulet discharges on the box's continue.
     CHrllM: (e) => {
@@ -1235,6 +1233,7 @@ module.exports = function registerGhostsAhoyQuest(api) {
   function handleLogout(event) {
     Shipwreck.leave(event);
     Voyage.leave(event);
+    Tomb.leave(event);
   }
 
   quest = registerQuest(api, {
@@ -1292,6 +1291,7 @@ module.exports = function registerGhostsAhoyQuest(api) {
   api.onObjectInteraction("Coffin", { Open: Tomb.openCoffin, Search: Tomb.searchCoffin, Close: Tomb.closeCoffin });
   api.onZoneEnter(Shipwreck.TOP_DECK, Shipwreck.deckEntered);
   api.onZoneExit(Shipwreck.TOP_DECK, Shipwreck.deckLeft);
+  api.onCustomEvent("interface:closed", Tomb.chatClosed);
   api.onCustomEvent("equipment:changed", Bedsheet.sync);
   api.onCustomEvent("player:bootstrap-complete", Bedsheet.sync);
   api.onCanEquip(Bedsheet.canWear);

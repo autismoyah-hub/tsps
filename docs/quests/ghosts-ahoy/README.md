@@ -93,8 +93,10 @@ on, with `option_run` (varp 173) left on (1503-1504; Wiki: "Players cannot run w
 bedsheet.").
 
 **Necrovarus's petition and tomb.** "The petition form turns to ashes in your hand." and "In his
-rage, Necrovarus drops a key on the floor." are message boxes (1642-1643); the key lies on the
-floor (picked up at 1648). The locked door (3656,3514,1) brings a Ghost disciple's "What are you
+rage, Necrovarus drops a key on the floor." are message boxes (1642-1643). The ashes take the
+form's slot with the first; the key falls at the player's feet on the second's Continue, for that
+player alone and for 200 ticks (below). Ours: a player who leaves either box some other way gets the
+key too, since it can't be had again: on the floor, or in the pack at a logout. The locked door (3656,3514,1) brings a Ghost disciple's "What are you
 doing going in there?" (1668). The bone key on it: spam "You unlock the door." and the key is kept
 (1689). Open: inviswall 38848 on the door tile, the open door on the tile west, sound 56, back two
 ticks later (1691-1693). The coffin: "The coffin creaks open..." (1696), Search gives the robes in
