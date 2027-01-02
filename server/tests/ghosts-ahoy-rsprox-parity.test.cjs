@@ -83,13 +83,13 @@ for (const full of [false, true]) test(`the ashes take the petition's own slot${
   assert.equal(onFloor(f, I.ASHES).length, 0);
 });
 
-test("the bone key falls on the Continue of its box, the player's alone for 200 ticks (c682 t293-297, 7f7b t105-109)", async (t) => {
+test("the bone key falls on Necrovarus's tile on the Continue of its box, the player's alone for 200 ticks (c682 t293-297, 7f7b t106-109)", async (t) => {
   const f = await petition(t, KEY_BOX);
   assert.deepEqual(onFloor(f, KEY), [], "not with the box");
   await h.continueLine(f);
   const [key, ...more] = onFloor(f, KEY), at = key?.getPosition();
   assert.ok(key && !more.length, "one key");
-  assert.ok(at.equals(f.player.getLocation()), "at the player's feet");
+  assert.ok(at.equals(f.npcs[0].getLocation()) && !at.equals(f.player.getLocation()), "on his tile");
   assert.equal(key.getDespawnDelay(), KEY_TICKS);
   assert.equal(key.getgoesGlobal(), false, "never public");
   assert.equal(chatbox(f), -1);

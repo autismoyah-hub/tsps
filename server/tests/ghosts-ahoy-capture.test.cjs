@@ -846,7 +846,7 @@ test('the rocks to the island need 25 Agility, boosts count (Wiki: Ghosts Ahoy)'
   assert.ok(skills.getExperience(core.Skill.AGILITY) > xp);
 });
 
-test('Necrovarus burns the full petition and drops the bone key at the player\'s feet (ticks 1634-1648)', (t) => {
+test('Necrovarus burns the full petition and drops the bone key on the floor (ticks 1634-1648)', (t) => {
   const p = actor(t, { x: 3660, y: 3516, stage: 4 });
   const necrovarus = spawn(t, core.NpcIdentifiers.NECROVARUS, 3660, 3515);
   give(p, I().PETITION_FORM);

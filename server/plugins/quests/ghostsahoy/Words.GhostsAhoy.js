@@ -3,7 +3,7 @@
 /**
  * How live shows the quest's lines: the chat animation of each, by whom the player is talking to, who speaks and the
  * transcript's words (data/chatheads.json), and the rows of the lines live breaks itself. The Wiki's transcript has neither.
- * A line no public recording has keeps the default. Recordings: docs/quests/ghosts-ahoy/README.md.
+ * A line none of the recordings has keeps the default. Recordings: docs/quests/ghosts-ahoy/README.md.
  */
 const CHATHEADS = require("./data/chatheads.json");
 

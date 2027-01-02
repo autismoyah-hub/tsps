@@ -4,7 +4,7 @@
  * Necrovarus's tomb in the Temple of Phasmatys, as the user's revision 242 capture plays it
  * (20261112T092603-5ab63b4, ticks 1642-1713):
  *
- * - The petition burned, Necrovarus drops the bone key on the floor at the player's feet, on the
+ * - The petition burned, Necrovarus drops the bone key on his own tile, on the
  *   Continue of the messagebox "In his rage, Necrovarus drops a key on the floor.": the player's
  *   alone for its whole 200 ticks (normal-world recordings, docs/quests/ghosts-ahoy/README.md).
  * - The tomb door (3656,3514,1) while locked: a Ghost disciple asks "What are you doing going
@@ -130,11 +130,11 @@ const MESSAGE_BOX = 229;
 const owesKey = (player) => player.getAttribute(KEY_OWED_ATTRIBUTE) === 1;
 const oweBoneKey = (player) => player.setAttribute(KEY_OWED_ATTRIBUTE, 1);
 
-/** The bone key falls at the player's feet, once. */
-function dropBoneKey(player) {
+/** The bone key falls once: on Necrovarus's tile (both recordings), or at the player's feet when they leave the talk. */
+function dropBoneKey(player, npc = null) {
   if (!owesKey(player)) return;
   player.setAttribute(KEY_OWED_ATTRIBUTE, 0);
-  const at = player.getLocation();
+  const at = (npc ?? player).getLocation();
   api.getItemOnGroundManager().registerLocation(player, new core.Item(ids.BONE_KEY, 1),
     new core.Location(at.getX(), at.getY(), at.getZ()), player.getPrivateArea(), { goesGlobal: false, despawnDelay: KEY_TICKS });
 }

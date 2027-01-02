@@ -675,7 +675,7 @@ module.exports = function registerGhostsAhoyQuest(api) {
     },
     "wxm-9t": (e) => {
       e.box = { statement: true };
-      e.after = () => Tomb.dropBoneKey(e.player);
+      e.after = () => Tomb.dropBoneKey(e.player, e.npc);
     },
     // The command (1939-1940): the amulet discharges on the box's continue.
     CHrllM: (e) => {

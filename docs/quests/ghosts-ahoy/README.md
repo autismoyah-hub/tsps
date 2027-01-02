@@ -45,7 +45,7 @@ barriers of Port Phasmatys while wearing the bedsheet." and no crossing (1621).
 sight!!..." (228); 2→3 with the menu that follows Velorina's "She fled before..." (public
 recordings, below). Her vision says "there looms castles". At the end: "Velorina gives you a vial
 of bright green ectoplasm." is an item box (1971); the quest completes on the Continue of
-"Remember that once the Ectophial...", its scroll in the chat's place (below). The scroll
+"Remember that once the Ectophial...", with its scroll (below). The scroll
 lists "2 Quest Points", "2,400 Prayer XP", "An Ectophial", "Free Port Phasmatys Entry".
 
 **The Old crone.** With Animal Magnetism done every talk opens with "I'm here about
@@ -95,9 +95,9 @@ bedsheet.").
 
 **Necrovarus's petition and tomb.** "The petition form turns to ashes in your hand." and "In his
 rage, Necrovarus drops a key on the floor." are message boxes (1642-1643). The ashes take the
-form's slot with the first; the key falls at the player's feet on the second's Continue, for that
+form's slot with the first; the key falls on Necrovarus's own tile on the second's Continue, for that
 player alone and for 200 ticks (below). Ours: a player who leaves either box some other way gets the
-key too, since it can't be had again: on the floor, or in the pack at a logout or a server stop, which
+key too, since it can't be had again: at their feet, or in the pack at a logout or a server stop, which
 save no floor. With no room in the pack it is saved as owed (`ghosts-ahoy:bone-key-owed`) and comes with the next login. The locked door (3656,3514,1) brings a Ghost disciple's "What are you
 doing going in there?" (1668). The bone key on it: spam "You unlock the door." and the key is kept
 (1689). Open: inviswall 38848 on the door tile, the open door on the tile west, sound 56, back two
@@ -153,17 +153,19 @@ Normal-world recordings of revision 243 on rsprox.com. A talk's lines come with 
 | Recording | World | What it has |
 | --- | --- | --- |
 | `34cd9f482a494b92b70d8d7e5cc2a9a3` | 378 | the start (1804), Necrovarus's refusal (1892), the stage with Velorina's menu (1971-1977), the crone's two talks (2302, 2348), the old man (3534), Ak-Haranu (5480, 6009), Robin and his games (5546-5980), the innkeeper (6063), Gravingas (6196), signatures one to five (6228-6673) |
-| `f0203e324ab642e99ea9a4181a439e6a` | 501 | the same talks: 1425, 1501, 1573-1577, 1852, 1901, 2798, 4507 and 5202, 4571-5168, 5246, 5366, 5387-5805 |
+| `f0203e324ab642e99ea9a4181a439e6a` | 501 | the same talks: 1425, 1501, 1558-1577, 1852, 1901, 2798, 4507 and 5202, 4571-5167, 5246, 5366, 5387-5805 |
 | `c68244c56afa409ab981e8f49c64a2d3` | 340 | signatures six to ten (18-214), the petition burned and the key (259-297), the hand-in (437), the command (600), the finish (690-714) |
 | `7f7b9c0157d144349b9f966b3d23d567` | 536 | the tenth signature (26), the petition and the key (75-109), the hand-in (242), the command (399), the finish (488-512) |
 
-**Robin's reply.** Both players click Robin with the board still open after each of their games (10 in the first
-recording, 15 in the second): the click closes it and his reply to that game plays, once. Ours: a reply left early is there at the next talk until the player logs out, after a win as
+**Robin's reply.** It plays as the board closes, once. The players close it by clicking Robin, after 9 of 10 games in the
+first recording and all 15 in the second; once by clicking the ground (5606). Ours: a reply left early is there at the next talk until the player logs out, after a win as
 after a loss (1274); the fourth win's also after a logout, since he owes 100 coins then and signs for them (Wiki). The innkeeper's
 bedsheet goes before a later reply. A signing box left before its Continue counts as signed.
 
 ## Not covered
 
+- Found but not decoded: rsprox.net recordings 369, 376, 377, 378 (revision 231) and 703 (229) have talks after the quest and
+  without ghostspeak. Their chat animations are not in the table.
 - Ours: the rock fall chance (the capture fell once in ten jumps), the wind's gust lengths
   (drawn evenly from the captured 2-25 ticks) and the Runedraw shuffle.
 - Not captured: the

@@ -1,6 +1,6 @@
 {
   "item": "Quests/Ghosts Ahoy",
-  "note": "2027-01-01, branch fix/ghosts-ahoy-rsprox-parity: the quest's talks play as four public normal-world recordings of revision 243 have them. Each recorded line has its chat animation and live's own row breaks; Velorina's stage 3 comes with the menu after \"She fled before...\", and the quest completes on the Continue of her last line; the petition's ashes take its slot and Necrovarus's key falls on the Continue of its box, for its player alone and for 200 ticks; a click on Robin with the Runedraw board still open plays his reply to that game, so the fourth win gets the bow signed. Ours: a player who leaves Necrovarus's boxes early still gets the key, also through a logout or a server stop, which lost it for good on main; with a full pack it comes with the next login. The fourth win's reply is there after a logout, and a signing box left early counts as signed. One new saved flag, ghosts-ahoy:bone-key-owed. Verified by server/tests/ghosts-ahoy-rsprox-parity.test.cjs, second-ghosts-ahoy.test.cjs and ghosts-ahoy-capture.test.cjs; no live client run. Task statuses unchanged.",
+  "note": "2027-01-01, branch fix/ghosts-ahoy-rsprox-parity: the quest's talks play as four public normal-world recordings of revision 243 have them. Each recorded line has its chat animation and live's own row breaks; Velorina's stage 3 comes with the menu after \"She fled before...\", and the quest completes on the Continue of her last line; the petition's ashes take its slot and Necrovarus's key falls on his own tile on the Continue of its box, for its player alone and for 200 ticks; a click on Robin with the Runedraw board still open plays his reply to that game, so the fourth win gets the bow signed. Ours: a player who leaves Necrovarus's boxes early still gets the key, also through a logout or a server stop, which lost it for good on main; with a full pack it comes with the next login. The fourth win's reply is there after a logout, and a signing box left early counts as signed. One new saved flag, ghosts-ahoy:bone-key-owed. Verified by server/tests/ghosts-ahoy-rsprox-parity.test.cjs, second-ghosts-ahoy.test.cjs and ghosts-ahoy-capture.test.cjs; no live client run. Task statuses unchanged.",
   "implementedIn": [
     "server/plugins/quests/ghostsahoy/Words.GhostsAhoy.js",
     "server/plugins/quests/ghostsahoy/Tomb.GhostsAhoy.js",
@@ -22,7 +22,7 @@
             "qualifiesForTargetMode": true,
             "covered": [
               "Chat animation, words and row breaks of the talks with Velorina (t1804-t1977), Necrovarus (t1892), the Old crone (t2302, t2348), the old man (t3534-t3561), Ak-Haranu (t5480-t5517, t6009-t6024), Robin (t5546-t5973), the Ghost innkeeper (t6063-t6091), Gravingas (t6196-t6208) and the villagers (t6228-t6673).",
-              "A click on Robin with the Runedraw board open closes it and plays his reply to that game (ten games, t5607-t5961)."
+              "The Runedraw board's close plays Robin's reply to that game: nine times by a click on him (t5654-t5961), once by one on the ground (t5606)."
             ]
           },
           {
@@ -33,8 +33,8 @@
             "worldActivity": "normal world 501",
             "qualifiesForTargetMode": true,
             "covered": [
-              "The same talks, line for line: t1425, t1501, t1573, t1852, t1901, t2798-t2821, t4507-t4540, t4571-t5161, t5202-t5217, t5246-t5270, t5366-t5378, t5387-t5805.",
-              "The click on Robin with the board open, fifteen games (t4613-t5150)."
+              "The same talks, line for line: t1425, t1501, t1558, t1852, t1901, t2798-t2821, t4507-t4540, t4571-t5161, t5202-t5217, t5246-t5270, t5366-t5378, t5387-t5805.",
+              "The click on Robin with the board open, fifteen games (t4613-t5150; the fourth win is t5147)."
             ]
           },
           {
@@ -56,14 +56,14 @@
             "worldActivity": "normal world 536",
             "qualifiesForTargetMode": true,
             "covered": [
-              "The same talks: t27-t45, t75-t103, t242, t399, t488-t508."
+              "The same talks: t26-t46, t75-t103, t242, t399, t488-t508."
             ]
           }
         ],
         "notes": "Every recorded line has its recorded chat animation and rows.",
         "uncovered": [
-          "The chat animations of the lines no public recording has (the players' questions, the villagers' other refusals, the talks after the quest): they keep the default.",
-          "The villagers, the innkeeper and Gravingas without ghostspeak: no public recording of them has been compared."
+          "The chat animations of the lines none of these four has (the other menu answers, the villagers' other refusals, the talks after the quest): they keep the default. rsprox.net recordings 369, 376, 377 and 378 (revision 231) have some of the talks after the quest and were not decoded.",
+          "The villagers, the innkeeper and Gravingas without ghostspeak: rsprox.net recordings 376, 377, 378 (revision 231) and 703 (revision 229) have them and were not decoded."
         ]
       },
       {
@@ -100,7 +100,7 @@
             "worldActivity": "normal world 340",
             "qualifiesForTargetMode": true,
             "covered": [
-              "The ashes in the petition's slot with the first box (t290); the key on the floor on the second box's Continue, private, 200 ticks (t293-t297)."
+              "The ashes in the petition's slot with the first box (t290); the key on Necrovarus's tile on the second box's Continue, private, 200 ticks (t293-t297)."
             ]
           },
           {
