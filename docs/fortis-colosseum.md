@@ -414,10 +414,12 @@ The clean capture's own sounds, by id (all sent through `Shared.sound`/`Shared.a
 | 8025 | `doom_player_impact03` | each Doom stack |
 | 8016 / 7974 / 7983 | the bee jar's falling (8016) and its two breaks (7974, 7983; delays 123 and 143), all area on 15 tiles from (1824, 3104) | the wave-start tick of every wave with Bees (in wave 12, three ticks after Sol lands) |
 | 8010 | `varl_audio_modifier_continue_12` | confirming the intermission |
-| 8014 | `varl_audio_modifier_glory_04` | leaving the arena after a win (not after a claim: 1227) |
+| 8014 | `varl_audio_modifier_glory_04` | leaving the arena on the teleport, except after a claim (none in 1227 t1025-1031); still different, see below |
 | 7998 / 7971 | `varl_audio_modifier_claim_11` (delay 45) / `varl_audio_modifier_claim_chest_drop_04` (delay 10), both area on 15 tiles | the chest appearing (win or claim), not its opening |
 | 8095 | `varl_colossi_back_break_02` | the cape grapple |
 | 7970 / 7992 | `varl_audio_modifier_volatility_02` / `_large_02` (area, 8 tiles) | a Volatility explosion - 7970 at tier I, 7992 from tier II, whatever the enemy's size |
+
+**Still different: sound 8014.** In Leagues VI recordings it goes with a beaten best Glory (varp 4130), not with a win. All seven exits that beat an earlier best play it, two of them deaths (1150: wins t15084, t23610, t24655, t25476 and t26244, deaths t12277 and t13184); 27 wins that beat nothing are silent (1150, 1156, 1239, 1245, 1247 and 4119). After a win it comes two ticks after the teleport, as 4130 is sent. The one normal-world recording, 1227, is a silent claim that sets a first best (t1029, 0 to 200), so no normal-world recording shows a beaten best. TSPS therefore plays it at the teleport after a win, beaten best or not, and when the run is left without a claim, and not after a death in the run. That is not recorded.
 
 ## Rewards and Glory
 
