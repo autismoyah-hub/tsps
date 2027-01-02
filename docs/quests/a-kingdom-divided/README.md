@@ -16,7 +16,9 @@ travel: not run
 Source/cache and Quest Helper audit, and since 22 December 2026 two recordings of the quest on
 rsprox.com (rev 243): `832babad1e2b4c2d95c87d16d32050e7`, from the start (tick 1804) to a death to
 the Judge of Yama (3162), and `9405d6837b8244138374f753124a1f84`, from the Judge's portal (3936) to
-completion (16080). They are two sessions, most likely of one account. rsprox.net has none (search
+completion (16080). They are two sessions, most likely of one account. A third holds the whole quest
+on another world: `2130b79ce0ba4d4b896e94f7ae2bd078` (ticks 2760 to 13975), read so far only for Molch's egg
+and the completion. rsprox.net has none (search
 note below). A full native route was not replayed.
 
 ## The Judge of Yama
@@ -104,6 +106,28 @@ diary in the bank counts as the player's and a key there does not; that a diary 
 case; and that the diary's Inspect, whose words are the Wiki's, is an item box as the receipt's is. Martin still takes the
 quest on at 34 from a player who no longer has the diary.
 
+## Molch's egg
+
+`9405d683...` 7505-7531 and `2130b79c...` 6681-6734.
+
+| What | Recorded |
+| --- | --- |
+| The marked pile | 42460 at 1240,3616, two ticks after the last step: the egg, stage 90, "Among the eggs, you find one with a small symbol on the bottom. You take it.", sound 2582 |
+| The brute | the same tick: 10947 beside the player at 1239,3616 (1239,3618 in the other), "Hissss!", sound 388, "A nearby lizardman doesn't take kindly to you stealing the egg."; he attacks a tick later |
+| The other piles | 42461 and 42462, six searches: "You search the eggs, but find nothing of interest." |
+
+Ours, not recorded: the same "nothing of interest" line at any other stage and for a player who has the egg; a lost egg is
+taken again without a brute; a full pack gets neither.
+
+## Completion
+
+With the last Continue (16080; 13975 in `2130b79c...`) the Book of the Dead, lamp 25820 and lamp 23082 go into the first
+free slots. The second is the lamp of the removed Architectural Alliance miniquest, which the quest gives since 10 January
+2024 (Wiki). Both pay 10,000 XP in a skill of level 40 or more, twice in all. Ours, not recorded: with a full pack the book
+lies under the player, and a lamp that does not fit is Commander Fullore's to give, as a lost one is.
+
+Live also attaches the memoirs' missing pages then and adds 150 charges (varbits 6031-6036); the server does not.
+
 ## Findings
 
 - **fixed, helper not checked again** The durable stage ladder uses eight values that the native quest never
@@ -130,7 +154,7 @@ quest on at 34 from a player who no longer has the diary.
   86 and 88 (7401), 90 (7511), 92 (7640), 94 (7673), 96 (7682), 98 (7733), 100 (7920), 102 (8232), 104 (8272),
   106 (8302), 108 (8523), 110 (8656), 112 to 120 as each House joins (8816, 8984, 9124, 9330, 9544). 122 to 146 were
   not read; 148 (15981), 150 (16080). Ours holds only some of these.
-- **differs** At completion (16080) live gives the Book of the Dead and the lamps itself; ours has the player ask
+- **fixed** At completion (16080) the Book of the Dead and both lamps are given at once; the player had to ask
   Fullore. The scroll reads "2 Quest Points", "The Book of the Dead", "2 Antique Lamps", "Kourend Castle Respawn
   Point", "Additional Arceuus Spells", with item model 25821 at zoom 400 and 78,128. Jingle 153.
 - **unchecked** The dialogue has not been compared with the two recordings line by line.
@@ -164,7 +188,7 @@ Lawry), 10890 (Martin Holt), 10922 (Fullore), 10943 (Orson) and 11112 (Istoria).
   | Sent | 4 | 10 | 14 | 26 | 38 | 40 | 54 | 56 | 66 | 68 | 68 | 80 | 120 |
 
 - **Rewards (source):** 2 Quest Points, the Book of the Dead and two antique lamps (10,000 XP
-  each, level 40+); the plugin matches the Wiki. Not observed live.
+  each, level 40+); the plugin matches the Wiki and two recorded completions.
 - **Not checked:** the whole route (Martin Holt, Tomas Lawry's house, Fuggy, Judge of Yama,
   Rose's diary, Forthos/Settlement/Faun puzzles, Orson, Kaht B'alam, Xamphur, the five House
   tasks), rewards, repeat/relog, recovery, post-quest dialogue, visuals and jingle.

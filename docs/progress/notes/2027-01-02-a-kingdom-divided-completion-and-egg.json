@@ -1,0 +1,80 @@
+{
+  "item": "Quests/A Kingdom Divided",
+  "note": "2027-01-02, branch fix/a-kingdom-divided-completion-and-egg: completing the quest gives the Book of the Dead and both antique lamps (25820 and 23082), and the first search of Molch's marked pile gives the egg, after which its lizardman attacks. Normal worlds: rsprox.com 9405d6837b8244138374f753124a1f84 (322, t7505-7531, t16076-16085) and 2130b79ce0ba4d4b896e94f7ae2bd078 (510, t6681-6734, t13970-13980). Verified by server/tests/akd-completion-rewards.test.cjs, akd-lizard-egg.test.cjs, akd-lamps.test.cjs and akd-lost-items.test.cjs. Task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/quests/quests/AKingdomDivided.Quest.js",
+    "server/tests/akd-completion-rewards.test.cjs",
+    "server/tests/akd-lizard-egg.test.cjs"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "rsprox.com:9405d6837b8244138374f753124a1f84",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-20",
+            "worldActivity": "normal world 322",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Molch: the first search of the marked pile gives the egg and stage 90, and the lizardman comes on the same tick and attacks a tick later (t7505-7518)."
+            ]
+          },
+          {
+            "id": "rsprox.com:2130b79ce0ba4d4b896e94f7ae2bd078",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-29",
+            "worldActivity": "normal world 510",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Molch: six searches of the other piles find nothing; the marked pile gives the egg and the lizardman (t6681-6734)."
+            ]
+          }
+        ],
+        "notes": "A lost egg is taken again without a lizardman, and a full pack gets neither; neither case is recorded.",
+        "removeUncovered": [
+          "Molch: live gives the egg on the first search and its lizardman attacks after it (t7511-t7514); main sends a brute first and gives the egg on a second search."
+        ]
+      },
+      {
+        "id": "implement-journal-rewards-and-completion",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "rsprox.com:9405d6837b8244138374f753124a1f84",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-20",
+            "worldActivity": "normal world 322",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Completion: the Book of the Dead, lamp 25820 and lamp 23082 enter the pack on the tick the scroll opens (t16080)."
+            ]
+          },
+          {
+            "id": "rsprox.com:2130b79ce0ba4d4b896e94f7ae2bd078",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-29",
+            "worldActivity": "normal world 510",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Completion: the same three items on the same tick (t13975)."
+            ]
+          }
+        ],
+        "notes": "With a full pack the book lies under the player and a lamp that does not fit waits with Commander Fullore; not recorded. Lamp 23082 comes from this quest since 10 January 2024 (Wiki).",
+        "uncovered": [
+          "At completion live also attaches the memoirs' missing pages and adds 150 charges (varbits 6031-6036); the server does not."
+        ],
+        "removeUncovered": [
+          "Live puts the Book of the Dead and the lamps in the inventory as the quest completes; on main the player asks Commander Fullore for them."
+        ]
+      }
+    ]
+  }
+}
