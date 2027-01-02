@@ -304,13 +304,16 @@ for (const [name, from, begin, ticks] of [
   }
 });
 
-test("a teleport that takes the player away in the fade is the last word", async (t) => {
-  const c = await enter(t, CITY);
-  await c.object(...DOWN);
-  await c.until(() => c.log.some(([what]) => what === "out"), "the trip");
-  c.player.moveTo(new core.Location(3222, 3218, 0));
-  await c.ticks(8);
-  assert.deepEqual([c.tile(), ...settled(c)], [[3222, 3218], "in", 0, 0, false]);
+test("a teleport that takes the player away on any tick of a trip is the last word, and the lobby's song stays behind", async (t) => {
+  for (const gap of [0, 1, 2, 3]) {
+    const c = await enter(t, CITY);
+    Lobby.goDown({ player: c.player });
+    await c.ticks(gap);
+    c.player.moveTo(new core.Location(3222, 3218, 0));
+    await c.ticks(8);
+    assert.deepEqual([c.tile(), ...settled(c)], [[3222, 3218], "in", 0, 0, false], `${gap} ticks in`);
+    assert.deepEqual(c.trip().filter((row) => /^song (811|787)/.test(row)), [], `${gap} ticks in`);
+  }
 });
 
 // Live sends the area's song as the screen returns, also the one already playing: rsprox.net 1227 t258 (811), 1242 t113 (787).

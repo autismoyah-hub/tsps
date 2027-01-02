@@ -229,5 +229,5 @@ test("the claimed chest: its loot's lines and busy a tick after it opens, and ou
   assert.deepEqual(c.tile(), [1829, 3103]);
   await c.ticks(8);
   assertTrip(c, [1801, 9506], 3);
-  assert.deepEqual(sounds.mock.calls.filter(({ arguments: [id] }) => id === 8014), [], "a win's sound");
+  assert.equal(sounds.mock.calls.some(({ arguments: [id] }) => id === 8014), false, "a win's sound");
 });
