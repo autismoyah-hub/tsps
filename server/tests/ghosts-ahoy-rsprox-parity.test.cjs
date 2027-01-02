@@ -167,6 +167,7 @@ for (const box of [ASHES_BOX, KEY_BOX]) for (const full of [false, true]) {
       assert.equal(keys(g), 0);
     }
     g.player.onLogout();
+    if (full) assert.equal(keys(g), 0, "nor does a logout: the pack may be a lent one");
     const last = loggedIn(t, g, PlayerSave.fromPlayer(g.player));
     assert.equal(count(last, KEY), 1);
     last.player.onLogout();

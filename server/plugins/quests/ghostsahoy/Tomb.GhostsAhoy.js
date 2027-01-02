@@ -187,13 +187,20 @@ function giveOwedKey(player) {
   if (!settled) player.getInventory().adds(ids.BONE_KEY, 1);
 }
 
-/** A tick after the login, once every login hook has put the pack right (as OpenWindowItems). Inside an instance the pack may be a lent one. */
+/** The pack may be a lent one, which goes with the key in it: inside an instance, and where the exchange is refused for that. */
+function packIsOwn(player) {
+  const area = player.getPrivateArea(), place = { player, allow: true };
+  if (area && !area.countsAsMainWorld?.()) return false;
+  api.emitCustomEvent("grand-exchange:can-open", place);
+  return place.allow;
+}
+
+/** A tick after the login, once every login hook has put the pack right (as OpenWindowItems). */
 function login({ player }) {
   if (!owesKey(player)) return;
   owedSinceLogin.add(player);
   core.TaskManager.submit(new core.CountdownTask(player, 1, () => {
-    const area = player.getPrivateArea();
-    if (!player.isQueuedToLeave() && !player.isFinishingDeath() && (!area || area.countsAsMainWorld?.())) giveOwedKey(player);
+    if (!player.isQueuedToLeave() && !player.isFinishingDeath() && packIsOwn(player)) giveOwedKey(player);
   }));
 }
 
