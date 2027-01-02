@@ -201,7 +201,10 @@ const ATTR = {
 const OVERLAY_ATMOSPHERE_UID = (161 << 16) | 1;
 const FADE_OVERLAY = 174;
 const FADE_CYCLES = 50;
-/** Ticks from the fade out to the teleport, to the arena's, and to the fade back in. */
+/**
+ * Ticks from the fade out to the teleport, to the arena's, and to the fade back in. Live fades in once the client has
+ * built the map (map_build_complete), which this server is not told: +4 is the most frequent (11 of 20 lobby trips, +3 to +7).
+ */
 const MOVE_TICKS = 2;
 const ARENA_MOVE_TICKS = 3;
 const FADE_IN_TICKS = 4;
@@ -378,7 +381,7 @@ function fade(player, out) {
 /**
  * A trip. Live (normal worlds: rsprox.net 1227 t254, t329 and t1025, 1242 t109 and t372; rsprox.com
  * d53c688b24434f6e8f477502f0e8de91 t2553): out and busy, the minimap gone a tick later, the teleport
- * (`action`) at +2, or +3 into the arena, and the screen and the minimap back at +4. Busy ends with it,
+ * (`action`) at +2, or +3 into the arena, and the screen and the minimap mostly back at +4. Busy ends with it,
  * unless something else has set it meanwhile (a bank opened on the way), or the run's own lock goes on (the
  * arrival in the arena).
  */

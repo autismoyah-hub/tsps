@@ -81,11 +81,111 @@
             "worldActivity": "normal world 547",
             "qualifiesForTargetMode": true,
             "covered": [
+              "t2207-2213, down to the lobby: teleport +2, screen, minimap and busy back +4, fade closed +6.",
               "t2553-2559, the lobby stairs back up to (1795,3106): out and busy +0, minimap hidden +1, teleport +2, screen, minimap and busy back +4, fade closed +6."
+            ]
+          },
+          {
+            "id": "rsprox.com:7c529e18b1744143a8164121b6fd38dc",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-10",
+            "worldActivity": "normal world 515",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t1259-1265, down to the lobby: teleport +2, the screen back +4, as the client reports the map built or a tick later."
+            ]
+          },
+          {
+            "id": "rsprox.com:5cf2495e74c0457eb4f75c17825d697f",
+            "visibility": "public",
+            "revision": 241,
+            "captureDate": "2026-10-26",
+            "worldActivity": "normal world 405",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t12322-12328, down to the lobby: teleport +2, the screen back +4, as the client reports the map built or a tick later."
+            ]
+          },
+          {
+            "id": "rsprox.com:464c82fd0640467b905888cfb0ad4607",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-23",
+            "worldActivity": "normal world 313",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t587-594, down to the lobby: teleport +2, the screen back +5, as the client reports the map built or a tick later."
+            ]
+          },
+          {
+            "id": "rsprox.com:f767aa458f0b47af80738e5efb4eedd6",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-21",
+            "worldActivity": "normal world 466",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t8591-8598, down to the lobby: teleport +2, the screen back +5, as the client reports the map built or a tick later."
+            ]
+          },
+          {
+            "id": "rsprox.com:c06a1a71b8794d08818bb20dab9f65d9",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-14",
+            "worldActivity": "normal world 459",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t16585-16592, down to the lobby: teleport +2, the screen back +5, as the client reports the map built or a tick later."
+            ]
+          },
+          {
+            "id": "rsprox.com:58e60b10775d449282e4d79687389b9b",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-23",
+            "worldActivity": "normal world 504",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t14634-14642, down to the lobby: teleport +2, the screen back +6, as the client reports the map built or a tick later."
+            ]
+          },
+          {
+            "id": "rsprox.com:8b105f45c5924287a09411ccef9d1f0d",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-12",
+            "worldActivity": "normal world 346",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t7528-7536, down to the lobby: teleport +2, the screen back +6, as the client reports the map built or a tick later."
+            ]
+          },
+          {
+            "id": "rsprox.com:c01f812a6820446b8548e7fba08ddf07",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-13",
+            "worldActivity": "normal world 509",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t1627-1635, down to the lobby: teleport +2, the screen back +6, as the client reports the map built or a tick later."
+            ]
+          },
+          {
+            "id": "rsprox.com:c610ddfe5d614d4bb1d40b25b10f4007",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-16",
+            "worldActivity": "normal world 336",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "t5386-5395, down to the lobby: teleport +2, the screen back +7, as the client reports the map built or a tick later."
             ]
           }
         ],
-        "notes": "Trips and the tunnel's warning measured on main and here. The screen is back at +3 in two of the ten lobby trips read; ours always takes +4.",
+        "notes": "Trips and the tunnel's warning measured on main and here. Live fades in when the client has built the map, at +3 to +7 in the 20 lobby trips read and mostly at +4; ours always takes +4.",
         "uncovered": [
           "The fade stays open after the trip on main; that is a separate change.",
           "Busy while the tunnel's and Minimus's own menus are up is not sent.",
