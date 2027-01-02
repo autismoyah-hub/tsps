@@ -1,0 +1,117 @@
+{
+  "player": {
+    "Yes.": 588,
+    "Can you make another monkey talisman?": 592,
+    "I know.": 588,
+    "Hello?": 554,
+    "I'd like to speak with Awowogei, please.": 588,
+    "Who is the Captain of the Monkey Guard?": 554,
+    "I have come to seek audience with Awowogei. I am told I need your permission to do so.": 589,
+    "I am envoy from the monkeys of Karamja. I have come to propose an alliance.": 589,
+    "Greetings, Awowogei.": 588,
+    "I am an envoy from the monkeys of Karamja. We wish to propose an alliance.": 589,
+    "Awowogei, please consider my offer carefully.": 588,
+    "We offer strength in numbers and our island would serve as a northern platform for defence. All that we ask for in return is peace.": 590,
+    "How am I meant to free one of them?": 554,
+    "Very well. I will be back later, with one of the captives.": 588,
+    "Ook Ook!": 588,
+    "Ook!": 588,
+    "Ok!": 588,
+    "Err ... Ook?": 592,
+    "Hello there, little monkey.": 588,
+    "How would you like to get out of here?": 554,
+    "That's convenient. When would you like to leave?": 588,
+    "Erm ... to the happy, sunny jungle of Karamja...": 592,
+    "That's nice. Are you ready to go?": 588,
+    "No, I only have space for one.": 614,
+    "No!": 614,
+    "No!!": 614,
+    "Look, I already said no. If you want to come then jump into my backpack.": 589,
+    "I ... er ... I don't know! One minute I was asleep, and the next minute I was here surrounded by monkeys!": 589,
+    "Thank you.": 588,
+    "Yes, I have.": 588,
+    "What about the proposed alliance, Awowogei?": 588,
+    "What do you mean?": 588,
+    "Who was speaking? What was said?": 588,
+    "I would like to leave now.": 588,
+    "The what?": 554
+  },
+  "Zooknock": {
+    "Are you sure?": 554,
+    "Very well. Bring me the required materials again and I will prepare for you another one.": 589
+  },
+  "Elder Guard": {
+    "Grrr ... What do you want?": 554,
+    "Only the Captain of the Monkey Guard or those he authorises may enter this building. You will need his permission to enter.": 590,
+    "He goes by the name of Kruk.": 588,
+    "As you wish.": 588
+  },
+  "Garkor": {
+    "My my, Zooknock has outdone himself this time. You do look very much like a monkey you know.": 589,
+    "And by happy coincidence you appear to be just the right sort of monkey.": 589,
+    "I need you now to seek audience with Awowogei. Claim you are an envoy from the monkeys of Karamja and are seeking an alliance.": 590,
+    "You must win his trust if we are to succeed.": 588,
+    "Well done on winning Awowogei's trust. I overheard everything from here.": 589,
+    "However, your efforts may be in vain...": 588,
+    "Progress in the caves has been slow. Whilst you were in Ardougne, Bunkwicket and Waymottin overheard a slightly disturbing conversation.": 590,
+    "Listen closely whilst I narrate the details...": 588
+  },
+  "Kruk": {
+    "What brings you up here, monkey?": 554,
+    "That's right - you do. What business have you on our island?": 589,
+    "I see. Very well, you look genuine enough. Follow me.": 588
+  },
+  "Muruwoi": {
+    "I think he seems trustworthy, sir.": 588
+  },
+  "Uwogo": {
+    "I don't believe him, Awowogei. Never trust a northern monkey.": 589,
+    "Don't listen to him, Awowogei!": 571
+  },
+  "Awowogei": {
+    "Greetings, visitor. What brings you to my island?": 588,
+    "I see. Ours is a strong and mighty lineage of monkey, visitor. We clearly do not need your offer of an alliance.": 590,
+    "What is your opinion, Murowoi?": 554,
+    "I must admit, I have always regarded your kind as our inferior cousins, visitor.": 589,
+    "However, I am well aware that you may have a few things to offer.": 589,
+    "Be silent, Uwogo.": 614,
+    "I have heard your kind are exceptionally resourceful. I wish to put this reputation to the test.": 589,
+    "You must be well aware your kind are hunted and trapped almost everywhere.": 589,
+    "In particular you may have heard of such activities in a city known to the humans as Ardougne.": 589,
+    "There are several of your kind kept captive there. I challenge you to free one and return it to me.": 589,
+    "This is for you to decide, visitor.": 588,
+    "Have you brought with you a captive?": 554,
+    "Well done!": 567,
+    "You have shown yourself to be very resourceful. You have managed to complete an extremely long journey remarkably quickly.": 590,
+    "You are clearly well acquainted with the ways of this world. We will talk more on this later.": 589,
+    "In the meantime, feel free to remain as long as you like on my island.": 589,
+    "I must think upon it some more and discuss the matter with my advisers. We will contact you when we are ready.": 590
+  },
+  "Monkey minder": {
+    "Why do you monkeys keep trying to escape? Good thing I've caught you before you got away, you little scoundrel.": 590,
+    "Let's put you back in your cage where you belong...": 588,
+    "What??": 588,
+    "I must be imagining things ... monkeys can't talk.": 588,
+    "My word - what are you doing in there?": 588,
+    "Well, don't worry. We'll have you out of there shortly.": 588
+  },
+  "Monkey": {
+    "Hello there!": 554,
+    "Escape!? It's all I ever think about!": 588,
+    "Where will you be taking me?": 588,
+    "Wowee! I was born there you know!": 588,
+    "Yes. Actually, can I bring some of my friends?": 554,
+    "Pleeeeease?": 588,
+    "Pretty pleeeeease?": 588,
+    "Pretty please with a banana on top?": 588,
+    "Ook!": 588
+  },
+  "The monkey in your backpack...": {
+    "I'm tired!": 588,
+    "I'm hungry!": 588,
+    "*snore* ... Ook? Argh!! It's the Shaihakan!": 571,
+    "Oh, nothing - it was just a bad dream...": 592,
+    "Are we nearly there yet?": 554,
+    "In the jungle, the mighty jungle...": 567
+  }
+}

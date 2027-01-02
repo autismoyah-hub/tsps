@@ -323,6 +323,7 @@ module.exports = function registerMonkeyMadnessIQuest(api) {
   const BAMBOO_GATE_SOUND = 1684;
   const GATE_KRUK = NpcIdentifiers.KRUK; // 5257
   const GATE_LINE = "Open the gates! A monkey wishes to pass!";
+  const GATE_CHATHEAD = 614; // rsprox.com 317dacf489ae4a2db13f59e894d3a491 tick 7761, c083e0bca0444119b7e065a14d8b64d3 tick 8178
   // The shipyard's double gate: the west side of x 2945.
   const SHIPYARD_GATE_X = 2945;
   const SHIPYARD_GATE_CLOSED = [[2438, 2945, 3041, 0, 0], [2439, 2945, 3042, 0, 0]];
@@ -527,6 +528,7 @@ module.exports = function registerMonkeyMadnessIQuest(api) {
   const { journalLines } = require(`${DIRECTORY}/Journal.MonkeyMadnessI`);
   const progress = require(`${DIRECTORY}/Progress.MonkeyMadnessI`)(api, gnomeOf);
   const scenes = require(`${DIRECTORY}/Scenes.MonkeyMadnessI`)(api, { hangar: PUZZLE_LANDING });
+  require(`${DIRECTORY}/ChatHeads.MonkeyMadnessI`)(api);
   const common = require(`${DIRECTORY}/Common.MonkeyMadnessI`)(api, { stageOf, atollStage: STAGE_ATOLL, questComplete });
   const spell = require(`${DIRECTORY}/Spell.MonkeyMadnessI`)(api, common);
   const exchanges = require("./Greegrees.MonkeyMadnessI")(api, {
@@ -858,12 +860,17 @@ module.exports = function registerMonkeyMadnessIQuest(api) {
     return null;
   }
 
+  const KRUK_AUDIENCE = "chapter-3-talking-to-kruk";
+  /** The player's first words to him, which the Wiki only has in his other two talks (rsprox.com
+   * 317dacf489ae4a2db13f59e894d3a491 tick 8054, c083e0bca0444119b7e065a14d8b64d3 tick 8468). */
+  const KRUK_GREETING = Object.freeze({ player: "Hello?" });
+
   function selectKrukVariant({ npcId, player }) {
     if (!KRUK_IDS.has(npcId)) return null;
     if (flag(player, SIGIL_GIVEN_ATTRIBUTE)) return "chapter-3-talking-to-kruk-2";
     // The transcript answers the wrong monkey itself.
     if (stageOf(player) >= STAGE_CHAPTERS && flag(player, GARKOR_DISGUISED_ATTRIBUTE) && common.form(player)) {
-      return "chapter-3-talking-to-kruk";
+      return KRUK_AUDIENCE;
     }
     return "chapter-3-talking-to-kruk-early";
   }
@@ -1545,7 +1552,6 @@ module.exports = function registerMonkeyMadnessIQuest(api) {
   /** The pen placement, once the capture conversation is over: the diary task as before, if the cage took. */
   function placeInCage(player, from) {
     player.setAttribute(MINDER_CAGE_FROM_ATTRIBUTE, null);
-    player.performAnimation(new Animation(NO_ANIMATION));
     scenes.travel(player, ZOO_PEN, { fadeInTicks: 1, landed: () => {
       player.setAttribute(MONKEY_CAPTURED_ATTRIBUTE, true);
       if (!wasPutInZooCage(player, from)) return;
@@ -1622,6 +1628,7 @@ module.exports = function registerMonkeyMadnessIQuest(api) {
       if (!hasItem(player, MONKEY_ITEM)) return;
       player.getInventory().deleteNumber(MONKEY_ITEM, 1);
       player.setAttribute(MONKEY_DELIVERED_ATTRIBUTE, true);
+      common.sound(player, OOKS_SOUND); // rsprox.com 317dacf489ae4a2db13f59e894d3a491 tick 8193, c083e0bca0444119b7e065a14d8b64d3 tick 8609
     } },
   ];
 
@@ -1644,7 +1651,12 @@ module.exports = function registerMonkeyMadnessIQuest(api) {
     const { player, text } = event;
     const from = player.getAttribute(MINDER_CAGE_FROM_ATTRIBUTE);
     if (text.startsWith(MINDER_INTRODUCED_LINE)) player.setAttribute(MINDER_TALKED_ATTRIBUTE, true);
-    if (text === MINDER_LAST_LINE && from) progress.afterLine(event, () => placeInCage(player, from));
+    if (text === MINDER_LAST_LINE && from) {
+      // He shakes his head as the line opens: rsprox.com 317dacf489ae4a2db13f59e894d3a491 tick 7254 and
+      // c083e0bca0444119b7e065a14d8b64d3 tick 7662.
+      event.before = () => event.npc?.performAnimation?.(new Animation(NO_ANIMATION));
+      progress.afterLine(event, () => placeInCage(player, from));
+    }
     if (!text.startsWith("Well, don't worry. We'll have you out of there") || !isCaged(player)) return;
     event.pauseTicks = ZOO_RELEASE_TICKS;
     progress.afterLine(event, () => {
@@ -1946,7 +1958,7 @@ module.exports = function registerMonkeyMadnessIQuest(api) {
       jail.knockOut(player);
       return;
     }
-    const through = () => TaskManager.submit(new CountdownTask(player, 1, () => {
+    const through = () => {
       const up = player.getLocation().getY() < BAMBOO_GATE_Y;
       common.openDoor("bamboo-gate", BAMBOO_GATE_CLOSED, BAMBOO_GATE_OPEN, BAMBOO_GATE_TICKS);
       common.sound(player, BAMBOO_GATE_SOUND);
@@ -1954,14 +1966,17 @@ module.exports = function registerMonkeyMadnessIQuest(api) {
       const rows = [BAMBOO_GATE_Y - step, BAMBOO_GATE_Y, BAMBOO_GATE_Y + step].map(y => [BAMBOO_GATE_X, y]);
       const at = player.getLocation();
       common.walkHeld(player, at.getX() === BAMBOO_GATE_X ? rows.slice(1) : rows);
-    }));
+    };
     // After the quest's sequel a human passes without Kruk's word for a monkey.
-    if (!common.form(player)) return through();
+    if (!common.form(player)) {
+      TaskManager.submit(new CountdownTask(player, 1, through));
+      return;
+    }
     player.getDialogueManager().startDialogues(new DialogueChainBuilder()
-      .add(new NpcDialogue(0, GATE_KRUK, GATE_LINE))
+      .add(new NpcDialogue(0, GATE_KRUK, GATE_LINE, undefined, GATE_CHATHEAD))
       .add(new ActionDialogue(1, { execute: () => {
         player.getPacketSender().sendInterfaceRemoval();
-        through();
+        through(); // On the tick the chatbox closes: rsprox.com 317dacf489ae4a2db13f59e894d3a491 tick 7767, c083e0bca0444119b7e065a14d8b64d3 tick 8183.
       } })));
   }
 
@@ -2128,6 +2143,12 @@ module.exports = function registerMonkeyMadnessIQuest(api) {
       return true;
     }
 
+    if (selectKrukVariant(event) === KRUK_AUDIENCE) {
+      event.handled = true;
+      startTranscript(api, player, npcId, PAGE, KRUK_AUDIENCE, (steps) => [KRUK_GREETING, ...steps], event.npc);
+      return true;
+    }
+
     if (MONKEY_MINDER_IDS.has(npcId)) {
       // Any Minder talk starts from a clean slate: a capture abandoned before its last line leaves no pending placement.
       player.setAttribute(MINDER_CAGE_FROM_ATTRIBUTE, null);
@@ -2137,7 +2158,7 @@ module.exports = function registerMonkeyMadnessIQuest(api) {
         // The captured flag is set when the player is placed in the pen (placeInCage), so an abandoned capture can be retried.
         // The cage comes after the Minder's last line (handleMinderCageLine), not before his speech.
         player.setAttribute(MINDER_CAGE_FROM_ATTRIBUTE, player.getLocation());
-        startTranscript(api, player, npcId, PAGE, "chapter-3-getting-captured-by-the-monkey-minder");
+        startTranscript(api, player, npcId, PAGE, "chapter-3-getting-captured-by-the-monkey-minder", undefined, event.npc);
         return true;
       }
       if (!monkeyForm(player) && isCaged(player)) {
