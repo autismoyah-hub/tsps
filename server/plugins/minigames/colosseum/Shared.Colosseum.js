@@ -204,7 +204,7 @@ const FADE_OVERLAY = 174;
 const FADE_CYCLES = 50;
 /**
  * Ticks from the fade out to the teleport, to the arena's, and to the fade back in. Live fades in once the client has
- * built the map (map_build_complete), which this server is not told: +4 is the most frequent (11 of 20 lobby trips, +3 to +7).
+ * built the map (map_build_complete), which this server is not told: +4 is the most frequent (15 of 29 lobby trips, +3 to +7).
  */
 const MOVE_TICKS = 2;
 const ARENA_MOVE_TICKS = 3;
