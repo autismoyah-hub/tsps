@@ -17,6 +17,7 @@ function createCeremony(api, state, common, { STAGE, VARBIT, JARS, pyramid, pass
   const { Location, Item, NpcIdentifiers, ItemOnGroundManager, Graphic } = api.core;
   const { CAMERA_RATES, holdSceneClicks } = require("../QuestScenes");
   const Scenes = pyramid.Scenes;
+  const hold = require("./CeremonyHold.IcthlarinsLittleHelper").createCeremonyHold(api, Scenes);
 
   const NPC = Object.freeze({
     HIGH_PRIEST: 11649, // ics_little_hipriest_ceremony (multi: 11602 noop, 11603 op)
@@ -35,6 +36,8 @@ function createCeremony(api, state, common, { STAGE, VARBIT, JARS, pyramid, pass
     { id: NPC.PRIEST, tile: [3303, 9195], face: [3304, 9195], role: "victim" },
   ];
   const WANDERER_TILE = [3308, 9197]; // t3120
+  const PLAYER_TILE = [3306, 9197]; // where the walk in ends (rsprox.com 594ee603 t2177)
+  const VICTIM_TILE = [3303, 9195];
   const ICTHLARIN_TILE = [3274, 9171]; // t3307
   const LAST_FLASHBACK_AT = [3282, 9171, 0]; // t3307
   const WATER = 6605; // icthalarins_waters_edge
@@ -165,59 +168,91 @@ function createCeremony(api, state, common, { STAGE, VARBIT, JARS, pyramid, pass
   }
 
   /** The eastern door at 19 (the cutscene) and 24 (the last flashback). */
-  const playing = new WeakSet();
   /** A scene a logout broke can start again (Pyramid puts the stage back to 19). */
-  function sceneLeft({ player }) { playing.delete(player); inLastFlashback.delete(player); }
+  function sceneLeft({ player }) { hold.release(player, { left: true }); inLastFlashback.delete(player); }
 
   function eastDoor(request) {
     const { player } = request;
     if (pyramid.inFlashback(player)) return;
     if (request.stage === STAGE.WARN_CEREMONY) {
-      // Through the door (t3108: its opens/closes and scrape), then the scene in the room (t3111).
+      // Through the door (t2174: its opens/closes and scrape), then the scene in the room two ticks on (t2176).
+      // A second click before it begins would walk the player out again.
       request.handled = true;
+      if (!pyramid.startPending(player, 0)) return;
       pyramid.stepThrough(player, request.object, pyramid.EAST_DOOR);
-      pyramid.steps(player)(3, () => ceremonyScene(player));
+      pyramid.steps(player)(2, () => ceremonyScene(player));
     } else if (request.stage === STAGE.CEREMONY || request.stage === STAGE.DEVOURER) {
       // A second click while the scene plays does nothing; a scene a logout broke starts again.
       request.handled = true;
-      if (!playing.has(player)) ceremonyScene(player);
+      if (!hold.has(player)) ceremonyScene(player);
     } else if (request.stage === STAGE.ICTHLARIN_NEXT) {
       request.handled = true;
       lastFlashback(player);
     }
   }
 
-  /** The cutscene (t3111-t3149): cinematic on, the camera on the room, the variant's lines at the player's pace. */
+  /**
+   * The cutscene (rsprox.com 594ee603 t2176-2229): cinematic on, the camera on the room, the walk in from the door a
+   * tile a tick whatever the run setting, and two ticks on the variant's lines at the player's pace.
+   */
   function ceremonyScene(player) {
     // Only in the room's copy: a player who left in the door's wait (a teleport, a respawn) gets no scene.
     if (!pyramid.inPyramid(player)) return;
-    playing.add(player);
     state.setStage(player, STAGE.CEREMONY);
     state.setStage(player, STAGE.DEVOURER);
-    Scenes.controls(player, true, true);
-    Scenes.hideTabs(player);
-    Scenes.camera(player, [3297, 9191, 520], [3310, 9197, 320], CAMERA_RATES);
+    hold.take(player);
+    pyramid.eastDoorLoc(player, pyramid.LOC.EAST_DOOR_SHUT);
+    walkIn(player);
+    pyramid.steps(player)(1, () => walkIn(player));
     pyramid.steps(player)(2, () => common.play(player, NPC.HIGH_PRIEST, "the-devourer-revealed-opening-the-door-to-the-eastern-chamber"));
+  }
+
+  /** A tile further in from the door, up to where the player stands through the scene (t2176, t2177). */
+  function walkIn(player) {
+    const here = Scenes.toSource(player);
+    if (here.getX() === PLAYER_TILE[0] && here.getY() > PLAYER_TILE[1]) player.getMovementQueue().stepWhileHeld(0, -1);
+  }
+
+  /** An empty box for a tick, then the next line (t2191, t2223). */
+  function blankTick(player, event) {
+    if (!hold.has(player)) return;
+    event.wait = (resume) => {
+      hold.pause(player);
+      pyramid.steps(player)(1, resume);
+    };
   }
 
   function wandererArrives(player) {
     const scene = Scenes.get(player);
     const cast = roles.get(player);
     if (!scene || !cast) return;
-    cast.wanderer = Scenes.actor(scene, NPC.WANDERER, [...WANDERER_TILE, 0], [3307, 9196]);
+    cast.wanderer = Scenes.actor(scene, NPC.WANDERER, [...WANDERER_TILE, 0], [3306, 9195]);
     cast.wanderer?.performGraphic?.(new Graphic(common.SPOTANIM.abyssal_demon_teleport));
     common.sfx(player, "quick_teleport");
   }
 
-  /** Lines that move the scene (t3130 Amascut, t3136 the priest, t3145 she leaves). */
+  /** Lines that move the scene (t2201 Amascut, t2213 the priest, t2224 she leaves), and who turns to whom on them. */
   const SCENE_LINES = {
+    "Ah there you are. Do you have the holy symbol?": (player, cast) => faces(cast.highPriest, PLAYER_TILE),
+    "What the...": (player, cast) => faces(cast.highPriest, WANDERER_TILE),
+    "You have done well, adventurer. All my brother's dogs in one place, with no one around to save them.": (player, cast) => {
+      faces(player, WANDERER_TILE);
+      faces(cast.wanderer, PLAYER_TILE);
+    },
     "Adventurer, kill these pathetic priests.": (player, cast) => cast.wanderer?.setNpcTransformationId(NPC.DEVOURER),
-    "You! Priest of the dog lord. You are now mine. Kill your brethren!": (player, cast) => cast.victim?.setNpcTransformationId(NPC.POSSESSING),
+    "You! Priest of the dog lord. You are now mine. Kill your brethren!": (player, cast) => {
+      cast.victim?.setNpcTransformationId(NPC.POSSESSING);
+      faces(cast.victim, WANDERER_TILE);
+      faces(cast.wanderer, VICTIM_TILE);
+    },
     "Protect us, adventurer! We must complete the ceremony!": (player, cast) => {
+      faces(cast.highPriest, [3305, 9195]);
       if (cast.wanderer) Scenes.removeActor(Scenes.get(player), cast.wanderer);
       cast.wanderer = null;
     },
   };
+
+  function faces(mobile, tile) { if (mobile) Scenes.face(mobile, tile); }
 
   function sceneLine(request) {
     const cast = roles.get(request.player);
@@ -234,24 +269,30 @@ function createCeremony(api, state, common, { STAGE, VARBIT, JARS, pyramid, pass
     common.sfx(player, "quick_teleport", 20);
   }
 
-  /** The cutscene's end (t3148-t3149): stage 22, the possessed priest, controls back. */
+  /** The cutscene's end: stage 22 and the possessed priest (t2228), everything back a tick on (t2229), then his attack (t2230). */
   function sceneEnds(player) {
-    playing.delete(player);
     if (stage(player) !== STAGE.DEVOURER) return;
     state.setStage(player, STAGE.POSSESSED);
     const scene = Scenes.get(player);
     const cast = roles.get(player);
     if (scene && cast?.victim) {
       Scenes.removeActor(scene, cast.victim);
-      cast.victim = Scenes.actor(scene, NPC.POSSESSED, [3303, 9195, 0], [3304, 9195]);
-      if (cast.victim) {
-        cast.victim.__icthlarinOwner = player;
-        cast.victim.getCombat?.().attack?.(player);
-      }
+      cast.victim = Scenes.actor(scene, NPC.POSSESSED, [...VICTIM_TILE, 0], WANDERER_TILE);
+      if (cast.victim) cast.victim.__icthlarinOwner = player;
     }
-    Scenes.controls(player, false);
-    Scenes.restoreTabs(player);
-    player.getPacketSender().sendCameraReset();
+    if (hold.has(player)) hold.blank(player);
+    const later = pyramid.steps(player), priest = cast?.victim;
+    later(1, () => {
+      hold.release(player);
+      pyramid.eastDoorLoc(player, pyramid.LOC.EAST_DOOR_ESCAPE);
+    });
+    later(2, () => { if (priest?.isRegistered?.()) priest.getCombat?.().attack?.(player); });
+  }
+
+  /** The way out is an ordinary door again as the priest falls (t2261, two ticks before stage 23). */
+  function priestFalls({ npc }) {
+    const player = npc?.__icthlarinOwner;
+    if (player && npc.getId() === NPC.POSSESSED && pyramid.inPyramid(player)) pyramid.eastDoorLoc(player, pyramid.LOC.EAST_DOOR);
   }
 
   /** The possessed priest's death (t3217): stage 23 and the jar's potion (Wiki, Possessed Priest). */
@@ -286,7 +327,7 @@ function createCeremony(api, state, common, { STAGE, VARBIT, JARS, pyramid, pass
 
   /** Only the scenes' own lines end them (both hold the player), so no other click closes one. */
   const inLastFlashback = new WeakSet();
-  holdSceneClicks(api, (player) => playing.has(player) || inLastFlashback.has(player));
+  holdSceneClicks(api, (player) => hold.has(player) || inLastFlashback.has(player));
 
   function lastFlashback(player) {
     if (!pyramid.startPending(player, 3)) return;
@@ -363,8 +404,8 @@ function createCeremony(api, state, common, { STAGE, VARBIT, JARS, pyramid, pass
     const { player, stepId } = event;
     switch (stepId) {
       case "v-TFI2": event.handled = true; makeSalt(player); return;
-      case "juxFZi": event.handled = true; wandererArrives(player); return;
-      case "KGKUnx": event.handled = true; devourerLeaves(player); return;
+      case "juxFZi": event.handled = true; wandererArrives(player); blankTick(player, event); return;
+      case "KGKUnx": event.handled = true; devourerLeaves(player); blankTick(player, event); return;
       case "zMjQK_": event.handled = true; sceneEnds(player); return;
       case "UAAgOr": event.handled = true; lastFlashbackEnds(player, event); return;
       default:
@@ -373,7 +414,7 @@ function createCeremony(api, state, common, { STAGE, VARBIT, JARS, pyramid, pass
 
   return {
     collectWater, bucketOnWater, useSuntrap, saltwaterOnSuntrap, sceneLeft, emptyBucket, ceremonySetup, eastDoor, sceneLine,
-    priestDied, priestDrops, finish, clearQuestItems, handleAction, WATER, SUNTRAP, NPC,
+    priestDied, priestFalls, priestDrops, finish, clearQuestItems, handleAction, WATER, SUNTRAP, NPC,
   };
 }
 

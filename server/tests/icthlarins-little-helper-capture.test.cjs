@@ -764,6 +764,194 @@ test('the ceremony scene: cutscene on, the Wanderer turns Amascut and possesses 
   assert.ok(potion, 'Apmeken\'s jar: an attack potion(4) (Wiki; t3223)');
 });
 
+/** The client's fields the ceremony holds, [varbit or varp, held, free] (rsprox.com 594ee603 t2176, t2229). */
+const HELD_VARBITS = [[542, 1, 0], [6719, 2, 0], [12139, 1, 0], [4606, 3, 0], [18141, 1, 0], [12393, 1, 0]];
+const HELD_VARPS = [[5589, 25, 0], [5588, 1, 0]];
+const heldNow = (f) => { const out = f.p.getPacketSender(); return [...HELD_VARBITS.map(([id]) => out.getVarbit(id)), ...HELD_VARPS.map(([id]) => out.getVarp(id))]; };
+const HELD = [...HELD_VARBITS, ...HELD_VARPS].map((row) => row[1]), FREE = [...HELD_VARBITS, ...HELD_VARPS].map((row) => row[2]);
+const following = (f) => f.p.getPacketSender().getCameraState().mode === 'follow';
+const eastDoorId = (f) => { const [x, y] = tileIn(f, 3306, 9199); return core.MapObjects.getType(new core.Location(x, y, 0), 0, f.p.getPrivateArea())?.getId(); };
+function letGo(f, where) {
+  assert.deepEqual(heldNow(f), FREE, where);
+  assert.ok(following(f), where + ': the camera');
+  assert.equal(f.p.getMovementQueue().isMovementBlocked(), false, where + ': the hold');
+  assert.equal(f.p.getPacketSender().getChatboxGroupId(), -1, where + ': no box');
+}
+/** At the eastern door in stage 19, clicked. */
+async function atCeremony(t, { run = false, online = false } = {}) {
+  const f = fixture(t, [3294, 2779, 0], online);
+  f.give(I().HOLY_SYMBOL_3);
+  await enterPyramid(f, 19, { [VARBIT.PRIESTS]: 1 });
+  f.p.setRunning(run);
+  place(f, 3306, 9200);
+  await clickIn(f, 44060, 3306, 9199);
+  return f;
+}
+/** Reads each line for a tick, up to the last one's Continue (t2227). */
+async function toLastLine(f) {
+  for (let i = 0; i < 90; i++) {
+    const line = f.read();
+    if (line?.[2] === 'Protect us, adventurer! We must complete the ceremony!') return;
+    if (line && line[0] !== 'other') await f.cont();
+    f.step();
+  }
+  assert.fail('the last line never came');
+}
+
+for (const run of [false, true]) {
+  test('the ceremony scene keeps the recorded ticks from the door to its release, run ' + (run ? 'on' : 'off') + ' (rsprox.com 594ee603 t2174-2230)', async (t) => {
+    const f = await atCeremony(t, { run });
+    const out = f.p.getPacketSender(), shakes = [], unlocks = [];
+    for (const [name, list] of [['sendCameraShake', shakes], ['sendCameraUnlock', unlocks]]) {
+      const original = out[name].bind(out);
+      t.mock.method(out, name, (...args) => { list.push(args); return original(...args); });
+    }
+    until(f, () => sourceOf(f)[1] === 9199);
+    assert.deepEqual(sourceOf(f), [3306, 9199, 0], 't2175');
+    assert.deepEqual(heldNow(f), FREE, 'not held on the door tile');
+    const from = f.tick() + 1;
+    f.step();
+    assert.deepEqual(sourceOf(f), [3306, 9198, 0], 't2176');
+    assert.equal(stage(f), 21);
+    assert.deepEqual(heldNow(f), HELD);
+    assert.equal(eastDoorId(f), 44061);
+    assert.deepEqual(shakes.map((args) => args.slice(0, 2)), [0, 1, 2, 3, 4].map((axis) => [axis, 0]));
+    const [cx, cy] = tileIn(f, 3297, 9191), [lx, ly] = tileIn(f, 3310, 9197);
+    assert.deepEqual(f.since(from).filter((e) => e[1].startsWith('sendCamera')).map((e) => e.slice(1, 5)), [['sendCameraMoveTo', cx, cy, 520], ['sendCameraLookAt', lx, ly, 320]]);
+    assert.equal(out.getChatboxGroupId(), 229, 'the empty box');
+    await f.cont();
+    f.step();
+    assert.deepEqual(sourceOf(f), [3306, 9197, 0], 't2177');
+    assert.equal(out.getChatboxGroupId(), 229, 'no Continue on it');
+    f.step();
+    assert.equal(f.read()[2], 'Ah there you are. Do you have the holy symbol?', 't2178');
+    const highPriest = ceremonyNpcs(f).find((npc) => npc.getId() === 11649);
+    const looks = (mobile) => { const at = f.p.getArea().toSource(mobile.getPositionToFace()); return [at.getX(), at.getY()]; };
+    assert.deepEqual(looks(highPriest), [3306, 9197]);
+    while (f.read()?.[2] !== 'But the wanderer is coming!') { await f.cont(); f.step(); }
+    await f.cont();
+    const wanderer = ceremonyNpcs(f).find((npc) => npc.getId() === 11590);
+    assert.ok(wanderer, 't2191');
+    assert.equal(out.getChatboxGroupId(), 229, 'an empty box as she arrives');
+    f.step();
+    assert.equal(f.read()[2], 'What the...', 't2192');
+    assert.deepEqual(looks(highPriest), [3308, 9197]);
+    await f.cont(); f.step();
+    assert.deepEqual([looks(f.p), looks(wanderer)], [[3308, 9197], [3306, 9197]], 't2195');
+    await toLastLine(f);
+    assert.deepEqual(looks(highPriest), [3305, 9195], 't2224');
+    assert.deepEqual(sourceOf(f), [3306, 9197, 0]);
+    await f.cont();
+    assert.equal(stage(f), 22, 't2228');
+    assert.equal(out.getChatboxGroupId(), 229);
+    assert.deepEqual(heldNow(f), HELD, 'held for another tick');
+    const priest = ceremonyNpcs(f).find((npc) => npc.getId() === 4210);
+    assert.deepEqual(looks(priest), [3308, 9197]);
+    f.step();
+    letGo(f, 't2229');
+    assert.deepEqual(unlocks, [[false]]);
+    assert.equal(eastDoorId(f), 44062);
+    assert.ok(priest.getCombat().getTarget() !== f.p, 'he waits a tick');
+    f.step();
+    assert.ok(priest.getCombat().getTarget() === f.p, 't2230');
+    PM.emitNpcDeathAnimation({ npc: priest, npcId: 4210, location: priest.getLocation() });
+    assert.equal(eastDoorId(f), 44060, 't2261');
+    assert.equal(stage(f), 22, 'stage 23 comes with the drops (t2263)');
+  });
+}
+
+test('the ceremony: a second click on the eastern door, in the same tick or the next, leaves one scene and the player in the room', async (t) => {
+  for (const wait of [0, 1]) {
+    const f = await atCeremony(t);
+    f.step(wait);
+    await clickIn(f, 44060, 3306, 9199);
+    f.step(5);
+    assert.deepEqual(sourceOf(f), [3306, 9197, 0], 'after ' + wait);
+    assert.equal(f.log.filter((e) => e[1] === 'sendCameraMoveTo').length, 1);
+    await toLastLine(f); await f.cont(); f.step();
+    letGo(f, 'after ' + wait);
+    assert.equal(stage(f), 22);
+  }
+});
+
+test('the ceremony\'s release leaves every newer write alone: camera, minimap, busy, each view field, a cutscene, a hold', async (t) => {
+  const packed = (out, id, value) => {
+    const { baseVar, startBit, endBit } = core.CacheDefinitions.getVarbit(id);
+    const mask = ((2 ** (endBit - startBit + 1)) - 1) << startBit;
+    out.sendConfig(baseVar, (out.getVarp(baseVar) & ~mask) | (value << startBit));
+  };
+  const same = (id, value) => (f) => assert.equal(f.p.getPacketSender().getVarbit(id), value);
+  const NEWER = {
+    'a camera move': [(f, out) => out.sendCameraMoveTo(3298, 9192, 400), (f) => assert.equal(following(f), false)],
+    'a camera look': [(f, out) => out.sendCameraLookAt(3309, 9196, 300), (f) => assert.equal(following(f), false)],
+    'a camera target': [(f, out) => out.sendCameraTarget({ player: f.p.getIndex() }), (f) => assert.equal(f.p.getPacketSender().getCameraState().mode, 'target')],
+    'the same minimap value': [(f, out) => out.sendVarbit(6719, 2), same(6719, 2)],
+    'the same minimap value, packed': [(f, out) => packed(out, 6719, 2), same(6719, 2)],
+    'the same busy value': [(f, out) => out.sendVarbit(12393, 1), same(12393, 1)],
+    'another field of view': [(f, out) => out.sendVarbit(4606, 1), same(4606, 1)],
+    'another field of view, packed': [(f, out) => packed(out, 4606, 1), same(4606, 1)],
+    'another area sound': [(f, out) => out.sendConfig(5589, 56), (f) => assert.equal(f.p.getPacketSender().getVarp(5589), 56)],
+    'a movement hold': [(f) => f.p.getMovementQueue().setBlockMovement(true), (f) => assert.equal(f.p.getMovementQueue().isMovementBlocked(), true)],
+  };
+  for (const [name, [write, keeps]] of Object.entries(NEWER)) {
+    const f = await atCeremony(t);
+    await toLastLine(f);
+    write(f, f.p.getPacketSender());
+    await f.cont(); f.step();
+    keeps(f);
+    // The rest still goes back.
+    for (const [id, , free] of HELD_VARBITS) if (!name.includes('minimap') || id !== 6719) {
+      if ((name.includes('busy') && id === 12393) || (name.includes('field of view') && id === 4606)) continue;
+      assert.equal(f.p.getPacketSender().getVarbit(id), free, name + ': ' + id);
+    }
+  }
+  // Another cutscene that took over with the very same values.
+  const { createQuestScenes } = require('../plugins/quests/QuestScenes');
+  const f = await atCeremony(t);
+  await toLastLine(f);
+  createQuestScenes(core.PluginManager?.getApi?.() ?? { core, emitCustomEvent: PM.emitCustomEvent.bind(PM) }).hideTabs(f.p);
+  f.p.getPacketSender().sendVarbit(4606, 3).sendVarbit(18141, 1);
+  await f.cont(); f.step();
+  for (const [id, value] of [[542, 1], [4606, 3], [18141, 1]]) assert.equal(f.p.getPacketSender().getVarbit(id), value);
+});
+
+test('the ceremony cut short at any tick by a teleport, a real death or a real logout lets go of everything, and plays again', async (t) => {
+  const EXITS = {
+    'moved away': (f) => f.p.moveTo(new core.Location(3222, 3218, 0)),
+    'a death': (f) => { f.p.setHitpoints(0); f.p.appendDeath(); f.step(12); },
+    'a logout': (f) => f.p.onLogout(),
+  };
+  for (const [name, exit] of Object.entries(EXITS)) {
+    for (const ticks of [1, 2, 3, 4, 5, 9, 16, 30, 'last', 'released']) {
+      const f = await atCeremony(t);
+      if (typeof ticks === 'number') for (let i = 0; i < ticks; i++) { if (f.read() && f.read()[0] !== 'other') await f.cont(); f.step(); }
+      else { await toLastLine(f); await f.cont(); if (ticks === 'released') f.step(); }
+      exit(f);
+      f.step(4);
+      const where = name + ' at ' + ticks;
+      assert.equal(stage(f), 19, where);
+      letGo(f, where);
+      assert.equal(ceremonyNpcs(f).length, 0, where);
+      assert.equal(f.has(I().HOLY_SYMBOL_3), 1, where);
+      assert.equal(f.p.hasFlag('movement:ignore-clipping'), false, where);
+    }
+  }
+});
+
+test('the possessed priest alive: the way out (44062) is a door, and back in the priest is still there', async (t) => {
+  const f = await atCeremony(t);
+  await toLastLine(f); await f.cont(); f.step(2);
+  place(f, 3306, 9198);
+  await clickIn(f, 44062, 3306, 9199);
+  f.step(4);
+  assert.deepEqual(sourceOf(f), [3306, 9200, 0]);
+  await clickIn(f, 44062, 3306, 9199);
+  f.step(4);
+  assert.deepEqual(sourceOf(f), [3306, 9199, 0]);
+  assert.equal(stage(f), 22);
+  assert.equal(ceremonyNpcs(f).filter((npc) => npc.getId() === 4210).length, 1);
+});
+
 test('the thanks (24 on "We have a few things to finish here..."), Icthlarin\'s flashback (25), the trinket completes it once (t3226-t3378)', async (t) => {
   const f = fixture(t, [3294, 2779, 0]);
   f.give(I().HOLY_SYMBOL_3);

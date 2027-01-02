@@ -90,7 +90,7 @@ module.exports = function registerIcthlarinsLittleHelperQuest(api) {
       case pyramid.LOC.LADDER: return pyramid.ladder(event);
       case pyramid.LOC.PIT_SOUTH: case pyramid.LOC.PIT_NORTH: return pyramid.pit(event);
       case pyramid.LOC.WEST_DOOR: return pyramid.westDoor(event);
-      case pyramid.LOC.EAST_DOOR: return pyramid.eastDoor(event);
+      case pyramid.LOC.EAST_DOOR: case pyramid.LOC.EAST_DOOR_ESCAPE: return pyramid.eastDoor(event);
       case pyramid.LOC.SARCOPHAGUS: return pyramid.sarcophagus(event);
       case start.ENTRANCE_ROCK: return start.enterRock(event);
       case start.TENT_FLAP: return start.tentFlap(event);
@@ -111,10 +111,10 @@ module.exports = function registerIcthlarinsLittleHelperQuest(api) {
     else if (event.objectId === ceremony.WATER && ceremony.bucketOnWater(event)) event.handled = true;
   }
 
-  /** The Doors plugin claims 44059/44060 as ordinary doors; the quest owns them inside its copy. */
+  /** The Doors plugin claims 44059, 44060 and 44062 as ordinary doors; the quest owns them inside its copy. */
   function doorToggle(request) {
     if (request.handled || !pyramid.inPyramid(request.player)) return;
-    if (request.objectId !== pyramid.LOC.WEST_DOOR && request.objectId !== pyramid.LOC.EAST_DOOR) return;
+    if (![pyramid.LOC.WEST_DOOR, pyramid.LOC.EAST_DOOR, pyramid.LOC.EAST_DOOR_ESCAPE].includes(request.objectId)) return;
     const event = { ...request, object: request.object, handled: false };
     if (objectClicked(event) === true) request.handled = true;
   }
@@ -170,6 +170,7 @@ module.exports = function registerIcthlarinsLittleHelperQuest(api) {
   api.onInterfaceActionButton(puzzle.tileButtons, puzzle.tileClicked);
   api.onInterfaceActionButton(puzzle.resetButton, puzzle.resetClicked);
   api.onNpcDeath(npcDied);
+  api.onNpcDeathAnimation(ceremony.priestFalls);
   api.onCustomEvent("npc-drops:roll", ceremony.priestDrops);
   api.onPlayerDeath(pyramid.died);
   api.onPlayerLogin(login);

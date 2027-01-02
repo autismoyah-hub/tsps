@@ -26,7 +26,7 @@ function createPyramid(api, state, common, { STAGE, VARBIT, JARS }) {
   const crushers = require("../QuestWallCrushers").createWallCrushers(api);
 
   const RECOVERY_ATTRIBUTE = "icthlarins-little-helper:pyramid-exit";
-  const Scenes = createQuestScenes(api, { onEnd: sceneEnded, recoveryAttribute: RECOVERY_ATTRIBUTE });
+  const Scenes = createQuestScenes(api, { onEnd: sceneEnded, recoveryAttribute: RECOVERY_ATTRIBUTE, ownHold: true });
 
   // ---------------------------------------------------------------------------
   // The map (source tiles)
@@ -61,6 +61,8 @@ function createPyramid(api, state, common, { STAGE, VARBIT, JARS }) {
     PIT_NORTH: 6633, // ics_little_pit_from: from the north, jumps south
     WEST_DOOR: 44059, // icthalarins_ancient_temple_door_1
     EAST_DOOR: 44060, // icthalarins_ancient_temple_door_2
+    EAST_DOOR_SHUT: 44061, // icthalarins_ancient_temple_door_noop: through the ceremony scene
+    EAST_DOOR_ESCAPE: 44062, // icthalarins_ancient_temple_door_escape: while the possessed priest lives
     SARCOPHAGUS: 44600, // ics_sarcophigi_door_2
     TABLE: 6631, // the jar table (Wiki transcript: "hide the symbol under the table")
   });
@@ -572,6 +574,16 @@ function createPyramid(api, state, common, { STAGE, VARBIT, JARS }) {
     });
   }
 
+  /** The eastern door in another form (rsprox.com 594ee603 t2176, t2229, t2261); the copy's own gives way to it. */
+  function eastDoorLoc(player, id) {
+    const scene = Scenes.get(player);
+    if (!scene) return;
+    const [x, y] = EAST_DOOR;
+    const own = scene.area?.getTemplateObject?.(Scenes.tileFor(scene, [x, y, 0]), 0);
+    if (own && own.getId() !== id) api.core.ObjectManager.deregister(own, false);
+    Scenes.loc(scene, { id, x, y, type: 0, face: 1 });
+  }
+
   let puzzle = null;
   function setPuzzle(p) { puzzle = p; }
 
@@ -808,7 +820,7 @@ function createPyramid(api, state, common, { STAGE, VARBIT, JARS }) {
     LOC, Scenes, build, inPyramid, inFlashback, visit, syncJarTable, enterFlashback, leaveFlashback, toTown,
     pyramidDoor, catOpensDoor, ladder, leaveFlashbackEarly, pit, westDoor, eastDoor, jarClicked, apparitionDied,
     sarcophagus, symbolOnSarcophagus, symbolOnTable, dropJar, died, logout, moved, setPuzzle, setCeremonySetup, onlyLines,
-    restorePresent, stepThrough, startPending, steps, inBounds, EXIT, ENTRY, SOUTH_OF_PIT, EAST_ROOM, EAST_DOOR,
+    restorePresent, stepThrough, eastDoorLoc, startPending, steps, inBounds, EXIT, ENTRY, SOUTH_OF_PIT, EAST_ROOM, EAST_DOOR,
     _test: { jumpChance, resumeAt, TELEPORT_BLOCKED, MUMMIES, SCARAB_ZONE, RECOVERY_ATTRIBUTE },
   };
 }
