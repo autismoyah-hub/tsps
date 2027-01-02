@@ -40,7 +40,7 @@ From the second greegree to the scene after Awowogei has the monkey: A (317dacf4
 B (c083e0bca0444119b7e065a14d8b64d3) 7640-8684. A third recording, C (3f908fd3c76e4d478418e3a62a74bd61, normal
 world 514), starts at chapter 2 and has the same from the Minder to the scene at 8485-9686, with the same 85 heads. The words of every talk compared matched but for one line. What changed:
 
-- 93 lines are sent with the chat head live gives them (`data/monkey-madness-i-chatheads.json`); nearly all had the
+- 110 lines are sent with the chat head live gives them (`data/monkey-madness-i-chatheads.json`); nearly all had the
   default 589. Kruk's word at the gate is 614 (A 7761, B 8178). Where more than one has a line, they agree. A line none has keeps the
   default; "Hello?" and "What brings you up here, monkey?" in Kruk's two unrecorded talks share the words of the recorded one,
   and so its 554.
@@ -51,17 +51,21 @@ world 514), starts at chapter 2 and has the same from the Minder to the scene at
   you to my island?" (A 8100, B 8516, C 9510), "What is your opinion, Murowoi?" (8125, 8541, 9538), "This is for you to decide,
   visitor." (8167, 8581, 9588), "Have you brought with you a captive?" (8184, 8601, 9604) and "Well done!" (8193, 8609, 9611).
   He never did. **Inferred:** he also nods at the fourth when the player comes back without a monkey, a talk no recording has.
-  Only the talking player is sent the nod; what bystanders see is not recorded.
+  Everyone near sees him nod: all three get it in the zone's update, not as a message to the talker.
 - Kruk's gate opens, with its sound, on the tick his line closes (A 7767, B 8183); it was a tick later. The first step is
-  still a tick later than live's, and live walks one tile further, to 2721,2768 (A 7769, B 8185, C 9071).
+  still a tick later than live's. The player walks two tiles past the gate, to 2721,2768 (A 7769, B 8185, C 9071, and after the
+  quest 545344dee44043a1aa9cb3153306871d 610) or to 2721,2764 the other way (rsprox.net 1440, 7093); it was one.
 
 Left as it was, because the recordings differ: the Minder lets the player out on 2612,3284 in A (7350), on 2609,3280 in B
 (7757), both from 2606,3280, and on 2603,3275 in C (8618, from 2601,3276); ours is A's. After Kruk's escort the screen comes back
 4 ticks after the landing in A (8081 to 8085), 8 in B (8494 to 8502) and 1 in C (9495 to 9496); ours takes 4. In each it is the tick the client
 reports its map built (`map_build_complete`: A 8085, B 8501, C 9496).
 
-Recorded but left at the default heads: the Minder's talk with a human (C 8427-8464) and Zooknock making the next greegree
-(A 6711-6751). The Minder answers "Hello." there (C 8430); the Wiki's transcript has "Hello, sir."
+Zooknock making a greegree has his recorded heads too, for the first one and the later ones alike (A 6532-6574, 6711-6899; B 6923-6965,
+7108-7291; C 8184-8231), and so has the Minder's talk with a human (C 8427-8464). Left as they are: Zooknock's praise is one of four at
+random in live ("Excellent.", "Nicely done.", "Good work.", "Well done, human."), ours is the transcript's; the Minder says "Hello." in
+C (8430), "Hello, sir." in the Wiki's transcript; and C goes from his introduction straight to his menu (8453), where ours closes the
+talk and opens the menu on the next.
 
 ### 2026-12-23 · dead ends and talks
 

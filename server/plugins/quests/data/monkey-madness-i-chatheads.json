@@ -34,11 +34,23 @@
     "What do you mean?": 588,
     "Who was speaking? What was said?": 588,
     "I would like to leave now.": 588,
-    "The what?": 554
+    "The what?": 554,
+    "Hello there.": 588,
+    "I haven't seen Monkey Minders here before...": 588,
+    "But why do we need Monkey Minders?": 554,
+    "Why have the monkeys been multiplying?": 554
   },
   "Zooknock": {
     "Are you sure?": 554,
-    "Very well. Bring me the required materials again and I will prepare for you another one.": 589
+    "Very well. Bring me the required materials again and I will prepare for you another one.": 589,
+    "Excellent.": 588,
+    "We still need some kind of monkey remains.": 588,
+    "We still need an authentic magical monkey talisman.": 588,
+    "Well done, human.": 588,
+    "Bear with me human: I must now cast an extremely powerful spell. It is not often we are successful in investing shapeshifting powers within objects.": 590,
+    "I am afraid I have not been able to fully invest my powers in that talisman. You may use it, but it will continue to draw its energy directly from me.": 590,
+    "The range at which I will be able to sustain it is limited. I cannot ensure it will be effective off the atoll.": 589,
+    "Furthermore, you will not be able to attack whilst using this, so be careful. Perhaps when I refine my spells I could look into making this possible.": 590
   },
   "Elder Guard": {
     "Grrr ... What do you want?": 554,
@@ -93,7 +105,12 @@
     "What??": 588,
     "I must be imagining things ... monkeys can't talk.": 588,
     "My word - what are you doing in there?": 588,
-    "Well, don't worry. We'll have you out of there shortly.": 588
+    "Well, don't worry. We'll have you out of there shortly.": 588,
+    "Yes, you wouldn't have. We have newly been posted here.": 589,
+    "It's entirely necessary: just take a look at the monkeys. They've been multiplying out of control!": 589,
+    "Every time we turn our backs another one of them tries to break free. It's almost as if they're plotting to escape!": 590,
+    "We just don't know. Perhaps it's the weather. Perhaps it's something in the food. Perhaps it's just that time of year.": 590,
+    "Your guess is as good as ours.": 588
   },
   "Monkey": {
     "Hello there!": 554,

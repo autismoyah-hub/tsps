@@ -976,8 +976,8 @@ module.exports = function registerMonkeyMadnessIQuest(api) {
   /** Muruwoi praises the visitor only once the captive monkey is delivered (the Wiki's two chapter 3 talks). */
   /**
    * A human at the zoo: the Monkey minder page's introduction the first time, its menu after that. The Wiki no longer
-   * lists a during-quest menu (its two extra options, both refusals, were taken off the page) and no recording shows
-   * one, so the quest plays the same menu. Greegree and cage talks are the quest's own (talkTo).
+   * lists a during-quest menu (its two extra options, both refusals, were taken off the page), and the one recorded
+   * during the quest has the usual two (rsprox.com 3f908fd3c76e4d478418e3a62a74bd61 tick 8453), so the quest plays the same menu. Greegree and cage talks are the quest's own (talkTo).
    */
   function selectMinderVariant({ npcId, player }) {
     if (!MONKEY_MINDER_IDS.has(npcId) || monkeyForm(player) || isCaged(player)) return null;
@@ -1655,7 +1655,7 @@ module.exports = function registerMonkeyMadnessIQuest(api) {
     progress.line(event);
     if (MONKEY_MINDER_IDS.has(npcId)) handleMinderLine(event);
     if (npcId === AWOWOGEI_CHATHEAD_ID && NOD_LINES.has(text)) {
-      event.before = () => player.getPacketSender().sendObjectAnimation(AWOWOGEI_THRONE, new Animation(NOD_ANIMATION));
+      event.before = () => AWOWOGEI_THRONE.performAnimation(new Animation(NOD_ANIMATION)); // For everyone near: live sends it in the zone's update.
     }
     if (ZOOKNOCK_IDS.has(npcId) && text.endsWith(AMULET_SPELL_LINE_END)) {
       event.pauseTicks = spell.ticks;
@@ -1980,7 +1980,9 @@ module.exports = function registerMonkeyMadnessIQuest(api) {
       common.openDoor("bamboo-gate", BAMBOO_GATE_CLOSED, BAMBOO_GATE_OPEN, BAMBOO_GATE_TICKS);
       common.sound(player, BAMBOO_GATE_SOUND);
       const step = up ? 1 : -1;
-      const rows = [BAMBOO_GATE_Y - step, BAMBOO_GATE_Y, BAMBOO_GATE_Y + step].map(y => [BAMBOO_GATE_X, y]);
+      // Two tiles past the gate: 2721,2768 at tick 7769 of rsprox.com 317dacf489ae4a2db13f59e894d3a491, and 2721,2764 the
+      // other way at tick 7093 of rsprox.net 1440.
+      const rows = [-1, 0, 1, 2].map(row => [BAMBOO_GATE_X, BAMBOO_GATE_Y + row * step]);
       const at = player.getLocation();
       common.walkHeld(player, at.getX() === BAMBOO_GATE_X ? rows.slice(1) : rows);
     };

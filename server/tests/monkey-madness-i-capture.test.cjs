@@ -289,7 +289,7 @@ test("the Bamboo Gate opens for a monkey and the archers knock a human out", asy
   h.ticks(f, 2);
   await play(f, () => h.clickObject(f, 4788, [2721, 2766]));
   h.ticks(f, 6);
-  assert.deepEqual(tile(f), [2721, 2767, 0]);
+  assert.deepEqual(tile(f), [2721, 2768, 0]); // rsprox.com 317dacf489ae4a2db13f59e894d3a491 tick 7769
   const human = await onAtoll(t, [2721, 2742, 0]);
   human.player.moveTo(new h.core.Location(2721, 2746, 0));
   const lines = await play(human, async () => h.ticks(human, 2), [], 25);

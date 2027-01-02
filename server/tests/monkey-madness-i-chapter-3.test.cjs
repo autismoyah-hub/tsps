@@ -1,6 +1,6 @@
 // Run after `yarn build`: node --test tests/monkey-madness-i-chapter-3.test.cjs
-// Monkey Madness I, chapter 3, as the two whole-quest recordings have it: rsprox.com 317dacf489ae4a2db13f59e894d3a491 (A)
-// and c083e0bca0444119b7e065a14d8b64d3 (B). Every talk is driven with real packets; each line the client is sent is
+// Monkey Madness I, chapter 3, as three recordings have it: rsprox.com 317dacf489ae4a2db13f59e894d3a491 (A),
+// c083e0bca0444119b7e065a14d8b64d3 (B) and 3f908fd3c76e4d478418e3a62a74bd61 (C). Every talk is driven with real packets; each line the client is sent is
 // checked for its speaker, its words and its chat head.
 "use strict";
 const assert = require("node:assert/strict");
@@ -78,6 +78,30 @@ const RECORDED = {
     [554, "Zooknock", "Are you sure?"],
     [588, "player", "Yes."],
     [589, "Zooknock", "Very well. Bring me the required materials again and I will prepare for you another one."],
+  ],
+  "the making of a greegree, talisman first, A 6861-6899 and B 7108-7145": [
+    [588, "Zooknock", "Excellent."],
+    [588, "Zooknock", "We still need some kind of monkey remains."],
+    [588, "Zooknock", "Well done, human."],
+    [590, "Zooknock", "Bear with me human: I must now cast an extremely powerful spell. It is not often we are successful in investing shapeshifting powers within objects."],
+    [590, "Zooknock", "I am afraid I have not been able to fully invest my powers in that talisman. You may use it, but it will continue to draw its energy directly from me."],
+    [589, "Zooknock", "The range at which I will be able to sustain it is limited. I cannot ensure it will be effective off the atoll."],
+    [590, "Zooknock", "Furthermore, you will not be able to attack whilst using this, so be careful. Perhaps when I refine my spells I could look into making this possible."],
+  ],
+  "the remains first, C 8184-8186": [
+    [588, "Zooknock", "Excellent."],
+    [588, "Zooknock", "We still need an authentic magical monkey talisman."],
+  ],
+  "a human and the Minder, C 8427-8464": [
+    [588, "player", "Hello there."],
+    [588, "player", "I haven't seen Monkey Minders here before..."],
+    [589, "Monkey minder", "Yes, you wouldn't have. We have newly been posted here."],
+    [554, "player", "But why do we need Monkey Minders?"],
+    [589, "Monkey minder", "It's entirely necessary: just take a look at the monkeys. They've been multiplying out of control!"],
+    [590, "Monkey minder", "Every time we turn our backs another one of them tries to break free. It's almost as if they're plotting to escape!"],
+    [554, "player", "Why have the monkeys been multiplying?"],
+    [590, "Monkey minder", "We just don't know. Perhaps it's the weather. Perhaps it's something in the food. Perhaps it's just that time of year."],
+    [588, "Monkey minder", "Your guess is as good as ours."],
   ],
   "the Minder, A 7231-7254 and B 7640-7662": [
     [588, "player", "Ook Ook!"],
@@ -233,6 +257,31 @@ const CHATTER = [
   [[589, "It's really crowded in here!"]], // not recorded: the default head
 ];
 
+test("Zooknock makes a greegree with his recorded heads, whichever item comes first", async (t) => {
+  const TALISMAN = 4023, BONES = 3183;
+  const hand = (f, itemId, options) => hear(f, () => h.dispatch(f, { type: "item_on_npc", targetIndex: f.zooknock.getIndex(), itemId,
+    slot: f.player.getInventory().getSlotForItemId(itemId), widgetId: 149 << 16 }), options);
+  const making = async (order) => {
+    const f = await envoy(t, [2805, 9143, 0], { items: [TALISMAN, BONES] });
+    f.zooknock = beside(f, ZOOKNOCK);
+    await hear(f, () => h.talk(f, f.zooknock), { picks: ["Can you make another monkey talisman?", "Yes"] });
+    const lines = [];
+    for (const itemId of order) lines.push(...await hand(f, itemId));
+    return lines.filter(([, speaker]) => speaker === "Zooknock");
+  };
+  const whole = talkOf("the making of a greegree");
+  assert.deepEqual(await making([TALISMAN, BONES]), whole);
+  assert.deepEqual(await making([BONES, TALISMAN]), [...talkOf("the remains first"), ...whole.slice(2)]);
+});
+
+test("the Minder tells a human about the monkeys with the recorded heads", async (t) => {
+  const f = await envoy(t, OUTSIDE_PEN, { worn: null });
+  // Ours closes the talk after the introduction and opens his menu on the next; live goes straight on to it (C 8453).
+  const lines = [...await talk(f, MINDER), ...await talk(f, MINDER, { picks: ["Why have the monkeys been multiplying?"] })];
+  // Live says "Hello." (C 8430), the Wiki's transcript "Hello, sir.": not the recorded words, so the default head.
+  assert.deepEqual(lines.filter(([, , text]) => text !== "Hello, sir."), talkOf("a human and the Minder"));
+});
+
 test("the monkey in the backpack speaks with its recorded heads", async (t) => {
   const { startTranscript } = require("../plugins/quests/QuestRuntime");
   const api = h.PM.getPluginApi?.() ?? { core: h.core, emitCustomEvent: h.PM.emitCustomEvent.bind(h.PM) };
@@ -303,7 +352,7 @@ test("Kruk's gate opens on the tick his line closes (A 7761-7768, B 8178-8184)",
   assert.equal(h.shown(f), null);
   assert.deepEqual(sounds(f, GATE_SOUND), [f.tick]);
   h.ticks(f, 4);
-  assert.deepEqual(tile(f), [2721, 2767, 0]);
+  assert.deepEqual(tile(f), [2721, 2768, 0]);
 });
 
 test("Kruk is greeted only when he is asked for the audience, and the wrong monkey is still turned away", async (t) => {
@@ -332,5 +381,5 @@ test("two Continues in one tick: one ook and one monkey, one opening of the gate
   await twice(gate);
   h.ticks(gate, 6);
   assert.equal(sounds(gate, GATE_SOUND).length, 1);
-  assert.deepEqual(tile(gate), [2721, 2767, 0]);
+  assert.deepEqual(tile(gate), [2721, 2768, 0]);
 });

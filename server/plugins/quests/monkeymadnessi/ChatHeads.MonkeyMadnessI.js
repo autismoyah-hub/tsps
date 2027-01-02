@@ -1,17 +1,18 @@
 /**
- * The chat animation live sends with each line of chapter 3's talks, by speaker and words, from the two whole-quest
- * recordings: rsprox.com 317dacf489ae4a2db13f59e894d3a491 and c083e0bca0444119b7e065a14d8b64d3. They agree on every line
- * both have. A line neither has keeps the default head.
+ * The chat animation live sends with each line of chapter 3's talks, of Zooknock making a greegree and of the Monkey
+ * minder, by speaker and words: rsprox.com 317dacf489ae4a2db13f59e894d3a491, c083e0bca0444119b7e065a14d8b64d3 and
+ * 3f908fd3c76e4d478418e3a62a74bd61. They agree on every line more than one has. A line none has keeps the default head.
  */
 const CHATHEADS = require("../data/monkey-madness-i-chatheads.json");
 
 const QUEST_PAGE = "Monkey Madness I";
-const CHAPTER = "chapter-3-";
-/** The throne room's guard and the monkey in the backpack have pages of their own. */
-const OTHER_PAGES = new Set(["Elder Guard", "Monkey (Monkey Madness I)"]);
+/** Chapter 3, and the greegrees Zooknock makes, which the Wiki files under chapter 2. */
+const VARIANTS = ["chapter-3-", "chapter-2-creating-the-monkey-gree-gree-"];
+/** The throne room's guard, the monkey in the backpack and the zoo's minder have pages of their own. */
+const OTHER_PAGES = new Set(["Elder Guard", "Monkey (Monkey Madness I)", "Monkey minder"]);
 
 function isRecordedTalk(playing) {
-  return OTHER_PAGES.has(playing?.page) || (playing?.page === QUEST_PAGE && playing.variant?.startsWith(CHAPTER) === true);
+  return OTHER_PAGES.has(playing?.page) || (playing?.page === QUEST_PAGE && VARIANTS.some((start) => playing.variant?.startsWith(start)));
 }
 
 function setHead(event) {
