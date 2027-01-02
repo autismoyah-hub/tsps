@@ -173,6 +173,9 @@ module.exports = function registerBlackKnightsFortressQuest(api) {
   /** The dossier explodes, its box closes and the bang plays on the eighth tick; `busy` clears on the ninth (rev 242 195 -> 203, 204). */
   const DOSSIER_EXPLOSION_SOUND = 1418;
   const DOSSIER_EXPLOSION_SOUND_DELAY = 22;
+  const BUSY_VARBIT = 12393;
+  const CHATBOX_TARGET = (162 << 16) | 568;
+  const MESSAGE_BOX = 229;
 
   const START_HOOK = "quest:black-knights-fortress:start";
   const DOSSIER_ACTION_IDS = new Set(["RQQGDa", "kI0dT0"]);
@@ -199,7 +202,10 @@ module.exports = function registerBlackKnightsFortressQuest(api) {
   /** Which side of the banquet door the player is standing on, for the warning. */
   const pendingCross = new WeakMap();
   const BANQUET_GOING_IN_LINE = "I don't care. I'm going in anyway.";
-  const reading = new WeakSet();
+  /** The dossier being read: its own box and its own `busy`, by player. */
+  const readings = new WeakMap();
+  /** The cycle in which a click closed the countdown: that same click doesn't begin it again. */
+  const stoppedAt = new WeakMap();
   const scenes = new WeakMap();
   const SCENE_ATTRIBUTE = "black-knights-fortress:cutscene";
   const FADE_UID = (161 << 16) | 1;
@@ -629,7 +635,7 @@ module.exports = function registerBlackKnightsFortressQuest(api) {
 
   function cleanup(player) {
     pendingCross.delete(player);
-    reading.delete(player);
+    readings.delete(player);
     const state = scenes.get(player);
     scenes.delete(player);
     if (state) { state.returning = true; returnFromScene(player, state); }
@@ -651,34 +657,66 @@ module.exports = function registerBlackKnightsFortressQuest(api) {
     cleanup(player);
   }
 
+  /** Ends the reading: its box closes if it is still up, and `busy` goes off unless something else has set it since. */
+  function endReading(player, reading) {
+    if (readings.get(player) !== reading) return;
+    readings.delete(player);
+    const sender = player.getPacketSender();
+    if (sender.getSubInterfaceAt(CHATBOX_TARGET) === reading.mount) sender.closeChatboxFor(reading);
+    if (reading.busyWrites === sender.getBusyWrites() && !sender.isBusyModal()) sender.sendVarbit(BUSY_VARBIT, 0);
+  }
+
+  function showCountdown(player, reading, count) {
+    const sender = player.getPacketSender();
+    sender.withChatboxOwner(reading, () => StatementDialogue.send(player, `Infiltrate fortress...<br>sabotage secret weapon...<br>self destruct in ${count}...`, false));
+    reading.mount = sender.getSubInterfaceAt(CHATBOX_TARGET);
+  }
+
+  /**
+   * The countdown lasts as long as its own box. Walking off or clicking an item closes that, and the dossier is kept
+   * (rsprox 950ecc9a 13164-13195 and 76224f49 6173-6176 walk, 262164b0 12388-12396 clicks it again; Wiki: "clicking away
+   * to move will cancel the paper's destruction"). Another talk or a scene's line in its place ends it as well.
+   */
   function handleDossierRead(event) {
     if (event.itemId !== DOSSIER_ITEM_ID || !String(event.option ?? "").toLowerCase().includes("read")) return;
     const { player } = event;
     event.handled = true;
-    if (!hasItem(player, DOSSIER_ITEM_ID) || reading.has(player)) return;
-    reading.add(player);
-    player.getDialogueManager().reset();
-    player.getMovementQueue().reset().setBlockMovement(true);
-    player.getPacketSender().sendVarbit(12393, 1);
+    if (!hasItem(player, DOSSIER_ITEM_ID) || readings.has(player) || stoppedAt.get(player) === World.getProcessCycle()) return;
+    const sender = player.getPacketSender();
+    const reading = { mount: null, busyWrites: -1, begun: World.getProcessCycle(), exploded: false };
+    readings.set(player, reading);
+    player.getMovementQueue().reset();
+    // A scene that already has the player busy keeps its own.
+    if (!sender.getVarbit(BUSY_VARBIT)) {
+      sender.sendVarbit(BUSY_VARBIT, 1);
+      reading.busyWrites = sender.getBusyWrites();
+    }
     player.performAnimation(new Animation(4549));
-    const show = n => StatementDialogue.send(player, `Infiltrate fortress...<br>sabotage secret weapon...<br>self destruct in ${n}...`, false);
-    show(3);
-    for (const [tick, count] of [[2, 3], [4, 2], [6, 1]]) TaskManager.submit(new CountdownTask(player, tick, () => {
-      if (reading.has(player) && player.isRegistered?.() !== false) show(count);
+    showCountdown(player, reading, 3);
+    const later = (ticks, action) => TaskManager.submit(new CountdownTask(player, ticks, () => {
+      if (readings.get(player) !== reading) return;
+      if (player.isRegistered?.() === false || (!reading.exploded && sender.getSubInterfaceAt(CHATBOX_TARGET) !== reading.mount)) endReading(player, reading);
+      else action();
     }));
-    TaskManager.submit(new CountdownTask(player, 8, () => {
-      if (!reading.has(player)) return;
+    for (const [tick, count] of [[2, 3], [4, 2], [6, 1]]) later(tick, () => showCountdown(player, reading, count));
+    later(8, () => {
+      reading.exploded = true;
       player.getInventory().deleteNumber(DOSSIER_ITEM_ID, 1);
       player.performAnimation(new Animation(4551));
       player.performGraphic(new Graphic(770));
-      player.getPacketSender().sendInterfaceRemoval().sendSound(DOSSIER_EXPLOSION_SOUND, 1, DOSSIER_EXPLOSION_SOUND_DELAY);
-    }));
-    TaskManager.submit(new CountdownTask(player, 9, () => {
-      if (!reading.has(player)) return;
-      reading.delete(player);
-      player.getMovementQueue().setBlockMovement(false);
-      player.getPacketSender().sendVarbit(12393, 0);
-    }));
+      sender.closeChatboxFor(reading);
+      sender.sendSound(DOSSIER_EXPLOSION_SOUND, 1, DOSSIER_EXPLOSION_SOUND_DELAY);
+    });
+    later(9, () => endReading(player, reading));
+  }
+
+  /** The countdown's box has closed, by a click, a window or a teleport. */
+  function handleCountdownClosed({ player, interfaceId }) {
+    const reading = readings.get(player);
+    if (!reading || reading.exploded || interfaceId !== MESSAGE_BOX) return;
+    // A second click in the tick of the first (a double click) still reads it, as it did before.
+    if (reading.begun !== World.getProcessCycle()) stoppedAt.set(player, World.getProcessCycle());
+    endReading(player, reading);
   }
 
   function handleFortressObjectInteraction(event) {
@@ -855,6 +893,7 @@ module.exports = function registerBlackKnightsFortressQuest(api) {
   holdSceneClicks(api, (player) => scenes.has(player));
   api.onPlayerLogin(handleLogin);
   api.onCustomEvent("interface:closed", handleInterfaceClosed);
+  api.onCustomEvent("interface:closed", handleCountdownClosed);
   api.persistAttribute(SCENE_ATTRIBUTE, 0, { boundToPlace: true });
   api.persistAttribute(ANNOUNCE_PENDING_ATTRIBUTE, 0);
 };

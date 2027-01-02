@@ -14,7 +14,7 @@ function setup(module) {
   const custom = new Map(), named = new Map(), objects = [], items = [], itemActions = [], logout = [], routes = [], variants = [], conditions = [], tasks = [], spawned = [], removed = [], worldNpcs = [], grounds = [];
   const core = { ...actualCore,
     CountdownTask: class { constructor(key, ticks, run) { Object.assign(this, { key, ticks, run }); } },
-    TaskManager: { submit(task) { tasks.push(task); } }, World: { getNpcs: () => worldNpcs },
+    TaskManager: { submit(task) { tasks.push(task); } }, World: { getNpcs: () => worldNpcs, getProcessCycle: () => 0 },
     ObjectManager: { deregister() {}, register() {} },
     ItemOnGroundManager: { registerLocation(owner, item, at, area, options) { grounds.push({ id: item.getId(), x: at.getX(), y: at.getY(), z: at.getZ(), ...options }); } },
   };
@@ -40,6 +40,7 @@ function setup(module) {
   const sender = new Proxy({
     sendVarbit(id, value) { varbits.set(id, value); return sender; }, sendConfig(id, value) { configs.set(id, value); return sender; },
     sendInterfaceRemoval() { current = null; return sender; },
+    getVarbit: id => varbits.get(id) ?? 0, isBusyModal: () => false, withChatboxOwner: (_owner, present) => present(),
   }, { get: (target, key) => target[key] ?? ((...args) => { packets.push({ key, args }); return sender; }) });
   const player = {
     getAttribute: key => attrs.get(key), setAttribute(key, value) { attrs.set(key, value); }, getPacketSender: () => sender, getFrameUpdater: () => null,
