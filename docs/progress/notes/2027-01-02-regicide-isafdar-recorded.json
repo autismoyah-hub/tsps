@@ -1,0 +1,71 @@
+{
+  "item": "Quests/Regicide",
+  "note": "2027-01-02, branch fix/regicide-world-recorded: each click on a sulphur formation gives its sulphur and the box at once, under the player when the pack is full. Each step of the barrel bomb puts its result in the first free slot. Isafdar's stick traps spring when a player walks onto them and stays, except on the safe tile, and always throw to the same end. A failed Pass steps on a tick after the click without holding the interface, and a Pass clicked again before that step can still succeed. The counts of sprung sticks and snagged wires stop at five. Verified by server/tests/regicide-bomb.test.cjs, regicide-obstacles.test.cjs and regicide-sticks-retry.test.cjs. Task statuses unchanged.",
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "notes": "Counts of six or seven saved before the cap stay as they are.",
+        "rsprox": [
+          {
+            "id": "rsprox.com:8085242c3b824818850ad2ace1237307",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-20",
+            "worldActivity": "normal world 506",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Sulphur on the formation click t3139. Mix slots 8 and 11 become 5 at t3916, 5 and 9 become 5 at t3922, the fuse's result in 1 at t4043. A failed Pass counts at t2271, Pass is clicked again at t2272 and the crossing runs t2273 to t2277 without a hit."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/8085242c3b824818850ad2ace1237307/?from=3880&to=4079#t3916"
+          },
+          {
+            "id": "rsprox.com:bc569379cf424414a50ea90176dae961",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-15",
+            "worldActivity": "normal world 305",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Four failed passes and a crossing at t4151 to t4171, one count each. Spring count four to five at t7900, and no rise through t7911."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/bc569379cf424414a50ea90176dae961/?from=7860&to=8059#t7900"
+          },
+          {
+            "id": "2968",
+            "visibility": "public",
+            "revision": 230,
+            "captureDate": "2025-06-07",
+            "worldActivity": "normal world 367",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "One sulphur at each click t2009 to t2134. Four clicks in t2131 give one. With a full pack at t2134 the box is the same and the sulphur lies under the player."
+            ],
+            "excerptRef": "https://rsprox.net/download/2968"
+          },
+          {
+            "id": "2972",
+            "visibility": "public",
+            "revision": 230,
+            "captureDate": "2025-06-07",
+            "worldActivity": "normal world 367",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Walking onto the sticks t7814 to t7816, t8031 to t8034 and t8046 to t8048, off again in time t9422, the safe tile t7995, Pass clicked while on them t8037 to t8042, thrown across t13493 to t13499, both ends t13605, t13610 and t21921. Snag count four to five at t13536."
+            ],
+            "excerptRef": "https://rsprox.net/download/2972"
+          }
+        ],
+        "uncovered": [
+          "Cancellation of furnace, grinding and forest guard work on departure remains unimplemented. Heat progression at the still is unresolved.",
+          "Return trips and the 33-tick approach are not implemented here. The two recorded Idris starts differ. Following a moving player is not established.",
+          "The sticks' hit sound is always 518, where the recordings vary from 518 to 521. The ends that the two traps turned the other way throw to, at (2295,3214) and (2181,3209), and no count for walking onto the sticks are inferred."
+        ],
+        "removeUncovered": [
+          "Immediate sulphur, first-free mix slots and cancellation of furnace, grinding and forest guard work on departure remain unimplemented. Heat progression at the still is unresolved.",
+          "Return trips, the 33-tick approach, walk-on sticks and five-failure caps are not implemented here. The two recorded Idris starts differ. Following a moving player is not established."
+        ]
+      }
+    ]
+  }
+}

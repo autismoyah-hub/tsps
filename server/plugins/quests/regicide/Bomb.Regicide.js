@@ -51,8 +51,8 @@ function register(api, common) {
     common.later(player, 2, () => common.busy(player, false));
   }
 
+  /** With a full pack it lies under the player, and the box says the same (rsprox.net 2968 t2134). */
   function breakSulphur(player) {
-    if (common.freeSlots(player) < 1) return common.message(player, "You don't have enough inventory space.");
     common.give(player, ITEM.SULPHUR);
     common.itemBox(player, ITEM.SULPHUR, "You break off a piece of the formation.");
   }

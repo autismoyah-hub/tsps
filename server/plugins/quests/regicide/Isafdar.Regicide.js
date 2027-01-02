@@ -39,10 +39,9 @@
  * well's exit if the server restarted meanwhile); the Arandar gate's and the forest's refusals (the old
  * plugin's words); the second log balance's ends.
  */
-const { taken } = require("../../world/Landing");
 const agilityWaived = require("../../skills/AgilityWaiver");
 const ObstacleRunner = require("../../skills/agility/ObstacleRunner.Agility");
-const { died } = require("../../world/Landing");
+const { died, taken } = require("../../world/Landing");
 
 const TILE = Object.freeze({
   WELL_LANDING: [2343, 9622, 0], // t1031
@@ -600,9 +599,23 @@ function register(api, common, talk) {
     ];
   }
 
-  /** Pass: the roll, and the count of a failure, as the click is answered; the first step a tick later (8085 t2266-t2273). */
+  /** A Pass that is answered and has not taken its first step. */
+  const attempts = new WeakMap();
+
+  /**
+   * Pass: the roll, and the count of a failure, as the click is answered; the first step a tick later (8085 t2266-t2273).
+   * Clicked again before that step, a pass takes a failure's place (8085 t2270-t2277); another failure changes nothing, and
+   * the trap springs when it would have (rsprox.com bc569379 t7899-t7902).
+   */
   function passSticks(event) {
     const { player, location, object } = event;
+    const passed = Math.random() < chance(agility(player), 30, 155);
+    const waiting = attempts.get(player);
+    if (waiting && (waiting.passed || !passed)) {
+      if (waiting.due) begin(player, waiting);
+      return;
+    }
+    if (!passed) common.count(player, "SPRING_COUNT");
     const pos = player.getLocation();
     const [px, py] = [pos.getX(), pos.getY()], from = [px, py], serial = player.getTeleportSerial();
     const sticks = sticksOf(object, location);
@@ -610,22 +623,21 @@ function register(api, common, talk) {
     // Along the sticks' long side (t4272: three tiles x 2235-2237, crossed from 2238), towards the end further off.
     const at = alongX ? px : py;
     const forward = at < near + length - 1;
-    const passed = Math.random() < chance(agility(player), 30, 155);
-    if (!passed) common.count(player, "SPRING_COUNT");
     // The first tile that springs: past the safe one, coming from its side (rsprox.net 2972 t13496-t13498).
     const first = forward ? near : near + length - 1, own = tile(first);
     const safe = own[0] === sticks.safe[0] && own[1] === sticks.safe[1];
     const onto = safe ? [own, tile(first + (forward ? 1 : -1))] : [own];
-    common.later(player, 1, () => {
-      if (ObstacleRunner.isBusy(player) || taken(player)
-        || player.getTeleportSerial() !== serial || !sameTile(player, from)) return;
+    const attempt = { passed, due: false, start() {
+      if (ObstacleRunner.isBusy(player) || taken(player) || player.getTeleportSerial() !== serial || !sameTile(player, from)) return;
       if (passed) pass();
       else common.run(player, [
         { walk: onto, arrive: true },
         { wait: springDelay(sticks, onto.at(-1)) },
         ...springSteps(player, object, sticks),
       ], { agility: true });
-    });
+    } };
+    attempts.set(player, attempt);
+    common.later(player, 1, () => begin(player, attempt));
     function pass() {
       const z = pos.getZ();
       // Trees stand against two of them (2203,3169 and 2278,3163): the crossing ends on the sticks' own last tile there.
@@ -645,9 +657,22 @@ function register(api, common, talk) {
     }
   }
 
+  /** The step of an answered Pass. Timers run before the turn's clicks, so a failure lets one that waits be answered first. */
+  function begin(player, attempt) {
+    if (attempts.get(player) !== attempt) return;
+    if (!attempt.passed && !attempt.due && player.getSession()?.getQueuedWorldClick?.()?.kind === "interaction") {
+      attempt.due = true;
+      common.later(player, 1, () => begin(player, attempt));
+      return;
+    }
+    attempts.delete(player);
+    attempt.start();
+  }
+
   /**
    * Stepping onto the sticks without Pass springs them for certain, `springDelay` after the step, unless the player is
-   * off them again by then (rsprox.net 2972: thirteen times t7814-t13707; stepped back in time t9422, t9427, t9432).
+   * off them again by then (rsprox.net 2972: thirteen times t7814-t13707; stepped back in time t9422, t9427, t9432) or has
+   * clicked Pass from there (t8037-t8042).
    */
   function walkedOntoSticks(object, sticks, { player }) {
     if (ObstacleRunner.isBusy(player)) return;
@@ -659,7 +684,7 @@ function register(api, common, talk) {
       return along >= near && along < near + length && side === sticks.tile(near)[alongX ? 1 : 0] && !sameTile(player, sticks.safe);
     };
     common.later(player, springDelay(sticks, xy(player.getLocation())), () => {
-      if (under() && player.getLocation().getZ() === 0 && !taken(player) && !ObstacleRunner.isBusy(player)) {
+      if (under() && player.getLocation().getZ() === 0 && !taken(player) && !attempts.has(player) && !ObstacleRunner.isBusy(player)) {
         common.run(player, springSteps(player, object, sticks), { agility: true });
       }
     });

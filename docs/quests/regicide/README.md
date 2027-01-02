@@ -79,14 +79,17 @@ delay. It does not follow map readiness.
   - The forest guard (t1696-t1795).
   - The leaves (t1152-t1157, t1501-t1525), the sticks (t1178-t1184, t4272-t4275) and the tripwire
     (t1813-t1822, t4331).
-  - Walking onto the sticks can spring them unless on the safe tile or stepping back in time.
-    No counter increment on a walk is inferred. Each trap throws to one end whichever way it
-    is crossed (rsprox.net 2972 t7814-t13707, t21921). The two traps turned the other way are ours by analogy.
-  - Repeated snags and failed passes stop raising their counters at five (2972 t13536 and bc569379 t7900–7911).
+  - Walking onto the sticks springs them, unless the player is on the safe tile, steps back off in time or clicks Pass
+    from there. Each trap throws to one end whichever way it is crossed (rsprox.net 2972 t7814-t13707, t21921). The two
+    traps turned the other way follow that by analogy, and a walk counting no failure is inferred.
+  - A failed Pass steps on a tick after the click. A Pass clicked again before that step can still succeed; the failure
+    stays counted (8085242c t2271-t2277).
+  - The counts of snagged wires and failed passes stop at five (2972 t13536, bc569379 t7900-t7911).
   - The trees: Chop down answers nothing (t1136-t1143).
   - Trap success rates are the Wiki's charts. Walking onto the leaves falls into the pit (Wiki: Regicide).
 - **The bomb:**
-  - Tar (8085242c t3116). Sulphur comes at once, one per click (8085242c t3139 and rsprox.net 2968 t2009–2134).
+  - Tar (8085242c t3116). Sulphur comes at once, one per click (8085242c t3139 and rsprox.net 2968
+    t2009-t2134); with a full pack it lies under the player (t2134).
   - The furnace (t2408-t2412). Any furnace works, including Tyras Camp's small furnace (Wiki: Furnace); gloves
     follow the Wiki's list.
   - Grinding (t2455-t2468), the Chemist (t2562-t2599) and the still (t2611-t2831).

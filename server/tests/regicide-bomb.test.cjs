@@ -81,13 +81,29 @@ test("the sulphur formation gives one at each click, on the tick it is answered 
   assert.deepEqual(f.calls.filter((c) => c.name === "sendVarbit" && c.args[0] === 12393), [], "no busy");
 });
 
-test("sulphur with a full pack is refused, and nothing falls to the ground", async (t) => {
+test("sulphur with a full pack: the same box, and the piece lies under the player (rsprox.net 2968 t2134)", async (t) => {
   const f = actor(t, "swamp", { items: Array(28).fill(ITEM.POT) });
+  const piles = () => core.World.getItems().filter((item) => item.getItem().getId() === ITEM.SULPHUR);
   await click(f, LOC.SULPHUR);
-  h.ticks(f, 5);
+  for (let i = 0; i < 8 && !h.shown(f); i++) h.tick(f);
+  assert.deepEqual(box(f), { item: ITEM.SULPHUR, text: "You break off a piece of the formation." });
   assert.equal(count(f, ITEM.SULPHUR), 0);
-  assert.equal(h.shown(f), null);
-  assert.ok(texts(f).includes("You don't have enough inventory space."));
+  const dropped = piles();
+  t.after(() => { for (const pile of dropped) core.ItemOnGroundManager.deregister(pile); });
+  assert.equal(dropped.length, 1);
+  assert.ok(dropped[0].getPosition().equals(f.player.getLocation()));
+  assert.equal(texts(f).includes("You don't have enough inventory space."), false);
+});
+
+test("four clicks on the sulphur in one tick give one (rsprox.net 2968 t2131)", async (t) => {
+  const f = actor(t, "swamp");
+  await click(f, LOC.SULPHUR);
+  for (let i = 0; i < 8 && !h.shown(f); i++) h.tick(f);
+  assert.equal(count(f, ITEM.SULPHUR), 1);
+  const [id, x, y] = LOC.SULPHUR;
+  f.connection.turnPackets.push(...Array.from({ length: 4 }, () => ({ type: "object_option", id, x, y, clickType: 1 })));
+  h.ticks(f, 3);
+  assert.equal(count(f, ITEM.SULPHUR), 2);
 });
 
 test("limestone in a furnace: quicklime in its slot three ticks on (t2409-t2412); gloves spare the burn", async (t) => {
