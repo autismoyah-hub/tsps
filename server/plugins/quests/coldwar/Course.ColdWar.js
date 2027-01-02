@@ -3,8 +3,8 @@
  * sections, peng_agility_state (3305) counting them, and the Agility helper's XP drops (tenths) give each one's XP:
  *
  * 1. The crusher pool (t2864-2897): stepping off the ledge at 2636-2637,4053-4054,1 drops the player into the pool at
- *    2635,4055,0, swimming (5688/5689). The crushers (856-859, world NPCs) jump between their two rows every other
- *    tick; one landing on the player hits 4 and shoves them a tile on (exactmove over 29 cycles, 5690). Reaching
+ *    2635,4055,0, swimming (5688/5689). The crushers (856-859, world NPCs) jump out of their row and back two ticks later, each
+ *    kind on its own beat of the game's clock (CRUSHERS); one landing on the player hits 4 and shoves them a tile on (exactmove over 29 cycles, 5690). Reaching
  *    2629,4057 lifts them onto the first stone (2630,4057,1): state 1, 55 XP.
  * 2. The jump stones (21126, 21128-21133, t2899-2914): each jumps to the stone (exactmove 30/45 cycles, 5691); the
  *    last (2635,4065) is state 2, 80 XP. "You are already there." on the stone they stand on, "You can't jump that
@@ -24,8 +24,7 @@
  *
  * The sounds and their delays are the capture's, each on its move's tick (the hits' are one of human_hit_1-4).
  *
- * Ours: the fall chances (no capture measured them; 2 icicle falls in 6 tries, 6 slips in 14 steps) and the
- * crushers' pattern (the capture's is random each tick).
+ * Ours: the fall chances (no capture measured them; 2 icicle falls in 6 tries, 6 slips in 14 steps).
  */
 const ObstacleRunner = require("../../skills/agility/ObstacleRunner.Agility");
 const { hurt } = require("../../skills/agility/Steps.Agility");
@@ -39,7 +38,19 @@ const FIRST_STONE = [2630, 4057, 1];
 const STONE_PATH = [[2630, 4057], [2631, 4057], [2631, 4059], [2633, 4059], [2635, 4059], [2635, 4061], [2635, 4063], [2635, 4065]];
 /** The pillars by x: the two rows each one's loc stands on (the cache's placements). */
 const PILLARS = new Map([[2644, [4083, 4084]], [2652, [4079, 4080]], [2658, [4082, 4083]], [2662, [4082, 4083]]]);
-const CRUSHER_ROWS = { 856: [4053, 4054], 858: [4053, 4054], 857: [4055, 4056], 859: [4055, 4056] };
+/**
+ * Each crusher's own row, the one it jumps out to, and its beat: out while the game's clock (map_clock) is in the last two ticks
+ * of every `every`. That is every jump in the four recordings of the pool (rsprox.com 300c2e36 t3278-3289, 93016b8b t2970-2981,
+ * cb49e38e t787-801, e11421ff t2402-2419).
+ */
+const CRUSHERS = {
+  856: { home: 4053, out: 4054, every: 10 },
+  857: { home: 4056, out: 4055, every: 6 },
+  858: { home: 4053, out: 4054, every: 4 },
+  859: { home: 4056, out: 4055, every: 8 },
+};
+const CRUSHER_OUT_TICKS = 2;
+const CRUSHER_HEARD = 5; // tiles
 const SWIM = [5688, 5689, 5689, 5689, 5689, 5689, 5689];
 const SLIPPERY = [5703, 5703, 5703, 5703, 5703, 5703, 5703];
 const SLIDE = [5705, 5706, 5706, 5706, 5706, 5706, 5707];
@@ -52,7 +63,7 @@ const LAP_STATE_ATTRIBUTE = "cold-war:penguin-lap-state";
 const LAP_UNLOCK_STAGE = 105;
 
 module.exports = function createCourse(api, ids, { stage, inSuit }) {
-  const { Animation, DialogueChainBuilder, Graphic, Location, PlayerDialogue, Skill } = api.core;
+  const { Animation, DialogueChainBuilder, Graphic, Location, PlayerDialogue, Skill, Sounds } = api.core;
   const { LOC, SEQ, GFX, SYNTH } = ids;
   let crushers = null;
   let ticking = false;
@@ -103,7 +114,7 @@ module.exports = function createCourse(api, ids, { stage, inSuit }) {
     if (crushers?.length) return crushers;
     const found = [];
     for (const npc of api.core.World.getNpcs()) {
-      if (!npc || !CRUSHER_ROWS[npc.getId?.()]) continue;
+      if (!npc || !CRUSHERS[npc.getId?.()]) continue;
       const location = npc.getLocation();
       if (inPool(location)) found.push(npc);
     }
@@ -119,33 +130,38 @@ module.exports = function createCourse(api, ids, { stage, inSuit }) {
     return players;
   }
 
-  /** The crushers jump while anyone swims (every other tick, each one by chance, as the capture's do). */
+  /** Puts every crusher where the clock has it now, at home when nobody swims. One jumping out is `heard`; they go home in silence. */
+  function beat(inside, heard) {
+    const clock = api.core.World.getProcessCycle();
+    for (const npc of findCrushers()) {
+      const fromX = npc.getLocation().getX();
+      const fromY = npc.getLocation().getY();
+      const { home, out, every } = CRUSHERS[npc.getId()];
+      const left = every - clock % every;
+      const to = left <= CRUSHER_OUT_TICKS && inside.length ? out : home;
+      if (to === fromY) continue;
+      const target = new Location(fromX, to, 0);
+      npc.moveTo(target);
+      if (heard && to === out) Sounds.playAreaSound({ soundId: SYNTH.BLOCK_MOVE, x: fromX, y: fromY, level: 0, radius: CRUSHER_HEARD });
+      for (const player of inside) {
+        const tile = player.getLocation();
+        if (tile.getX() === target.getX() && tile.getY() === target.getY()) crush(player, to > fromY ? 1 : -1);
+      }
+    }
+  }
+
+  /** The crushers jump while anyone swims. */
   function startCrushers() {
     if (ticking) return;
     ticking = true;
-    let tick = 0;
+    beat(swimmers(), false);
     const task = new api.core.Task(1, "cold-war:crushers", false);
     task.execute = () => {
       const inside = swimmers();
-      if (!inside.length) {
-        ticking = false;
-        task.stop();
-        return;
-      }
-      if (tick++ % 2) return;
-      for (const npc of findCrushers()) {
-        if (Math.random() < 0.5) continue;
-        const fromX = npc.getLocation().getX();
-        const fromY = npc.getLocation().getY();
-        const [low, high] = CRUSHER_ROWS[npc.getId()];
-        const to = fromY === low ? high : low;
-        const target = new Location(fromX, to, 0);
-        npc.moveTo(target);
-        for (const player of inside) {
-          const tile = player.getLocation();
-          if (tile.getX() === target.getX() && tile.getY() === target.getY()) crush(player, to > fromY ? 1 : -1);
-        }
-      }
+      beat(inside, true);
+      if (inside.length) return;
+      ticking = false;
+      task.stop();
     };
     api.core.TaskManager.submit(task);
   }

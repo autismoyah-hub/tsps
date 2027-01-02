@@ -1,0 +1,176 @@
+{
+  "item": "Quests/Cold War",
+  "note": "2027-01-02, branch fix/cold-war-boat-and-crushers: Larry's boat, the bird hide, the blast door, the pen door, the chasm and the crusher pool follow the public recordings of normal worlds, every one of them (11 boats, 5 hides, 4 of each of the rest). The crushers are not random: each kind jumps out on its own beat of the game's clock and home two ticks later. With the suit shown at the zoo Larry takes the boat after a story, and Travel at Rellekka tells one first. Ours: even odds for the three stories, and two ticks from the landing to the fade in, where live waits for the client's map. Verified by server/tests/cold-war-boat-and-crushers.test.cjs. Task statuses unchanged.",
+  "parity": {
+    "aspects": [
+      {
+        "id": "implement-objectives-and-world-interactions",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "rsprox.com:300c2e36841f43ea9c1ae44288bc0a0e",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-21",
+            "worldActivity": "normal world 334",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The boat out: fade t1492, journey, jingle 171 and ship 5735 at t1494, landing t1501, journey closed with the fade in t1503.",
+              "The crushers from t3278 to t3289, each kind on its own beat of map_clock, sound 3356 on the way out.",
+              "The blast door t3951-3957, the pen door t4050-4052, the chasm t4069-4072."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/300c2e36841f43ea9c1ae44288bc0a0e/?from=3270&to=3290"
+          },
+          {
+            "id": "rsprox.com:93016b8ba75f4a3390e0351f3ffc9e04",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-26",
+            "worldActivity": "normal world 407",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The crushers from t2970 to t2981.",
+              "The blast door t3674-3680, the pen door t3789-3791, the chasm t3809-3812."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/93016b8ba75f4a3390e0351f3ffc9e04/?from=2970&to=2982"
+          },
+          {
+            "id": "rsprox.com:6ea42b7da4a64bd783eba09f208e19a3",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-25",
+            "worldActivity": "normal world 343",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The bird hide: the frame t3588-3592, the snow t3601-3607.",
+              "The boat back: fade t3729, landing t3739, fade in t3740. The boat out from the zoo: fade t4776, landing t4785, fade in t4786."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/6ea42b7da4a64bd783eba09f208e19a3/?from=3583&to=3612"
+          },
+          {
+            "id": "rsprox.com:cb49e38e67da4cf9895ab29063b09a3d",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2025-12-01",
+            "worldActivity": "normal world 330",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The boat out after Travel and a story: t608-626.",
+              "The crushers from t787 to t801.",
+              "The blast door t1379-1385, the pen door t1616-1618, the chasm t1635-1638."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/cb49e38e67da4cf9895ab29063b09a3d/?from=785&to=802"
+          },
+          {
+            "id": "rsprox.com:e11421ff599b45038742078bd5721e58",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-27",
+            "worldActivity": "normal world 610",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The crushers from t2402 to t2419.",
+              "The blast door t3353-3359, the pen door t3480-3482, the chasm t3502-3505."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/e11421ff599b45038742078bd5721e58/?from=2400&to=2420"
+          },
+          {
+            "id": "rsprox.com:759e19c9f07b42fc8f25efd18449a23f",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-20",
+            "worldActivity": "normal world 489",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The bird hide t2997-3014.",
+              "The boat back: fade t3110, landing t3120, fade in t3122."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/759e19c9f07b42fc8f25efd18449a23f/?from=2993&to=3018"
+          },
+          {
+            "id": "rsprox.com:e5bc92cb877b48a2b8a73dcc9d8ae19a",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-13",
+            "worldActivity": "normal world 493",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The bird hide t24191-24211.",
+              "The boat back: fade t24418, landing t24428, fade in t24430."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/e5bc92cb877b48a2b8a73dcc9d8ae19a/?from=24186&to=24215"
+          },
+          {
+            "id": "rsprox.com:c0a924cec04b419b8344e906056e04b3",
+            "visibility": "public",
+            "revision": 242,
+            "captureDate": "2026-11-19",
+            "worldActivity": "normal world 357",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The bird hide t5290-5309.",
+              "The boat back: fade t5455, landing t5465, fade in t5468."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/c0a924cec04b419b8344e906056e04b3/?from=5285&to=5313"
+          },
+          {
+            "id": "rsprox.com:cbfedddaedcd4addad12a6a7c154649a",
+            "visibility": "public",
+            "revision": 242,
+            "captureDate": "2026-11-13",
+            "worldActivity": "normal world 311",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The bird hide t3830-3850.",
+              "The boat back: fade t3955, landing t3965, fade in t3966."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/cbfedddaedcd4addad12a6a7c154649a/?from=3825&to=3854"
+          },
+          {
+            "id": "rsprox.com:e3402f259a444d17a8e680b2d64969c1",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-13",
+            "worldActivity": "normal world 330",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The boat out: fade t166, landing t175, fade in t178."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/e3402f259a444d17a8e680b2d64969c1/?from=155&to=190"
+          },
+          {
+            "id": "rsprox.com:39bb598d464f41c8884b267b61b8f213",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-05",
+            "worldActivity": "normal world 477",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The boat out: fade t14384, landing t14393, fade in t14395."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/39bb598d464f41c8884b267b61b8f213/?from=14374&to=14406"
+          },
+          {
+            "id": "rsprox.com:634c34be58e144b9bae1241f926405aa",
+            "visibility": "public",
+            "revision": 242,
+            "captureDate": "2026-11-19",
+            "worldActivity": "normal world 330",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "The boat out: fade t168, landing t177, fade in t180."
+            ],
+            "excerptRef": "https://rsprox.com/recordings/634c34be58e144b9bae1241f926405aa/?from=155&to=190"
+          }
+        ],
+        "uncovered": [
+          "Live has the player on a ship of their own (3064,3208,1) while the boat sails; ours waits at the quay behind the journey's window.",
+          "The boat used by itself at Rellekka (21177), without Larry: no normal-world recording found. Ours sails at once, as before."
+        ],
+        "removeUncovered": [
+          "Seeded from osrs-progress.json (marked done); requires Wiki review and/or qualifying live RSProx capture audit before promotion."
+        ]
+      }
+    ]
+  }
+}

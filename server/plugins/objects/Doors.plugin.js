@@ -793,6 +793,20 @@ function defineDoorData({ ObjectIdentifiers: O, Sound }) {
       closeTicks: 2,
       openSoundId: 71,
     }),
+    // The Icelords' pen door (Cold War, rsprox.com 300c2e36841f43ea9c1ae44288bc0a0e t4050-4052 and three more, rev 243): inviswall
+    // in the doorway, the open leaf (21168) on the tile west, synth 62, the door back two ticks later. The quest decides who may
+    // pass (door:toggle).
+    Object.freeze({
+      closed: [[core.CacheDefinitions.getLocId("peng_icelord_pen_door"), 2639, 10424, 0, 0]],
+      opened: [
+        [NAMELESS_DOOR_LEAF_IDS.INVISWALL, 2639, 10424, 0, 0],
+        [core.CacheDefinitions.getLocId("peng_icelord_pen_door_close"), 2638, 10424, 0, 1],
+      ],
+      crossX: 2639,
+      walkOver: true,
+      closeTicks: 2,
+      openSoundId: 62,
+    }),
     // The Penguin Agility Course's fence gate (Cold War, ColdWar.bin rev 243.1 t3056-3058): inviswall in the gateway,
     // the open leaf (21173) on the tile west, synth 1860, the gate back two ticks later. The quest decides who may
     // pass and counts the lap (door:toggle).

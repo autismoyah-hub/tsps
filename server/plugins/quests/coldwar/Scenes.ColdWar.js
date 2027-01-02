@@ -5,8 +5,10 @@
  * - Larry's teleports (zoo to iceberg t272-283, Lumbridge to zoo, iceberg to zoo is refused live): fade out, the move
  *   three ticks later, fade in.
  * - The boats (21175 on the iceberg t519, 21177 and Larry's "Do you want to use the boat?" at Rellekka t340): fade
- *   out, two ticks later the ship journey (505 peng_ship_journey) over the black screen, seven ticks later the landing
- *   (iceberg 2660,3989,1; Rellekka 2706,3735,0), fade in three ticks after.
+ *   out, two ticks later the ship journey (505 peng_ship_journey) over the black screen with its jingle and moving ship, the
+ *   landing nine ticks after the fade on the iceberg (2660,3989,1) and ten at Rellekka (2706,3735,0): all eleven boats of ten
+ *   public recordings. Live closes the journey and fades in once the client has built the map, one to three ticks after the
+ *   landing; this server is not told of that, so ours is two.
  * - The observation (t397-433, replayed at t448-473): fade out, three ticks later a copy of the iceberg with the player
  *   on 2667,3989,1 and the two cutscene penguins (832) walking in from 2672,3996 and 2660,3996 to meet at
  *   2667,3996 and 2665,3996; the camera at 2666,3992 (height 275, rates 90) looking at 2666,4007 (225); the
@@ -31,6 +33,8 @@ const { aboard, onTheWay } = require("../../world/Landing");
 const EXIT_ATTRIBUTE = "cold-war:scene-exit";
 const FADE_TICKS = 3;
 const ATMOSPHERE_UID = (161 << 16) | 1;
+const SHIP_MODEL = 1; // peng_ship_journey:misc_shipmodel
+const BOAT_JINGLE_MS = 4200;
 
 const ICEBERG = [2660, 3989, 1];
 const RELLEKKA = [2706, 3735, 0];
@@ -80,7 +84,7 @@ const WAR_PLANS = {
 
 module.exports = function createColdWarScenes(api, ids) {
   const { Animation, Graphic, Location } = api.core;
-  const { NPC, SEQ, GFX, IF, SYNTH } = ids;
+  const { NPC, SEQ, GFX, IF, SYNTH, JINGLE } = ids;
   const Scenes = createQuestScenes(api, { onEnd: sceneEnded, recoveryAttribute: EXIT_ATTRIBUTE });
 
   // The scenes' own tracks (live plays them as the copy goes up, unlocking them the first time): Penguin Plots for
@@ -135,18 +139,21 @@ module.exports = function createColdWarScenes(api, ids) {
     }, { after: () => landed && after?.() });
   }
 
-  /** A boat (t340-354, t519-536): the ship journey over the black screen for seven ticks. */
+  /** A boat (rsprox.com 300c2e36 t1492-1505 out, 6ea42b7d t3729-3742 back). */
   function sail(player, toIceberg, after) {
     const stillAboard = aboard(player);
+    const sender = player.getPacketSender();
     Scenes.controls(player, true);
     Scenes.fade(player, true);
     Scenes.later(player, 2, () => {
-      player.getPacketSender().sendInterface(IF.SHIP_JOURNEY);
-      Scenes.later(player, 7, () => {
-        player.getPacketSender().sendInterfaceRemoval();
+      sender.sendJingle(JINGLE.BOAT, BOAT_JINGLE_MS, { silenceFirst: true });
+      sender.sendInterface(IF.SHIP_JOURNEY);
+      sender.sendInterfaceAnimation((IF.SHIP_JOURNEY << 16) | SHIP_MODEL, toIceberg ? SEQ.SHIP_OUTWARD : SEQ.SHIP_RETURN);
+      Scenes.later(player, toIceberg ? 7 : 8, () => {
         const landed = stillAboard();
         if (landed) player.moveTo(toLocation(toIceberg ? ICEBERG : RELLEKKA));
-        Scenes.later(player, FADE_TICKS, () => {
+        Scenes.later(player, 2, () => {
+          if (player.getInterfaceId() === IF.SHIP_JOURNEY) sender.sendInterfaceRemoval();
           Scenes.fade(player, false);
           Scenes.controls(player, false);
           if (landed) after?.();

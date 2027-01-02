@@ -10,7 +10,7 @@
  *   t2961; and 21170 back) are ours where the capture shows only the click.
  * - The booth (21055) once the guard has gone (peng_multi_kgp 2, t3418-3430): the blast door (21068) opens (5731), the
  *   player walks through and it closes (5733); with the guard there: "Hey, get away from there!" (t2921).
- * - The Icelords' pen door (21167) opens from the first kill (t3535); the chasm (21035) is the way out: "You escape
+ * - The Icelords' pen door (21167, a pass-through door in Doors) opens from the first kill (t3535); the chasm (21035) is the way out: "You escape
  *   back to the surface." on 2630,4013,1 (t3567-3576). Before the kill: "The Ice Lords prevent your escape."
  * - The penguin bongos: the leather on a mahogany plank (t3254, seq 5140), at an unboosted 30 Crafting (the Wiki); made the
  *   tick after the click with 25 Crafting XP (normal-world 243/930053, click t3254, made t3255). Play on the instruments
@@ -22,16 +22,17 @@ const { tileOf } = require("../../world/LastClick");
 const { STAGE, ATTRIBUTE } = require("./State.ColdWar");
 const { died } = require("../../world/Landing");
 
-const SNOW_SPOT = [2669, 3991, 1];
 const HALL = [2658, 10371, 0];
 /** rsprox.com 07d147fd384b410589451d29498965ee (revision 243, a normal world) t1922. 2638,4010 is a blocked tile. */
 const OUTSIDE_AVALANCHE = [2638, 4009, 1];
 const COURSE_START = [2643, 4033, 1];
 const COURSE_EXIT = [2633, 10403, 0];
 const SURFACE = [2630, 4013, 1];
-const PEN_EXIT = [[2639, 10424], [2638, 10424]];
 const BLAST_DOOR = [2656, 10409, 0];
-const BLAST_DOOR_WALK = [[2656, 10408], [2657, 10408], [2658, 10408], [2658, 10409], [2658, 10410]];
+/** Where the booth is used once the guard has gone, and the way through from there. */
+const BOOTH_SPOT = [2655, 10408, 0];
+const BLAST_DOOR_WALK = [[2656, 10408], [2657, 10408], [2658, 10408]];
+const BLAST_DOOR_PAST = [2658, 10410];
 const ESPIONAGE_TRACK = 216; // music-areas.json "Espionage"
 const PEN = [2645, 10424, 0];
 /** The Wiki: unboosted, for the bongos only (a boost starts the quest). */
@@ -51,7 +52,7 @@ const COURSE_CAM_LOOK_RATES = { rate: 90, rate2: 90 };
 
 module.exports = function createWorld(api, ids, state, suit, scenes, talk, course, instruments) {
   const { Animation, Graphic, Location } = api.core;
-  const { NPC, ITEM, LOC, SEQ, GFX, IF } = ids;
+  const { NPC, ITEM, LOC, SEQ, GFX, SYNTH, IF } = ids;
   const { Scenes } = scenes;
 
   const courseShots = new Set();
@@ -100,9 +101,11 @@ module.exports = function createWorld(api, ids, state, suit, scenes, talk, cours
     const { player } = event;
     if (stage(player) < STAGE.STARTED || state.hide(player) !== 0) return false;
     if (!hasHideMaterials(player)) return true;
+    // rsprox.com 6ea42b7d t3588-3592, and four more recordings.
     Scenes.controls(player, true);
     Scenes.fade(player, true);
-    Scenes.later(player, 3, () => {
+    player.getPacketSender().sendSoundEffect(SYNTH.HAMMERING, 1, 0);
+    Scenes.later(player, 4, () => {
       // Again: the inventory stays usable during the fade.
       if (state.hide(player) === 0 && hasHideMaterials(player)) {
         player.getInventory().deleteNumber(ITEM.OAK_PLANK, 10);
@@ -110,10 +113,8 @@ module.exports = function createWorld(api, ids, state, suit, scenes, talk, cours
         state.setHide(player, 1);
         player.sendMessage("You create the bird hide structure.");
       }
-      Scenes.later(player, 2, () => {
-        Scenes.fade(player, false);
-        Scenes.controls(player, false);
-      });
+      Scenes.fade(player, false);
+      Scenes.controls(player, false);
     });
     return true;
   }
@@ -125,11 +126,15 @@ module.exports = function createWorld(api, ids, state, suit, scenes, talk, cours
       say(event, "I need a spade to cover it in snow."); // ours
       return true;
     }
+    // rsprox.com 6ea42b7d t3601-3607, and four more recordings: the snow flies on the tile east of the player.
     player.performAnimation(new Animation(SEQ.SHOVEL_SNOW));
-    player.getPacketSender().sendGlobalGraphic(Graphic.atHeight(GFX.SNOW_SHOVEL, 1), tile(SNOW_SPOT));
+    player.getPacketSender().sendGlobalGraphic(Graphic.atHeight(GFX.SNOW_SHOVEL, 1), player.getLocation().clone().add(1, 0));
     Scenes.controls(player, true);
-    Scenes.fade(player, true);
-    Scenes.later(player, 5, () => {
+    Scenes.later(player, 2, () => {
+      Scenes.fade(player, true);
+      player.getPacketSender().sendSoundEffect(SYNTH.DIG, 1, 0);
+    });
+    Scenes.later(player, 6, () => {
       state.setHide(player, 2);
       state.advance(player, STAGE.STARTED, STAGE.HIDE_BUILT);
       player.sendMessage("You finish the bird hide.");
@@ -231,42 +236,36 @@ module.exports = function createWorld(api, ids, state, suit, scenes, talk, cours
     }
     const door = api.core.MapObjects?.get?.(LOC.BLAST_DOOR, tile(BLAST_DOOR), null);
     const animate = (seq) => { if (door) player.getPacketSender().sendObjectAnimation(door, new Animation(seq)); };
+    // rsprox.com 93016b8b t3674-3680, and three more recordings.
     animate(SEQ.BLAST_DOORS_OPEN);
+    player.getPacketSender().sendSoundEffect(SYNTH.IRON_DOOR_OPEN, 1, 0);
     ObstacleRunner.run({ api, player, core: api.core }, [
-      { wait: 5 },
+      { wait: 3 },
       { walk: BLAST_DOOR_WALK },
       { run: () => animate(SEQ.BLAST_DOORS_CLOSE) },
+      { sound: SYNTH.IRON_DOOR_CLOSE },
+      { walk: [BLAST_DOOR_PAST], tilesPerTick: 2 },
     ]);
     return true;
   }
 
-  function penDoor(event) {
-    const { player } = event;
-    const value = stage(player);
-    if (value < STAGE.CAUGHT) return false;
-    if (value === STAGE.CAUGHT) {
-      player.sendMessage("The Ice Lords prevent your escape.");
-      return true;
-    }
-    const here = player.getLocation();
-    const path = here.getX() >= PEN_EXIT[0][0] ? PEN_EXIT : [...PEN_EXIT].reverse().map(([x, y]) => [x + 1, y]);
-    ObstacleRunner.run({ api, player, core: api.core }, [{ walk: path }]);
-    return true;
+  /** The booth is used from its north side once the guard has gone. */
+  function boothRoute(event) {
+    if (event.objectId === LOC.BOOTH && state.kgp(event.player) >= 2) event.destination = { x: BOOTH_SPOT[0], y: BOOTH_SPOT[1], z: BOOTH_SPOT[2] };
+  }
+
+  /** The Icelords' pen door (a pass-through door in Doors): shut until the first of them is dead. */
+  function penDoor(request) {
+    if (request.handled || request.objectId !== LOC.PEN_DOOR || stage(request.player) >= STAGE.ICELORD_KILLED) return;
+    request.handled = true;
+    if (stage(request.player) === STAGE.CAUGHT) request.player.sendMessage("The Ice Lords prevent your escape.");
   }
 
   function chasm(event) {
     const { player } = event;
     if (stage(player) < STAGE.ICELORD_KILLED) return false;
-    Scenes.controls(player, true);
-    Scenes.later(player, 2, () => Scenes.fade(player, true));
-    Scenes.later(player, 5, () => {
-      if (!died(player)) {
-        player.sendMessage("You escape back to the surface.");
-        player.moveTo(tile(SURFACE));
-      }
-      Scenes.fade(player, false);
-      Scenes.controls(player, false);
-    });
+    // rsprox.com 300c2e36 t4069-4072, and three more recordings.
+    fadeTo(player, () => player.moveTo(tile(SURFACE)), "You escape back to the surface.");
     return true;
   }
 
@@ -305,7 +304,6 @@ module.exports = function createWorld(api, ids, state, suit, scenes, talk, cours
     if (objectId === LOC.COURSE_EXIT) return courseExit(event);
     if (objectId === LOC.BLAST_DOOR) return blastDoor(event);
     if (objectId === LOC.BOOTH) return booth(event);
-    if (objectId === LOC.PEN_DOOR) return penDoor(event);
     if (objectId === LOC.CHASM) return chasm(event);
     if (objectId === LOC.A_CRACK) return crack(event);
     if (objectId === LOC.ICEBERG_BOAT || objectId === LOC.COAST_BOAT) return boat(event, objectId);
@@ -410,5 +408,5 @@ module.exports = function createWorld(api, ids, state, suit, scenes, talk, cours
     player.sendMessage("The door is locked."); // ours: the capture only opened it in the suit
   }
 
-  return { objectClick, handleObject, enclosureDoor, handleItemOnObject, handleItemOnItem, handleItemAction, detransformed, moved, icelordDied };
+  return { objectClick, handleObject, boothRoute, penDoor, enclosureDoor, handleItemOnObject, handleItemOnItem, handleItemAction, detransformed, moved, icelordDied };
 };

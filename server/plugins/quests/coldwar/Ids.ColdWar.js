@@ -109,6 +109,8 @@ module.exports = function createIds(core) {
     COWBELL_READY: 5673,
     BONGO_READY: 5675,
     PLAYER_BONGO: 5674, // peng_player_bongo: the player's own bongo stance (t3351)
+    SHIP_OUTWARD: 5735, // peng_map_interface_outward
+    SHIP_RETURN: 5736, // peng_map_interface_return
     BLAST_DOORS_OPEN: 5731,
     BLAST_DOORS_CLOSE: 5733,
     SWIM_READY: 5688,
@@ -147,6 +149,11 @@ module.exports = function createIds(core) {
     SLIP: 3371, // peng_slip_snow
     SLED_JUMP: 3370, // peng_sled_jump
     SLED_FORWARD: 3369, // peng_sled_forward
+    BLOCK_MOVE: 3356, // peng_block_move, a crusher jumping out
+    HAMMERING: 2104, // hammering_3, the bird hide's frame
+    DIG: 1470, // digspade, the snow over it
+    IRON_DOOR_OPEN: 71, // iron_door_open, the blast door
+    IRON_DOOR_CLOSE: 70, // iron_door_close
   });
 
   const IF = Object.freeze({
@@ -177,6 +184,7 @@ module.exports = function createIds(core) {
   const JINGLE = Object.freeze({
     BONGOS: 240, // peng bongo jingle
     COWBELLS: 241, // peng cowbell jingle
+    BOAT: 171, // sailing journey short
   });
 
   return { NPC, ITEM, LOC, SEQ, GFX, SYNTH, IF, EMOTES, JINGLE };

@@ -37,6 +37,11 @@ players, every plugin), not replayed in the client.
 - **fixed** Leaving the Icelords' pen before killing one (stage 125) had no way back. The Wiki: they are sent back to the
   cage as they arrive on the iceberg.
 - **fixed** The bird hide was built for free if the planks left the pack during the fade.
+- **fixed** Larry's boat, the bird hide, the blast door, the pen door and the chasm ran on other ticks than live and in
+  silence, and the crushers jumped at random. Each now follows every public recording of it from a normal world; the crushers
+  jump on the game's clock. Checked by `server/tests/cold-war-boat-and-crushers.test.cjs`, with the recordings and ticks.
+- **open** Live has the player on a ship of their own while the boat sails, and lifts the fade when the client has built the map
+  (one to three ticks after the landing); ours waits on the quay and takes two.
 - **fixed** The icicle pillars answered one of their two tiles; the course, the suit and the breach were silent.
 - **fixed** A weapon, shield or cape went on inside the suit; the bongos had no Crafting check; the suit's Wind and
   Release did nothing.

@@ -115,6 +115,8 @@ module.exports = function registerColdWarQuest(api) {
   api.onCustomEvent("quest:stage-changed", stageChanged);
   api.onObjectInteraction(world.handleObject);
   api.onCustomEvent("door:toggle", world.enclosureDoor);
+  api.onCustomEvent("door:toggle", world.penDoor);
+  api.onObjectRoute(world.boothRoute);
   api.onItemOnObject(world.handleItemOnObject, { noted: false });
   api.onItemOnItem(world.handleItemOnItem);
   api.onItemAction(world.handleItemAction);
