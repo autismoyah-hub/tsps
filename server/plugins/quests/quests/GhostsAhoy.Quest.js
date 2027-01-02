@@ -508,6 +508,15 @@ module.exports = function registerGhostsAhoyQuest(api) {
     };
   };
 
+  /** Runs `fn` on the line's Continue, before the talk carries on. */
+  const onContinue = (request, fn) => {
+    const previous = request.after;
+    request.after = () => {
+      previous?.();
+      fn();
+    };
+  };
+
   function handleLine(request) {
     const { npcId, player } = request;
     if (!QUEST_NPCS.has(npcId)) return;
@@ -515,12 +524,15 @@ module.exports = function registerGhostsAhoyQuest(api) {
     if (npcId === NPC.NECROVARUS && text === LINE.NECROVARUS_REFUSES) {
       before(request, () => setStage(player, STAGE.PLEADED));
     } else if (npcId === NPC.VELORINA && text.startsWith(LINE.VELORINA_FLED)) {
-      before(request, () => {
+      // The stage comes with the menu after this line, not with the line.
+      onContinue(request, () => {
         if (stage(player) === STAGE.PLEADED) setStage(player, STAGE.OLD_CRONE);
       });
     } else if (npcId === NPC.VELORINA && text === LINE.REMEMBER && stage(player) === STAGE.COMMANDED) {
-      // The quest completes as this page shows (tick 1973): varbit 8, the Ectophial, the scroll.
-      before(request, () => quest.complete(player));
+      // The quest completes on this line's Continue: varbit 8, the Ectophial, the scroll.
+      onContinue(request, () => {
+        if (stage(player) === STAGE.COMMANDED) quest.complete(player);
+      });
     } else if (npcId === NPC.OLD_CRONE && text === LINE.CRONE_WANTS_TEA) {
       before(request, () => {
         if (stage(player) === STAGE.OLD_CRONE && State.get(player, State.VARBIT.NETTLE_TEA) < 1) State.set(player, State.VARBIT.NETTLE_TEA, 1);
@@ -675,7 +687,7 @@ module.exports = function registerGhostsAhoyQuest(api) {
     // Velorina (1971; a second Ectophial after the quest).
     fZkoWx: (e) => { e.box = { items: [ids.ECTOPHIAL] }; },
     "xK-8eQ": (e) => {
-      // quest.complete already said it (the "Remember..." page).
+      // quest.complete already said it (the "Remember..." line's Continue).
       e.handled = true;
       e.end = true;
     },

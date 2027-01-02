@@ -131,3 +131,54 @@ test("a player who has the bone key gets no second one", async (t) => {
   await h.continueLine(f);
   assert.equal(onFloor(f, KEY).length + count(f, KEY), 1);
 });
+
+// --- Velorina --------------------------------------------------------------------------------------------
+
+test("the crone's stage comes with the menu after \"She fled before...\" (34cd t1971-1977)", async (t) => {
+  const f = actor(t, { at: TOWN, stage: 2 });
+  await h.talk(f, h.spawn(f, ...VELORINA));
+  await until(f, "She fled before the Ectofuntus");
+  assert.equal(h.stage(f), 2);
+  await h.continueLine(f);
+  assert.equal(h.shown(f).who, "menu");
+  assert.equal(h.stage(f), 3);
+});
+
+for (const full of [false, true]) test(`the quest completes on the Continue of her last line${full ? " with a full pack" : ""} (c682 t710-714, 7f7b t508-512)`, async (t) => {
+  const f = await thanks(t, REMEMBER, { full });
+  assert.equal(h.stage(f), 7);
+  assert.equal(count(f, I.ECTOPHIAL), 0);
+  assert.notEqual(f.player.getInterfaceId(), SCROLL);
+  await h.continueLine(f);
+  assert.equal(h.stage(f), 8);
+  assert.equal(count(f, I.ECTOPHIAL) + onFloor(f, I.ECTOPHIAL).length, 1);
+  assert.equal(count(f, I.ECTOPHIAL), full ? 0 : 1);
+  assert.equal(f.player.getInterfaceId(), SCROLL, "the scroll is up and stays");
+  h.ticks(f, 2);
+  assert.equal(f.player.getInterfaceId(), SCROLL);
+  assert.equal(f.messages.filter((m) => String(m.text).startsWith("Congratulations, you've completed a quest")).length, 1);
+});
+
+test("leaving Velorina's last line completes nothing, and she says it all again", async (t) => {
+  const f = await thanks(t, REMEMBER);
+  await LEAVE["walking off"](f);
+  h.ticks(f, 3);
+  await f.connection.dispatch([{ type: "dialogue_continue", widgetId: (231 << 16) | 5, childIndex: -1 }]);
+  h.tick(f);
+  assert.equal(h.stage(f), 7);
+  await h.talk(f, f.npcs[0]);
+  await until(f, REMEMBER);
+  await h.continueLine(f);
+  assert.equal(h.stage(f), 8);
+  assert.equal(count(f, I.ECTOPHIAL), 1);
+});
+
+test("two Continues of her last line in one tick complete the quest once", async (t) => {
+  const f = await thanks(t, REMEMBER);
+  const prayer = () => f.player.getSkillManager().getExperience(core.Skill.PRAYER), from = prayer();
+  const packet = { type: "dialogue_continue", widgetId: (231 << 16) | 5, childIndex: -1 };
+  await f.connection.dispatch([packet, packet]);
+  h.tick(f);
+  assert.equal(count(f, I.ECTOPHIAL), 1);
+  assert.equal(prayer() - from, 2400);
+});

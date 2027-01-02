@@ -42,9 +42,10 @@ questvar 7 there is no toll (1952). With the bedsheet worn: the message box "You
 barriers of Port Phasmatys while wearing the bedsheet." and no crossing (1621).
 
 **Velorina and Necrovarus.** Questvar 1 on "Yes." (203); 1→2 on Necrovarus's "Get out of my
-sight!!..." (228); 2→3 on Velorina's "She fled before..." (261). Her vision says "there looms
-castles". At the end: "Velorina gives you a vial of bright green ectoplasm." is an item box
-(1971); the quest completes as "Remember that once the Ectophial..." shows (1973). The scroll
+sight!!..." (228); 2→3 with the menu that follows Velorina's "She fled before..." (public
+recordings, below). Her vision says "there looms castles". At the end: "Velorina gives you a vial
+of bright green ectoplasm." is an item box (1971); the quest completes on the Continue of
+"Remember that once the Ectophial...", its scroll in the chat's place (below). The scroll
 lists "2 Quest Points", "2,400 Prayer XP", "An Ectophial", "Free Port Phasmatys Entry".
 
 **The Old crone.** With Animal Magnetism done every talk opens with "I'm here about
