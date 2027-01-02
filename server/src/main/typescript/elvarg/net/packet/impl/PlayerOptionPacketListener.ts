@@ -6,11 +6,15 @@ import { TradeRequestPacketListener } from "./TradeRequestPacketListener";
 import { PluginManager } from "../../../plugins/PluginManager";
 
 export class PlayerOptionPacketListener {
-  /** "player:option-route": a plugin that owns the slot sets `handled` and walks itself. */
+  /**
+   * "player:option-route": a plugin that owns the slot sets `handled` and walks itself, or also `trade` when it has
+   * "Trade with" in that slot: then it is the same click as option 2.
+   */
   private static routed(player: any, target: Player, option: number): boolean {
-    const route = { player, target, option, handled: false };
+    const route = { player, target, option, handled: false, trade: false };
     PluginManager.emitCustomEvent("player:option-route", route);
     if (route.handled) player.setFollowing(null);
+    if (route.trade) TradeRequestPacketListener.request(player, target.getIndex());
     return route.handled;
   }
 

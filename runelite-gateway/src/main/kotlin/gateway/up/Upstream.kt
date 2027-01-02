@@ -74,6 +74,8 @@ class Upstream(
     private val worldEntityIndex: (Int) -> Int? = { it },
     /** Whether the welcome screen is up (a modal, as live opens it). */
     private val welcomeShown: () -> Boolean = { false },
+    /** The numbering of player options, which the session keeps up to date. */
+    private val playerOps: PlayerOps = PlayerOps(),
     private val send: (ByteArray) -> Unit,
 ) {
     fun handle(message: IncomingGameMessage) {
@@ -174,7 +176,7 @@ class Upstream(
             is OpWorldEntity6 -> send(WorldOps.examineWorldEntity(message.id))
             is ClickWorldMap -> send(WorldOps.worldMapClick(message.level, message.x, message.z))
             is Teleport -> send(WorldOps.teleport(message.level, message.x, message.z))
-            is OpPlayer -> send(TspsClientPacket.playerOp(PlayerOps.toTsps(message.op), message.index, message.controlKey))
+            is OpPlayer -> send(TspsClientPacket.playerOp(playerOps.toTsps(message.op), message.index, message.controlKey))
             is OpNpcV2 -> if (message.op in 1..5) send(TspsClientPacket.npcOp(message.op, message.index, message.controlKey)) else DropCounter.up(message)
             is ExamineNpc -> send(TspsClientPacket.examineNpc(message.id))
             // Three-byte loc ids use OpLocV3, ExamineLocV2 and OpLocTV3 in revision 243; the live

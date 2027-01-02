@@ -1,7 +1,7 @@
 // Run with `npx tsx tests/chat-requests.test.ts`.
 //
 // Request chat lines and the player option that answers each: a trade request (101) answers
-// with Trade (option 2); a PvP Arena challenge (103) and load-out share (101) with the option the
+// with Trade with (option 2, or the slot the server put it in); a PvP Arena challenge (103) and load-out share (101) with the option the
 // server labelled Challenge or Load-outs, so accepting one never sends Trade.
 import assert from "node:assert/strict";
 
@@ -10,7 +10,7 @@ import { EVENT_OPBASE, ScriptArgMagic } from "../rs/cs2/Cs2Vm";
 import { createCacheVm } from "../scripts/cache/cs2-sweep";
 import { chatRequestOption, chatRequestSlot, isChatRequestLine } from "../game/chatRequests";
 
-assert.equal(chatRequestOption(101, "wishes to trade with you."), "Trade");
+assert.equal(chatRequestOption(101, "wishes to trade with you."), "Trade with");
 assert.equal(chatRequestOption(101, "wishes to share load-outs with you."), "Load-outs");
 assert.equal(chatRequestOption(103, "Alpha is inviting you to an unranked duel."), "Challenge");
 assert.equal(chatRequestOption(0, "Alpha is inviting you to an unranked duel."), undefined, "a game line is no request");
@@ -23,7 +23,13 @@ assert.equal(isChatRequestLine("Alpha says hello."), false);
 ClientState.playerOptions.clear();
 ClientState.playerOptions.set(1, { option: "Challenge", priority: false });
 ClientState.playerOptions.set(4, { option: "Load-outs", priority: false });
-assert.equal(chatRequestSlot("Trade"), 2);
+assert.equal(chatRequestSlot("Trade with"), 2);
+// A normal world's Emir's Arena has Trade with in slot 4 and an empty slot 2.
+ClientState.playerOptions.set(2, { option: "", priority: false });
+ClientState.playerOptions.set(4, { option: "Trade with", priority: false });
+assert.equal(chatRequestSlot("Trade with"), 4);
+ClientState.playerOptions.delete(2);
+ClientState.playerOptions.set(4, { option: "Load-outs", priority: false });
 assert.equal(chatRequestSlot("Challenge"), 1);
 assert.equal(chatRequestSlot("Load-outs"), 4);
 ClientState.playerOptions.delete(1);

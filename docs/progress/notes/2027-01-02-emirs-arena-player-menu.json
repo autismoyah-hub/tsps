@@ -1,0 +1,128 @@
+{
+  "item": "Minigames/Emir's Arena (Duel Arena)",
+  "note": "2027-01-02, branch fix/emirs-arena-player-menu: the player menu inside the Arena goes by the kind of world. On a normal world option 4 is \"Trade with\" and option 2 is empty, as on live (seven public recordings of normal worlds, in the parity block); option 4 makes the same trade request as option 2 elsewhere, with the same busy lines. On a world with the pvpArenaWorld setting option 4 stays \"Load-outs\" and option 2 is empty: the Wiki's \"Emir's Arena\", Changes, 27 July 2022, and the maintainer's recordings 1002557 and 1002558 of a PvP Arena world, which we did not read. Load-outs can no longer be asked for on a normal world. Outside the Arena and in a fight the menu is as before. Live sends option 4 a tick after entering and leaving; it has \"Trade with\" there everywhere, so its menu doesn't change on that tick, and here options 2 and 4 change together on the first tick. The browser client keeps an emptied option 2, answers a trade request by whichever option trades, and hides either one with Player Trade options; the gateway stops exchanging 2 and 4 while 2 is empty. Verified by server/tests/emirs-arena-challenge.test.cjs (client packets), client/tests/player-follow-menu.test.ts, client/tests/chat-requests.test.ts and the gateway's PlayerOpsTest. Task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/minigames/DuelArena.plugin.js",
+    "server/src/main/typescript/elvarg/net/packet/impl/PlayerOptionPacketListener.ts",
+    "client/render/render/interact/playerMenu.ts",
+    "client/game/chatRequests.ts",
+    "runelite-gateway/src/main/kotlin/gateway/session/PlayerOps.kt",
+    "server/tests/emirs-arena-challenge.test.cjs"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "entry-lobby-and-matchmaking-rules",
+        "state": "rsprox-partial",
+        "rsprox": [
+          {
+            "id": "rsprox.com:82ff82a5edc74a4eadcdd4629179d92a",
+            "visibility": "public",
+            "revision": 242,
+            "captureDate": "2026-11-03",
+            "worldActivity": "normal world 359",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Player options on entering the Arena: 2 empty (t2316), 4 \"Trade with\" (t2317); on leaving it: 2 empty (t2323), 4 \"Trade with\" (t2324)."
+            ]
+          },
+          {
+            "id": "rsprox.com:b5d86f7de4cb48b5b2da602037b4677b",
+            "visibility": "public",
+            "revision": 242,
+            "captureDate": "2026-11-04",
+            "worldActivity": "normal world 395",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Player options on entering the Arena: 2 empty (t5351), 4 \"Trade with\" (t5352); on leaving it: 2 empty (t5361), 4 \"Trade with\" (t5362)."
+            ]
+          },
+          {
+            "id": "rsprox.com:743bbdba812649ffb7105b7d31fc08d9",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-31",
+            "worldActivity": "normal world 486",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Player options on entering the Arena: 2 empty (t4264), 4 \"Trade with\" (t4265); on leaving it: 2 empty (t4271), 4 \"Trade with\" (t4272)."
+            ]
+          },
+          {
+            "id": "rsprox.com:4397e5f5307149ca9b0cf560e0cd008c",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-31",
+            "worldActivity": "normal world 356",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Player options on entering the Arena: 2 empty (t25533), 4 \"Trade with\" (t25534); on leaving it: 2 empty (t25540), 4 \"Trade with\" (t25541)."
+            ]
+          },
+          {
+            "id": "rsprox.com:2863ede08e0547c8984040c671623565",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-31",
+            "worldActivity": "normal world 407",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Player options on entering the Arena: 2 empty (t384), 4 \"Trade with\" (t385); on leaving it: 2 empty (t391), 4 \"Trade with\" (t392)."
+            ]
+          },
+          {
+            "id": "rsprox.com:95a20d9c0359476aa593d5ccc9181413",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-30",
+            "worldActivity": "normal world 342",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Player options on entering the Arena: 2 empty (t3841), 4 \"Trade with\" (t3842); on leaving it: 2 empty (t3848), 4 \"Trade with\" (t3849)."
+            ]
+          },
+          {
+            "id": "rsprox.com:e71d17421bb2438c9afb093e934aac93",
+            "visibility": "public",
+            "revision": 243,
+            "captureDate": "2026-12-18",
+            "worldActivity": "normal world 619",
+            "qualifiesForTargetMode": true,
+            "covered": [
+              "Player options on leaving the Arena: 2 empty (t2319), 4 \"Trade with\" (t2320)."
+            ]
+          },
+          {
+            "id": "1002557",
+            "visibility": "local",
+            "revision": 242,
+            "captureDate": null,
+            "worldActivity": "PvP Arena world",
+            "qualifiesForTargetMode": false,
+            "covered": [
+              "Player option 4 in the Arena is \"Load-outs\". The maintainer's recording, which we did not read."
+            ]
+          },
+          {
+            "id": "1002558",
+            "visibility": "local",
+            "revision": 242,
+            "captureDate": null,
+            "worldActivity": "PvP Arena world",
+            "qualifiesForTargetMode": false,
+            "covered": [
+              "Player option 4 in the Arena is \"Load-outs\". The maintainer's recording, which we did not read."
+            ]
+          }
+        ],
+        "notes": "The Arena's player options 1, 2 and 4 are now as recorded on normal worlds.",
+        "uncovered": [
+          "The player menu of a fight that is not a Legacy Duel: no public recording found."
+        ],
+        "removeUncovered": [
+          "Live sends \"Trade with\" as player option 4 on normal worlds (82ff82a5edc74a4eadcdd4629179d92a t2317, b5d86f7de4cb48b5b2da602037b4677b t5352); this server has it as option 2 and Load-outs as option 4."
+        ]
+      }
+    ]
+  }
+}

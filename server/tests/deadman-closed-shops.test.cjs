@@ -164,10 +164,12 @@ test("Emir's Arena offers a Deadman character no Challenge or Load-outs and sign
   WORLD_ZONE_BOUNDARIES.duel.push({ inside: () => true });
   t.after(() => { WORLD_ZONE_BOUNDARIES.duel.pop(); Matchmaking.signedUp.clear(); });
   t.mock.method(core.WorldDefinition, "isMembersWorld", () => true);
-  for (const [profile, open] of [["deadman", false], ["main", true]]) {
+  t.after(() => delete PM.pluginConfigCache["DuelArena:pvpArenaWorld"]);
+  for (const [profile, open] of [["deadman", false], ["main", true]]) for (const pvpArenaWorld of [true, false]) {
+    PM.pluginConfigCache["DuelArena:pvpArenaWorld"] = pvpArenaWorld;
     const { player, options, refusals } = character(t, profile, [3367, 3265]);
     require("../plugins/minigames/DuelArena.plugin")._test.updateMenu({ player });
-    assert.deepEqual(["Challenge", "Load-outs"].map((o) => options.includes(o)), [open, open], profile);
+    assert.deepEqual(["Challenge", "Load-outs", "Trade with"].map((o) => options.includes(o)), [open, open && pvpArenaWorld, open && !pvpArenaWorld], profile);
     const connection = new ClientConnection(channel());
     connection.player = player;
     const id = core.CacheDefinitions.getComponentId("pvp_arena_sidepanel:right"); // Find

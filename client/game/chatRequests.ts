@@ -8,11 +8,11 @@ import { ClientState } from "./ClientState";
  */
 export interface ChatRequest {
     playerId: number;
-    /** The player option's label; Trade is always option 2. */
+    /** The player option's label; Trade is option 2 unless the server put it in another slot. */
     option: string;
 }
 
-const TRADE = "Trade";
+const TRADE = "Trade with";
 const TRADE_SLOT = 2;
 
 const REQUEST_LINES: ReadonlyArray<{ chatType: number; text: string; option: string }> = [
@@ -42,11 +42,10 @@ export function isChatRequestLine(text: string): boolean {
 
 /** The player option slot that answers a request: Trade's, or the one now labelled as asked. */
 export function chatRequestSlot(option: string): number | undefined {
-    if (option === TRADE) return TRADE_SLOT;
     const wanted = option.toLowerCase();
     for (const [slot, entry] of ClientState.playerOptions) {
         // A plugin's own option answers nothing.
         if (plain(entry.option) === wanted && entry.opcode !== MenuAction.RUNELITE_PLAYER) return slot;
     }
-    return undefined;
+    return option === TRADE ? TRADE_SLOT : undefined;
 }

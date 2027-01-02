@@ -289,4 +289,4 @@ function attachUnranked(api, options) {
   api.onPlayerDisconnect(gone);
 }
 
-module.exports = { attachUnranked, challenge, inFight, withAnother, busy, _test: { invites, sessions, accept, cancel } };
+module.exports = { attachUnranked, challenge, inFight, onPvpArenaWorld, withAnother, busy, _test: { invites, sessions, accept, cancel } };

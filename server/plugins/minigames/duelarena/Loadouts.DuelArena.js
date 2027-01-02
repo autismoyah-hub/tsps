@@ -529,7 +529,7 @@ function sharing(player) {
 }
 
 /**
- * Load-outs (player option 4 in the Emir's Arena): an offer, or the answer to theirs. An offer stands for as long as
+ * Load-outs (player option 4 in the Emir's Arena of a PvP Arena world): an offer, or the answer to theirs. An offer stands for as long as
  * its player is here, so the answer may come while one of them has a duel's screen or a trade up. That stays: the
  * answer is an offer too, which the other can answer once it's closed.
  */

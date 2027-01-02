@@ -13,6 +13,9 @@ Wiki pages "Emir's Arena" and "Duel Arena", and the cache's own scripts for the 
 
 ## Challenge
 
+- The player menu inside the Arena: 1 Challenge, 3 Follow, 2 empty, and 4 "Trade with". On a world with the
+  `pvpArenaWorld` setting 4 is "Load-outs" instead, and there is no trade option there. Outside the Arena
+  "Trade with" is option 2, as everywhere on this server.
 - "Challenging X..." for the one who asks; the other gets a clickable "X is inviting you to a
   duel." Asking again, or asking somebody else, first cancels: "Cancelling previous challenge.
   Challenging X...".
@@ -107,7 +110,7 @@ These are ours, or the nearest recorded case:
 | What | Here |
 | --- | --- |
 | The world | Any. In OSRS only the Legacy Duels worlds have them (Wiki, "Emir's Arena") |
-| Player option 4 in the Arena | "Load-outs", and "Trade with" is option 2, as everywhere on this server. On normal worlds live sends "Trade with" as option 4 ([82ff82a5](https://rsprox.com/recordings/82ff82a5edc74a4eadcdd4629179d92a/) t2317, [b5d86f7d](https://rsprox.com/recordings/b5d86f7de4cb48b5b2da602037b4677b/) t5352) |
+| Player option 4 in the Arena | On a normal world "Trade with", and option 2 is empty, as live has it ([82ff82a5](https://rsprox.com/recordings/82ff82a5edc74a4eadcdd4629179d92a/) t2316-2317, [b5d86f7d](https://rsprox.com/recordings/b5d86f7de4cb48b5b2da602037b4677b/) t5351-5352). Live sends it again a tick after entering and leaving; there it is option 4 everywhere, so nothing on its menu changes, and here both options change on the first of those ticks. On a PvP Arena world "Load-outs": "When outside combat areas on PvP Arena worlds, the "Trade" option has been replaced with a "Load-outs" option." (Wiki, "Emir's Arena", Changes, 27 July 2022). Here that is inside the Arena only |
 | Arrows left on the ground | Back to their owner, as the Wiki's "Duel Arena" has it for the old arena |
 | Starting below full Hitpoints or Prayer | Restored, as after the duel |
 | The time running out | Nobody wins and both are put out |

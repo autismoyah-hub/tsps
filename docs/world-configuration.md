@@ -454,7 +454,7 @@ After changing a plugin's `description` or `config`, run `yarn --cwd server worl
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
 | `BountyHunter:levelDifference` | number (integer, >= 0) | `5` | **Rogue combat level difference.** Maximum combat level difference for attacks on players who are not your assigned target. |
-| `DuelArena:pvpArenaWorld` | boolean | `false` | **PvP Arena world.** Makes this a PvP Arena world: Challenge in the Emir's Arena always starts an unranked duel, with no Legacy Duel choice. |
+| `DuelArena:pvpArenaWorld` | boolean | `false` | **PvP Arena world.** Makes this a PvP Arena world: Challenge in the Emir's Arena always starts an unranked duel, with no Legacy Duel choice, and player option 4 there is Load-outs instead of Trade with. |
 | `HallowedSepulchre:agilityRequirements` | boolean | `true` | **Floors need their Agility level.** As on the Wiki, entering needs 52 Agility and each floor's stairs the next floor's level (62, 72, 77, 87). Turn off to let any level in and down. The Grand Hallowed Coffin's Thieving or Agility requirement stays. |
 | `LastManStanding:highStakes` | boolean | `false` | **High Stakes mode.** Opens the High Stakes mode, which costs 500,000 from the coffer to start. Closed when off. |
 | `LastManStanding:minPlayers` | number (integer, >= 1) | *The mode's own minimum (24 for the competitive modes)* | **Players needed to start.** Lowest number of players a game needs. Cannot go above the mode's own minimum. |
@@ -1447,10 +1447,11 @@ meet in a staging area upstairs in the Emir's Arena hospital, and fight with the
 starts at 2,500 and moves by Elo (K 50: 25 between equal ranks).
 
 `"pluginConfig": { "DuelArena:pvpArenaWorld": true }` in `world.local.json` (default off) makes a world
-a PvP Arena world: Challenge there always starts an unranked duel, with no choice of a Legacy Duel.
+a PvP Arena world: Challenge there always starts an unranked duel, with no choice of a Legacy Duel,
+and player option 4 in the Emir's Arena is Load-outs.
 
 Unranked duels are on every world. In the Emir's Arena, player option 1 is Challenge and 4 is
-Load-outs. On a normal world, Challenge first asks whether the duel is an Unranked Duel or a Legacy
+Trade with, or Load-outs on a PvP Arena world. On a normal world, Challenge first asks whether the duel is an Unranked Duel or a Legacy
 Duel. On a PvP Arena world, Challenge goes straight to an unranked duel. The fight uses the player's
 main character: their items, stats and spellbook are set aside for the fight and come back when
 they leave the arena (`duelarena/Stash.DuelArena.js`). A save taken mid-fight (a periodic save,

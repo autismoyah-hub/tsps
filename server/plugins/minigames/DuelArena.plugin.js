@@ -73,11 +73,16 @@ const OPPONENT_WORN_ENUM = 4387;
 const EXAMINE = 10;
 const EXAMINE_EVENTS = 0x400;
 /**
- * The Emir's Arena's player options, as the PvP Arena world shows them: 1 Challenge (an
- * unranked duel, or on a normal world the choice of one or a Legacy Duel), 4 Load-outs.
+ * The Emir's Arena's player options: 1 Challenge (an unranked duel, or on a normal world the choice of one or a Legacy
+ * Duel), 2 empty, and 4 by the world: "Trade with" on a normal one (rsprox 82ff82a5 t2316-2324, b5d86f7d t5351-5362),
+ * "Load-outs" on a PvP Arena world (Wiki "Emir's Arena", Changes, 27 July 2022). Everywhere else on this server the
+ * client has "Trade with" as 2 without being told.
  */
 const DUEL_OPTION = 1;
-const LOADOUTS_OPTION = Loadouts.LOADOUTS_OPTION;
+const TRADE_OPTION = 2;
+const WORLD_OPTION = Loadouts.LOADOUTS_OPTION;
+const TRADE_WITH = "Trade with";
+const LOAD_OUTS = "Load-outs";
 const uid = (group, child) => (group << 16) | child;
 const CACHE_RULE_BUTTONS = new Map([
   [30, DuelRule.NO_RANGED], [31, DuelRule.NO_MELEE], [32, DuelRule.NO_MAGIC], [33, DuelRule.NO_SPECIAL_ATTACKS], [34, DuelRule.FUN_WEAPONS], [35, DuelRule.NO_FORFEIT], [36, DuelRule.NO_PRAYER], [37, DuelRule.NO_POTIONS], [38, DuelRule.NO_FOOD], [39, DuelRule.NO_MOVEMENT], [40, DuelRule.LOCK_WEAPON], [41, DuelRule.SHOW_INVENTORIES], [48, DuelRule.NO_HELM], [49, DuelRule.NO_CAPE], [50, DuelRule.NO_AMULET], [51, DuelRule.NO_WEAPON], [52, DuelRule.NO_BODY], [53, DuelRule.NO_SHIELD], [54, DuelRule.NO_LEGS], [55, DuelRule.NO_GLOVES], [56, DuelRule.NO_BOOTS], [57, DuelRule.NO_RING], [58, DuelRule.NO_AMMUNITION],
@@ -86,7 +91,10 @@ const sessions = new Map();
 const requests = new WeakMap();
 const requestDelay = new WeakMap();
 const DUEL_REQUEST_DELAY_TICKS = 4;
+/** What option 4 was last sent as: TRADE_WITH, LOAD_OUTS, or null outside the Arena. */
 const menuState = new WeakMap();
+/** Whose option 2 is empty now. */
+const tradeMoved = new WeakSet();
 /** The options a player saved, and their last duel's. Live keeps both between visits (rsprox 1591, 1604). */
 const SAVED_OPTIONS_ATTRIBUTE = "duel-arena:saved-options";
 const LAST_OPTIONS_ATTRIBUTE = "duel-arena:last-options";
@@ -173,23 +181,42 @@ function changeOptions(session, player, mask, rule = null) {
   if (rule) sender.sendInterfaceScript(OPTION_CHANGED_SCRIPT, [rule.getButtonId()]);
   sender.sendInterfaceScript(HOLD_ACCEPT_SCRIPT, [HOLD_ACCEPT_TICKS, uid(CACHE_OPTIONS, 84), uid(CACHE_OPTIONS, 85)]);
 }
+/** Empties option 2 where option 4 takes its place, and gives it back. */
+function moveTrade(player, moved) {
+  if (tradeMoved.has(player) === moved) return;
+  if (moved) tradeMoved.add(player);
+  else tradeMoved.delete(player);
+  player.getPacketSender().sendPlayerOption(TRADE_OPTION, moved ? "" : TRADE_WITH);
+}
 function updateMenu({ player }) {
   // A fight's arena sets its own options (Battle.DuelArena.js).
-  if (UnrankedDuel.inFight(player)) return;
-  const mode = inZone(player) && !Common.arenaClosed(player) ? "offer" : "none";
-  if (menuState.get(player) === mode) return;
-  menuState.set(player, mode);
-  player.getPacketSender().sendPlayerOption(DUEL_OPTION, mode === "offer" ? "Challenge" : "", false)
-    .sendPlayerOption(LOADOUTS_OPTION, mode === "offer" ? "Load-outs" : "");
+  if (UnrankedDuel.inFight(player)) return moveTrade(player, false);
+  const offered = inZone(player) && !Common.arenaClosed(player);
+  const option = !offered ? null : UnrankedDuel.onPvpArenaWorld() ? LOAD_OUTS : TRADE_WITH;
+  if (menuState.get(player) === option) return;
+  menuState.set(player, option);
+  player.getPacketSender().sendPlayerOption(DUEL_OPTION, offered ? "Challenge" : "", false);
+  moveTrade(player, offered);
+  player.getPacketSender().sendPlayerOption(WORLD_OPTION, option ?? "");
 }
 /** Back from a fight: the Emir's Arena's options again. */
 function refreshMenu(player) {
   menuState.delete(player);
   updateMenu({ player });
 }
-/** Whether option 1 reads Challenge (and 4 Load-outs) for this player now; in an arena it's Fight. */
+/** Whether option 1 reads Challenge for this player now; in an arena it's Fight. */
 function offersChallenge(player) {
-  return menuState.get(player) === "offer" && !UnrankedDuel.inFight(player) && inZone(player);
+  return menuState.get(player) != null && !UnrankedDuel.inFight(player) && inZone(player);
+}
+/** Whether option 4 reads Load-outs for this player now. */
+function offersLoadouts(player) {
+  return menuState.get(player) === LOAD_OUTS && offersChallenge(player);
+}
+/** Option 4 while it reads Trade with: the server's own trade request, as option 2 makes it. */
+function routeTrade(route) {
+  if (route.option !== WORLD_OPTION || menuState.get(route.player) !== TRADE_WITH || UnrankedDuel.inFight(route.player)) return;
+  route.handled = true;
+  route.trade = true;
 }
 /** Challenge (option 1 while the menu offers it): walk up, then UnrankedDuel asks which duel. */
 function routeChallenge(route) {
@@ -615,6 +642,7 @@ function disconnect({ player }) {
   if (session) end(session, player);
   resetState(player);
   menuState.delete(player);
+  tradeMoved.delete(player);
 }
 /** "player:removing-now": no one has lost; each has their own stake back. */
 function callOff({ player }) {
@@ -724,7 +752,7 @@ module.exports = {
   config: {
     "DuelArena:pvpArenaWorld": {
       type: "boolean", label: "PvP Arena world", default: false,
-      help: "Makes this a PvP Arena world: Challenge in the Emir's Arena always starts an unranked duel, with no Legacy Duel choice.",
+      help: "Makes this a PvP Arena world: Challenge in the Emir's Arena always starts an unranked duel, with no Legacy Duel choice, and player option 4 there is Load-outs instead of Trade with.",
     },
   },
   // After Shopkeepers, so the PvP Arena Rewards shop's currency is the Reward Points (Matchmaking).
@@ -771,10 +799,11 @@ module.exports = {
     Stash.attachStash(api);
     shutRemoteSupplies(api, (player) => Boolean(Stash.stashed(player)), PRESETS_AND_RARES); // they fight with lent things
     shutRemoteSupplies(api, inLegacyFight);
-    Loadouts.attachLoadouts(api, { offersLoadouts: offersChallenge, withAnother: UnrankedDuel.withAnother });
+    Loadouts.attachLoadouts(api, { offersLoadouts, withAnother: UnrankedDuel.withAnother });
     Battle.attachBattle(api, { leftFight: refreshMenu });
     UnrankedDuel.attachUnranked(api, { request: legacyChallenge, pending: legacyPending, busy: legacyBusy });
     api.onCustomEvent("player:option-route", routeChallenge);
+    api.onCustomEvent("player:option-route", routeTrade);
   },
   /** For the tests of server/tests/. */
   _test: { accept, end, shutdown, sessions, snapshot, legacyChallenge, routeChallenge, updateMenu },

@@ -670,7 +670,7 @@ The server's item examines all go through `examineItem` (`game/content/ExaminePr
 
 | Setting | Id | Variable | What it does |
 | --- | --- | --- | --- |
-| Player Trade options | 312 | varbit 6580 `tradeoption_disabled` | while 1, the browser client leaves "Trade with" off the player menu (`client/render/render/interact/playerMenu.ts`) |
+| Player Trade options | 312 | varbit 6580 `tradeoption_disabled` | while 1, the browser client leaves "Trade with" off the player menu, also where the Emir's Arena has it as option 4 (`client/render/render/interact/playerMenu.ts`) |
 | Player Report options | 372 | varbit 1334 `rightclick_report_abuse_disabled` | while 1, `ReportAbuse.plugin.js` sends player option 8 empty instead of "Report", at login and on the row's click; a slot 8 click is then not a report |
 | Ctrl+click to invert run mode (dropdown) | 207 | varbit 13132 `runinvert_mode` = option | options from enum 4074: 0 Never, 1 Walk -> Run Only, 2 Run -> Walk Only, 3 Always. A Ctrl-click walk, or a Ctrl-click on an NPC, object, ground item or player (their op, use-on and spell-on packets), inverts the run mode only in the directions the option allows (`clickRunOverride` in `net/NetworkBuilder.ts`) |
 

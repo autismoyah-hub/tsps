@@ -257,7 +257,7 @@ export class ClientImpl implements Client, PerspectiveClient {
     }
 
     getPlayerOptions(): (string | null)[] {
-        return Array.from({ length: 8 }, (_, at) => ClientState.playerOptions.get(at + 1)?.option ?? null);
+        return Array.from({ length: 8 }, (_, at) => ClientState.playerOptions.get(at + 1)?.option || null);
     }
 
     getAccountHash(): number {

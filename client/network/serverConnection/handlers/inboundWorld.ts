@@ -48,7 +48,8 @@ export function handleInboundWorld(msg: any): boolean {
     if (msg.type === "player_option") {
         const { slot, option, priority } = msg.payload;
         if (Number.isInteger(slot) && slot >= 1 && slot <= 8) {
-            if (option) ClientState.playerOptions.set(slot, { option, priority });
+            // Slot 2 is Trade with without being sent, so an empty one has to be kept.
+            if (option || slot === 2) ClientState.playerOptions.set(slot, { option, priority });
             else ClientState.playerOptions.delete(slot);
             for (const listener of ClientState.playerOptionsChangedListeners) listener(slot - 1);
         }

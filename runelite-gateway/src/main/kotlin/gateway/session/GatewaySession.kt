@@ -87,6 +87,7 @@ class GatewaySession(
         listOf(interfaces::handle, items::handle, groundItems::handle, social::handle, clans::handle, worldUpdates::handle, trade::handle)
     }
     private val interfaces = Interfaces(varps, InterfaceTree(context.enums), stockMarket, items::scriptInventories, context.components::exists, ::send)
+    private val playerOps = PlayerOps()
     private val upstream =
         Upstream(
             varps,
@@ -95,6 +96,7 @@ class GatewaySession(
             interceptCount = { trade.count(it) },
             worldEntityIndex = boats::tspsIndex,
             welcomeShown = { interfaces.welcomeShown },
+            playerOps = playerOps,
         ) { tsps.send(it) }
     private val players = PlayerSync()
     private val npcs = NpcSync { index -> boats.deck(index)?.let { it.baseX to it.baseZ } }
@@ -262,9 +264,11 @@ class GatewaySession(
             TspsServerPacket.CHAT_MESSAGE -> onChat(TspsChatMessage.decode(packet))
             TspsServerPacket.PLAYER_OPTION -> {
                 val reader = packet.reader()
-                val op = PlayerOps.toClient(reader.u8())
+                val tspsOp = reader.u8()
                 val priority = reader.u8() != 0
                 val text = reader.utf8().ifEmpty { null }
+                playerOps.onOption(tspsOp, text)
+                val op = playerOps.toClient(tspsOp)
                 if (op == ATTACK_OP) {
                     // Minigames own this slot (Duel Arena's Challenge/Attack, Castle Wars...), but
                     // their "clear it" must not wipe the wilderness Attack the gateway adds.
@@ -437,7 +441,7 @@ class GatewaySession(
         groundItems.rebuild(scene.zoneX, scene.zoneZ)
         worldUpdates.rebuild(scene.zoneX, scene.zoneZ)
         // The browser client adds these itself; tsps handles op 2 as trade and 3 as follow.
-        session.queue(SetPlayerOp(PlayerOps.toClient(TRADE_OP), false, "Trade with"))
+        session.queue(SetPlayerOp(playerOps.toClient(TRADE_OP), false, "Trade with"))
         session.queue(SetPlayerOp(FOLLOW_OP, false, "Follow"))
         // Every tsps player has their name from login, but the chatbox (script 223) shows it only
         // once this varbit says a display name is set; otherwise "You must set a name...".

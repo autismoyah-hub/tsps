@@ -12,11 +12,13 @@ const { CachePipeline } = require("../dist/game/cache/CachePipeline");
 const { PluginManager: PM } = require("../dist/plugins/PluginManager");
 const { ClientConnection } = require("../dist/net/NetworkBuilder");
 const { World } = require("../dist/game/World");
+const { PlayerSession } = require("../dist/net/PlayerSession");
 const { GameEngine } = require("../dist/game/GameEngine");
 const { decodeClientPackets } = require("../dist/net/protocol/ClientProtocol");
 const { ClientPacketId: NativeClientPacketId } = require("../dist/net/protocol/NativeClientPackets");
 const { GameConstants } = require("../dist/game/GameConstants");
 const { PlayerStatus } = require("../dist/game/model/PlayerStatus");
+const { WORLD_ZONE_BOUNDARIES } = require("../dist/game/definition/WorldDefinition");
 const { NpcDefinitionLoader } = require("../dist/game/definition/loader/impl/NpcDefinitionLoader");
 const { InterfaceLayoutDefinitionLoader } = require("../dist/game/definition/loader/impl/InterfaceLayoutDefinitionLoader");
 
@@ -48,6 +50,7 @@ beforeEach((t) => {
   t.mock.method(PM, "removeUnownedPluginNpcs", () => 0);
 });
 afterEach(async () => {
+  delete PM.pluginConfigCache["DuelArena:pvpArenaWorld"];
   Server.shuttingDown = false;
   saves().resumeSaves();
   for (const player of [...World.getPlayers()]) if (player) await leave(player);
@@ -131,7 +134,7 @@ const option = index => decode([62, ...u16addLe(index), ...u32((219 << 16) | 1)]
 const challengeOption = target => decode([44, 128, ...u16(target.getIndex())]);
 /** OPPLAYER2: Trade with. */
 const tradeOption = target => decode([45, 0, ...u16(target.getIndex())]);
-/** OPPLAYER4: Load-outs, in the Emir's Arena. */
+/** OPPLAYER4 in the Emir's Arena: Trade with, or Load-outs on a PvP Arena world. */
 const loadoutsOption = target => decode([73, ...u16(target.getIndex()), 0]);
 /** An item's second option in the backpack (Swing, Bury). */
 const useItem = (player, id) => {
@@ -141,6 +144,12 @@ const useItem = (player, id) => {
 };
 /** IF_CLOSE: Escape, or a window's close button. */
 const closeWindow = () => decode([NativeClientPacketId.IF_CLOSE]);
+
+/** Makes this a PvP Arena world or a normal one, as every player's menu follows a tick later. */
+async function pvpArenaWorld(on) {
+  PM.pluginConfigCache["DuelArena:pvpArenaWorld"] = on;
+  await ticks(1);
+}
 
 async function click(client, ...packets) {
   await client.connection.dispatch(packets);
@@ -169,7 +178,7 @@ async function ask(from, to) {
 }
 async function invite(a, b) {
   await ask(a, b);
-  await click(a, option(1));
+  if (!invited(a, b)) await click(a, option(1)); // a PvP Arena world doesn't ask which duel
   assert.ok(invited(a, b));
 }
 async function screens(a, b) {
@@ -200,6 +209,7 @@ async function calledOffStop(t) {
 
 test("an old load-out offer answered during a duel's screen leaves the screen, and can be answered after it", async () => {
   const a = await enter(), b = await enter(), c = await enter();
+  await pvpArenaWorld(true);
   await click(b, loadoutsOption(c.player));
   await ticks(2);
   await invite(a, b);
@@ -216,14 +226,17 @@ test("an old load-out offer answered during a duel's screen leaves the screen, a
 
 test("an old load-out offer leaves a Legacy Duel's options up too", async () => {
   const a = await enter(), b = await enter(), c = await enter();
+  await pvpArenaWorld(true);
   await click(b, loadoutsOption(c.player));
   await ticks(2);
+  await pvpArenaWorld(false); // only a world that changes has both
   await ask(a, b);
   await click(a, option(2));
   await ticks(5);
   await ask(b, a);
   const window = b.player.getInterfaceId();
   assert.ok(window >= 0 && a.player.getInterfaceId() === window);
+  await pvpArenaWorld(true);
   await click(c, loadoutsOption(b.player));
   await ticks(2);
   assert.equal(b.player.getInterfaceId(), window);
@@ -246,6 +259,7 @@ test("Challenge on a player with a duel's screen up says that they are busy", as
 
 test("a trade is not ended by an old invitation or load-out offer that somebody else answers", async (t) => {
   const a = await enter(), b = await enter(), c = await enter();
+  await pvpArenaWorld(true);
   await click(a, loadoutsOption(b.player));
   await ticks(2);
   await invite(a, b);
@@ -292,16 +306,20 @@ async function three(order) {
   return who;
 }
 async function share(a, b) {
+  const world = PM.pluginConfigCache["DuelArena:pvpArenaWorld"] === true;
+  await pvpArenaWorld(true);
   await click(a, loadoutsOption(b.player));
   await ticks(2);
   await click(b, loadoutsOption(a.player));
   await ticks(2);
   assert.ok(on(a, SHARED) && on(b, SHARED));
+  await pvpArenaWorld(world);
 }
 
 for (const order of LOGIN_ORDERS) {
   test(`shared load-outs are not ended by a third player, who can answer the old challenge after them (${order})`, async (t) => {
     const { a, b, c } = await three(order);
+    await pvpArenaWorld(true);
     for (const [maker, partner] of [[a, c], [c, a]]) { // who of the two made the challenge
       await invite(maker, b);
       await share(maker, partner);
@@ -318,7 +336,6 @@ for (const order of LOGIN_ORDERS) {
         }
       }
       await ask(b, partner); // a new challenge to the other one takes nothing from them either
-      await click(b, option(1));
       assert.deepEqual(said, [`Challenging ${partner.player.getDisplayName()}...`]);
       assert.ok(still() && invited(b, partner));
       await click(partner, closeWindow());
@@ -330,6 +347,7 @@ for (const order of LOGIN_ORDERS) {
 
   test(`a challenge answered on the way into the player's own shared load-outs says so, and can be answered after them (${order})`, async (t) => {
     const { a, b, c } = await three(order);
+    await pvpArenaWorld(true);
     await invite(b, a);
     await click(a, loadoutsOption(c.player));
     await ticks(2);
@@ -524,8 +542,8 @@ test("a bot nobody watches, which has no windows of its own, can play one", asyn
   await fight(a, b);
 });
 
-for (const order of LOGIN_ORDERS) {
-  test(`no moment of an unranked duel is ended by a third player's challenge, trade or load-outs (${order})`, async (t) => {
+for (const [order, pvpWorld] of LOGIN_ORDERS.flatMap(order => [[order, false], [order, true]])) {
+  test(`no moment of an unranked duel is ended by a third player's challenge, trade or option 4 (${order}, ${pvpWorld ? "PvP Arena" : "normal"} world)`, async (t) => {
     const { a, b, c } = await three(order);
     await ask(a, b);
     const said = hears(t, c);
@@ -545,6 +563,7 @@ for (const order of LOGIN_ORDERS) {
     };
     await press(() => core.MultiChatboxPrompt.getPending(a.player) != null, {}, [a]);
     await click(a, option(1));
+    await pvpArenaWorld(pvpWorld);
     await press(() => invited(a, b), {}, [a]);
     for (const option of [tradeOption, loadoutsOption]) { // what B asks C now, C answers during the duel
       await click(b, option(c.player));
@@ -552,7 +571,7 @@ for (const order of LOGIN_ORDERS) {
     }
     await screens(a, b);
     const screen = stage => () => on(a, "pvp_arena_unrankedduel") && on(b, "pvp_arena_unrankedduel") && sessions.get(a.player)?.stage === stage;
-    const busy = { challenge: [BUSY_LINE], trade: [BUSY_LINE], loadouts: ["Sending load-out sharing offer..."] };
+    const busy = { challenge: [BUSY_LINE], trade: [BUSY_LINE], loadouts: [pvpWorld ? "Sending load-out sharing offer..." : BUSY_LINE] };
     await press(screen("build"), busy);
     await click(a, button("build_confirm"));
     await press(() => screen("build")() && sessions.get(a.player).acceptedBuild.has(a.player), busy);
@@ -587,7 +606,7 @@ async function legacyFight(a, b) {
 }
 
 for (const order of LOGIN_ORDERS) {
-  test(`neither screen of a Legacy Duel is ended by a third player's challenge, trade or load-outs (${order})`, async (t) => {
+  test(`neither screen of a Legacy Duel is ended by a third player's challenge or trade, by either option (${order})`, async (t) => {
     const { a, b, c } = await three(order);
     for (const option of [tradeOption, loadoutsOption]) {
       await click(a, option(c.player));
@@ -598,7 +617,7 @@ for (const order of LOGIN_ORDERS) {
     for (const window of [LEGACY_OPTIONS, LEGACY_CONFIRM]) {
       if (window === LEGACY_CONFIRM) await legacyConfirm(a, b);
       for (const { player } of [a, b]) {
-        for (const [option, line] of [[challengeOption, BUSY_LINE], [tradeOption, BUSY_LINE], [loadoutsOption, "Sending load-out sharing offer..."]]) {
+        for (const [option, line] of [[challengeOption, BUSY_LINE], [tradeOption, BUSY_LINE], [loadoutsOption, BUSY_LINE]]) {
           await click(c, option(player));
           await ticks(1);
           assert.deepEqual(said.splice(0), [line]);
@@ -658,3 +677,302 @@ for (const [name, become, ...outcomes] of TARGET_STATES) {
     }
   });
 }
+
+// ---------------------------------------------------------------- the player menu, by the world
+
+const NORMAL = { 1: "Challenge", 2: null, 4: "Trade with" }, PVP_ARENA = { 1: "Challenge", 2: null, 4: "Load-outs" };
+/** The client has Trade with as option 2 without being told. */
+const ELSEWHERE = { 1: null, 2: "Trade with", 4: null };
+const FIGHT = { 1: "Fight", 2: "Trade with", 4: null };
+const WORLDS = [[false, NORMAL], [true, PVP_ARENA]];
+const OUTSIDE = [3222, 3218, 0], INSIDE = [3366, 3270, 0];
+const PLAYER_OPTION = 88;
+
+/** A player's own menu as their client has it, from the packets sent from now on; `sent` has each one. */
+function menuOf(t, { player }, from = ELSEWHERE) {
+  return readMenu(t, player.getSession(), from);
+}
+/** `session`: one player's, or the prototype of them all for a login that is still to come. */
+function readMenu(t, session, from) {
+  const send = session.sendClientPacket, menu = { now: { ...from }, sent: [] };
+  menu.mock = t.mock.method(session, "sendClientPacket", function (packet, ...rest) {
+    if (packet[0] === PLAYER_OPTION) {
+      const slot = packet[2], text = packet.toString("utf8", 4, packet.length - 1) || null;
+      menu.sent.push(`${slot} ${text}`);
+      if (slot in menu.now) menu.now[slot] = text;
+    }
+    return send.call(this, packet, ...rest);
+  }).mock;
+  return menu;
+}
+const IN = world => [`1 ${world[1]}`, "2 null", `4 ${world[4]}`];
+const OUT = ["1 null", "2 Trade with", "4 null"];
+const put = ({ player }, at) => {
+  core.RegionManager.loadMapFiles(at[0], at[1], true);
+  player.moveTo(new core.Location(...at));
+};
+
+for (const [pvpWorld, world] of WORLDS) {
+  const where = pvpWorld ? "a PvP Arena world" : "a normal world";
+
+  test(`${where}: the menu comes on the tick of the arrival and goes on the tick of leaving, each option once`, async (t) => {
+    await pvpArenaWorld(pvpWorld);
+    const a = await enter();
+    put(a, OUTSIDE);
+    await ticks(2);
+    const menu = menuOf(t, a);
+    for (let i = 0; i < 2; i++) {
+      put(a, INSIDE);
+      await ticks(1);
+      assert.deepEqual(menu.sent.splice(0), IN(world));
+      await ticks(5);
+      assert.deepEqual(menu.sent, []);
+      assert.deepEqual(menu.now, world);
+      put(a, OUTSIDE);
+      await ticks(1);
+      assert.deepEqual(menu.sent.splice(0), OUT);
+      await ticks(5);
+      assert.deepEqual(menu.sent, []);
+      assert.deepEqual(menu.now, ELSEWHERE);
+    }
+  });
+
+  test(`${where}: a walk over the edge, out and back in, changes the menu once each way`, async (t) => {
+    await pvpArenaWorld(pvpWorld);
+    const a = await enter(), { player } = a;
+    put(a, [3352, 3277, 0]); // the north edge: 3279 is inside, 3280 is not
+    await ticks(2);
+    const menu = menuOf(t, a, world);
+    for (const [y, expected, now] of [[3283, OUT, ELSEWHERE], [3277, IN(world), world]]) {
+      await click(a, { type: "move", worldX: 3352, worldY: y, modifierFlags: 0, run: false });
+      await ticks(10);
+      assert.equal(player.getLocation().getY(), y);
+      assert.deepEqual(menu.sent.splice(0), expected);
+      assert.deepEqual(menu.now, now);
+    }
+  });
+
+  test(`${where}: a death in the Arena takes the menu away once the player is elsewhere`, async (t) => {
+    await pvpArenaWorld(pvpWorld);
+    const a = await enter(), menu = menuOf(t, a, world);
+    a.player.setHitpoints(0);
+    a.player.appendDeath();
+    await ticks(15);
+    assert.ok(a.player.getHitpoints() > 0);
+    assert.deepEqual(menu.sent, OUT);
+    assert.deepEqual(menu.now, ELSEWHERE);
+  });
+
+  test(`${where}: a login in the Arena has the menu, also after a logout in it`, async (t) => {
+    await pvpArenaWorld(pvpWorld);
+    const a = await enter();
+    await leave(a.player);
+    await saves().flush();
+    const menu = readMenu(t, PlayerSession.prototype, ELSEWHERE), again = connect(a.name, saves().load(a.name));
+    await ticks(3);
+    menu.mock.restore();
+    assert.equal(again.player.getLocation().getX(), INSIDE[0]);
+    assert.deepEqual(menu.now, world);
+    assert.deepEqual(menu.sent.filter(line => /^[24] /.test(line)), ["2 null", `4 ${world[4]}`]);
+  });
+
+  test(`${where}: a fight has its own menu, with Trade with back where it was, and the Arena's comes back after it`, async (t) => {
+    await pvpArenaWorld(pvpWorld);
+    for (const legacy of pvpWorld ? [false] : [false, true]) {
+      const a = await enter(), b = await enter();
+      const menus = [a, b].map(client => menuOf(t, client, world));
+      if (legacy) {
+        await legacyOptions(a, b);
+        await legacyConfirm(a, b);
+        await legacyFight(a, b);
+      } else {
+        await invite(a, b);
+        await screens(a, b);
+        await builds(a, b);
+        await fight(a, b);
+      }
+      await ticks(1);
+      for (const menu of menus) assert.deepEqual(menu.now, FIGHT);
+      const said = hears(t, a);
+      await click(a, loadoutsOption(b.player)); // no longer on the menu: a click already on its way
+      await ticks(2);
+      assert.deepEqual(said, []);
+      for (const menu of menus) menu.sent.length = 0;
+      const { player } = b;
+      player.setHitpoints(0);
+      player.appendDeath();
+      await ticks(12);
+      for (const client of [a, b]) {
+        const arena = Battle.fightFor(client.player);
+        if (arena) arena.exit(client.player);
+      }
+      await ticks(2);
+      for (const menu of menus) {
+        assert.deepEqual(menu.now, world);
+        for (const slot of ["2", "4"]) assert.equal(menu.sent.filter(line => line.startsWith(slot)).length, 1);
+      }
+      for (const client of [a, b]) await leave(client.player);
+    }
+  });
+}
+
+test("the world's setting changed while players stand in the Arena: option 4 follows, and nothing else is sent", async (t) => {
+  const a = await enter(), b = await enter(), menu = menuOf(t, a, NORMAL);
+  await pvpArenaWorld(true);
+  assert.deepEqual(menu.now, PVP_ARENA);
+  await click(a, loadoutsOption(b.player));
+  await ticks(2);
+  menu.sent.length = 0;
+  await pvpArenaWorld(false);
+  assert.deepEqual(menu.now, NORMAL);
+  assert.equal(menu.sent.some(line => line.startsWith("2")), false);
+  // The old offer is not answered by what is now a trade.
+  const said = hears(t, b);
+  await click(b, loadoutsOption(a.player));
+  await ticks(2);
+  assert.deepEqual(said, ["Sending trade offer..."]);
+  assert.equal(on(a, SHARED) || on(b, SHARED), false);
+  // Back again, it still stands, as an offer does while its maker is here.
+  await pvpArenaWorld(true);
+  await click(b, loadoutsOption(a.player));
+  await ticks(2);
+  assert.ok(on(a, SHARED) && on(b, SHARED));
+  await pvpArenaWorld(false);
+  assert.ok(on(a, SHARED) && on(b, SHARED), "a shared window that is up stays");
+});
+
+/** The trade option of a place: 2 elsewhere, 4 in the Arena of a normal world. Every scene below goes the same with both. */
+const TRADES = [["option 2, outside", tradeOption, [3222, 3218]], ["option 4, in the Arena", loadoutsOption, [3366, 3270]]];
+const trades = (...clients) => clients.every(({ player }) => player.getStatus() === PlayerStatus.TRADING);
+
+for (const [name, ask4, [x, y]] of TRADES) {
+  const group = async (count) => {
+    const clients = [];
+    for (let i = 0; i < count; i++) {
+      clients.push(await enter());
+      put(clients[i], [x, y, 0]);
+    }
+    await ticks(3);
+    return clients;
+  };
+
+  test(`a trade by ${name}: request, answer, both screens and the items`, async (t) => {
+    const [a, b] = await group(2);
+    a.player.getInventory().add(new core.Item(I.BUCKET, 1), false);
+    const [mine, theirs] = [hears(t, a), hears(t, b)];
+    const requests = t.mock.method(b.player.getPacketSender(), "sendRequestMessage");
+    await click(a, ask4(b.player));
+    await ticks(2);
+    assert.deepEqual([mine.splice(0), theirs.splice(0)], [["Sending trade offer..."], []]);
+    assert.equal(requests.mock.calls[0].arguments[1], "wishes to trade with you.");
+    assert.equal(trades(a), false);
+    await click(b, ask4(a.player));
+    await ticks(2);
+    assert.ok(trades(a, b));
+    await click(a, closeWindow());
+    await ticks(1);
+    assert.equal(trades(a) || trades(b), false);
+    assert.equal(a.player.getInventory().getAmount(I.BUCKET), 1);
+  });
+
+  test(`a trade by ${name}: a third player, somebody who is busy, far away or dead, and a player who follows`, async (t) => {
+    const [a, b, c] = await group(3);
+    await click(a, ask4(b.player));
+    await ticks(2);
+    await click(b, ask4(a.player));
+    await ticks(2);
+    assert.ok(trades(a, b));
+    const said = hears(t, c);
+    for (const { player } of [a, b]) {
+      await click(c, ask4(player));
+      await ticks(2);
+      assert.deepEqual(said.splice(0), ["That player is currently trading with someone else."]);
+      assert.ok(trades(a, b));
+    }
+    await click(a, ask4(c.player)); // busy themselves: the click does nothing
+    await ticks(2);
+    assert.ok(trades(a, b) && !trades(c));
+    await click(a, closeWindow());
+    await ticks(3);
+    c.player.setFollowing(a.player);
+    await click(c, ask4(b.player));
+    assert.ok(c.player.getFollowing() == null);
+    await ticks(3);
+    assert.deepEqual(said.splice(0), ["Sending trade offer..."]);
+    put(b, [x, y - 30, 0]);
+    await ticks(3);
+    await click(c, ask4(b.player));
+    await ticks(3);
+    assert.deepEqual(said, []);
+    b.player.setHitpoints(0);
+    put(b, [x, y, 0]);
+    await click(c, ask4(b.player));
+    await ticks(2);
+    assert.deepEqual(said, []);
+    assert.equal(trades(c), false);
+  });
+
+  test(`a trade by ${name}: an Ironman's own refusal, and a target who walks up to five tiles away`, async (t) => {
+    const [a, b] = await group(2);
+    const refusals = t.mock.method(PM, "emitTradeRequest", event => { event.player.sendMessage("refused"); return true; });
+    const said = hears(t, a);
+    await click(a, ask4(b.player));
+    await ticks(2);
+    assert.deepEqual(said.splice(0), ["refused"]);
+    assert.equal(refusals.mock.callCount(), 1);
+    refusals.mock.restore();
+    put(b, [x, y + 4, 0]);
+    await ticks(2);
+    await click(a, ask4(b.player));
+    await ticks(6);
+    assert.deepEqual(said, ["Sending trade offer..."]);
+    assert.ok(a.player.getLocation().getDistance(b.player.getLocation()) <= 2);
+  });
+}
+
+test("a trade request is answered from either side of the Arena's edge, by the option each of them has", async () => {
+  for (const [from, to, first, second] of [[INSIDE, OUTSIDE, loadoutsOption, tradeOption], [OUTSIDE, INSIDE, tradeOption, loadoutsOption]]) {
+    const a = await enter(), b = await enter();
+    for (const client of [a, b]) put(client, from);
+    await ticks(3);
+    await click(a, first(b.player));
+    await ticks(2);
+    for (const client of [a, b]) put(client, to);
+    await ticks(3);
+    await click(b, second(a.player));
+    await ticks(2);
+    assert.ok(trades(a, b));
+  }
+});
+
+test("a menu opened before the player came in or went out still trades", async () => {
+  const [inside, outside] = [[3352, 3279, 0], [3352, 3280, 0]];
+  // The browser client's Trade with is option 2's packet in either slot.
+  for (const [from, to] of [[outside, inside], [inside, outside]]) for (const wait of [1, 2]) {
+    const a = await enter(), b = await enter();
+    put(a, [3353, 3280, 0]);
+    put(b, from);
+    await ticks(3);
+    await click(a, tradeOption(b.player));
+    await ticks(2);
+    await click(b, { type: "move", worldX: to[0], worldY: to[1], modifierFlags: 0, run: false });
+    await ticks(wait);
+    await click(b, tradeOption(a.player));
+    await ticks(3);
+    assert.ok(trades(a, b), `${from} to ${to}, after ${wait}`);
+    await click(a, closeWindow());
+  }
+});
+
+test("a bot nobody watches trades by option 4 and is traded by it", async () => {
+  for (const botAsks of [true, false]) {
+    const a = await enter(), b = await enter();
+    b.player.setPlayerBot(true);
+    const [first, second] = botAsks ? [b, a] : [a, b];
+    await click(first, loadoutsOption(second.player));
+    await ticks(2);
+    await click(second, loadoutsOption(first.player));
+    await ticks(2);
+    assert.ok(trades(a, b));
+  }
+});

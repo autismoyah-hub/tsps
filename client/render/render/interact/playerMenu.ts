@@ -36,6 +36,10 @@ export function buildPlayerActionEntries(context: PlayerMenuActionContext): Osrs
         const customOption = ClientState.playerOptions.get(actionIdx + 1);
         if (customOption && !customOption.option)
             continue;
+        // The Emir's Arena has Trade with in slot 4: the same option as in slot 2, and hidden by the same setting.
+        const tradeElsewhere = actionIdx === 3 && customOption?.option === "Trade with";
+        if (tradeElsewhere && showTradeOption === false)
+            continue;
         if (customOption && (actionIdx >= 3 || customOption.option !== ["Attack", "Trade with", "Follow"][actionIdx])) {
             entries.push({
                 option: customOption.option,
@@ -50,7 +54,9 @@ export function buildPlayerActionEntries(context: PlayerMenuActionContext): Osrs
                 opcode: customOption.opcode,
                 deprioritized: !customOption.priority,
                 // A plugin's own option is not the server's business.
-                onClick: () => customOption.opcode === MenuAction.RUNELITE_PLAYER || actions.option(sid | 0, actionIdx + 1),
+                // Trade with goes as the trade it is, so a menu still open as the player leaves the Arena trades too.
+                onClick: () => customOption.opcode === MenuAction.RUNELITE_PLAYER
+                    || (tradeElsewhere ? actions.trade(sid | 0) : actions.option(sid | 0, actionIdx + 1)),
             });
         }
         else if (actionIdx === 2) {
