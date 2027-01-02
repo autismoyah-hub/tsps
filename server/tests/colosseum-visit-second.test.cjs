@@ -164,3 +164,47 @@ test("between waves arrows that go into the worn quiver bring the choice warning
   assert.equal(c.player.getAttribute(Quiver.ATTRIBUTE).amount, 15, "the arrows are in the quiver");
   assert.equal(warnings(c), 1);
 });
+
+/** A server stop that is called off at its last step: who was dying has respawned, and the world goes on. */
+async function stopCalledOff(t) {
+  const exit = t.mock.method(process, "exit", () => {});
+  const objects = t.mock.method(core.ObjectManager, "removePluginObjects", () => 0);
+  const npcs = t.mock.method(PM, "removeUnownedPluginNpcs", () => 0);
+  // The stop reports being called off as an error, which clean-hook-log would count against the test.
+  const report = console.error;
+  const quiet = t.mock.method(console, "error", (...args) => { if (!String(args[0]).includes("shutdown cancelled")) report(...args); });
+  await Server.gracefulShutdown("test", "exit", { afterPersist() { throw Object.assign(new Error("called off"), { planned: true }); } });
+  assert.equal(exit.mock.callCount(), 0, "the stop was called off");
+  for (const mocked of [exit, objects, npcs, quiet]) mocked.mock.restore();
+}
+for (const [trip, from, object] of [
+  ["down to the lobby", CITY, [50749, 1796, 3106]],
+  ["up to the city", LOBBY, [50750, 1796, 9506]],
+  ["into the arena", [1808, 9506], [50751, 1810, 9506]],
+]) test(`${trip}: who dies in the fade and has respawned by a server stop called off is not carried on`, async (t) => {
+  const c = await enter(t, from);
+  c.player.setAttribute("gravestones:met-death", true); // a first death goes to Death's Office
+  c.player.setAttribute(Shared.ATTR.NO_WARNING, true);
+  await c.object(...object);
+  await c.until(() => c.log.some(([what]) => what === "out"), "the fade");
+  c.player.setHitpoints(0);
+  c.player.appendDeath();
+  await c.ticks(1);
+  await stopCalledOff(t);
+  const respawn = c.tile();
+  assert.ok(c.player.getHitpoints() > 0 && ![CITY, LOBBY, ARENA].some((at) => String(at) === String(respawn)), `respawned at ${respawn}`);
+  await c.ticks(14);
+  assert.deepEqual([c.tile(), Run.runOf(c.player) == null, c.sender.getVarbit(BUSY), c.sender.getVarbit(MINIMAP)], [respawn, true, 0, 0]);
+});
+
+// Live sends the area's song as the screen returns, +4, also when it was playing already: rsprox.net 1227 t258, 1242 t113, 660 t203 and t296, 1695 t1622 and t1727.
+for (const [trip, from, object] of [["down to the lobby", CITY, [50749, 1796, 3106]], ["up to the city", LOBBY, [50750, 1796, 9506]]]) {
+  test(`${trip}: the area's song is sent as the screen returns`, async (t) => {
+    const c = await enter(t, from);
+    await c.object(...object);
+    await c.ticks(10);
+    const songs = c.trip().filter((row) => row.startsWith("song "));
+    assert.ok(songs.length > 0, `no song: ${c.trip()}`);
+    assert.deepEqual(songs.filter((row) => !row.endsWith(" +4")), [], `${c.trip()}`);
+  });
+}
